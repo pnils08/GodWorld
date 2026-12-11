@@ -79,6 +79,7 @@ function runConductEngine_(ctx) {
   var iNeighborhood = idx('Neighborhood');
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState');
+  var iEmpW380 = idx('EmployerBizId'), iRoleW380 = idx('RoleType'); // engine.380: whose job a coworker line fits
 
   var S = ctx.summary;
   var econMood = S.economicMood || 50;
@@ -234,6 +235,16 @@ function runConductEngine_(ctx) {
     if (spike) commitL *= 0.6;
     var commitP = reach * commitL;
 
+    // engine.380 R1/R2a (utilities/workLines.js): a coworker line only where the job fits; R9: an expense report, a
+    // reimbursement form, office supplies or a sick day only for someone who works; an employer's accounts only with an
+    // employer (the work-life family). One roll
+    // as before.
+    var cBy380 = Number(row[iBirthYear] || 0), cAge380 = cBy380 > 0 ? simYear - cBy380 : null;
+    var cEmp380 = iEmpW380 >= 0 ? row[iEmpW380] : '', cRole380 = iRoleW380 >= 0 ? row[iRoleW380] : 'job';
+    var fits380 = workLineFits_(cEmp380, cRole380, row[iStatus], cAge380), works380 = worksAtAll_(cEmp380, cRole380, row[iStatus], cAge380);
+    var slipPoolC = workLinePool_(slipPool, fits380, works380), pettyPoolC = workLinePool_(pettyPool, fits380, works380);
+    var seriousPoolC = workLinePool_(seriousPool, fits380, works380), gravePoolC = workLinePool_(gravePool, fits380, works380);
+
     var resolveRoll = cRng();
     var committed = resolveRoll < commitP;
     var eventTag, pick;
@@ -249,7 +260,7 @@ function runConductEngine_(ctx) {
       var slipP = dialLadder_(conductCur.integrity, CONDUCT_SLIP_P_);
       if (resolveRoll < reach + (1 - reach) * slipP) {
         eventTag = "BoundaryCompromised";
-        pick = slipPool[Math.floor(cRng() * slipPool.length)];
+        pick = slipPoolC[Math.floor(cRng() * slipPoolC.length)];
       } else {
         eventTag = "BoundaryKept";
         pick = resistPool[Math.floor(cRng() * resistPool.length)];
@@ -262,13 +273,13 @@ function runConductEngine_(ctx) {
       var sevRoll = cRng();
       if (sevRoll < graveP) {
         eventTag = "Transgression-Grave";
-        pick = gravePool[Math.floor(cRng() * gravePool.length)];
+        pick = gravePoolC[Math.floor(cRng() * gravePoolC.length)];
       } else if (sevRoll < graveP + seriousP) {
         eventTag = "Transgression-Serious";
-        pick = seriousPool[Math.floor(cRng() * seriousPool.length)];
+        pick = seriousPoolC[Math.floor(cRng() * seriousPoolC.length)];
       } else {
         eventTag = "Transgression-Petty";
-        pick = pettyPool[Math.floor(cRng() * pettyPool.length)];
+        pick = pettyPoolC[Math.floor(cRng() * pettyPoolC.length)];
       }
     }
 
@@ -281,6 +292,13 @@ function runConductEngine_(ctx) {
 
     row[iLife] = existing ? existing + "\n" + line : line;
     row[iLastUpd] = ctx.now;
+
+    // engine.391 (builder 2026-12-09): a charge is a fact a scandal can carry ("Fine, court or casino loss"); an
+    // ordinary slip that lowers integrity is "A lapse in their own week" (agy F3: BoundaryCompromised, integrity −1).
+    if (typeof noteScandalFact_ === 'function') {
+      if (eventTag.indexOf("Transgression-") === 0) noteScandalFact_(ctx.summary, row[iPopID], 'setback', pick);
+      else if (eventTag === "BoundaryCompromised") noteScandalFact_(ctx.summary, row[iPopID], 'lapse', pick);
+    }
 
     queueAppendIntent_(
       ctx,

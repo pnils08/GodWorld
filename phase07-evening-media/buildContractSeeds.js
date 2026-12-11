@@ -113,7 +113,18 @@ var CONTRACT_SEED_DOMAIN = {
 // Desk routing (T4 purpose, in-sheet): which desk's packet this row belongs to.
 // Letters desk additionally reads ANY row with a non-empty Citizens column —
 // its writers are the named citizens, no separate slice needed.
+// engine.395 Task 1 (builder 2026-12-10, the map "Draft as shown"): a chaos lead's Domain by the desk the chaos
+// engine named on its ripple (chaosCarsEngine.js chaosDesk_) — who it hit first, then the vehicle.
+var CHAOS_DESK_DOMAIN = {
+  business: 'ECONOMIC', health: 'HEALTH', safety: 'SAFETY', lives: 'LIVES',
+  transit: 'TRANSIT', neighborhood: 'NEIGHBORHOOD', culture: 'COMMUNITY'
+};
+
 var CONTRACT_SEED_DESK = {
+  'HEALTH': 'civic',        // engine.395: Dr. Lila Mezran's route reads the Domain (scripts/seedRecord.js)
+  'TRANSIT': 'civic',       // engine.395: Trevor Shimizu's route reads the Domain
+  'NEIGHBORHOOD': 'culture', // engine.395: Maria Keen (desk culture + Domain NEIGHBORHOOD)
+  'LIVES': 'culture',       // engine.395: Tamsin Pruitt's slice reads every deck row's citizens
   'CIVIC': 'civic',
   'SAFETY': 'civic',
   'ECONOMIC': 'business',
@@ -311,6 +322,25 @@ function contractSeedCycleEvents_(ctx, cycle) {
   } catch (err) {
     try { if (typeof Logger !== 'undefined') Logger.log('contractSeedCycleEvents_ read failed: ' + err); } catch (ignored) {}
   }
+  // engine.395 Task 2 (agy F1): this Cycle's lines still queued as LifeHistory_Log append intents (Phase 4's chaos
+  // hits, Phase 5's lines) land on the sheet only at Phase 10 — read them from the queue too (the
+  // processAdvancementIntake.js bumpPendingCellIntent_ precedent). Columns as the tab: stamp, POPID, Name, EventTag,
+  // EventText, Neighborhood, Cycle.
+  try {
+    var ups = (ctx && ctx.persist && Array.isArray(ctx.persist.updates)) ? ctx.persist.updates : [];
+    for (var u = 0; u < ups.length; u++) {
+      var it = ups[u];
+      if (!it || it.kind !== 'append' || it.tab !== 'LifeHistory_Log' || !Array.isArray(it.values)) continue;
+      for (var v = 0; v < it.values.length; v++) {
+        var row = it.values[v];
+        if (!row || String(row[6]) !== String(cycle) || !row[1]) continue;
+        out.push({ popId: String(row[1]), name: String(row[2] || ''), tag: String(row[3] || ''),
+          text: String(row[4] || ''), hood: String(row[5] || '') });
+      }
+    }
+  } catch (err2) {
+    try { if (typeof Logger !== 'undefined') Logger.log('contractSeedCycleEvents_ queue read failed: ' + err2); } catch (ignored2) {}
+  }
   return out;
 }
 
@@ -328,7 +358,10 @@ var CONTRACT_SEED_EVENT_HINTS = {
   'migration': /moving|leave|leaving|goodbye|arriv|relocat|farewell/i,
   'edition-coverage': /read|paper|article|news|tribune|coverage/i,
   'coverage-reaction': /read|paper|article|news|tribune|coverage/i, // engine.332
-  'city-event': /festival|market|night|concert|gallery|music|walk|series|fair|parade|celebrat/i
+  'city-event': /festival|market|night|concert|gallery|music|walk|series|fair|parade|celebrat/i,
+  // engine.395 Task 2 (grok §2, agy F1): the car's own line beside the person it hit — its EventTag carries
+  // `<dialTag>|chaos_cars|<vehicle>` (chaosCarsEngine.js writeCitizenEvent_)
+  'chaos-event': /\|chaos_cars\|/i
 };
 
 /** One citizen object per POPID: {popId, name, events:[{tag,text,hood}]} */
@@ -419,6 +452,7 @@ function contractSeedPickCitizens_(index, targetPops, hood, causeType, usedPop, 
 // suggestions ride the row; Mags still assigns). Domain -> signal map is the
 // hook engine's domain fallback, restricted to contract-seed domains.
 var CONTRACT_SEED_SIGNAL = {
+  'HEALTH': 'civic', 'TRANSIT': 'civic', 'NEIGHBORHOOD': 'community', 'LIVES': 'human_interest', // engine.395
   'CIVIC': 'civic',
   'ECONOMIC': 'business',
   'SAFETY': 'crime',
@@ -626,6 +660,8 @@ function buildContractSeeds_(ctx) {
     // engine.340 Task 3: an initiative reaching more than one hood carries a blank neighborhood
     // (applyInitiativeImplementationEffects.js); each initiative is its own seed, never merged citywide.
     if (r.causeType === 'initiative-implementation' && !String(r.neighborhood || '').trim()) key += '|' + (r.causeId || '');
+    // engine.395 Task 1: one chaos row per hood per desk (a blaze and an arrest on one block are two desks' leads)
+    if (r.causeType === 'chaos-event') key += '|' + (r.chaosDesk || 'safety');
     if (!clusters[key]) { clusters[key] = []; order.push(key); }
     clusters[key].push(r);
   }
@@ -742,7 +778,11 @@ function buildContractSeeds_(ctx) {
 
     var seedDomain = lead.causeType === 'coverage-reaction'
       ? contractSeedCoverageDomain_(lead.causeId)
+      : (lead.causeType === 'chaos-event' && CHAOS_DESK_DOMAIN[lead.chaosDesk]) ? CHAOS_DESK_DOMAIN[lead.chaosDesk] // engine.395
       : (CONTRACT_SEED_DOMAIN[lead.causeType] || 'GENERAL');
+    var isChaos = lead.causeType === 'chaos-event';
+    var chaosBad = false;
+    for (var cb = 0; isChaos && cb < group.length; cb++) if (group[cb].moodNegative) chaosBad = true;
     // S331 engine.80b/c: in-cycle hint cap — one name may take at most 25% of
     // this cycle's seeds (floor 2; denominator = seeds built so far, matching
     // checkBylineCadence's %-of-cycle metric). The 78c penalty cap (max -4)
@@ -768,11 +808,13 @@ function buildContractSeeds_(ctx) {
       seedId: contractSeedHash_(cycle + '|' + order[k] + '|' + lead.causeId),
       cycle: cycle,
       causeType: lead.causeType, // engine.332: not a deck column; compactContractSeeds_ reads it
+      moodNegative: chaosBad,    // engine.395: not a deck column; a bad chaos hit carries to mood as SAFETY
       desk: CONTRACT_SEED_DESK[seedDomain] || 'civic',
       domain: seedDomain,
       neighborhood: lead.neighborhood || 'Citywide',
       what: unitGroups.map(contractSeedUnitText_).join('; ') +
-            (group.length > 1 ? ' (' + group.length + ' related effects this cycle)' : ''),
+            (group.length > 1 ? ' (' + group.length + ' related effects this cycle)' : '') +
+            (isChaos && !targetPops.length ? ' · drawn' : ''), // engine.395 Task 2: the event named no one; the people are a draw (seedRecord.js says so)
       why: causeLines.join(' | '),
       citizens: picked.map(function (p) { return p.popId + ' ' + p.name; }).join('; '),
       citizenEvents: picked.map(function (p) {
@@ -805,6 +847,7 @@ function buildContractSeeds_(ctx) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    CHAOS_DESK_DOMAIN: CHAOS_DESK_DOMAIN, CONTRACT_SEED_DESK: CONTRACT_SEED_DESK, // engine.395
     buildContractSeeds_: buildContractSeeds_,
     contractSeedCycleEvents_: contractSeedCycleEvents_,
     contractSeedIsMajor_: contractSeedIsMajor_,

@@ -136,5 +136,16 @@ t('formatMarkdown prints the card under the person', /- A — undefined\n  - wor
   t('personAdder: to the cap', add('POP-95002', 'two') === true && add('POP-95004', 'four') === false && people.length === 2);
 }
 
+// engine.386 — businessTaxNote: this Cycle's BUSINESS-TAX revenue row, whatever dress the cells wear
+{
+  const row = (o) => [Object.assign({ Cycle: '120', Entry: 'REVENUE', Counterparty: 'BUSINESS-TAX', Amount: '95987296' }, o)];
+  t('tax note: a plain row', /business tax/.test(K.businessTaxNote(row({}), 120)));
+  t('tax note: a currency-formatted amount', /business tax/.test(K.businessTaxNote(row({ Amount: '$95,987,296' }), 120)));
+  t('tax note: padded, lower-case entry and counterparty', /business tax/.test(K.businessTaxNote(row({ Entry: ' revenue ', Counterparty: ' business-tax ' }), 120)));
+  t('tax note: a numeric cell', /business tax/.test(K.businessTaxNote(row({ Cycle: 120, Amount: 95987296 }), 120)));
+  t('tax note: none for another Cycle, a zero row, an outflow, another source, no rows', K.businessTaxNote(row({ Cycle: '119' }), 120) === '' && K.businessTaxNote(row({ Amount: '0' }), 120) === '' &&
+    K.businessTaxNote(row({ Entry: 'APPROPRIATION' }), 120) === '' && K.businessTaxNote(row({ Counterparty: 'PROPERTY-TAX' }), 120) === '' && K.businessTaxNote(null, 120) === '' && K.businessTaxNote(row({ Amount: '' }), 120) === '');
+}
+
 console.log(`beatSliceKit.test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

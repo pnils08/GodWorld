@@ -1,0 +1,69 @@
+{
+ "label": "post120",
+ "cycle": 120,
+ "engineErrors": {
+  "before": 10,
+  "after": 10,
+  "newRows": []
+ },
+ "runLog": {
+  "rowsThisCycle": 2,
+  "lines": [
+   "engine.369 config ready: seeded 4 row(s)",
+   "engine.390 config ready: seeded 3 row(s)"
+  ]
+ },
+ "runLogHead": [
+  "Cycle",
+  "StartedAt",
+  "State",
+  "Lifecycle",
+  "Part",
+  "Parts",
+  "RecordJSON"
+ ],
+ "layoffs": [],
+ "newRows": [],
+ "newAdultsNoEmployer": [],
+ "settledToAdult": [],
+ "statusTransitions": {
+  "Active->hospitalized": 1,
+  "Active->Retired": 1,
+  "injured->Active": 1
+ },
+ "hires": [],
+ "stillUnemployed": [],
+ "countsNow": {
+  "Unemployed": 0,
+  "Retired": 41,
+  "sinceMarked": 0,
+  "lastPayMarked": 0
+ },
+ "workLines": {
+  "unemployedAtFire": 0,
+  "unemployedStartedThisFire": 0,
+  "scanned": 0,
+  "hits": [],
+  "bond": []
+ },
+ "unemployedLogTags": {},
+ "logTags": {
+  "Unemployed": 0,
+  "Retired": 0,
+  "Benefit-Ended": 0,
+  "Career-Layoff": 0,
+  "Retirement": 1
+ },
+ "decks": {
+  "seedRows": 50,
+  "hookRows": 64,
+  "seed": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  },
+  "hook": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  }
+ }
+}

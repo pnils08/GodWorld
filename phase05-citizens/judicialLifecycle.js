@@ -493,6 +493,9 @@ function judicialSettleFine_(ctx, row, c, cycle, cols, cfg, statusBefore) {
     queueAppendIntent_(ctx, 'LifeHistory_Log', [ctx.now, c.POPID, '', 'Money', text, '', cycle]);
   }
   ctx.ledger.dirty = true;
+  // engine.391 (builder 2026-12-09, "Fine, court or casino loss"): a court fine is a fact a scandal can carry (agy F3:
+  // written as [Money], so it is recorded here, not matched from the line)
+  if (typeof noteScandalFact_ === 'function') noteScandalFact_(ctx.summary, c.POPID, 'setback', text);
   return { popId: c.POPID, caseId: c.CaseId, fine: fine, gravity: gravity, borrowed: paid.borrowed };
 }
 

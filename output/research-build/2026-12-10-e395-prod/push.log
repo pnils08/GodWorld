@@ -1,0 +1,10 @@
+PROD pull = stage 115
+8 files changed vs stage 115; staged tree = the bench manifest (arm b); manifest /root/GodWorld/output/research-build/2026-12-10-e395-prod/stage116.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @250 - stage 115: engine.394 Task 1 — question rows off the night, TV slate and game night (6 files at 50f6669c5)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-10-e395-prod/stage116.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @251
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @251 - stage 116: engine.395 — chaos reaches the right desk; chaos lines from the line library (8 files at eaa89d007)
+PUSHED_AT Thu Dec 10 10:41:38 CST 2026

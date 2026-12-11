@@ -1,0 +1,57 @@
+LEDGER titles whose field or price moves: 32
+  Public Safety | Government & Civic → Creative & Arts | POP-00057 99800 → 75700
+  Sea Level Monitoring Technician | Tech & Innovation → 2041-Specific | POP-00135 193300 → 138800; POP-00195 194800 → 140000; POP-00711 199300 → 143000
+  DEPUTY CHIEF OF COMMUNITY ENGAGEMENT | Faith & Community → Government & Civic | POP-00138 74700 → 97200
+  Biotech Lab Assistant | Tech & Innovation → Healthcare | POP-00168 187800 → 108000
+  Climate Modeling Scientist | Tech & Innovation → 2041-Specific | POP-00178 209600 → 150300; POP-00363 204000 → 146300
+  K-8 Teacher,Former Line cook | Food & Culture → Education | POP-00198 92100 → 102200
+  International Trade Consultant | Professional → Port & Labor | POP-00304 109400 → 109400; POP-00654 111500 → 111200; POP-00681 117200 → 114600
+  Real Estate Developer | Tech & Innovation → Professional | POP-00306 193400 → 111100; POP-00476 171700 → 94800
+  Autonomous Systems Engineer | Tech & Innovation → 2041-Specific | POP-00320 200200 → 143500; POP-00453 212700 → 152500; POP-00661 182000 → 130800
+  Upholstery Shop Owner | Construction & Baylight → Small Business | POP-00323 120000 → 82200; POP-00451 116700 → 78900
+  Vertical Farm Systems Engineer | Tech & Innovation → 2041-Specific | POP-00326 202000 → 145000
+  Affordable Childcare Advocate | Faith & Community → Small Business | POP-00328 65800 → 69000; POP-00457 73000 → 78700
+  Digital Twin Architect | Tech & Innovation → 2041-Specific | POP-00445 197800 → 141800; POP-00482 198800 → 142800
+  Climate Adaptation Engineer | Tech & Innovation → Transit & Infrastructure | POP-00531 184800 → 87300
+  Retired Estuary Power & Gas Engineer | Tech & Innovation → Transit & Infrastructure | POP-00594 null → null
+  Gene Therapy Counselor | Tech & Innovation → Healthcare | POP-00697 197000 → 111900
+  Algae Biofuel Technician | Tech & Innovation → 2041-Specific | POP-00702 199800 → 143400; POP-00707 194600 → 139600
+  Civic Data Engineer (Oakmesh Systems) | Government & Civic → Tech & Innovation | POP-00712 91700 → 188000
+  Community College Student | Faith & Community → Education | POP-00728 59200 → 78300
+  waterfront developer | Tech & Innovation → Port & Labor | POP-00737 174500 → 102600
+  Deputy Director, OEWD Community Investment | Faith & Community → Government & Civic | POP-00750 76700 → 100200
+  Owner, Sunrise Cafe | Small Business → Food & Culture | POP-00794 null → null
+  Drone Fleet Coordinator | Tech & Innovation → 2041-Specific | POP-00801 172300 → 124200
+  Job-Training Workshop Coordinator | Small Business → Faith & Community | POP-01048 54800 → 57200
+  Studio Assistant | null → Creative & Arts | POP-01070 43000 → 43000; POP-01073 42200 → 42200
+  Managing Partner, Anchor Build | Creative & Arts → Construction & Baylight | POP-01093 70700 → 117300
+  Owner, Claremont Table | Small Business → Food & Culture | POP-01134 74300 → 82600
+  Fire Engineer | Tech & Innovation → Government & Civic | POP-01155 156300 → 77700
+  Firefighter-Paramedic | Healthcare → Government & Civic | POP-01160 86000 → 72400
+  BART Track Maintenance Technician | Tech & Innovation → Transit & Infrastructure | POP-01215 193400 → 90400
+  City Clerk | Small Business → Government & Civic | POP-01253 58600 → 79300
+  Owner, OakHouse | Small Business → Food & Culture | POP-01260 73900 → 82000
+GENERIC occupations moved: 0 
+  SETTLE Construction Engineering Trainee (listed Construction & Baylight) Tech & Innovation → Construction & Baylight | 160400 → 96500
+  SETTLE Biotech Lab Assistant (listed Healthcare) Tech & Innovation → Healthcare | 160800 → 96300
+  SETTLE Hospital Orderly (listed Healthcare) null → Healthcare | null → 90800
+  SETTLE Smart Grid Trainee (listed Transit & Infrastructure) null → Transit & Infrastructure | null → 74100
+  SETTLE Station Attendant (listed Transit & Infrastructure) null → Transit & Infrastructure | null → 68300
+  SETTLE Teaching Assistant (listed Education) null → Education | null → 77600
+  SETTLE Records Clerk (listed Government & Civic) Small Business → Government & Civic | 46300 → 74300
+  SETTLE Parks Maintenance Aide (listed Government & Civic) null → Government & Civic | null → 72400
+  SETTLE Food Bank Helper (listed Faith & Community) null → Faith & Community | null → 55700
+  SETTLE Studio Assistant (listed Creative & Arts) null → Creative & Arts | null → 41300
+  SETTLE Mailroom Clerk (listed Professional) Small Business → Professional | 46800 → 79000
+  SETTLE Sales Associate (listed Small Business) null → Small Business | null → 45700
+SETTLE roles still off their listed field: none
+BUSINESS fields changed: 0
+FLOORS (hold none) A D3 {"checked":485,"raised":22,"held":0,"outOfSector":115} D4 {"checked":278,"raised":32,"held":0} | B D3 {"checked":485,"raised":24,"held":0,"outOfSector":56} D4 {"checked":278,"raised":34,"held":0}
+next-fire Income differs A vs B: 7
+  POP-00328 Affordable Childcare Advocate | A 65800 B 69000 (now 65800)
+  POP-00457 Affordable Childcare Advocate | A 73000 B 78700 (now 40551)
+  POP-00702 Algae Biofuel Technician | A 199800 B 143400 (now 98963)
+  POP-00711 Sea Level Monitoring Technician | A 199300 B 143000 (now 95887)
+  POP-00728 Community College Student | A 59200 B 78300 (now 59200)
+  POP-01253 City Clerk | A 64100 B 88000 (now 64100)
+  POP-01260 Owner, OakHouse | A 78000 B 107900 (now 78000)

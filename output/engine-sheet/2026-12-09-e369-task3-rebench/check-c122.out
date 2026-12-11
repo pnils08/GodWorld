@@ -1,0 +1,17 @@
+== C122 readback (post121 -> post122)
+WC retireeCatchUpCycle 121 number | retireeKeepsJob "POP-00128,POP-00129,POP-00755" | cycleCount 122
+Engine_Errors 12 -> 12 | new 0 | naming engine.369/generational/catch-up 0
+Engine_Run_Log C122 rows 2 | catch-up log line absent | "engine.369 config ready" seen engine.369 config ready: seeded 0 row(s)
+LifeHistory_Log C122 rows 3464 | EventTag Retired 0 | EventTag Retirement 1
+Retired before fire 40 | Retired after 41
+  NEWLY RETIRED this fire (not in pass): POP-00496 Rosa Simon | was Active | tags ["Neighborhood-Warmth-Up-M|source:communityLife|auth:es-1124|dial:warmth:up:M|act:meal|shared:both|firstFriday|sportsSeason:early-season|venue:local|place:BIZ-00163|with:friend|bond:called|when:evening|contactPopId:POP-00254|neighborhood:Laurel","Daily-Composure-Up-S|source:economy|econ:comfortable|act:meal|firstFriday|sportsSeason:early-season|occupation:Retired Auto Body Shop Owner|ageGroup:senior|neighborhood:Laurel|tier:3|qol:low|when:morning","Retirement"]
+pass rows with any watched cell changed 40 | of which DialState only 40 
+kept POP-00128 employer "BIZ-00104" -> "BIZ-00104" | title "Retired former As / Bubic Burgers" -> "Retired former As / Bubic Burgers" | former ""
+kept POP-00129 employer "BIZ-00103" -> "BIZ-00103" | title "Retired former As, Youth Baseball Coach" -> "Retired former As, Youth Baseball Coach" | former ""
+kept POP-00755 employer "BIZ-00088" -> "BIZ-00088" | title "Bishop, Cathedral of the Living Word" -> "Bishop, Cathedral of the Living Word" | former ""
+non-Retired rows with FormerEmployerBizId or Retired-title moved 0
+rows with a Retired line: 0 | DialState changed on 0
+Dial_Moves rows whose Why names (Retired) 0 | Why naming (Retirement) POP-00496
+Dial_Moves header ["Cycle","POPID","Name","Dial","From","To","Change","BandFrom","BandTo","Felt","Why"] | rows 2871 | rows with a cell exactly "Retired" 0
+Story_Seed_Deck C122 rows 53 | containing "some time back" 0 | containing "Retired from" 0
+Story_Hook_Deck C122 rows 41 | containing "some time back" 0 | containing "Retired from" 0

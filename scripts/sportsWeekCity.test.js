@@ -453,8 +453,12 @@ console.log('7. engine.281 (a2) — sportsRung_ and the ladder sites');
       getCoreSimNeighborhoods_: () => ['Temescal', 'Downtown'], hoodNamesWithScene_: () => [], normHood_: h => h,
       culturalStatusByPop_: () => ({}), recordRipple_: () => {}, registerCulturalEntity_: () => {} });
     load(sb, 'phase07-evening-media/buildEveningFamous.js');
+    // engine.391: the config readers, then the stub pick again (utilityFunctions.js defines the real pickRandomSet_)
+    load(sb, 'utilities/utilityFunctions.js');
+    sb.pickRandomSet_ = (uniq) => { picked = uniq; throw new Error('STOP-AT-PICK'); };
     const headers = ['POPID', 'First', 'Last', 'Tier', 'ClockMode', 'Status', 'OriginGame', 'Neighborhood', 'TraitProfile', 'RoleType'];
-    const ctx = { summary: { cycleId: 112, sportsSeason: 'championship' }, config: {}, ledger: { headers, rows } };
+    const ctx = { summary: { cycleId: 112, sportsSeason: 'championship' },
+      config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, ledger: { headers, rows } };
     try { sb.buildEveningFamous_(ctx); } catch (e) { if (!/STOP-AT-PICK/.test(e.message)) throw e; }
     return picked || [];
   };
@@ -501,8 +505,11 @@ console.log('engine.297 — synthetic, non-canon Cultural_Ledger buckets');
   sb.decayCulturalFame_ = () => {};
   sb.culturalStatusByPop_ = () => ({});
   sb.registerCulturalEntity_ = (ctx, n) => registered.push(n);
+  load(sb, 'phase07-evening-media/buildEveningFood.js');   // engine.387: the sighting venue reads the evening index (buildEveningFoodIndex_ / eveningMovedIds_)
   load(sb, 'phase07-evening-media/buildEveningFamous.js');
-  const make = data => ({ rng: () => 0.5, config: {}, summary: { cycleId: 112, season: 'Summer',
+  // engine.391: the config readers (utilityFunctions.js), then the stub pick again; the night keys at neutral
+  { const stubPick = sb.pickRandomSet_; load(sb, 'utilities/utilityFunctions.js'); sb.pickRandomSet_ = stubPick; }
+  const make = data => ({ rng: () => 0.5, config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, summary: { cycleId: 112, season: 'Summer',
     sportsCity: { band: 'top' }, sportsSeason: 'championship', isCreationDay: true, isFirstFriday: true,
     holiday: 'Thanksgiving', worldEvents: ['synthetic'], economicMood: 70,
     cityDynamics: { sentiment: 0.5, culturalActivity: 1.5, communityEngagement: 1.5 } },
@@ -568,15 +575,21 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   const row = (id, name, role, cat, pop, fame) => ['C100', id, name, role, cat, cat === 'dynasty' ? 'Community' : 'Arts', 'Active', pop,
     100, 100, 3, fame, 'stable', '', 1, 'Local', '', '', '', ''];
   let ids = 0;
-  const logs = [], helperCalls = [];
+  const logs = [], helperCalls = [], helperFinals = [];
   const rsb = vm.createContext({ Logger: { log: m => logs.push(String(m)) }, Math, String, Number, Array, Object, JSON, Date,
     safeRand_: () => () => 0.5, getCoreSimNeighborhoods_: () => ['Downtown'], sportsRung_: () => '', hoodNamesWithScene_: () => [],
     shortId_: () => 'syn' + (++ids), inWorldStamp_: () => 'C113' });
   ['utilities/writeIntents.js', 'phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js',
     'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js'].forEach(f => load(rsb, f));
-  for (const fn of ['updateMediaSpread_', 'updateTrendTrajectory_', 'updateCityTier_']) {
-    const real = rsb[fn];
-    rsb[fn] = function (sheet, r) { helperCalls.push(fn + '@' + r); return real.apply(null, arguments); };
+  // engine.391 D4: trend / spread / tier are computed once per sighted row at the flush (culturalFameDerived_),
+  // from the final score, and queued as intents — no direct helper write inside the registrar any more
+  {
+    const real = rsb.culturalFameDerived_;
+    rsb.culturalFameDerived_ = function (ctx, acc, rowNum, e, fin) {
+      helperCalls.push('derived@' + rowNum);
+      helperFinals.push(rowNum + ':' + fin + ':' + (e.help ? e.help.accum.mediaCount : 'unsighted'));   // agy diff F3: the final score and the Cycle's count (engine.392: a moved row may be unsighted)
+      return real.apply(null, arguments);
+    };
   }
   const LEDGER = [['POP-99101', 'Synthia', 'Arden'], ['POP-99102', 'Synthor', 'Bell']];
   // a fresh Cycle per run: mutable fake tab (the helpers write it direct), fresh ctx (resolver cache, registry, intents)
@@ -590,7 +603,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   const run = (rows, calls, ledger, extra) => {
     const { v, sheet } = mkSheet(rows);
     rsb.ensureCulturalLedger_ = () => sheet;
-    logs.length = 0; helperCalls.length = 0;
+    logs.length = 0; helperCalls.length = 0; helperFinals.length = 0;
     const ctx = { summary: Object.assign({ cycleId: 113, economicMood: 50 }, extra || {}), config: {}, ss: { getSheetByName: () => sheet },
       ledger: { headers: ['POPID', 'First', 'Last'], rows: ledger || LEDGER } };
     const returned = [];
@@ -599,7 +612,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     rsb.flushCulturalFame_(ctx);   // engine.312: Phase7-FameFlush writes the one FameScore per row
     const ups = ctx.persist.updates;
     return { ctx, v, returned, noFameBeforeFlush, ups, cells: ups.filter(u => u.kind === 'cell'), appends: ups.filter(u => u.kind === 'append'),
-      keys: Object.keys(ctx.summary.culturalRegistry), helpers: helperCalls.slice(), logs: logs.slice() };
+      keys: Object.keys(ctx.summary.culturalRegistry), helpers: helperCalls.slice(), finals: helperFinals.slice(), logs: logs.slice() };
   };
   const onCol = (res, col) => res.cells.filter(u => u.address.col === C(col));
   const rowsHit = res => [...new Set(res.cells.map(u => u.address.row))].join();
@@ -610,8 +623,8 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   check('engine.313: CUL-ID, Name and UniverseLinks are never written; the row keeps its own FameCategory / CulturalDomain',
     !a.cells.some(u => [C('CUL-ID'), C('Name'), C('UniverseLinks'), C('FameCategory'), C('CulturalDomain')].includes(u.address.col)) &&
     a.v[1][C('Name') - 1] === 'Muralist Synthia Arden' && a.v[1][C('FameCategory') - 1] === 'artist');
-  check('engine.313: each direct helper runs once, on that row; the resolution is logged',
-    a.helpers.join() === 'updateMediaSpread_@2,updateTrendTrajectory_@2,updateCityTier_@2' && a.logs.some(l => /engine\.313/.test(l) && /CUL-SYN001/.test(l)),
+  check('engine.313: the derived cells are computed once, on that row, at the flush (engine.391 D4); the resolution is logged',
+    a.helpers.join() === 'derived@2' && a.logs.some(l => /engine\.313/.test(l) && /CUL-SYN001/.test(l)),
     a.helpers.join() + ' | ' + a.logs.join(' / '));
 
   for (const order of [[['Synthia Arden', 'artist'], ['Muralist Synthia Arden', 'artist']], [['Muralist Synthia Arden', 'artist'], ['Synthia Arden', 'artist']]]) {
@@ -621,8 +634,8 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
       b.keys.join() === 'row:2' && b.appends.length === 0 && mc.length === 1 && mc[0].values[0][0] === 5 && fsI.length === 1 &&
       fsI[0].values[0][0] === 47 && b.noFameBeforeFlush && onCol(b, 'LastSeenCycle').length === 1 && b.returned.every(x => x === 'CUL-SYN002') && rowsHit(b) === '2',
       JSON.stringify({ keys: b.keys, ap: b.appends.length, mc: mc.map(u => u.values[0][0]), fame: fsI.map(u => u.values[0][0]), rows: rowsHit(b) }));
-    check('engine.313: … and the helpers run once on that row (' + order[0][0] + ' first)',
-      b.helpers.join() === 'updateMediaSpread_@2,updateTrendTrajectory_@2,updateCityTier_@2', b.helpers.join());
+    check('engine.313: … and the derived cells are computed once on that row (' + order[0][0] + ' first)',
+      b.helpers.join() === 'derived@2' && b.finals.join() === '2:47:5', b.helpers.join() + ' ' + b.finals.join());
   }
 
   // F1 — the selected row is the write target; no rescan by label
@@ -633,7 +646,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     c1.returned.join() === 'CUL-SYN010,CUL-SYN011' && c1.keys.sort().join() === 'row:2,row:3' &&
     onCol(c1, 'MediaCount').map(u => u.address.row + ':' + u.values[0][0]).join() === '2:4,3:4' && c1.appends.length === 0 &&
     onCol(c1, 'FameScore').map(u => u.address.row + ':' + u.values[0][0]).join() === '2:6,3:41' &&
-    c1.helpers.join() === 'updateMediaSpread_@2,updateTrendTrajectory_@2,updateCityTier_@2,updateMediaSpread_@3,updateTrendTrajectory_@3,updateCityTier_@3',
+    c1.helpers.join() === 'derived@2,derived@3',
     JSON.stringify({ r: c1.returned, keys: c1.keys, mc: onCol(c1, 'MediaCount').map(u => u.address.row + ':' + u.values[0][0]),
       fs: onCol(c1, 'FameScore').map(u => u.address.row + ':' + u.values[0][0]), h: c1.helpers }));
   const c2 = run([row('CUL-SYN020', 'Photographer Synthia Arden', 'Photographer', 'artist', 'POP-99101', 10),
@@ -697,10 +710,13 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
       sportsRung_: () => '', recordRipple_: () => {}, shortId_: () => 'syn' + (++ids), inWorldStamp_: () => 'C113',
       pickRandomSet_: (pool, n) => { picked = pool.filter(p => p.name === 'Synthia Arden'); return picked.slice(0, 1); } });
     ['utilities/writeIntents.js', 'phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js',
-      'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js', 'phase07-evening-media/buildEveningFamous.js'].forEach(f => load(bsb, f));
+      'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js',
+      'phase07-evening-media/buildEveningFood.js',   // engine.387: the sighting venue reads the evening index
+      'phase07-evening-media/buildEveningFamous.js'].forEach(f => load(bsb, f));
+    { const stubPick = bsb.pickRandomSet_; load(bsb, 'utilities/utilityFunctions.js'); bsb.pickRandomSet_ = stubPick; }   // engine.391 config readers
     bsb.decayCulturalFame_ = () => {};
     bsb.ensureCulturalLedger_ = () => sheet;
-    const ctx = { rng: () => 0.5, config: {}, summary: { cycleId: 113, economicMood: 50, isFirstFriday: true },
+    const ctx = { rng: () => 0.5, config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, summary: { cycleId: 113, economicMood: 50, isFirstFriday: true },
       ss: { getSheetByName: n => n === 'Cultural_Ledger' ? sheet : null },
       ledger: { headers: ['POPID', 'First', 'Last', 'Tier', 'ClockMode', 'Status', 'OriginGame', 'Neighborhood', 'TraitProfile', 'RoleType'],
         rows: [['POP-99101', 'Synthia', 'Arden', 3, 'ENGINE', 'Active', '', 'Downtown', '', '']] } };
@@ -846,6 +862,28 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   const processedMarks = w.ctx.persist.updates.filter(u => u.kind === 'cell' && u.tab === 'Citizen_Media_Usage');
   check('engine.312: every pending usage row still gets its Processed mark (UsageCount path unchanged)', processedMarks.length === 10, String(processedMarks.length));
   check('engine.312: the flush reports its counts on the summary', flushed.touched === 4 && flushed.written === 4 && flushed.pending === 3 && w.ctx.summary.culturalFameFlush === flushed, JSON.stringify(flushed));
+  // engine.392 (G-EC58): the two rows that moved with no sighting get trend / tier from the final score; spread and FirstRefSource never
+  const derivedCols = [C('TrendTrajectory'), C('MediaSpread'), C('CityTier'), C('FirstRefSource')];
+  const dOf = (ctx, row) => updatesOf(ctx).filter(u => u.kind === 'cell' && u.tab === 'Cultural_Ledger' && u.address.row === row && derivedCols.includes(u.address.col))
+    .map(u => CH[u.address.col - 1] + '=' + u.values[0][0]).join();
+  check('engine.392: unsighted moves refresh — r4 floor 20 -> 25 TrendTrajectory rising (tier stays Local, no cell); r5 1 -> 0 cooling; no MediaSpread / FirstRefSource; derivedUnsighted 2',
+    dOf(w.ctx, 4) === 'TrendTrajectory=rising' && dOf(w.ctx, 5) === 'TrendTrajectory=cooling' && flushed.derivedUnsighted === 2,
+    JSON.stringify({ r4: dOf(w.ctx, 4), r5: dOf(w.ctx, 5), f: flushed }));
+  {
+    // net zero, clamp at 100, clamp at 0, floor already met: touched but not moved -> no write on the derived columns, no FameScore
+    const z = world();
+    z.cul.v[2][C('FameScore') - 1] = 100;   // r3 at the cap
+    z.cul.v[3][C('FameScore') - 1] = 30;    // r4 above the floor
+    z.cul.v[4][C('FameScore') - 1] = 0;     // r5 at 0
+    fsb.culturalFameAddPaper_(z.ctx, 'POP-99101', 1); fsb.culturalFameAddScandal_(z.ctx, 'POP-99101', -1);   // r2 net zero
+    fsb.culturalFameAddPaper_(z.ctx, 'POP-99102', 5);                                                      // r3 105 -> 100 = base
+    fsb.culturalFameMarkFloor_(z.ctx, 'POP-99104');                                                        // r4 30, floor met
+    fsb.culturalFameAddScandal_(z.ctx, 'POP-99105', -2);                                                   // r5 0 - 2 -> 0 = base
+    const zf = fsb.flushCulturalFame_(z.ctx);
+    check('engine.392: touched but unmoved (net zero, clamp 100, clamp 0, floor met) -> no FameScore and no trend / spread / tier / FirstRefSource cell',
+      zf.touched === 4 && fameCells(z.ctx).length === 0 && [2, 3, 4, 5].every(r => dOf(z.ctx, r) === '') && !zf.derived && !zf.derivedUnsighted,
+      JSON.stringify({ zf, cells: [2, 3, 4, 5].map(r => dOf(z.ctx, r)) }));
+  }
   check('engine.312: the Source header self-armed nothing new (already present); MediaCount on r2 is 3 + 2 sightings',
     w.use.v[0].filter(h => h === 'Source').length === 1 &&
     w.ctx.persist.updates.some(u => u.kind === 'cell' && u.address.row === 2 && u.address.col === C('MediaCount') && u.values[0][0] === 5));
@@ -858,8 +896,9 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   check('engine.312 (R2.1 d): a Famous-phase throw → the flush still writes the paper (r2 40 +3 −1 = 42, r3 → 100, r5 → 0)',
     byRow(f.ctx) === '2:42,3:100,5:0', byRow(f.ctx));
   const src2 = fs.readFileSync(path.join(ROOT, 'phase01-config/godWorldEngine2.js'), 'utf8');
-  const order = src2.match(/safePhaseCall_\(ctx, 'Phase7-Famous'[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-FameFlush', function\(\) \{ flushCulturalFame_\(ctx\); \}\);/g) || [];
-  check('engine.312 (R2.1 d): Phase7-FameFlush is its own phase right after Phase7-Famous at both entry points', order.length === 2, String(order.length));
+  // engine.391 D3: Phase7-Scandal sits between them (its fame hit lands in the same flush); nothing else may
+  const order = src2.match(/safePhaseCall_\(ctx, 'Phase7-Famous'[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-Scandal', function\(\) \{ rollCitizenScandals_\(ctx\); \}\);\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-FameFlush', function\(\) \{ flushCulturalFame_\(ctx\); \}\);/g) || [];
+  check('engine.312 (R2.1 d) + engine.391: Phase7-FameFlush is its own phase right after Phase7-Famous and Phase7-Scandal at both entry points', order.length === 2, String(order.length));
 
   // ── caller orders on one existing row: roster then sighting, sighting then roster → +1 and one set of sighting marks either way ──
   for (const seq of [['roster', 'sighting'], ['sighting', 'roster']]) {
@@ -878,7 +917,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     fsb.flushCulturalFame_(o.ctx);
     check('engine.312: a roster call alone on an existing row → no FameScore change, no LastSeenCycle, no MediaCount, no helper writes',
       fameCells(o.ctx).length === 0 && !updatesOf(o.ctx).some(u => u.kind === 'cell' && [C('LastSeenCycle'), C('MediaCount')].includes(u.address.col)) &&
-      o.cul.v[2][C('TrendTrajectory') - 1] === 'stable');
+      !updatesOf(o.ctx).some(u => u.kind === 'cell' && [C('TrendTrajectory'), C('MediaSpread'), C('CityTier'), C('FirstRefSource')].includes(u.address.col)));   // engine.392: intents, not the fake sheet
   }
 
   // ── codex diff gate 1 folds ──
@@ -939,7 +978,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     try { fsb.flushCulturalFame_(r2.ctx); } catch (e) { msg = e.message; }
     fsb.queueCellIntent_ = realQ;
     check('engine.312 (gate 1 §2): one row\'s intent fails → the flush still writes the others, then throws naming the row and the score it was owed',
-      /row 3 owed 100 \(was 99\)/.test(msg) && byRow(r2.ctx) === '2:43,5:0', msg + ' | ' + byRow(r2.ctx));
+      /row 3 owed 100 \(was 99\)/.test(msg) && /row 3 derived cells/.test(msg) && byRow(r2.ctx) === '2:43,5:0', msg + ' | ' + byRow(r2.ctx));   // engine.392: r3 99 -> 100 is a move, so its derived cells are owed too
     const r3 = world();
     r3.cul.v[0][C('FameScore') - 1] = 'Fame';
     let msg3 = '';
@@ -974,6 +1013,13 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
       m.cul.v[1][C('FameScore') - 1] === 43 && m.cul.v[3][C('FameScore') - 1] === 25 && added.length === 2 &&
       added.every(r => r[C('FameScore') - 1] === 25) && fameCells(m.ctx).length === 0,
       JSON.stringify({ r2: m.cul.v[1][C('FameScore') - 1], r4: m.cul.v[3][C('FameScore') - 1], added: added.map(r => [r[2], r[11]]) }));
+    const cell = (r, n) => m.cul.v[r - 1][C(n) - 1];
+    check('engine.392: manual run refreshes moved rows direct — r2 43 rising / Regional, r3 100 stable / Regional, r4 25 rising / Local, r5 0 cooling / Local; spread held; no derived intents',
+      cell(2, 'TrendTrajectory') === 'rising' && cell(2, 'CityTier') === 'Regional' && cell(3, 'TrendTrajectory') === 'stable' && cell(3, 'CityTier') === 'Regional' &&
+      cell(4, 'TrendTrajectory') === 'rising' && cell(4, 'CityTier') === 'Local' && cell(5, 'TrendTrajectory') === 'cooling' && cell(5, 'CityTier') === 'Local' &&
+      [2, 3, 4, 5].every(r => cell(r, 'MediaSpread') === 1) &&
+      !updatesOf(m.ctx).some(u => u.kind === 'cell' && [C('TrendTrajectory'), C('MediaSpread'), C('CityTier')].includes(u.address.col)),
+      JSON.stringify([2, 3, 4, 5].map(r => [cell(r, 'FameScore'), cell(r, 'TrendTrajectory'), cell(r, 'CityTier'), cell(r, 'MediaSpread')])));
   }
 
   // ── the one record rule ──

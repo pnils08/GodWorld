@@ -1,0 +1,60 @@
+{
+ "totalOpeningsPerCycle": 39.84,
+ "waiting": 57,
+ "fields": [
+  {
+   "field": "Construction & Baylight",
+   "waiting": 11,
+   "openingsPerCycle": 0.74,
+   "cyclesToHireAll": 14.8
+  },
+  {
+   "field": "Education",
+   "waiting": 4,
+   "openingsPerCycle": 6.82,
+   "cyclesToHireAll": 0.6
+  },
+  {
+   "field": "Food & Culture",
+   "waiting": 16,
+   "openingsPerCycle": 0.7,
+   "cyclesToHireAll": 23
+  },
+  {
+   "field": "Government & Civic",
+   "waiting": 4,
+   "openingsPerCycle": 6.98,
+   "cyclesToHireAll": 0.6
+  },
+  {
+   "field": "Healthcare",
+   "waiting": 2,
+   "openingsPerCycle": 6.44,
+   "cyclesToHireAll": 0.3
+  },
+  {
+   "field": "Port & Labor",
+   "waiting": 2,
+   "openingsPerCycle": 1.25,
+   "cyclesToHireAll": 1.6
+  },
+  {
+   "field": "Small Business",
+   "waiting": 1,
+   "openingsPerCycle": 1.13,
+   "cyclesToHireAll": 0.9
+  },
+  {
+   "field": "Tech & Innovation",
+   "waiting": 4,
+   "openingsPerCycle": 2,
+   "cyclesToHireAll": 2
+  },
+  {
+   "field": "Transit & Infrastructure",
+   "waiting": 13,
+   "openingsPerCycle": 11.39,
+   "cyclesToHireAll": 1.1
+  }
+ ]
+}

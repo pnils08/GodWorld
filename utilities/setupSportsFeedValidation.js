@@ -206,6 +206,24 @@ var EVENT_TRIGGER_ENGINE_ONLY = ['hot-streak', 'cold-streak'];
 // owed wake carries it; his answer, not the question, is what the city sees.
 var EVENT_TRIGGER_CITIZEN_ONLY = ['question'];
 
+// engine.394: a feed entry carrying a citizen-only word is the builder's private word to the
+// citizen(s) it names. Only applyGameNightMoments_ (the question line) and feedMoments_ (which
+// already drops it) read it; the night, the TV slate and the game-night pickers skip it, so its
+// StoryAngle, Notes, names, Streak and PlayerMood never reach a city record.
+function isCitizenOnlyFeedEntry_(e) {
+  var w = String((e && e.eventTrigger) || '').trim().toLowerCase();
+  return !!w && EVENT_TRIGGER_CITIZEN_ONLY.indexOf(w) !== -1;
+}
+
+// engine.394: the feed entries the city may hear, in feed order. Every reader that turns a row's words,
+// names, Streak or PlayerMood into the night or game night calls this through a typeof guard (Apps Script
+// shares one global scope; a Node suite that does not load this file sees the list unchanged).
+function publicSportsFeedEntries_(entries) {
+  var out = [];
+  for (var i = 0; i < (entries || []).length; i++) if (entries[i] && !isCitizenOnlyFeedEntry_(entries[i])) out.push(entries[i]);
+  return out;
+}
+
 // P–T: exactly the words applySportsSeason.js parses (parseFanSentiment_,
 // parseFranchiseStability_, parseEconomicFootprint_,
 // parseCommunityInvestment_, parseMediaProfile_). Pinned by the same test.
@@ -551,6 +569,8 @@ if (typeof module !== 'undefined' && module.exports) {
     EVENT_TRIGGER_ALIASES: EVENT_TRIGGER_ALIASES,
     EVENT_TRIGGER_ENGINE_ONLY: EVENT_TRIGGER_ENGINE_ONLY,
     EVENT_TRIGGER_CITIZEN_ONLY: EVENT_TRIGGER_CITIZEN_ONLY,
+    isCitizenOnlyFeedEntry_: isCitizenOnlyFeedEntry_,
+    publicSportsFeedEntries_: publicSportsFeedEntries_,
     FAN_SENTIMENT_VALUES: FAN_SENTIMENT_VALUES,
     FRANCHISE_STABILITY_VALUES: FRANCHISE_STABILITY_VALUES,
     ECONOMIC_FOOTPRINT_VALUES: ECONOMIC_FOOTPRINT_VALUES,

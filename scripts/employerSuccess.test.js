@@ -37,6 +37,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 for (const rel of [
+  ['utilities', 'workLines.js'], // engine.380 Task 4
   ['phase05-citizens', 'educationCareerEngine.js'],
   ['phase05-citizens', 'runCareerEngine.js'],
 ]) { const p = path.join(__dirname, '..', ...rel); vm.runInContext(fs.readFileSync(p, 'utf8'), sandbox, { filename: p }); }
@@ -364,6 +365,7 @@ const DIE_WAKE = {};
     'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/maneuverEngine.js',
     'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js', // engine.254 Task 6b: the custody dismissal pass
     'phase05-citizens/runCivicRoleEngine.js', // engine.286 Task 2: the promotion die's shared roll
+    'utilities/workLines.js', // engine.380 Task 4
     'phase05-citizens/runCareerEngine.js'
   ]) {
     const filename = path.join(__dirname, '..', rel);

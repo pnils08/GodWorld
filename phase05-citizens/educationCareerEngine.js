@@ -604,8 +604,15 @@ function detectCareerMobility_(ctx, cycle, rng) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue; // Skip undefined or invalid rows
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
     if (status === 'deceased') continue;
+    // engine.369 Cut 1: a Retired citizen has no career to stall. Before it they were stamped 'stagnant' every Cycle and,
+    // holding a BIZ- key, rolled the stagnation hook ("has not advanced in N years") against the job they had left.
+    // Their CareerMobility cell keeps the value it holds. The hook roll they no longer draw shifts this pass's stream.
+    // Cut 2: so does a retiree in hospital or custody (stage retired AND Status not Active — an Active row with a
+    // stale 'retired' stage is still read).
+    if (status === 'retired') continue;
+    if (status !== 'active' && iCareerStage >= 0 && String(row[iCareerStage] || '').trim().toLowerCase() === 'retired') continue;
 
     var lastPromotion = iLastPromotion >= 0 ? (Number(row[iLastPromotion]) || 0) : 0;
     var careerStage = iCareerStage >= 0 ? (row[iCareerStage] || 'mid-career') : 'mid-career';
@@ -741,7 +748,8 @@ var ADULT_START_BANDS = {
     incomeMin: 38000, incomeMax: 52000,
     roles: ['Apprentice Electrician', 'Nurse Aide', 'Office Assistant',
             'Bank Teller', 'Solar Installer', 'Carpenter Apprentice'],
-    line: 'stepped into adult life steady, first paycheck in hand'
+    line: 'stepped into adult life steady, first paycheck in hand',
+    lineSeeking: 'stepped into adult life steady' // engine.380 R6: no paycheck before a job
   },
   rough: {
     edu: 'hs-diploma',
@@ -799,16 +807,17 @@ function buildSettleBizPool_(ctx) {
     if (!bizSheet) return null;
     var bizData = bizSheet.getDataRange().getValues();
     if (bizData.length < 2) return null;
-    var bh = bizData[0], bId = -1, bSector = -1, bCount = -1;
+    var bh = bizData[0], bId = -1, bSector = -1, bCount = -1, bName = -1;
     for (var c = 0; c < bh.length; c++) {
       var h = String(bh[c]).trim();
+      if (h === 'Name') bName = c; // engine.380 R6: the [Adulthood] line names the business from this same read
       if (h === 'BIZ_ID') bId = c;
       if (h === 'Sector') bSector = c;
       if (h === 'Employee_Count') bCount = c;
     }
     if (bId < 0 || bSector < 0) return null;
     var pools = { tech: [], service: [], public: [], creative: [] };
-    var statedById = {};
+    var statedById = {}, nameById = {};
     // engine.144 loops 1+2: field counts per hood from the SAME read (no second
     // Business_Ledger fetch — quota). sectorCategory_ is runCareerEngine's;
     // absent (unit harness) the hood source is simply empty.
@@ -820,6 +829,7 @@ function buildSettleBizPool_(ctx) {
       var id = String(bizData[r][bId] || '').trim();
       if (!id) continue;
       pools[classifySettleSector_(bizData[r][bSector])].push(id);
+      if (bName >= 0 && String(bizData[r][bName] || '').trim()) nameById[id] = String(bizData[r][bName]).trim();
       var rawCount = bCount >= 0 ? bizData[r][bCount] : '';
       statedById[id] = (rawCount === '' || rawCount === null || rawCount === undefined || isNaN(Number(rawCount)))
         ? null : Number(rawCount);
@@ -833,7 +843,7 @@ function buildSettleBizPool_(ctx) {
         }
       }
     }
-    return { pools: pools, statedById: statedById, byHood: byHood, cityWide: cityWide, catById: catById };
+    return { pools: pools, statedById: statedById, byHood: byHood, cityWide: cityWide, catById: catById, nameById: nameById };
   } catch (e) {
     Logger.log('buildSettleBizPool_: Business_Ledger read failed (' + e.message + ') — settlement employer skipped');
     return null;
@@ -1360,8 +1370,12 @@ function settleAdulthood_(ctx, cycle, rng) {
       row[iTags2] = fieldPick.field || settleSkillTag_(row[iRole]);
     }
 
+    // engine.380 R6 ("Name employer; fix wording", builder 2026-12-09): the line names the business that took
+    // them on; seeking work, it never says "first paycheck in hand".
+    var settledName = (settledBiz && bizPool && bizPool.nameById && bizPool.nameById[settledBiz]) || ''; // agy F2: the pool's own read
     row[iLife] = (life ? life + '\n' : '') +
-      stamp + ' — [Adulthood] ' + b.line + ' — ' + row[iRole] + settleFieldClause_(fieldPick) +
+      stamp + ' — [Adulthood] ' + ((!settledBiz && b.lineSeeking) ? b.lineSeeking : b.line) + ' — ' + row[iRole] +
+      (settledName ? ' at ' + settledName : '') + settleFieldClause_(fieldPick) +
       (settledBiz ? '' : ' — seeking work (no tracked opening)');
 
     results.settled++;

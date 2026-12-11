@@ -268,6 +268,8 @@ function applyStorySeeds_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
   var season = S.season || "Spring";
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -707,7 +709,7 @@ function applyStorySeeds_(ctx) {
   // SPORTS SEASON SEEDS (v3.4: Generalized phases)
   // ═══════════════════════════════════════════════════════════════════════════
 
-  var sportsPhase = getSportsPhase_(sportsSeason);
+  var sportsPhase = getSportsPhase_(playedPhase);
   var sportsVenue = manualSportVenue || 'Jack London';
 
   if (sportsPhase === 'finals') {
@@ -1429,8 +1431,9 @@ function applyStorySeeds_(ctx) {
     if (!cityEvents[cei]) continue;
     seeds.push(makeSeed('[CITY EVENT] ' + cityEvents[cei], 'CULTURE', cityEventHood[cityEvents[cei]] || '', 2, 'city-event'));
   }
+  // engine.387: the stream is S.streamingTrend, whose producer writes '(none)' for no stream; '(none)' prints no seed.
   var streamingTrend = (S.eveningMedia && S.eveningMedia.streaming) || '';
-  if (streamingTrend) {
+  if (streamingTrend && streamingTrend !== '(none)') {
     seeds.push(makeSeed('[TREND] City is streaming: ' + streamingTrend, 'CULTURE', '', 2, 'culture-trend'));
   }
   // famous sightings: one seed per hood they were seen in; a sighting with no hood stays on the citywide line

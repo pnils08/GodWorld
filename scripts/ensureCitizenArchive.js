@@ -69,7 +69,7 @@ async function main() {
   if (!APPLY) { console.log('[ensureCitizenArchive] dry run — nothing written'); return; }
 
   const appends = plan.filter((p) => p.append).map((p) => p.append);
-  if (appends.length) await api.spreadsheets.values.append({ spreadsheetId: SHEET, range: 'World_Config!A:B', valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS', requestBody: { values: appends } });
+  if (appends.length) await api.spreadsheets.values.append({ spreadsheetId: SHEET, range: "'World_Config'!A:A" /* infrastructure.22 */, valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS', requestBody: { values: appends } });
   const tabPlan = plan.find((p) => p.tab);
   if (tabPlan) {
     await api.spreadsheets.batchUpdate({ spreadsheetId: SHEET, requestBody: { requests: [{ addSheet: { properties: { title: TAB, gridProperties: { rowCount: 200, columnCount: headers.length, frozenRowCount: 1 } } } }] } });

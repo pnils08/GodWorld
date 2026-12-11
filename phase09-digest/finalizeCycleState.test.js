@@ -234,5 +234,57 @@ function initRipple(overrides) {
   assert('finalizeCycleState_ carries S.approvalNeighborhoodEffects under its own key, stamped with the Cycle', snap && snap.cycle === 106 && snap.approvalNeighborhoodEffects && snap.approvalNeighborhoodEffects.Fruitvale.sentiment === 0.009);
 })();
 
+(function() {
+  console.log('7. engine.387 — the evening snapshot carries the night\'s clubs, the game week and the source tags');
+  // playedClubPhase_ is a global in Apps Script (utilities/sportsWeekRecord.js)
+  global.playedClubPhase_ = require('../utilities/sportsWeekRecord.js').playedClubPhase_;
+  function snap(over) {
+    var S = Object.assign({ cycleId: 120, nightlife: { vibe: 'game-night', spotDetails: [] }, eveningFood: {}, famousSightings: [] }, over || {});
+    var ctx = { summary: S };
+    fcs.snapshotEveningForCarryForward_(ctx);
+    return ctx.summary.eveningSnapshot;
+  }
+  var A = "A's";
+  var weeks = {}; weeks[A] = { g: 0, gamePhase: '' }; weeks.Oaks = { g: 1, gamePhase: 'post-season', gameDepth: 5 };
+  var s1 = snap({ sportsWeek: weeks });
+  assert('clubNight: the Oaks played (g > 0), post-season carried as playoffs; the A\'s did not',
+    s1.clubNight && s1.clubNight.Oaks.played === true && s1.clubNight.Oaks.phase === 'playoffs' && s1.clubNight[A].played === false && s1.clubNight[A].phase === '');
+  assert('nightClubPhase is playedClubPhase_ at Phase 9: playoffs', s1.nightClubPhase === 'playoffs');
+  var s2 = snap({ sportsWeek: (function() { var w = {}; w[A] = { g: 0, gamePhase: '' }; return w; })() });
+  assert('a week no club played: both played false, nightClubPhase \'\'', s2.clubNight[A].played === false && s2.clubNight.Oaks.played === false && s2.nightClubPhase === '');
+  var s3 = snap({ sportsAtmosphereEnabled: true, sportsSeason: 'championship', sportsWeek: {} });
+  assert('under the Maker override S.sportsWeek is {}: neither club played; nightClubPhase is the declared word',
+    s3.clubNight[A].played === false && s3.clubNight.Oaks.played === false && s3.nightClubPhase === 'championship');
+  var s4 = snap({ nightlife: { vibe: 'lively', spotDetails: [{ name: 'Harbor Tap', neighborhood: 'Jack London', bizId: 'BIZ-1', gameWeek: true }, { name: 'Uptown Lounge', neighborhood: 'Uptown', bizId: 'BIZ-2' }] },
+    eveningFood: { restaurantDetails: [{ name: 'Lake Table', neighborhood: 'Temescal', bizId: 'BIZ-3', gameWeek: true }] } });
+  assert('a place the game week moved carries gameWeek: true; one it did not carries no key',
+    s4.nightSpots[0].gameWeek === true && !('gameWeek' in s4.nightSpots[1]) && s4.restaurants[0].gameWeek === true);
+  var s5 = snap({ cityEventDetails: [
+    { name: 'Solstice Lantern Walk', neighborhood: 'Lake Merritt', tags: ['holiday:SummerSolstice', 'holidayPriority:minor', 'firstFriday', 'source:holiday', 'pool:SummerSolstice'] },
+    { name: 'Gallery Crawl', neighborhood: 'Uptown', tags: ['holiday:SummerSolstice', 'holidayPriority:minor', 'firstFriday', 'source:firstFriday', 'pool:FirstFriday'] },
+    { name: 'Plain', neighborhood: 'Downtown', tags: ['a', 'b'] }] });
+  assert('carried event tags: source:*, then pool:*, then the rest, first 3 — source:firstFriday survives the calendar tags',
+    JSON.stringify(s5.cityEvents[1].tags) === JSON.stringify(['source:firstFriday', 'pool:FirstFriday', 'holiday:SummerSolstice']) &&
+    JSON.stringify(s5.cityEvents[0].tags) === JSON.stringify(['source:holiday', 'pool:SummerSolstice', 'holiday:SummerSolstice']) &&
+    JSON.stringify(s5.cityEvents[2].tags) === JSON.stringify(['a', 'b']));
+  // engine.387 review fold (grok §7): the 9KB assert above is the cycle-state blob; this is the evening blob
+  // (PREV_EVENING_JSON, saveCarryForwardBlob_'s 9 KB prop). Every carried list at its cap, 40-character names, every
+  // place marked gameWeek, both clubs played, and eveningSports free text at 2,000 characters (the one uncapped
+  // string: 1,505 of the live C119 blob's 3,332).
+  var long = function(k) { return (k + ' ' + 'x'.repeat(40)).slice(0, 40); };
+  var places = function(k, n) { var o = []; for (var i = 0; i < n; i++) o.push({ name: long(k + i), neighborhood: 'West Oakland', bizId: 'BIZ-0000' + i, gameWeek: true }); return o; };
+  var full = {}; full[A] = { g: 3, gamePhase: 'championship', gameDepth: 6 }; full.Oaks = { g: 3, gamePhase: 'championship', gameDepth: 6 };
+  var s6 = snap({ sportsWeek: full, nightlife: { vibe: 'sports-fever', spotDetails: places('spot', 5) }, nightlifeVolume: 10, eveningSafety: 'festive-crowded',
+    eveningFood: { trend: long('trend'), restaurantDetails: places('rest', 5), fastDetails: places('fast', 3) }, streamingTrend: long('stream'), eveningSports: 'x'.repeat(2000),
+    eveningMedia: { tv: ['UNDOCKED', long('tv1'), long('tv2'), long('tv3')], movies: [long('m1'), long('m2'), long('m3')], sportsBroadcast: long('cast') },
+    famousSightings: [0, 1, 2, 3].map(function(i) { return { name: long('star' + i), neighborhood: 'West Oakland', venue: { name: long('venue' + i), bizId: 'BIZ-0001' + i, gameWeek: true } }; }),
+    cityEventDetails: [0, 1, 2, 3].map(function(i) { return { name: long('event' + i), neighborhood: 'West Oakland', tags: ['source:holiday', 'pool:SummerSolstice', 'holiday:SummerSolstice', 'firstFriday'] }; }),
+    crowdHotspots: ['West Oakland', 'Jack London', 'Downtown', 'Uptown', 'Lake Merritt', 'Temescal'],
+    crowdMap: { 'West Oakland': 9, 'Jack London': 8, Downtown: 7, Uptown: 6, 'Lake Merritt': 5 } });
+  var evLen = JSON.stringify(s6).length;
+  assert('the evening blob at every cap with the engine.387 fields is well under the 9KB prop (' + evLen + ' chars)',
+    evLen < 9000 && s6.clubNight.Oaks.played === true && s6.nightSpots.length === 3 && s6.nightSpots.every(function(p) { return p.gameWeek === true; }));
+})();
+
 console.log(failures === 0 ? '\nALL PASS' : '\n' + failures + ' FAILURE(S)');
 process.exit(failures === 0 ? 0 : 1);

@@ -1,0 +1,186 @@
+---
+title: Schools, Public and Private Plan
+created: 2026-12-10
+updated: 2026-12-10
+type: plan
+tags: [engine, education, civic, draft]
+sources:
+  - docs/research/2026-12-10-grok-school-system.md (grok map, checked at the line 2026-12-10; builder rulings there)
+  - docs/plans/2026-10-04-school-board.md (civic.43 — board seating held for this review)
+  - docs/canon/INSTITUTIONS.md §Education (:74-94)
+  - docs/research/2026-08-30-education-system.md; docs/archive/plans/2026-09-01-education-career-connection.md (engine.144)
+  - output/simulation_ledger_snapshot.jsonl + output/beats @C119 (offline reads 2026-12-10)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.396"
+  - "[[../research/2026-12-10-grok-school-system]] — the map and the checks"
+  - "[[2026-10-04-school-board]] — civic.43, seating stays a separate go"
+---
+
+# Schools, Public and Private Plan
+
+**Builder's words (2026-12-10, to grok):** "create a universal type system, oakland public and oakland private, k - masters, public will be free, private will cost per, private from k-masters would be school quality 10, not finishing k-8 would be school quality 1, this would play into the job quality."
+
+**Builder's rulings (2026-12-10):** the child's score — "Child gets own score" (the hood keeps its school table; each child carries their own path score). Public / private — "my idea is that the world has a public system and a private system, if some specific school names branch off so be it,  but for ease on the system its essestially those 2 paths, public is a city expense, private is a citizen expense, the city and citizen expense is a scale like home values in a hood. so a family would need more money to have kids in a affluent hood, but also the affluent hood scores the school quality higher, more likely to go to college, get better jobs,"
+
+**Builder (2026-12-10, on faith, same shape):** "similar to how schools is being set up, faith is 1 thing … its nice to have the element exist but dont want it to beceom over complex" — two paths, not a campus per child.
+
+**Builder (2026-10-07, civic.43, verbatim from the school-board plan):** "this reality of this build is the school system is half built, we track school data per hood but no schools in those hoods, so as I agree all teachers can work for a "Oakland School System", but the added work would likely to have to incorporate a school to align with the school grades simualtion ledger uses. this is another one that will need some deep review on data the media can connect and the engine can use to determine outcomes"
+
+**Goal:** every tracked child carries their own school score from one of two paths (public = the hood's index, private = a World_Config quality); a household pays for private out of its own money, scaled by its hood's home value; the city books public as an expense, scaled the same way; the score reaches college odds and the first job through the inputs that already read it; the schools seat can print who is on which path and what it cost.
+
+**Rows:** engine.396 · **Owner:** research-build
+
+## Ground truth (2026-12-10, at the line)
+
+| # | Fact | Evidence |
+|---|---|---|
+| G1 | The child's `SchoolQuality` cell is already per child; it is written as a copy of the hood's `SchoolQualityIndex` every Cycle for every minor with a HouseholdId (heritage Established+ adds 1, cap 10). The hood table is read off the sheet, not ctx. | educationCareerEngine.js:678-724 (read :690-697, household gate :715, heritage :718-719); called at :218 |
+| G2 | That stamp has no GAME-clock skip. Live: Coen Carr POP-01026 (GAME, 16, `SG / The Oaks`) holds SchoolQuality 6.85; he is also the one minor holding `associates`. The other two education steps skip sports rows. | educationCareerEngine.js:678-724 vs :345, :1204 (`isSportsLayerRow_` :404-408); runYouthEngine.js:715; snapshot |
+| G3 | 53 minors on the snapshot (51 ENGINE, 1 MEDIA, 1 GAME), all with a HouseholdId; 51 households with a non-GAME minor; ages 0–17; scores 6.16–9.28. | output/simulation_ledger_snapshot.jsonl, sim year 2042 (advanceSimulationCalendar.js:331-335) |
+| G4 | The score is read twice. (a) 18th birthday: household income ≥140k +2 / ≥60k +1; score ≥8 +2 / ≥6 +1; best parent `eduRank_` 0–2; heritage +1/+2; + U[0,1.5); ≥5 rich (`bachelors`), ≥2 solid (`some-college`), else rough (`hs-diploma`, 15% `hs-dropout`). (b) The one [Graduation] (22–28) reads the adult's frozen cell: from `hs-diploma`, ≥8 → `bachelors` else `associates` (trade field → `trade-cert`). Every threshold is hard-coded. | educationCareerEngine.js:1235, :1237, :1261-1262, :1265, `ADULT_START_BANDS` :738-761; generationalEventsEngine.js:533, :1016-1024, `AGE_RANGES.GRADUATION` :79 |
+| G5 | One graduation per life; the ladder steps `bachelors → masters`, never writes `doctorate`. A rich 18-year-old (`bachelors`) is the only route to `masters` by the ladder. | generationalEventsEngine.js:999-1005, `hasGraduated_` :1042, `checkGraduation_` :1052 |
+| G6 | The credential prices pay: ±0.05 of the band per `credentialRank_` step against the field's expected credential; also hire/promotion tie-breaks. School quality is not a pay input. | generationalWealthEngine.js:958-963, :1026; runCareerEngine.js:1995, :2064; processAdvancementIntake.js:974, :1047, :1209 |
+| G7 | Offline replay of the deterministic part of the birthday draw (snapshot + beats Household_Ledger, heritage left out — Heritage_Ledger not in the dump, heritage only adds): at today's hood scores 16 of 52 children can reach rich (4 base-2, 5 base-3, 7 base-4). Household income is today's, not the income at 18. At 10: 20 children in hoods under 8 with base 2 go from 0 to a 1-in-3 rich chance; 2 base-3 children go from 1-in-3 to certain; 16 base-1 children do not move. At 1: 7 base-4 children still reach rich (`bachelors` at 18) 1 time in 3; 16 base-1 children fall to rough 2 times in 3. | replay script, scratch; G4 formula |
+| G8 | No tuition anywhere; minors hold no money loop. The household money path is `cityChargeNetWorth_`: savings cover it, else NetWorth to 0 and DebtLevel +1. Property tax uses it once a year, split across the household's adults by net-worth share, minors skipped, a `[Home]` LifeHistory line each. | generationalWealthEngine.js:421; applyInitiativeImplementationEffects.js:1414-1428; generationalWealthEngine.js:1907-2003 (charge :1979) |
+| G9 | Hood home value on tax day = `homeMarketRent_(ctx, hood, 0)` × 12 × `HOME_PRICE_TO_RENT` (22), i.e. Neighborhood_Map MedianRent via `S.neighborhoodState`. C119 MedianRent: Lake Merritt 4644 … Rockridge 4056 … East Oakland 1558; median of 22 hoods 2414.5. | generationalWealthEngine.js:1831, :1863-1867, :1949; output/beats/Neighborhood_Map.jsonl |
+| G10 | City books: REVENUE from the weekly allocation, court, tickets, property and business tax; EXPENSE only from Phase 2 (`civicUpkeepDraw_` through the Phase-2 treasury closure — pays what it holds, never under 0). From later phases only `postTreasuryRevenue_` exists. Tracked counts scale to the city by `cityHoodMultipliers_` (population ÷ tracked residents per hood; hoods under `taxThinHoodFloor` 20 pooled). | applyInitiativeImplementationEffects.js:1169-1200, :1440-1455, :1464, `treasuryDraw_` :1540 |
+| G11 | The $5M weekly allocation stops for good once a PROPERTY-TAX row lands. `taxDayCyclePosition` seeds 16 = C120 (week 16 of year 3; the live World_Config cell not read); the tab holds no PROPERTY-TAX row at C119, so C120 is the first tax day. After it the treasury refills once a year. Balance C119: $144,643,315. | applyInitiativeImplementationEffects.js:331-336, :1323-1325; engine94SheetContract.js:83, :918; output/beats/City_Treasury.jsonl |
+| G12 | A passed civic.51 school motion already stands up an Education business with city upkeep $153,846 a Cycle. | engine94SheetContract.js:711, :721 |
+| G13 | Hood `Funding` (11000–15000, the seed bands) is the only lever on quality besides the causes; it moves only while an education initiative delivers. | updateNeighborhoodDemographics.js:706-757 (funding :750); backfillNeighborhoodEducation.js:53-57 |
+| G14 | Education businesses @C119: Oakland City Schools BIZ-00016 (City-wide, 5201), OCC District BIZ-00035 (1800), Laurel Campus BIZ-00284 (15), Hillside Preparatory BIZ-00226 (`Private School`, Rockridge, 15), Harrison Street Chinese School BIZ-00207, Early Shift Childcare BIZ-00261, MacArthur Tutoring BIZ-00279, Laurel Music School BIZ-00281. No engine code reads `Sector === 'Private School'`. Canon: no university in the city; UC Berkeley is an out-of-city credential mention only. | output/beats/Business_Ledger.jsonl; INSTITUTIONS.md:74-82 |
+| G15 | Household_Ledger has 16 columns; engine.259 appended three columns by an ensure function (direct own-tab write, Phase-5 class). | output/beats/Household_Ledger.jsonl keys; householdFormationEngine.js:1385-1399 |
+| G16 | Angela's slice reads `output/beats/Employment_Roster.jsonl`, which the dump builds from Simulation_Ledger.EmployerBizId — not the stale tab. The research's "stale tab" finding does not hold. | buildSchoolsSlice.js:27, :139; buildEconomicSlice.js:112-134; dumpBeatTabs.js:109-110, :246; lib/employmentRoster.js:1-30 |
+| G17 | Both engine entry points run `processEducationCareer_` after `processGenerationalWealth_` in Phase 5. | godWorldEngine2.js:773-774, :2504-2505 |
+| G18 | World_Config dials self-arm by seed table + ensure function, called at engine open; readers throw on a missing key (ADR-0015). | engine94SheetContract.js:247-266; godWorldEngine2.js:593, :604; applyInitiativeImplementationEffects.js:1350-1360 |
+| G19 | 39 tracked children aged 5–17 (non-GAME) live in 15 of 22 hoods; 7 hoods hold none. | snapshot |
+| G20 | Stage-from-age was built on purpose (engine.143: "a description of where they are, not a dice promotion"; "No new column"). | docs/archive/plans/2026-08-31-education-loop.md:25, :103, :160 |
+| G21 | Standing rules: no sweeping or constant fills on Simulation_Ledger, diffs only; a column that never moves is scenery. | brainSearch `rule` hits 2026-09-24 (sl-rules) |
+| G22 | Line drift vs the research: the second hire pricing call is runCareerEngine.js:2064 (research :2063), the intake call processAdvancementIntake.js:1209 (research :1208). | grep 2026-12-10 |
+
+## Design
+
+**The child's score (ruling "Child gets own score").** No new ledger column. `SchoolQuality` on the child stays the child's own cell; `Neighborhood_Demographics` keeps the hood table. Each Cycle the stamp (G1) writes the child's path number: public → the hood index (+ heritage, as today, moving with the hood); private → `privateSchoolQuality`. A GAME-clock row is skipped. The first restamp after deploy is the only backfill — no script, no hand edit.
+
+**The path marker.** One new Household_Ledger column `SchoolPath`, blank = public, `private` written only on the bill week for a household that chooses it (51 households hold a child today). Per household, not per child: the money decision is the family's. **Builder's go needed for the header** (G15 pattern; no backfill).
+
+**Choosing private (ruling "a family would need more money to have kids in a affluent hood").** On the bill week, per household with a child aged 5–17: bill = Σ children × `privateSchoolYearlyCost` × (hood MedianRent ÷ city median MedianRent) — the tax-day home value's ratio (G9; ×12×22 cancels). Private when bill ≤ `privateSchoolIncomeShare` × HouseholdIncome and the adults' combined NetWorth covers it; else public. Re-decided every bill week: a move or a money loss shows up there; a family that no longer carries it goes public the next year. A mid-year move moves a public child's score at once; a private child stays private until the next bill week (the year is paid). Money only — no extra roll on who "wants" private.
+
+**Private money.** Charged to the household's adults by net-worth share through `cityChargeNetWorth_`, minors skipped, as tax day does (G8). It is the family's expense, not city revenue: it leaves the household (no treasury line).
+
+**Public money.** One `EXPENSE` row `PUBLIC-SCHOOLS` on the bill week: Σ hoods (the hood's `Students` stock on Neighborhood_Demographics × `publicSchoolYearlyCostPerChild` × the hood's rent ratio). Basis chosen over tracked children × `cityHoodMultipliers_` because tracked children sit in 15 of 22 hoods (G19): seven hoods would bill $0 and one family's move would swing the city line. `Students` is not the city's true count either; the offline table shows both bases. A new `postTreasuryExpense_` beside `postTreasuryRevenue_` (G10): pays what the treasury holds, never under 0, the shortfall written to the row note and Engine_Errors. The expense does not touch hood quality unless the builder rules it (Q4).
+
+**The pull into the job.** No new pay term. The child's own score already enters the birthday draw and the graduation ladder (G4); the replay (G7) shows 10 and 1 move real bands. The lever the builder gets is the thresholds, moved to World_Config at today's values (G4: :1235, :1237, :1265; generationalEventsEngine :1020), so he can widen the spread (e.g. +2 only at 9.5) without code. A school term inside `jobReferencePay_` stays held (New concepts N6).
+
+**Named schools (ruling "if some specific school names branch off so be it").** The private bill line may name the hood's `Private School` business when one exists (Hillside BIZ-00226 for a Rockridge family), else "a private school"; nothing is stored, no enrollment column, no campus per child. Public lines may name Oakland City Schools (BIZ-00016) as the canon district.
+
+**Life lines.** Two moments: a family pays the private year; a child moves between paths. Wording goes through the ECL pools (grok drafts, agy checks, the builder approves word for word); the plan writes no final line.
+
+**Simplicity flags.** Grows complexity, not taken: per-child path, enrollment columns, a campus per child, a college-years bill past 18, private revenue credited to Hillside, a public-spend-to-Funding loop (Q4), a school pay coefficient.
+
+## Dials (World_Config — the builder sets every number)
+
+| Dial | Seed | What it does |
+|---|---|---|
+| `schoolYearCyclePosition` | 0 (off) | week of the sim year the school year is billed and the path decided (shape of `taxDayCyclePosition`); only if Q1 rules a yearly bill |
+| `privateSchoolYearlyCost` | 0 (off) | per child per year at a city-median home value; 0 = no family is private |
+| `privateSchoolIncomeShare` | 0 (off) | most of HouseholdIncome the private bill may take for the family to choose it |
+| `publicSchoolYearlyCostPerChild` | 0 (off) | the city's per-child spend at a city-median home value |
+| `privateSchoolQuality` | 10 (builder's word) | the private path's score |
+| `schoolMissedK8Quality` | 1 (builder's word) | the score of a child who does not finish K–8; no writer until Q2 |
+| `settleHouseholdTwoAt` / `settleHouseholdOneAt` | 140000 / 60000 | today's household bands at 18 (:1235) |
+| `settleSchoolTwoAt` / `settleSchoolOneAt` | 8 / 6 | today's school bands at 18 (:1237) |
+| `settleRoughDropoutShare` | 0.15 | today's dropout coin in the rough band (:1265) |
+| `graduationFourYearAt` | 8 | today's bachelors-vs-associates line at [Graduation] (generationalEventsEngine.js:1020) |
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | **The child's own score (engine).** `updateMinorSchoolQuality_`: skip `isSportsLayerRow_`; read Household_Ledger `SchoolPath` (absent column = all public); private child aged 5–17 → `privateSchoolQuality`; public → hood index + heritage (unchanged). Stale comments trued (:40-43, :668-677). Thresholds G4 read from the dials above (seed table + ensure, ADR-0015). Steps stay inside `processEducationCareer_` (G17: no entry-list change). Dials armed by a new ensure beside `ensureEngine192Config_` at godWorldEngine2.js:593 (G18). Docs trued: docs/SIMULATION_LEDGER.md:251 (AG), the Household_Ledger schema note. Proof: educationLoop.test.js additions — GAME minor untouched, private child gets the dial, public child the hood, no column = today; a missing dial throws by name; each fails on main. Offline replay on the snapshot + beats: with no `SchoolPath` column and seeded dials, every minor's cell equals today's except Coen Carr (left at 6.85); settlement and graduation unchanged. Bench: PROD vs candidate on the same Cycle, live-synced → only Coen Carr's stamp differs, 0 new Engine_Errors. | rb | not started |
+| 2 | **The bill week (engine).** Bill-week step in `processEducationCareer_`: path choice (Design), private charge via `cityChargeNetWorth_` with WealthLevel re-derived as tax day does, `SchoolPath` write (own-tab, `ensureSchoolPathColumn_` on the G15 pattern), `postTreasuryExpense_` with its own suite, Hillside naming. Wiring card (engine-wiring) on `updateMinorSchoolQuality_`, `cityChargeNetWorth_`, `City_Treasury` before the cut. **Header add needs the builder's go.** Proof: cityTreasury.test.js / cityRevenue.test.js + a new suite (expense never under 0; shortfall recorded; minors never charged; a household whose NetWorth does not cover the bill is never charged — it goes public). Offline: a table for the builder — at three trial cost/share settings, how many of the 51 households go private, by hood, and the city line — numbers, not a pick. Bench: two arms on one Cycle with the dials set to one trial and `schoolYearCyclePosition` on that Cycle's week (if the arm is C120 it is also the first tax day, G11 — both arms see it) → predicted Household_Ledger cells, adult NetWorth/DebtLevel, child scores and one PUBLIC-SCHOOLS row move; nothing else; 0 new Engine_Errors. Dials back to 0 for PROD until the builder sets them. | rb | blocked on Q1, Q3 and the header go |
+| 3 | **Readers.** buildSchoolsSlice.js: per hood the tracked children on each path (Household_Ledger `SchoolPath` + the slice's people source — not opened), the PUBLIC-SCHOOLS line from City_Treasury, the private-bill lines through its life-line filter; the `Employment_Roster` comment says it is the ledger-derived file (G16; no data change). Proof: rebuild the slice on the bench's dump; diff = the new lines only. civic.43 seating stays its own go; Discord / dashboard readers held (N8). | rb | not started |
+| 4 | **Not finishing K–8.** Writer for `schoolMissedK8Quality` from the cause the builder rules; sticky (the stamp does not overwrite it). | rb | blocked on Q2 |
+
+## Acceptance
+
+1. After Task 1 PROD, no GAME-clock minor is restamped; every other minor's score equals today's until a family is private — bench, then the next live fire.
+2. After Task 2 with the builder's numbers, a family over the line pays once on the bill week, its children read `privateSchoolQuality`, a family under it stays public, and City_Treasury carries one PUBLIC-SCHOOLS row — bench, then the first live bill week.
+3. A child settled at 18 after the switch draws with their own path's score — the first live [Adulthood] of a private child (read from the row).
+4. Angela's slice prints the path counts and the year's costs — the slice after the first live bill week.
+
+## Pre-mortem
+
+1. **"10 is a pull."** In a hood already ≥8, public and private both add +2 at 18 (G7): private buys nothing there under today's thresholds. Attack: the thresholds are dials (Task 1); the replay table goes to the builder with the numbers.
+2. **"1 is a penalty."** A base-4 child at 1 still reaches `bachelors` at 18 one time in three (G7); the draw's jitter is upward-only by prosperity rule. A real penalty is a new term — Q2, not a quiet change.
+3. **"The city can pay."** After C120 the treasury stops the weekly $5M and refills once a year (G11). A PUBLIC-SCHOOLS line sized to the whole city (multiplier) can empty it and starve initiatives. Attack: seeded 0; the offline table shows the line against the balance; the expense pays only what is held and says the shortfall.
+4. **"The stamp flaps."** A household near the line could flip each year. Attack: decided once a year (Q1), not weekly; the score of a switching child is Q3.
+5. **"The sheet is there."** `updateMinorSchoolQuality_` reads the sheet, not ctx (G1); a missing `SchoolPath` column must read as all public, never throw — pinned in Task 1's suite.
+6. **"The dials are there."** Task 1 turns six hard-coded numbers on the birthday path into throw-on-missing reads; a fire whose open skipped the ensure would stop the settlement. Attack: the ensure runs at engine open beside engine.192's (godWorldEngine2.js:593); the bench fire proves the rows land.
+7. **"Shared sandbox."** One unproven change in flight across both terminals; Task 1 and Task 2 are separate candidates.
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| grok school-system map | grok | [[../research/2026-12-10-grok-school-system]] | read-only; 38 claims checked (34 held, 4 corrected); re-opened here at the line |
+
+### Agreed
+
+| # | Item | Held by | Sources |
+|---|---|---|---|
+| A1 | The hood index stays the public weather; the child's cell stops being a pure copy (grok §6.1, §7.3) | builder · grok · rb | ruling "Child gets own score"; G1 |
+| A2 | Public writes no household money event; private is one household event on the shock path (§6.2, §7.4) | builder · grok · rb | G8 |
+| A3 | GAME-clock youth stay out (§3.12, §6.8) | builder (engine.353) · grok · rb | G2 |
+| A4 | Named schools optional; Hillside can be named without enrollment (§6.5, §7.1) | builder · grok · rb | ruling; G14 |
+| A5 | The board stays seated-later (§6.7) | builder · grok · rb | civic.43 §Builder's words 2026-10-07 |
+| A6 | The crisis hooks keep watching the hood; a child at 1 does not pull a hood under 3 (§7.8) | grok · rb | educationCareerEngine.js:1404-1466 |
+| A7 | No new sheet needed for the score (§7) — reuse `SchoolQuality`; one Household_Ledger header for the path | grok · rb | G1, G15 |
+
+### Needs proof
+
+| # | Claim | Held by | Proof that settles it | Sources |
+|---|---|---|---|---|
+| P1 | Angela's slice reads the stale Employment_Roster tab | research checker | settled — false: the dump derives the file from EmployerBizId | G16 |
+| P2 | The ladder alone delivers "K–masters" for a private child | rb | a bench or replay count of private children reaching `masters` by 28 | G5 |
+| P3 | Rockridge Funding 15000 has an unknown source | grok | not opened; out of scope | research §Checked #5 |
+
+### New concepts
+
+| # | Concept | Origin | What it adds | Status |
+|---|---|---|---|---|
+| N1 | Path score written once at the end of the path (§7.3) | grok | a frozen end score | not taken — the cell already freezes at 18; Q3 covers mid-path switches |
+| N2 | A missed year sticks so the stage is not pure age (§6.3, §7.2) | grok | a life cause for 1 | held — Q2 |
+| N3 | Fold the three ordinals toward `credentialRank_`; `eduRank_` scores associates 0 (§3.5, §7.5) | grok | a parent with an associate's helps at 18 | held — own row; `credentialBand_` not opened |
+| N4 | Replace the six phrase-schools in the youth engine with businesses or label them phrases (§3.7, §7.7) | grok | one list of places | held — complexity |
+| N5 | Bachelor's at 18 with no college years; college texture stops at 17 (§3.3, §3.8) | grok | a real college stretch | held — Q5 |
+| N6 | A school term inside `jobReferencePay_` (§6.6) | grok | quality after the first job | held — the credential carries it; a coefficient is the builder's if wanted |
+| N7 | Public spend feeds hood `Funding` so money moves quality | rb | a causal city loop | held — Q4 |
+| N8 | Discord prints no teacher quality/funding; dashboard drops `SchoolQuality` (§4) | grok | readers of the cell | held — not opened |
+| N9 | Private money credited to the hood's private school (Hillside revenue) | rb | money stays in the city | held — complexity |
+| N10 | A share of qualifying families stays public by choice | rb | variety | not taken — the ruling is money |
+| N11 | Doctorate almost unwritable (§3.6); intake mints can draw it (checker #33) | grok · checker | — | held — `citizenDerivation.js:232` not opened |
+| N12 | "Enrollment" in the slice is the hood stock (§3.11) | grok | true wording | held — Task 3 may retitle; builder's call on the seat |
+
+## Open questions
+
+**Builder rulings (2026-12-10, verbatim) — Task 2 is redesigned against these before build:**
+- Q1 (who pays, how often): "If we use networth as the sole driver in a hood we can determine what tracked kids on the ledgers belong to what system , starting a median of what’s middle class line , under it public and schools are apart of your hood tax rate, over it private and you paying the hoods private school rate per child,  this will ultimately be apart of the “move” math. You wouldn’t necessarily move up if that mean rent and your kid goes from private to public . Also eventually we need to move to quarterly taxes and expenses, this way the economy becomes a quarterly tax and expenses per hood system , and tuition would be an expense , public school is a hood tax". Reading: the path is decided by household NetWorth against a hood middle-class line (median-based; the line is a dial); under it public, paid inside the hood's tax rate; over it private at the hood's private rate per child; the school cost enters the move decision; quarterly taxes and expenses per hood is a later, separate economy row (not this plan).
+- Q2 (what stops a child finishing K–8): **"Hard family times"** — a small chance when the household hits money trouble, a death, or a mid-year move; odds on World_Config.
+- Q4 (city spend): **"Raises funding"** — public school money feeds the hood's school Funding that quality follows.
+- Q1 follow-ups (2026-12-10 evening): the middle-class line is **"Each hood's own"** median household NetWorth; public cost — **"City books it now"** (treasury pays the hood's public-school spend, it raises the hood's school Funding; no household tax change until the quarterly-tax row); school cost in the move decision — **later** (a later row, not this plan).
+- Q3: **"Snap"** — the child's score is this year's path number.
+- Q5 stays open (proposal: no campus; the existing ladder awards a master's 22–28; no private bill past 18).
+
+- Q1 — How often does a family pay and the city book: once a year on a set week (the tax-day shape), every Cycle, or once per level (K, 6, 9)? — blocks Task 2.
+- Q2 — What in this city stops a child finishing K–8? No cause exists in code (the only dropouts are the 15% coin at 18 and the blank-adult fill), and the stage was made pure age on purpose (G20) — a writer reverses that. Without a cause, 1 is never written. May 1 count against a child at 18, or only add nothing? — blocks Task 4.
+- Q3 — A child private for part of the way: today's path number (the cell snaps — a child private one year reads the full 10), or the years-weighted mix? — `privateSchoolYearlyCost` stays 0 until ruled.
+- Q4 — Does the city's public spend raise the hood's school Funding (and so quality), or is it only a line on the books? — Task 2 books the line only.
+- Q5 — Where does a master's happen? Proposal from canon only: no place; the existing ladder awards it 22–28; the private bill stops at 18. Does he want a campus or a college-years bill? — none blocked.
+
+**Not opened:** `credentialBand_`, `citizenDerivation.js:232`, Discord / dashboard / worldEvents / storyHook readers, Heritage_Ledger, the slice's people source, the economy slice's treasury lines.
+
+## Changelog
+
+- 2026-12-10 (research-build) — Builder ruled the Q1 follow-ups (each hood's own median NetWorth line; city books the public spend now, feeding Funding; move math later) and Q3 (snap). Task 2 redesign proceeds on these.
+- 2026-12-10 (research-build) — Builder ruled Q1 (NetWorth vs a hood middle-class line decides the path; public inside the hood tax, private at the hood rate per child; school cost in the move math; quarterly per-hood taxes later), Q2 (hard family times), Q4 (raises funding). Task 2 to be redesigned; the UC Berkeley mention struck (real-world).
+- 2026-12-10 (research-build) — Created from the grok map, re-opened at the line; birthday draw replayed on the snapshot; Employment_Roster finding corrected (ledger-derived file).

@@ -93,7 +93,7 @@ ok(box.educationTextureTag_('took a night class after a shift').tag === 'Educati
 
 // ── minors ──────────────────────────────────────────────────────────────────
 const ysrc = R('phase05-citizens/runYouthEngine.js');
-const Y = new Function(ysrc + '\nreturn { YOUTH_TEXTURE_POOLS, YOUTH_SIGN_BY_TEXT, YOUTH_BARE_KINDS, YOUTH_DIAL_TAG, youthWrittenTag_, recordYouthLifeHistory_, generateYouthEventForCitizen_ };')();
+const Y = new Function(R('utilities/workLines.js') + ysrc + '\nreturn { YOUTH_TEXTURE_POOLS, YOUTH_SIGN_BY_TEXT, YOUTH_BARE_KINDS, YOUTH_DIAL_TAG, youthWrittenTag_, recordYouthLifeHistory_, generateYouthEventForCitizen_ };')();
 ok(Y.YOUTH_BARE_KINDS.Education === true, 'Education is a bare kind for minors');
 ok(Y.YOUTH_DIAL_TAG.achievement === 'Education', 'the recognized-at-a-program line has its own route');
 
@@ -137,7 +137,7 @@ templates.forEach(t => ok(/sign: '[a-z]+:(up|down)'/.test(t), 'program template 
   // rng order in generateYouthEventForCitizen_: type roll, text pick, program gate, program pick, template pick, outcome
   const mkRng = (templateAt) => { const seq = [0, 0, 0, 0, templateAt, 0.9]; let i = 0; return () => (i < seq.length ? seq[i++] : 0.5); };
   const g = {}; g.ACADEMIC_CALENDAR = {};
-  const Yg = new Function('ACADEMIC_CALENDAR', ysrc + '\nreturn { generateYouthEventForCitizen_, recordYouthLifeHistory_ };')({});
+  const Yg = new Function('ACADEMIC_CALENDAR', R('utilities/workLines.js') + ysrc + '\nreturn { generateYouthEventForCitizen_, recordYouthLifeHistory_ };')({});
   const intents = [];
   global.inWorldStamp_ = () => 'Y3C13';
   global.queueAppendIntent_ = (ctx, tab, row) => intents.push({ tab, row });

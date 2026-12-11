@@ -83,7 +83,7 @@ const CONTRACT_DEFAULTS = (() => {
 // calls as globals: sportsWeekRecord (engine.208), the sim-year helpers (engine.164), canon hoods,
 // the city's-middle bars, event class and the weather PRNG.
 const simYearSrc_ = () => { const s = fs.readFileSync(path.resolve(__dirname, '../phase01-config/advanceSimulationCalendar.js'), 'utf8'); return s.match(/function simYearFromCycle_[\s\S]*?\n}\n/)[0] + s.match(/function simYearOf_[\s\S]*?\n}\n/)[0]; };
-const SCOPE_SRC = ['../utilities/sportsWeekRecord.js', '../phase01-config/canonNeighborhoodLoader.js',
+const SCOPE_SRC = ['../utilities/sportsWeekRecord.js', '../utilities/workLines.js', '../phase01-config/canonNeighborhoodLoader.js',
   '../phase05-citizens/runNeighborhoodEngine.js', '../phase05-citizens/citizenContextBuilder.js',
   '../phase02-world-state/applyWeatherModel.js', '../utilities/utilityFunctions.js']
   .map(rel => fs.readFileSync(path.resolve(__dirname, rel), 'utf8')).join('\n') + simYearSrc_();

@@ -1,0 +1,509 @@
+{
+ "header": [
+  "First",
+  "Last",
+  "Age",
+  "BirthYear",
+  "Neighborhood",
+  "Occupation",
+  "EmergenceCount",
+  "EmergedCycle",
+  "EmergenceContext",
+  "Status",
+  "Sex",
+  "EmployerBizId",
+  "FamilyOf",
+  "FamilyRole",
+  "MaidenName"
+ ],
+ "total": 446,
+ "byStatus": {
+  "Active": 322,
+  "Emerged": 94,
+  "Promoted": 17,
+  "Family": 12,
+  "Courting": 1
+ },
+ "aged": [
+  {
+   "age": 61,
+   "occ": "Mechanic",
+   "st": "Active",
+   "title": "Retired Mechanic",
+   "pension": 32560,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Electrician",
+   "st": "Active",
+   "title": "Retired Electrician",
+   "pension": 49400,
+   "debt": 3,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Taxi driver",
+   "st": "Emerged",
+   "title": "Retired Taxi driver",
+   "pension": 21600,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Warehouse worker",
+   "st": "Active",
+   "title": "Retired Warehouse worker",
+   "pension": 22960,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 59,
+   "occ": "Nurse aide",
+   "st": "Active",
+   "title": "Retired Nurse aide",
+   "pension": 23440,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Electrician",
+   "st": "Active",
+   "title": "Retired Electrician",
+   "pension": 49400,
+   "debt": 3,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Delivery driver",
+   "st": "Active",
+   "title": "Retired Delivery driver",
+   "pension": 21400,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 59,
+   "occ": "Line cook",
+   "st": "Emerged",
+   "title": "Retired Line cook",
+   "pension": 21840,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Plumber",
+   "st": "Emerged",
+   "title": "Retired Plumber",
+   "pension": 46440,
+   "debt": 3,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Retail worker",
+   "st": "Active",
+   "title": "Retired Retail worker",
+   "pension": 18640,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Retail worker",
+   "st": "Active",
+   "title": "Retired Retail worker",
+   "pension": 18640,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Taxi driver",
+   "st": "Active",
+   "title": "Retired Taxi driver",
+   "pension": 21600,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Janitor",
+   "st": "Active",
+   "title": "Retired Janitor",
+   "pension": 21520,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 59,
+   "occ": "Mechanic",
+   "st": "Active",
+   "title": "Retired Mechanic",
+   "pension": 32560,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 62,
+   "occ": "Janitor",
+   "st": "Active",
+   "title": "Retired Janitor",
+   "pension": 21520,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 64,
+   "occ": "Office worker",
+   "st": "Active",
+   "title": "Retired Office worker",
+   "pension": 24360,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 68,
+   "occ": "Bartender",
+   "st": "Active",
+   "title": "Retired Bartender",
+   "pension": 23720,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Pharmacy tech",
+   "st": "Active",
+   "title": "Retired Pharmacy tech",
+   "pension": 26800,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 66,
+   "occ": "Barista",
+   "st": "Active",
+   "title": "Retired Barista",
+   "pension": 19240,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 62,
+   "occ": "Dental assistant",
+   "st": "Active",
+   "title": "Retired Dental assistant",
+   "pension": 0,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 67,
+   "occ": "Teacher",
+   "st": "Active",
+   "title": "Retired Teacher",
+   "pension": 40960,
+   "debt": 1,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 67,
+   "occ": "Receptionist",
+   "st": "Active",
+   "title": "Retired Receptionist",
+   "pension": 23120,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Security guard",
+   "st": "Active",
+   "title": "Retired Security guard",
+   "pension": 24640,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Bus driver",
+   "st": "Active",
+   "title": "Retired Bus driver",
+   "pension": 36480,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Landscaper",
+   "st": "Active",
+   "title": "Retired Landscaper",
+   "pension": 23520,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Landscaper",
+   "st": "Active",
+   "title": "Retired Landscaper",
+   "pension": 23520,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Landscaper",
+   "st": "Active",
+   "title": "Retired Landscaper",
+   "pension": 23520,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Warehouse worker",
+   "st": "Emerged",
+   "title": "Retired Warehouse worker",
+   "pension": 22960,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "After-school program aide",
+   "st": "Emerged",
+   "title": "Retired After-school program aide",
+   "pension": 19240,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Warehouse worker",
+   "st": "Emerged",
+   "title": "Retired Warehouse worker",
+   "pension": 22960,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 67,
+   "occ": "Warehouse worker",
+   "st": "Emerged",
+   "title": "Retired Warehouse worker",
+   "pension": 22960,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Security guard",
+   "st": "Active",
+   "title": "Retired Security guard",
+   "pension": 24640,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 68,
+   "occ": "Bartender",
+   "st": "Active",
+   "title": "Retired Bartender",
+   "pension": 23720,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Drone logistics coordinator",
+   "st": "Active",
+   "title": "Retired Drone logistics coordinator",
+   "pension": 44120,
+   "debt": 3,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 68,
+   "occ": "After-school program aide",
+   "st": "Active",
+   "title": "Retired After-school program aide",
+   "pension": 19240,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 68,
+   "occ": "Urban garden worker",
+   "st": "Emerged",
+   "title": "Retired Urban garden worker",
+   "pension": 22520,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 60,
+   "occ": "Pharmacy tech",
+   "st": "Active",
+   "title": "Retired Pharmacy tech",
+   "pension": 26800,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Teacher",
+   "st": "Active",
+   "title": "Retired Teacher",
+   "pension": 40960,
+   "debt": 3,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 63,
+   "occ": "Plumber",
+   "st": "Active",
+   "title": "Retired Plumber",
+   "pension": 46440,
+   "debt": 3,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 65,
+   "occ": "Barista",
+   "st": "Active",
+   "title": "Retired Barista",
+   "pension": 19240,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 64,
+   "occ": "Security guard",
+   "st": "Active",
+   "title": "Retired Security guard",
+   "pension": 24640,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Transit operator",
+   "st": "Active",
+   "title": "Retired Transit operator",
+   "pension": 33360,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 68,
+   "occ": "Vertical farm technician",
+   "st": "Active",
+   "title": "Retired Vertical farm technician",
+   "pension": 31280,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 65,
+   "occ": "IT support technician",
+   "st": "Active",
+   "title": "Retired IT support technician",
+   "pension": 33080,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 61,
+   "occ": "Retail clerk",
+   "st": "Active",
+   "title": "Retired Retail clerk",
+   "pension": 19880,
+   "debt": 5,
+   "nw": 833000,
+   "err": ""
+  },
+  {
+   "age": 68,
+   "occ": "Last-mile delivery driver",
+   "st": "Active",
+   "title": "Retired Last-mile delivery driver",
+   "pension": 22080,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 67,
+   "occ": "Urban garden worker",
+   "st": "Active",
+   "title": "Retired Urban garden worker",
+   "pension": 22520,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  },
+  {
+   "age": 66,
+   "occ": "IT support technician",
+   "st": "Active",
+   "title": "Retired IT support technician",
+   "pension": 33080,
+   "debt": 3,
+   "nw": 1111000,
+   "err": ""
+  }
+ ]
+}

@@ -49,7 +49,7 @@ pointers:
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
-| `--if-behind` diff | agy | `output/antigravity/2026-12-05-review-p130-recount.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p130-recount-diff.md`) | SHIP-WITH-FIXES, each read at the line. F1 (FATAL undated) folded. F2a (one fixed temp path) folded: per-pid. F2b (verify counts `POP-` rows, compute takes any POPID → a non-POP row fails verify every 5 min; live feed 0 of 105) folded: verify counts every non-empty POPID below the header (agy's form; a stale row still fails). F3a (20:30:00 pre-lock window; needs a >5 min hang) taken by the cron offset. F3b (PID reuse on a stale lock holds the watcher down) left: the runner's own `lockHeld` has the same hold, and the stand-down line prints every 5 min. Readers after a recount: all six clean (agy §6) |
+| `--if-behind` diff | agy | `output/antigravity/2026-12-05-review-p130-recount.md` (brief `docs/archive/for-claude-review/2026-12-05-es-brief-agy-p130-recount-diff.md`) | SHIP-WITH-FIXES, each read at the line. F1 (FATAL undated) folded. F2a (one fixed temp path) folded: per-pid. F2b (verify counts `POP-` rows, compute takes any POPID → a non-POP row fails verify every 5 min; live feed 0 of 105) folded: verify counts every non-empty POPID below the header (agy's form; a stale row still fails). F3a (20:30:00 pre-lock window; needs a >5 min hang) taken by the cron offset. F3b (PID reuse on a stale lock holds the watcher down) left: the runner's own `lockHeld` has the same hold, and the stand-down line prints every 5 min. Readers after a recount: all six clean (agy §6) |
 
 ## Changelog
 

@@ -11,6 +11,8 @@ function check(name, condition, detail) {
   else { failed++; console.error('FAIL ' + name + ': ' + JSON.stringify(detail)); }
 }
 const w = { console, Logger: { log() {} },
+  // engine.386: the business step asks whether this Cycle is a business tax day (applyInitiativeImplementationEffects.js) — never, here
+  businessTaxRateToday_: () => 0,
   inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,
   queueRangeIntent_: (ctx, tab, row, col, values) => ctx.writes.push({ tab, row, col, values }),
   queueEnsureTabIntent_: () => {} };

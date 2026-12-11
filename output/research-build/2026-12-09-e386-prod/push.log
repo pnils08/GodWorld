@@ -1,0 +1,10 @@
+PROD pull = stage 108
+3 files changed vs stage 108; staged tree = the bench manifest (@307); manifest /root/GodWorld/output/research-build/2026-12-09-e386-prod/stage109.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @243 - stage 108: engine.389 hold — World_Config payFloorHold keeps the 37 restaged citizens out of the weekly pay floors until the title rulings
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-09-e386-prod/stage109.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @244
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @243 - stage 108: engine.389 hold — World_Config payFloorHold keeps the 37 restaged citizens out of the weekly pay floors until the title rulings
+PUSHED_AT Wed Dec  9 02:59:48 CST 2026

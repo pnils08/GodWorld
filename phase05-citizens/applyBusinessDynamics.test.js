@@ -13,6 +13,11 @@ global.queueRangeIntent_ = (ctx, tab, r, c, values, reason, domain, priority) =>
 global.pressureBar_ = require('../utilities/citizenDialMap').pressureBar_;
 // MINT_GAME_TEAMS_ lives in processAdvancementIntake.js (shared Apps Script scope) — the same two rows here (engine.356 bizIsFranchise_)
 global.MINT_GAME_TEAMS_ = [[/\bOaks\b/, 'BIZ-00074'], [/\bOakland (?:A['’]s|As|Athletics)\b/, 'BIZ-00005']];
+// engine.386: businessTaxRateToday_ and postTreasuryRevenue_ live in applyInitiativeImplementationEffects.js (shared Apps
+// Script scope; the real pair is run against this step in scripts/cityRevenue.test.js). Here the rate is a switch.
+let taxRateToday = 0, treasuryPosts = [], treasuryPostFails = false;
+global.businessTaxRateToday_ = () => taxRateToday;
+global.postTreasuryRevenue_ = (ctx, cp, amt, note, allowZero) => { if (treasuryPostFails) return null; treasuryPosts.push({ cp, amt, note, allowZero }); return [ctx.summary.cycleId, 'REVENUE', amt, cp, 0, note]; };
 const mod = require('./applyBusinessDynamics');
 const fs = require('fs'), path = require('path');
 let passed = 0, failed = 0;
@@ -446,6 +451,95 @@ console.log('engine.356 hood score + who follows the hood');
   const off = mod.bizHoodScores_(ns, Object.assign({}, CFG, { bizHoodWeight_vitality: 0, bizHoodWeight_sentiment: 0, bizHoodWeight_crime: 0, bizHoodWeight_events: 0, bizHoodWeight_migration: 0, bizHoodWeight_income: 0, bizHoodWeight_boom: 0 }));
   assert('weight 0 turns a signal off: momentum alone -> A +1, B -1', off.A === 1 && off.B === -1, JSON.stringify(off));
   assert('franchises and stadiums never follow the hood; the academy and a sports bar do', mod.bizIsFranchise_('BIZ-00074', 'Sports') && mod.bizIsFranchise_('BIZ-00005', 'Sports Franchise') && mod.bizIsFranchise_('BIZ-00063', 'As Stadium') && !mod.bizIsFranchise_('BIZ-00103', 'Sports') && !mod.bizIsFranchise_('BIZ-00041', 'Sports Bar & Dining'));
+}
+
+console.log('engine.386 — the business tax leaves the firm on tax day');
+{
+  assert('a firm owes the rate x its stored revenue, whole dollars; blank, zero and negative revenue owe nothing; rate 0 owes nothing',
+    mod.bizTaxLevy_(4000000, 0.01) === 40000 && mod.bizTaxLevy_(370050, 0.01) === 3701 && mod.bizTaxLevy_(null, 0.01) === 0 &&
+    mod.bizTaxLevy_(0, 0.01) === 0 && mod.bizTaxLevy_(-500, 0.01) === 0 && mod.bizTaxLevy_(4000000, 0) === 0);
+  assert('an unreadable revenue (Infinity) owes nothing; a firm never owes more than its row holds; revenue under $50 at 1% owes $0',
+    mod.bizTaxLevy_(Infinity, 0.01) === 0 && mod.bizTaxLevy_(1000.4, 1) === 1000 && mod.bizTaxLevy_(49, 0.01) === 0);
+  const biz = { id: 'BIZ-X', sector: 'Retail', hood: 'Temescal', growth: 2, revenue: 1000000 };
+  const quiet = { chaosAtBusiness: false, chaosInHood: false, initiativeAdvanced: false, coverageDeviation: null, vitality: 6.0, vitalityMedian: 6.0, mayorApproval: 60 };
+  const plain = mod.bizDriftOne_(CFG, biz, { streak: 3, win: 1 }, quiet, 120);
+  const taxed = mod.bizDriftOne_(CFG, biz, { streak: 3, win: 1 }, Object.assign({}, quiet, { taxLevy: 10000 }), 120);
+  assert('the drift: revenue is the week\'s revenue less the levy; growth, drift, streak and window are the same number', taxed.revenue === plain.revenue - 10000 &&
+    taxed.growth === plain.growth && taxed.drift === plain.drift && taxed.streak === plain.streak && taxed.win === plain.win && taxed.parts.tax === 10000 && plain.parts.tax === 0,
+    JSON.stringify([plain.revenue, taxed.revenue]));
+  const fall = mod.bizDriftOne_(CFG, Object.assign({}, biz, { growth: -9, revenue: 100000 }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 100000 }), 120);
+  assert('the drift: a levy larger than the week\'s revenue takes what is there — revenue 0, never below, and parts.tax is what was taken', fall.revenue === 0 && fall.parts.tax > 0 && fall.parts.tax < 100000, JSON.stringify([fall.revenue, fall.parts.tax]));
+  assert('the drift: blank revenue stays blank under a levy', mod.bizDriftOne_(CFG, Object.assign({}, biz, { revenue: null }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 10000 }), 120).revenue === null);
+
+  // the pass: the same ledger on an ordinary Cycle and on tax day
+  const S0 = () => ({ cycleId: 120, treasury: { balance: 1000000, cycle: 120, entries: 0, lastTaxCycle: 0, lastBusinessTaxCycle: 0 } });
+  const TL = [BL_H,
+    ['BIZ-00001', 'Civis Systems', 'Civic Tech', 'West Oakland', 41, 230000, 60000000, 15, ''],
+    ['BIZ-00002', 'Brie Bouquets', 'Retail & Food', 'Temescal', 5, 37000, 370050, 1, ''],
+    ['BIZ-00003', 'Firehouse 29', 'Education', 'West Oakland', 20, 76000, '', 1, ''],
+    ['', 'a row with no id', 'Retail', 'Temescal', 1, 1, 500000, 1, ''],
+    ['BIZ-00005', 'In the red', 'Retail', 'Temescal', 2, 30000, -2000, 1, ''],
+    ['BIZ-00006', 'Winding down', 'Retail', 'Temescal', 3, 30000, 200000, -10, ''],
+    ['BIZ-00007', 'No sales', 'Retail', 'Temescal', 2, 30000, 0, 1, '']];
+  const PREV = { businessDynamics: { 'BIZ-00006': [9, 0, 118, 0] } };
+  const pass = (rate, bl) => { taxRateToday = rate; treasuryPosts = []; ranges = [];
+    const ctx = ctxWith({ bl: (bl || TL).map(r => r.slice()), S: Object.assign(S0(), { previousCycleState: PREV, canonHoods: {} }) });
+    const out = mod.applyBusinessDynamics_(ctx); taxRateToday = 0;
+    return { ctx, out, vals: ranges[0].values, ranges: ranges.slice(), posts: treasuryPosts.slice() }; };
+  // hoods resolve as themselves, so the hood momentum is tallied
+  global.resolveHoodOrChild_ = (ctx, h) => h;
+  const off = pass(0), on = pass(0.01);
+  assert('an ordinary Cycle: no treasury row, no S.businessTax, no business tax Cycle stamped', off.posts.length === 0 && off.ctx.summary.businessTax === undefined &&
+    off.ctx.summary.treasury.lastBusinessTaxCycle === 0 && off.out.taxFirms === undefined);
+  const levies = [600000, 3701, 0, 0, 0, 2000, 0];
+  assert('tax day: every row with an id and revenue above 0 ends at its ordinary revenue less 1% of its stored revenue',
+    on.vals.every((v, i) => (off.vals[i][0] === '' ? v[0] === '' : v[0] === off.vals[i][0] - levies[i])), JSON.stringify([off.vals, on.vals]));
+  assert('tax day: Growth_Rate is the same number on every row', on.vals.every((v, i) => v[1] === off.vals[i][1]));
+  assert('tax day: a blank-revenue firm, a no-id row, a firm in the red and a firm with no sales pay nothing', on.vals[2][0] === '' && on.vals[3][0] === 500000 && on.vals[4][0] === off.vals[4][0] && on.vals[6][0] === off.vals[6][0]);
+  assert('tax day: a firm already winding down still pays on the revenue left on its row', on.vals[5][0] === 200000 - 2000 && off.vals[5][0] === 200000);
+  assert('tax day: one BUSINESS-TAX row, the sum of the levies, posted even at zero, naming the firms and the rate from the dial',
+    on.posts.length === 1 && on.posts[0].cp === 'BUSINESS-TAX' && on.posts[0].amt === 605701 && on.posts[0].allowZero === true && /^3 firms paid 1% of revenue/.test(on.posts[0].note), JSON.stringify(on.posts));
+  const debited = on.vals.reduce((t, v, i) => t + (off.vals[i][0] === '' ? 0 : off.vals[i][0] - v[0]), 0);
+  assert('tax day: what the city is credited is what the firms were debited, to the dollar', debited === on.posts[0].amt && on.ctx.summary.businessTax.total === debited &&
+    on.ctx.summary.businessTax.firms === 3 && on.ctx.summary.businessTax.rate === 0.01 && on.out.taxTotal === debited, debited);
+  assert('tax day: the business side stamps its own last tax Cycle', on.ctx.summary.treasury.lastBusinessTaxCycle === 120 && on.ctx.summary.treasury.lastTaxCycle === 0);
+  assert('tax day: streaks, windows, sheds and closures are what they were', JSON.stringify(on.ctx.summary.businessDynamicsState) === JSON.stringify(off.ctx.summary.businessDynamicsState) &&
+    JSON.stringify(on.ctx.summary.businessDeclines) === JSON.stringify(off.ctx.summary.businessDeclines) && on.out.closed === off.out.closed);
+  assert('tax day: the hood business momentum is the week\'s trade before tax — the same numbers as an ordinary Cycle', Object.keys(on.ctx.summary.hoodBusinessMomentum).length === 2 &&
+    JSON.stringify(on.ctx.summary.hoodBusinessMomentum) === JSON.stringify(off.ctx.summary.hoodBusinessMomentum), JSON.stringify(on.ctx.summary.hoodBusinessMomentum));
+  // two firms in one hood, far apart in growth, under a heavy levy: tallying the taxed revenue would shift the weights
+  const TWO = [BL_H, ['BIZ-00011', 'Fast', 'Retail', 'Temescal', 3, 30000, 1000000, 30, ''], ['BIZ-00012', 'Slow', 'Retail', 'Temescal', 3, 30000, 1000000, -8, '']];
+  const twoOff = pass(0, TWO), twoOn = pass(0.5, TWO);
+  assert('tax day: a hood of a fast firm and a slow one keeps its weighted growth under any levy', twoOn.posts[0].amt === 1000000 &&
+    twoOn.ctx.summary.hoodBusinessMomentum.Temescal.growth === twoOff.ctx.summary.hoodBusinessMomentum.Temescal.growth, JSON.stringify([twoOff.ctx.summary.hoodBusinessMomentum, twoOn.ctx.summary.hoodBusinessMomentum]));
+  const all = pass(1);
+  assert('rate dial at 1: no revenue goes below zero and the credit is still exactly the debits', all.vals.every((v, i) => off.vals[i][0] === '' || typeof off.vals[i][0] !== 'number' || v[0] >= Math.min(0, off.vals[i][0])) &&
+    all.posts[0].amt === all.vals.reduce((t, v, i) => t + (off.vals[i][0] === '' ? 0 : off.vals[i][0] - v[0]), 0), JSON.stringify(all.vals));
+  // a firm whose week falls: at rate 1 its levy (all it had stored) is more than the drifted revenue — the clamp inside the full pass
+  const FALL = [BL_H, ['BIZ-00021', 'Falling', 'Retail', 'Temescal', 3, 30000, 1000000, -9, ''], ['BIZ-00022', 'Rising', 'Retail', 'Temescal', 3, 30000, 500000, 12, '']];
+  const fallOff = pass(0, FALL), fallOn = pass(1, FALL);
+  assert('rate dial at 1, a falling firm: its revenue is 0, not negative, and the city is credited what was there — less than the levy asked',
+    fallOff.vals[0][0] < 1000000 && fallOn.vals[0][0] === 0 && fallOn.vals[1][0] === fallOff.vals[1][0] - 500000 &&
+    fallOn.posts[0].amt === fallOff.vals[0][0] + 500000 && fallOn.posts[0].amt < 1500000, JSON.stringify([fallOff.vals, fallOn.vals, fallOn.posts[0].amt]));
+  const odd = pass(0.0125);
+  assert('the note prints the dial, not a fixed 1%', /paid 1\.25% of revenue/.test(odd.posts[0].note), odd.posts[0].note);
+  // non-adjacent columns: the levy rides the revenue column intent
+  const split = TL.map(r => r.slice()); split.forEach(r => { const g = r[7]; r[7] = r[8]; r[8] = g; }); split[0][7] = 'Key_Personnel'; split[0][8] = 'Growth_Rate';
+  const sOff = pass(0, split), sOn = pass(0.01, split);
+  assert('tax day with Growth_Rate apart from Annual_Revenue: two intents, the revenue one carries the levy', sOn.ranges.length === 2 && sOn.ranges[0].values[0][0] === sOff.ranges[0].values[0][0] - 600000 && sOn.posts[0].amt === 605701);
+  // the credit cannot post: nothing is written
+  treasuryPostFails = true; taxRateToday = 0.01; ranges = []; let threw = '';
+  try { mod.applyBusinessDynamics_(ctxWith({ bl: TL.map(r => r.slice()), S: S0() })); } catch (e) { threw = e.message; }
+  treasuryPostFails = false; taxRateToday = 0;
+  assert('tax day, the treasury row does not post: the step throws before any revenue is queued — no debit without the credit', /BUSINESS-TAX row did not post/.test(threw) && ranges.length === 0, threw);
+  // the closure floor reads the taxed number: retail floor = 40% of 380,000 = 152,000; 7 weeks of decline carried
+  const EDGE = [BL_H, ['BIZ-00009', 'At the line', 'Retail', 'Temescal', 4, 30000, 152800, -5, '']];
+  const edge = (rate) => { taxRateToday = rate; treasuryPosts = []; ranges = [];
+    const ctx = ctxWith({ bl: EDGE.map(r => r.slice()), S: Object.assign(S0(), { previousCycleState: { businessDynamics: { 'BIZ-00009': [7, 0, 0, 0] } } }) });
+    const out = mod.applyBusinessDynamics_(ctx); taxRateToday = 0; return { out, rev: ranges[0].values[0][0], closures: ctx.summary.businessClosures }; };
+  const e0 = edge(0), e1 = edge(0.01);
+  assert('a firm eight weeks down and just over the revenue line stays open on an ordinary Cycle and closes on tax day — the floor reads the taxed revenue',
+    e0.out.closed === 0 && e0.rev >= 152000 && e1.out.closed === 1 && e1.rev < 152000 && e1.closures.length === 1, JSON.stringify([e0.rev, e1.rev, e0.out.closed, e1.out.closed]));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -31,6 +31,8 @@
  *     source needs its primaryFromTags branch in the SAME commit that seeds
  *     the pool — keep SOURCE_WHITELIST below in sync with that switch)
  *   - Conditions term with unknown field/op/enum      => skip + count
+ *     (an enum value may list alternatives with |; each one must be a known
+ *     value and none may be empty — engine.387)
  *   - Active = 'no'                                   => skip silently (kill
  *     switch, not an authoring error — NOT counted in skipped)
  *
@@ -53,6 +55,7 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:curiosity': 1, 'source:communityLife': 1,
   'source:civicRole': 1,   // engine.286 Task 6: civicRole.* pools, drawn only by runCivicRoleEngine_
   'source:casino': 1,      // engine.373: casino.* pools, drawn only by the casino (casinoLedgerEngine casinoEclText_)
+  'source:chaos': 1,       // engine.395 Task 6: chaos.* / chaosScene.* pools, drawn only by the chaos cars (chaosCarsEngine chaosEclPick_)
   'source:lifeEvent': 1,   // engine.286 Task 2: lifeEvent.* pools, drawn only by the promotion die (runCareerEngine) and the home die (generationalWealthEngine)
   // Live engine sources whose Daily fold is BY DESIGN (primaryFromTags
   // fall-through is the deliberate ambient route for these — see the S280
@@ -63,7 +66,10 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   // research.27 2.3 (S376): the show. Whitelisted in the SAME commit as its
   // primaryFromTags branch (pilot rows Reputation, audience rows Personal), per the rule above — without both,
   // an authored UNDOCKED row would be rejected at load and nobody would know why.
-  'source:undocked': 1
+  'source:undocked': 1,
+  // engine.391: scandal.* pools, drawn only by the scandal roll (citizenScandal.js, the shared ECL urn); the
+  // Phase-5 generator skips the prefix (generateCitizensEvents.js), so no citizen without a fact draws one.
+  'source:scandal': 1
 };
 
 // Conditions micro-DSL (S289 resolver table — vocab locked to code enums).
@@ -89,6 +95,14 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // badging into an office goes to the people who work there, whatever their title or their money. A str
   // term's value may list alternatives with | (employer=BIZ-00001|BIZ-00002): any one matches.
   employer:     { kind: 'str' },
+  // engine.380 (builder 2026-12-08: "these shouldn't be vague as now we know where citizens work"): the kind of
+  // employer on the ledger — biz (a Business_Ledger employer of record), self (SELF_EMPLOYED), untracked (UNTRACKED, a
+  // job off the ledger), none (blank). Lets a row say who it is for without listing ids; who counts as employed for a
+  // given line is the row's to say (plan engine.380 Q1).
+  employerclass: { kind: 'enum', values: { biz: 1, self: 1, untracked: 1, none: 1 } },
+  // engine.380 R5 ("Working trades only", builder 2026-12-09): the clock a citizen lives on (ClockMode), so a row can
+  // leave the sports layer out (clock!=game). Case-blind; a blank cell reads engine, as the generator's mode does.
+  clock:        { kind: 'enum', values: { engine: 1, game: 1, civic: 1, media: 1 } },
   tier:         { kind: 'num' },     // citizen row Tier
   heritage:     { kind: 'enum', values: { none: 1, founding: 1, established: 1, prominent: 1, dynasty: 1 } },
   // engine.68 (S325): fame joins the authoring surface — the library can aim
@@ -160,7 +174,25 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // closed; a citizen not flying this Cycle reads null on all three.
   pilotpoints:    { kind: 'num' },
   pilotcredits:   { kind: 'num' },
-  pilotcontracts: { kind: 'num' }
+  pilotcontracts: { kind: 'num' },
+  // engine.387 (builder 2026-12-09: "consider the ECL to have as much variety as possible"): last night, as the
+  // carried snapshot holds it (S.previousEvening, finalizeCycleState.js). A source:prevEvening line speaks of the
+  // snapshot's Cycle, so these read the snapshot, never this Cycle's sports week. No snapshot, or a field it does
+  // not carry, nulls the term and the row fails closed. nightvibe = the vibe buildNightLife.js set (a carried
+  // 'normal' matches none); nightvolume = that night's volume; nightsafety = cityEveningSystems.js's safety word;
+  // nightclubplayed / nightasplayed / nightoaksplayed = a club played that night (snapshot clubNight, the feed's
+  // g > 0); nightclubphase = the phase of the games played that night (snapshot nightClubPhase).
+  nightvibe:      { kind: 'enum', values: { steady: 1, celebratory: 1, 'festive-spooky': 1, 'art-scene': 1, 'community-pride': 1,
+    'sports-fever': 1, 'game-night': 1, lively: 1, active: 1, quiet: 1, 'weather-muted': 1, tense: 1, cozy: 1 } },
+  nightvolume:    { kind: 'num' },
+  nightsafety:    { kind: 'enum', values: { calm: 1, normal: 1, cautious: 1, uneasy: 1, tense: 1, 'festive-crowded': 1, 'art-walk-energy': 1 } },
+  nightclubplayed: { kind: 'flag' },
+  nightasplayed:  { kind: 'flag' },
+  nightoaksplayed: { kind: 'flag' },
+  nightclubphase: { kind: 'enum', values: { 'off-season': 1, 'spring-training': 1, preseason: 1, 'early-season': 1, 'regular-season': 1,
+    'mid-season': 1, 'late-season': 1, 'post-season': 1, playoffs: 1, championship: 1 } },   // SPORTS_PHASE_DEPTH_'s phases (applySportsSeason.js)
+  // engine.387: the citizen's live out-and-about dial (0-100), as warmth / drive / fandom: who goes out, who stays in
+  outabout:       { kind: 'num', dial: true }
 };
 
 /**
@@ -201,7 +233,16 @@ function parseContentConditions_(raw) {
     }
     // enum / str take only equality ops
     if (op !== '=' && op !== '!=') return null;
-    if (spec.kind === 'enum' && !spec.values[valRaw]) return null;
+    if (spec.kind === 'enum') {
+      // engine.387: an enum value may list alternatives with | (band=adult|senior), as a str value may (the
+      // evaluator splits and trims them). Each trimmed alternative is checked against the field's values, case
+      // as written; an empty alternative (band=adult|, band=|adult) or a typo fails the row closed.
+      var alts = valRaw.split('|');
+      for (var ai = 0; ai < alts.length; ai++) {
+        var alt = alts[ai].trim();
+        if (!alt || !spec.values.hasOwnProperty(alt)) return null;
+      }
+    }
     terms.push({ f: field, op: op, v: valRaw });
   }
   return terms;
@@ -356,7 +397,10 @@ function loadUndockedFeed_(ctx) {
   // Phase-5 $LEADER entity slot; a Holder cell can be blank on the feed, so the
   // reader resolves the name from the ledger and falls back to leaderHolder.
   S.undockedBoard = { leaderPopId: '', leaderHolder: '', leaderPoints: null, leaderCredits: null,
-    points: {}, totals: {}, cycleTotals: {}, cycleUnread: {} };
+    points: {}, totals: {}, cycleTotals: {}, cycleUnread: {}, ranking: [] };
+  // engine.391 (agy F2): ranking = every board POPID, best first, by the same comparator that names the leader below
+  // (before K: points, credits, POPID; from K: points, credits, first to reach the score, POPID). Read by the night
+  // draw's standing lean (buildEveningFamous.js nightPilotMultipliers_).
   // engine.373 D1: cycleTotals[pop][TargetCycle] = that aired Cycle's PointsDelta total (the casino's house line on a
   // pilot's points); cycleUnread[pop][TargetCycle] = true when any night of it is not read yet. Order-free.
   // pipeline.125: S.undockedPilotNight[pop] = { points, credits, contracts, nights } over this Cycle's airing rows
@@ -513,6 +557,19 @@ function loadUndockedFeed_(ctx) {
       }
     }
   }
+
+  var kOn = gameFrom > 0 && cycle >= gameFrom;
+  var riseRank = function (p) {
+    return (S.undockedBoard.points[p] > 0 && boardRise[p] != null) ? boardRise[p] : Infinity;
+  };
+  S.undockedBoard.ranking = boardPops.slice().sort(function (a, b) {
+    var pa = S.undockedBoard.points[a], pb = S.undockedBoard.points[b];
+    if (pa !== pb) return pb - pa;
+    var ta = S.undockedBoard.totals[a], tb = S.undockedBoard.totals[b];
+    if (ta !== tb) return tb - ta;
+    if (kOn) { var ra = riseRank(a), rb = riseRank(b); if (ra !== rb) return ra < rb ? -1 : 1; }
+    return a < b ? -1 : (a > b ? 1 : 0);
+  });
 
   if (S.undockedFeedEntries.length) {
     Logger.log('loadUndockedFeed_: ' + S.undockedFeedEntries.length +

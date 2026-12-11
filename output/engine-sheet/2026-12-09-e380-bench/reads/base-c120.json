@@ -1,0 +1,65 @@
+{
+ "label": "base",
+ "cycle": 120,
+ "simYear": 2042,
+ "logRows": 3487,
+ "workLines": 54,
+ "kept": {
+  "biz+title": 19,
+  "untracked+title": 1,
+  "none+title": 3
+ },
+ "violations": [
+  {
+   "pop": "POP-00290",
+   "cls": "self+title",
+   "tag": "Personal-Warmth-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "watched a coworker struggle with the door and kept both hands on their coffee"
+  },
+  {
+   "pop": "POP-00340",
+   "cls": "self+title",
+   "tag": "Personal-Warmth-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "watched a coworker struggle with the door and kept both hands on their coffee"
+  },
+  {
+   "pop": "POP-00467",
+   "cls": "self+title",
+   "tag": "Background-Outabout-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "told a coworker they were already asleep when the plan for the evening came through"
+  },
+  {
+   "pop": "POP-00619",
+   "cls": "self+title",
+   "tag": "Personal-Integrity-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "nodded when the boss praised a report a coworker had finished"
+  },
+  {
+   "pop": "POP-00921",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Up-S",
+   "auth": "",
+   "t": "overheard coworkers talking about last night's scene"
+  }
+ ],
+ "shared": [],
+ "bond": 26,
+ "careerState": {
+  "rows": 1,
+  "byEmployerKind": {
+   "SIZE-CLASS": 1
+  },
+  "sizeClass": 1
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer GAME/biz": 4,
+  "drawer CIVIC/biz": 8,
+  "drawer ENGINE/biz": 20
+ }
+}

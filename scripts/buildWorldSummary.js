@@ -491,7 +491,8 @@ function emitEveningTexture(rileyCurr) {
     `- **Evening media TV:** ${tvList}`,
     `- **Evening media movies:** ${moviesList}`,
     `- **Sports broadcast:** ${eveningMedia.sportsBroadcast || '—'}`,
-    `- **Streaming trend:** ${eveningMedia.streaming || '—'}`,
+    // engine.387: '(none)' is the producer's word for no stream (sportsStreaming.js); it prints as no value.
+    `- **Streaming trend:** ${(eveningMedia.streaming && eveningMedia.streaming !== '(none)') ? eveningMedia.streaming : '—'}`,
     `- **Food trend:** ${eveningFood.trend || '—'}`,
     ''
   ];

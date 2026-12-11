@@ -1,0 +1,39 @@
+##### C122: post121 -> post122
+fire: ok true state done ranMs 236166 lifecycle run checkpoint none persistErrors [] citizenArchive {"enabled":true,"candidates":1,"archived":1,"skipped":0,"skippedWhy":{},"remaining":1084,"highWaterBumped":false}
+   phases timed 132, not ok: []; Phase11 entries [{"phase":"Phase11-MediaIntake","ms":1725,"ok":true},{"phase":"Phase11-BusinessArchive","ms":0,"ok":true},{"phase":"Phase11-CitizenArchive","ms":1866,"ok":true},{"phase":"Phase11-MaintainLifeHistoryLog","ms":60157,"ok":true}]
+Engine_Errors 12 -> 12; new 0
+   new Engine_Errors rows mentioning engine.369: 0
+World_Config cycleCount 122; pensionShare ["pensionShare",0.4,"engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)"]; pensionShareMediaCivic ["pensionShareMediaCivic",0.6,"engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)"]
+Engine_Run_Log ~2026-12-08T15:33:41.665Z|~done|~run: state done lifecycle run wallMs 235756 engineErrors 0 logLines 298
+   LOG Tue Dec 08 09:33:49 CST 2026 INFO: engine.369 config ready: seeded 0 row(s)
+   LOG Tue Dec 08 09:36:35 CST 2026 INFO: archiveCitizenExits_ engine.90: POP-00918 archived (deceased, C122)
+   LOG Tue Dec 08 09:36:35 CST 2026 INFO: archiveCitizenExits_ engine.90 C122: 1 archived, 0 skipped, 1084 remain on Simulation_Ledger
+   LOG Tue Dec 08 09:36:46 CST 2026 INFO: archiveLifeHistory: maxCycle=122, retainCycles=12, cutoff=110, totalRows=37494
+   LOG Tue Dec 08 09:36:46 CST 2026 INFO: archiveLifeHistory: 2577 rows to archive, 34917 rows to keep
+   LOG Tue Dec 08 09:36:49 CST 2026 INFO: archiveLifeHistory: Appended 2577 rows to LifeHistory_Archive (now 32283 rows)
+   LOG Tue Dec 08 09:37:35 CST 2026 INFO: archiveLifeHistory: LifeHistory_Log now has 34917 data rows
+   LOG Tue Dec 08 09:37:35 CST 2026 INFO: Archived: 2577 rows across 1 cycles (C110-C110)
+   LOG Tue Dec 08 09:37:35 CST 2026 INFO: archiveLifeHistory v1.0: COMPLETE — 2577 archived, 34917 retained
+COMMUTE (fire)      Tue Dec 08 09:33:56 CST 2026 INFO: buildCommuteFlows_ v1.1: 843/1085 commuters resolved (366 cross-hood, 477 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (candidate) buildCommuteFlows_ v1.1: 843/1085 commuters resolved (366 cross-hood, 477 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (stage105)  buildCommuteFlows_ v1.1: 843/1085 commuters resolved (366 cross-hood, 477 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+   fire line == candidate prediction: true; rule-home rows {"rows":40,"withEmployerKey":38,"notStatusRetired":[]}
+Citizen_Archive rows 60 -> 61; header cols 63, FormerEmployerBizId at 55, before ArchiveReason: FormerEmployerBizId
+   ARCHIVED ["POP-00918","Manju","Abebe","deceased","deceased",122,"death:C122:POP-00918","deceased",false,56,"defects-at-exit: schoolQualityUnusable,migrationIntentSet"]
+LifeHistory_Log C122 lines 3456; Story_Hook_Deck C122 52, CAREER_STAGNATION 6: ["Keisha Ramos has not advanced in 21 years","Christopher Johnson has not advanced in 61 years","Andre Turner has not advanced in 61 years","Father Miguel has not advanced in 61 years","Shanice Sanchez has not advanced in 61 years","Noor Gutierrez has not advanced in 61 years"]
+
+RETIREMENTS C122: [Retirement] lines 0 (); Status -> Retired 0 ()
+
+FOLLOW-UP for citizens retired in an earlier fire of this run (POP-00484):
+   POP-00484 Tim Allenson: Income 26845->26845; CareerStage "retired"->"retired"; EmployerBizId ""->""; CareerMobility "stagnant"->"stagnant"; FormerEmployerBizId "SELF_EMPLOYED"->"SELF_EMPLOYED"; RoleType "Retired Yoga Studio Owner"->"Retired Yoga Studio Owner"; Status "Retired"->"Retired"; CAREER_STAGNATION naming them 0; coworkers lines 0; C122 lines ["kept the coat on the hook and ate dinner in the same chair as lunch","stuck up for the neighborhood to a friend across town","walked past the renderings for the Temescal Community Health Center and decided it would n","the Temescal Community Health Center is rising, bringing a sense of pride and anticipation","split a plate with Lo Thoop at Shafter Street Coffee and argued over the bill"]
+
+BASELINE RETIRED (39, Retired before C120): changes this fire 0
+   Tier 3-4 at Income 0 in pre120: 32; still 0 now: 32; Tier 1-2 Income kept: true
+   cumulative changes since pre120: 0 []
+   coworkers lines on baseline Retired this fire: 0; on anyone: 7
+   CAREER_STAGNATION naming baseline Retired: 0
+   baseline Retired LifeHistory_Log C122 lines naming work/coworkers/workplace: 1
+     LH ["POP-00863","Daily-Sociability-Down-S","took the job at the back of the fellowship hall, the one nobody talks during"]
+   baseline Retired LifeHistory cells: 89 lines stamped Y3C18 added this fire, naming work/coworkers/workplace: 1
+     CELL ["POP-00863","Y3C18 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during"]
+Status changes this fire: 0 []; ledger rows 1085 -> 1084

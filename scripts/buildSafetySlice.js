@@ -123,7 +123,11 @@ function build(cycle, { root, beats, profiles }) {
   // pipeline.131 Cut 6: a bare "ticket" took game tickets (C119: 18 of 19 — a ticket stub, an extra ticket); a citation stays
   const SAFETY_LINE = /\b(OARI|police|officer|patrol|arrest|arrested|crime|theft|stolen|break-in|burglar|robbed|cop car|siren|(?:parking|traffic|speeding) ticket|court|custody|safer|unsafe|de-escalate)\b/i;
   let lived = 0;
-  for (const r of (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && SAFETY_LINE.test(String(r.EventText || '')))) {
+  // engine.395 (agy diff F2): a chaos car's life line now comes from the line library, its words vary — a police / OARI
+  // hit or a named mail theft is read off its EventTag (`|chaos_cars|<vehicle>|chaosOutcome:<outcome>`), not the text
+  const SAFETY_CHAOS_TAG = /\|chaos_cars\|(?:cop_car|oari_van)\b|\|chaosOutcome:mail_theft_reported\b/;
+  for (const r of (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) &&
+    (SAFETY_LINE.test(String(r.EventText || '')) || SAFETY_CHAOS_TAG.test(String(r.EventTag || ''))))) {
     if (lived >= 12) break;
     const popid = String(r.POPID || '').toUpperCase();
     if (people.some(p => p.popid === popid)) continue;

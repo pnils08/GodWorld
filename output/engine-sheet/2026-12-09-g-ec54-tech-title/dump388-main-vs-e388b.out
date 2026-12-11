@@ -1,0 +1,33 @@
+LEDGER titles whose field or price moves: 22
+  Former Designated Hitter, Oakland A's Legend | Creative & Arts → null | POP-00001 75400 → null
+  A's Marketing Director | Food & Culture → null | POP-00030 87700 → 114100
+  Elder Tech Liaison | Tech & Innovation → null | POP-00308 null → null
+  Grade Schooler | Education → null | POP-00316 null → null; POP-00743 null → null
+  Translation Services Provider | Small Business → null | POP-00354 76900 → 111200
+  Deputy Health Officer, Alameda County | Healthcare → null | POP-00554 110100 → 92800
+  Smart City Infrastructure Planner | Transit & Infrastructure → null | POP-00683 96400 → 150700
+  Healthcare Director, Atlas Bay Architects | Healthcare → null | POP-01049 100100 → 100100
+  Studio Assistant | Creative & Arts → null | POP-01070 43000 → 43000; POP-01073 42200 → 42200
+  Managing Partner, Coastline Construction | Construction & Baylight → null | POP-01092 124900 → 88000
+  Managing Partner, Foothill Builders | Construction & Baylight → null | POP-01094 126600 → 87700
+  Managing Partner, Northgate Construction | Construction & Baylight → null | POP-01095 109400 → 72700
+  Principal, Oakland Tech Collective | Tech & Innovation → null | POP-01096 193900 → 193900
+  Principal, Pacific Standard Architecture | Creative & Arts → null | POP-01097 69300 → 69300
+  Principal, Ridgeline Studio | Creative & Arts → null | POP-01098 69600 → 77900
+  Principal, Coliseum District Development | Small Business → null | POP-01099 81700 → 81700
+  Co-Founder, Gridiron Analytics | Tech & Innovation → null | POP-01107 192700 → 192700; POP-01108 194400 → 194400
+  Chief Medical Officer | Healthcare → null | POP-01171 105100 → 105100
+  Superintendent of Schools | Education → null | POP-01183 108200 → 108200
+  Special Education Director | Education → null | POP-01187 86400 → 86400
+  BART Train Conductor | Transit & Infrastructure → null | POP-01212 80500 → 80500
+  BART Train Operator | Transit & Infrastructure → null | POP-01213 85600 → 85600
+GENERIC occupations moved: 1 Co-Founder, Gridiron Analytics: Tech & Innovation → null
+  SETTLE Hospital Orderly (listed Healthcare) Healthcare → null | 90800 → null
+  SETTLE Food Bank Helper (listed Faith & Community) Food & Culture → null | 51600 → null
+  SETTLE Studio Assistant (listed Creative & Arts) Creative & Arts → null | 41300 → null
+SETTLE roles still off their listed field: Construction Engineering Trainee→Tech & Innovation, Biotech Lab Assistant→Tech & Innovation, Hospital Orderly→null, Smart Grid Trainee→null, Station Attendant→null, Teaching Assistant→null, Records Clerk→Small Business, Parks Maintenance Aide→null, Food Bank Helper→null, Studio Assistant→null, Mailroom Clerk→Small Business, Sales Associate→null
+BUSINESS fields changed: 0
+FLOORS (hold none) A D3 {"checked":485,"raised":22,"held":0,"outOfSector":117} D4 {"checked":278,"raised":30,"held":0} | B D3 {"checked":485,"raised":22,"held":0,"outOfSector":115} D4 {"checked":278,"raised":32,"held":0}
+next-fire Income differs A vs B: 2
+  POP-00354 Translation Services Provider | A 76900 B 111200 (now 76900)
+  POP-00683 Smart City Infrastructure Planner | A 130600 B 150700 (now 130600)

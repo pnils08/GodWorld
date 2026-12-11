@@ -32,7 +32,8 @@ function buildEveningSportsAndStreaming_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
   // SPORTS FROM FEED (Phase 2 populated S.sportsFeedEntries)
   // ═══════════════════════════════════════════════════════════════════════════
-  var feedEntries = S.sportsFeedEntries || [];
+  // engine.394: a question row is the builder's private word to one citizen (engine.338) — never the night's
+  var feedEntries = (typeof publicSportsFeedEntries_ === 'function' ? publicSportsFeedEntries_(S.sportsFeedEntries || []) : (S.sportsFeedEntries || []));
   var sportsSeason = S.sportsSeason || "unknown";
 
   var eveningSportsText = "(none)";
@@ -320,3 +321,4 @@ function buildEveningSportsAndStreaming_(ctx) {
 
   ctx.summary = S;
 }
+

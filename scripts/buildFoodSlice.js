@@ -25,7 +25,7 @@ const { simYearFromCycle } = require('../lib/citizenDerivation');
 const SEAT = {
   slug: 'mason-ortega', name: 'Mason Ortega', popid: 'POP-00160', desk: 'culture',
   kind: 'beat-food', domain: 'food', artifact: 'food', builder: 'buildFoodSlice.js',
-  version: 'FOOD-SLICE-5', nameRe: /mason\s*ortega/i,
+  version: 'FOOD-SLICE-6', nameRe: /mason\s*ortega/i,   // 6: engine.386 — a revenue move on tax day names the business tax
   tabs: ['Business_Ledger', 'Employment_Roster', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -52,6 +52,8 @@ function build(cycle, { root, beats, profiles }) {
     FOOD_SECTOR.test(String(b.Sector || '')) && !NOT_FOOD.test(String(b.Sector || '').trim()));
   const foodIds = new Set(food.map(b => b.BIZ_ID));
   const facts = [];
+  // engine.386: City_Treasury is not one of this seat's tabs — read beside them, and a dump without it costs nothing
+  const taxNote = K.businessTaxNote(Array.isArray(beats.City_Treasury) ? beats.City_Treasury : K.optionalTabRows(root, 'City_Treasury'), cycle);
   for (const b of food) {
     const p = prevById.get(b.BIZ_ID);
     const rev = K.num(b.Annual_Revenue), grow = K.num(b.Growth_Rate), emp = K.num(b.Employee_Count);
@@ -70,7 +72,7 @@ function build(cycle, { root, beats, profiles }) {
       const dr = rev != null && K.num(p.Annual_Revenue) != null ? rev - K.num(p.Annual_Revenue) : null;
       const de = emp != null && K.num(p.Employee_Count) != null ? emp - K.num(p.Employee_Count) : null;
       if (dg) moves.push('yearly growth rate ' + (dg > 0 ? '+' : '') + dg.toFixed(1) + ' pts');
-      if (dr) moves.push('revenue ' + (dr > 0 ? '+' : '') + money(dr));
+      if (dr) moves.push('revenue ' + (dr > 0 ? '+' : '') + money(dr) + (taxNote ? ' (' + taxNote + ')' : ''));
       if (de) moves.push((de > 0 ? '+' : '') + de + ' employees');
       if (moves.length) bits.push('since C' + prev.vs + ': ' + moves.join(', '));
     }

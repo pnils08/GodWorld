@@ -992,6 +992,7 @@ function runCareerEngine_(ctx) {
   var iStatus = idx('Status'); // engine.52 C1 — hospital status gates career activity
   var iStatusStart = idx('StatusStartCycle'); // engine.52 C1 — admission cycle for income-hit timing
   var iBirthYear = idx('BirthYear'); // engine.67 step 4 (S325) — no careers for minors
+  var iRoleW380 = idx('RoleType'); // engine.380: the job title, for whom a work line fits
   var iCareerStage = idx('CareerStage'); // engine.67 step 4 — first reader; 'retired' set at 65 by educationCareerEngine was never consumed
 
   if (iPopID < 0 || iTier < 0 || iClock < 0 || iLife < 0 || iLastUpd < 0) return;
@@ -1628,6 +1629,12 @@ function runCareerEngine_(ctx) {
     // says (CAREER_SIGN_BY_TEXT_, file scope), at the everyday size — or it is not written. The draw
     // is never rerolled, so the dice run as before; a line not written still counts against LIMIT.
     // (Was: bare Career / Career-FirstFriday / -CreationDay / -Holiday = drive +4, Career-Training +3.)
+    // engine.380 R1/R2a: a boss / colleague / shift / paycheck line only for a citizen whose job it fits
+    // (utilities/workLines.js); same one roll, so only the citizens it does not fit draw differently.
+    // R9: an "at work" line for anyone who works, the self-employed included.
+    var cAge = (iBirthYear >= 0 && Number(row[iBirthYear]) > 1900) ? simYearOf_(ctx) - Number(row[iBirthYear]) : null;
+    var cEmp = iEmployerBizId >= 0 ? row[iEmployerBizId] : '', cRole = iRoleW380 >= 0 ? row[iRoleW380] : 'job', cSt = iStatus >= 0 ? row[iStatus] : '';
+    pool = workLinePool_(pool, workLineFits_(cEmp, cRole, cSt, cAge), worksAtAll_(cEmp, cRole, cSt, cAge));
     pick = pool[Math.floor(roll() * pool.length)];
     if (trainingPool.indexOf(pick) >= 0) S.careerSignals.training += 1;
     var signed = careerTextureTag_(pick);
@@ -1687,7 +1694,9 @@ function runCareerEngine_(ctx) {
         row[iPopID],
         '',
         "CareerState",
-        ("industry=" + st.industry + "|employer=" + st.employer + "|level=" + st.level + "|careerMod=" + st.careerMod),
+        // engine.380 R8 ("The real employer"): the log row names the employer of record; the cell line keeps
+        // the size class the career state parses back for its own arithmetic.
+        ("industry=" + st.industry + "|employer=" + employerOfRecordLabel_(ctx, iEmployerBizId >= 0 ? row[iEmployerBizId] : '') + "|level=" + st.level + "|careerMod=" + st.careerMod),
         '',
         cycle
       ]);

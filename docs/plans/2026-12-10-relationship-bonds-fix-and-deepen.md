@@ -74,7 +74,10 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 2. The live off-record courtship (POP-01233) stops losing closeness in a week she lived — bench fire, row read.
 3. An `ended` row is not nudged; a ±0.25 nudge appends no history row — bench fire with planted Reflection_Intake rows.
 4. A cron's bond line names a sports rival, a tension and a dating partner by their own phrase — `loadBonds` run against live rows.
-5. With nothing ruled changed, every other bond row is equal PROD vs candidate.
+5. With the three switches neutral (`bondRomanceCarry` 1, `bondFeudEndChance` 0, `bondAllyBoostScale` 0), every other bond row is equal PROD vs candidate.
+6. One bench arm starts with the six new World_Config keys absent: they seed and the same fire reads them (seeds run at `godWorldEngine2.js:601`, the config load at `:652`).
+7. Feud endings forced (`bondFeudEndChance` 1 on the bench): each ending's line on both lives, a FEUD_ENDED row on Story_Hook_Deck; a second Cycle shows the severed row still on the tab and the pair with no new bond.
+8. The ally lift at the seed: the count of citizens lifted and by how much, read off the bench run, beside the C119 estimate below.
 
 ## Reviews reconciled
 
@@ -101,6 +104,9 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 | N1 | agy P2.7 "every Phase 5 read of eventArcs sees []" — overstated: Phase 3 (`generateCrisisBuckets.js:450,493`) and Phase 4 (`generationalEventsEngine.js:1732-1791`) push this Cycle's new arcs before Phase 5. What Phase 5 misses is arcs carried from earlier Cycles (`v3preLoader.js:234`, Phase 8) | a bench fire logging `S.eventArcs.length` at Phase5-Bonds |
 | N3 | agy §3 premises not yet checked: the bond engine reads 3 of 9 dials; the line library exposes 4 dial fields and one bond flag; about 12 coded contact lines | read at Task 10 pickup |
 | N4 | Task 8 items read but not traced: that a `lastUpdate` stamp appends a history row (`saveV3BondsToLedger_`); that retired citizens bonding is on PROD; the live Reflection_Intake header (the dump shows 8) and what owns it | read before each cut |
+| N5 | Courtship "about a month" is an estimate from three live rows (a dating bond also loses 0.5 in a week only one of the two lived; the C114 flip is at 7.41 five Cycles on) | a multi-Cycle bench soak with planted flips, or the first live flips |
+| N6 | An off-record courtship no longer bleeds but gains about 0.045 a week (10% x 0.25 + 2% x 1) — 5.5 to 8 is about a year; the live row sits at 3.5. Whether that is ruling 12's "boost" is a builder call | builder |
+| N7 | The ally lift was approved as "relationship events"; its second reader lifts every citizen-event draw (`generateCitizensEvents.js:3795`). C119 estimate: 252 citizens lifted — 191 at x1.10 (one neighbor tie), 50 at about x1.2, 11 at about x1.3, max x1.33. The seed 1 stands until the builder confirms or sets it; not live | builder, before the bench |
 | N2 | Why the `GC:` partner counts as absent (agy: never in the active pool) — the fall is on the row; the cause is read, not yet traced to the pool builder | wiring card for the active pool before the cut |
 
 ### New concepts
@@ -114,6 +120,7 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 
 ## Changelog
 
+- 2026-12-10 (engine-sheet, S836) — Advisor read before close. Checked: a severed pair is refused at all three doors (`bondExists_`, the meeting key set, the triangle); `purgeInactiveBonds_` has no caller; the checkpoint carries the queued replace, not the bond array; a hook of this shape reaches Story_Hook_Deck (ROMANCE_BEGUN rows, Culture Desk); seeds run before the config load. Open: N5–N7. Stub map regenerated on e397. Said to the builder: a scratchpad script read the bond line on live sheets twice before the spend guard named the file (read-only, no model call); the dry run through the real wake script is owed under his unlock.
 - 2026-12-10 (engine-sheet, S836) — Builder ruled J5–J7 (labels verbatim above). Tasks 6-7 built on e397 `0491a5bca`: engine397Bonds 62/62, the 86 suites loading the changed files as main. Left: Task 9 bench after Sun 2026-12-13 (behind e369 Task 3, e390, e393), then PROD.
 - 2026-12-10 (engine-sheet, S836) — Built: Tasks 2-4 and 8 on e397 (engine397Bonds 37/37; the 75 suites loading these files as main); Task 5 live on main. Task 6 designed: truce and cut-off cannot run as `resolveRivalry_` wrote them. Open: J5 numbers, J6 lines, J7 alliance boost.
 - 2026-12-10 (engine-sheet, S836) — Builder ruled J1–J4 (labels verbatim above). Queue note: e390 and e393 (own branches, ahead on the sandbox) also edit bondEngine.js, wakePerception.js and godWorldEngine2.js — e397 lands after them, merged with main in its worktree.

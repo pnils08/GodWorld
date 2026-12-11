@@ -3584,9 +3584,9 @@ async function runWrite(assign) {
     fs.copyFileSync(draftPath, keptFile);
     const note = sentBack.noteOf(fs.readFileSync(draftPath, 'utf8'), gate);
     fs.writeFileSync(noteFile, JSON.stringify(note, null, 2));
-    rounds.push({ round: n, draft: path.relative(ROOT, keptFile), findings: note.findings.length, grade: note.grade,
+    rounds.push({ round: n, draft: path.relative(ROOT, keptFile), findings: note.findings.length, failing: sentBack.failingOf(gate), grade: note.grade,
       rheaPass: gate.rhea ? gate.rhea.pass : null });
-    findingsBefore = note.findings.length;
+    findingsBefore = sentBack.failingOf(gate);   // the stop rule counts what fails the piece, not notes
     log('sent back to ' + (byline ? byline.name : desk) + ' (' + n + '): ' + note.findings.length + ' finding(s)' +
       (note.grade ? ', graded ' + note.grade.score + '/' + note.grade.max : ''));
     try {

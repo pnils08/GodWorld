@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.114 → read Fri 12-11's 18:15 write: first send-back round (paragraphs kept), Jax's next gated piece. pipeline.131 → Cut 7 after Fri's write, then 8. engine.396 → build Task 1, then 2a, 2b, 5. engine.394 → Task 5 against the True Source cards, 4, then 2 (after Cut 7). Hold: IA worker.
 
-**NEXT[engine-sheet]:** infrastructure.19 → world-view/README §Next up: C120 page check + smoke before the publish, then the light. engine.397 → bench e397 after Sun 12-13 behind e390 / e393, then PROD; wake dry run owed under his unlock. pipeline.110 → read D5's Mon 12-14 wake. engine.388 / 389 → bench after C121. Hold engine.116.
+**NEXT[engine-sheet]:** infrastructure.19 → world-view/README §Next up: C120 page check + smoke before the publish; his three asks are §Asks there. engine.397 → bench e397 after Sun 12-13 behind e390 / e393, then PROD; wake dry run owed under his unlock. pipeline.110 → read D5's Mon 12-14 wake. engine.388 / 389 → bench after C121. Hold engine.116.

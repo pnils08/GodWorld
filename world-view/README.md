@@ -94,6 +94,12 @@ Remaining work, in order. Each is checked the same way as today's: a check rule 
 4. **The five wordings** — settled 12-11, all stay as built (builder, of each): "In care since week…", "Easter this week", the hard color for a falling-out, "In the paper" as printed only, the ticketed citizen named at city hall ("Keep the name").
 5. **Still open on the list:** I10 stadiums rise (which record gives a stadium's built share is not read yet: find it in the sheets before drawing), I13 a room's own tone (the muffle is in; needs the builder's ear), N6 dial moves (not picked 12-10 — do not re-offer).
 
+**Asks (for the builder, 2026-12-11):**
+
+1. **A stadium rising week by week (I10)** needs a record of how far it is built, and none exists: the Baylight initiative's row carries a phase (`construction-active`) and dated milestone notes, no share; the two stadium rows on the business ledger carry none. What should the page read?
+2. **His ear and eye:** the indoor sound (the street heard through a wall — how dull, how quiet) and the light of the day on a real phone. Both were checked by state and by headless pictures only.
+3. **Picks** from the ideas below.
+
 Ideas, not built and not approved — each needs the builder's pick. All read rows the engine already writes; none invents anything.
 
 - **The night as a fourth part of the day.** 127 night lines a week say what someone did last night: 29 stayed in and watched a named show, 23 went out, 20 felt the crowd. Lit windows for the ones who stayed in, the named place busy for the ones who went out.

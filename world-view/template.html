@@ -173,6 +173,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 }
 #person pre.page { font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre; overflow-x: auto; margin: 6px 0; }
 #person .said { font: italic 400 15px/1.3 var(--story); margin: 2px 0 4px; }
+body.dead #keys, body.dead #hint, body.dead #tip, body.dead #legend, body.dead #bar { display: none; }
 #note { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 34ch; text-align: center; font: italic 400 18px/1.4 var(--story); }
 @media (max-width: 720px) { #top { flex-wrap: nowrap; flex-direction: column; } }
 @media (max-width: 560px) { #keys button { padding: 8px 11px; font-size: 12px; } .tag .line { font-size: 14px; } #facts { font-size: 12px; } #legend { display: none; } }
@@ -265,7 +266,9 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 'use strict';
 var DATA = /*__DATA__*/null;
 var $ = function (id) { return document.getElementById(id); };
-if (!window.THREE || !DATA) { $('note').hidden = false; return; }
+if (!window.THREE || !DATA) { // no picture: say which it is (work list M3), and take away the keys that would do nothing
+  if (!window.THREE) $('note').textContent = 'The 3D drawing library did not load: the connection is offline or is blocking it. Reload the page to try again.';
+  $('note').hidden = false; document.body.classList.add('dead'); return; }
 
 var KIND = { m: '#ffc94d', v: '#6fd3ff', t: '#ff9ecb', h: '#ff6b5e', s: '#7be08a', p: '#f3e6cf' };
 var ROAD = 6.4, WALK = 10.2, SPEED = 3.2, LANE = 2.4, FLY = 5.2; // FLY: how high the flight rides, clear of the roofs of the vans below it
@@ -324,7 +327,7 @@ var WX = /rain/.test(WXT) ? 'rain' : /fog/.test(WXT) ? 'fog' : /overcast/.test(W
 // ---------- renderer ----------
 var renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { $('note').hidden = false; return; }
+catch (e) { $('note').hidden = false; document.body.classList.add('dead'); return; } // (3D graphics turned off: the note's own words)
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 $('stage').appendChild(renderer.domElement);
 var scene = new THREE.Scene();

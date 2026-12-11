@@ -68,6 +68,10 @@ const { chromium } = require('playwright');
       await tp.close(); out.tie.runs++; out.tie.setOff += r.over;
       if (r.met && r.crossed) { out.tie.met = hood + ', ' + ['morning', 'afternoon', 'evening'][part] + ': ' + r.over + ' set off, ' + r.crossed + ' over the stripes, ' + r.met + ' met, in ' + r.sim + ' s of street time'; break; } }
       if (out.tie.met) break; } }
+  // the 3D library blocked (work list M3): the page says so in plain words and shows no dead keys
+  { const np = await b.newPage({ viewport: { width: 420, height: 800 } }); await np.route(/cdnjs|jsdelivr/, r => r.abort());
+    await np.goto('file://' + require('path').resolve(process.argv[2]), { waitUntil: 'load' }); await np.waitForTimeout(1500);
+    out.no3d = await np.evaluate(() => { const n = document.getElementById('note'), k = document.getElementById('keys'); return [n.hidden, n.textContent, k ? getComputedStyle(k).display : 'none']; }); await np.close(); }
   const hallAll = out.hall; if (out.hall.length > 300) out.hall = out.hall.slice(0, 120) + ' … ' + out.hall.slice(out.hall.search(/worked this week/i), out.hall.search(/worked this week/i) + 520);
   console.log(JSON.stringify(out, null, 1)); console.log(errs.slice(0, 8).join('\n') || 'no page errors');
   await b.close();
@@ -93,6 +97,7 @@ const { chromium } = require('playwright');
   if (!/Back to the front of/.test(out.room)) bad.push('a link into a room did not go inside');
   if (!T.paper) skipped.push('nobody on a street is in a printed piece'); else if (!/Week \d+/.test(out.paper)) bad.push('a person named in a printed piece does not show it');
   if (!T.hall || !T.hall.bets) skipped.push('nobody on city hall\'s street has a slip'); else if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
+  if (out.no3d[0] || !/did not load/.test(out.no3d[1]) || out.no3d[2] !== 'none') bad.push('with the 3D library blocked the page did not say so, or left its keys up');
   if (out.tie.met) console.log('a friend across the road: ' + out.tie.met); else if (!out.tie.setOff) skipped.push('nobody had a friend across the road on the six busiest streets'); else bad.push(out.tie.setOff + ' set off across the road for a friend on the six busiest streets and none was seen to arrive');
   if (skipped.length) console.log('skipped (the week has no such row): ' + skipped.join('; '));
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }

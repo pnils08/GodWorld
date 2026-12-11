@@ -265,6 +265,34 @@ function ensureEngine192Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.396 Task 1 (docs/plans/2026-12-10-schools-public-and-private.md; builder 2026-12-10: "Child gets own
+// score", "private from k-masters would be school quality 10"): the private path's score, and the lines the
+// 18th-birthday draw and the 22-28 graduation carried in code, seeded at those values — a fire at the seeds
+// is today's draw with the same random stream. Readers throw by name (schoolDial_, graduationFourYearAt_).
+var ENGINE396_CONFIG_SEEDS = [
+  ['privateSchoolQuality', 10, 'engine.396 the SchoolQuality a child aged 5-17 carries while their household is on the private path (Household_Ledger SchoolPath = private); a public child carries the hood SchoolQualityIndex', 1, 10, false],
+  ['settleHouseholdTwoAt', 140000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this adds 2 to the draw', 0, 10000000, false],
+  ['settleHouseholdOneAt', 60000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this (and under settleHouseholdTwoAt) adds 1', 0, 10000000, false],
+  ['settleSchoolTwoAt', 8, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this adds 2 (11 = never)', 0, 11, false],
+  ['settleSchoolOneAt', 6, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this (and under settleSchoolTwoAt) adds 1 (11 = never)', 0, 11, false],
+  ['settleRoughDropoutShare', 0.15, 'engine.396 18th-birthday draw: share of rough-band 18-year-olds who start as hs-dropout instead of hs-diploma', 0, 1, false],
+  ['graduationFourYearAt', 8, 'engine.396 the 22-28 [Graduation] from hs-diploma: SchoolQuality at or over this earns bachelors, under it associates (a trade field takes trade-cert either way; 11 = never bachelors)', 0, 11, false]
+];
+
+function ensureEngine396Config_(ss) {
+  if (!ss) throw new Error('engine.396 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.396 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE396_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE396_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.396 config: post-write verification failed');
+  }
+  Logger.log('engine.396 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // engine.286 Task 6 (builder 2026-10-09 / standing rules 2026-10-10): civic role events —
 // skew up over down, the heavier the rarer (small >= medium >= large at every aura), fires less than every Cycle.
 var ENGINE286_CONFIG_SEEDS = [

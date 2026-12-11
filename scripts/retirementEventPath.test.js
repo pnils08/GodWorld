@@ -24,7 +24,7 @@ const CYCLE = 8002;
 function make(over, cfg) {
   const ctx = { config: Object.assign({ cycleCount: CYCLE, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
     griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3,
-    pensionShare: 0.40, pensionShareMediaCivic: 0.60 }, cfg || {}),
+    pensionShare: 0.40, pensionShareMediaCivic: 0.60, graduationFourYearAt: 8 }, cfg || {}),
     summary: { cycleId: CYCLE }, now: 'synthetic', rng: () => 0.6, logRows: [],
     ss: { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => BIZ.map(r => r.slice()) }) } : null } };
   const v = Object.assign({ POPID: 'SYNTH-RET', First: 'Synthetic', Last: 'Retiree', Tier: 4, ClockMode: 'ENGINE', LifeHistory: '', LastUpdated: '',

@@ -609,6 +609,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensurePipeline125Config_(ss); // pipeline.125 UNDOCKED cast size, game-points Cycle K (0 = off), pilot lines from the night (0 = off), same self-arm contract
     ensureEngine387Config_(ss);  // engine.387 same-house slots for the night's spots and dinners, UNDOCKED on the TV slate, same self-arm contract
     ensureEngine391Config_(ss);  // engine.391 the night draw's fame tilt, pilots, world count; the scandal roll's rate, weights, dials, band, exempt pillars
+    ensureEngine396Config_(ss);  // engine.396 the private path's school score; the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1886,
+  "functionsMapped": 1897,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -1770,6 +1770,7 @@
         "phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_",
         "phase03-population/applyDemographicDrift.js::businessDistressShare_",
         "phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_",
+        "phase04-events/chaosCarsEngine.js::chaosHitAgain_",
         "phase04-events/chaosCarsEngine.js::runChaosShip_",
         "phase04-events/worldEventsEngine.js::worldEventsEngine_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
@@ -3026,6 +3027,14 @@
         "phase04-events/careJusticeService.js::runCareJusticeDemand_"
       ]
     },
+    "chaosEclDraws": {
+      "writers": [
+        "phase04-events/chaosCarsEngine.js::chaosEclPick_"
+      ],
+      "readers": [
+        "phase04-events/chaosCarsEngine.js::chaosEclPick_"
+      ]
+    },
     "chaosBusinessFold": {
       "writers": [
         "phase04-events/chaosCarsEngine.js::accumulateBusinessEvent_"
@@ -3060,6 +3069,15 @@
         "phase04-events/chaosCarsEngine.js::runChaosShip_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_"
+      ]
+    },
+    "chaosHitsThisCycle": {
+      "writers": [
+        "phase04-events/chaosCarsEngine.js::runChaosEvent_"
+      ],
+      "readers": [
+        "phase04-events/chaosCarsEngine.js::runChaosEvent_",
+        "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
     "chaosTransit": {
@@ -4904,6 +4922,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine369Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine387Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine391Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine396Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",
@@ -5314,6 +5333,7 @@
         "phase05-citizens/bondEngine.js::householdTypeById_",
         "phase05-citizens/bondEngine.js::marryCitizens_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
+        "phase05-citizens/educationCareerEngine.js::privateSchoolHouseholds_",
         "phase05-citizens/educationCareerEngine.js::settleAdulthood_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
         "phase05-citizens/generationalWealthEngine.js::processMoneyLoop_",

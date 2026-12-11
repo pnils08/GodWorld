@@ -46,7 +46,8 @@
  * - Reads UNI/MED/CIV flags from Simulation_Ledger via ctx.ledger
  * - Career engine owns promotions; this file never reads EducationLevel for them
  * - Uses school quality from Neighborhood_Demographics (own tracking sheet,
- *   read directly — not SL-related)
+ *   read directly — not SL-related) and, since engine.396, the household's
+ *   SchoolPath from Household_Ledger (read directly; absent column = public)
  *
  * Story Hooks:
  * - SCHOOL_QUALITY_CRISIS (severity 8): School quality <3
@@ -675,16 +676,64 @@ function detectCareerMobility_(ctx, cycle, rng) {
 // function still runs as a guard: if a real value ever dropped below the gates it would
 // surface, but in canon it should not. The columns feed POSITIVE display downstream
 // (buildNeighborhoodCards/MCP, buildInitiativePackets, buildCivicVoicePackets).
+// TRUED (engine.396, 2026-12-11): the note above is about checkSchoolQuality_'s two hooks, not the stamp
+// below. The columns are no longer static backfill: since engine.192 they drift every Cycle from causes
+// (driftNeighborhoodEducation_, updateNeighborhoodDemographics.js) and checkSchoolQuality_ fires on a crossing.
+// engine.396 Task 1 (builder 2026-12-10: "Child gets own score", "Snap"): World_Config reads for the school
+// path and the 18th-birthday bands. Seeded by ensureEngine396Config_ at engine open at the values the code
+// carried; a missing, blank or out-of-range cell throws by name (ADR-0015) — never a silent default.
+function schoolDial_(ctx, key, min, max) {
+  var raw = ctx && ctx.config ? ctx.config[key] : null;
+  var v = (raw == null || String(raw).trim() === '' || typeof raw === 'boolean') ? NaN : Number(raw); // a blank cell is missing, not 0
+  if (!isFinite(v) || v < min || v > max) {
+    throw new Error('engine.396: World_Config ' + key + ' missing or outside ' + min + '..' + max + ' (' + raw + ') — ensureEngine396Config_ did not run (ADR-0015)');
+  }
+  return v;
+}
+// The five numbers the 18th-birthday draw reads, in one read before any row moves.
+function settleDials_(ctx) {
+  return {
+    householdTwoAt: schoolDial_(ctx, 'settleHouseholdTwoAt', 0, 10000000),
+    householdOneAt: schoolDial_(ctx, 'settleHouseholdOneAt', 0, 10000000),
+    schoolTwoAt: schoolDial_(ctx, 'settleSchoolTwoAt', 0, 11),
+    schoolOneAt: schoolDial_(ctx, 'settleSchoolOneAt', 0, 11),
+    roughDropoutShare: schoolDial_(ctx, 'settleRoughDropoutShare', 0, 1)
+  };
+}
+
+// engine.396: households on the private path, off Household_Ledger `SchoolPath` (written by the school
+// quarter, Task 2b). No sheet, no column, or a blank cell = public — a tab without the header reads as
+// today, never a throw (plan pre-mortem 5).
+function privateSchoolHouseholds_(ss) {
+  var out = {};
+  var sheet = ss && ss.getSheetByName ? ss.getSheetByName('Household_Ledger') : null;
+  if (!sheet) return out;
+  var v = sheet.getDataRange().getValues();
+  if (!v.length) return out;
+  var hId = v[0].indexOf('HouseholdId'), hPath = v[0].indexOf('SchoolPath');
+  if (hId < 0 || hPath < 0) return out;
+  for (var i = 1; i < v.length; i++) {
+    var id = String(v[i][hId] || '').trim();
+    if (id && String(v[i][hPath] || '').trim().toLowerCase() === 'private') out[id] = true;
+  }
+  return out;
+}
+
 function updateMinorSchoolQuality_(ss, ctx, cycle) {
-  // engine.57 P4: minors (< 18) in a household get SchoolQuality stamped from
-  // their neighborhood's SchoolQualityIndex. ctx.ledger mutation; Phase 10
-  // commits. Adults and household-less rows untouched.
+  // The child's own school score (engine.57 P4, engine.396 Task 1): each Cycle every minor (< 18) in a
+  // household carries their path's number — public: the hood's SchoolQualityIndex (+1 on an Established+
+  // heritage line, cap 10); private (household marked `private`, child 5–17): World_Config
+  // privateSchoolQuality. A sports-layer row is a professional, not a pupil, and is not stamped (the two
+  // other education steps already skip it). ctx.ledger mutation; Phase 10 commits. Adults and
+  // household-less rows untouched.
+  var privateQuality = schoolDial_(ctx, 'privateSchoolQuality', 1, 10); // read before any row moves
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return 0;
   var idx = function(n) { return header.indexOf(n); };
   var iBirth = idx('BirthYear'), iHood = idx('Neighborhood'),
-      iHH = idx('HouseholdId'), iSQ = idx('SchoolQuality'), iStatus = idx('Status');
+      iHH = idx('HouseholdId'), iSQ = idx('SchoolQuality'), iStatus = idx('Status'),
+      iClock = idx('ClockMode'), iEcon = idx('EconomicProfileKey');
   if (iSQ < 0 || iBirth < 0 || iHood < 0) return 0;
 
   var demoSheet = ss.getSheetByName('Neighborhood_Demographics');
@@ -695,6 +744,7 @@ function updateMinorSchoolQuality_(ss, ctx, cycle) {
   if (dHood < 0 || dQ < 0) return 0;
   var qualityByHood = {};
   for (var d = 1; d < demo.length; d++) qualityByHood[demo[d][dHood]] = Number(demo[d][dQ]) || 5;
+  var privateHH = iHH >= 0 ? privateSchoolHouseholds_(ss) : {};
 
   var simYear = simYearOf_(ctx, cycle);
   // engine.65 (S323): heritage tier unlock — a kid in an Established+ line
@@ -708,15 +758,22 @@ function updateMinorSchoolQuality_(ss, ctx, cycle) {
     var row = rows[r];
     var status = (row[iStatus] || 'active').toString().toLowerCase();
     if (status === 'deceased' || status === 'inactive') continue;
+    if (isSportsLayerRow_(row, iClock, iEcon)) continue; // engine.396: a minor under contract keeps the cell they hold
     var by = Number(row[iBirth]) || 0;
     if (by <= 0) continue;
     var age = simYear - by;
     if (age >= 18) continue;
-    if (iHH >= 0 && !String(row[iHH] || '').trim()) continue; // household kids only
-    var q = qualityByHood[row[iHood]];
-    if (q === undefined) continue;
-    var hLine = iPopSQ >= 0 ? lineByPop[String(row[iPopSQ] || '').trim()] : null;
-    if (hLine && heritageRank_(hLine.tier) >= 1) q = Math.min(10, q + 1);
+    var hhId = iHH >= 0 ? String(row[iHH] || '').trim() : '';
+    if (iHH >= 0 && !hhId) continue; // household kids only
+    var q;
+    if (age >= 5 && hhId && privateHH[hhId]) {
+      q = privateQuality; // the private path's number, whatever the hood
+    } else {
+      q = qualityByHood[row[iHood]];
+      if (q === undefined) continue;
+      var hLine = iPopSQ >= 0 ? lineByPop[String(row[iPopSQ] || '').trim()] : null;
+      if (hLine && heritageRank_(hLine.tier) >= 1) q = Math.min(10, q + 1);
+    }
     if (Number(row[iSQ]) !== q) { row[iSQ] = q; set++; }
   }
   if (set > 0) ctx.ledger.dirty = true;
@@ -1158,6 +1215,9 @@ function settleAdulthood_(ctx, cycle, rng) {
       iParents = idx('ParentIds'), iEdu = idx('EducationLevel'), iRole = idx('RoleType'),
       iInc = idx('Income'), iEcon = idx('EconomicProfileKey'), iEmployer = idx('EmployerBizId');
   if (iBirth < 0 || iLife < 0 || iEdu < 0 || iRole < 0 || iInc < 0) return results;
+  // engine.396 Task 1: the draw's bands are World_Config dials, read here — before any row moves, on every
+  // Cycle, so a missing dial stops the step on a week nobody turns 18 too.
+  var dials = settleDials_(ctx);
 
   var simYear = simYearOf_(ctx, cycle);
   var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
@@ -1229,12 +1289,13 @@ function settleAdulthood_(ctx, cycle, rng) {
     }
 
     // The draw: household income band + school quality + best parent edu,
-    // plus upward-only jitter. Bands per plan §T4: rich ≥140k HH / rough <60k.
+    // plus upward-only jitter. The household and school lines are the settle* dials
+    // (seeded 140k / 60k and 8 / 6 — plan §T4's bands).
     var score = 0;
     var hhInc = hhIncome[String(row[iHH] || '').trim()] || 0;
-    if (hhInc >= 140000) score += 2; else if (hhInc >= 60000) score += 1;
+    if (hhInc >= dials.householdTwoAt) score += 2; else if (hhInc >= dials.householdOneAt) score += 1;
     var sq = iSQ >= 0 ? (Number(row[iSQ]) || 0) : 0;
-    if (sq >= 8) score += 2; else if (sq >= 6) score += 1;
+    if (sq >= dials.schoolTwoAt) score += 2; else if (sq >= dials.schoolOneAt) score += 1;
     var parentRank = 0;
     if (iParents >= 0 && row[iParents]) {
       var pids = [];
@@ -1262,7 +1323,7 @@ function settleAdulthood_(ctx, cycle, rng) {
     var band = total >= 5 ? 'rich' : (total >= 2 ? 'solid' : 'rough');
     var b = ADULT_START_BANDS[band];
 
-    row[iEdu] = (band === 'rough' && rng() < 0.15) ? 'hs-dropout' : b.edu;
+    row[iEdu] = (band === 'rough' && rng() < dials.roughDropoutShare) ? 'hs-dropout' : b.edu;
 
     // engine.144 loops 1+2 (S411): the FIELD first — parents' fields, the hood's
     // businesses, the school years on the LifeHistory — then the role for that

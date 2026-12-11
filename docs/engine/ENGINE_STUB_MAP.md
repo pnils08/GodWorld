@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-10 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-11 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -102,6 +102,9 @@
   Sheets: World_Config
 
 - **ensureEngine192Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine396Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine286Config_(ss)**
@@ -983,6 +986,17 @@
 - **careJusticeOtherResident_(demand, trackedIntakesByHood, everyHood)**
 
 ### chaosCarsEngine.js
+- **chaosDesk_(vehicleName, scope)**
+
+- **chaosMoodNegative_(scope, outcome)**
+
+- **chaosEclPick_(ctx, rng, family, vehicleName, outcomeName, fallback)**
+  Reads: S.chaosEclDraws
+  Writes: S.chaosEclDraws
+
+- **chaosHitAgain_(S, cycle, hood, outcomeName)**
+  Reads: S.previousCycleState
+
 - **chaosTicketFine_(ctx, row, cycle, cfg)**
 
 - **chaosChargeGravity_(outcome)**
@@ -1055,8 +1069,8 @@
 - **pickTargetByScope_(rng, ctx, scope, vehicle)**
 
 - **runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label)**
-  Reads: S.chaosCarsEvents, S.chaosTransit, S.contractSeeds, S.hospitalEvents, S.judicialEvents, S.storySeeds, S.tier1ChaosEvents
-  Writes: S.chaosCarsEvents, S.chaosTransit, S.hospitalEvents, S.judicialEvents, S.tier1ChaosEvents
+  Reads: S.chaosCarsEvents, S.chaosHitsThisCycle, S.chaosTransit, S.contractSeeds, S.hospitalEvents, S.judicialEvents, S.storySeeds, S.tier1ChaosEvents
+  Writes: S.chaosCarsEvents, S.chaosHitsThisCycle, S.chaosTransit, S.hospitalEvents, S.judicialEvents, S.tier1ChaosEvents
 
 - **chaosLog1p_(x)**
 
@@ -1078,7 +1092,7 @@
   Writes: S.chaosCarsEvents, S.chaosShip
   Config: ctx.config.chaosShipChancePerCycle
 
-- **chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting)**
+- **chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting, rng)**
   Reads: S.worldEvents
   Writes: S.worldEvents
 
@@ -1162,7 +1176,10 @@
 
 - **graduationTradeTrack_(skillTags)**
 
-- **graduationCredential_(current, schoolQuality, skillTags)**
+- **graduationFourYearAt_(ctx)**
+  Config: ctx.config.graduationFourYearAt
+
+- **graduationCredential_(current, schoolQuality, skillTags, fourYearAt)**
 
 - **hasGraduated_(lifeHistory)**
 
@@ -2058,6 +2075,13 @@
 - **detectCareerMobility_(ctx, cycle, rng)**
   Reads: S.storyHooks
   Writes: S.storyHooks
+
+- **schoolDial_(ctx, key, min, max)**
+
+- **settleDials_(ctx)**
+
+- **privateSchoolHouseholds_(ss)**
+  Sheets: Household_Ledger
 
 - **updateMinorSchoolQuality_(ss, ctx, cycle)**
   Reads: S.heritage
@@ -3815,7 +3839,7 @@
 - **compactChaosTransit_(ct)**
 
 - **finalizeCycleState_(ctx)**
-  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
+  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosHitsThisCycle, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
   Writes: S.cycleFinalState, S.cycleFinalizedAt, S.previousCycleState
   Config: ctx.config.cycleCount
 
@@ -4962,6 +4986,10 @@
   Sheets: Initiative_Tracker
 
 ### setupSportsFeedValidation.js
+- **isCitizenOnlyFeedEntry_(e)**
+
+- **publicSportsFeedEntries_(entries)**
+
 - **setupSportsFeedValidation()**
   Sheets: Oakland_Sports_Feed
 
@@ -5165,4 +5193,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1886
+**Functions mapped:** 1897

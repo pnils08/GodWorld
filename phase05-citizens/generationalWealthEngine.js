@@ -1973,11 +1973,43 @@ function schoolPathPlan_(households) {
   }
   return { lines: lines, paths: paths };
 }
+// engine.396 — the private bill's line until the builder's words land on the ECL pool lifeEvent.school.private
+// (grok drafts, agy checks, the builder approves word for word). Slots: {amount} (the family's whole bill),
+// {place} (the hood's private place, else "a private school in <hood>"), {children}.
+var PRIVATE_SCHOOL_BILL_TEXT_ = ['The family paid {amount} for the quarter at {place}, {children}.'];
+
+// World_Config schoolPrivateBizIds: the Business_Ledger rows the builder classed as the private system ("Classify, plus the
+// college"; the paid places "Private system", 2026-12-11). Comma-separated BIZ ids; a missing or blank cell throws (ADR-0015).
+function schoolPrivatePlaceIds_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.schoolPrivateBizIds : null;
+  if (typeof raw !== 'string' || !raw.trim()) throw new Error('engine.396: World_Config schoolPrivateBizIds missing or blank — ensureEngine396Config_ did not run (ADR-0015)');
+  return raw.split(',').map(function(x) { return x.trim().toUpperCase(); }).filter(function(x) { return x; });
+}
+// hood -> the Name of its private place: the listed rows by Business_Ledger Neighborhood; with two in one hood, the lower
+// BIZ id (deterministic). Read once a school quarter, only when a family is billed. No sheet or no row = no name.
+function schoolPrivatePlaceByHood_(ss, ids) {
+  var out = {}, by = {};
+  var sheet = ss ? ss.getSheetByName('Business_Ledger') : null;
+  if (!sheet) return out;
+  var v = sheet.getDataRange().getValues(), h = v[0] || [];
+  var iId = h.indexOf('BIZ_ID'), iName = h.indexOf('Name'), iHood = h.indexOf('Neighborhood');
+  if (iId < 0 || iName < 0 || iHood < 0) return out;
+  var want = {}; for (var k = 0; k < ids.length; k++) want[ids[k]] = true;
+  for (var r = 1; r < v.length; r++) {
+    var id = String(v[r][iId] || '').trim().toUpperCase(), hood = String(v[r][iHood] || '').trim(), name = String(v[r][iName] || '').trim();
+    if (!want[id] || !hood || !name) continue;
+    if (!by[hood] || id < by[hood].id) by[hood] = { id: id, name: name };
+  }
+  for (var hd in by) if (by.hasOwnProperty(hd)) out[hd] = by[hd].name;
+  return out;
+}
+
 function collectPrivateSchool_(ss, ctx, cycle) {
-  var results = { quarter: false, families: 0, privateFamilies: 0, children: 0, payers: 0, collected: 0, borrowed: 0, pathChanges: 0 };
+  var results = { quarter: false, families: 0, privateFamilies: 0, children: 0, payers: 0, collected: 0, borrowed: 0, pathChanges: 0, lines: 0 };
   var yearly = schoolMoneyDial_(ctx, 'privateSchoolYearlyCost', 0, 1000000);
   var quarterCycles = schoolMoneyDial_(ctx, 'schoolQuarterCycles', 0, 52, true);
   var offset = schoolMoneyDial_(ctx, 'schoolQuarterOffset', 0, 51, true);
+  var privatePlaceIds = schoolPrivatePlaceIds_(ctx);
   if (!(yearly > 0)) return results;
   if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, 0)) return results;
   var hhSheet = ss.getSheetByName('Household_Ledger');
@@ -2074,12 +2106,17 @@ function collectPrivateSchool_(ss, ctx, cycle) {
   // the marks land before any charge: a throw in the bills cannot leave a charged family unmarked
   if (pathDirty) hhSheet.getRange(2, cPath + 1, pathCol.length, 1).setValues(pathCol);
   if (cycleDirty) hhSheet.getRange(2, cPathCycle + 1, cycleCol.length, 1).setValues(cycleCol);
+  // builder 2026-12-11: "Every adult, whole bill" — every adult of the family carries the line, and the line names what the
+  // family paid, not the adult's share; "Name it if there is one" — the hood's private place (World_Config schoolPrivateBizIds).
+  // The words come from the ECL pool lifeEvent.school.private ({amount} {place} {children}); one draw per family.
+  var placeByHood = toBill.length ? schoolPrivatePlaceByHood_(ss, privatePlaceIds) : {};
+  var rngS = toBill.length ? safeRand_(ctx) : null, schoolDraws = {};
   for (var b = 0; b < toBill.length; b++) {
     var f = toBill[b];
     var ratio = ratios[f.hood];
     var bill = Math.round(f.kids * yearly / 4 * ratio);
     if (!(bill > 0)) continue;
-    var billed = 0;
+    var billed = 0, familyPaid = 0, borrowedBy = {};
     for (var a = 0; a < f.adultRows.length; a++) {
       // the last adult takes the rounding, so the household pays exactly its bill
       var share = a === f.adultRows.length - 1 ? bill - billed
@@ -2091,18 +2128,26 @@ function collectPrivateSchool_(ss, ctx, cycle) {
       if (!paid) continue; // a NetWorth that cannot be read is never overwritten
       results.payers++;
       results.collected += paid.paid;
-      if (paid.borrowed) results.borrowed++;
+      familyPaid += paid.paid;
+      if (paid.borrowed) { results.borrowed++; borrowedBy[a] = true; }
       if (iWealth >= 0) {
         aRow[iWealth] = deriveWealthLevel_(iInc >= 0 ? (Number(aRow[iInc]) || 0) : 0, iInher >= 0 ? (Number(aRow[iInher]) || 0) : 0,
           Number(aRow[iNW]) || 0, iDebt >= 0 ? (Number(aRow[iDebt]) || 0) : 0);
       }
-      if (iLife >= 0) {
-        var life = String(aRow[iLife] || '');
-        aRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] paid $' + paid.paid + ' for the quarter at private school in ' +
-          (f.hood || 'the neighborhood') + ', ' + f.kids + (f.kids === 1 ? ' child' : ' children') +
-          (paid.borrowed ? ' — more than the savings could hold, borrowed to cover it' : '');
-      }
     }
+    if (!(familyPaid > 0) || iLife < 0) continue;
+    var text = eclUrnPick_(rngS, ctx.summary, 'lifeEvent.school', 'private', '', schoolDraws, PRIVATE_SCHOOL_BILL_TEXT_, 'hardcoded.school.private', false)
+      .replace(/\{amount\}/g, '$' + familyPaid)
+      .replace(/\{place\}/g, placeByHood[f.hood] || ('a private school in ' + (f.hood || 'the neighborhood')))
+      .replace(/\{children\}/g, f.kids + (f.kids === 1 ? ' child' : ' children'));
+    for (var la = 0; la < f.adultRows.length; la++) {
+      var lRow = f.adultRows[la].row;
+      var life = String(lRow[iLife] || '');
+      lRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] ' + text +
+        (borrowedBy[la] ? ' — more than the savings could hold, borrowed to cover it' : '');
+      results.lines++;
+    }
+    ctx.ledger.dirty = true;
   }
   if (results.payers) ctx.ledger.dirty = true;
   S_privateSchoolPublish_(ctx, cycle, results, plan);

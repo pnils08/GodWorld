@@ -2350,8 +2350,15 @@
 
 - **schoolPathPlan_(households)**
 
+- **schoolPrivatePlaceIds_(ctx)**
+  Config: ctx.config.schoolPrivateBizIds
+
+- **schoolPrivatePlaceByHood_(ss, ids)**
+  Sheets: Business_Ledger
+
 - **collectPrivateSchool_(ss, ctx, cycle)**
   Sheets: Household_Ledger
+  RNG: ctx.rng / safeRand_(ctx)
 
 - **S_privateSchoolPublish_(ctx, cycle, results, plan)**
   Writes: S.privateSchools
@@ -5217,4 +5224,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1907
+**Functions mapped:** 1909

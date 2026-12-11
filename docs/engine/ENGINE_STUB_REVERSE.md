@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 181 · **Functions mapped:** 1907 · **S.* fields:** 405 · **Sheets:** 65
+**Files scanned:** 181 · **Functions mapped:** 1909 · **S.* fields:** 405 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -443,7 +443,7 @@ Sheet detection: `getSheetByName`, `queue*Intent_`, known sheet-name string + wr
 | `_CycleCheckpoint` | _(none)_ | `phase10-persistence/cycleCheckpoint.js::getCheckpointSheet_` | 0 | 1 |
 | `Advancement_Intake1` | _(none)_ | `phase05-citizens/processAdvancementIntake.js::checkFamilyMatchPromotions_`, `phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_`, `phase07-evening-media/mediaRoomIntake.js::flagCitizenForTierReview_`, `phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_`, `phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_` | 0 | 5 |
 | `Business_Archive` | _(none)_ | `phase05-citizens/applyBusinessDynamics.js::archiveClosedBusinesses_` | 0 | 1 |
-| `Business_Ledger` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase05-citizens/civicInitiativeEngine.js::civicStandUp_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_`, `phase05-citizens/generationalWealthEngine.js::updateHeritage_`, …(+2 more) | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_`, `phase03-population/applyDemographicDrift.js::businessDistressShare_`, `phase04-events/chaosCarsEngine.js::loadBusinessRows_`, `phase04-events/chaosCarsEngine.test.js::makeCtx`, `phase04-events/chaosCarsEngine.test.js::reset`, …(+23 more) | 7 | 28 |
+| `Business_Ledger` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase05-citizens/civicInitiativeEngine.js::civicStandUp_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_`, `phase05-citizens/generationalWealthEngine.js::updateHeritage_`, …(+2 more) | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_`, `phase03-population/applyDemographicDrift.js::businessDistressShare_`, `phase04-events/chaosCarsEngine.js::loadBusinessRows_`, `phase04-events/chaosCarsEngine.test.js::makeCtx`, `phase04-events/chaosCarsEngine.test.js::reset`, …(+24 more) | 7 | 29 |
 | `Care_Justice_Census` | _(none)_ | `phase03-population/applyDemographicDrift.js::readHospitalCensusTail_` | 0 | 1 |
 | `Carry_Forward_Store` | _(none)_ | `phase01-config/loadPreviousEvening.js::mirrorCarryForwardToSheet_`, `phase01-config/loadPreviousEvening.js::readCarryForwardFromSheet_` | 0 | 2 |
 | `Casino_Ledger` | `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_` | `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_` | 1 | 1 |

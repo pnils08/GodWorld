@@ -27,7 +27,7 @@ vm.createContext(sb);
 load(sb, 'phase03-population/updateNeighborhoodDemographics.js');
 
 // engine.396 Task 2a: the school-money dials at their seeds (the drift's readers throw on a missing one)
-const SCHOOL_DIALS = { schoolQuarterCycles: 13, schoolQuarterOffset: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, privateSchoolYearlyCost: 0 };
+const SCHOOL_DIALS = { schoolQuarterCycles: 13, schoolQuarterOffset: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, privateSchoolYearlyCost: 0, schoolPrivateBizIds: 'BIZ-00226,BIZ-00281,BIZ-00279' };
 const HOODS = ['Downtown', 'Temescal', 'Rockridge', 'Fruitvale', 'East Oakland', 'Chinatown', 'Laurel', 'Eastlake'];
 function demo(edu) {
   const d = {};
@@ -186,6 +186,7 @@ load(sb, 'phase02-world-state/applyInitiativeImplementationEffects.js');
 // ════════ engine.396 Task 2b — the school quarter, private side ════════
 console.log('engine.396 — the hood line, the path before any bill, the private quarter');
 load(sb, 'phase05-citizens/generationalWealthEngine.js');
+load(sb, 'phase05-citizens/runCivicRoleEngine.js'); // eclUrnPick_ / eclPoolLines_ (one global scope in Apps Script)
 (function () {
   // the plan, pure
   const P = sb.schoolPathPlan_;
@@ -246,7 +247,30 @@ load(sb, 'phase05-citizens/generationalWealthEngine.js');
   check('a public family pays nothing', nw(m, 'P3') === 300000 && nw(m, 'P4') === 100000);
   // H4 Fruitvale: ratio 2000/2400 → bill 5000 = all of P5's 5000 → pays in full, no borrow; make it short below
   check('a family over its hood line in a cheap hood pays the smaller bill', nw(m, 'P5') === 0 && m.res.borrowed === 0, String(nw(m, 'P5')));
-  check('one line per payer, in the record', m.ctx.ledger.rows.filter(r => /\[Family\] paid \$\d+ for the quarter at private school in /.test(r[LH.indexOf('LifeHistory')])).length === 3 && m.ctx.ledger.dirty === true);
+  const life = (mm, pop) => String(mm.ctx.ledger.rows.find(r => r[0] === pop)[LH.indexOf('LifeHistory')]);
+  // builder 2026-12-11: "Every adult, whole bill" — each adult's line carries what the family paid, not the adult's share
+  check('every adult of a private family carries the line with the family\'s whole bill', /\[Family\] The family paid \$10000 for the quarter at a private school in Rockridge, 1 child\.$/.test(life(m, 'P1')) && /\[Family\] The family paid \$10000 for the quarter at a private school in Rockridge, 1 child\.$/.test(life(m, 'P2')) && /The family paid \$5000 .* in Fruitvale, 1 child\.$/.test(life(m, 'P5')) && m.res.lines === 3 && m.ctx.ledger.dirty === true, life(m, 'P2'));
+  check('no line on a public family or a child', life(m, 'P3') === '' && life(m, 'P4') === '' && ['K1', 'K4', 'K5'].every(k => life(m, k) === ''));
+  // "Name it if there is one": the hood's place off Business_Ledger, by the listed ids; two in one hood → the lower id
+  const BL = [['BIZ_ID', 'Name', 'Neighborhood'], ['BIZ-00226', 'Hillside Preparatory', 'Rockridge'], ['BIZ-00281', 'Laurel Music School', 'Laurel'], ['BIZ-00279', 'MacArthur Tutoring Center', 'Laurel'], ['BIZ-00016', 'Oakland City Schools', 'Rockridge']];
+  const named2 = (() => { const sheet = sheetOf(hrows()), biz = sheetOf(BL.map(r => r.slice()));
+    const ctx = { config: Object.assign({}, SCHOOL_DIALS, { privateSchoolYearlyCost: 24000 }), ledger: { headers: LH.slice(), rows: people(), dirty: false }, summary: { cycleId: 117, neighborhoodState: { Rockridge: { medianRent: 4000 }, Fruitvale: { medianRent: 2000 }, Laurel: { medianRent: 2400 } } } };
+    sb.collectPrivateSchool_({ getSheetByName: n => n === 'Household_Ledger' ? sheet : n === 'Business_Ledger' ? biz : null }, ctx, 117);
+    return { ctx, places: sb.schoolPrivatePlaceByHood_({ getSheetByName: () => biz }, sb.schoolPrivatePlaceIds_(ctx)) }; })();
+  check('the line names the hood\'s private place; a hood with none says a private school in <hood>', /at Hillside Preparatory, 1 child\.$/.test(life(named2, 'P1')) && /at a private school in Fruitvale, 1 child\.$/.test(life(named2, 'P5')), life(named2, 'P1'));
+  check('only listed ids count (a public school in the hood is never named); two in a hood → the lower id', named2.places.Rockridge === 'Hillside Preparatory' && named2.places.Laurel === 'MacArthur Tutoring Center');
+  // an adult who paid nothing (no net worth) still carries the family's line
+  const zero = (() => { const sheet = sheetOf(hrows()); const ppl = people(); ppl[1][LH.indexOf('NetWorth')] = 0;
+    const ctx = { config: Object.assign({}, SCHOOL_DIALS, { privateSchoolYearlyCost: 24000 }), ledger: { headers: LH.slice(), rows: ppl, dirty: false }, summary: { cycleId: 117, neighborhoodState: { Rockridge: { medianRent: 4000 }, Fruitvale: { medianRent: 2000 }, Laurel: { medianRent: 2400 } } } };
+    sb.collectPrivateSchool_({ getSheetByName: n => n === 'Household_Ledger' ? sheet : null }, ctx, 117); return { ctx }; })();
+  check('an adult with a zero share is not charged and still carries the line', nw(zero, 'P2') === 0 && /The family paid \$10000/.test(life(zero, 'P2')) && nw(zero, 'P1') === 600000 - 10000);
+  // the builder's words, once on the ECL pool, are what print
+  const ecl = (() => { const sheet = sheetOf(hrows());
+    const ctx = { config: Object.assign({}, SCHOOL_DIALS, { privateSchoolYearlyCost: 24000 }), ledger: { headers: LH.slice(), rows: people(), dirty: false }, summary: { cycleId: 117, contentLedger: { lines: { 'lifeEvent.school.private': [{ text: 'Paid {amount} this quarter at {place} for {children}.', weight: 1 }] } }, neighborhoodState: { Rockridge: { medianRent: 4000 }, Fruitvale: { medianRent: 2000 }, Laurel: { medianRent: 2400 } } } };
+    sb.collectPrivateSchool_({ getSheetByName: n => n === 'Household_Ledger' ? sheet : null }, ctx, 117); return { ctx }; })();
+  check('an ECL line on lifeEvent.school.private is used, its slots filled', /\[Family\] Paid \$10000 this quarter at a private school in Rockridge for 1 child\.$/.test(life(ecl, 'P1')), life(ecl, 'P1'));
+  let namedIds = false; try { const c = { config: Object.assign({}, SCHOOL_DIALS), summary: { cycleId: 118 }, ledger: { headers: LH, rows: [] } }; delete c.config.schoolPrivateBizIds; sb.collectPrivateSchool_({ getSheetByName: () => null }, c, 118); } catch (e) { namedIds = /engine\.396/.test(e.message) && /schoolPrivateBizIds/.test(e.message); }
+  check('schoolPrivateBizIds missing stops the step by name, on a week that is no quarter', namedIds);
   check('the count is published', m.res.families === 3 && m.res.privateFamilies === 2 && m.res.children === 2 && m.res.collected === 15000 && m.ctx.summary.privateSchools.lines.Rockridge === 300000);
   check('the marks went back as column vectors (two writes + the header), not a cell at a time', m.sheet.writes.length === 3);
   const short = mk({ privateSchoolYearlyCost: 48000 }, 117);

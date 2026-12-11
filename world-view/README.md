@@ -84,6 +84,26 @@ Builder 2026-11-27, on the list put to him after the inside view: "I want these 
 | M4 | mend | A routine phone run before a publish (builder 2026-11-29, of agy's list: "all sounds cool to me"; §2.6) | `scripts/worldViewSmoke.js <built page>`: headless Chrome at a phone's size — the page opens, the top line, search, Show more, a person's page, no page errors | built 12-10; not yet a step of the publish |
 | T1 | target | One body, on its week's path (builder 2026-11-28: "Eventually I'd like to get where the citizen is walking it's weekly path and they appear only where there walking body is at, and they don't appear anywhere hardcoded") | today a person is drawn on the street of their week's rows and again in any room a line names — two bodies; where they stand on the street, at their door, outside their work is the page's choice. First step taken 11-28: nobody is in a room without a line that puts them there | open; the measure for every item above |
 
+## Next up (handoff 2026-12-10)
+
+Remaining work, in order. Each is checked the same way as today's: a check rule with a failing case, the smoke run, the page check.
+
+1. **Sunday C120 read.** First live rows from the deploys since 11-29 meet the page: a `question` feed row (must be no notice, no card line), the first Oaks and points slips settling (a "Won / Lost" line, the count dropping), a `Status: Retired` citizen's card, chaos lines in their new shape, the scandal and fame sightings (`evening:sawFamous`). Run the page check and `scripts/worldViewSmoke.js` on the C120 dump before the publish; a skip line names what the week did not have.
+2. **The light (I7 cut 2)** — the builder's call on the look, asked with pictures: morning, afternoon and dusk as three skies and lamp states.
+3. **Friend across the road into the smoke run.** Proven once by hand (N17). The warm-up (`WV_DEBUG.t0`) freezes traffic, so either step the traffic in the warm-up or keep a short real-clock run. Re-read I7's crossing counts after.
+4. **Builder's word owed on five wordings** (each one line to change): "In care since week…", "Easter this week", the hard color for a falling-out, "In the paper" as printed only, the ticketed citizen named at city hall.
+5. **Still open on the list:** I10 stadiums rise, I11 the move through the door (T1's first step), I13 room sound, M1 page weight (2.2 MB of data on a phone), M3 the no-3D message, N6 dial moves (not picked 12-10 — do not re-offer).
+
+Ideas, not built and not approved — each needs the builder's pick. All read rows the engine already writes; none invents anything.
+
+- **The night as a fourth part of the day.** 127 night lines a week say what someone did last night: 29 stayed in and watched a named show, 23 went out, 20 felt the crowd. Lit windows for the ones who stayed in, the named place busy for the ones who went out.
+- **Who was seen.** A sighting line names a famous person and a place ("saw Vladimir Gonzalez at Dillon Clinic"). The famous person's own page could say where they were seen and by whom; fame-weighted sightings and scandal lines first land C120.
+- **Follow the money down the street.** City hall's treasury rows already name an initiative and a ticketed citizen. An initiative's street could show what the city spent on it this week and what is left.
+- **A seat's week on the councillor's own page.** "Worked this week" is on city hall; the same row could sit on Rose Delgado's page, with the streets her initiative touches as links.
+- **Two people, one moment.** A shared line (`shared:both`) is on both records; on the street they could be standing together at that part of the day instead of each alone.
+- **The slip on the wall.** Go inside a bar on game night and the open slips of the people in the room are on a board.
+- **This week against last.** The dump carries both cycles: a card could say what changed for a person since last week (new job, new street, a tie made or lost).
+
 ## Builder rulings (2026-11-10)
 
 - Layout latitude: "The landmass doesn't need to be a 1 for 1 with real Oakland, who you set the hood parcel and where landmarks appear is your call based on fit." Where a street runs and where a set piece stands are drawing choices; names and character still come from canon.

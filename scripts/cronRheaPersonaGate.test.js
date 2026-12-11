@@ -211,6 +211,30 @@ assert.ok(faithPrompt.user.includes('canon name on the right is not an invention
   assert.equal(g.clearOwnPageSpeech([f], kp).length, 1, 'an apostrophe inside the quoted words does not end the span');
   f = { severity: 'high', claim: "Testa Kapoor's neighbours' cars were 'parked out there while the city outside stays shuttered'", issue: 'fabricated speech' };
   assert.equal(g.clearOwnPageSpeech([f], kp).length, 0);
+  // alteredPageQuotes — a shown page line quoted with its words changed is a deterministic high finding
+  const exact = 'She carries the question: "Why are the people who wrote these comments always the last to know what happens to them?"';
+  assert.deepEqual(g.alteredPageQuotes(exact, all, []), [], 'the page line word for word is clean');
+  const bent = exact.replace('always the last to know', 'never the first to hear');
+  const hit = g.alteredPageQuotes(bent, all, []);
+  assert.equal(hit.length, 1, 'changed words inside the quote');
+  assert.equal(hit[0].check, 'page-quote-altered');
+  assert.equal(hit[0].customId, 'cp-POP-90011-c999-PRESS-tension');
+  assert.equal(hit[0].severity, 'high');
+  assert.deepEqual(g.alteredPageQuotes('He said: "The council has not answered a single letter since the spring session ended."', all, []), [], 'speech near no page is the model\'s to judge');
+  assert.deepEqual(g.alteredPageQuotes(bent, all, [bent]), [], 'words on the interview record or an approved fact are not a page copy');
+  assert.deepEqual(g.alteredPageQuotes('"Why are the people who wrote these comments … the last to know what happens to them?"', all, []), [], 'an ellipsis cut, each part word for word');
+  assert.deepEqual(g.alteredPageQuotes('A sign read "last to know".', all, []), [], 'a short quoted phrase is not checked');
+  assert.deepEqual(g.alteredPageQuotes(bent, [], []), [], 'no page shown, nothing to compare');
+  // case, nested quote marks, a bracketed ellipsis: still word for word
+  const p2 = [{ customId: 'cp-POP-90015-c999-night', popId: 'POP-90015', name: 'Testo Boyd', text: 'The readings are falling and nothing is answering them. Give me a reason, not another \u201cbudget room\u201d press release. I sat by the tracks and just stared at the trains for a while, and it is like there is this mix of renewal and neglect out there.' }];
+  assert.deepEqual(g.alteredPageQuotes('He wrote that "the readings are falling and nothing is answering them" this week.', p2, []), [], 'a sentence-opening capital');
+  assert.deepEqual(g.alteredPageQuotes('He put it bluntly: "Give me a reason, not another \'budget room\' press release."', p2, []), [], 'the page\'s own quote marks printed as single');
+  assert.deepEqual(g.alteredPageQuotes('"The readings are falling and nothing is answering them. [...] I sat by the tracks and just stared at the trains for a while"', p2, []), [], 'a bracketed cut');
+  // a grammar word dropped or swapped is a low note; a "not" dropped is high
+  let lo = g.alteredPageQuotes('She said the block felt like "a mix of renewal and neglect out there" and "stared at the trains a while, and it is like there is this mix".', p2, []);
+  assert.deepEqual(lo.map(x => [x.check, x.severity]), [['page-quote-loose', 'low'], ['page-quote-loose', 'low']]);
+  lo = g.alteredPageQuotes('"Give me a reason, another budget room press release."', p2, []);
+  assert.deepEqual(lo.map(x => x.check), ['page-quote-altered'], '"not" dropped turns the line over');
 }
   // the claude backend prompt carries them too (agy #3b)
   const claudePrompt = g.buildPrompt(999, 'draft.md', 'world.md', null, null,

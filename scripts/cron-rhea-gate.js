@@ -476,6 +476,9 @@ function pageLinesFromManifest(manifest, deps) {
 function foldQuoteText(s) {
   return String(s || '').replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
 }
+// Word-for-word is judged on the bare form: case and quote marks set aside (a page's "budget room" printed as
+// 'budget room' inside the reporter's own quote marks, a sentence-opening capital mid-sentence — Ines C119, Jax C118).
+function bareText(s) { return foldQuoteText(s).toLowerCase().replace(/["']/g, '').replace(/\s+/g, ' ').trim(); }
 // Double-quoted spans, and single-quoted ones that open and close off a letter (an apostrophe inside a word is not a
 // quote mark). The closing punctuation mark is the reporter's, not the citizen's words ("…stays shuttered." against a
 // page that ends "…stays shuttered?" — Jax C118, Daniela Kapoor).
@@ -499,7 +502,7 @@ function clearOwnPageSpeech(flags, pageLines) {
     if (!spans.length) continue;
     const claim = foldQuoteText(f.claim) + ' ' + foldQuoteText(f.issue);
     const page = (pageLines || []).find(p => p && p.name && claim.indexOf(foldQuoteText(p.name)) >= 0 &&
-      spans.every(q => foldQuoteText(p.text).indexOf(q) >= 0));
+      spans.every(q => bareText(p.text).indexOf(bareText(q)) >= 0));
     if (!page) continue;
     f.severity = 'cleared';
     f.cleared = { check: 'own-page', customId: page.customId, owner: page.name,
@@ -507,6 +510,79 @@ function clearOwnPageSpeech(flags, pageLines) {
     cleared.push(f);
   }
   return cleared;
+}
+
+// pipeline.114 — the other direction. Replay 2026-12-10 (Jax C119, "always the last to know" changed to "never the
+// first to hear" inside Delia Vargas-Ruiz's quote): shown her page, the model passed the altered line three runs of
+// three. Word-for-word is a machine check. A quoted span in the draft (>= 6 words) that is on no shown page, no
+// journal line, no interview record and no approved fact, yet runs close to a stretch of a shown page (>= 60% of its
+// words, in order), is that citizen's line changed — high, deterministic. A span split by an ellipsis is checked part
+// by part. Wholly invented speech (close to no page) stays the model's finding.
+// Grammar words a reporter drops or swaps when fitting a quote into a sentence ("this mix" printed "a mix", "around
+// for a while" printed "around a while" — Ines C118). With these set aside on both sides, a span that is still an
+// unbroken run of the page is the citizen's line loosely copied: a low note, never a fail. "not", "never", "no" are
+// not on the list — a dropped one turns the line over.
+const LOOSE_WORDS = new Set(['a', 'an', 'the', 'this', 'that', 'these', 'those', 'for', 'of', 'to', 'and', 'just', 'like', 'so', 'well', 'really', 'its', 'is', 'was']);
+function wordsOf(s) { return bareText(s).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean); }
+function lcsLen(a, b) {
+  let prev = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [0];
+    for (let j = 1; j <= b.length; j++) cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function isRunOf(needle, hay) {
+  if (!needle.length) return true;
+  for (let i = 0; i + needle.length <= hay.length; i++) {
+    let k = 0;
+    while (k < needle.length && hay[i + k] === needle[k]) k++;
+    if (k === needle.length) return true;
+  }
+  return false;
+}
+const ALTERED_MIN_WORDS = 6, ALTERED_RATIO = 0.6;
+function alteredPageQuotes(draftProse, pageLines, approvedTexts) {
+  const out = [];
+  const pages = (pageLines || []).filter(p => p && p.text).map(p => {
+    const words = wordsOf(p.text);
+    return { p, folded: foldQuoteText(p.text), bare: bareText(p.text), words, core: words.filter(w => !LOOSE_WORDS.has(w)) };
+  });
+  if (!pages.length) return out;
+  const known = pages.map(x => x.bare).concat((approvedTexts || []).map(bareText));
+  const spans = [];
+  const re = /"([^"]+)"/g;
+  const prose = foldQuoteText(draftProse);
+  let m;
+  while ((m = re.exec(prose))) for (const part of m[1].split(/\s*\[?\s*(?:\.\.\.|\u2026)\s*\]?\s*/)) {
+    const q = part.trim().replace(/[.,;:!?]+$/, '').trim();
+    if (q && spans.indexOf(q) < 0) spans.push(q);
+  }
+  for (const q of spans) {
+    const qw = wordsOf(q);
+    if (qw.length < ALTERED_MIN_WORDS) continue;
+    const qb = bareText(q);
+    if (known.some(t => t.indexOf(qb) >= 0)) continue;
+    let best = null;
+    for (const pg of pages) {
+      const win = qw.length + 3;
+      for (let i = 0; i < pg.words.length; i++) {
+        if (qw.indexOf(pg.words[i]) < 0) continue;                       // a window starts on a shared word
+        const r = lcsLen(qw, pg.words.slice(i, i + win)) / qw.length;
+        if (r >= ALTERED_RATIO && (!best || r > best.r)) best = { r, pg };
+      }
+    }
+    if (!best) continue;
+    const loose = isRunOf(qw.filter(w => !LOOSE_WORDS.has(w)), best.pg.core);
+    out.push({ severity: loose ? 'low' : 'high', check: loose ? 'page-quote-loose' : 'page-quote-altered', customId: best.pg.p.customId,
+      claim: '"' + q + '"',
+      issue: (loose ? 'These quoted words are ' + best.pg.p.name + "'s own page with a small word dropped or swapped ("
+        : 'These quoted words run close to ' + best.pg.p.name + "'s own page but are not what it says (") + best.pg.p.customId +
+        '). Quote the page word for word or take the quote marks off. The page: "' +
+        best.pg.folded.slice(0, 400) + (best.pg.folded.length > 400 ? '…' : '') + '"' });
+  }
+  return out;
 }
 
 function loadReviewContext(persona, articlePacketFile, draftText, cycle) {
@@ -903,6 +979,14 @@ async function main() {
   const detBlockers = [];
   detBlockers.push(...intakeBlockers);   // pipeline.45: INTAKE validity is part of clearance
   for (const j of scanStructuralJunk(draftText)) detBlockers.push({ severity: 'high', check: 'structural', issue: j });
+  // pipeline.114: a shown page line quoted with its words changed.
+  if (reviewContext && (reviewContext.pageLines || []).length) {
+    const approvedTexts = ((reviewContext.manifest && reviewContext.manifest.approvedQuotes) || []).map(q => q.text)
+      .concat(((reviewContext.manifest && reviewContext.manifest.approvedFacts) || []).map(f => f.text));
+    const pageQuoteFindings = alteredPageQuotes(articleProseForReview(draftText), reviewContext.pageLines, approvedTexts);
+    detBlockers.push(...pageQuoteFindings.filter(f => f.severity === 'high'));
+    flagsArr.push(...pageQuoteFindings.filter(f => f.severity !== 'high'));   // a loose copy is a note on the record, not a fail
+  }
   // groundedBy support (articleContamination.js, 2026-09-17 Chinatown/Caldera
   // false-positive fix): a blunt decay/safety phrase only blocks when the
   // packet carries no matching engine-anomaly signal, so this call needs the
@@ -1019,5 +1103,5 @@ module.exports = {
   scanEngineVerbiage,
   scanStructuralJunk,
   contractWordFloor, contractWordCount, buildContractPrompt, parseContractScore, // pipeline.77
-  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, // pipeline.85; journal lines pipeline.111
+  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, alteredPageQuotes, // pipeline.85; journal lines pipeline.111
 };

@@ -48,7 +48,7 @@ Only items with a recorded ruling are in it. Each is built alone, sandbox-proven
 
 | # | What changes | Ruling it rests on | Changes who moves or where? | State |
 |---|---|---|---|---|
-| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; benched with B's first cut (`output/engine-sheet/2026-12-11-e381-two/RESULTS-compare.txt`: ledger identical, no planner past the bar that week). Not approved (S847: a yes picked early in the session, withdrawn the same session — nothing approved) |
+| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; benched with B's first cut (`output/engine-sheet/2026-12-11-e381-two/RESULTS-compare.txt`: ledger identical, no planner past the bar that week). Approved 2026-12-11 (S848). Cut alone from main on branch `e381-a` `2b6df7d91` (engine hunk only, no B); migrationRelocation 97/97. Bench of A alone running (`output/engine-sheet/2026-12-11-e381-a/`); PROD after it |
 | B | The `HOUSING_PRESSURE_HIGH` line ("rents climbing, households stretching to stay") is never written, for any hood; `NEIGHBORHOOD_BOOM` still fires. Rent is the rent rule's share of MedianIncome; the pressure number never touches it | 12-08 ruling 7 (research §Note, engine work list); 12-11 yes to fixing the boom hook in this job; 12-11 (twice): no data says rents climb | No | built with A, branch `e381-two` `1a2d659f8` (first cut `698cdff87` was growing hoods only — the bench running is on that cut; this exact commit re-benched after it) |
 | C | The move line stays in the citizen's wake memory like any milestone (`Relocation-*` joins the salient set), so it is still there weeks later | 12-08: the logged move line is the memory chain (plan head) | No | cut alone on branch `e381-memory` `01b5012ce` (Node only, `engine381MoveMemory` 7/7); not merged |
 | E | The degree term (+2 for no college) out of the leaving score; nothing else | 12-11, said twice in S847: a degree has nothing to do with why anyone moves | Yes — who is flagged (C119 data: planning 22 → 2, the two left are unbuffered rent over half of income) | built alone, branch `e381-degree` `ba589b4c3`, migrationRelocation 93/93; not benched, not live |
@@ -59,6 +59,21 @@ Only items with a recorded ruling are in it. Each is built alone, sandbox-proven
 **Stays as ruled:** the pressure number is built off the hood (12-08 ruling 7); relief on it comes from an initiative in motion — that is engine.383, its own row.
 
 **Seen, not this job:** Players' life lines exist (C119: 250 lines across 61 GAME-clock rows) and the C118 paper's two A's pieces were roster analysis — no row.
+
+## Housing pressure from tracked data — design draft (S848, not approved, nothing built)
+
+**Decided 2026-12-11 (S848):** the hood's HousingPressure is rebuilt from what the sim tracks, design shown before any build. B is held behind it (the hook's words follow whatever the number becomes).
+
+**Today (code read S848):** HousingPressure is a growth counter — growth +0.5 / +1 a Cycle, steady −0.5, decay −1, +0.1 per arriving household, −0.05 per leaving one, minus a passed housing motion (`neighborhoodTrajectoryEngine.js:234-276`). Its readers: engine — DisplacementRisk +pressure/2 (`migrationTrackingEngine.js:247`), destination score −pressure/4 (`:585`), the ten-week verdict for cost moves (`:511-519`), the hood Friction tag and its rent lines (`runNeighborhoodEngine.js:701`, `citizenDialMap.js:608`), two rent-worry event lines (`generateCitizensEvents.js:2517`), the debt lean (`generationalWealthEngine.js:383`), school drift (`updateNeighborhoodDemographics.js:821`), the QoL index (`updateCrimeMetrics.js:1119`), the crisis channel 'Housing Squeeze' (`generateCrisisBuckets.js:106,321`); text — the hook, reporter / economy / civic slices (`beatSliceKit.js:493`), neighborhoodSlice, texture grounding, cards, both packets, `draftContentRows.js:227` (as `displacement`), workerWake, civicBrief, civisJournal, cron-civic-run, the two auditors, the dashboard.
+
+**Live data (read S848):** 73 citizen moves C112–C119 (people, each member logged). By destination against origin (C119 MedianIncome; rent is the hood rent share of it, so a lower median is a cheaper hood): 47 to a richer hood, 26 to a cheaper one. By the engine's own tag: 46 Drive-Up (all richer), 19 Composure-Up "leaving X for a better fit" (all cheaper), 8 Composure-Down cost / displaced (7 cheaper, 1 richer — Elle Lilo, A's case). Out-moves to a cheaper hood by origin: Rockridge 11 of 12, Jack London 7 of 11, Uptown 3 of 7, Downtown 2 of 8, Adams Point / Chinatown / Lake Merritt 1 each, every other hood 0 (Fruitvale 0 of 5). Rent over half of income with under a year saved: 1 active household citywide (Lake Merritt). The cost / displaced tag is the contaminated measure (only the planning flag, which the growth counter feeds, produces it); the destination's cost is not.
+
+**Draft shape:**
+1. A hood's number reads its own households over recent Cycles: (a) of the households that moved out, the share that moved to a cheaper hood (destination against origin, not the move's tag); (b) the hood's households paying over half their income in rent with under a year saved. No growth term — growth stays on momentum and NEIGHBORHOOD_BOOM.
+2. Window and weights are World_Config dials, seeded from the C112–C119 data.
+3. Separate change, shown on its own: the leaving score stops reading the hood number (else the number makes the moves that make the number). Today's +pressure/2 term was put before and parked; it changes who moves.
+4. The beat gets the week's moves as a count: moved, up, sideways, back — city and hood.
+5. Every engine reader above (leaving score, destination penalty, Friction and rent lines, debt, schools, QoL, crisis channel) then reads a different number, so who moves and where changes — a multi-Cycle bench, old against new, before any build. Every reader keeps reading the column; the words each shows it under come to him one reader at a time.
 
 ## Where the displacement story comes from (read 2026-12-11, after his words)
 
@@ -163,6 +178,8 @@ Nothing else is touched in this job.
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — A approved. Cut alone from main on `e381-a` (the reason-block hunk of `698cdff87` and its four move asserts; two fail on main). Planted-pair bench of A alone on SANDBOX 1004 started. B–E held, each to be shown alone.
 
 - 2026-12-11 (engine-sheet, S847, close of the exchange) — Nothing in this job is approved: A, B, C, D, E all held. Benches done for A + B; E built, not benched. Nothing live.
 

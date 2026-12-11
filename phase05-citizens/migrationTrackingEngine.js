@@ -610,6 +610,24 @@ function scoreHoodFit_(unitIncome, hood) {
   return { score: score, burden: burden };
 }
 
+// The move's destination pick: among hoods (in the order given) whose admission band
+// holds this money's WealthLevel and whose rent is within RELOCATION.MAX_BURDEN of it,
+// the best scoreHoodFit_, first best wins; skipHood (the hood a mover is leaving) is
+// never picked. Null when no hood qualifies. engine.402: the mint places a salaried
+// arrival with this same pick (placeBySalary_, processAdvancementIntake.js).
+function bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood) {
+  var best = null, bestName = '';
+  for (var h = 0; h < hoodNames.length; h++) {
+    var name = hoodNames[h];
+    if (name === skipHood) continue;
+    if (typeof hoodAdmits_ === 'function' && !hoodAdmits_((admissionState || {})[name], wealthLevel)) continue;
+    var fit = scoreHoodFit_(income, hoods[name]);
+    if (!fit || fit.burden > RELOCATION.MAX_BURDEN) continue;
+    if (!best || fit.score > best.score) { best = fit; bestName = name; }
+  }
+  return best ? { name: bestName, score: best.score, burden: best.burden } : null;
+}
+
 // engine.161: the per-cycle move ceiling = World_Config relocationMaxShare × the
 // movable units this cycle, at least 1. Missing key throws (ADR-0015, the
 // engine.160 pattern) — the self-arm at open seeds it.
@@ -780,15 +798,8 @@ function processRelocations_(ctx, cycle) {
         if (wlU > unitWealth) unitWealth = wlU;
       }
     }
-    var best = null, bestName = '';
-    for (var h = 0; h < hoodNames.length; h++) {
-      var name = hoodNames[h];
-      if (name === unit.hood) continue;
-      if (typeof hoodAdmits_ === 'function' && !hoodAdmits_(admissionState[name], unitWealth)) continue;
-      var fit = scoreHoodFit_(unit.income, hoods[name]);
-      if (!fit || fit.burden > RELOCATION.MAX_BURDEN) continue;
-      if (!best || fit.score > best.score) { best = fit; bestName = name; }
-    }
+    var best = bestHoodForMoney_(hoods, hoodNames, unit.income, unitWealth, admissionState, unit.hood);
+    var bestName = best ? best.name : '';
     if (!best || best.score < currentFit.score + RELOCATION.MIN_SCORE_GAIN) continue;
 
     // ── Owner move: sell here, then buy or rent there (wealth engine) ──────

@@ -103,7 +103,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Task 1 LIVE @250, card swap live; stance lines not approved; 2 built (lands after Cut 7); 4 bench | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: why it grew or shrank, on its own row. Plan written 12-11; two calls for Mike first | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
-| engine.381 | Moves without drama: A approved 12-11 (a leaver who earns up logs moving up), A-alone bench running, then PROD; B–E held, shown one at a time | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
+| engine.381 | Moves without drama: A + week count LIVE @257, C live; smoke C120 Sun 2026-12-13. Next: housing pressure from tracked data (design first) | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 
 ## 4. Queue — ruled, not started (ready)
 

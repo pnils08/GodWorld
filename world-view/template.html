@@ -40,6 +40,7 @@ body { background: var(--night); color: var(--ink); font-family: var(--display);
 #canon { margin: 8px 0 0; font: italic 400 clamp(16px, 2.4vw, 21px)/1.25 var(--story); max-width: 34ch; text-wrap: balance; }
 #facts { margin: 6px 0 0; font-size: 13px; color: var(--dim); max-width: 46ch; line-height: 1.4; }
 #facts b { color: var(--ink); font-weight: 500; }
+#facts button.day[aria-pressed="true"] { color: var(--gold); text-decoration: none; font-weight: 600; }
 #keys { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 #keys:not(.open) .x { display: none; }
 #bMore { padding-inline: 13px; letter-spacing: .08em; }
@@ -1295,6 +1296,8 @@ function build(idx, onBlk) {
   });
   kit.ties = tiesHere;
   kit.people = people; // (the traffic file finds a citizen here when a chaos car has come for them)
+  // a chaos car's own citizen is on the pavement whatever the part of the day (the car comes for them)
+  (H.chaos || []).forEach(function (ev) { if (ev.p) people.forEach(function (o) { if (o.d.id === ev.p) o.keep = true; }); });
   if (typeof LIFE.people === 'function') LIFE.people(kit, people);
 
   // the way out: a gate onto the next place
@@ -1311,7 +1314,7 @@ function build(idx, onBlk) {
 
   scene.add(root);
   var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
-  return { ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1456,6 +1459,7 @@ function facts() {
     fx.appendChild(document.createElement('br')); fx.appendChild(document.createTextNode('This week: ')); fx.appendChild(sb);
     if (sharp.length > 1) fx.appendChild(document.createTextNode(' \u00B7 and ' + (sharp.length - 1) + ' more with a big week here'));
   }
+  if (world.setPart) { var db = document.createElement('span'); db.id = 'dayBar'; fx.appendChild(document.createElement('br')); fx.appendChild(db); paintDay(); }
   var loose = looseNotes();
   if (loose.length) { var wb = document.createElement('button'); wb.type = 'button'; wb.className = 'nums'; wb.textContent = 'This week here (' + loose.length + ')'; wb.addEventListener('click', startWeek); fx.appendChild(document.createTextNode(' \u00B7 ')); fx.appendChild(wb); }
 }
@@ -1552,8 +1556,25 @@ function go(idx, startAt, who, toBlk) {
     if (queued) { var q = queued; queued = null; go(q[0], q[1], q[2], q[3]); }
   }, world ? 400 : 0);
 }
+// The day on the street (work list I7; builder 2026-12-10: "People first, light later", and of how it moves: "Both").
+// A pass down a street is its morning, its afternoon and its evening, a third of the way each; the three words under
+// the street's facts say which, and a tap on one holds the street there (a tap on the held one lets the day run).
+// Who is out in a part, and where they walk, is life-people.js (k.setPart) reading each person's own timed lines.
+// The light does not change: the street is still its one dusk.
+var dayHold = DBG && DBG.part != null ? DBG.part : null; // (look-test: WV_DEBUG.part holds the street at a part from the start)
+function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); paintDay(); }
+function paintDay() {
+  var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';
+  DAY_WORD.forEach(function (word, w) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nums day'; b.textContent = word; b.setAttribute('aria-pressed', w === world.part ? 'true' : 'false');
+    b.addEventListener('click', function () { if (dayHold === w) dayHold = null; else { dayHold = w; setDay(w); } paintDay(); });
+    if (w) el.appendChild(document.createTextNode(' \u00B7 ')); el.appendChild(b);
+  });
+  el.appendChild(document.createTextNode(' \u2014 ' + world.outNow() + ' out' + (dayHold != null ? ', held (tap it again to let the day run)' : '')));
+}
 function step(dt) {
   var W = world; W.t += dt;
+  if (W.setPart) { var dayNow = dayHold != null ? dayHold : Math.max(0, Math.min(2, Math.floor((10 - W.z) / (10 - W.gz) * 3))); if (dayNow !== W.part) setDay(dayNow); }
   var t = W.t, i; liftView();
   W.diskMat.uniforms.t.value = t;
   W.gateName.material.opacity = Math.max(0, Math.min(1, (W.z - W.gz - 16) / 14));
@@ -2693,6 +2714,7 @@ function saidBlock(body, sd) { var bq = mk('blockquote', '“' + sd.x + '”'); 
 function startVisit(d) {
   var p = world.people.filter(function (o) { return o.d === d; })[0]; if (!p) return;
   endVisit(true); if (walking) setWalk(false);
+  if (world.bring) world.bring(p); // whoever is being read about is on the pavement, whatever the part of the day
   visiting = p; world.people.forEach(function (o) { o.hold = o === p || (d.hh && o.d.hh === d.hh); });
   document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var minor = d.ab === 'child' || d.ab === 'teen', bits = [], body = $('pBody');

@@ -90,6 +90,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S845) — The age check on every card pull (builder "Set the 5 from the cards" + the check): after the pull, every Oaks card and every A's card the tracker marks rebuilt / new is compared with the live ledger (2042 − BirthYear); a split prints, nothing is written; a reformatted card is not compared; an ambiguous name is skipped. Runs inside run-cycle Step 1 every Sunday (`--no-ages` skips it). Suite `scripts/gridironCardsAges.test.js` 8/8; live today: 0 splits.
+
 - 2026-12-11 (research-build S845) — Builder on where Valdez lives: **"Idk where he wants to live"**. Read with his "Engine places by salary": the engine decides. Filed engine.402 (a new citizen is placed by salary); Valdez is not queued until it is live, and his Income is set to 28,500,000 at his mint.
 
 - 2026-12-11 (research-build S845) — Builder on Valdez: pay — **"He salary is his pay"** (Income 28,500,000, his contract); home — **"Engine places by salary"**. Checked at the line: no engine path places a mint by salary (processAdvancementIntake.js:1066-1080 holds a row with no Neighborhood; engine.319 routes only event kind and employer, :841, :1949-2013). Put back to him: build that rule (new row, after C120) or name a hood so he mints Sunday.

@@ -1,0 +1,16 @@
+MODE base COMMIT 861f4f405 FILES []
+STAGE_DIR /tmp/claude-0/-root-GodWorld/1cf27083-4b24-44db-aec2-5036861f67a7/scratchpad/e396-base-1796973264/stage
+PROD pull = stage 116 (168 files)
+staged differs from stage116 in exactly 0 files: []
+manifest written: /root/GodWorld/output/research-build/2026-12-11-e396-task1/bench-pushed-base.sha256 (168 files)
+PUSH TARGET scriptId (staged .clasp.json): "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2" — SANDBOX, prod id absent
+deployments before:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @335 - bench = stage 115 + engine.395 chaos reaches the right desk (8 files at 9e8a19b7b), arm b
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task1/bench-pushed-base.sha256
+DEPLOY TARGET scriptId: "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2"
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @336
+deployments after:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @336 - bench = PROD stage 116 (engine.396 Task 1 arm a), 2026-12-11
+PUSHED_AT 1796973317 Fri Dec 11 01:15:17 CST 2026

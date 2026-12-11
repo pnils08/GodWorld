@@ -26,6 +26,8 @@ pointers:
 
 **Builder's words (2026-12-11, last of the day's):** "Nothing about this sim is a hardship ghetto city , idk how often I have to say this , displacement , gentrification, etc , nothing in this sim suggests anything like that , this is a game". Scope widened on it (Task 8): every engine and newsroom-feed source of the premise, not only the move.
 
+**Builder's words (2026-12-11, after the build):** "Why can't people just move without it being so dramatic? People move up and down , why does it have to be some city wide issue ? … Why can't I hear about a family moving down and it not be about displacement ? / This was all / Pattern matching , who knows what you broke / You def editied a ton of shit with no approvals / Blind edits for 40 minutes 👍🏻 / I've approved nothing / Nothing has been shown to me to be edited in this session". The live Node side was reverted the same minute (`dd23f86a4` reverts `a416f0577`); branch e381 kept, never pushed to the sandbox. Nothing is rebuilt or re-landed without each change shown to him first.
+
 **Goal:** every move's logged line says from, to and a true why in plain words, and the citizen still holds it weeks later.
 
 **Rows:** engine.381 · **Owner:** engine-sheet
@@ -109,6 +111,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder: blind edits, nothing approved or shown. Live Node side reverted (dd23f86a4). Branch e381 kept, unpushed. Every change goes to him one at a time before it lands.
 
 - 2026-12-11 (engine-sheet) — Node side live on main `a416f0577` (wake memory, packets, texture, drafter, agent files, gap-log class). Reviews: agy and codex both out of usage (agy resets ~15:35, codex Sun 03:23) — the diff re-review owed when one is back. Bench scripted; sandbox busy with rb e396.
 

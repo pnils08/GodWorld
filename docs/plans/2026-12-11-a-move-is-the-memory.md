@@ -30,6 +30,8 @@ pointers:
 
 **Builder's words (2026-12-11):** "There is not rent climbing , no one is being. Priced out , it's a game , you ascend or fall back , it's not a housing issue it's the game ." Earlier: "Why can't I hear about a family moving down and it not be about displacement ?"
 
+**Builder's words (2026-12-11), the game:** "You start as a tier 5 and single and the goal is to be tier 1 with fame on the the heritage ledger , the money either moves you up or down , that the game not displacement or gentrification, that's a real world stuff , this is A game".
+
 **Goal:** every move's logged line says from, to and a true why in plain words, and the citizen still holds it weeks later.
 
 **Rows:** engine.381 · **Owner:** engine-sheet

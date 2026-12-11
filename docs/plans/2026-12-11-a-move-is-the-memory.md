@@ -57,19 +57,20 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Ruling 1 (`migrationTrackingEngine.js` reason block): a planning unit whose income clears the move-up bar (`unit.income >= current.income × misfitRatio`, the misfit lane's own test) takes the opportunity reason, the misfit lane's phrase ("moving up from X" when the destination is richer, "leaving X for a better fit" when not) and its tag (Drive-Up / Composure-Up); the check sits above the displaced branch. Who moves and where are unchanged (same lane odds, same destination scorer). The lane comment at `:545-546` trued to what the scorer does. Unit test with Elle's numbers | es | not started |
+| 1 | Ruling 1 (`migrationTrackingEngine.js` reason block): a planning unit whose income clears the move-up bar (`unit.income >= current.income × misfitRatio`, the misfit lane's own test) takes the opportunity reason, the misfit lane's phrase ("moving up from X" when the destination is richer, "leaving X for a better fit" when not) and its tag (Drive-Up / Composure-Up); the check sits above the displaced branch. Who moves and where are unchanged (same lane odds, same destination scorer). The lane comment at `:545-546` trued to what the scorer does. Unit test on a planted unit (synthetic numbers) | es | built on e381 `87c18729d` + `7009e4ec5` (the plain bar, money only — agy F1.1) — bench owed |
 | 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word. The hook description follows (same phrase). Old lines stay as written | es | held — drafted words not taken (builder 12-11); no budget talk on a move up |
-| 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
-| 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | not started — hook words to him; call 1 parked, so the planning hooks keep counting what the code counts
-| 7 | The hood's pressure stops being a reason any one resident plans to leave: drop the `Math.floor(pressure / 2)` term from DisplacementRisk (`migrationTrackingEngine.js:247`); the risk is the household's own rent, schooling and age. A growing hood's pressure is not a crisis channel (`generateCrisisBuckets.js:321-325`). Who plans and who moves changes: bench count before / after | es | not started
-| 8 | The sweep: every engine, slice, packet and agent-file source of a displacement / gentrification / priced-out / squeeze / exodus premise (inventory 2026-12-11: ~30 code files, led by `migrationTrackingEngine.js` 32 sites, `updateCrimeMetrics.js`, `buildDecisionQueue.js`, `applyMigrationDrift.js`, `generateCitizensEvents.js`, `buildInitiativePackets.js`, `buildCivicVoicePackets.js`, `buildNeighborhoodTexture.js`; agent files civic-office-opp-faction, civic-office-ind-swing, business-desk, dj-hartley — owned by this row for this change). Each site read: a premise in output is cut or trued to what the row says; a comment or a prohibition stays. Plus a per-Cycle check that flags the words in the engine's hooks, seeds and slices | es | not started — inventory
+| 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | built on e381 `87c18729d` (regex on the graded tags, agy F2.3); `engine381MoveMemory` 7/7, fails on main. Node: live at merge |
+| 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | built on e381 `87c18729d`: the clause removed (no new words); MASS_EXODUS / FORCED_MIGRATION removed (Task 7 left them counting a flag) — bench owed
+| 7 | The hood's pressure stops being a reason any one resident plans to leave: drop the `Math.floor(pressure / 2)` term from DisplacementRisk (`migrationTrackingEngine.js:247`); the risk is the household's own rent, schooling and age. A growing hood's pressure is not a crisis channel (`generateCrisisBuckets.js:321-325`). Who plans and who moves changes: bench count before / after | es | built on e381 `87c18729d` (+ the settled-in verdict judges every move on the hood's direction; the Neighborhood_Map read for the term is gone) — bench owed
+| 8 | The sweep: every engine, slice, packet and agent-file source of a displacement / gentrification / priced-out / squeeze / exodus premise (inventory 2026-12-11: ~30 code files, led by `migrationTrackingEngine.js` 32 sites, `updateCrimeMetrics.js`, `buildDecisionQueue.js`, `applyMigrationDrift.js`, `generateCitizensEvents.js`, `buildInitiativePackets.js`, `buildCivicVoicePackets.js`, `buildNeighborhoodTexture.js`; agent files civic-office-opp-faction, civic-office-ind-swing, business-desk, dj-hartley — owned by this row for this change). Each site read: a premise in output is cut or trued to what the row says; a comment or a prohibition stays. Plus a per-Cycle check that flags the words in the engine's hooks, seeds and slices | es | built on e381 `87c18729d`: packets drop DisplacementRisk and the at-risk count, texture drops the pushed-out tail, seven agent-file lines trued (Carter keeps the Fund and housing; prohibitions kept), the gap log's `hardship-premise` class (`scripts/hardshipPremise.js`; C117 15, C118 17, C119 25 on today's dumps). Left by reading: crime 'displacement' (enforcement spillover), ECL DSL field names, Elena's published essence line, `buildDecisionQueue.js` (not run). Node: live at merge |
 | 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
 ## Acceptance
 
 1. A planted planning unit that clears the move-up bar logs "moving up from X", tag Drive-Up, reason `opportunity`, and moves to the same hood PROD sends it — bench, PROD vs candidate.
-2. A cost or displaced move logs the approved words, and every other ledger cell equals PROD — bench.
+2. A planner past the bar: DialState moves Drive up, not Composure down; every other cell equals PROD (agy F1.3) — bench.
+4. The boom out of personal risk: on the bench C120, planning units before / after; the 20 pressure-only planners read staying or considering; no MASS_EXODUS / FORCED_MIGRATION hook; the gap log's hardship-premise count against C119's 25 — bench, then the first live fire.
 3. A mover's wake block keeps the move line after three weeks of texture — unit test on the real cell; then the first live mover's wake read.
 
 ## Open calls (the builder's)
@@ -81,6 +82,7 @@ pointers:
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Plan read (5 questions) | agy | `output/antigravity/2026-12-11-review-e381-plan.md` | SHIP-WITH-FIXES — folded: F1.1 (money-only bar), F1.3 (DialState in Acceptance; settled-in moot — every move judged on direction), F2.1 (N1 reworded), F2.3 (graded regex), F4 (drafts already not taken). Rejected with evidence: F3.1 — Elle's Simulation_Ledger Income read $246,097 in every snapshot C115–C117 (`git show 5445df800`, `aa9ee867d`), the engine's own `unit.income`; she is ruling 1's case. Held: F2.2, F2.4, Q5.6 (New concepts) |
 | Housing-pressure review and the builder's eight rulings | grok | [[../research/2026-12-08-grok-housing-pressure]] §Note | read-only — claim-checked 12-08 (G-EC51) |
 
 ### Agreed
@@ -94,16 +96,21 @@ pointers:
 
 | # | Claim | Proof |
 |---|---|---|
-| N1 | A move line held as salient does not crowd out a wedding or a birth in the three slots | unit test on a cell with a move and three milestones; the newest three win, as today |
+| N1 | The move takes a salient slot like any milestone; with four, the oldest goes (agy F2.1) | unit test: three newer milestones push the move out — `engine381MoveMemory` case 3 |
 
 ### New concepts
 
 | # | Idea | Source | Disposition |
 |---|---|---|---|
 | C1 | A planning homeowner is skipped outright (`:725`), so an owner who could move up never does | es read 2026-12-11 | held — gap log, not this row (changes who moves) |
+| C3 | Athletes: three Sports-Played lines a game week push a move out of the three salient slots (agy F2.2) | agy review F2.2 | held — a reserved move slot is a builder call |
+| C4 | `lib/personaProvider.js:283` keeps the last 5 cell lines with no salience (Mags' Discord voice brief); a move ages out there (agy F2.4) | agy review F2.4 | held — its own row if wanted |
+| C5 | 9 of the 22 C119 planning units have income 0 and can never move (`:719`) — same family as C1 (agy Q5.6) | agy review Q5.6 | held with C1 |
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Built on e381 (Tasks 1, 3, 6, 7, 8); agy plan read folded (money-only bar, acceptance, N1); its Elle-income claim checked and rejected (ledger Income $246,097 at C115–C117). Bench owed, after e397.
 
 - 2026-12-11 (engine-sheet) — Builder: nothing in this sim is a hardship city; no displacement, gentrification. Task 8 (the sweep + a per-Cycle check) added; the row widens to the premise everywhere.
 

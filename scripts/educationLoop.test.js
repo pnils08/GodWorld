@@ -479,9 +479,9 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   // wiring: seeds, ensure and the engine open
   const contract = R('phase01-config/engine94SheetContract.js'), open = R('phase01-config/godWorldEngine2.js');
   const K = new Function(contract + '\nreturn { ENGINE396_CONFIG_SEEDS, inspectEngine94Config_ };')();
-  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).map(k => [k, DIALS[k]])));
+  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.slice(0, 7).map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).map(k => [k, DIALS[k]])));
   const plan = K.inspectEngine94Config_([['Key', 'Value', 'Description']], K.ENGINE396_CONFIG_SEEDS);
-  check('an empty World_Config gets all seven rows', plan.additions.length === 7);
+  check('an empty World_Config gets every seed row', plan.additions.length === K.ENGINE396_CONFIG_SEEDS.length && plan.additions.length >= 7);
   check('a seeded cell out of range stops the open by name', (() => { try { K.inspectEngine94Config_([['Key', 'Value', 'Description'], ['privateSchoolQuality', 12, '']], K.ENGINE396_CONFIG_SEEDS); return false; } catch (e) { return /privateSchoolQuality/.test(e.message); } })());
   check('the engine open calls the seed', /ensureEngine396Config_\(ss\);/.test(open));
   const src = R('phase05-citizens/educationCareerEngine.js');

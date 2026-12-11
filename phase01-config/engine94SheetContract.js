@@ -276,7 +276,17 @@ var ENGINE396_CONFIG_SEEDS = [
   ['settleSchoolTwoAt', 8, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this adds 2 (11 = never)', 0, 11, false],
   ['settleSchoolOneAt', 6, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this (and under settleSchoolTwoAt) adds 1 (11 = never)', 0, 11, false],
   ['settleRoughDropoutShare', 0.15, 'engine.396 18th-birthday draw: share of rough-band 18-year-olds who start as hs-dropout instead of hs-diploma', 0, 1, false],
-  ['graduationFourYearAt', 8, 'engine.396 the 22-28 [Graduation] from hs-diploma: SchoolQuality at or over this earns bachelors, under it associates (a trade field takes trade-cert either way; 11 = never bachelors)', 0, 11, false]
+  ['graduationFourYearAt', 8, 'engine.396 the 22-28 [Graduation] from hs-diploma: SchoolQuality at or over this earns bachelors, under it associates (a trade field takes trade-cert either way; 11 = never bachelors)', 0, 11, false],
+  // Task 2a — school money each quarter, public side (builder 2026-12-11: "Quarterly now", "City books it now", "Raises funding",
+  // "Scaled by home values", "Hold it, with a floor", "Yes, size counts", "Both"). At these seeds nothing is paid and the drift is today's.
+  ['schoolQuarterCycles', 13, 'engine.396 the school quarter: school money moves on the weeks of the sim year where (week - schoolQuarterOffset) divides by this; 0 = school money never moves', 0, 52, true],
+  ['schoolQuarterOffset', 0, 'engine.396 the school quarter: weeks the quarter is shifted by (0 with 13 = weeks 13, 26, 39, 52)', 0, 51, true],
+  ['publicSchoolYearlyCostPerChild', 0, 'engine.396 the city\'s yearly public-school spend per student at a city-median-rent hood (a hood pays this x its rent ratio, a quarter at a time, as one City_Treasury EXPENSE PUBLIC-SCHOOLS); what was paid per student becomes the hood Funding. 0 = nothing is paid and Funding is untouched', 0, 1000000, false],
+  ['schoolPressureWeight', 0.2, 'engine.396 school drift: weight of a hood\'s HousingPressure over the city median against its schools (0.2 = the divide-by-5 the code carried; 0 = pressure does not touch schools)', 0, 5, false],
+  ['schoolFundingWeight', 2, 'engine.396 school drift: weight of a hood\'s Funding over the reference (the city median, or schoolFullFundingPerChild when set)', 0, 20, false],
+  ['schoolInitiativeWeight', 10, 'engine.396 school drift: weight of a school-quality effect landing on the hood (a delivering education initiative, a passed school motion, a standing school)', 0, 100, false],
+  ['schoolFundingFloor', 1, 'engine.396 school drift: the lowest level (1-10) money alone can pull a hood\'s schools toward; 1 = no floor above the scale\'s own', 1, 10, false],
+  ['schoolFullFundingPerChild', 0, 'engine.396 school drift: the yearly per-student Funding that counts as fully funded - each hood\'s Funding is read against this instead of the city median, so paying more lifts every hood. 0 = read against the city median, as before', 0, 1000000, false]
 ];
 
 function ensureEngine396Config_(ss) {
@@ -734,7 +744,7 @@ function civicStandPhase_(phase, priorPhase) {
 // BIZ_CLASS_MINT; program → a Community_Programs row of `placeKind`; none → no row). upkeep = what the city pays
 // for it each Cycle. Any channel after that is what it gives its hood every Cycle it stands (no channel = its
 // ledger row is what it gives). A kind with no stand row — an event — is short-lived and closes as before.
-var CIVIC51_STAND_SHAPE = /^ledger=(business;sector=[A-Za-z][A-Za-z &\/-]*|program;placeKind=[a-z][a-z-]*|none);upkeep=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|health)=\d*\.?\d+)*$/;
+var CIVIC51_STAND_SHAPE = /^ledger=(business;sector=[A-Za-z][A-Za-z &\/-]*|program;placeKind=[a-z][a-z-]*|none);upkeep=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|health|schoolQuality)=\d*\.?\d+)*$/; // engine.396 Task 2a: schoolQuality admitted (builder 2026-12-11 "Both": a built school lifts its hood's schools while it stands)
 var CIVIC51_CONFIG_SEEDS = [
   ['civicMold_school', 'cost=20000000;run=16;sentiment=0.1;communityEngagement=0.06;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_clinic', 'cost=25000000;run=16;health=0.6;sentiment=0.1;communityEngagement=0.04', 'civic.51 mold — clinic / doctors office (health = share of a health program\'s illness relief)', 'string', CIVIC51_MOLD_SHAPE],

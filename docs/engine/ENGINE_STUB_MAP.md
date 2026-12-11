@@ -448,7 +448,7 @@
 
 - **applyInitiativeImplementationEffects_(ctx)**
   Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.schoolStandingLift, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
@@ -483,6 +483,10 @@
 - **cityChargeNetWorth_(row, iNW, iDebt, amount)**
 
 - **postTreasuryRevenue_(ctx, counterparty, amount, note, allowZero)**
+  Reads: S.treasury
+  Sheets: City_Treasury
+
+- **postTreasuryExpense_(ctx, counterparty, amount, note, allowZero)**
   Reads: S.treasury
   Sheets: City_Treasury
 
@@ -942,8 +946,20 @@
 
 - **schoolDriftConfig_(ctx)**
 
+- **schoolMoneyDial_(ctx, key, min, max, integerOnly)**
+
+- **schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle)**
+  Reads: S.cycleOfYear
+
+- **schoolRentRatios_(ctx, hoods)**
+  Reads: S.neighborhoodState
+
+- **postPublicSchools_(ctx, demographics, cycle)**
+  Reads: S.publicSchools, S.treasury
+  Writes: S.publicSchools
+
 - **driftNeighborhoodEducation_(ctx, demographics)**
-  Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState
+  Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState, S.schoolStandingLift
   Writes: S.schoolDrift
 
 ## Phase 4: Events (`phase04-events/`)
@@ -5193,4 +5209,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1897
+**Functions mapped:** 1902

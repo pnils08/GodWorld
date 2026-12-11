@@ -87,6 +87,7 @@ assert('updateNeighborhoodDemographics_ loaded', typeof updateNeighborhoodDemogr
 // Config — the engine.102 W2b keys + the engine.133 D6 keys (plan defaults)
 // ═══════════════════════════════════════════════════════════════════════════
 const CONFIG = {
+  schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, // engine.396 Task 2a: read at the top of the Phase-3 hood step
   illnessCalmStep: 0.0004, illnessStepUp: 0.0002, illnessStepDown: 0.0002, illnessCap: 0.15,
   illnessSupportThreshold: 0.08, illnessSupportCycles: 3, illnessFallbackRate: 0.05,
   employmentFloor: 0.80, employmentAttractor: 0.90, employmentStep: 0.0003, employmentFallbackRate: 0.91,

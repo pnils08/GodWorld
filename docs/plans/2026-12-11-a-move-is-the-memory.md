@@ -60,6 +60,21 @@ Only items with a recorded ruling are in it. Each is built alone, sandbox-proven
 
 **Seen, not this job:** Players' life lines exist (C119: 250 lines across 61 GAME-clock rows) and the C118 paper's two A's pieces were roster analysis — no row.
 
+## Housing pressure from tracked data — design draft (S848, not approved, nothing built)
+
+**Decided 2026-12-11 (S848):** the hood's HousingPressure is rebuilt from what the sim tracks, design shown before any build. B is held behind it (the hook's words follow whatever the number becomes).
+
+**Today (code read S848):** HousingPressure is a growth counter — growth +0.5 / +1 a Cycle, steady −0.5, decay −1, +0.1 per arriving household, −0.05 per leaving one, minus a passed housing motion (`neighborhoodTrajectoryEngine.js:234-276`). Its readers: engine — DisplacementRisk +pressure/2 (`migrationTrackingEngine.js:247`), destination score −pressure/4 (`:585`), the ten-week verdict for cost moves (`:511-519`), the hood Friction tag and its rent lines (`runNeighborhoodEngine.js:701`, `citizenDialMap.js:608`), two rent-worry event lines (`generateCitizensEvents.js:2517`), the debt lean (`generationalWealthEngine.js:383`), school drift (`updateNeighborhoodDemographics.js:821`), the QoL index (`updateCrimeMetrics.js:1119`), the crisis channel 'Housing Squeeze' (`generateCrisisBuckets.js:106,321`); text — the hook, reporter / economy / civic slices (`beatSliceKit.js:493`), neighborhoodSlice, texture grounding, cards, both packets, `draftContentRows.js:227` (as `displacement`), workerWake, civicBrief, civisJournal, cron-civic-run, the two auditors, the dashboard.
+
+**Live data (read S848):** 73 citizen moves C112–C119 by their own tags: 46 Drive-Up, 19 Composure-Up, 8 Composure-Down (cost / displaced; Elle Lilo among them, A's case). Rent over half of income with under a year saved: 1 active household citywide (Lake Merritt). The 8 fall-backs came through the planning flag, which the pressure term feeds — today's fall-back count is partly the growth counter's own output.
+
+**Draft shape:**
+1. A hood's number reads its own households over recent Cycles: (a) of the households that moved out, the share that fell back (the move's own reason, not the destination's income); (b) the hood's households paying over half their income in rent with under a year saved. No growth term — growth stays on momentum and NEIGHBORHOOD_BOOM.
+2. Window and weights are World_Config dials, seeded from the C112–C119 data.
+3. The leaving score stops reading the hood number (else the number makes the fall-backs that make the number).
+4. The beat gets the week's moves as a count: moved, up, sideways, back — city and hood.
+5. Every reader above keeps reading the column; the words each shows it under come to him one reader at a time.
+
 ## Where the displacement story comes from (read 2026-12-11, after his words)
 
 - **The movers' own lines mostly say moving up** (46 of 73 since C112). The displacement story reaches the paper from the hood, not the move.

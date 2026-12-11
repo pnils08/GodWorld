@@ -161,6 +161,7 @@ function buildPrompt(cycle, draftRel, worldRel, nameCheck, evidenceRel, reviewCo
     'handful of tool calls — do not exhaustively read the whole archive. When you have checked the load-bearing ' +
     'facts, stop and return the verdict.',
     '',
+    'QUOTES ARE NOT YOURS TO FLAG. Do not raise a finding on a named citizen\'s quoted words — not as fabricated speech, not as a missing interview record, not as a wording variance. Quoted words are checked against the record by code after you. Judge everything else as written above.',
     'Return ONLY a JSON object — no prose, no markdown fences:',
     '{"pass": <true only if there are ZERO high-severity flags>, "flags": [{"claim":"...","issue":"...","severity":"low|med|high"}], "review":{"profileId":"<id-or-default>","canonIntegrity":"pass|revise|fail","texture":"none|authorized|overreach"}, "summary":"<one line>"}'
   ].join('\n');
@@ -492,6 +493,24 @@ function quotedSpans(claim) {
   }
   return out;
 }
+// pipeline.114 (builder 2026-12-10: "we stop flagging quotes as there isn't enough evidence that's a failure to be
+// failing them and teaching the what they did correctly was wrong"): of five quote findings the model raised on file,
+// four were the citizen's own page or journal words. The model no longer gates quotes. Its prompt says so, and any
+// quote finding it still returns is set aside here — off the findings list, kept on the verdict record — so it
+// cannot hold a piece, reach the writer's grade line, or go back to the writer. What still gates a quote is code:
+// a shown page line quoted with its words changed (alteredPageQuotes) and the INTAKE quoted-source backing check.
+const MODEL_QUOTE_FINDING_RE = /fabricat|interview record|invented (speech|quote|voice)|put in (his|her|their) mouth|not in (his|her|their) record|\bquot(e|es|ed|ation)\b|\bspeech\b|words in the mouth|wording varia/i;
+function setAsideModelQuoteFindings(flags) {
+  const aside = [];
+  for (let i = (flags || []).length - 1; i >= 0; i--) {
+    const f = flags[i];
+    if (!f || f.check) continue;                                   // a code check is never set aside
+    if (!MODEL_QUOTE_FINDING_RE.test(String(f.issue || ''))) continue;
+    aside.unshift({ claim: f.claim, issue: f.issue, modelSeverity: f.severity, note: 'model quote finding — not gated' });
+    flags.splice(i, 1);
+  }
+  return aside;
+}
 const SPEECH_FINDING_RE = /fabricat|interview record|invented (speech|quote)|put in (his|her|their) mouth|not in (his|her|their) record/i;
 function clearOwnPageSpeech(flags, pageLines) {
   const cleared = [];
@@ -660,6 +679,7 @@ function buildApiPrompt(cycle, draftText, worldText, nameCheck, verbiage, profil
     '=== IDENTITY.md ===', readAgentFile('.claude/agents/rhea-morgan/IDENTITY.md'),
     '=== RULES.md ===', readAgentFile('.claude/agents/rhea-morgan/RULES.md'),
     '',
+    'QUOTES ARE NOT YOURS TO FLAG. Do not raise a finding on a named citizen\'s quoted words — not as fabricated speech, not as a missing interview record, not as a wording variance. Quoted words are checked against the record by code after you. Judge everything else as written above.',
     'Return ONLY a JSON object — no prose, no markdown fences:',
     '{"pass": <true only if there are ZERO high-severity flags>, "flags": [{"claim":"...","issue":"...","severity":"low|med|high"}], "review":{"profileId":"<id-or-default>","canonIntegrity":"pass|revise|fail","texture":"none|authorized|overreach"}, "summary":"<one line>"}'
   ].join('\n');
@@ -756,6 +776,7 @@ function buildApiPrompt(cycle, draftText, worldText, nameCheck, verbiage, profil
     'Echoing the ground-truth slice back is LAZY, not contamination — quality note, severity low at most.',
     'A street reference, a room, a role-only anonymous voice, a new in-world place or business, a figure the reporter supplies: colour, not a fabricated canon entity. Flag colour only when it contradicts the ground truth or a verified citizen\'s ledger profile, or imports real-world Oakland.',
     'Do not fact-check opinion; do not flatten voice. Do not score whether the Article moves the sim — that belongs to the editorial/capability lanes.',
+    'QUOTES ARE NOT YOURS TO FLAG. Do not raise a finding on a named citizen\'s quoted words — not as fabricated speech, not as a missing interview record, not as a wording variance. Quoted words are checked against the record by code after you. Judge everything else as written above.',
     'Verify the load-bearing claims against the ground truth, then return the verdict JSON.'
   ].join('\n');
   return { system, user };
@@ -993,9 +1014,12 @@ async function main() {
   if (ownPageCleared.length) console.log('own-page speech cleared: ' + ownPageCleared.map(f => f.customId).join(', '));
   const highSevCount = flagsArr.filter(f => (f.severity || '').toLowerCase() === 'high').length;
   // The model's pass is "zero high-severity flags" (its own contract): with its only high findings cleared, it passes.
-  const modelPass = passAfterClear(verdict.pass, flagsArr, ownPageCleared.length);
-  if (ownPageCleared.length && modelPass && verdict.pass !== true) {
-    verdict.summary = 'Passed: the ' + ownPageCleared.length + ' speech finding(s) the model raised are the named citizen\'s own page words (cleared).';
+  const quoteFindingsAside = setAsideModelQuoteFindings(flagsArr);
+  if (quoteFindingsAside.length) console.log('model quote findings set aside (not gated): ' + quoteFindingsAside.length);
+  const modelPass = passAfterClear(verdict.pass, flagsArr, ownPageCleared.length + quoteFindingsAside.length);
+  if ((ownPageCleared.length || quoteFindingsAside.length) && modelPass && verdict.pass !== true) {
+    verdict.summary = 'Passed: the only failing finding(s) the model raised were on quoted words, which the model does not gate (' +
+      ownPageCleared.length + ' on the citizen\'s own page, ' + quoteFindingsAside.length + ' set aside).';
   }
 
   // Deterministic blockers (S344) — these OVERRIDE a model pass. The judge model
@@ -1052,6 +1076,7 @@ async function main() {
     highSeverityCount: Array.isArray(verdict.flags) ? highSevCount : null,
     ownPageCleared: ownPageCleared.length,
     clearedFlags: ownPageCleared,
+    quoteFindingsNotGated: quoteFindingsAside,
     summary: verdict.summary || '',
     review: verdict.review || (reviewContext ? {
       profileId: reviewContext.profile.id,
@@ -1130,5 +1155,5 @@ module.exports = {
   scanEngineVerbiage,
   scanStructuralJunk,
   contractWordFloor, contractWordCount, buildContractPrompt, parseContractScore, // pipeline.77
-  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, passAfterClear, alteredPageQuotes, // pipeline.85; journal lines pipeline.111
+  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, setAsideModelQuoteFindings, passAfterClear, alteredPageQuotes, // pipeline.85; journal lines pipeline.111
 };

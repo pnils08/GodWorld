@@ -211,6 +211,24 @@ assert.ok(faithPrompt.user.includes('canon name on the right is not an invention
   f = flag();
   assert.equal(g.clearOwnPageSpeech([f], all.slice(1)).length, 0, 'a page the draft was not shown clears nothing');
   assert.equal(g.clearOwnPageSpeech([flag()], []).length, 0);
+  // the model no longer gates quotes: any quote finding it returns leaves the findings list; code checks and
+  // every other finding stay
+  {
+    const flags = [
+      { claim: 'He said "x y z".', issue: 'Fabricated speech attributed to named ledger citizen A B (POP-1).', severity: 'high' },
+      { claim: 'q', issue: 'Direct quote attributed to named ledger citizen C D does not appear in the verified interview record.', severity: 'high' },
+      { claim: 'q', issue: 'Minor quote wording variance from page line canon', severity: 'low' },
+      { claim: 'went 10-8 with a 4.43 ERA', issue: 'Contradicts canonical 2041 season pitching record in ground truth.', severity: 'high' },
+      { claim: 'Stanley is 20 years old', issue: 'Born 2021, making him 21 in cycle 118, not 20.', severity: 'high' },
+      { claim: '"bent words here"', issue: 'These quoted words run close to X\'s own page but are not what it says', severity: 'high', check: 'page-quote-altered' },
+      { issue: 'quoted-source with no wake-2 packet backing: Y', severity: 'high', check: 'intake-quoted-source' },
+    ];
+    const aside = g.setAsideModelQuoteFindings(flags);
+    assert.equal(aside.length, 3, 'the three model quote findings are set aside');
+    assert.deepEqual(flags.map(f => f.check || f.issue.slice(0, 11)), ['Contradicts', 'Born 2021, ', 'page-quote-altered', 'intake-quoted-source'], 'facts and code checks stay');
+    assert.equal(g.passAfterClear(false, [{ severity: 'low', issue: 'style' }], 2), true, 'failed on quotes alone: passes');
+    assert.equal(g.passAfterClear(false, flags, aside.length), false, 'a fact finding still fails it');
+  }
   // single quotes, an apostrophe inside the words, the reporter's full stop where the page has a question mark (Jax C118)
   const kp = [{ customId: 'cp-POP-90014-c998-PRESS-tension', popId: 'POP-90014', name: 'Testa Kapoor', text: "Is it enough that I still feel like I'm moving out there while the city outside stays shuttered?" }];
   f = { severity: 'high', claim: "Teacher Testa Kapoor lives there. She told the paper she still feels like she's 'moving out there while the city outside stays shuttered.'",

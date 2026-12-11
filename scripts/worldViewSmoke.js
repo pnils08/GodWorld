@@ -68,6 +68,12 @@ const { chromium } = require('playwright');
       await tp.close(); out.tie.runs++; out.tie.setOff += r.over;
       if (r.met && r.crossed) { out.tie.met = hood + ', ' + ['morning', 'afternoon', 'evening'][part] + ': ' + r.over + ' set off, ' + r.crossed + ' over the stripes, ' + r.met + ' met, in ' + r.sim + ' s of street time'; break; } }
       if (out.tie.met) break; } }
+  // through the door (work list I11): from a business's front, Go inside walks up and lands in the room; the way back lands outside
+  if (T.link) { const gp = await b.newPage({ viewport: { width: 420, height: 800 } }); gp.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+    await gp.goto('file://' + require('path').resolve(process.argv[2]) + '#place-' + T.link.num, { waitUntil: 'load' }); await gp.waitForTimeout(4000);
+    const tap = re => gp.evaluate(src => { const x = Array.from(document.querySelectorAll('button')).filter(q => new RegExp(src).test(q.textContent.trim()))[0]; if (x) x.click(); return !!x; }, re);
+    const inNow = () => gp.evaluate(() => document.body.classList.contains('inside'));
+    out.door = [await tap('^Go inside$')]; await gp.waitForTimeout(2500); out.door.push(await inNow()); out.door.push(await tap('^Back to the front of|^Back outside')); await gp.waitForTimeout(2500); out.door.push(await inNow()); await gp.close(); }
   // the 3D library blocked (work list M3): the page says so in plain words and shows no dead keys
   { const np = await b.newPage({ viewport: { width: 420, height: 800 } }); await np.route(/cdnjs|jsdelivr/, r => r.abort());
     await np.goto('file://' + require('path').resolve(process.argv[2]), { waitUntil: 'load' }); await np.waitForTimeout(1500);
@@ -97,6 +103,7 @@ const { chromium } = require('playwright');
   if (!/Back to the front of/.test(out.room)) bad.push('a link into a room did not go inside');
   if (!T.paper) skipped.push('nobody on a street is in a printed piece'); else if (!/Week \d+/.test(out.paper)) bad.push('a person named in a printed piece does not show it');
   if (!T.hall || !T.hall.bets) skipped.push('nobody on city hall\'s street has a slip'); else if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
+  if (!T.link) skipped.push('no business on a street to go into'); else if (!(out.door[0] && out.door[1] === true && out.door[2] && out.door[3] === false)) bad.push('Go inside did not land in the room, or the way back did not land outside (' + out.door.join(',') + ')');
   if (out.no3d[0] || !/did not load/.test(out.no3d[1]) || out.no3d[2] !== 'none') bad.push('with the 3D library blocked the page did not say so, or left its keys up');
   if (out.tie.met) console.log('a friend across the road: ' + out.tie.met); else if (!out.tie.setOff) skipped.push('nobody had a friend across the road on the six busiest streets'); else bad.push(out.tie.setOff + ' set off across the road for a friend on the six busiest streets and none was seen to arrive');
   if (skipped.length) console.log('skipped (the week has no such row): ' + skipped.join('; '));

@@ -1699,7 +1699,7 @@ function go(idx, startAt, who, toBlk) {
     last = performance.now(); clock0 = last; slow = 0;
     try { history.replaceState(null, '', '#' + (who && !homeId && who.note == null && who.biz == null ? 'who-' + slug(who.n) + '-' + String(who.id || '').replace(/\D/g, '') : slug(world.H.name) + (blk ? '-homes' : ''))); } catch (e) {}
     $('fade').classList.remove('on'); busy = false;
-    if (who && who.biz != null) { startBiz(who.biz); if (who.inside) goInside(who.biz); } else if (homeId) openHome(homeId); else if (who && who.note != null) { if (world.notes[who.note]) startNote(world.notes[who.note], true); } else if (who) startVisit(who);
+    if (who && who.biz != null) { startBiz(who.biz); if (who.inside) goInsideNow(who.biz); } else if (homeId) openHome(homeId); else if (who && who.note != null) { if (world.notes[who.note]) startNote(world.notes[who.note], true); } else if (who) startVisit(who);
     if (DBG && DBG.ride != null && world.H.chaos && world.H.chaos[DBG.ride]) startChaos(world.H.chaos[DBG.ride]);
     if (queued) { var q = queued; queued = null; go(q[0], q[1], q[2], q[3]); }
   }, world ? 400 : 0);
@@ -1748,7 +1748,13 @@ function step(dt) {
       } else if (bv.rx != null) { W.x = bv.rx - rs * 3.6; W.z = bv.z - rs * (5.5 + bv.ry * 1.3); camera.position.set(W.x + Math.sin(t * 0.3) * 0.15, 1.9 + bv.ry * 0.25, W.z); camera.lookAt(bv.rx - (rwide ? rs * 2.2 : 0), bv.ry * 0.45, bv.z); }
     } else {
     W.x = bv.cx + Math.sin(t * 0.2) * 0.4; W.z = bv.cz + Math.cos(t * 0.17) * 0.5;
-    camera.position.set(W.x, bv.cy + by, W.z); camera.lookAt(bv.lx, bv.ly + by, bv.lz);
+    camera.position.set(W.x, bv.cy + by, W.z);
+    if (DOOR.k !== DOOR.to) DOOR.k = DOOR.to > DOOR.k ? Math.min(DOOR.to, DOOR.k + dt / 0.75) : Math.max(DOOR.to, DOOR.k - dt / 0.9);
+    if (DOOR.k > 0 && bv.z != null) { // up to the door: most of the way to the wall, at head height, looking in
+      var dk = doorEase(DOOR.k), dz = bv.s ? bv.z : bv.lz, dy = W.yAt(dz) + 1.7;
+      camera.position.x += (bv.lx - camera.position.x) * dk * 0.86; camera.position.y += (dy - camera.position.y) * dk; camera.position.z += (dz - camera.position.z) * dk * 0.96;
+      camera.lookAt(bv.lx + (bv.s || 0) * 2 * dk, bv.ly + by + (dy - bv.ly - by) * dk, bv.lz + (dz - bv.lz) * dk);
+    } else camera.lookAt(bv.lx, bv.ly + by, bv.lz);
     }
   } else if (walking) {
     var turn = (held.left ? 1 : 0) - (held.right ? 1 : 0), mv = (held.fwd ? 1 : 0) - (held.back ? 1 : 0), sp = (held.fast ? 13 : 6.5) * Math.max(0.6, Math.sqrt(pace)) * dt;
@@ -2132,6 +2138,23 @@ function insidePart(b) { // the part of the day with the most people on record h
   var best = null, bn = -1; insideParts(b).forEach(function (w) { var ids = {}, n = 0; b.inn.forEach(function (r) { if (r.w === w && !ids[r.id]) { ids[r.id] = 1; n++; } }); if (n > bn) { bn = n; best = w; } });
   return best;
 }
+// A move through the door (work list I11, toward T1): going into a place the view walks up to its door, the page dims
+// as it passes through, and inside the view comes in from the doorway to where it stands; coming back out is the same
+// the other way. Nothing moves for someone who asked for less motion, on a ride, or when a room only changes its part.
+var DOOR = { k: 0, to: 0, busy: false, pass: false }; // k: how far the street view is toward the door (0 standing back, 1 at it)
+function doorEase(k) { return k * k * (3 - 2 * k); }
+function doorIn(fn) {
+  DOOR.busy = true; DOOR.to = 1;
+  setTimeout(function () { $('fade').classList.add('on'); }, 380);
+  setTimeout(function () { DOOR.pass = true; try { fn(); } finally { DOOR.pass = false; DOOR.busy = false; DOOR.k = DOOR.to = 0; } if (inside) inside.dk = 1; $('fade').classList.remove('on'); }, 780);
+}
+function doorOut(fn) {
+  if (STILL || !inside || DOOR.busy || (DBG && DBG.manual)) { fn(); return; }
+  DOOR.busy = true; inside.out = true;
+  setTimeout(function () { $('fade').classList.add('on'); }, 160);
+  setTimeout(function () { try { fn(); } finally { DOOR.busy = false; } if (bizView && !bizView.ride) { DOOR.k = 1; DOOR.to = 0; } $('fade').classList.remove('on'); }, 560);
+}
+function goInsideNow(bi) { DOOR.pass = true; try { goInside(bi); } finally { DOOR.pass = false; } } // a link straight into a room lands in it: no walk up to the door
 function leaveInside() {
   if (!inside) return;
   scene.remove(inside.root); dispose(inside.root); inside.tags.forEach(function (t) { t.el.remove(); });
@@ -2157,6 +2180,8 @@ function goProg(a, it, part) { // a community program
 }
 function enterPlace(b, part) {
   var W = world; if (!W || !b) return;
+  if (!inside && !DOOR.pass && !DOOR.busy && !STILL && bizView && !bizView.ride && !(DBG && DBG.manual)) { doorIn(function () { enterPlace(b, part); }); return; }
+  if (DOOR.busy && !DOOR.pass) return; // already on the way in
   var w = part != null ? part : insidePart(b); if (w == null) w = -1; // no line names the place: the room is there, empty (builder 2026-11-28: every place can be gone into)
   var RP = LIGHT_ON ? (w >= 0 ? w : streetPart()) : 2; // the part of the day the room is lit by and its windows show
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
@@ -2526,7 +2551,7 @@ function enterPlace(b, part) {
 function insidePanel(who, behind) {
   var I = inside, b = I.b, body = $('pBody'), parts = insideParts(b);
   $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : b.field ? (/hoop|basketball/i.test(b.n) ? 'On the court' : 'On the field') : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
-  var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { b.back(); }); body.appendChild(mk('p')).appendChild(out);
+  var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { doorOut(b.back); }); body.appendChild(mk('p')).appendChild(out);
   var lt = mk('button', document.body.classList.contains('inlist') ? 'Hide the list' : 'Who is here', 'nar'); lt.type = 'button'; lt.addEventListener('click', function () { var on = document.body.classList.toggle('inlist'); lt.textContent = on ? 'Hide the list' : 'Who is here'; }); out.parentNode.appendChild(document.createTextNode(' ')); out.parentNode.appendChild(lt);
   if (parts.length > 1) {
     var row = mk('p', null, 'parts');
@@ -2603,6 +2628,12 @@ function insideStep(dt) {
   var sway = Math.sin(I.t * 0.12) * 0.5;
   if (wide) { camera.position.set(-4.3 + sway * 0.4, IN_Y + 2.7, 0.35); camera.lookAt(1.3 + sway, IN_Y + 1.15, -Math.min(I.len * 0.55, 7.5)); }
   else { camera.position.set(-3.6 + sway * 0.4, IN_Y + 3.3, 4.6); camera.lookAt(0.4 + sway, IN_Y + 0.9, -Math.min(I.len * 0.5, 6.5)); }
+  if (I.out) I.dk = Math.min(1, (I.dk || 0) + dt / 0.5); else if (I.dk > 0) I.dk = Math.max(0, I.dk - dt / 1.2);
+  if (I.dk > 0) { // in from the doorway, or back out to it (work list I11): the street door is at the near end of the room
+    var ik = doorEase(I.dk), lx0 = wide ? 1.3 : 0.4, lz0 = -Math.min(I.len * (wide ? 0.55 : 0.5), wide ? 7.5 : 6.5);
+    camera.position.x += (0.7 - camera.position.x) * ik; camera.position.y += (IN_Y + 1.75 - camera.position.y) * ik; camera.position.z += ((wide ? 0.75 : 1.4) - camera.position.z) * ik;
+    camera.lookAt(lx0 + sway + (0.7 - lx0) * ik * 0.6, IN_Y + (wide ? 1.15 : 0.9) + 0.4 * ik, lz0);
+  }
   for (i = 0; i < I.ticks.length; i++) I.ticks[i](I.t, dt, camera.position);
   var put = [], cx = camera.position.x, cz2 = camera.position.z;
   I.tags.forEach(function (tg) { var r = tg.r; tg.d2 = (r.x - cx) * (r.x - cx) + (r.z - cz2) * (r.z - cz2); });
@@ -2975,7 +3006,7 @@ function fromHash() {
   return [0, 0];
 }
 function start() { var f = fromHash(); clock0 = performance.now(); go(f[0], f[1], f[4] != null ? { biz: f[4], inside: f[5] } : f[2], f[3]); requestAnimationFrame(loop); }
-window.addEventListener('hashchange', function () { var f = fromHash(); if (f[4] != null) { if (f[0] !== cur) go(f[0], 0, { biz: f[4], inside: f[5] }); else { startBiz(f[4]); if (f[5]) goInside(f[4]); } } else if (f[2]) { if (!visiting || visiting.d !== f[2]) go(f[0], 0, f[2]); } else if (f[0] !== cur || f[1] || !!f[3] !== blk) go(f[0], f[1], null, !!f[3]); else if (visiting || bizView) endVisit(false); });
+window.addEventListener('hashchange', function () { var f = fromHash(); if (f[4] != null) { if (f[0] !== cur) go(f[0], 0, { biz: f[4], inside: f[5] }); else { startBiz(f[4]); if (f[5]) goInsideNow(f[4]); } } else if (f[2]) { if (!visiting || visiting.d !== f[2]) go(f[0], 0, f[2]); } else if (f[0] !== cur || f[1] || !!f[3] !== blk) go(f[0], f[1], null, !!f[3]); else if (visiting || bizView) endVisit(false); });
 if (document.fonts && document.fonts.ready) { var done = false, kick = function () { if (!done) { done = true; start(); } }; document.fonts.ready.then(kick); setTimeout(kick, 1500); } else start();
 })();
 </script>

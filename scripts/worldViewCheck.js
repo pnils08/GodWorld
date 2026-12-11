@@ -38,6 +38,8 @@ function readSources(root) {
     households: readRows(path.join(beats, 'Household_Ledger.jsonl')),
     // the show's applied nights under this root (the run's own tree; a test's private tree has none)
     undockedNights: (() => { try { return require('./undockedShowRecord.js').loadNights({ root: path.join(root, 'output', 'spacemolt-show') }); } catch (e) { return undefined; } })(),
+    casino: fs.existsSync(path.join(beats, 'Casino_Ledger.jsonl')) ? readRows(path.join(beats, 'Casino_Ledger.jsonl')) : [],
+    offices: fs.existsSync(path.join(beats, 'Civic_Office_Ledger.jsonl')) ? readRows(path.join(beats, 'Civic_Office_Ledger.jsonl')) : [],
     hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
@@ -179,6 +181,28 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       else on.push(`${h.name} ${n.label} ${n.w}`);
     });
     if (on.length) reports.push('a night out: ' + on.join(', '));
+  }
+  // City hall's seats are the active Civic_Office_Ledger rows, each once, title and holder as the row has them;
+  // the game notice's count is the distinct people with an open sports slip on that club.
+  {
+    const act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+    const halls = []; build.data.hoods.forEach(h => (h.biz || []).forEach(b => { if (b && b.offices) halls.push([h.name, b]); }));
+    for (const [hn, b] of halls) {
+      const shown = [].concat(b.offices.elected || [], b.offices.council || [], b.offices.appointed || []), left = act.slice();
+      if (shown.length !== act.length) fail('offices', hn, `${act.length} active seats on Civic_Office_Ledger, ${shown.length} listed at ${b.n}`);
+      for (const m of shown) {
+        const i = left.findIndex(r => String(r.Holder).trim() === m.n && (m.id || '') === (/^POP-\d+$/.test(String(r.PopId || '').trim()) ? String(r.PopId).trim() : '') && (String(r.Title).trim() === m.t || (/^D\d+$/i.test(String(r.District || '').trim()) && m.t === 'District ' + String(r.District).replace(/\D/g, ''))));
+        if (i < 0) fail('offices', hn, `no active seat says ${m.t}: ${m.n}`); else left.splice(i, 1);
+      }
+    }
+    if (halls.length) reports.push('city hall: ' + act.length + ' active seats listed');
+    const bets = build.data.bets;
+    if (bets !== undefined) for (const club of ['oaks', 'as']) {
+      const ids = new Set((sources.casino || []).filter(r => String(r.Status).trim() === 'open' && Number(r.Stake) > 0 && /^POP-\d+$/.test(String(r.POPID || '').trim()) && String(r.MarketId || '').indexOf('sports:') === 0 && (String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as') === club && (String(r.CyclePlaced).trim() === String(build.data.cycle) || String(r.CycleSettled).trim() === String(build.data.cycle))).map(r => String(r.POPID).trim()));
+      const B = bets[club] || {};
+      if (B.all !== ids.size) fail('bets', club, `${ids.size} people have an open slip on the club, the notice says ${B.all}`);
+      build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
+    }
   }
   // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
   // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
@@ -362,6 +386,22 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         const stay = (sources.hospital || []).find(r => r.POPID === id && String(r.Cause || '').trim() && String(r.AdmitCycle).trim() !== '' && Number(r.AdmitCycle) <= Number(cycle) && (String(r.DischargeCycle || '').trim() === '' || Number(r.DischargeCycle) > Number(cycle)));
         if (p.care !== undefined && !(stay && p.care.since === Number(stay.AdmitCycle) && p.care.cause === String(stay.Cause).trim())) fail('care', where, 'no open Hospital_Ledger stay says this');
         if (stay && p.care === undefined) fail('care', where, 'an open Hospital_Ledger stay is not on their page');
+      }
+      { // bets: each line on the page is one Casino_Ledger slip of theirs placed or settled this cycle, its stake and what it was on; every such slip is there
+        const mine = (sources.casino || []).filter(r => r.POPID === id && (String(r.CyclePlaced).trim() === String(cycle) || String(r.CycleSettled).trim() === String(cycle)) && Number(r.Stake) > 0);
+        const got = Array.isArray(p.bets) ? p.bets : p.bets === undefined ? [] : null;
+        if (!got) fail('bets', where, 'expected a list of lines');
+        else {
+          if (got.length !== mine.length) fail('bets', where, `${mine.length} slips this cycle on Casino_Ledger, ${got.length} on the page`);
+          const left = mine.slice(), money = n => '$' + Math.round(n).toLocaleString('en-US');
+          for (const x of got) {
+            const i = left.findIndex(r => { const st = String(r.Status).trim(), stake = Number(r.Stake), pay = Number(r.Payout);
+              const lead = st === 'open' ? 'Has ' + money(stake) + ' on ' : st === 'settled-win' ? 'Won ' + money(pay - stake) + ' on ' : st === 'settled-loss' ? 'Lost ' + money(stake) + ' on ' : /^void/.test(st) ? 'Their ' + money(stake) + ' on ' : null;
+              const tail = st === 'open' ? ', placed week ' + String(r.CyclePlaced).trim() + '.' : /^void/.test(st) ? ' came back, week ' + String(r.CycleSettled).trim() + '.' : ', week ' + String(r.CycleSettled).trim() + '.';
+              return lead !== null && typeof x === 'string' && x.startsWith(lead) && x.endsWith(tail); });
+            if (i < 0) fail('bets', where, `no slip of theirs this cycle says this: ${String(x).slice(0, 80)}`); else left.splice(i, 1);
+          }
+        }
       }
       if (p.emp !== undefined) {
         const emp = businesses.get(l.EmployerBizId);

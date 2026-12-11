@@ -136,6 +136,27 @@ const openStay = new Map();
 { let hosp = []; try { hosp = rd('Hospital_Ledger'); } catch (e) { console.warn('world-view: no Hospital_Ledger in the dump; no open stays on a person\'s page'); }
   const num = v => (String(v == null ? '' : v).trim() === '' || !isFinite(Number(v)) ? null : Number(v));
   hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; if (!openStay.has(r.POPID)) openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); } // the first open row, as the check reads it
+// Bets (builder 2026-12-10: "Person page and the game notice"): a Casino_Ledger slip placed or settled this cycle is
+// a line on the bettor's page, in the engine's own words for what it was on (casinoLedgerEngine.js casinoBetWords_)
+// and the row's own stake, payout and status. A payout includes the stake (engine.262), so what was won is
+// payout less stake. Open sports slips are counted per club for the game notice (data.bets).
+const nameOfEarly = id => { const L = ledgerEarly.get(id); return L ? (L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim()) : ''; };
+const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
+{ let slips = [], words = null;
+  try { slips = rd('Casino_Ledger'); } catch (e) { console.warn('world-view: no Casino_Ledger in the dump; no bets shown'); }
+  try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { console.warn('world-view: the engine\'s bet words not read (' + e.message + '); no bets shown'); }
+  if (typeof words === 'function') slips.forEach(r => {
+    const id = String(r.POPID || '').trim(), cp = String(r.CyclePlaced || '').trim(), cs = String(r.CycleSettled || '').trim(), st = String(r.Status || '').trim(), stake = Number(r.Stake), pay = Number(r.Payout);
+    if (!/^POP-\d+$/.test(id) || (cp !== CYCLE && cs !== CYCLE) || !(stake > 0)) return;
+    const on = words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, nameOfEarly), $ = n => '$' + Math.round(n).toLocaleString('en-US');
+    const x = st === 'open' ? 'Has ' + $(stake) + ' on ' + on + ', placed week ' + cp + '.'
+      : st === 'settled-win' && pay > stake ? 'Won ' + $(pay - stake) + ' on ' + on + ', week ' + cs + '.'
+      : st === 'settled-loss' ? 'Lost ' + $(stake) + ' on ' + on + ', week ' + cs + '.'
+      : /^void/.test(st) ? 'Their ' + $(stake) + ' on ' + on + ' came back, week ' + cs + '.' : '';
+    if (!x) { console.warn('world-view: a slip with status "' + st + '" is not shown (' + r.WagerId + ')'); return; }
+    if (!betsOf.has(id)) betsOf.set(id, []); betsOf.get(id).push(x);
+    if (st === 'open' && String(r.MarketId || '').indexOf('sports:') === 0) openOn[String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as'].add(id);
+  }); }
 function who(id) {
   const L = ledger.get(id), o = {};
   if (L) {
@@ -158,6 +179,7 @@ function who(id) {
     const hist = history(L.LifeHistory); if (hist.length) o.hist = hist;
   }
   const st = openStay.get(id); if (st) o.care = st;
+  if (betsOf.has(id)) o.bets = betsOf.get(id);
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -261,12 +283,25 @@ bizById.forEach((b, id) => {
   const home = [...bizById.keys()].find(k => club[k] && !club[k].same && cw[0].test(String(bizById.get(k).Name || '')));
   if (home) club[id] = { same: home, of: String(bizById.get(home).Name || '') };
 });
+// City hall's seats (builder 2026-12-10: "Elected, then staff"): the active Civic_Office_Ledger rows, on the business
+// whose Sector is the municipal government. Elected citywide seats first (the mayor leading), the council by
+// district, then every other seat. Title, holder and id are the row's own; nothing else of the row is shown.
+let offices = null;
+{ let rows = []; try { rows = rd('Civic_Office_Ledger'); } catch (e) { console.warn('world-view: no Civic_Office_Ledger in the dump; city hall lists no seats'); }
+  const act = rows.filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+  const seat = r => { const o = { t: String(r.Title).trim(), n: String(r.Holder).trim() }; if (/^POP-\d+$/.test(String(r.PopId || '').trim())) o.id = String(r.PopId).trim(); return o; };
+  const isCouncil = r => /^D\d+$/i.test(String(r.District || '').trim()), elected = r => String(r.Type || '').trim().toLowerCase() === 'elected';
+  const o = { elected: act.filter(r => elected(r) && !isCouncil(r)).sort((a, b) => (/^mayor$/i.test(String(b.Title).trim()) ? 1 : 0) - (/^mayor$/i.test(String(a.Title).trim()) ? 1 : 0)).map(seat),
+    council: act.filter(r => elected(r) && isCouncil(r)).sort((a, b) => Number(String(a.District).replace(/\D/g, '')) - Number(String(b.District).replace(/\D/g, ''))).map(r => Object.assign(seat(r), { t: 'District ' + String(r.District).replace(/\D/g, '') })),
+    appointed: act.filter(r => !elected(r)).map(seat) };
+  if (o.elected.length || o.council.length || o.appointed.length) offices = o; }
 function bizDetail(b) {
   const o = {}, num = v => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
   if (num(b.Avg_Salary) != null) o.pay = num(b.Avg_Salary);
   if (num(b.Annual_Revenue) != null) o.rev = num(b.Annual_Revenue);
   if (num(b.Growth_Rate) != null) o.gr = num(b.Growth_Rate);
   const kp = String(b.Key_Personnel || ''); const keyP = []; kp.replace(/(POP-\d+)\s+([^,;]+)/g, (m, id, label) => { keyP.push({ id, n: label.trim() }); return m; });
+  if (/Municipal Government/i.test(String(b.Sector || '')) && offices) o.offices = offices;
   if (keyP.length) o.keyP = keyP; else { const key = kp.replace(/POP-\d+\s*/g, '').trim(); if (key) o.key = key; }
   const st = (staffOf.get(b.BIZ_ID) || []).filter(x => x.n).sort((x, y) => (x.n < y.n ? -1 : 1));
   if (st.length) o.staff = st.map(x => Object.assign({ id: x.id, n: x.n, role: x.role, st: x.st === 'Active' ? '' : x.st }, looks(x.id)));
@@ -836,8 +871,10 @@ try {
   const nights = U.loadNights().filter(n => n.cycle <= +CYCLE), n = nights[nights.length - 1];
   if (n) { const L = ledger.get(n.pop), nm = nameOf(n.pop) || n.holder; undocked = { id: n.pop, n: nm, role: L && L.RoleType ? String(L.RoleType).trim() : '', cycle: n.cycle, day: U.dayName(n), fact: U.nightFact(n, nm), nights: U.nightsFor(nights, n.pop).length }; }
 } catch (e) { console.warn('world-view: UNDOCKED record not read (' + e.message + '); no ship in the sky'); }
+const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(h => { const n = h.people.filter(p => all.has(p.id)).length; if (n) byHood[h.name] = n; }); return { all: all.size, hoods: byHood }; };
 const data = {
   cycle: +CYCLE,
+  bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
   hoods,
   style: {},

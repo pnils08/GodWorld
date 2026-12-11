@@ -473,3 +473,19 @@ test('the day is every timed row of the person, whichever street the row names',
   { const f = fixture(); add(f); f.person.day = [{ w: 0, x: timed.EventText }]; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
   failsWith(/^day .*1 timed rows this cycle, 0 on the day/, f => { add(f); f.second = structuredClone(f.build); });
 });
+
+test('a bet on the page is the bettor\'s own slip of this cycle, and every such slip is there', () => {
+  const slip = { WagerId: 'w1', POPID: 'POP-90001', CyclePlaced: '115', CycleSettled: '', MarketFamily: 'sports', MarketId: 'sports:oaks', Side: 'win', Stake: '180', Payout: '0', Status: 'open' };
+  const line = 'Has $180 on SYNTHETIC words, placed week 115.';
+  { const f = fixture(); f.sources.casino = [slip]; f.person.bets = [line]; f.build.data.bets = { oaks: { all: 1, hoods: { [f.hood.name]: 1 } }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^bets .*1 slips this cycle on Casino_Ledger, 0 on the page/, f => { f.sources.casino = [slip]; });
+  failsWith(/^bets .*no slip of theirs this cycle says this/, f => { f.sources.casino = [slip]; f.person.bets = ['Has $999 on SYNTHETIC words, placed week 115.']; f.second = structuredClone(f.build); });
+  failsWith(/^bets "oaks": 1 people have an open slip on the club, the notice says 0/, f => { f.sources.casino = [slip]; f.person.bets = [line]; f.build.data.bets = { oaks: { all: 0, hoods: {} }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); });
+});
+test('city hall lists each active seat once, as the offices record has it', () => {
+  const rows = [{ Title: 'Mayor', Type: 'elected', District: 'citywide', Holder: 'SYNTHETIC Mayor', PopId: 'POP-90002', Status: 'active' }, { Title: 'City Council District 1', Type: 'elected', District: 'D1', Holder: 'SYNTHETIC Member', PopId: '', Status: 'active' }, { Title: 'Clerk', Type: 'appointed', District: 'citywide', Holder: 'SYNTHETIC Gone', PopId: '', Status: 'vacant' }];
+  const hall = () => ({ elected: [{ t: 'Mayor', n: 'SYNTHETIC Mayor', id: 'POP-90002' }], council: [{ t: 'District 1', n: 'SYNTHETIC Member' }], appointed: [] });
+  { const f = fixture(); f.sources.offices = rows; f.hood.biz[0].offices = hall(); f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^offices .*no active seat says Mayor: SYNTHETIC Other/, f => { f.sources.offices = rows; const h = hall(); h.elected[0].n = 'SYNTHETIC Other'; f.hood.biz[0].offices = h; f.second = structuredClone(f.build); });
+  failsWith(/^offices .*2 active seats on Civic_Office_Ledger, 1 listed/, f => { f.sources.offices = rows; const h = hall(); h.council = []; f.hood.biz[0].offices = h; f.second = structuredClone(f.build); });
+});

@@ -308,7 +308,7 @@ function withLine(p) {
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
 if (DBG) { window.__news = function () { return SND.el; }; window.__snd = function () { return SOUND; }; }
-if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
+if (DBG) window.__wv = { biz: function (bi) { startBiz(bi); }, spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -1480,6 +1480,7 @@ function startTeam(a) {
     top.appendChild(bt); li.appendChild(top); if (g.nt.x) li.appendChild(mk('p', g.nt.x.length > 150 ? g.nt.x.slice(0, 147) + '\u2026' : g.nt.x, 'pmeta')); ul.appendChild(li);
   });
   body.appendChild(ul);
+  var tbl = betLine(a.nt.n); if (tbl) body.appendChild(mk('p', tbl, 'pmeta'));
   $('bBack').textContent = 'Back to the street';
   $('person').hidden = false; $('person').scrollTop = 0;
 }
@@ -1920,6 +1921,10 @@ function startBiz(bi) {
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
     var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', (cl ? (cl.of ? ' The ' + cl.of + ' locker room: ' : ' The locker room: ') + cl.lockers.length + ' lockers and the roster board.' : '') + (inN ? ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.') : ' Nobody\u2019s line names it this week: the room is empty.'), 'quiet')); body.appendChild(gp);
+  }
+  if (b.offices) { // city hall: the seats on the offices record, elected first; a holder who is on a street opens
+    var seats = function (title, list) { if (!list.length) return; section(body, title); var sl = mk('ul'); list.forEach(function (m) { var li = mk('li'), ent = m.id && BYID[m.id]; li.appendChild(mk('span', m.t + '  ', 'quiet')); if (ent) { var sb2 = mk('button', m.n, 'link'); sb2.type = 'button'; sb2.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(sb2); } else li.appendChild(mk('span', m.n)); sl.appendChild(li); }); body.appendChild(sl); };
+    seats('Elected', b.offices.elected); seats('Council', b.offices.council); seats('Appointed (' + b.offices.appointed.length + ')', b.offices.appointed);
   }
   if (b.keyP) { section(body, 'Key people'); var kl = mk('ul'); b.keyP.forEach(function (m) { var li = mk('li'), ent = BYID[m.id]; if (ent) { var bt = mk('button', m.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(bt); } else li.appendChild(mk('span', m.n, 'quiet')); kl.appendChild(li); }); body.appendChild(kl); }
   var staff = b.staff || [];
@@ -2501,6 +2506,12 @@ function placeNotes() {
   for (i = 0; i < NTAGS.length; i++) if (NTAGS[i]) { NTAGS[i].style.opacity = NTAGS[i]._o ? 1 : 0; NTAGS[i].style.pointerEvents = NTAGS[i]._o ? 'auto' : 'none'; if (!NTAGS[i]._o && openTag === NTAGS[i]) openTag = null; }
 }
 function words_(v) { return String(v || '').replace(/[_-]/g, ' '); }
+// who has money on the club's next game (build.js data.bets: open sports slips on Casino_Ledger, by distinct bettor)
+function betLine(n) {
+  var club = /oaks/i.test(n) ? 'oaks' : /\bA['\u2019]?s\b|athletics/i.test(n) ? 'as' : '', B = club && DATA.bets && DATA.bets[club]; if (!B || !B.all) return '';
+  var here = (world && B.hoods[world.H.name]) || 0;
+  return B.all + (B.all === 1 ? ' person on record has' : ' people on record have') + ' money on the ' + (club === 'oaks' ? 'Oaks' : 'A\u2019s') + '.' + (here ? ' ' + here + ' of them ' + (here === 1 ? 'is' : 'are') + ' on this street.' : '');
+}
 function startNote(a, one) {
   var W = world, nt = a.nt; if (!W) return;
   if (a.group && !one) { startTeam(a); return; }
@@ -2583,6 +2594,7 @@ function startNote(a, one) {
       body.appendChild(ul);
     }
   }
+  if (nt.k === 's') { var bl = betLine(nt.n); if (bl) lines.push(bl); }
   $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
   $('bBack').textContent = 'Back to the street';
   $('person').hidden = false; $('person').scrollTop = 0;
@@ -2746,6 +2758,7 @@ function startVisit(d) {
   d.all.forEach(function (a) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND[a[0]] || KIND.p; li.appendChild(dot); li.appendChild(mk('span', a[1])); ul.appendChild(li); }); body.appendChild(ul);
   // their day, in the order the engine timed it; each line whole
   if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
+  if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
   if (d.said) { section(body, 'In their words'); saidBlock(body, d.said); (d.saidMore || []).forEach(function (sd) { saidBlock(body, sd); }); }
   // the people the sim holds a tie to: strongest first, each with the tie in the wake's own words, where they are
   // this week, the engine's note on the bond when it carries one, and the pair's latest saved conversation

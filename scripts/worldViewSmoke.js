@@ -27,12 +27,20 @@ const { chromium } = require('playwright');
   await pg.goto('file://' + require('path').resolve(process.argv[2]) + '#fruitvale', { waitUntil: 'load' }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(5000);
   out.sharp = await pg.evaluate(() => { const b = document.querySelector('#facts button.sharp'); return b ? b.textContent : ''; });
   if (out.sharp) { await pg.evaluate(() => document.querySelector('#facts button.sharp').click()); await pg.waitForTimeout(1500); out.sharpOpens = await pg.evaluate(() => [document.getElementById('person').hidden, document.getElementById('pName').textContent]); }
+  // city hall lists its seats; someone with a slip this week has it on their page (a second page, with the look-test handle)
+  { const dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+    await dp.addInitScript(() => { window.WV_DEBUG = {}; });
+    await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#downtown', { waitUntil: 'load' }); await dp.waitForTimeout(4000);
+    out.hall = await dp.evaluate(() => { const H = __wv.world.H, bi = H.biz.findIndex(x => x.offices); if (bi < 0) return 'no city hall on Downtown'; __wv.biz(bi); return document.getElementById('pName').textContent + ' | ' + document.getElementById('pBody').innerText.replace(/\n+/g, ' / ').slice(0, 2400); });
+    out.bets = await dp.evaluate(() => { const d = __wv.world.H.people.find(p => p.bets); if (!d) return 'nobody on Downtown has a slip'; __wv.visit(d.id); return d.n + ' | ' + (/Bets\s*([^]*?)(In their words|This week|$)/i.exec(document.getElementById('pBody').innerText) || ['', ''])[1].replace(/\n+/g, ' / ').slice(0, 200); });
+    await dp.close(); }
   // the day on the street: three parts under the facts; a tap holds one, a second tap lets the day run
   await pg.goto('file://' + require('path').resolve(process.argv[2]) + '#lake-merritt', { waitUntil: 'load' }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(4000);
   const dayRead = () => pg.evaluate(() => { const bs = Array.from(document.querySelectorAll('#dayBar button')); return [bs.map(b => b.textContent).join('/'), bs.findIndex(b => b.getAttribute('aria-pressed') === 'true'), document.getElementById('dayBar') ? document.getElementById('dayBar').textContent : '']; });
   out.day0 = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayHeld = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayRuns = await dayRead();
+  const hallAll = out.hall; if (out.hall.length > 300) out.hall = out.hall.slice(0, 120) + ' … ' + out.hall.slice(out.hall.search(/appointed/i), out.hall.search(/appointed/i) + 90);
   console.log(JSON.stringify(out, null, 1)); console.log(errs.slice(0, 8).join('\n') || 'no page errors');
   await b.close();
   const bad = [];
@@ -46,6 +54,8 @@ const { chromium } = require('playwright');
   if (out.dayHeld[1] !== 2 || !/held/.test(out.dayHeld[2])) bad.push('a tap on Evening did not hold the street at evening');
   if (/held/.test(out.dayRuns[2])) bad.push('a second tap did not let the day run');
   const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]); if (!(outOf(out.day0[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(out.day0[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
+  if (!/Elected.*Mayor.*Council.*District 1.*Appointed \(\d+\)/i.test(hallAll)) bad.push('city hall did not list its seats, elected first');
+  if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }
   console.log('SMOKE PASS');
 })().catch(e => { console.error('SMOKE FAIL', e.message); process.exit(1); });

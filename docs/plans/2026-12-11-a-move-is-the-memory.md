@@ -32,6 +32,8 @@ pointers:
 
 **Builder's words (2026-12-11), the game:** "You start as a tier 5 and single and the goal is to be tier 1 with fame on the the heritage ledger , the money either moves you up or down , that the game not displacement or gentrification, that's a real world stuff , this is A game".
 
+**Builder's words (2026-12-11), the move rule:** "Every citizen is looking to move , it's the entire point of the game , as soon as they get the funds to do so they do , if they lose money they fall back , that's them on a board game". Before it: "the citizens are the world and what they are doing , it's a game … What about sim city or the sims is covering displacement as problem ? It's covering it as a data point".
+
 **Goal:** every move's logged line says from, to and a true why in plain words, and the citizen still holds it weeks later.
 
 **Rows:** engine.381 · **Owner:** engine-sheet
@@ -115,6 +117,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder: the move rule — everyone is looking to move; funds → up as soon as they have them; lose money → fall back; a board game; covered as a data point, not a problem. Task 9 (the board-game move rule) opened from it.
 
 - 2026-12-11 (engine-sheet) — Builder: a game — ascend or fall back, not a housing issue. A move down reads as moving down (Task 2 rebuilt on that, no housing-cost wording).
 

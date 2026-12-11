@@ -739,13 +739,15 @@ function schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle) {
   // inside half a quarter of the last bill nobody is billed again (a moved dial cannot bill twice — the tax-day shape)
   return !(last > 0 && Number(cycle) - last < Math.ceil(quarterCycles / 2));
 }
-function schoolRentRatios_(ctx, hoods) {
+// One definition for both school bills (public, Phase 3; private, Phase 5): a hood's MedianRent over the median
+// MedianRent of every hood on S.neighborhoodState that carries one.
+function schoolRentRatios_(ctx) {
   var nState = (ctx && ctx.summary && ctx.summary.neighborhoodState) || {};
   var rents = {}, list = [];
-  for (var i = 0; i < hoods.length; i++) {
-    var st = nState[hoods[i]];
-    var rent = st ? (Number(st.medianRent) || 0) : 0;
-    if (rent > 0) { rents[hoods[i]] = rent; list.push(rent); }
+  for (var hn in nState) {
+    if (!nState.hasOwnProperty(hn)) continue;
+    var rent = nState[hn] ? (Number(nState[hn].medianRent) || 0) : 0;
+    if (rent > 0) { rents[hn] = rent; list.push(rent); }
   }
   var med = schoolDriftMedian_(list);
   var out = {};
@@ -765,7 +767,7 @@ function postPublicSchools_(ctx, demographics, cycle) {
   var hoods = [];
   for (var h in demographics) if (demographics.hasOwnProperty(h) && demographics[h].education) hoods.push(h);
   hoods.sort();
-  var ratios = schoolRentRatios_(ctx, hoods);
+  var ratios = schoolRentRatios_(ctx);
   var bills = {}, total = 0, skipped = [];
   for (var i = 0; i < hoods.length; i++) {
     var hood = hoods[i];

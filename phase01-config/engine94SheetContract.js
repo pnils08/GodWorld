@@ -286,7 +286,9 @@ var ENGINE396_CONFIG_SEEDS = [
   ['schoolFundingWeight', 2, 'engine.396 school drift: weight of a hood\'s Funding over the reference (the city median, or schoolFullFundingPerChild when set)', 0, 20, false],
   ['schoolInitiativeWeight', 10, 'engine.396 school drift: weight of a school-quality effect landing on the hood (a delivering education initiative, a passed school motion, a standing school)', 0, 100, false],
   ['schoolFundingFloor', 1, 'engine.396 school drift: the lowest level (1-10) money alone can pull a hood\'s schools toward; 1 = no floor above the scale\'s own', 1, 10, false],
-  ['schoolFullFundingPerChild', 0, 'engine.396 school drift: the yearly per-student Funding that counts as fully funded - each hood\'s Funding is read against this instead of the city median, so paying more lifts every hood. 0 = read against the city median, as before', 0, 1000000, false]
+  ['schoolFullFundingPerChild', 0, 'engine.396 school drift: the yearly per-student Funding that counts as fully funded - each hood\'s Funding is read against this instead of the city median, so paying more lifts every hood. 0 = read against the city median, as before', 0, 1000000, false],
+  // Task 2b — the private side (builder 2026-12-10/11: NetWorth against "Each hood's own" line, "Always its own"; private "is a citizen expense").
+  ['privateSchoolYearlyCost', 0, 'engine.396 the yearly private-school bill per child aged 5-17 at a city-median-rent hood (a family pays this x its hood rent ratio, a quarter at a time, out of the adults\' NetWorth). A household is private when its adults\' NetWorth is strictly over its hood\'s median household NetWorth. 0 = no family is billed and none is marked private', 0, 1000000, false]
 ];
 
 function ensureEngine396Config_(ss) {

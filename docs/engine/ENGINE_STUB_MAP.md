@@ -951,7 +951,7 @@
 - **schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle)**
   Reads: S.cycleOfYear
 
-- **schoolRentRatios_(ctx, hoods)**
+- **schoolRentRatios_(ctx)**
   Reads: S.neighborhoodState
 
 - **postPublicSchools_(ctx, demographics, cycle)**
@@ -2347,6 +2347,16 @@
 
 - **homeAnnualTax_(ctx, price)**
   Config: ctx.config.propertyTaxRate
+
+- **ensureSchoolPathColumn_(sheet, header)**
+
+- **schoolPathPlan_(households)**
+
+- **collectPrivateSchool_(ss, ctx, cycle)**
+  Sheets: Household_Ledger
+
+- **S_privateSchoolPublish_(ctx, cycle, results, plan)**
+  Writes: S.privateSchools
 
 - **collectPropertyTax_(ss, ctx, cycle)**
   Reads: S.businessTax, S.careJusticeDemand, S.storyHooks, S.treasury
@@ -5209,4 +5219,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1902
+**Functions mapped:** 1906

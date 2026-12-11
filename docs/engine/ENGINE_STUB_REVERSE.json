@@ -2,7 +2,7 @@
   "generated": "2026-12-11",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1902,
+  "functionsMapped": 1906,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -3893,6 +3893,12 @@
         "phase05-citizens/generationalWealthEngine.js::processMoneyLoop_"
       ]
     },
+    "privateSchools": {
+      "writers": [
+        "phase05-citizens/generationalWealthEngine.js::S_privateSchoolPublish_"
+      ],
+      "readers": []
+    },
     "homesPurchasedByLine": {
       "writers": [
         "phase05-citizens/generationalWealthEngine.js::trackHomeOwnership_"
@@ -5357,6 +5363,7 @@
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
         "phase05-citizens/educationCareerEngine.js::privateSchoolHouseholds_",
         "phase05-citizens/educationCareerEngine.js::settleAdulthood_",
+        "phase05-citizens/generationalWealthEngine.js::collectPrivateSchool_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
         "phase05-citizens/generationalWealthEngine.js::processMoneyLoop_",
         "phase05-citizens/generationalWealthEngine.js::trackHomeOwnership_",

@@ -27,7 +27,7 @@ vm.createContext(sb);
 load(sb, 'phase03-population/updateNeighborhoodDemographics.js');
 
 // engine.396 Task 2a: the school-money dials at their seeds (the drift's readers throw on a missing one)
-const SCHOOL_DIALS = { schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0 };
+const SCHOOL_DIALS = { schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, privateSchoolYearlyCost: 0 };
 const HOODS = ['Downtown', 'Temescal', 'Rockridge', 'Fruitvale', 'East Oakland', 'Chinatown', 'Laurel', 'Eastlake'];
 function demo(edu) {
   const d = {};
@@ -224,6 +224,90 @@ load(sb, 'phase02-world-state/applyInitiativeImplementationEffects.js');
   const p1 = sb.postTreasuryExpense_(c2, 'X', 60, 'n'), p2 = sb.postTreasuryExpense_(c2, 'X', 60, 'n'), p3 = sb.postTreasuryExpense_(c2, 'X', 60, 'n');
   check('postTreasuryExpense_: pays, then pays what is left, then pays nothing — never under 0', p1.paid === 60 && p2.paid === 40 && p2.short === 20 && p3.paid === 0 && p3.row === null && c2.summary.treasury.balance === 0 && c2.summary.treasury.entries === 4);
   check('postTreasuryExpense_: nothing asked, nothing posted', sb.postTreasuryExpense_(c2, 'X', 0, '') === null && sb.postTreasuryExpense_(c2, 'X', -5, '') === null);
+})();
+
+// ════════ engine.396 Task 2b — the school quarter, private side ════════
+console.log('engine.396 — the hood line, the path before any bill, the private quarter');
+load(sb, 'phase05-citizens/generationalWealthEngine.js');
+(function () {
+  // the plan, pure
+  const P = sb.schoolPathPlan_;
+  const hh = (id, hood, nw, kids, adults) => ({ id, hood, nw, kids, adults: adults === undefined ? 2 : adults });
+  const five = [hh('A', 'Laurel', 100, 1), hh('B', 'Laurel', 200, 1), hh('C', 'Laurel', 300, 1), hh('D', 'Laurel', 400, 0), hh('E', 'Laurel', 500, 2)];
+  let pl = P(five);
+  check('the line is the median of every household with an adult, childless ones included', pl.lines.Laurel === 300);
+  check('strictly over → private; at the line or under → public; no child → no path', pl.paths.E === 'private' && pl.paths.C === 'public' && pl.paths.A === 'public' && pl.paths.B === 'public' && !('D' in pl.paths));
+  check('row order does not move anything', JSON.stringify(P(five.slice().reverse()).paths.E) === '"private"' && P(five.slice().reverse()).lines.Laurel === 300);
+  check('a lone household is its own line → public', P([hh('A', 'Ivy Hill', 9e6, 3)]).paths.A === 'public');
+  check('an even hood: the line is the mean of the middle two', P([hh('A', 'X', 100, 1), hh('B', 'X', 300, 1)]).lines.X === 200 && P([hh('A', 'X', 100, 1), hh('B', 'X', 300, 1)]).paths.B === 'private');
+  check('a household with no adult is off the line and public', (() => { const r = P([hh('A', 'X', 0, 1, 0), hh('B', 'X', 100, 1), hh('C', 'X', 300, 1)]); return r.lines.X === 200 && r.paths.A === 'public'; })());
+  check('each hood its own line', (() => { const r = P([hh('A', 'X', 100, 1), hh('B', 'X', 300, 1), hh('C', 'X', 500, 1), hh('D', 'Y', 600, 1), hh('E', 'Y', 800, 1), hh('F', 'Y', 1000, 1)]); return r.paths.C === 'private' && r.paths.D === 'public' && r.paths.F === 'private'; })());
+
+  // the quarter, end to end on a stub sheet
+  const LH = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'EconomicProfileKey', 'HouseholdId', 'NetWorth', 'DebtLevel', 'Income', 'WealthLevel', 'InheritanceReceived', 'LifeHistory'];
+  const lrow = (o) => LH.map(k => o[k] === undefined ? '' : o[k]);
+  const Y = 2042;
+  const people = () => [
+    lrow({ POPID: 'P1', BirthYear: Y - 40, Status: 'Active', HouseholdId: 'H1', NetWorth: 600000, DebtLevel: 1, Income: 90000 }),
+    lrow({ POPID: 'P2', BirthYear: Y - 38, Status: 'Active', HouseholdId: 'H1', NetWorth: 200000, DebtLevel: 1, Income: 60000 }),
+    lrow({ POPID: 'K1', BirthYear: Y - 10, Status: 'Active', HouseholdId: 'H1', NetWorth: '' }),
+    lrow({ POPID: 'K2', BirthYear: Y - 3, Status: 'Active', HouseholdId: 'H1', NetWorth: '' }),                     // under 5: not billed
+    lrow({ POPID: 'K3', BirthYear: Y - 16, Status: 'Active', HouseholdId: 'H1', ClockMode: 'GAME', NetWorth: '' }), // athlete: not a pupil
+    lrow({ POPID: 'P3', BirthYear: Y - 45, Status: 'Active', HouseholdId: 'H2', NetWorth: 300000, DebtLevel: 0, Income: 70000 }),
+    lrow({ POPID: 'K4', BirthYear: Y - 8, Status: 'Active', HouseholdId: 'H2', NetWorth: '' }),
+    lrow({ POPID: 'P4', BirthYear: Y - 50, Status: 'Active', HouseholdId: 'H3', NetWorth: 100000, DebtLevel: 0, Income: 50000 }),
+    lrow({ POPID: 'P5', BirthYear: Y - 41, Status: 'Active', HouseholdId: 'H4', NetWorth: 5000, DebtLevel: 2, Income: 40000 }),
+    lrow({ POPID: 'K5', BirthYear: Y - 12, Status: 'Active', HouseholdId: 'H4', NetWorth: '' }),
+    lrow({ POPID: 'P6', BirthYear: Y - 44, Status: 'Active', HouseholdId: 'H5', NetWorth: 1000, DebtLevel: 0, Income: 30000 })
+  ];
+  const HHH = ['HouseholdId', 'Members', 'Neighborhood', 'Status'];
+  const hrows = (extra) => [HHH.concat(extra || []),
+    ['H1', '["P1","P2","K1","K2","K3"]', 'Rockridge', 'active'], ['H2', '["P3","K4"]', 'Rockridge', 'active'], ['H3', '["P4"]', 'Rockridge', 'active'],
+    ['H4', '["P5","K5"]', 'Fruitvale', 'active'], ['H5', '["P6"]', 'Fruitvale', 'active']].map((r, i) => i === 0 ? r : r.concat((extra || []).map(() => '')));
+  const sheetOf = (grid) => { const writes = []; return { grid, writes,
+    getDataRange() { return { getValues: () => grid.map(r => r.slice()) }; }, getLastColumn() { return grid[0].length; }, getMaxColumns() { return grid[0].length + 2; }, insertColumnsAfter() {},
+    getRange(r, c, nr, nc) { return { setValues(v) { writes.push({ r, c, n: v.length }); for (let i = 0; i < v.length; i++) for (let j = 0; j < v[i].length; j++) { while (grid[r - 1 + i].length < c + j) grid[r - 1 + i].push(''); grid[r - 1 + i][c - 1 + j] = v[i][j]; } },
+      setValue(v) { writes.push({ r, c, n: 1 }); grid[r - 1][c - 1] = v; } }; } }; };
+  sb.simYearOf_ = () => Y; const errors = []; sb.logEngineError_ = (c, w, e) => errors.push(w + ': ' + e.message);
+  const mk = (cfg, cycle, grid) => { const sheet = sheetOf(grid || hrows());
+    const ctx = { config: Object.assign({}, SCHOOL_DIALS, cfg), ledger: { headers: LH.slice(), rows: people(), dirty: false },
+      summary: { cycleId: cycle, neighborhoodState: { Rockridge: { medianRent: 4000 }, Fruitvale: { medianRent: 2000 }, Laurel: { medianRent: 2400 } } } };
+    const res = sb.collectPrivateSchool_({ getSheetByName: n => n === 'Household_Ledger' ? sheet : null }, ctx, cycle); return { ctx, res, sheet }; };
+  const cell = (m, id, col) => { const g = m.sheet.grid, r = g.find(x => x[0] === id); return r[g[0].indexOf(col)]; };
+  const nw = (m, pop) => m.ctx.ledger.rows.find(r => r[0] === pop)[LH.indexOf('NetWorth')];
+  let m = mk({}, 117);
+  check('dial at 0 on a quarter week: nothing decided, written or billed, no column added', m.res.quarter === false && m.sheet.writes.length === 0 && m.sheet.grid[0].length === 4 && nw(m, 'P1') === 600000);
+  m = mk({ privateSchoolYearlyCost: 24000 }, 118);
+  check('not a quarter week: nothing', m.res.quarter === false && m.sheet.writes.length === 0);
+  m = mk({ privateSchoolYearlyCost: 24000 }, 117);
+  // Rockridge line: households 800k, 300k, 100k → 300k. H1 over → private; H2 at the line → public. Fruitvale: 5k, 1k → 3k; H4 over → private.
+  check('the two headers are added once', m.sheet.grid[0].indexOf('SchoolPath') === 4 && m.sheet.grid[0].indexOf('SchoolPathCycle') === 5);
+  check('over the line → private; at the line → blank; every family read carries the Cycle', cell(m, 'H1', 'SchoolPath') === 'private' && cell(m, 'H2', 'SchoolPath') === '' && cell(m, 'H4', 'SchoolPath') === 'private' && cell(m, 'H1', 'SchoolPathCycle') === 117 && cell(m, 'H2', 'SchoolPathCycle') === 117 && cell(m, 'H3', 'SchoolPathCycle') === '');
+  // H1: one pupil (10); the 3-year-old and the athlete are not billed. ratio = 4000 / median(4000, 2000, 2400)=2400 → 1.6667; bill = 24000/4*1.6667 = 10000
+  check('the bill: pupils 5–17 only x cost/4 x the rent ratio, split by net-worth share, to the dollar', nw(m, 'P1') === 600000 - 7500 && nw(m, 'P2') === 200000 - 2500, nw(m, 'P1') + ' / ' + nw(m, 'P2'));
+  check('minors are never charged', ['K1', 'K2', 'K3', 'K4', 'K5'].every(k => nw(m, k) === ''));
+  check('a public family pays nothing', nw(m, 'P3') === 300000 && nw(m, 'P4') === 100000);
+  // H4 Fruitvale: ratio 2000/2400 → bill 5000 = all of P5's 5000 → pays in full, no borrow; make it short below
+  check('a family over its hood line in a cheap hood pays the smaller bill', nw(m, 'P5') === 0 && m.res.borrowed === 0, String(nw(m, 'P5')));
+  check('one line per payer, in the record', m.ctx.ledger.rows.filter(r => /\[Family\] paid \$\d+ for the quarter at private school in /.test(r[LH.indexOf('LifeHistory')])).length === 3 && m.ctx.ledger.dirty === true);
+  check('the count is published', m.res.families === 3 && m.res.privateFamilies === 2 && m.res.children === 2 && m.res.collected === 15000 && m.ctx.summary.privateSchools.lines.Rockridge === 300000);
+  check('the marks went back as column vectors (two writes + the header), not a cell at a time', m.sheet.writes.length === 3);
+  const short = mk({ privateSchoolYearlyCost: 48000 }, 117);
+  check('a family that cannot cover the quarter borrows by the shock rule: NetWorth 0, DebtLevel +1', nw(short, 'P5') === 0 && short.ctx.ledger.rows.find(r => r[0] === 'P5')[LH.indexOf('DebtLevel')] === 3 && short.res.borrowed === 1);
+  // the same sheet a quarter later: P1's household fell under → the mark clears
+  const g2 = m.sheet.grid.map(r => r.slice());
+  const again = (() => { const sheet = sheetOf(g2); const ppl = people(); ppl[0][LH.indexOf('NetWorth')] = 1000; ppl[1][LH.indexOf('NetWorth')] = 1000;
+    const ctx = { config: Object.assign({}, SCHOOL_DIALS, { privateSchoolYearlyCost: 24000 }), ledger: { headers: LH.slice(), rows: ppl, dirty: false }, summary: { cycleId: 130, neighborhoodState: { Rockridge: { medianRent: 4000 }, Fruitvale: { medianRent: 2000 }, Laurel: { medianRent: 2400 } } } };
+    const res = sb.collectPrivateSchool_({ getSheetByName: () => sheet }, ctx, 130); return { res, sheet }; })();
+  check('next quarter, a family now under its line: the mark clears, H2 (now over) is private', cell(again, 'H1', 'SchoolPath') === '' && cell(again, 'H2', 'SchoolPath') === 'private' && cell(again, 'H1', 'SchoolPathCycle') === 130 && again.res.pathChanges === 2);
+  const twice = (() => { const sheet = sheetOf(m.sheet.grid.map(r => r.slice())); const ctx = { config: Object.assign({}, SCHOOL_DIALS, { privateSchoolYearlyCost: 24000, schoolQuarterOffset: 4 }), ledger: { headers: LH.slice(), rows: people(), dirty: false }, summary: { cycleId: 121, neighborhoodState: { Rockridge: { medianRent: 4000 } } } };
+    return sb.collectPrivateSchool_({ getSheetByName: () => sheet }, ctx, 121); })();
+  check('decided at week 13, the dial then moved to week 17: nobody billed twice inside half a quarter', twice.quarter === false && twice.payers === 0);
+  const noRent = (() => { errors.length = 0; const sheet = sheetOf(hrows()); const ctx = { config: Object.assign({}, SCHOOL_DIALS, { privateSchoolYearlyCost: 24000 }), ledger: { headers: LH.slice(), rows: people(), dirty: false }, summary: { cycleId: 117, neighborhoodState: { Rockridge: { medianRent: 4000 }, Laurel: { medianRent: 2400 } } } };
+    const res = sb.collectPrivateSchool_({ getSheetByName: () => sheet }, ctx, 117); return { res, ctx }; })();
+  check('a hood with no rent reading: the family is not billed and Engine_Errors names it', noRent.ctx.ledger.rows.find(r => r[0] === 'P5')[LH.indexOf('NetWorth')] === 5000 && errors.some(e => /H4 is private in Fruitvale/.test(e)));
+  let named = false; try { const c = { config: Object.assign({}, SCHOOL_DIALS), summary: { cycleId: 118 }, ledger: { headers: LH, rows: [] } }; delete c.config.privateSchoolYearlyCost; sb.collectPrivateSchool_({ getSheetByName: () => null }, c, 118); } catch (e) { named = /engine\.396/.test(e.message) && /privateSchoolYearlyCost/.test(e.message); }
+  check('privateSchoolYearlyCost missing stops the step by name, on a week that is no quarter', named);
 })();
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

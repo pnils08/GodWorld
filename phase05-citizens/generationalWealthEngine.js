@@ -192,6 +192,18 @@ function processGenerationalWealth_(ctx) {
   }
   if (ENGINE61_DIAG) ENGINE61_DIAG.propertyTax = results.propertyTax; // the web trigger's answer carries it (bench reconciliation)
 
+  // Step 2.7 (engine.396 Task 2b): the school quarter, private side — each household with a child 5–17 is
+  // read against its hood's own line, SchoolPath is written, and a private family pays the quarter. Runs
+  // before processEducationCareer_ (same phase), so the child's score snaps this Cycle. Its own error row.
+  try {
+    results.privateSchool = collectPrivateSchool_(ss, ctx, cycle);
+  } catch (schoolErr) {
+    results.privateSchool = { error: schoolErr.message };
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', schoolErr);
+    else Logger.log('collectPrivateSchool_: ' + schoolErr.message);
+  }
+  if (ENGINE61_DIAG) ENGINE61_DIAG.privateSchool = results.privateSchool;
+
   // Step 3: Process inheritance for recent deaths
   var inheritanceResults = processInheritance_(ctx, cycle);
   results.inheritanceProcessed = inheritanceResults.processed;
@@ -1904,6 +1916,194 @@ function homeAnnualTax_(ctx, price) {
 // table are both there to receive it, and never twice inside half a year.
 // No rng.
 // ════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════════════════════════════════════════════════
+// engine.396 Task 2b — THE SCHOOL QUARTER, PRIVATE SIDE (builder 2026-12-10: "private is a citizen expense";
+// the line "Each hood's own", "Always its own"; 2026-12-11 "Quarterly now", SchoolPath header "Yes, add it").
+//   the line   a household's NetWorth = its adult members' NetWorth summed (the tax-day `combined`). A hood's
+//              line = the median of that over every Active household in the hood with an adult. STRICTLY over
+//              → private; at or under → public. A lone household is its own line → public.
+//   the order  every family's path is decided against ONE reading of the lines before any bill is charged —
+//              row order cannot move a line (schoolPathPlan_, pure).
+//   the bill   children aged 5–17 on the ledger under the household (sports-layer rows are not pupils) x
+//              privateSchoolYearlyCost / 4 x the hood's rent ratio, split across the adults by net-worth share
+//              through cityChargeNetWorth_ (a family that cannot cover it borrows by the shock rule), minors
+//              skipped, WealthLevel re-derived, one LifeHistory line per payer. The money leaves the household;
+//              no treasury row.
+//   the mark   Household_Ledger SchoolPath `private` / blank and SchoolPathCycle (the Cycle the path was last
+//              decided) — direct own-tab writes, cells that changed only. The newest SchoolPathCycle is the
+//              once-a-quarter guard (inside half a quarter of it nobody is decided or billed again).
+// privateSchoolYearlyCost 0 = nothing is decided, written or billed. No rng.
+// ═════════════════════════════════════════════════════════════════════
+var SCHOOL_PATH_COLUMNS_ = ['SchoolPath', 'SchoolPathCycle'];
+function ensureSchoolPathColumn_(sheet, header) {
+  var missing = [];
+  for (var i = 0; i < SCHOOL_PATH_COLUMNS_.length; i++) if (header.indexOf(SCHOOL_PATH_COLUMNS_[i]) === -1) missing.push(SCHOOL_PATH_COLUMNS_[i]);
+  if (!missing.length) return false;
+  var lastCol = sheet.getLastColumn();
+  var short = (lastCol + missing.length) - sheet.getMaxColumns();
+  if (short > 0) sheet.insertColumnsAfter(sheet.getMaxColumns(), short);
+  sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]);
+  Logger.log('generationalWealthEngine: engine.396 appended to Household_Ledger — ' + missing.join(', '));
+  return true;
+}
+// Pure. households: [{ id, hood, nw (adults' NetWorth summed), adults (count), kids (children 5–17) }], every
+// Active household. Returns { lines: {hood: median}, paths: {id: 'private'|'public'} } — paths only for
+// households with a child 5–17 and an adult-bearing hood line.
+function schoolPathPlan_(households) {
+  var byHood = {};
+  for (var i = 0; i < households.length; i++) {
+    var h = households[i];
+    if (!(h.adults > 0) || !h.hood) continue;
+    (byHood[h.hood] = byHood[h.hood] || []).push(h.nw);
+  }
+  var lines = {};
+  for (var hood in byHood) {
+    if (!byHood.hasOwnProperty(hood)) continue;
+    var a = byHood[hood].slice().sort(function(x, y) { return x - y; });
+    var m = Math.floor(a.length / 2);
+    lines[hood] = a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  var paths = {};
+  for (var k = 0; k < households.length; k++) {
+    var f = households[k];
+    if (!(f.kids > 0)) continue;
+    // no adult on the ledger, or a hood with no line: nothing to read the family against → public
+    paths[f.id] = (f.adults > 0 && lines.hasOwnProperty(f.hood) && f.nw > lines[f.hood]) ? 'private' : 'public';
+  }
+  return { lines: lines, paths: paths };
+}
+function collectPrivateSchool_(ss, ctx, cycle) {
+  var results = { quarter: false, families: 0, privateFamilies: 0, children: 0, payers: 0, collected: 0, borrowed: 0, pathChanges: 0 };
+  var yearly = schoolMoneyDial_(ctx, 'privateSchoolYearlyCost', 0, 1000000);
+  var quarterCycles = schoolMoneyDial_(ctx, 'schoolQuarterCycles', 0, 52, true);
+  var offset = schoolMoneyDial_(ctx, 'schoolQuarterOffset', 0, 51, true);
+  if (!(yearly > 0)) return results;
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, 0)) return results;
+  var hhSheet = ss.getSheetByName('Household_Ledger');
+  if (!hhSheet || !ctx.ledger) throw new Error('engine.396 school quarter: Household_Ledger or the ledger missing — nobody decided or billed');
+  var hv = hhSheet.getDataRange().getValues();
+  if (ensureSchoolPathColumn_(hhSheet, hv[0])) hv = hhSheet.getDataRange().getValues();
+  var hh = hv[0];
+  var hj = function(n) { return hh.indexOf(n); };
+  var cId = hj('HouseholdId'), cMem = hj('Members'), cHood = hj('Neighborhood'), cStat = hj('Status'),
+      cPath = hj('SchoolPath'), cPathCycle = hj('SchoolPathCycle');
+  if (cId < 0 || cMem < 0 || cHood < 0 || cPath < 0 || cPathCycle < 0) throw new Error('engine.396 school quarter: Household_Ledger columns missing');
+  var lastDecided = 0;
+  for (var g = 1; g < hv.length; g++) lastDecided = Math.max(lastDecided, Number(hv[g][cPathCycle]) || 0);
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastDecided)) return results;
+  results.quarter = true;
+
+  var header = ctx.ledger.headers, rows = ctx.ledger.rows;
+  var idx = function(n) { return header.indexOf(n); };
+  var iPop = idx('POPID'), iNW = idx('NetWorth'), iDebt = idx('DebtLevel'), iStatus = idx('Status'),
+      iLife = idx('LifeHistory'), iBirth = idx('BirthYear'), iInc = idx('Income'), iHH = idx('HouseholdId'),
+      iWealth = idx('WealthLevel'), iInher = idx('InheritanceReceived'), iClock = idx('ClockMode'), iEcon = idx('EconomicProfileKey');
+  if (iPop < 0 || iNW < 0 || iBirth < 0 || iHH < 0) throw new Error('engine.396 school quarter: POPID / NetWorth / BirthYear / HouseholdId columns missing');
+  var simYear = simYearOf_(ctx, cycle);
+  var live = function(row) { var st = String(row[iStatus] || 'active').toLowerCase(); return !(st === 'deceased' || st === 'inactive' || st === 'traded'); };
+  var rowByPop = {}, kidsByHH = {};
+  for (var r0 = 0; r0 < rows.length; r0++) {
+    var lr = rows[r0];
+    if (!lr || !lr[iPop]) continue;
+    rowByPop[String(lr[iPop]).trim()] = lr;
+    var kby = Number(lr[iBirth]) || 0, kHH = String(lr[iHH] || '').trim();
+    if (!kHH || !(kby > 1900) || !live(lr)) continue;
+    var kAge = simYear - kby;
+    if (kAge < 5 || kAge > 17) continue;
+    // a minor under contract is a professional, not a pupil (the stamp's own skip)
+    if ((iClock >= 0 && String(lr[iClock] || '').trim().toUpperCase() === 'GAME') || (iEcon >= 0 && String(lr[iEcon] || '').trim() === 'SPORTS_OVERRIDE')) continue;
+    kidsByHH[kHH] = (kidsByHH[kHH] || 0) + 1;
+  }
+
+  // one reading of every Active household
+  var households = [], byId = {};
+  for (var q = 1; q < hv.length; q++) {
+    if (cStat >= 0 && String(hv[q][cStat] || '').toLowerCase() !== 'active') continue;
+    var id = String(hv[q][cId] || '').trim();
+    if (!id) continue;
+    var memIds = [];
+    try { memIds = JSON.parse(String(hv[q][cMem] || '[]')); } catch (e) { memIds = []; }
+    var adults = [], combined = 0;
+    for (var m = 0; m < memIds.length; m++) {
+      var mRow = rowByPop[String(memIds[m]).trim()];
+      if (!mRow || !live(mRow)) continue;
+      var by = Number(mRow[iBirth]) || 0;
+      if (by > 1900 && (simYear - by) < 18) continue;
+      var mNW = Number(String(mRow[iNW]).replace(/[$,\s]/g, ''));
+      adults.push({ row: mRow, nw: isFinite(mNW) && mNW > 0 ? mNW : 0 });
+      combined += isFinite(mNW) && mNW > 0 ? mNW : 0;
+    }
+    var rec = { id: id, hood: String(hv[q][cHood] || '').trim(), nw: combined, adults: adults.length, kids: kidsByHH[id] || 0, sheetRow: q + 1, adultRows: adults,
+      wasPath: String(hv[q][cPath] || '').trim().toLowerCase(), wasCycle: hv[q][cPathCycle] };
+    households.push(rec); byId[id] = rec;
+  }
+  var plan = schoolPathPlan_(households);
+  var ratios = schoolRentRatios_(ctx);
+  var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
+
+  // the marks, then the bills — both off the one plan. The two columns go back as one column vector each
+  // (the class of updateHouseholdIncomes_), only when a cell in them changed.
+  var pathCol = [], cycleCol = [], pathDirty = false, cycleDirty = false;
+  for (var pc = 1; pc < hv.length; pc++) { pathCol.push([hv[pc][cPath] === undefined ? '' : hv[pc][cPath]]); cycleCol.push([hv[pc][cPathCycle] === undefined ? '' : hv[pc][cPathCycle]]); }
+  for (var w = 0; w < households.length; w++) {
+    var f = households[w];
+    var path = plan.paths[f.id];
+    var want = path === 'private' ? 'private' : '';
+    if (path) results.families++;
+    if (f.wasPath !== want) {
+      pathCol[f.sheetRow - 2][0] = want; pathDirty = true;
+      if (path || f.wasPath === 'private') results.pathChanges++;
+    }
+    if (path && Number(f.wasCycle) !== Number(cycle)) { cycleCol[f.sheetRow - 2][0] = Number(cycle); cycleDirty = true; }
+    if (path !== 'private') continue;
+    results.privateFamilies++;
+    results.children += f.kids;
+    var ratio = ratios[f.hood];
+    if (!(ratio > 0)) {
+      var noRent = new Error('engine.396 school quarter: ' + f.id + ' is private in ' + f.hood + ' — no rent reading for the hood, the quarter is not billed');
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', noRent); else Logger.log(noRent.message);
+      continue;
+    }
+    var bill = Math.round(f.kids * yearly / 4 * ratio);
+    if (!(bill > 0)) continue;
+    var billed = 0;
+    for (var a = 0; a < f.adultRows.length; a++) {
+      // the last adult takes the rounding, so the household pays exactly its bill
+      var share = a === f.adultRows.length - 1 ? bill - billed
+        : Math.round(bill * (f.nw > 0 ? f.adultRows[a].nw / f.nw : 1 / f.adultRows.length));
+      billed += share;
+      if (!(share > 0)) continue;
+      var aRow = f.adultRows[a].row;
+      var paid = cityChargeNetWorth_(aRow, iNW, iDebt, share);
+      if (!paid) continue; // a NetWorth that cannot be read is never overwritten
+      results.payers++;
+      results.collected += paid.paid;
+      if (paid.borrowed) results.borrowed++;
+      if (iWealth >= 0) {
+        aRow[iWealth] = deriveWealthLevel_(iInc >= 0 ? (Number(aRow[iInc]) || 0) : 0, iInher >= 0 ? (Number(aRow[iInher]) || 0) : 0,
+          Number(aRow[iNW]) || 0, iDebt >= 0 ? (Number(aRow[iDebt]) || 0) : 0);
+      }
+      if (iLife >= 0) {
+        var life = String(aRow[iLife] || '');
+        aRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] paid $' + paid.paid + ' for the quarter at private school in ' +
+          (f.hood || 'the neighborhood') + ', ' + f.kids + (f.kids === 1 ? ' child' : ' children') +
+          (paid.borrowed ? ' — more than the savings could hold, borrowed to cover it' : '');
+      }
+    }
+  }
+  if (pathDirty) hhSheet.getRange(2, cPath + 1, pathCol.length, 1).setValues(pathCol);
+  if (cycleDirty) hhSheet.getRange(2, cPathCycle + 1, cycleCol.length, 1).setValues(cycleCol);
+  if (results.payers) ctx.ledger.dirty = true;
+  S_privateSchoolPublish_(ctx, cycle, results, plan);
+  Logger.log('collectPrivateSchool_ engine.396: C' + cycle + ' ' + results.families + ' families read, ' + results.privateFamilies + ' private (' + results.children + ' children), $' + results.collected + ' paid, ' + results.borrowed + ' borrowed');
+  return results;
+}
+function S_privateSchoolPublish_(ctx, cycle, results, plan) {
+  var S = ctx.summary || {};
+  S.privateSchools = { cycle: Number(cycle), families: results.families, privateFamilies: results.privateFamilies, children: results.children,
+    collected: results.collected, borrowed: results.borrowed, pathChanges: results.pathChanges, lines: plan.lines };
+}
+
 function collectPropertyTax_(ss, ctx, cycle) {
   var results = { taxDay: false, households: 0, payers: 0, collected: 0, borrowed: 0, cityTotal: 0, businessTax: 0 };
   var S = ctx.summary || {};

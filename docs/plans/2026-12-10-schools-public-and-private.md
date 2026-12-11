@@ -186,10 +186,10 @@ pointers:
 
 **Design findings for the Task 2 redesign and Task 5 (2026-12-11) — nothing built; the calls marked ► are the builder's:**
 - Fixed by the code, no call: the path is decided for every family against one reading of the hood lines before anyone is charged (row order must not move a line); a treasury shortfall is prorated across hoods, never first-come; the public spend posts from Phase 3 beside the drift (G25), the private bill and the `SchoolPath` write stay in Phase 5; the hood line reads every active household with an adult, GAME rows included as tax day does (a median shrugs one outlier).
-- ► How city money becomes hood Funding (G25, G27): a shared raise is inert; flat, half or full rent-scaled each redraw the hood table.
-- ► The pressure fall (G26): boom hoods' schools drop a tenth a Cycle today, before any of this ships.
-- ► Thin hoods (G23): a hood with under N households — its own median, or the city's.
-- ► The bill week: once a year on a set week is the plan's carry-over, not his words.
+- **Ruled 2026-12-11** — city money to hood Funding: **"Scaled by home values"** (the hood's per-child public spend = the dial × the hood's rent ratio; that paid figure is the hood's Funding. Replay G27: five high-rent hoods to 10, seven low-rent hoods 3.3–3.9 in a year — shown to him with the pick).
+- **Ruled 2026-12-11** — thin hoods: **"Always its own"** (every hood's line is its own median household NetWorth; a lone household is never over its own line → public).
+- **Ruled 2026-12-11** — the bill week: **"Quarterly now"** (school money moves every 13 Cycles from the start; yearly dials divide by four; the path is re-decided each quarter).
+- ► The pressure fall (G26) — builder 2026-12-11: "Is this a realistic way to use housing pressure to reduce school quality? If so we should keep it and what would off set it ? More schools in the hood ?" Read at the line: HousingPressure is growth strain (neighborhoodTrajectoryEngine.js:236-238: + while the hood grows, − when steady or households leave, eased by a passed housing motion :258-266). Against schools it weighs −(pressure − city median)/5 = up to −2; the offsets in code are an education initiative (+0.5, Funding +2% a Cycle) and Funding over the median (+0.31 at Rockridge today) — together under the −1 the step cap already spends, so nothing offsets a hood at 10. A passed school motion (`civicMoldStand_school`, engine94SheetContract.js:721) leaves a school business, sentiment and engagement — no `schoolQuality`. Open with him: keep the term; what offsets it; its size.
 - ► `SchoolPath` header on Household_Ledger.
 - ► Task 5: 26 / 52 / 104 Cycles — running total or per step; does an enrolled student hold a job and pay; where Oakland Private College and the private grade / high school sit (canon: Laurel holds the sole campus); do today's 61 adults 18–28 keep the old [Graduation] (G28).
 
@@ -197,6 +197,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build) — Builder ruled: Funding "Scaled by home values"; thin hoods "Always its own"; "Quarterly now". On the pressure fall he asked whether it holds and what offsets it — read at the line (nothing in code offsets a hood at 10; a school motion carries no school-quality effect), put back to him.
 - 2026-12-11 (research-build) — Design read for the Task 2 redesign and Task 5, at the line and on the C119 data (G23–G28; proofs output/research-build/2026-12-11-e396-design/). Found live: pressure hoods' school quality falls at the cap each Cycle (G26, G-EC62). Calls put to the builder (§Open questions, 2026-12-11 block); no design written past what the code fixes.
 - 2026-12-10 (research-build) — Builder confirmed enrollment by the birthday draw + parents' work and the K–12 line for private college ("That's sounds right"). Task 5 (college years) added; Q5 closed.
 - 2026-12-10 (research-build) — Builder on Q5: named public and private schools and colleges; college free; 26 / 52 / 104 Cycles for associates / bachelor's / master's. Follow-ups asked.

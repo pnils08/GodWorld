@@ -808,7 +808,17 @@ function processRelocations_(ctx, cycle) {
     // drive up; a lateral move to a better fit reads composure up. Band M: a move is rarer and heavier than a
     // day's texture (starting value; rates are the builder's — plan §Rates).
     var reason, phrase, moveTag;
-    if (unit.maxRisk >= 9) {
+    // engine.381 (ruling 1, 2026-12-08): a planning unit whose income clears the plain move-up bar
+    // (MISFIT_INCOME_RATIO x the hood median — money only, neither the openness easing nor the rigid gate)
+    // is moving up: the opportunity reason, the misfit lane's own line and tag, never cost or displaced.
+    // Who moves and where are unchanged — the lane's odds and the destination scorer ran above.
+    var earnsUp = lane === 'pressure' && unit.income >= current.income * RELOCATION.MISFIT_INCOME_RATIO;
+    if (earnsUp) {
+      reason = MIGRATION_REASONS.OPPORTUNITY;
+      var upwardP = hoods[bestName].income > current.income;
+      phrase = (upwardP ? 'moving up from ' + unit.hood : 'leaving ' + unit.hood + ' for a better fit') + (ownerReceipt ? ' — ' + ownerReceipt.phrase : '');
+      moveTag = upwardP ? 'Relocation-Drive-Up-M' : 'Relocation-Composure-Up-M';
+    } else if (unit.maxRisk >= 9) {
       reason = MIGRATION_REASONS.DISPLACED;
       phrase = 'household income fit favored ' + bestName + ' over ' + unit.hood;
       moveTag = 'Relocation-Composure-Down-M';

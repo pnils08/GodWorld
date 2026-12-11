@@ -169,7 +169,7 @@ pointers:
 - Q4 (city spend): **"Raises funding"** — public school money feeds the hood's school Funding that quality follows.
 - Q1 follow-ups (2026-12-10 evening): the middle-class line is **"Each hood's own"** median household NetWorth; public cost — **"City books it now"** (treasury pays the hood's public-school spend, it raises the hood's school Funding; no household tax change until the quarterly-tax row); school cost in the move decision — **later** (a later row, not this plan).
 - Q3: **"Snap"** — the child's score is this year's path number.
-- Q5 stays open (proposal: no campus; the existing ladder awards a master's 22–28; no private bill past 18).
+- Q5 (2026-12-10 evening, verbatim): "We could always crest an Oakland Private College and Oakland Public College , it can be the same for highschool , grade-school." · on the private bill past 18: "agree" · "College we can make free (26 cycles = associates , 52 cycles= a bachelors , 104 cycles = masters". Checked at the line: no code names a school by hood today; Business_Ledger holds Oakland City Schools (BIZ-00016, public, city-wide), Oakland Community College District (BIZ-00035), Oakland City College — Laurel Campus (BIZ-00284), Hillside Preparatory (BIZ-00226, private, Rockridge). Follow-ups put to the builder the same evening.
 
 - Q1 — How often does a family pay and the city book: once a year on a set week (the tax-day shape), every Cycle, or once per level (K, 6, 9)? — blocks Task 2.
 - Q2 — What in this city stops a child finishing K–8? No cause exists in code (the only dropouts are the 15% coin at 18 and the blank-adult fill), and the stage was made pure age on purpose (G20) — a writer reverses that. Without a cause, 1 is never written. May 1 count against a child at 18, or only add nothing? — blocks Task 4.
@@ -181,6 +181,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-10 (research-build) — Builder on Q5: named public and private schools and colleges; college free; 26 / 52 / 104 Cycles for associates / bachelor's / master's. Follow-ups asked.
 - 2026-12-10 (research-build) — Builder ruled the Q1 follow-ups (each hood's own median NetWorth line; city books the public spend now, feeding Funding; move math later) and Q3 (snap). Task 2 redesign proceeds on these.
 - 2026-12-10 (research-build) — Builder ruled Q1 (NetWorth vs a hood middle-class line decides the path; public inside the hood tax, private at the hood rate per child; school cost in the move math; quarterly per-hood taxes later), Q2 (hard family times), Q4 (raises funding). Task 2 to be redesigned; the UC Berkeley mention struck (real-world).
 - 2026-12-10 (research-build) — Created from the grok map, re-opened at the line; birthday draw replayed on the snapshot; Employment_Roster finding corrected (ledger-derived file).

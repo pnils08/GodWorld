@@ -2143,8 +2143,8 @@ function collectPrivateSchool_(ss, ctx, cycle) {
     for (var la = 0; la < f.adultRows.length; la++) {
       var lRow = f.adultRows[la].row;
       var life = String(lRow[iLife] || '');
-      lRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] ' + text +
-        (borrowedBy[la] ? ' — more than the savings could hold, borrowed to cover it' : '');
+      lRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] ' +
+        (borrowedBy[la] ? text.replace(/[.!]\s*$/, '') + ' — more than the savings could hold, borrowed to cover it.' : text);
       results.lines++;
     }
     ctx.ledger.dirty = true;

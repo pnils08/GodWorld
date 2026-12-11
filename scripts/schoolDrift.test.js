@@ -275,6 +275,7 @@ load(sb, 'phase05-citizens/runCivicRoleEngine.js'); // eclUrnPick_ / eclPoolLine
   check('the marks went back as column vectors (two writes + the header), not a cell at a time', m.sheet.writes.length === 3);
   const short = mk({ privateSchoolYearlyCost: 48000 }, 117);
   check('a family that cannot cover the quarter borrows by the shock rule: NetWorth 0, DebtLevel +1', nw(short, 'P5') === 0 && short.ctx.ledger.rows.find(r => r[0] === 'P5')[LH.indexOf('DebtLevel')] === 3 && short.res.borrowed === 1);
+  check('the adult who borrowed: one sentence, the borrow said once at its end', /in Fruitvale, 1 child — more than the savings could hold, borrowed to cover it\.$/.test(String(short.ctx.ledger.rows.find(r => r[0] === 'P5')[LH.indexOf('LifeHistory')])), String(short.ctx.ledger.rows.find(r => r[0] === 'P5')[LH.indexOf('LifeHistory')]));
   // the same sheet a quarter later: P1's household fell under → the mark clears
   const g2 = m.sheet.grid.map(r => r.slice());
   const again = (() => { const sheet = sheetOf(g2); const ppl = people(); ppl[0][LH.indexOf('NetWorth')] = 1000; ppl[1][LH.indexOf('NetWorth')] = 1000;

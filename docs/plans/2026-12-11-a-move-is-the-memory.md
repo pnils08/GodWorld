@@ -48,7 +48,7 @@ Only items with a recorded ruling are in it. Each is built alone, sandbox-proven
 
 | # | What changes | Ruling it rests on | Changes who moves or where? | State |
 |---|---|---|---|---|
-| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; benched with B's first cut (`output/engine-sheet/2026-12-11-e381-two/RESULTS-compare.txt`: ledger identical, no planner past the bar that week). **Approved 2026-12-11 (S847)**; live with B's re-bench on his word |
+| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; benched with B's first cut (`output/engine-sheet/2026-12-11-e381-two/RESULTS-compare.txt`: ledger identical, no planner past the bar that week). Not approved (S847: a yes picked early in the session, withdrawn the same session — nothing approved) |
 | B | The `HOUSING_PRESSURE_HIGH` line ("rents climbing, households stretching to stay") is never written, for any hood; `NEIGHBORHOOD_BOOM` still fires. Rent is the rent rule's share of MedianIncome; the pressure number never touches it | 12-08 ruling 7 (research §Note, engine work list); 12-11 yes to fixing the boom hook in this job; 12-11 (twice): no data says rents climb | No | built with A, branch `e381-two` `1a2d659f8` (first cut `698cdff87` was growing hoods only — the bench running is on that cut; this exact commit re-benched after it) |
 | C | The move line stays in the citizen's wake memory like any milestone (`Relocation-*` joins the salient set), so it is still there weeks later | 12-08: the logged move line is the memory chain (plan head) | No | cut alone on branch `e381-memory` `01b5012ce` (Node only, `engine381MoveMemory` 7/7); not merged |
 | E | The degree term (+2 for no college) out of the leaving score; nothing else | 12-11, said twice in S847: a degree has nothing to do with why anyone moves | Yes — who is flagged (C119 data: planning 22 → 2, the two left are unbuffered rent over half of income) | built alone, branch `e381-degree` `ba589b4c3`, migrationRelocation 93/93; not benched, not live |
@@ -163,6 +163,8 @@ Nothing else is touched in this job.
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S847, close of the exchange) — Nothing in this job is approved: A, B, C, D, E all held. Benches done for A + B; E built, not benched. Nothing live.
 
 - 2026-12-11 (engine-sheet, S847) — E built alone on `e381-degree` on his word that a degree has nothing to do with why anyone moves: the one place schooling entered the move code (+2 on the leaving score) removed. Recomputed from C119 sandbox data: 19 of the 22 flagged were flagged on boom +5, no degree +2, over 65 +1 alone; with E, planning 22 → 2 (Ellis Shaw 58%, Marisol Rivera 50% of income in rent, no cushion). Not benched, not live. D (the exodus line) not taken as a deletion — its cause is the flag.
 

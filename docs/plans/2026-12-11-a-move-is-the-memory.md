@@ -1,0 +1,90 @@
+---
+title: A Move Is the Memory Plan
+created: 2026-12-11
+updated: 2026-12-11
+type: plan
+tags: [engine, citizens, draft]
+sources:
+  - docs/research/2026-12-08-grok-housing-pressure.md §Note (builder rulings 1, 5, 6)
+  - output/production_log_run_cycle_c119_gaps.md G-EC51 (#4, the builder's 12-08 words)
+  - phase05-citizens/migrationTrackingEngine.js (lane :758, reason :806-825, line :838-850, hook :862-880, risk :240-290, intent :400-440)
+  - lib/wakePerception.js SALIENT_TAG :677, lifeTailPlain :691, weekLinesFrom :125, shownLifeOf :156
+  - live LifeHistory_Log read 2026-12-11 (every `moved from` line); output/simulation_ledger_snapshot.jsonl, output/beats/Neighborhood_Map.jsonl, Household_Ledger.jsonl (C119)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.381"
+  - "[[2026-10-18-event-engines-move-dials]] — engine.299 §14 and Task 7: the move is income fit, no priced-out premise"
+  - "[[../research/2026-12-08-grok-housing-pressure]] — the rulings; engine.382–384 are its other rows"
+---
+
+# A Move Is the Memory Plan
+
+**Builder's words (2026-12-08),** on grok's wake-time move sentence: "the idea is the logged event captures where they were , where they went and why". Confirming the reading that the engine's own move line is the record: "Yes that reading is right, add it to the work list, it essentially acts a the memory chain once it is logged,".
+
+**Builder rulings (2026-12-08, recorded in the research file §Note):** (1) "When a household is both planning to leave and earning enough to move up, the true story is earning to move up. Do not stamp cost or displaced in that case." (5) "Usable sentences, for a cron wake … where they were, where they are going, and why." (6) "The beat tells displacement apart from moving to a better area. It covers what happened. It does not look for a sad displacement story, and it does not assume real-world Oakland."
+
+**Standing doctrine (engine.299 §14, Task 7, 2026-10-18):** the intra-city move is income fit against the hood; no displacement, gentrification or priced-out premise on the path. New words stay inside it.
+
+**Goal:** every move's logged line says from, to and a true why in plain words, and the citizen still holds it weeks later.
+
+**Rows:** engine.381 · **Owner:** engine-sheet
+
+## What the code and the live record say (read 2026-12-11)
+
+- **One writer.** `processRelocations_` writes "moved from A to B — why" to each member's LifeHistory cell and the log, with a graded tag that moves a dial, and a CITIZEN_RELOCATED hook with the same phrase and the reason enum (`:838-880`).
+- **Ruling 1's case is live.** A unit planning to leave takes the pressure lane (`:758`) before the move-up test is read, so its why is `cost` (or `displaced` at risk 9+), tag Composure-Down. Elle Lilo (POP-00177): Harbor Tugboat Captain, household income $246,097, savings $1.17M, in Jack London (median $121,346: 2.0×, past the 1.5× move-up bar). Planning came from the hood's pressure (P10, +5), no college (+2) and age (+1) = 8. C116 she moved to Lake Merritt, the richest hood ($185,741), logged "moving for a better fit between household income and housing costs", Composure down.
+- **How often.** Since C112: 46 move-up lines, 19 lateral, 8 cost / displaced. Of the 8, Elle is the one that landed richer; the other 7 went to cheaper hoods. C119: 22 units plan to leave, 0 of them clear the move-up bar today.
+- **The two money phrases are engine words.** Cost: "moving for a better fit between household income and housing costs"; displaced: "household income fit favored X over Y". The beat cannot tell them apart in words. They replaced "priced out of X" at engine.299 Task 7 on the builder's doctrine — that wording is not re-offered.
+- **The move falls out of memory.** The wake shows up to 3 salient lines of any age, the newest texture lines, and the whole current week (`shownLifeOf`). `Relocation-*` is not in `SALIENT_TAG`, so a move is texture: in the wake the week it happened, then gone once two newer texture lines land (a mover gets 1–3 a week; Cilla Hall, moved C118, already has one after it). The memory chain he described breaks a week after the move.
+- **Readers of the reason and tag:** `scripts/queryLedger.js` (shows MigrationReason), `utilities/compressLifeHistory.js:1951` and `lib/citizenDials.js:158` (read the graded tag as its kind). No reader keys on the phrase text.
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Ruling 1 (`migrationTrackingEngine.js` reason block): a planning unit whose income clears the move-up bar (`unit.income >= current.income × misfitRatio`, the misfit lane's own test) takes the opportunity reason, the misfit lane's phrase ("moving up from X" when the destination is richer, "leaving X for a better fit" when not) and its tag (Drive-Up / Composure-Up); the check sits above the displaced branch. Who moves and where are unchanged (same lane odds, same destination scorer). The lane comment at `:545-546` trued to what the scorer does. Unit test with Elle's numbers | es | not started |
+| 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word (§Open calls 1). The hook description follows (same phrase). Old lines stay as written | es | not started — words to the builder |
+| 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
+| 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
+| 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
+
+## Acceptance
+
+1. A planted planning unit that clears the move-up bar logs "moving up from X", tag Drive-Up, reason `opportunity`, and moves to the same hood PROD sends it — bench, PROD vs candidate.
+2. A cost or displaced move logs the approved words, and every other ledger cell equals PROD — bench.
+3. A mover's wake block keeps the move line after three weeks of texture — unit test on the real cell; then the first live mover's wake read.
+
+## Open calls (the builder's)
+
+1. The words for a move made for the money (Task 2). Drafted inside the income-fit doctrine, for his yes or his own words:
+   - cost: "moved from Uptown to Chinatown — moving somewhere the rent fits the budget"
+   - displaced (risk 9+): "moved from Downtown to East Oakland — Downtown's rents climbed past what the household earns"
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| Housing-pressure review and the builder's eight rulings | grok | [[../research/2026-12-08-grok-housing-pressure]] §Note | read-only — claim-checked 12-08 (G-EC51) |
+
+### Agreed
+
+| # | Item | Held by | Sources |
+|---|---|---|---|
+| A1 | Planning + earning enough to move up reads as moving up, drive-up tag, never cost / displaced | builder · grok · es | research §Note ruling 1; `migrationTrackingEngine.js:758`, `:811-824` |
+| A2 | The lane comment at `:545-546` says the pressure lane sorts down; the scorer does not | grok · es | research §Note; `scoreHoodFit_` `:595` |
+
+### Needs proof
+
+| # | Claim | Proof |
+|---|---|---|
+| N1 | A move line held as salient does not crowd out a wedding or a birth in the three slots | unit test on a cell with a move and three milestones; the newest three win, as today |
+
+### New concepts
+
+| # | Idea | Source | Disposition |
+|---|---|---|---|
+| C1 | A planning homeowner is skipped outright (`:725`), so an owner who could move up never does | es read 2026-12-11 | held — gap log, not this row (changes who moves) |
+| C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | held — goes with Task 2 only on his word |
+
+## Changelog
+
+- 2026-12-11 (engine-sheet) — Opened on the builder's "Take next open job". Read the writer, the risk and intent steps, every live move line, and the wake's tail. Found Elle Lilo (ruling 1's case, C116) and the move ageing out of the wake a week on. Plan written; one call (the words) to him.

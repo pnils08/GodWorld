@@ -28,6 +28,15 @@ pointers:
 
 **Rows:** engine.381 · **Owner:** engine-sheet
 
+**Builder's words (2026-12-11),** to the drafted money-move words: "Most citizens are moving up and all stories tell me they got displaced, what is causing housing pressure ? If a citizens Mives up I don’t want to hear so cry baby bullshit about they budget". The drafted words are not taken.
+
+## Where the displacement story comes from (read 2026-12-11, after his words)
+
+- **The movers' own lines mostly say moving up** (46 of 73 since C112). The displacement story reaches the paper from the hood, not the move.
+- **Housing pressure is the boom.** `neighborhoodTrajectoryEngine.js:234-276`: a growth hood adds +0.5 a Cycle (+1 at momentum 7+), steady −0.5, decay −1; each arriving household +0.1, each leaving one −0.05 (`migrationTrackingEngine.js:100-101`); only a passed housing motion takes it down; capped at 10. C119: Downtown, Jack London, Uptown, Fruitvale at 10, West Oakland 8.5 — all growth.
+- **The boom is read as hardship in two places.** (a) The hook `HOUSING_PRESSURE_HIGH` (`neighborhoodTrajectoryEngine.js:454-463`) writes "rents climbing, households stretching to stay" for every hood at 8+, every Cycle (31 in the C119 deck); it reaches `world_summary_c119`, the texture report ("Rents are high, and households are stretching to stay", Jack London) and Maria Keen's slice. (b) Pressure 10 adds +5 to every resident's DisplacementRisk (`migrationTrackingEngine.js:247`); with no college (+2) and over 65 (+1) a resident with no rent trouble at all "plans to leave", and the move logs as a cost move (Elle Lilo).
+- (a) is engine.383's line (ruling 7: "no 'stretching to stay' on a growing block").
+
 ## What the code and the live record say (read 2026-12-11)
 
 - **One writer.** `processRelocations_` writes "moved from A to B — why" to each member's LifeHistory cell and the log, with a graded tag that moves a dial, and a CITIZEN_RELOCATED hook with the same phrase and the reason enum (`:838-880`).
@@ -42,7 +51,7 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Ruling 1 (`migrationTrackingEngine.js` reason block): a planning unit whose income clears the move-up bar (`unit.income >= current.income × misfitRatio`, the misfit lane's own test) takes the opportunity reason, the misfit lane's phrase ("moving up from X" when the destination is richer, "leaving X for a better fit" when not) and its tag (Drive-Up / Composure-Up); the check sits above the displaced branch. Who moves and where are unchanged (same lane odds, same destination scorer). The lane comment at `:545-546` trued to what the scorer does. Unit test with Elle's numbers | es | not started |
-| 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word (§Open calls 1). The hook description follows (same phrase). Old lines stay as written | es | not started — words to the builder |
+| 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word. The hook description follows (same phrase). Old lines stay as written | es | held — drafted words not taken (builder 12-11); no budget talk on a move up |
 | 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
 | 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
@@ -86,5 +95,7 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | held — goes with Task 2 only on his word |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder on the drafted words: most move up, the stories say displaced, no budget talk on a move up; asked what causes housing pressure. Read: pressure is the boom; the hood hook and the risk score read it as hardship. Words not taken.
 
 - 2026-12-11 (engine-sheet) — Opened on the builder's "Take next open job". Read the writer, the risk and intent steps, every live move line, and the wake's tail. Found Elle Lilo (ruling 1's case, C116) and the move ageing out of the wake a week on. Plan written; one call (the words) to him.

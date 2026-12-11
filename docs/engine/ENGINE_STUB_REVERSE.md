@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 181 · **Functions mapped:** 1909 · **S.* fields:** 406 · **Sheets:** 65
+**Files scanned:** 181 · **Functions mapped:** 1914 · **S.* fields:** 406 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -289,7 +289,7 @@
 | `S.neighborhoodMigration` | `phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_` | `phase06-analysis/applyMigrationDrift.js::renderMigrationBrief_`, `phase07-evening-media/applyStorySeeds.js::applyStorySeeds_`, `phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_`, `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | 1 | 4 |
 | `S.neighborhoodPresence` | `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | 1 | 1 |
 | `S.neighborhoodPulse` | `utilities/neighborhoodPulseMap.js::recordPulse_` | `phase07-evening-media/applyStorySeeds.js::applyStorySeeds_`, `phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_`, `utilities/neighborhoodPulseMap.js::recordPulse_` | 1 | 3 |
-| `S.neighborhoodState` | `phase02-world-state/loadNeighborhoodState.js::loadNeighborhoodState_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyCityDynamics.js::hoodProfile_`, `phase02-world-state/loadNeighborhoodState.js::loadNeighborhoodState_`, `phase02-world-state/updateTransitMetrics.js::transitStationShares_`, `phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_`, `phase03-population/generateCrisisSpikes.js::crisisHoodWeight_`, …(+38 more) | 1 | 44 |
+| `S.neighborhoodState` | `phase02-world-state/loadNeighborhoodState.js::loadNeighborhoodState_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyCityDynamics.js::hoodProfile_`, `phase02-world-state/loadNeighborhoodState.js::loadNeighborhoodState_`, `phase02-world-state/updateTransitMetrics.js::transitStationShares_`, `phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_`, `phase03-population/generateCrisisSpikes.js::crisisHoodWeight_`, …(+39 more) | 1 | 45 |
 | `S.neighborhoodStateCount` | `phase02-world-state/loadNeighborhoodState.js::loadNeighborhoodState_` | _(none)_ | 1 | 0 |
 | `S.neighborhoodTrajectory` | `phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_` | `phase05-citizens/migrationTrackingEngine.js::buildRelocationHoodState_`, `phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_`, `phase07-evening-media/buildEveningFamous.js::nightWorldCount_` | 1 | 3 |
 | `S.neighborhoodWeather` | `phase02-world-state/applyWeatherModel.js::applyWeatherModel_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyWeatherModel.js::applyWeatherModel_`, `phase02-world-state/applyWeatherModel.js::getNeighborhoodTemp_`, `phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 5 |

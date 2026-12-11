@@ -1,0 +1,45 @@
+Adash Stanley POP-01023 (PG/SG)
+    card: ovr 84 (+1 on screen), age 21, contract "Not on screens yet", season stats "2041 — Chicago Bulls (regular season)", card POPID "POP-01023"; roster Salary 25000000
+    no season line in the feed
+AJ Dybantsa POP-01024 (SF)
+    age: card 19 vs ledger 18 (BirthYear 2024)
+    card: ovr 80 (+1 on screen), age 19, contract "Not on screens yet", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary 17000000
+    feed C119 season line: agrees with roster
+Dame Sarr POP-01025 (SG)
+    POPID not on ledger
+    no Oaks card on Drive
+    no season line in the feed
+Coen Carr POP-01026 (SG)
+    no Oaks card on Drive
+    no season line in the feed
+Austin Reaves POP-01027 (SG)
+    card: ovr 88, age 28, contract "3 YRS | $130.45M", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary 30000000
+    no season line in the feed
+Wendell Carter Jr. POP-01028 (C)
+    age: card 27 vs ledger 32 (BirthYear 2010)
+    card: ovr 80 (+1 on screen), age 27, contract "Not on screens yet", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary 19000000
+    no season line in the feed
+Dillon Brooks POP-01079 (SF)
+    age: card 30 vs ledger 29 (BirthYear 2013)
+    card: ovr 83 (+1 on screen), age 30, contract "Not on screens yet", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary 21000000
+    no season line in the feed
+Harry Hayward POP-01223 (PF)
+    age: card 21 vs ledger 22 (BirthYear 2020)
+    card: ovr 79 (+1 on screen), age 21, contract "Not on screens yet", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary 4500000
+    feed C119 season line: agrees with roster
+Trevor Henderson POP-01224 (C)
+    no Oaks card on Drive
+    no season line in the feed
+Ty Jerome  (PG/SG)
+    roster has no POPID
+    card: ovr 81 (+1 on screen), age 29, contract "Not on screens yet", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary 9000000
+    feed C120 season line: agrees with roster
+Justin Champagnie  (PF)
+    roster has no POPID
+    card: ovr 77 (+1 on screen), age 25, contract "Not on screens yet", season stats "Not on screens yet", card POPID "Not on screens"; roster Salary (blank)
+    no season line in the feed
+Ben Simmons  (PG)
+    roster has no POPID
+    no Oaks card on Drive
+    no season line in the feed
+cards with no roster row: J. Valančiūnas

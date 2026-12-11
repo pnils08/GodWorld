@@ -1,0 +1,822 @@
+{
+ "out": [
+  {
+   "name": "Arturo Ramos",
+   "pop": "POP-00025",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 27,
+   "cardOvr": 91,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 27 vs roster 26"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Bobby Hendricks",
+   "pop": "",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 22,
+   "cardOvr": 77,
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Danny Horn",
+   "pop": "POP-00022",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 31,
+   "cardOvr": 99,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 31 vs roster 30"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Darrin Davis",
+   "pop": "POP-00021",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 33,
+   "cardOvr": 89,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 33 vs roster 32"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Desmond Morton",
+   "pop": "POP-00051",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 25,
+   "cardOvr": 85,
+   "cardLastSeason": 2042,
+   "issues": [
+    "2041 line (roster Year (blank)): AB roster 280 / card 285; AVG roster 0.286 / card 0.291; H roster 80 / card 83; RBI roster 43 / card 44; SB roster 25 / card 28"
+   ],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Eric Taveras",
+   "pop": "POP-00597",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 26,
+   "cardOvr": 96,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 26 vs roster 25"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Ernesto Quintero",
+   "pop": "POP-00050",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 25,
+   "cardOvr": 89,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 25 vs roster 24"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Frank Reyna",
+   "pop": "POP-00079",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 22,
+   "cardOvr": 86,
+   "cardLastSeason": 2042,
+   "issues": [
+    "age: card 22 vs roster 21"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Giancarlo Hernandez",
+   "pop": "POP-01239",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 23,
+   "cardOvr": 78,
+   "cardLastSeason": "none",
+   "issues": [
+    "age: card 23 vs roster 24",
+    "rating: card 78 vs roster 70"
+   ],
+   "rosterYear": "2041"
+  },
+  {
+   "name": "Henry Rivas",
+   "pop": "POP-00024",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 30,
+   "cardOvr": 92,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 30 vs roster 29"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Hitoki Ka",
+   "pop": "POP-01081",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 30,
+   "cardOvr": 88,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Isley Kelley",
+   "pop": "POP-00019",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 34,
+   "cardOvr": 89,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 34 vs roster 33"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "John Ellis",
+   "pop": "POP-00033",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 26,
+   "cardOvr": 86,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 26 vs roster 25"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Kevin Clark",
+   "pop": "POP-00053",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 22,
+   "cardOvr": 79,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Leo Valdez",
+   "pop": "",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 26,
+   "cardOvr": 99,
+   "cardLastSeason": 2041,
+   "issues": [
+    "card has no POPID",
+    "POPID: card null vs roster (blank)",
+    "2041 line (roster Year 2041): AB roster blank / card 555; H roster blank / card 158; SO roster blank / card 111"
+   ],
+   "rosterYear": "2041"
+  },
+  {
+   "name": "Mariano Rosales",
+   "pop": "POP-00555",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 27,
+   "cardOvr": 95,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 27 vs roster 26",
+    "rating: card 95 vs roster 94"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Norman Kirkland",
+   "pop": "",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 21,
+   "cardOvr": 76,
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Pablo Almanzar",
+   "pop": "POP-01078",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 23,
+   "cardOvr": 85,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Richie Haynes",
+   "pop": "POP-00080",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 23,
+   "cardOvr": 81,
+   "cardLastSeason": "none",
+   "issues": [],
+   "rosterYear": "(blank)"
+  },
+  {
+   "name": "Sergio Aybar",
+   "pop": "POP-00078",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 23,
+   "cardOvr": 77,
+   "cardLastSeason": "none",
+   "issues": [],
+   "rosterYear": "(blank)"
+  },
+  {
+   "name": "Sidney Tumolo",
+   "pop": "POP-00058",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 26,
+   "cardOvr": 81,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Tommy Fry",
+   "pop": "",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 25,
+   "cardOvr": 77,
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Travis Coles",
+   "pop": "POP-00533",
+   "kind": "pitcher",
+   "status": "active",
+   "cardAge": 22,
+   "cardOvr": 99,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 22 vs roster 21",
+    "mirror 2041: IP mirror 215 / card 215.1"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Vladimir Gonzalez",
+   "pop": "POP-00598",
+   "kind": "batter",
+   "status": "active",
+   "cardAge": 28,
+   "cardOvr": 91,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 28 vs roster 27",
+    "mirror has no 2041 season (has 2039,2038,2037)"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Agustín Rodríguez",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 29,
+   "cardOvr": 86,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Antone Bautista",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardOvr": 87,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "POPID: card null vs roster POP-01083"
+   ],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Antonio Castro",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 27,
+   "cardOvr": 79,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Benji Dillon",
+   "pop": "POP-00018",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 39,
+   "cardOvr": 68,
+   "cardLastSeason": 2041,
+   "issues": [
+    "2041 line (roster Year (blank)): IP roster 140.2 / card 150.1; ERA roster 4.61 / card 4.43; W-L roster 9-8 / card 10-8; SV roster 0 / card 1; SO roster 120 / card 132; BB roster 56 / card 65"
+   ],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Buford Park",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 24,
+   "cardOvr": 82,
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "POPID: card null vs roster POP-00059"
+   ],
+   "rosterYear": "(blank)"
+  },
+  {
+   "name": "Carlos Chávez",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 30,
+   "cardOvr": 85,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Carmen Mesa",
+   "pop": "POP-00081",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 23,
+   "cardOvr": 81,
+   "cardLastSeason": 2041,
+   "issues": [
+    "POPID not on ledger snapshot",
+    "2041 line (roster Year (blank)): IP roster blank / card 56; ERA roster blank / card 3.21; W-L roster blank / card 5-3; SV roster blank / card 0; SO roster blank / card 67; BB roster blank / card 11"
+   ],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Cy Newell",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 26,
+   "cardOvr": "80 ↑",
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Dalton Rushing",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 38,
+   "cardOvr": 75,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "David Sennett",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 24,
+   "cardOvr": "84 ↑",
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Edmundo Peña",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 35,
+   "cardOvr": 88,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "George Whiteley",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 20,
+   "cardOvr": "69 (↑)",
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Henry Calzado",
+   "pop": "POP-01240",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 30,
+   "cardOvr": 75,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "2041"
+  },
+  {
+   "name": "Ian Devine",
+   "pop": "POP-01082",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 31,
+   "cardOvr": 86,
+   "cardLastSeason": 2041,
+   "issues": [
+    "age: card 31 vs ledger 32 (BirthYear 2010)"
+   ],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "JR Rosado",
+   "pop": "POP-00054",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 27,
+   "cardOvr": 80,
+   "cardLastSeason": 2041,
+   "issues": [
+    "2041 line (roster Year (blank)): H roster 55 / card 57"
+   ],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Jimmy Owens",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 29,
+   "cardOvr": 81,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "John Brever",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 31,
+   "cardOvr": 85,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Jose Colon",
+   "pop": "POP-00599",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 27,
+   "cardOvr": 84,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Kris Bubic",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 42,
+   "cardOvr": 55,
+   "cardLastSeason": 2037,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Marco Fabregas",
+   "pop": "POP-00060",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 24,
+   "cardOvr": 72,
+   "cardLastSeason": "none",
+   "issues": [],
+   "rosterYear": "(blank)"
+  },
+  {
+   "name": "Mark Aitken",
+   "pop": "POP-00003",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 34,
+   "cardOvr": 93,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "2041",
+   "inMirror": true
+  },
+  {
+   "name": "Martin Richards",
+   "pop": "POP-00031",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 30,
+   "cardOvr": 86,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  },
+  {
+   "name": "Mason Miller",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 41,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Miguel Casillas",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 34,
+   "cardOvr": 88,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Orion Kerkering",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 38,
+   "cardOvr": 59,
+   "cardLastSeason": 2038,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Paul Skenes",
+   "pop": "",
+   "kind": "pitcher",
+   "status": "inactive",
+   "cardAge": 37,
+   "cardOvr": 58,
+   "cardLastSeason": 2034,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Peter Busch",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 30,
+   "cardOvr": 92,
+   "cardLastSeason": 2041,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Richie Ramiro",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 21,
+   "cardOvr": "61 ↑",
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "POPID: card null vs roster POP-00085"
+   ],
+   "rosterYear": "(blank)"
+  },
+  {
+   "name": "Ross Cabral",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 24,
+   "cardOvr": "70 ↑",
+   "cardLastSeason": "none",
+   "issues": [
+    "card has no POPID",
+    "POPID: card null vs roster POP-00055"
+   ],
+   "rosterYear": "(blank)"
+  },
+  {
+   "name": "Steve Conrad",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 29,
+   "cardOvr": 86,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Thomas Gaspar",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 24,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Tre’ Morgan",
+   "pop": "",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 37,
+   "cardOvr": 68,
+   "cardLastSeason": 2039,
+   "issues": [
+    "card has no POPID",
+    "not on As_Roster"
+   ]
+  },
+  {
+   "name": "Vinnie Keane",
+   "pop": "POP-00001",
+   "kind": "batter",
+   "status": "inactive",
+   "cardAge": 37,
+   "cardOvr": 60,
+   "cardLastSeason": 2041,
+   "issues": [],
+   "rosterYear": "(blank)",
+   "inMirror": true
+  }
+ ],
+ "rosterOnly": [
+  "POP-00115 Dan Perez — Hitting Coach — Salary $2,466,666.00 Year (blank)",
+  "POP-00116 Fernando Lima — Pitching Coach — Salary $1,400,000.00 Year (blank)",
+  "POP-00117 Babe Bradford — First Base Coach — Salary $1,283,333.00 Year (blank)",
+  "POP-00118 Stephan Kollars — Third Base Coach — Salary $1,775,000.00 Year (blank)",
+  "POP-00119 Beverly Peterson — Scout — Salary $101,700.00 Year (blank)",
+  "POP-00120 Lou Hollis — Scout — Salary $78,900.00 Year (blank)",
+  "POP-00121 Otis Redd — Scout — Salary $110,000.00 Year (blank)",
+  "POP-00527 Mike Paulson — General Manager, Oakland A's & Chicago Bulls — Salary undefined Year (blank)",
+  "POP-00528 Deacon Seymour — Manager — Salary $7,600,000.00 Year (blank)",
+  "POP-00052 Clark Saryan — Closing Pitcher — Salary $100,000.00 Year (blank)",
+  "POP-00061 JP Bolden — Second Baseman — Salary traded Year (blank)",
+  "POP-00062 Leo Lamar — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00063 Jose Baez — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00064 Jamaal West — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00065 William Tata — Closing Pitcher — Salary traded Year (blank)",
+  "POP-00066 Johnny Carter — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00067 Patrick Fiore — Left Fielder — Salary traded Year (blank)",
+  "POP-00068 Bryan Franco — Shortstop — Salary traded Year (blank)",
+  "POP-00069 Craig Miller — Right Fielder — Salary traded Year (blank)",
+  "POP-00070 Dustin Mills — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00071 Jeff Cobain — First Baseman — Salary traded Year (blank)",
+  "POP-00072 Francisco Davila — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00073 Rich Barnett — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00074 Lenny Ryan — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00075 Julian Porcelli — Center Fielder — Salary traded Year (blank)",
+  "POP-00076 Edgar Fabregas — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00077 Julio Valencia — Closing Pitcher — Salary $100,000.00 Year (blank)",
+  "POP-00082 Reese Aulert — Closing Pitcher — Salary traded Year (blank)",
+  "POP-00083 Chad Tipre — Relief Pitcher — Salary $100,000.00 Year (blank)",
+  "POP-00084 Garry Fraser — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00086 Chuck Haskett — Third Baseman — Salary traded Year (blank)",
+  "POP-00087 Fred Ciccone — Right Fielder — Salary traded Year (blank)",
+  "POP-00088 Damien Johnson — Second Baseman — Salary traded  Year (blank)",
+  "POP-00089 Kelly McCloud — Second Baseman — Salary traded Year (blank)",
+  "POP-00090 Sean Prado — First Baseman — Salary traded Year (blank)",
+  "POP-00091 Delmon Regan — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00092 Carlos Flores — Center Fielder, — Salary $100,000.00 Year (blank)",
+  "POP-00093 Esteban Ramos — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00094 Humberto Mejia — Catcher — Salary traded Year (blank)",
+  "POP-00095 Andy Seymour — Shortstop — Salary traded Year (blank)",
+  "POP-00096 Matt Thomas — Second Baseman — Salary traded Year (blank)",
+  "POP-00097 David Hand — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00098 Dave Mullins — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00099 Koji Ono — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00100 Reggie McGregor — First Baseman — Salary traded Year (blank)",
+  "POP-00101 Jose Fuentes — Second Baseman — Salary traded Year (blank)",
+  "POP-00102 Rod Geary — Third Baseman — Salary traded Year (blank)",
+  "POP-00103 Kevin Ham — Second Baseman — Salary $100,000.00 Year (blank)",
+  "POP-00104 Willy Rodriguez — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00105 Robby Branham — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00106 Jeff Mateo — First Baseman — Salary $100,000.00 Year (blank)",
+  "POP-00107 Giuseppe Santiago — Relief Pitcher — Salary $100,000.00 Year (blank)",
+  "POP-00108 Kilian Saunders — Catcher — Salary traded Year (blank)",
+  "POP-00109 Troy William — Second Baseman — Salary traded Year (blank)",
+  "POP-00110 Estevan Carmona — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00111 Roscoe Reese — Relief Pitcher — Salary traded Year (blank)",
+  "POP-00112 Armando Marquez — Third Baseman — Salary traded Year (blank)",
+  "POP-00113 Ray Clark — Starting Pitcher — Salary traded Year (blank)",
+  "POP-00793 Gil Saucedo —  — Salary traded Year (blank)",
+  "POP-01080 Louis Cross — Relief Pitcher — Salary $12,000,000.00 Year 2041",
+  "POP-01238 Robert Mooney — Farm Director — Salary $1,666,666.00 Year 2041"
+ ],
+ "mirrorOnly": [
+  "POP-00077 Julio Valencia (2041)",
+  "POP-01080 Louis Cross (2041,2040,2039,2038,2037,2036)"
+ ]
+}

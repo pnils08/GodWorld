@@ -246,6 +246,8 @@ Re-review (`output/antigravity/2026-12-08-rereview-p131-cut2-fold.md`): **SHIP**
 
 ## Changelog
 
+- 2026-12-11 (research-build S843) — Cut 7 readied to land: main merged into p131-cut7 (`885d95187`, clean, 561 commits behind, no other lane editing its two files); suites: wakePerception 286/1 (the same citizen-wake prompt test fails on main), citizenModel 15/0, reporterIdentity pass, workerWake 38/0, seatWake 38/0, canvassDoors 9/0. Lands tonight after the 18:15 write (outside 06:15–18:15), fast-forward on main.
+
 - 2026-12-06 (research-build) — Cut 4 built: program guard in `resolveBusinesses` no-name-hit branch, Community_Programs read live via sheetsClient fail-soft, export added; proven offline with a stubbed sheetsClient (11/11), not the live `--dry-run` the row names — that stays owed.
 - 2026-12-06 (research-build) — Cut 3 built in a worktree, proven offline on the C118 dump (Task 3 row; output/research-build/2026-12-06-p131-cut3/); tracker splits seen at the line go to §Open questions.
 - 2026-12-06 (research-build) — agy plan review (SHIP-WITH-FIXES) folded, every finding opened at the line (§agy plan review verdicts): Goal and Acceptance #2 scoped to the subjects W3 is handed; Cut 1 routes per F2 (Maria keeps her markets; Sharon by place, no cycle at 0; optional Business_Ledger arg) and built offline; Cut 2 fail-soft reads; Cut 3 adds economy/food/economic/health pay; Cut 4 guard in the no-name-hit branch, read through sheetsClient; Cut 5 wire list, scoped share wording, Voices off, week loader; Cut 6 opinion/lifestyle/headers; Cut 7 callers, fail-soft read, suites; five open questions.

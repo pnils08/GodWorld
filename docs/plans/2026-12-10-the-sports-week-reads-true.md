@@ -90,6 +90,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S845) — Builder: **"Nothing gates on a packet , that's puppeting"** (after "why would Marbury look at old cards for your stupid made up rules"). For Task 5's cut: Marbury reads the cards like the other seats. His package's packet-confinement lines go with it: 'every statistic and rate must be a Packet figure as supplied; the memo performs no arithmetic the Packet has not already worked' (newsroom-wake-packages.json:393) and the 'Packet does not supply' blocker (:399). This row owns that file for the cut. Nothing built yet.
+
 - 2026-12-11 (research-build S845) — Builder on the GAME mint's $100,000 base for Valdez: **"But he never made 100k so that's false"**. engine.402 widened: the mint takes the player's own salary (his roster row / card contract) and places him by it; the base stays only for a player no salary is known for (engine.162). Read on the live ledger: 14 of 63 GAME rows sit at exactly $100,000. 9 match their roster or card ($100K / A–AAA rows); Giancarlo Hernandez's card says RNW; 4 are traded away with no 2042 contract on file (Fabregas, Ramiro, Regan, Calzado). No row changed.
 
 - 2026-12-11 (research-build S845) — The age check on every card pull (builder "Set the 5 from the cards" + the check): after the pull, every Oaks card and every A's card the tracker marks rebuilt / new is compared with the live ledger (2042 − BirthYear); a split prints, nothing is written; a reformatted card is not compared; an ambiguous name is skipped. Runs inside run-cycle Step 1 every Sunday (`--no-ages` skips it). Suite `scripts/gridironCardsAges.test.js` 8/8; live today: 0 splits.

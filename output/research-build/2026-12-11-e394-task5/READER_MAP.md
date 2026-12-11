@@ -12,6 +12,7 @@ For "The cards everywhere" (builder 2026-12-11). Open each pointer before the cu
 ## Marbury moves to the cards like the others (builder 2026-12-11: "nothing gates on it, why would Marbury look at old cards")
 - The "his blockers bar ratings and contracts" reason (agy 2026-11-24, cron-desk-writer.js:963-966 comment) is no code gate. It is review-profile text the Rhea model reads (cron-desk-run.js:3371 → cron-rhea-gate.js:642), and a model finding sends nothing back (pipeline.114: code-checked findings only).
 - Cut: toolDossierRead reads the cards for every caller (:1206), buildMarburySlice reads cards.json, and the stale comment goes. The mirror is retired.
+- His package's packet-confinement text goes too (builder: "Nothing gates on a packet , that's puppeting"): newsroom-wake-packages.json:393 textureConditions line, :399 blocker.
 - Suites to re-pin: buildMarburySlice.test.js:29-59, cron-desk-writer.test.js:118-140.
 
 ## As_Roster named in prompts and bags (no sheet_read allowlist carries it: cron-desk-writer.js:940-942)

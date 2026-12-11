@@ -45,7 +45,7 @@ const col = (n) => H.indexOf(n);
 function row(o) { const r = H.map(() => ''); Object.keys(o).forEach(k => { r[col(k)] = o[k]; }); return r; }
 function ledger(rows) { return { headers: H.slice(), rows: rows.map(r => r.slice()), dirty: false }; }
 // engine.396 Task 1: the dials at their seeds — every reader throws on a missing one
-const DIALS = { privateSchoolQuality: 10, settleHouseholdTwoAt: 140000, settleHouseholdOneAt: 60000, settleSchoolTwoAt: 8,
+const DIALS = { privateSchoolYearlyCost: 24000, privateSchoolQuality: 10, settleHouseholdTwoAt: 140000, settleHouseholdOneAt: 60000, settleSchoolTwoAt: 8,
   settleSchoolOneAt: 6, settleRoughDropoutShare: 0.15, graduationFourYearAt: 8 };
 function ctxOf(rows, rng) {
   return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS), rng: rng || (() => 0.5),
@@ -426,6 +426,8 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   check('private does not reach the athlete in that household', b.by['POP-GAME'] === 6.85);
   const c = run(HH_PATH, { privateSchoolQuality: 9 });
   check('the dial steers: private at 9', c.by['POP-PRI'] === 9, String(c.by['POP-PRI']));
+  const off = run(HH_PATH, { privateSchoolYearlyCost: 0 });
+  check('the private bill off: a marked household reads as public (nobody is paying)', off.by['POP-PRI'] !== 10 && off.by['POP-PRI'] === off.by['POP-TOT'], String(off.by['POP-PRI']));
   const noHHTab = (() => { const ctx = ctxOf(rowsOf()); ctx.ss = sheetOf({ Neighborhood_Demographics: DEMO }); E.updateMinorSchoolQuality_(ctx.ss, ctx, CYCLE); return ctx.ledger.rows[1][col('SchoolQuality')]; })();
   check('no Household_Ledger tab = public, no throw', noHHTab === 8.5, String(noHHTab));
   const hLine = global.heritageRank_; global.heritageRank_ = () => 1;
@@ -479,7 +481,7 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   // wiring: seeds, ensure and the engine open
   const contract = R('phase01-config/engine94SheetContract.js'), open = R('phase01-config/godWorldEngine2.js');
   const K = new Function(contract + '\nreturn { ENGINE396_CONFIG_SEEDS, inspectEngine94Config_ };')();
-  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.slice(0, 7).map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).map(k => [k, DIALS[k]])));
+  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.slice(0, 7).map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).filter(k => k !== 'privateSchoolYearlyCost').map(k => [k, DIALS[k]])) && K.ENGINE396_CONFIG_SEEDS.some(x => x[0] === 'privateSchoolYearlyCost' && x[1] === 0));
   const plan = K.inspectEngine94Config_([['Key', 'Value', 'Description']], K.ENGINE396_CONFIG_SEEDS);
   check('an empty World_Config gets every seed row', plan.additions.length === K.ENGINE396_CONFIG_SEEDS.length && plan.additions.length >= 7);
   check('a seeded cell out of range stops the open by name', (() => { try { K.inspectEngine94Config_([['Key', 'Value', 'Description'], ['privateSchoolQuality', 12, '']], K.ENGINE396_CONFIG_SEEDS); return false; } catch (e) { return /privateSchoolQuality/.test(e.message); } })());

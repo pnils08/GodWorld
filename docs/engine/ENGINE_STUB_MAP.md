@@ -2096,7 +2096,7 @@
 
 - **settleDials_(ctx)**
 
-- **privateSchoolHouseholds_(ss)**
+- **privateSchoolHouseholds_(ss, ctx)**
   Sheets: Household_Ledger
 
 - **updateMinorSchoolQuality_(ss, ctx, cycle)**

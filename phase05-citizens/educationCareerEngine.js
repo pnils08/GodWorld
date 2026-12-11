@@ -704,8 +704,11 @@ function settleDials_(ctx) {
 // engine.396: households on the private path, off Household_Ledger `SchoolPath` (written by the school
 // quarter, Task 2b). No sheet, no column, or a blank cell = public — a tab without the header reads as
 // today, never a throw (plan pre-mortem 5).
-function privateSchoolHouseholds_(ss) {
+function privateSchoolHouseholds_(ss, ctx) {
   var out = {};
+  // Task 2b: the private bill off (privateSchoolYearlyCost 0) = nobody is paying, so nobody reads as private,
+  // whatever marks an earlier quarter left.
+  if (!(schoolDial_(ctx, 'privateSchoolYearlyCost', 0, 1000000) > 0)) return out;
   var sheet = ss && ss.getSheetByName ? ss.getSheetByName('Household_Ledger') : null;
   if (!sheet) return out;
   var v = sheet.getDataRange().getValues();
@@ -744,7 +747,7 @@ function updateMinorSchoolQuality_(ss, ctx, cycle) {
   if (dHood < 0 || dQ < 0) return 0;
   var qualityByHood = {};
   for (var d = 1; d < demo.length; d++) qualityByHood[demo[d][dHood]] = Number(demo[d][dQ]) || 5;
-  var privateHH = iHH >= 0 ? privateSchoolHouseholds_(ss) : {};
+  var privateHH = iHH >= 0 ? privateSchoolHouseholds_(ss, ctx) : {};
 
   var simYear = simYearOf_(ctx, cycle);
   // engine.65 (S323): heritage tier unlock — a kid in an Established+ line

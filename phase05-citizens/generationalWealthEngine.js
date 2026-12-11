@@ -1932,7 +1932,8 @@ function homeAnnualTax_(ctx, price) {
 //   the mark   Household_Ledger SchoolPath `private` / blank and SchoolPathCycle (the Cycle the path was last
 //              decided) — direct own-tab writes, cells that changed only. The newest SchoolPathCycle is the
 //              once-a-quarter guard (inside half a quarter of it nobody is decided or billed again).
-// privateSchoolYearlyCost 0 = nothing is decided, written or billed. No rng.
+// privateSchoolYearlyCost 0 = nothing is decided, written or billed, and the child's stamp reads every
+// family as public whatever marks stand (privateSchoolHouseholds_). No rng.
 // ═════════════════════════════════════════════════════════════════════
 var SCHOOL_PATH_COLUMNS_ = ['SchoolPath', 'SchoolPathCycle'];
 function ensureSchoolPathColumn_(sheet, header) {
@@ -2041,29 +2042,41 @@ function collectPrivateSchool_(ss, ctx, cycle) {
   var ratios = schoolRentRatios_(ctx);
   var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
 
-  // the marks, then the bills — both off the one plan. The two columns go back as one column vector each
+  // the marks, then the bills — both off the one plan, marks written first. The two columns go back as one column vector each
   // (the class of updateHouseholdIncomes_), only when a cell in them changed.
   var pathCol = [], cycleCol = [], pathDirty = false, cycleDirty = false;
   for (var pc = 1; pc < hv.length; pc++) { pathCol.push([hv[pc][cPath] === undefined ? '' : hv[pc][cPath]]); cycleCol.push([hv[pc][cPathCycle] === undefined ? '' : hv[pc][cPathCycle]]); }
+  var toBill = [], privateIds = {};
   for (var w = 0; w < households.length; w++) {
-    var f = households[w];
-    var path = plan.paths[f.id];
-    var want = path === 'private' ? 'private' : '';
-    if (path) results.families++;
-    if (f.wasPath !== want) {
-      pathCol[f.sheetRow - 2][0] = want; pathDirty = true;
-      if (path || f.wasPath === 'private') results.pathChanges++;
-    }
-    if (path && Number(f.wasCycle) !== Number(cycle)) { cycleCol[f.sheetRow - 2][0] = Number(cycle); cycleDirty = true; }
-    if (path !== 'private') continue;
-    results.privateFamilies++;
-    results.children += f.kids;
-    var ratio = ratios[f.hood];
-    if (!(ratio > 0)) {
-      var noRent = new Error('engine.396 school quarter: ' + f.id + ' is private in ' + f.hood + ' — no rent reading for the hood, the quarter is not billed');
+    var f0 = households[w];
+    var path = plan.paths[f0.id];
+    if (path === 'private' && !(ratios[f0.hood] > 0)) {
+      // no rent reading = no bill can be struck; a family nobody bills is not private (a child never reads
+      // the private score unpaid)
+      var noRent = new Error('engine.396 school quarter: ' + f0.id + ' is over the line in ' + f0.hood + ' — no rent reading for the hood, the family stays public this quarter');
       if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', noRent); else Logger.log(noRent.message);
-      continue;
+      path = 'public';
     }
+    if (path) results.families++;
+    if (path && Number(f0.wasCycle) !== Number(cycle)) { cycleCol[f0.sheetRow - 2][0] = Number(cycle); cycleDirty = true; }
+    if ((path === 'private') !== (f0.wasPath === 'private')) results.pathChanges++;
+    if (path !== 'private') continue;
+    privateIds[f0.id] = true;
+    results.privateFamilies++;
+    results.children += f0.kids;
+    toBill.push(f0);
+  }
+  // every row of the tab: private only if decided private this quarter (a dissolved household's old mark clears)
+  for (var pr = 1; pr < hv.length; pr++) {
+    var want = privateIds[String(hv[pr][cId] || '').trim()] && (cStat < 0 || String(hv[pr][cStat] || '').toLowerCase() === 'active') ? 'private' : '';
+    if (String(pathCol[pr - 1][0] === undefined ? '' : pathCol[pr - 1][0]) !== want) { pathCol[pr - 1][0] = want; pathDirty = true; }
+  }
+  // the marks land before any charge: a throw in the bills cannot leave a charged family unmarked
+  if (pathDirty) hhSheet.getRange(2, cPath + 1, pathCol.length, 1).setValues(pathCol);
+  if (cycleDirty) hhSheet.getRange(2, cPathCycle + 1, cycleCol.length, 1).setValues(cycleCol);
+  for (var b = 0; b < toBill.length; b++) {
+    var f = toBill[b];
+    var ratio = ratios[f.hood];
     var bill = Math.round(f.kids * yearly / 4 * ratio);
     if (!(bill > 0)) continue;
     var billed = 0;
@@ -2091,8 +2104,6 @@ function collectPrivateSchool_(ss, ctx, cycle) {
       }
     }
   }
-  if (pathDirty) hhSheet.getRange(2, cPath + 1, pathCol.length, 1).setValues(pathCol);
-  if (cycleDirty) hhSheet.getRange(2, cPathCycle + 1, cycleCol.length, 1).setValues(cycleCol);
   if (results.payers) ctx.ledger.dirty = true;
   S_privateSchoolPublish_(ctx, cycle, results, plan);
   Logger.log('collectPrivateSchool_ engine.396: C' + cycle + ' ' + results.families + ' families read, ' + results.privateFamilies + ' private (' + results.children + ' children), $' + results.collected + ' paid, ' + results.borrowed + ' borrowed');

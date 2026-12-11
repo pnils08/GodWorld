@@ -22,6 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.286 | Life-event dice LIVE (forced sale, own-record wake, scoreboard). His call open since 10-28: which game does the citizen's wake become a turn in (N31)? | needs-info | research-build | [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | pipeline.132 | Crime readers: the explanation approach withdrawn (builder 12-10, a cron is a life); waits on pipeline.133's design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | pipeline.133 | How Civis's measurement reaches the media and council (builder 12-10): two unmarked scales reach readers (city vs the 1:448 sample). Design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
+| infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | needs-info | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -71,7 +72,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.270 | Uncovered storyline reaches its beat: C119 Carmen's slice carries INIT-011/012/015. Read Fri 2026-12-11: Maria's slice; Sat 2026-12-12: picked or passed | live-observing | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | governance.59 | Organic: the first blocked codex call. Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check) | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
 | engine.309 | Organic: off-heritage ownership waits on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
-| infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | blocked | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | engine.290 | BART crew lines + staffing switch armed. C119: crew drew 5 lines, none from the crew set; no "no crew" line. Read C120 Sun 2026-12-13: a crew line lands | live-observing | engine-sheet | [[../plans/2026-10-15-engine-290-transit-rides-the-sim]]; `output/engine_review_c113.md` §C113 re-reads · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.322 | Stage move clears the stale next action LIVE stage 102. C119: INIT-009 did not move. Organic: its next stage move | live-observing | engine-sheet | [[../plans/2026-10-28-code-review-dirty-tree-findings]] T8 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.214 | Shut spots skipped LIVE stage 102. C119: no forced closure. Organic: the first spot shut by chaos | live-observing | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
@@ -81,7 +81,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.111 | Organic: Clerk's and Culture director's first ask (or a test ask at the spend unlock). Reporters wake as themselves, 23 of 28 LIVE | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
 | engine.391 | Who the night sees: LIVE @248 + 24 ECL lines; lead to Celeste. Read C120 Sun 2026-12-13 (smoke, first setback/pillar/pilot), then a four-Cycle scandal tally | live-observing | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
 | engine.392 | Fame moves refresh trend and tier: LIVE @249. Read C120 Sun 2026-12-13 (unsighted moved rows = the rule, spread held) | live-observing | research-build | [[../plans/2026-12-10-fame-moves-refresh-trend-and-tier]] |
-| civic.51 | Organic: floor switch ON 12-07; city hall crons back on 12-10 (builder "All five, now"): the hourly tick runs the floor. Read the first live floor run | live-observing | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
+| civic.51 | Floor ON 12-07, crons back 12-10; C119 closed with the floor empty (14 ticks, no call). Read C120 Sun 2026-12-13: the floor's first week, then close | live-observing | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | civic.52 | City hall ACTIVE, monitored + debugged (builder 12-10); runs before the fire. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121 | live-observing | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08; Wed 12-09 read done. Read nightly through Sat 2026-12-12 | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | engine.369 | Retirement, a whole life: Task 3 re-benched on stage 113 @329 PASS (d7b465f73); PROD after the C120 read Sun 2026-12-13, before C121 | blocked | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
@@ -100,7 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 LIVE @250 (smoke C120 Sun 2026-12-13); Task 3 merged 12-10; next 2 (after Cut 7), 4, 5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.396 | Schools, public and private: Task 1 LIVE @252 (read C120 Sun 2026-12-13); 2a, 2b built, dials off — bench next, then 4, 5 | in-progress | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
+| engine.396 | Schools: Tasks 1, 2a, 2b LIVE @253, dials off (read C120 Sun 2026-12-13: 16 config rows, no error); Task 4 built — bench next; then 5, 3 | in-progress | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
 
 ## 4. Queue — ruled, not started (ready)
 

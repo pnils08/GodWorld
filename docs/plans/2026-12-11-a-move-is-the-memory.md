@@ -59,6 +59,7 @@ pointers:
 | 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word. The hook description follows (same phrase). Old lines stay as written | es | held — drafted words not taken (builder 12-11); no budget talk on a move up |
 | 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
 | 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | not started — hook words to him; call 1 parked, so the planning hooks keep counting what the code counts
+| 7 | The hood's pressure stops being a reason any one resident plans to leave: drop the `Math.floor(pressure / 2)` term from DisplacementRisk (`migrationTrackingEngine.js:247`); the risk is the household's own rent, schooling and age. A growing hood's pressure is not a crisis channel (`generateCrisisBuckets.js:321-325`). Who plans and who moves changes: bench count before / after | es | not started
 | 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
@@ -70,7 +71,7 @@ pointers:
 
 ## Open calls (the builder's)
 
-1. **Parked (2026-12-11).** Builder, to the picture: "I mean the code has its own truth , I don’t know that you keep framing it as ghetto [slur]" — not a yes; the frame (age, schooling, rent trouble as a story about people) was mine, not the sim's. Not re-asked; nothing built on it. The question was: the boom stops counting as anyone's reason to leave: the hood's pressure comes out of each resident's DisplacementRisk (`migrationTrackingEngine.js:247`), so "planning to leave" comes from the household's own rent (and schooling and age on top), the generic MASS_EXODUS count shrinks to real squeezes, and a growing hood's pressure is not a crisis channel. Changes who plans and who moves — one picture to him (before / after on the C119 count).
+1. **Ruled by his next words (2026-12-11):** "It's not real world Oakland this is GodWorld entertainment simulation, it shouldn't be forcing ghetto topics on me for no reason / Almost every article is about a forced storyline or struggle and displacement , when nothing like that is happening". Traced the same hour: the C118 Story_Seed_Deck fact "10 residents in Fruitvale planning to leave for a better household-income fit" (MASS_EXODUS) led Maria Keen's slice and became her "Ten Households Doing the Math in Fruitvale"; C119's "8 residents" the same; Jax Caldera's "Three Districts Are Sliding" reads the pressure. The count is the pressure term, not anything that happened to those rows. Built as Task 7. Earlier (parked): Builder, to the picture: "I mean the code has its own truth , I don’t know that you keep framing it as ghetto [slur]" — not a yes; the frame (age, schooling, rent trouble as a story about people) was mine, not the sim's. Not re-asked; nothing built on it. The question was: the boom stops counting as anyone's reason to leave: the hood's pressure comes out of each resident's DisplacementRisk (`migrationTrackingEngine.js:247`), so "planning to leave" comes from the household's own rent (and schooling and age on top), the generic MASS_EXODUS count shrinks to real squeezes, and a growing hood's pressure is not a crisis channel. Changes who plans and who moves — one picture to him (before / after on the C119 count).
 - Not taken (2026-12-11): the drafted budget wording for a money move.
 
 ## Reviews reconciled
@@ -100,6 +101,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder: GodWorld is not real-world Oakland; no forced struggle or displacement when nothing like that is happening. Traced the Fruitvale "planning to leave" stories to the pressure term. Call 1 built as Task 7.
 
 - 2026-12-11 (engine-sheet) — Call 1 put as a picture; builder: "the code has its own truth", the framing was mine. Parked, not re-asked. Tasks 1, 3, 6 go on his earlier words.
 

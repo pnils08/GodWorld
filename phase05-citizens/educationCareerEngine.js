@@ -216,7 +216,7 @@ function processEducationCareer_(ctx) {
 
   // Step 6 (engine.57 P4): a kid's SchoolQuality follows the household's
   // neighborhood — the family's address is a causal input on the child.
-  results.schoolQualitySet = updateMinorSchoolQuality_(ss, ctx, cycle);
+  results.schoolQualitySet = updateMinorSchoolQuality_(ss, ctx, cycle, rng);
 
   // Step 7 (engine.60 T4, S321): the 18th-birthday settlement — career-entry
   // draw weighted by household standing. The generational transfer moment.
@@ -722,7 +722,138 @@ function privateSchoolHouseholds_(ss, ctx) {
   return out;
 }
 
-function updateMinorSchoolQuality_(ss, ctx, cycle) {
+// ═════════════════════════════════════════════════════════════════════
+// engine.396 Task 4 — NOT FINISHING K–8 (builder 2026-12-10, Q2: "Hard family times" — a small chance when
+// the household hits money trouble, a death, or a mid-year move; odds on World_Config).
+//   the roll tab  School_Roll (engine-kept, own tab): one row per child aged 5–13 — POPID, Neighborhood,
+//                 HouseholdSeen (JSON {member POPID: DebtLevel} of the live household the child was in),
+//                 SeenCycle, MissedK8Cycle. A row with MissedK8Cycle is the sticky mark and is kept for good;
+//                 the child's cell is derived from the mark every Cycle (the mark is the truth, never the cell).
+//   a hard week   this Cycle against last Cycle's reading (SeenCycle = this Cycle - 1 only — a gap is
+//                 re-read, never rolled): the child's hood changed (move); someone on the reading is now
+//                 deceased (death); someone on the reading carries a higher DebtLevel (money — every writer
+//                 of DebtLevel, the borrow rule of cityChargeNetWorth_ included). Read by the child, off the
+//                 reading, so a household that broke up this Cycle is still read.
+//   the roll      one draw at schoolMissedK8Chance per child on a hard week. No hard week, or the chance
+//                 at 0 = no draw (the rng stream is today's). Chance 0 and no tab = nothing read or written.
+// ═════════════════════════════════════════════════════════════════════
+var SCHOOL_ROLL_TAB_ = 'School_Roll';
+var SCHOOL_ROLL_HEADER_ = ['POPID', 'Neighborhood', 'HouseholdSeen', 'SeenCycle', 'MissedK8Cycle'];
+function readSchoolRoll_(ss) {
+  var out = { sheet: null, byPop: {}, rows: 0 };
+  var sheet = ss && ss.getSheetByName ? ss.getSheetByName(SCHOOL_ROLL_TAB_) : null;
+  if (!sheet) return out;
+  out.sheet = sheet;
+  var v = sheet.getDataRange().getValues();
+  if (!v.length) return out;
+  for (var c = 0; c < SCHOOL_ROLL_HEADER_.length; c++) {
+    if (String(v[0][c] || '') !== SCHOOL_ROLL_HEADER_[c]) throw new Error('engine.396: School_Roll header is not ' + SCHOOL_ROLL_HEADER_.join(', '));
+  }
+  out.rows = v.length - 1;
+  for (var i = 1; i < v.length; i++) {
+    var pop = String(v[i][0] || '').trim();
+    if (!pop) continue;
+    var seen = {};
+    try { seen = JSON.parse(String(v[i][2] || '{}')) || {}; } catch (e) { seen = {}; }
+    out.byPop[pop] = { hood: String(v[i][1] || '').trim(), seen: seen, seenCycle: Number(v[i][3]) || 0, missed: Number(v[i][4]) || 0 };
+  }
+  return out;
+}
+// Pure. rec = last Cycle's reading; returns 'move' | 'death' | 'money' | null.
+function hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt) {
+  if (!rec) return null;
+  if (rec.hood && hoodNow && rec.hood !== hoodNow) return 'move';
+  var money = false;
+  for (var m in rec.seen) {
+    if (!rec.seen.hasOwnProperty(m)) continue;
+    var mr = rowByPop[m];
+    if (!mr) continue;
+    if (iStatus >= 0 && String(mr[iStatus] || '').toLowerCase() === 'deceased') return 'death';
+    if (iDebt >= 0 && (Number(mr[iDebt]) || 0) > (Number(rec.seen[m]) || 0)) money = true;
+  }
+  return money ? 'money' : null;
+}
+var MISSED_K8_WORDS_ = { move: 'a move in the middle of the year', death: 'a death in the family', money: 'money trouble at home' };
+// Returns { marks: {POPID: true}, hardWeeks, missed }. The marks come off the tab whatever the chance is.
+function missedK8Pass_(ss, ctx, cycle, rng, chance) {
+  var roll = readSchoolRoll_(ss);
+  var out = { marks: {}, hardWeeks: 0, missed: 0 };
+  for (var mp in roll.byPop) if (roll.byPop.hasOwnProperty(mp) && roll.byPop[mp].missed > 0) out.marks[mp] = true;
+  if (!(chance > 0)) return out;
+  if (typeof rng !== 'function') throw new Error('engine.396: the missed-K–8 roll needs the Cycle rng');
+  var header = ctx.ledger.headers, rows = ctx.ledger.rows;
+  var idx = function(n) { return header.indexOf(n); };
+  var iPop = idx('POPID'), iBirth = idx('BirthYear'), iHood = idx('Neighborhood'), iHH = idx('HouseholdId'),
+      iStatus = idx('Status'), iDebt = idx('DebtLevel'), iLife = idx('LifeHistory'),
+      iClock = idx('ClockMode'), iEcon = idx('EconomicProfileKey');
+  if (iPop < 0 || iBirth < 0 || iHood < 0) throw new Error('engine.396: the missed-K–8 roll needs POPID / BirthYear / Neighborhood on the ledger');
+  var live = function(row) { var st = String((iStatus >= 0 ? row[iStatus] : '') || 'active').toLowerCase(); return !(st === 'deceased' || st === 'inactive'); };
+  var rowByPop = {}, liveByHH = {};
+  for (var r0 = 0; r0 < rows.length; r0++) {
+    var p0 = String(rows[r0][iPop] || '').trim();
+    if (!p0) continue;
+    rowByPop[p0] = rows[r0];
+    var h0 = iHH >= 0 ? String(rows[r0][iHH] || '').trim() : '';
+    if (h0 && live(rows[r0])) (liveByHH[h0] = liveByHH[h0] || []).push(p0);
+  }
+  var simYear = simYearOf_(ctx, cycle);
+  var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
+  var keep = []; // the tab as it will stand: every mark, then this Cycle's readings
+  for (var kp in roll.byPop) {
+    if (roll.byPop.hasOwnProperty(kp) && roll.byPop[kp].missed > 0) keep.push([kp, roll.byPop[kp].hood, JSON.stringify(roll.byPop[kp].seen), roll.byPop[kp].seenCycle, roll.byPop[kp].missed]);
+  }
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    var pop = String(row[iPop] || '').trim();
+    if (!pop || out.marks[pop] || !live(row) || isSportsLayerRow_(row, iClock, iEcon)) continue;
+    var by = Number(row[iBirth]) || 0;
+    if (!(by > 1900)) continue;
+    var age = simYear - by;
+    if (age < 5 || age > 13) continue;
+    var hood = String(row[iHood] || '').trim();
+    var rec = roll.byPop[pop];
+    if (rec && rec.seenCycle === Number(cycle)) { // this Cycle was already read (a re-fired Cycle): no second roll
+      keep.push([pop, rec.hood, JSON.stringify(rec.seen), rec.seenCycle, '']);
+      continue;
+    }
+    var kind = (rec && rec.seenCycle === Number(cycle) - 1) ? hardFamilyWeek_(rec, hood, rowByPop, iStatus, iDebt) : null;
+    if (kind) {
+      out.hardWeeks++;
+      if (rng() < chance) {
+        out.missed++;
+        out.marks[pop] = true;
+        keep.push([pop, hood, JSON.stringify(rec.seen), rec.seenCycle, Number(cycle)]);
+        if (iLife >= 0) {
+          var life = String(row[iLife] || '');
+          row[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] did not finish the school years — ' + MISSED_K8_WORDS_[kind];
+        }
+        ctx.ledger.dirty = true;
+        continue;
+      }
+    }
+    var seen = {};
+    var hh = iHH >= 0 ? String(row[iHH] || '').trim() : '';
+    var members = hh ? (liveByHH[hh] || []) : [];
+    for (var m = 0; m < members.length; m++) {
+      if (members[m] === pop) continue;
+      seen[members[m]] = iDebt >= 0 ? (Number(rowByPop[members[m]][iDebt]) || 0) : 0;
+    }
+    keep.push([pop, hood, JSON.stringify(seen), Number(cycle), '']);
+  }
+  var sheet = roll.sheet;
+  if (!sheet) {
+    if (!keep.length) return out;
+    sheet = ss.insertSheet(SCHOOL_ROLL_TAB_);
+    sheet.getRange(1, 1, 1, SCHOOL_ROLL_HEADER_.length).setValues([SCHOOL_ROLL_HEADER_]);
+    Logger.log('educationCareerEngine: engine.396 created ' + SCHOOL_ROLL_TAB_);
+  }
+  var blank = SCHOOL_ROLL_HEADER_.map(function() { return ''; });
+  while (keep.length < roll.rows) keep.push(blank.slice()); // rows that left the roll are cleared
+  if (keep.length) sheet.getRange(2, 1, keep.length, SCHOOL_ROLL_HEADER_.length).setValues(keep);
+  return out;
+}
+
+function updateMinorSchoolQuality_(ss, ctx, cycle, rng) {
   // The child's own school score (engine.57 P4, engine.396 Task 1): each Cycle every minor (< 18) in a
   // household carries their path's number — public: the hood's SchoolQualityIndex (+1 on an Established+
   // heritage line, cap 10); private (household marked `private`, child 5–17): World_Config
@@ -730,6 +861,8 @@ function updateMinorSchoolQuality_(ss, ctx, cycle) {
   // other education steps already skip it). ctx.ledger mutation; Phase 10 commits. Adults and
   // household-less rows untouched.
   var privateQuality = schoolDial_(ctx, 'privateSchoolQuality', 1, 10); // read before any row moves
+  var missedQuality = schoolDial_(ctx, 'schoolMissedK8Quality', 1, 10);
+  var missedChance = schoolDial_(ctx, 'schoolMissedK8Chance', 0, 1);
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return 0;
@@ -757,6 +890,8 @@ function updateMinorSchoolQuality_(ss, ctx, cycle) {
   var lineByPop = (ctx && ctx.summary && ctx.summary.heritage && ctx.summary.heritage.lineByPop) || {};
   var iPopSQ = idx('POPID');
   var set = 0;
+  // engine.396 Task 4: the hard-family roll runs once, before any cell is stamped; its marks are the truth
+  var k8 = missedK8Pass_(ss, ctx, cycle, rng, missedChance);
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     var status = (row[iStatus] || 'active').toString().toLowerCase();
@@ -766,6 +901,11 @@ function updateMinorSchoolQuality_(ss, ctx, cycle) {
     if (by <= 0) continue;
     var age = simYear - by;
     if (age >= 18) continue;
+    // a child marked as not finishing K–8 carries that number until 18, whatever the hood, path or household
+    if (iPopSQ >= 0 && k8.marks[String(row[iPopSQ] || '').trim()]) {
+      if (Number(row[iSQ]) !== missedQuality) { row[iSQ] = missedQuality; set++; }
+      continue;
+    }
     var hhId = iHH >= 0 ? String(row[iHH] || '').trim() : '';
     if (iHH >= 0 && !hhId) continue; // household kids only
     var q;

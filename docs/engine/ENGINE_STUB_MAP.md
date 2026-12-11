@@ -2099,7 +2099,13 @@
 - **privateSchoolHouseholds_(ss, ctx)**
   Sheets: Household_Ledger
 
-- **updateMinorSchoolQuality_(ss, ctx, cycle)**
+- **readSchoolRoll_(ss)**
+
+- **hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt)**
+
+- **missedK8Pass_(ss, ctx, cycle, rng, chance)**
+
+- **updateMinorSchoolQuality_(ss, ctx, cycle, rng)**
   Reads: S.heritage
   Sheets: Neighborhood_Demographics
 
@@ -5219,4 +5225,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1906
+**Functions mapped:** 1909

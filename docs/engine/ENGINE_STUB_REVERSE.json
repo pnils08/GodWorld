@@ -2,7 +2,7 @@
   "generated": "2026-12-11",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1909,
+  "functionsMapped": 1907,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2445,9 +2445,7 @@
       ],
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::businessTaxRateToday_",
-        "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryExpense_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_",
-        "phase03-population/updateNeighborhoodDemographics.js::postPublicSchools_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_"
       ]
@@ -2979,14 +2977,6 @@
       "writers": [],
       "readers": [
         "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_"
-      ]
-    },
-    "publicSchools": {
-      "writers": [
-        "phase03-population/updateNeighborhoodDemographics.js::postPublicSchools_"
-      ],
-      "readers": [
-        "phase03-population/updateNeighborhoodDemographics.js::postPublicSchools_"
       ]
     },
     "schoolDrift": {
@@ -5190,12 +5180,10 @@
     "City_Treasury": {
       "writers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
-        "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryExpense_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_"
       ],
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
-        "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryExpense_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_"
       ]
     },

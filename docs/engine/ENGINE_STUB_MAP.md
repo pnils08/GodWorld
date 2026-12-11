@@ -486,10 +486,6 @@
   Reads: S.treasury
   Sheets: City_Treasury
 
-- **postTreasuryExpense_(ctx, counterparty, amount, note, allowZero)**
-  Reads: S.treasury
-  Sheets: City_Treasury
-
 - **cityHoodMultipliers_(demand, floor)**
 
 - **planMotionEffect_(cfg, r)**
@@ -953,10 +949,6 @@
 
 - **schoolRentRatios_(ctx)**
   Reads: S.neighborhoodState
-
-- **postPublicSchools_(ctx, demographics, cycle)**
-  Reads: S.publicSchools, S.treasury
-  Writes: S.publicSchools
 
 - **driftNeighborhoodEducation_(ctx, demographics)**
   Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState, S.schoolStandingLift
@@ -5225,4 +5217,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1909
+**Functions mapped:** 1907

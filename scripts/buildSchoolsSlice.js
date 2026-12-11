@@ -40,17 +40,11 @@ function personOf(p, hood, why) {
   return K.person(String(p.POPID).toUpperCase(), String(p.Name).trim(), String(p.RoleType || '').trim() || null, hood, why);
 }
 
-// engine.396 Task 3: school money on the page — the city's quarter to the public schools (City_Treasury) and, per
-// hood, the tracked families on the private path and their children (Household_Ledger SchoolPath + the ledger
-// snapshot). Pure; every line is silent until its dial is on (no PUBLIC-SCHOOLS row / no SchoolPath = no facts).
-function schoolMoneyFacts(cycle, treasury, households, profiles, simYear) {
+// engine.396 Task 3: school money on the page — per hood, the tracked families on the private path and their
+// children (Household_Ledger SchoolPath + the ledger snapshot). Public school is part of the hood tax; the city
+// pays nothing, so there is no city line. Pure; silent until the private bill is on (no SchoolPath = no facts).
+function schoolMoneyFacts(cycle, households, profiles, simYear) {
   const facts = [];
-  for (const t of (treasury || []).filter(r => String(r.Cycle) === String(cycle) && String(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Counterparty).toUpperCase() === 'PUBLIC-SCHOOLS')) {
-    const paid = Math.abs(K.num(t.Amount) || 0);
-    facts.push({ text: 'The city paid $' + K.fmtInt(paid) + ' to the public schools this quarter' + (String(t.Note || '').trim() ? ' — ' + String(t.Note).trim() : '') +
-      (K.num(t.BalanceAfter) != null ? '; the general fund stood at $' + K.fmtInt(K.num(t.BalanceAfter)) + ' after it' : ''),
-      src: 'output/beats/City_Treasury.jsonl PUBLIC-SCHOOLS @C' + cycle });
-  }
   const decided = (households || []).filter(h => h.SchoolPathCycle !== undefined && String(h.SchoolPathCycle).trim() !== '' && /active/i.test(String(h.Status || '')));
   if (!decided.length) return facts;
   const kidsBy = new Map();
@@ -125,11 +119,11 @@ function build(cycle, { root, beats, profiles }) {
   if (prevDemo.state === 'PRIOR_CYCLE_ON_DISK' && !sqiMoved) facts.push({ text: 'The school quality table is unchanged since C' + prevDemo.vs + ' — no score moved this cycle.', src });
   for (const r of rows.slice().sort((a, b) => String(a.hood).localeCompare(String(b.hood)))) facts.push({ text: fmt(r), src });
 
-  // engine.396 Task 3: school money — read fail-soft, a dump without either tab costs only these lines
+  // engine.396 Task 3: school money — read fail-soft, a dump without the tab costs only these lines
   {
     const { simYearFromCycle } = require('../lib/citizenDerivation');
     const soft = tab => { try { return K.loadBeatTabs(root, cycle, [tab])[tab] || []; } catch (e) { return []; } };
-    for (const f of schoolMoneyFacts(cycle, beats.City_Treasury || soft('City_Treasury'), beats.Household_Ledger || soft('Household_Ledger'), profiles, simYearFromCycle(cycle))) facts.push(f);
+    for (const f of schoolMoneyFacts(cycle, beats.Household_Ledger || soft('Household_Ledger'), profiles, simYearFromCycle(cycle))) facts.push(f);
   }
 
   // The schools, colleges and childcare as businesses, and the programs for the young.

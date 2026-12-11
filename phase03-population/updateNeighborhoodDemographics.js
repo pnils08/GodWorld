@@ -320,7 +320,6 @@ function updateNeighborhoodDemographics_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
   // WRITE UPDATES
   // ═══════════════════════════════════════════════════════════════════════════
-  postPublicSchools_(ctx, demographics, cycle);     // engine.396 — on a school quarter the city pays and sets Funding, before the drift reads it
   driftNeighborhoodEducation_(ctx, demographics);   // engine.192 — the school table breathes before the write
   batchUpdateNeighborhoodDemographics_(ss, demographics, cycle);
 
@@ -719,17 +718,9 @@ function schoolMoneyDial_(ctx, key, min, max, integerOnly) {
   return v;
 }
 
-// ════════════════════════════════════════════════════════════════════════════
-// engine.396 Task 2a — THE PUBLIC-SCHOOL QUARTER (builder 2026-12-10/11: "City books it now", "Raises
-// funding", "Scaled by home values", "Quarterly now"). On a school quarter, before the drift: each hood's
-// bill = its Students x publicSchoolYearlyCostPerChild / 4 x its rent ratio (hood MedianRent over the city's
-// median MedianRent); ONE City_Treasury EXPENSE row PUBLIC-SCHOOLS for the lot. The treasury pays what it
-// holds, never under 0; a shortfall is shared across hoods by bill (never first-come) and written to the row
-// note and Engine_Errors. Each billed hood's Funding is set to what the city paid per student at a yearly
-// rate (dial x ratio x the share paid). Left untouched — never a 0: the dial at 0, no treasury this fire, a
-// quarter on which nothing was paid, a hood with no students or no rent reading. Deterministic, no dice.
-// Publishes S.publicSchools for the readers.
-// ════════════════════════════════════════════════════════════════════════════
+// engine.396 — the school quarter (builder 2026-12-11: "Quarterly now"): the private bill (Phase 5) moves on these
+// Cycles. Public school is part of the hood's tax (builder 2026-12-11: "No one said to have city actually pay and we
+// already decided it was part of tax") — the city posts no school payment.
 function schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle) {
   if (!(quarterCycles > 0)) return false;
   var S = (ctx && ctx.summary) || {};
@@ -739,8 +730,8 @@ function schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle) {
   // inside half a quarter of the last bill nobody is billed again (a moved dial cannot bill twice — the tax-day shape)
   return !(last > 0 && Number(cycle) - last < Math.ceil(quarterCycles / 2));
 }
-// One definition for both school bills (public, Phase 3; private, Phase 5): a hood's MedianRent over the median
-// MedianRent of every hood on S.neighborhoodState that carries one.
+// The private bill's rent scale (Phase 5): a hood's MedianRent over the median MedianRent of every hood on
+// S.neighborhoodState that carries one.
 function schoolRentRatios_(ctx) {
   var nState = (ctx && ctx.summary && ctx.summary.neighborhoodState) || {};
   var rents = {}, list = [];
@@ -755,58 +746,6 @@ function schoolRentRatios_(ctx) {
   for (var h in rents) if (rents.hasOwnProperty(h)) out[h] = rents[h] / med;
   return out;
 }
-function postPublicSchools_(ctx, demographics, cycle) {
-  var S = ctx.summary;
-  var quarterCycles = schoolMoneyDial_(ctx, 'schoolQuarterCycles', 0, 52, true);
-  var offset = schoolMoneyDial_(ctx, 'schoolQuarterOffset', 0, 51, true);
-  var perChild = schoolMoneyDial_(ctx, 'publicSchoolYearlyCostPerChild', 0, 1000000);
-  S.publicSchools = null;
-  if (!(perChild > 0)) return null;
-  var t = S.treasury;
-  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, t ? t.lastSchoolCycle : 0)) return null;
-  var hoods = [];
-  for (var h in demographics) if (demographics.hasOwnProperty(h) && demographics[h].education) hoods.push(h);
-  hoods.sort();
-  var ratios = schoolRentRatios_(ctx);
-  var bills = {}, total = 0, skipped = [];
-  for (var i = 0; i < hoods.length; i++) {
-    var hood = hoods[i];
-    var students = Number(demographics[hood].students) || 0;
-    if (!(students > 0) || !(ratios[hood] > 0)) { skipped.push(hood); continue; }
-    bills[hood] = students * perChild / 4 * ratios[hood];
-    total += bills[hood];
-  }
-  if (!(total > 0)) return null;
-  var want = Math.round(total);
-  var held = (t && isFinite(Number(t.balance))) ? Math.max(0, Number(t.balance)) : 0;
-  var willPay = Math.min(want, Math.round(held));
-  var note = 'public schools, quarter: ' + Object.keys(bills).length + ' hoods' +
-    (willPay < want ? '; short $' + (want - willPay) + ' of $' + want + ', shared across hoods by bill' : '') +
-    (skipped.length ? '; not billed (no students or no rent reading): ' + skipped.join(', ') : '');
-  var post = postTreasuryExpense_(ctx, 'PUBLIC-SCHOOLS', want, note, true);
-  if (!post) return null; // no treasury this fire — logged by name there; Funding untouched
-  S.treasury.lastSchoolCycle = Number(cycle);
-  var share = want > 0 ? post.paid / want : 0;
-  var byHood = {};
-  for (var b in bills) {
-    if (!bills.hasOwnProperty(b)) continue;
-    byHood[b] = { bill: Math.round(bills[b]), paid: Math.round(bills[b] * share), ratio: Math.round(ratios[b] * 1000) / 1000, funding: null };
-    if (post.paid > 0) {
-      var f = Math.round(perChild * ratios[b] * share);
-      demographics[b].education.funding = f;
-      byHood[b].funding = f;
-    }
-  }
-  if (post.short > 0) {
-    var shortErr = new Error('engine.396: PUBLIC-SCHOOLS quarter short — paid $' + post.paid + ' of $' + want + ' (C' + cycle + '); Funding set from what was paid');
-    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase3-PublicSchools', shortErr);
-    else Logger.log(shortErr.message);
-  }
-  S.publicSchools = { cycle: Number(cycle), want: want, paid: post.paid, short: post.short, share: Math.round(share * 10000) / 10000, perChild: perChild, byHood: byHood, skipped: skipped };
-  Logger.log('postPublicSchools_ engine.396: C' + cycle + ' paid $' + post.paid + ' of $' + want + ' across ' + Object.keys(bills).length + ' hoods');
-  return S.publicSchools;
-}
-
 function driftNeighborhoodEducation_(ctx, demographics) {
   var S = ctx.summary;
   var cfg = schoolDriftConfig_(ctx);

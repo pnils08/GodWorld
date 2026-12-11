@@ -27,7 +27,7 @@ vm.createContext(sb);
 load(sb, 'phase03-population/updateNeighborhoodDemographics.js');
 
 // engine.396 Task 2a: the school-money dials at their seeds (the drift's readers throw on a missing one)
-const SCHOOL_DIALS = { schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, privateSchoolYearlyCost: 0 };
+const SCHOOL_DIALS = { schoolQuarterCycles: 13, schoolQuarterOffset: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, privateSchoolYearlyCost: 0 };
 const HOODS = ['Downtown', 'Temescal', 'Rockridge', 'Fruitvale', 'East Oakland', 'Chinatown', 'Laurel', 'Eastlake'];
 function demo(edu) {
   const d = {};
@@ -168,62 +168,19 @@ console.log('engine.396 — a standing school lifts its hood and never grows Fun
   check('the same lift through the initiative bus does grow Funding (today\'s rule, unchanged)', e.Laurel.education.funding > 13000);
 })();
 
-console.log('engine.396 — the public-school quarter');
+console.log('engine.396 — public school is part of the hood tax: the city pays nothing');
 load(sb, 'phase02-world-state/applyInitiativeImplementationEffects.js');
 (function () {
-  const RENT = { Downtown: 3000, Temescal: 2400, Rockridge: 4000, Fruitvale: 2000, 'East Oakland': 1600, Chinatown: 2400, Laurel: 2400, Eastlake: 2400 }; // median 2400
-  const mk = (cfg, balance, cycle, extra) => {
-    const intents = [], errors = [];
-    sb.queueAppendIntent_ = (c, tab, row) => { intents.push({ tab, row }); }; sb.logEngineError_ = (c, where, err) => { errors.push(where + ': ' + err.message); };
-    const nState = {}; HOODS.forEach(h => { nState[h] = { medianRent: RENT[h], housingPressure: 3 }; });
-    const ctx = { config: Object.assign({}, SCHOOL_DIALS, cfg), summary: Object.assign({ cycleId: cycle, neighborhoodState: nState,
-      treasury: balance === null ? undefined : { balance, cycle, entries: 0, lastSchoolCycle: 0 } }, extra || {}) };
-    const d = demo({}); const res = sb.postPublicSchools_(ctx, d, cycle);
-    return { ctx, d, res, intents, errors };
-  };
-  const students = HOODS.reduce((t, h, i) => t + (200 + i), 0);
-  let r = mk({}, 1e9, 117);
-  check('dial at 0: nothing posts, Funding untouched, on a quarter week', r.res === null && r.intents.length === 0 && HOODS.every(h => r.d[h].education.funding === 13000));
-  r = mk({ publicSchoolYearlyCostPerChild: 12000 }, 1e9, 118);
-  check('not a quarter week (week 14): nothing posts', r.res === null && r.intents.length === 0);
-  r = mk({ publicSchoolYearlyCostPerChild: 12000 }, 1e9, 117); // week 13 of year 3
-  const want = Math.round(HOODS.reduce((t, h, i) => t + (200 + i) * 12000 / 4 * RENT[h] / 2400, 0));
-  check('quarter week: ONE EXPENSE row PUBLIC-SCHOOLS, negative, for the whole bill', r.intents.length === 1 && r.intents[0].tab === 'City_Treasury' && r.intents[0].row[1] === 'EXPENSE' && r.intents[0].row[3] === 'PUBLIC-SCHOOLS' && r.intents[0].row[2] === -want, JSON.stringify(r.intents[0] && r.intents[0].row) + ' want ' + want);
-  check('the balance falls by what was paid and the row carries it', r.ctx.summary.treasury.balance === 1e9 - want && r.intents[0].row[4] === 1e9 - want);
-  check('Funding = the dial x the hood rent ratio (paid in full)', r.d.Rockridge.education.funding === 20000 && r.d['East Oakland'].education.funding === 8000 && r.d.Temescal.education.funding === 12000, [r.d.Rockridge.education.funding, r.d['East Oakland'].education.funding, r.d.Temescal.education.funding].join());
-  check('the quarter is marked and published', r.ctx.summary.treasury.lastSchoolCycle === 117 && r.ctx.summary.publicSchools.paid === want && r.ctx.summary.publicSchools.short === 0 && r.errors.length === 0);
-  const half = mk({ publicSchoolYearlyCostPerChild: 12000 }, Math.round(want / 2), 117);
-  check('a short treasury pays what it holds, never under 0', half.ctx.summary.treasury.balance === 0 && half.intents[0].row[2] === -Math.round(want / 2));
-  check('the shortfall is shared by bill: every hood\'s Funding is half its full figure', Math.abs(half.d.Rockridge.education.funding - 10000) <= 1 && Math.abs(half.d['East Oakland'].education.funding - 4000) <= 1, half.d.Rockridge.education.funding + ' / ' + half.d['East Oakland'].education.funding);
-  check('the shortfall is in the row note and Engine_Errors, by amount', /short \$\d+ of \$\d+/.test(half.intents[0].row[5]) && half.errors.length === 1 && /PUBLIC-SCHOOLS quarter short/.test(half.errors[0]));
-  const empty = mk({ publicSchoolYearlyCostPerChild: 12000 }, 0, 117);
-  check('an empty treasury: the zero row is on the tab, Funding untouched (never a 0)', empty.intents.length === 1 && empty.intents[0].row[2] === 0 && HOODS.every(h => empty.d[h].education.funding === 13000));
-  const none = mk({ publicSchoolYearlyCostPerChild: 12000 }, null, 117);
-  check('no treasury this fire: nothing posted, Funding untouched, the ask logged by name', none.res === null && none.intents.length === 0 && HOODS.every(h => none.d[h].education.funding === 13000) && none.errors.length === 1 && /PUBLIC-SCHOOLS/.test(none.errors[0]));
-  const guard = (() => { const g = mk({ publicSchoolYearlyCostPerChild: 12000, schoolQuarterOffset: 4 }, 1e9, 121, {}); return g; })();
-  check('offset 4: week 17 is a quarter week', guard.intents.length === 1);
-  const dbl = (() => { sb.queueAppendIntent_ = () => {}; const nState = {}; HOODS.forEach(h => { nState[h] = { medianRent: RENT[h] }; });
-    const ctx = { config: Object.assign({}, SCHOOL_DIALS, { publicSchoolYearlyCostPerChild: 12000, schoolQuarterOffset: 4 }), summary: { cycleId: 121, neighborhoodState: nState, treasury: { balance: 1e9, cycle: 121, entries: 0, lastSchoolCycle: 117 } } };
-    return sb.postPublicSchools_(ctx, demo({}), 121); })();
-  check('billed at week 13, the dial then moved to week 17: not billed twice inside half a quarter', dbl === null);
-  check('quarter cycles 0: school money never moves', mk({ publicSchoolYearlyCostPerChild: 12000, schoolQuarterCycles: 0 }, 1e9, 117).res === null);
-  const skip = (() => { const intents = []; sb.queueAppendIntent_ = (c, tab, row) => intents.push(row); const nState = {}; HOODS.forEach(h => { nState[h] = { medianRent: h === 'Laurel' ? 0 : RENT[h] }; });
-    const ctx = { config: Object.assign({}, SCHOOL_DIALS, { publicSchoolYearlyCostPerChild: 12000 }), summary: { cycleId: 117, neighborhoodState: nState, treasury: { balance: 1e9, cycle: 117, entries: 0, lastSchoolCycle: 0 } } };
-    const d = demo({}); d.Eastlake.students = 0; sb.postPublicSchools_(ctx, d, 117); return { d, note: intents[0][5] }; })();
-  check('a hood with no rent reading or no students is not billed, keeps its Funding, and is named in the note', skip.d.Laurel.education.funding === 13000 && skip.d.Eastlake.education.funding === 13000 && /Eastlake, Laurel/.test(skip.note), skip.note);
-  for (const k of ['schoolQuarterCycles', 'schoolQuarterOffset', 'publicSchoolYearlyCostPerChild']) {
-    let named = false; try { const c = { config: Object.assign({}, SCHOOL_DIALS), summary: { cycleId: 118 } }; delete c.config[k]; sb.postPublicSchools_(c, demo({}), 118); } catch (e) { named = /engine\.396/.test(e.message) && e.message.indexOf(k) >= 0; }
-    check(k + ' missing stops the quarter by name, on a week that is no quarter', named);
-  }
-  // the treasury reader finds the last school quarter
-  const led = sb.readTreasuryLedger_([['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note'], [104, 'EXPENSE', -5, 'PUBLIC-SCHOOLS', 95, ''], [117, 'EXPENSE', -5, 'PUBLIC-SCHOOLS', 90, ''], [118, 'EXPENSE', -1, 'INIT-1', 89, '']]);
-  check('readTreasuryLedger_ carries the last PUBLIC-SCHOOLS Cycle', led.lastSchoolCycle === 117 && led.balance === 89);
-  // postTreasuryExpense_ alone
-  sb.queueAppendIntent_ = () => {};
-  const c2 = { summary: { treasury: { balance: 100, cycle: 5, entries: 2 } } };
-  const p1 = sb.postTreasuryExpense_(c2, 'X', 60, 'n'), p2 = sb.postTreasuryExpense_(c2, 'X', 60, 'n'), p3 = sb.postTreasuryExpense_(c2, 'X', 60, 'n');
-  check('postTreasuryExpense_: pays, then pays what is left, then pays nothing — never under 0', p1.paid === 60 && p2.paid === 40 && p2.short === 20 && p3.paid === 0 && p3.row === null && c2.summary.treasury.balance === 0 && c2.summary.treasury.entries === 4);
-  check('postTreasuryExpense_: nothing asked, nothing posted', sb.postTreasuryExpense_(c2, 'X', 0, '') === null && sb.postTreasuryExpense_(c2, 'X', -5, '') === null);
+  // builder 2026-12-11: "No one said to have city actually pay and we already decided it was part of tax"
+  check('no public-school payment step in the engine', typeof sb.postPublicSchools_ === 'undefined' && typeof sb.postTreasuryExpense_ === 'undefined');
+  const intents = [];
+  sb.queueAppendIntent_ = (c, tab, row) => { intents.push({ tab, row }); };
+  const nState = {}; HOODS.forEach(h => { nState[h] = { medianRent: 2400, housingPressure: 3 }; });
+  const ctx = { config: Object.assign({}, SCHOOL_DIALS), summary: { cycleId: 117, neighborhoodState: nState, treasury: { balance: 1e9, cycle: 117, entries: 0 } } };
+  const d = demo({}); sb.driftNeighborhoodEducation_(ctx, d);
+  check('a school-quarter week: the drift posts nothing to City_Treasury and leaves the balance', intents.length === 0 && ctx.summary.treasury.balance === 1e9);
+  const led = sb.readTreasuryLedger_([['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note'], [104, 'EXPENSE', -5, 'PUBLIC-SCHOOLS', 95, ''], [118, 'EXPENSE', -1, 'INIT-1', 94, '']]);
+  check('the treasury reader keeps no school marker', !('lastSchoolCycle' in led) && led.balance === 94);
 })();
 
 // ════════ engine.396 Task 2b — the school quarter, private side ════════

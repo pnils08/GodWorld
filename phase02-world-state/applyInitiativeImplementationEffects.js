@@ -489,11 +489,13 @@ function applyInitiativeImplementationEffects_(ctx) {
                   communityEngagement: 0, sentiment: 0, schoolQuality: 0, advanced: 0 };
               }
               for (var sk in stRow.effects) {
-                if (!stRow.effects.hasOwnProperty(sk) || sk === 'health' || !neighborhoodEffects[stHood].hasOwnProperty(sk)) continue;
+                if (!stRow.effects.hasOwnProperty(sk) || sk === 'health') continue;
                 // engine.396 Task 2a: a standing school's lift goes on its own map, not the initiative bus — the
                 // bus's schoolQuality also grows Funding every Cycle it is positive (driftNeighborhoodEducation_),
                 // and a place that stands for good would compound it without end (the reason M20 left it out).
+                // Routed before the bus guard: this lift never lands on the bus object.
                 if (sk === 'schoolQuality') { schoolStanding[stHood] = (schoolStanding[stHood] || 0) + stRow.effects[sk] * stStrength; continue; }
+                if (!neighborhoodEffects[stHood].hasOwnProperty(sk)) continue;
                 neighborhoodEffects[stHood][sk] += stRow.effects[sk] * stStrength;
               }
               stOn.push(stHood);

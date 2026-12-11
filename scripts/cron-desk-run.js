@@ -3579,12 +3579,12 @@ async function runWrite(assign) {
   const returnAllowed = !REGATE || (TEST_SHELL && process.env.GODWORLD_TEST_SENT_BACK === '1');
   while (!NO_GATE && returnAllowed && sentBack.goesBack(gate, findingsBefore)) {
     const n = rounds.length + 1;
-    const kept = path.join(COMPARE, base + '.sent-back-' + n + '.md');
+    const keptFile = path.join(COMPARE, base + '.sent-back-' + n + '.md');
     const noteFile = path.join(COMPARE, base + '.sent-back-' + n + '.json');
-    fs.copyFileSync(draftPath, kept);
+    fs.copyFileSync(draftPath, keptFile);
     const note = sentBack.noteOf(fs.readFileSync(draftPath, 'utf8'), gate);
     fs.writeFileSync(noteFile, JSON.stringify(note, null, 2));
-    rounds.push({ round: n, draft: path.relative(ROOT, kept), findings: note.findings.length, grade: note.grade,
+    rounds.push({ round: n, draft: path.relative(ROOT, keptFile), findings: note.findings.length, grade: note.grade,
       rheaPass: gate.rhea ? gate.rhea.pass : null });
     findingsBefore = note.findings.length;
     log('sent back to ' + (byline ? byline.name : desk) + ' (' + n + '): ' + note.findings.length + ' finding(s)' +
@@ -3593,17 +3593,20 @@ async function runWrite(assign) {
       execFileSync('node', writerArgs.concat(['--sent-back', path.relative(ROOT, noteFile)]), { cwd: ROOT, stdio: 'inherit', timeout: 600000 });
     } catch (e) {
       log('the fix did not come back (' + e.message + '); the piece as filed stands');
-      fs.copyFileSync(kept, draftPath);
+      fs.copyFileSync(keptFile, draftPath);
       break;
     }
-    if (!fs.existsSync(draftPath) || fs.readFileSync(draftPath, 'utf8') === fs.readFileSync(kept, 'utf8')) {
+    if (!fs.existsSync(draftPath) || fs.readFileSync(draftPath, 'utf8') === fs.readFileSync(keptFile, 'utf8')) {
       log('the fix came back unchanged; the piece as filed stands');
-      fs.copyFileSync(kept, draftPath);
+      fs.copyFileSync(keptFile, draftPath);
       break;
     }
     if (writerTools) writePacket = readJson(stateFile) || writePacket;
     gate = gateDraft();
-    log('fix ' + n + ' gated: ' + (gate.pass ? 'PASS' : sentBack.findingsOf(gate).length + ' finding(s)'));
+    const kept = sentBack.keptOf(fs.readFileSync(keptFile, 'utf8'), fs.readFileSync(draftPath, 'utf8'));
+    rounds[rounds.length - 1].kept = kept;   // paragraphs the fix left word for word
+    log('fix ' + n + ' gated: ' + (gate.pass ? 'PASS' : sentBack.findingsOf(gate).length + ' finding(s)') +
+      ' — kept ' + kept.kept + ' of ' + kept.filed + ' paragraphs as filed (' + kept.fix + ' in the fix)');
   }
   const { contamination, targetWords, thin, verbatim, checkFlags, rhea, pass, rheaProof, blockedContractScore } = gate;
 

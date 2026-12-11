@@ -613,6 +613,24 @@ console.log('M18 a housing motion on the bus eases pressure');
   const TR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8') + '\nreturn { motionHousingEase_ };')();
   assert('the read: positive number only', TR.motionHousingEase_({ A: { housing: 1.2345 } }, 'A') === 1.235 && TR.motionHousingEase_({ A: { housing: -1 } }, 'A') === 0 && TR.motionHousingEase_({ A: {} }, 'A') === 0 && TR.motionHousingEase_(null, 'A') === 0 && TR.motionHousingEase_({ A: { housing: 'x' } }, 'A') === 0);
 }
+// ═══ engine.381 A: a planner who earns up moves up ═══
+console.log('engine.381 A — a planner past the move-up bar reads moving up');
+{
+  const move = (income) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const hh = [['HH-R1', 'POP-9382', 'solo', '["POP-9382"]', 'Middleton', 'rented', Math.round(income * 0.55 / 12), 0, income, 100, '', 'active', '', '']];
+    const rows = [citizen('POP-9382', 'Elle', 'Upward', 'Middleton', income, { hh: 'HH-R1', edu: 'bachelors', birthYear: 1990 })];
+    const c = buildCtx(rows, hh, () => 0.0);
+    runBoth(c);
+    const line = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation/.test(a.row[3]));
+    return { reason: rows[0][col('MigrationReason')], tag: line[0] && line[0].row[3], text: line[0] && line[0].row[4], hood: rows[0][col('Neighborhood')] };
+  };
+  const up = move(130000);    // Middleton median 75000 x 1.5 = 112500 -> past the bar
+  const down = move(40000);   // under the bar -> the cost move, unchanged
+  assert('engine.381: a planner past the bar moves', up.hood !== 'Middleton' && !!up.tag, JSON.stringify(up));
+  assert('engine.381: ...logged opportunity, never cost or displaced', up.reason === 'opportunity', JSON.stringify(up));
+  assert('engine.381: ...with the move-up line and tag', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /moving up from Middleton|leaving Middleton for a better fit/.test(up.text || '') && !/housing costs|income fit favored/.test(up.text || ''), JSON.stringify(up));
+  assert('engine.381: a planner under the bar is unchanged (cost line, Composure-Down)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /housing costs/.test(down.text || ''), JSON.stringify(down));
 // ═══ engine.381: the week's moves as one count line for the beat ═══
 console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
 {

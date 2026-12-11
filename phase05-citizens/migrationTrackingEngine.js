@@ -651,6 +651,7 @@ function processRelocations_(ctx, cycle) {
   var hoods = buildRelocationHoodState_(ctx);
   var hoodNames = Object.keys(hoods).sort(); // sorted — deterministic iteration
   if (hoodNames.length < 2) return { moved: 0 };
+  var weekCount = { people: 0, richer: 0, cheaper: 0, cheaperFrom: {} };
 
   var idx = function(n) { return header.indexOf(n); };
   var iPOPID = idx('POPID'), iFirst = idx('First'), iLast = idx('Last'),
@@ -918,11 +919,52 @@ function processRelocations_(ctx, cycle) {
     S10.relocationNetFlow[bestName] = (S10.relocationNetFlow[bestName] || 0) + nMembers;
     S10.relocationNetFlow[unit.hood] = (S10.relocationNetFlow[unit.hood] || 0) - nMembers;
 
+    // engine.381 (2026-12-11): the week's moves as a count for the beat — people, by the destination's
+    // MedianIncome against the origin's (rent is the hood rent share of it: lower median = cheaper hood).
+    weekCount.people += nMembers;
+    if (hoods[bestName].income > current.income) weekCount.richer += nMembers;
+    else if (hoods[bestName].income < current.income) {
+      weekCount.cheaper += nMembers;
+      weekCount.cheaperFrom[unit.hood] = (weekCount.cheaperFrom[unit.hood] || 0) + nMembers;
+    }
+
     moved++;
+  }
+
+  if (weekCount.people > 0) {
+    ctx.summary.storyHooks = ctx.summary.storyHooks || [];
+    ctx.summary.storyHooks.push(migrationWeekHook_(weekCount, cycle));
   }
 
   if (moved > 0 || ownedSkipped > 0 || anchoredSkipped > 0) Logger.log('processRelocations_: ' + moved + ' unit(s) relocated; ' + ownedSkipped + ' owned/unknown household unit(s) anchored (G-EC70); ' + anchoredSkipped + ' canon faith-leader unit(s) anchored');
   return { moved: moved };
+}
+
+/**
+ * engine.381 (2026-12-11): the week's moves as one deck line — how many people moved, how many to a richer
+ * neighborhood, how many to a cheaper one and where those came from. Built only from this Cycle's moves. Pure.
+ */
+function migrationWeekHook_(count, cycle) {
+  var text = 'This week ' + count.people + ' moved: ' + count.richer + ' to a richer neighborhood';
+  if (count.cheaper > 0) {
+    var from = Object.keys(count.cheaperFrom).sort(function(a, b) {
+      return (count.cheaperFrom[b] - count.cheaperFrom[a]) || (a < b ? -1 : a > b ? 1 : 0);
+    }).map(function(h) { return h + ' ' + count.cheaperFrom[h]; });
+    text += ', ' + count.cheaper + ' to a cheaper one (' + from.join(', ') + ')';
+  }
+  var same = count.people - count.richer - count.cheaper;
+  if (same > 0) text += ', ' + same + ' to one at the same level';
+  return {
+    hookType: 'MIGRATION_WEEK',
+    domain: 'COMMUNITY',
+    severity: 4,
+    description: text,
+    cycleGenerated: cycle,
+    neighborhood: '',
+    movedPeople: count.people,
+    movedRicher: count.richer,
+    movedCheaper: count.cheaper
+  };
 }
 
 function updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerReceipt) {

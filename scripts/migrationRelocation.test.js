@@ -613,5 +613,33 @@ console.log('M18 a housing motion on the bus eases pressure');
   const TR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8') + '\nreturn { motionHousingEase_ };')();
   assert('the read: positive number only', TR.motionHousingEase_({ A: { housing: 1.2345 } }, 'A') === 1.235 && TR.motionHousingEase_({ A: { housing: -1 } }, 'A') === 0 && TR.motionHousingEase_({ A: {} }, 'A') === 0 && TR.motionHousingEase_(null, 'A') === 0 && TR.motionHousingEase_({ A: { housing: 'x' } }, 'A') === 0);
 }
+// ═══ engine.381: the week's moves as one count line for the beat ═══
+console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
+{
+  const MW = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/migrationTrackingEngine.js'), 'utf8') + '\nreturn migrationWeekHook_;')();
+  const h = MW({ people: 10, richer: 7, cheaper: 3, cheaperFrom: { 'Jack London': 1, Rockridge: 2 } }, 120);
+  assert('engine.381: the line reads the count, cheaper origins largest first', h.description === 'This week 10 moved: 7 to a richer neighborhood, 3 to a cheaper one (Rockridge 2, Jack London 1)', h.description);
+  assert('engine.381: ...a COMMUNITY hook with the numbers on it', h.hookType === 'MIGRATION_WEEK' && h.domain === 'COMMUNITY' && h.movedPeople === 10 && h.movedRicher === 7 && h.movedCheaper === 3);
+  assert('engine.381: no cheaper move -> no cheaper clause', MW({ people: 4, richer: 4, cheaper: 0, cheaperFrom: {} }, 120).description === 'This week 4 moved: 4 to a richer neighborhood');
+  assert('engine.381: a move to an equal median is named, not hidden', MW({ people: 3, richer: 1, cheaper: 1, cheaperFrom: { A: 1 } }, 120).description === 'This week 3 moved: 1 to a richer neighborhood, 1 to a cheaper one (A 1), 1 to one at the same level');
+
+  rippleCalls = []; cellIntents = []; appendIntents = [];
+  const hh = [['HH-W1', 'POP-9391', 'solo', '["POP-9391"]', 'Middleton', 'rented', Math.round(40000 * 0.55 / 12), 0, 40000, 100, '', 'active', '', '']];
+  const rows = [citizen('POP-9391', 'Wes', 'Down', 'Middleton', 40000, { hh: 'HH-W1', birthYear: 1990 }),
+                citizen('POP-9392', 'Ula', 'Up', 'Lowmarket', 130000, { birthYear: 1990 })];
+  const c = buildCtx(rows, hh, () => 0.0);
+  runBoth(c);
+  const reloc = c.summary.storyHooks.filter(x => x.hookType === 'CITIZEN_RELOCATED');
+  const week = c.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK');
+  const nm = { Highgate: 150000, Lowmarket: 45000, Middleton: 75000, Fadeside: 60000 };
+  const wantRicher = reloc.filter(x => nm[x.neighborhood] > nm[x.fromNeighborhood]).length;
+  assert('engine.381: moves this week -> one MIGRATION_WEEK line', reloc.length >= 1 && week.length === 1, JSON.stringify(reloc.map(x => x.description)));
+  assert('engine.381: ...its count matches the moves it names', week[0] && week[0].movedPeople === reloc.length && week[0].movedRicher === wantRicher && week[0].movedCheaper === reloc.length - wantRicher, JSON.stringify(week[0]));
+
+  rippleCalls = []; cellIntents = []; appendIntents = [];
+  const c0 = buildCtx([citizen('POP-9393', 'Sam', 'Stay', 'Middleton', 75000, { birthYear: 1990 })], [], () => 0.99);
+  runBoth(c0);
+  assert('engine.381: nobody moved -> no line', c0.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK').length === 0);
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -2,8 +2,8 @@
 /**
  * buildMarburySlice.js — Elliot Marbury's data-desk slice (pipeline.68 Task 7 grid seat,
  * seated 2026-09-30 on the builder's go). A records seat: he interviews nobody and the
- * piece is the proof. Source: the player dossier mirror (output/player_truesource_mirror.json,
- * written by ingestPlayerTrueSource.js) — one player's season-by-season line in full, the
+ * piece is the proof. Source: the team cards (output/gridiron/cards.json, written by
+ * gridironCards.js on the Sunday card pull) — one player's season-by-season line in full, the
  * rates the bag allows derived from it here (never by the writer), two peers at the same
  * job for a band, and this cycle's feed line when the player is on it.
  * Subject: a dossier player named on this cycle's Oakland_Sports_Feed, else the dossier
@@ -42,34 +42,19 @@ function avg3(v) {
   return Number.isFinite(n) ? n.toFixed(3).replace(/^0/, '') : String(v);
 }
 
-/** One dossier → { name, pop, position, team, type, seasons:[{year, team, ...cols}] } or null. */
-function parseCard(card) {
-  const content = String(card && card.content || '');
-  const lines = content.split('\n').map(l => l.trim());
-  const headAt = lines.findIndex(l => /^year\s+team\s+g\b/i.test(l));
-  if (headAt < 0) return null;
-  const head = lines[headAt].toUpperCase().split(/\s+/).slice(2);
-  const type = head.includes('IP') ? 'pitcher' : head.includes('AB') ? 'hitter' : null;
+/** One team card → { name, pop, position, team, type, seasons:[{year, team, ...cols}] } or null.
+ *  A season with no games, or with a column missing or not a plain number, stays off the memo. */
+function fromCard(p) {
+  const rows = (p && p.seasons) || [];
+  const type = rows.some(r => r.IP != null) ? 'pitcher' : rows.some(r => r.AB != null) ? 'hitter' : null;
+  if (!type) return null;
   const cols = type === 'pitcher' ? PITCHER_COLS : HITTER_COLS;
-  if (!type || cols.some((c, i) => head[i] !== c)) return null;
-  const seasons = [];
-  for (const line of lines.slice(headAt + 1)) {
-    const cells = line.split(/\s+/);
-    if (!/^\d{4}$/.test(cells[0])) break;
-    if (cells.length !== cols.length + 2) continue;   // a ragged row stays off the memo
-    // ...and so does a row with a cell that is not a plain number (a dash, a footnote mark).
-    if (!cells.slice(2).every(v => /^\d*\.?\d+$/.test(v))) continue;
-    const row = { year: cells[0], team: cells[1] };
-    cols.forEach((c, i) => { row[c] = cells[i + 2]; });
-    seasons.push(row);
-  }
+  const seasons = rows.filter(r => Number(r.G) > 0 && cols.every(c => /^\d*\.?\d+$/.test(String(r[c] == null ? '' : r[c]))))
+    .map(r => { const row = { year: String(r.YEAR), team: String(r.TEAM || '') }; cols.forEach(c => { row[c] = String(r[c]); }); return row; })
+    .sort((a, b) => Number(b.year) - Number(a.year));
   if (!seasons.length) return null;
-  seasons.sort((a, b) => Number(b.year) - Number(a.year));   // "latest" is the year, not the row order
-  const field = re => { const m = content.match(re); return m ? m[1].trim() : null; };
-  return {
-    pop: String(card.popId || '').toUpperCase(), name: String(card.player || '').trim(),
-    position: field(/^Position:\s*(.+)$/m), team: field(/^Team:\s*(.+)$/m), type, seasons
-  };
+  return { pop: String(p.popid || '').toUpperCase(), name: String(p.name || '').trim(),
+    position: p.position || null, team: p.team || null, type, seasons };
 }
 
 function seasonLine(card, s) {
@@ -96,10 +81,12 @@ function rateLine(card, s) {
 }
 
 function build(cycle, { root, beats }) {
-  const mirror = K.loadJson(path.join(root, 'output', 'player_truesource_mirror.json'));
-  const cards = Object.values(mirror || {}).map(parseCard).filter(c => c && /^POP-\d{5}$/.test(c.pop))
+  const file = K.loadJson(path.join(root, 'output', 'gridiron', 'cards.json'));
+  // A player with no ledger row stays off the memo (no ghost people): only a card the pull matched to a POPID.
+  const cards = Object.values((file && file.teams) || {}).flatMap(t => t.players || []).map(fromCard)
+    .filter(c => c && /^POP-\d{5}$/.test(c.pop))
     .sort((a, b) => a.pop.localeCompare(b.pop));
-  if (!cards.length) return K.emptySlice(SEAT, cycle, 'no readable dossier in player_truesource_mirror.json');
+  if (!cards.length) return K.emptySlice(SEAT, cycle, 'no readable team card in output/gridiron/cards.json');
 
   const feed = (beats.Oakland_Sports_Feed || []).filter(r => Number(r.Cycle) === Number(cycle));
   const feedText = feed.map(r => [r.NamesUsed, r.Stats, r.StoryAngle, r.Notes].join(' ')).join(' ').toLowerCase();
@@ -111,7 +98,7 @@ function build(cycle, { root, beats }) {
   const subject = pool[Number(cycle) % pool.length];
 
   // src becomes the INTAKE CLAIM cite (cron-desk-writer) and INTAKE rides into the published edition: name the dossier, never the POPID (Rhea popid-leak, C110).
-  const src = 'output/player_truesource_mirror.json ' + subject.name;
+  const src = 'output/gridiron/cards.json ' + subject.name;
   const facts = [{ text: subject.name + ' — ' + [subject.position, subject.team].filter(Boolean).join(', ') +
     '; ' + subject.seasons.length + ' season' + (subject.seasons.length === 1 ? '' : 's') + ' on the dossier', src }];
   // Every season shown gets its rates — a memo told two of five seasons are "blank" says so in print.
@@ -129,7 +116,7 @@ function build(cycle, { root, beats }) {
     .sort((a, b) => a.pop.localeCompare(b.pop))
     .slice(0, 2);
   for (const p of peers) {
-    const peerSrc = 'output/player_truesource_mirror.json ' + p.name;
+    const peerSrc = 'output/gridiron/cards.json ' + p.name;
     facts.push({ text: 'Peer — ' + p.name + ' (' + [p.position, p.team].filter(Boolean).join(', ') + ') ' + seasonLine(p, p.seasons[0]), src: peerSrc });
     // The peer's rates are worked here too — a writer left to divide gets it wrong (bench C109).
     const peerRate = rateLine(p, p.seasons[0]);
@@ -152,7 +139,7 @@ function build(cycle, { root, beats }) {
   const label = subject.name + ' — ' + subject.seasons.length + ' season' + (subject.seasons.length === 1 ? '' : 's') +
     ' on the dossier, ' + latest.year + ' the latest | ' + modes;
   const people = [K.person(subject.pop, subject.name, [subject.position, subject.team].filter(Boolean).join(', ') || null, null,
-    'dossier on file (player_truesource_mirror)')];
+    'team card on file (output/gridiron/cards.json)')];
   return K.makeSlice(SEAT, cycle, beats, {
     ref: src + ' @C' + cycle, hood: null, label,
     angle: label + ' — what the line proves, on what sample, and what would disprove it',
@@ -171,4 +158,4 @@ const W = K.wire(SEAT);
 if (require.main === module) W.main();
 module.exports = { SEAT, loadSlice: W.load, buildMarburySlice: W.build, writeMarburySlice: W.write, loadMarburySlice: W.load,
   isMarburySeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment: W.enrichAssignment, slicePaths: W.paths, paths: W.paths,
-  parseCard, seasonLine, rateLine, innings };
+  fromCard, seasonLine, rateLine, innings };

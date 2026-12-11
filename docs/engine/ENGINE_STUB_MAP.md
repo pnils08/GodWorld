@@ -2618,6 +2618,8 @@
 
 - **scoreHoodFit_(unitIncome, hood)**
 
+- **bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood)**
+
 - **relocationCap_(ctx, unitCount)**
   Config: ctx.config.relocationMaxShare
 
@@ -2677,6 +2679,14 @@
 
 - **isEmergenceUsage_(usageType)**
 
+- **parseRosterSalary_(v)**
+
+- **readRosterSalaries_(ss)**
+
+- **rosterSalaryFor_(book, first, last)**
+
+- **placeBySalary_(hoods, admissionState, income, netWorth)**
+
 - **normalizeCitizenName_(name)**
 
 - **splitUsageName_(rawName)**
@@ -2698,7 +2708,7 @@
   Sheets: LifeHistory_Log
 
 - **processAdvancementRowsBody_(ctx, now, cycle, log)**
-  Reads: S.careerSignals
+  Reads: S.careerSignals, S.neighborhoodState
   Sheets: Advancement_Intake1, Business_Ledger, Generic_Citizens
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -5225,4 +5235,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1909
+**Functions mapped:** 1914

@@ -9,10 +9,10 @@ For "The cards everywhere" (builder 2026-12-11). Open each pointer before the cu
 - Suites: buildMarburySlice.test.js:29-59; cron-desk-writer.test.js:118-140 (toolDossierRead, mirror branch, no opts).
 - seatDossier: true today: p-slayer, anthony-raines, hal-richmond (newsroom-wake-packages.json :284, :341, :474). The comment at cron-desk-writer.js:963-966 still says Hal keeps the mirror; that is stale.
 
-## The constraint (agy 2026-11-24 step 3 #1, output/antigravity/2026-11-24-review-anthony-step3-tools.md:13-22)
-- Marbury's package (newsroom-wake-packages.json:393-402): every figure must come as the Packet supplies it, no arithmetic the Packet has not done, and no invented contract or advanced metric.
-- gridiron.cardLines (:314-350) always prints the profile, ratings, contract, roster and awards. It cannot be limited to season lines, and gridiron.js exports no season or rate helper.
-- So moving Marbury to the cards needs a season-plus-worked-rate reader over cards.json player objects (seasons[] + advanced[]), not cardLines.
+## Marbury moves to the cards like the others (builder 2026-12-11: "nothing gates on it, why would Marbury look at old cards")
+- The "his blockers bar ratings and contracts" reason (agy 2026-11-24, cron-desk-writer.js:963-966 comment) is no code gate. It is review-profile text the Rhea model reads (cron-desk-run.js:3371 → cron-rhea-gate.js:642), and a model finding sends nothing back (pipeline.114: code-checked findings only).
+- Cut: toolDossierRead reads the cards for every caller (:1206), buildMarburySlice reads cards.json, and the stale comment goes. The mirror is retired.
+- Suites to re-pin: buildMarburySlice.test.js:29-59, cron-desk-writer.test.js:118-140.
 
 ## As_Roster named in prompts and bags (no sheet_read allowlist carries it: cron-desk-writer.js:940-942)
 - cron-desk-writer.js: :87-88 (Anthony bag hint), :165 (Marbury), :171 (Ariana), :1558, :1564 (stances); cron-desk-run.js :968, :971.

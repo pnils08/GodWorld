@@ -1280,6 +1280,9 @@ function build(idx, onBlk) {
       // standing, when both are on this side of this street (life-people.js sets the spot as they set off)
       else if (m.wi && m.b == null && !m.hh && !m.el) sp.push({ kind: 'moment', meet: 1, s: 0, z: null, n: '', w: m.w, x: m.x, wi: m.wi, ord: mi, bc: m.bc, wk: m.wk });
     });
+    // last night's place (build.js ln), when it is on this street: where they walk in the evening part of the day
+    if (d.ln) { var nb = -1; H.biz.forEach(function (bz, bi) { if (bz.id === d.ln) nb = bi; }); var nl = nb >= 0 && LAY.parcels.filter(function (q) { return q.b === nb; })[0], nx = nb >= 0 && (H.biz[nb].night || []).filter(function (r) { return r.id === d.id; })[0];
+      if (nl && !sp.some(function (q) { return q.kind === 'moment' && q.w === 2 && q.s === nl.s && q.z === nl.z + 1.6; })) sp.push({ kind: 'moment', s: nl.s, z: nl.z + 1.6, n: H.biz[nb].n, w: 2, x: nx ? nx.x : '', wi: '', ord: 99 }); }
     if (sp.length) o.want = sp;
   });
   singles.forEach(function (o) {
@@ -1922,6 +1925,10 @@ function startBiz(bi) {
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
     var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', (cl ? (cl.of ? ' The ' + cl.of + ' locker room: ' : ' The locker room: ') + cl.lockers.length + ' lockers and the roster board.' : '') + (inN ? ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.') : ' Nobody\u2019s line names it this week: the room is empty.'), 'quiet')); body.appendChild(gp);
   }
+  var nameBtn = function (li, id, n) { var ent = id && BYID[id]; if (ent) { var nb2 = mk('button', n, 'link'); nb2.type = 'button'; nb2.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(nb2); } else li.appendChild(mk('span', n)); };
+  if (b.night) { section(body, 'Last night'); var nu = mk('ul'); b.night.forEach(function (r) { var li = mk('li'); nameBtn(li, r.id, r.n); li.appendChild(mk('span', ' ' + r.x, 'quiet')); nu.appendChild(li); }); body.appendChild(nu); }
+  if (b.offices && b.offices.worked) { section(body, 'Worked this week'); var wu = mk('ul'); b.offices.worked.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', m.t + '  ', 'quiet')); nameBtn(li, m.id, m.n); li.appendChild(mk('span', ': ' + m.init)); wu.appendChild(li); }); body.appendChild(wu); }
+  if (b.offices && b.offices.money) { section(body, 'City money this week'); var mu = mk('ul'); b.offices.money.rows.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', (m.amt < 0 ? 'Out ' : 'In ') + money(Math.abs(m.amt)) + '  ', 'quiet')); li.appendChild(mk('span', (m.init ? m.init + ': ' : '') + m.note + (m.n ? ', ' : ''))); if (m.n) nameBtn(li, m.id, m.n); mu.appendChild(li); }); body.appendChild(mu); body.appendChild(mk('p', 'The city holds ' + money(b.offices.money.bal) + ' after the week.', 'pmeta')); }
   if (b.offices) { // city hall: the seats on the offices record, elected first; a holder who is on a street opens
     var seats = function (title, list) { if (!list.length) return; section(body, title); var sl = mk('ul'); list.forEach(function (m) { var li = mk('li'), ent = m.id && BYID[m.id]; li.appendChild(mk('span', m.t + '  ', 'quiet')); if (ent) { var sb2 = mk('button', m.n, 'link'); sb2.type = 'button'; sb2.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(sb2); } else li.appendChild(mk('span', m.n)); sl.appendChild(li); }); body.appendChild(sl); };
     seats('Elected', b.offices.elected); seats('Council', b.offices.council); seats('Appointed (' + b.offices.appointed.length + ')', b.offices.appointed);
@@ -2759,6 +2766,7 @@ function startVisit(d) {
   // their day, in the order the engine timed it; each line whole
   if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
   if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
+  if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
   if (d.said) { section(body, 'In their words'); saidBlock(body, d.said); (d.saidMore || []).forEach(function (sd) { saidBlock(body, sd); }); }
   // the people the sim holds a tie to: strongest first, each with the tie in the wake's own words, where they are
   // this week, the engine's note on the bond when it carries one, and the pair's latest saved conversation

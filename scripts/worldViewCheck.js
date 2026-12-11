@@ -42,6 +42,7 @@ function readSources(root) {
     casino: fs.existsSync(path.join(beats, 'Casino_Ledger.jsonl')) ? readRows(path.join(beats, 'Casino_Ledger.jsonl')) : [],
     offices: fs.existsSync(path.join(beats, 'Civic_Office_Ledger.jsonl')) ? readRows(path.join(beats, 'Civic_Office_Ledger.jsonl')) : [],
     hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
+    treasury: fs.existsSync(path.join(beats, 'City_Treasury.jsonl')) ? readRows(path.join(beats, 'City_Treasury.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
     style: require(path.join(root, 'world-view/hoods.js')),
@@ -182,6 +183,44 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       else on.push(`${h.name} ${n.label} ${n.w}`);
     });
     if (on.length) reports.push('a night out: ' + on.join(', '));
+  }
+  // Last night at a place: a business's `night` list is the cycle's night lines (source:prevEvening) whose tag names it
+  // (biz:<id>), person and words as the row has them, each once; a person's `ln` is the business their first such line names.
+  // Paid to the city: a person's `paid` lines are the cycle's City_Treasury rows whose Note names them.
+  {
+    const cyc = String(build.data.cycle), nights = new Map(), first = new Map();
+    for (const r of (sources.life || [])) { const tags = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || tags.indexOf('source:prevEvening') < 0) continue;
+      const bid = (tags.find(t => t.indexOf('biz:') === 0) || '').slice(4).trim(); if (!bid) continue; if (!nights.has(bid)) nights.set(bid, []); nights.get(bid).push(r); if (!first.has(r.POPID)) first.set(r.POPID, bid); }
+    const tres = (sources.treasury || []).filter(r => String(r.Cycle) === cyc), money = n => '$' + Math.round(n).toLocaleString('en-US'), noPop = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+    const seen = new Set();
+    build.data.hoods.forEach(h => {
+      (h.biz || []).forEach(b => { if (!b) return; const want = (nights.get(b.id) || []).slice(), got = b.night || []; if (want.length) seen.add(b.id);
+        if (got.length !== want.length) fail('night', `${h.name}/${b.id}`, `${want.length} night lines name this business, ${got.length} on its panel`);
+        for (const g of got) { const i = want.findIndex(r => r.POPID === g.id && String(r.EventText).trim() === g.x); if (i < 0) fail('night', `${h.name}/${b.id}`, `no night line of this cycle names this business for ${g.id}: ${String(g.x).slice(0, 60)}`); else want.splice(i, 1); } });
+      (h.people || []).forEach(p => { if ((p.ln || '') !== (first.get(p.id) || '')) fail('night', `${h.name}/${p.id}`, `their night line names ${first.get(p.id) || 'no business'}, the page has ${p.ln || 'none'}`);
+        const owe = tres.filter(r => Number(r.Amount) > 0 && (/POP-\d+/.exec(String(r.Note || '')) || [])[0] === p.id).map(r => 'Paid the city ' + money(Number(r.Amount)) + ': ' + noPop(r.Note) + ', week ' + cyc + '.');
+        if (JSON.stringify(p.paid || []) !== JSON.stringify(owe)) fail('paid', `${h.name}/${p.id}`, `City_Treasury gives ${owe.length} line(s) naming them, the page has ${JSON.stringify(p.paid || []).slice(0, 90)}`); });
+    });
+    if (seen.size) reports.push('last night: ' + seen.size + ' businesses named');
+    // City hall: `worked` is each seat an Initiative_Tracker row names as working it this cycle (LastWorkCycle, LastWorkSeat:
+    // civic-office-council-d<N> the District N seat, civic-office-mayor the mayor), holder from the offices row; `money`
+    // is the cycle's City_Treasury rows in order, amount, counterparty and note (less a citizen's id) as written.
+    const act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active');
+    const wantW = []; for (const r of (sources.initiatives || [])) { if (String(r.LastWorkCycle || '').trim() !== cyc || !String(r.Name || '').trim()) continue;
+      for (const sid of String(r.LastWorkSeat || '').split(',').map(x => x.trim())) { const d = /^civic-office-council-d(\d+)$/.exec(sid);
+        const row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && String(a.Type || '').trim().toLowerCase() === 'elected') : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title || '').trim())) : null;
+        if (row) wantW.push({ t: d ? 'District ' + d[1] : String(row.Title).trim(), n: String(row.Holder).trim(), init: String(r.Name).trim() }); } }
+    build.data.hoods.forEach(h => (h.biz || []).forEach(b => { if (!b || !b.offices) return;
+      const got = b.offices.worked || [], left = wantW.slice();
+      if (got.length !== left.length) fail('worked', h.name, `${left.length} seat-and-initiative pairs worked this cycle on Initiative_Tracker, ${got.length} at ${b.n}`);
+      for (const g of got) { if (/civic-office|proj-/.test(JSON.stringify(g))) fail('worked', h.name, 'a seat id is printed'); const i = left.findIndex(w => w.t === g.t && w.n === g.n && w.init === g.init); if (i < 0) fail('worked', h.name, `no initiative row of this cycle says ${g.t} ${g.n} worked ${g.init}`); else left.splice(i, 1); }
+      const m = b.offices.money, rows = (m && m.rows) || [];
+      if (rows.length !== tres.length) fail('money', h.name, `${tres.length} City_Treasury rows this cycle, ${rows.length} at ${b.n}`);
+      else tres.forEach((r, i) => { const g = rows[i]; if (g.amt !== (Number(r.Amount) || 0) || g.cp !== String(r.Counterparty || '').trim() || g.note !== noPop(r.Note)) fail('money', h.name, `row ${i + 1} is not the treasury's: ${JSON.stringify(g).slice(0, 100)}`);
+        const ini = (sources.initiatives || []).find(x => String(x.InitiativeID || '').trim() === g.cp); if ((g.init || '') !== ((ini && String(ini.Name || '').trim()) || '')) fail('money', h.name, `row ${i + 1} names an initiative the tracker does not give that id`); });
+      if (tres.length && (!m || m.bal !== (Number(tres[tres.length - 1].BalanceAfter) || 0))) fail('money', h.name, 'the balance is not the last row\'s BalanceAfter');
+      reports.push('city hall: ' + got.length + ' seat(s) at work, ' + rows.length + ' treasury row(s)');
+    }));
   }
   // City hall's seats are the active Civic_Office_Ledger rows, each once, title and holder as the row has them;
   // the game notice's count is the distinct people with an open sports slip on that club.

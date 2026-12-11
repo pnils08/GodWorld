@@ -495,3 +495,13 @@ test('an open slip from an earlier week is still the bettor\'s, and a private qu
   failsWith(/^bets .*1 slips this cycle on Casino_Ledger, 0 on the page/, f => { f.sources.casino = [slip]; f.build.data.bets = { oaks: { all: 1, hoods: { [f.hood.name]: 1 } }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); });
   failsWith(/no .*row|not .*(on|in) /i, f => { f.sources.sports = [{ Cycle: String(f.build.data.cycle), EventType: 'player-feature', EventTrigger: 'question', TeamsUsed: 'Oaks', Notes: 'SYNTHETIC private words', StoryAngle: 'SYNTHETIC private words', HomeNeighborhood: f.hood.name }]; (f.hood.notes = f.hood.notes || []).push({ k: 's', n: 'Oaks', x: 'SYNTHETIC private words', type: 'player-feature' }); f.second = structuredClone(f.build); });
 });
+
+test('last night, a fine, council work and city money are each the record\'s own rows', () => {
+  failsWith(/^night .*0 night lines name this business, 1 on its panel/, f => { f.hood.biz[0].night = [{ id: f.person.id, n: 'SYNTHETIC', x: 'SYNTHETIC was here last night' }]; f.second = structuredClone(f.build); });
+  failsWith(/^night .*their night line names no business, the page has BIZ-90009/, f => { f.person.ln = 'BIZ-90009'; f.second = structuredClone(f.build); });
+  failsWith(/^paid .*City_Treasury gives 0 line\(s\) naming them/, f => { f.person.paid = ['Paid the city $500: SYNTHETIC ticket, week 1.']; f.second = structuredClone(f.build); });
+  const hall = f => { f.sources.offices = [{ Title: 'Mayor', Type: 'elected', District: 'citywide', Holder: 'SYNTHETIC Mayor', PopId: '', Status: 'active' }]; f.hood.biz[0].offices = { elected: [{ t: 'Mayor', n: 'SYNTHETIC Mayor' }], council: [], appointed: [] }; };
+  failsWith(/^worked .*no initiative row of this cycle says Mayor SYNTHETIC Mayor worked SYNTHETIC Plan/, f => { hall(f); f.hood.biz[0].offices.worked = [{ t: 'Mayor', n: 'SYNTHETIC Mayor', init: 'SYNTHETIC Plan' }]; f.second = structuredClone(f.build); });
+  failsWith(/^money .*1 City_Treasury rows this cycle, 0 at/, f => { hall(f); f.sources.treasury = [{ Cycle: String(f.build.data.cycle), Entry: 'REVENUE', Amount: '5', Counterparty: 'SYNTHETIC', BalanceAfter: '5', Note: 'SYNTHETIC' }]; f.second = structuredClone(f.build); });
+  failsWith(/^money .*row 1 is not the treasury's/, f => { hall(f); f.sources.treasury = [{ Cycle: String(f.build.data.cycle), Entry: 'REVENUE', Amount: '5', Counterparty: 'SYNTHETIC', BalanceAfter: '5', Note: 'SYNTHETIC' }]; f.hood.biz[0].offices.money = { rows: [{ amt: 9, cp: 'SYNTHETIC', note: 'SYNTHETIC' }], bal: 5 }; f.second = structuredClone(f.build); });
+});

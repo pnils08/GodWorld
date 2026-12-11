@@ -157,6 +157,20 @@ const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
     if (!betsOf.has(id)) betsOf.set(id, []); betsOf.get(id).push(x);
     if (st === 'open' && String(r.MarketId || '').indexOf('sports:') === 0) openOn[String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as'].add(id);
   }); }
+// Last night at a place (builder 2026-12-10: "Last night at a place"): a night line (source:prevEvening) whose tag
+// names a business (biz:<id>) is on that business's panel, the person and the line as written, and on the person as
+// `ln` (the business id). Paid to the city (builder 2026-12-10: "City money this week"): a City_Treasury row of this
+// cycle whose Note names a citizen is on that citizen's page, amount and note as the row has them.
+const nightAt = new Map(), nightOf = new Map(), paidOf = new Map();
+lifeAll.forEach(r => {
+  const tags = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== CYCLE || tags.indexOf('source:prevEvening') < 0 || !r.POPID) return;
+  const bid = (tags.find(t => t.indexOf('biz:') === 0) || '').slice(4).trim(); if (!bid) return;
+  if (!nightAt.has(bid)) nightAt.set(bid, []); nightAt.get(bid).push({ id: r.POPID, n: r.Name || nameOfEarly(r.POPID), x: String(r.EventText || '').trim() });
+  if (!nightOf.has(r.POPID)) nightOf.set(r.POPID, bid);
+});
+let treasuryRows = []; try { treasuryRows = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no City_Treasury in the dump; no city money shown'); }
+const noPop = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+treasuryRows.forEach(r => { const m = /POP-\d+/.exec(String(r.Note || '')); if (!m || !(Number(r.Amount) > 0)) return; if (!paidOf.has(m[0])) paidOf.set(m[0], []); paidOf.get(m[0]).push('Paid the city $' + Math.round(Number(r.Amount)).toLocaleString('en-US') + ': ' + noPop(r.Note) + ', week ' + CYCLE + '.'); });
 function who(id) {
   const L = ledger.get(id), o = {};
   if (L) {
@@ -180,6 +194,8 @@ function who(id) {
   }
   const st = openStay.get(id); if (st) o.care = st;
   if (betsOf.has(id)) o.bets = betsOf.get(id);
+  if (paidOf.has(id)) o.paid = paidOf.get(id);
+  if (nightOf.has(id)) o.ln = nightOf.get(id);
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -294,6 +310,25 @@ let offices = null;
   const o = { elected: act.filter(r => elected(r) && !isCouncil(r)).sort((a, b) => (/^mayor$/i.test(String(b.Title).trim()) ? 1 : 0) - (/^mayor$/i.test(String(a.Title).trim()) ? 1 : 0)).map(seat),
     council: act.filter(r => elected(r) && isCouncil(r)).sort((a, b) => Number(String(a.District).replace(/\D/g, '')) - Number(String(b.District).replace(/\D/g, ''))).map(r => Object.assign(seat(r), { t: 'District ' + String(r.District).replace(/\D/g, '') })),
     appointed: act.filter(r => !elected(r)).map(seat) };
+  // Council work (builder 2026-12-10: "Council work at city hall"): an Initiative_Tracker row whose LastWorkCycle is
+  // this cycle, under each seat its LastWorkSeat names. `civic-office-council-d<N>` is the District N seat and
+  // `civic-office-mayor` the mayor (scripts/civicSeat.js); the holder is the offices row's. A project office
+  // (`proj-…`) is no seat on the offices record and is not listed. The initiative's name is the row's own.
+  let inits = []; try { inits = rd('Initiative_Tracker'); } catch (e) { /* said where the notices read it */ }
+  const worked = [];
+  inits.filter(r => String(r.LastWorkCycle || '').trim() === CYCLE && String(r.Name || '').trim()).forEach(r => String(r.LastWorkSeat || '').split(',').map(x => x.trim()).forEach(sid => {
+    const d = /^civic-office-council-d(\d+)$/.exec(sid), row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && elected(a)) : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title).trim())) : null;
+    if (row) worked.push(Object.assign(seat(row), d ? { t: 'District ' + d[1] } : {}, { init: String(r.Name).trim() }));
+  }));
+  worked.sort((a, b) => (a.t === 'Mayor' ? 0 : Number(a.t.replace(/\D/g, '')) || 99) - (b.t === 'Mayor' ? 0 : Number(b.t.replace(/\D/g, '')) || 99));
+  if (worked.length) o.worked = worked;
+  // City money (builder 2026-12-10): the City_Treasury rows of this cycle in the tab's order — amount, counterparty
+  // and note as written; an INIT-<n> counterparty carries the initiative's name, a citizen in a note their name.
+  let money = []; try { money = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { /* said above */ }
+  if (money.length) o.money = { rows: money.map(r => { const m = { amt: Number(r.Amount) || 0, cp: String(r.Counterparty || '').trim(), note: String(r.Note || '').replace(/,?\s*POP-\d+/g, '').trim() };
+      const pid = /POP-\d+/.exec(String(r.Note || '')); if (pid) { m.id = pid[0]; const L = ledgerEarly.get(pid[0]); if (L) m.n = L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim(); }
+      const ini = inits.find(x => String(x.InitiativeID || '').trim() === m.cp); if (ini && String(ini.Name || '').trim()) m.init = String(ini.Name).trim(); return m; }),
+    bal: Number(money[money.length - 1].BalanceAfter) || 0 };
   if (o.elected.length || o.council.length || o.appointed.length) offices = o; }
 function bizDetail(b) {
   const o = {}, num = v => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
@@ -306,6 +341,7 @@ function bizDetail(b) {
   const st = (staffOf.get(b.BIZ_ID) || []).filter(x => x.n).sort((x, y) => (x.n < y.n ? -1 : 1));
   if (st.length) o.staff = st.map(x => Object.assign({ id: x.id, n: x.n, role: x.role, st: x.st === 'Active' ? '' : x.st }, looks(x.id)));
   const inn = insideOf.get(b.BIZ_ID); if (inn) o.inn = inn;
+  if (nightAt.has(b.BIZ_ID)) o.night = nightAt.get(b.BIZ_ID);
   return o;
 }
 

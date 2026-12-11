@@ -40,7 +40,7 @@ const { chromium } = require('playwright');
   out.day0 = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayHeld = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayRuns = await dayRead();
-  const hallAll = out.hall; if (out.hall.length > 300) out.hall = out.hall.slice(0, 120) + ' … ' + out.hall.slice(out.hall.search(/appointed/i), out.hall.search(/appointed/i) + 90);
+  const hallAll = out.hall; if (out.hall.length > 300) out.hall = out.hall.slice(0, 120) + ' … ' + out.hall.slice(out.hall.search(/worked this week/i), out.hall.search(/worked this week/i) + 520);
   console.log(JSON.stringify(out, null, 1)); console.log(errs.slice(0, 8).join('\n') || 'no page errors');
   await b.close();
   const bad = [];
@@ -55,6 +55,7 @@ const { chromium } = require('playwright');
   if (/held/.test(out.dayRuns[2])) bad.push('a second tap did not let the day run');
   const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]); if (!(outOf(out.day0[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(out.day0[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
   if (!/Elected.*Mayor.*Council.*District 1.*Appointed \(\d+\)/i.test(hallAll)) bad.push('city hall did not list its seats, elected first');
+  if (!/Worked this week.*District \d.*City money this week.*In \$[\d,]+.*The city holds \$/i.test(hallAll)) bad.push('city hall did not show the week\'s council work and money');
   if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }
   console.log('SMOKE PASS');

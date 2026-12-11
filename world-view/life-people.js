@@ -311,6 +311,7 @@ LIFE.people = function (k, list) {
     var b = boss(p), u = UNIT[b.i] || (UNIT[b.i] = { has: {}, timed: false, keep: false });
     ((p.d && p.d.day) || []).forEach(function (x) { u.has[x.w] = 1; u.timed = true; });
     if (p.post || p.keep) u.keep = true;
+    (p.spots || []).forEach(function (sp) { if (sp.kind === 'moment' && sp.w >= 0) u.has[sp.w] = 1; }); // a place on this street in a part of the day (last night's place is an evening one) has them out then
     if (p.spots) { p.routeAll = p.route || null; p.routeBy = [0, 1, 2].map(function (w) { var rt = p.spots.filter(function (sp) { return sp.kind === 'moment' && sp.w === w; }); return rt.length ? rt : null; }); }
   });
   function outIn(p, w) { var u = UNIT[p.i]; return w < 0 || !u || u.keep || !u.timed || !!u.has[w]; }

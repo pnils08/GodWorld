@@ -807,11 +807,12 @@ var SUN_DIR = new THREE.Vector3(-0.12, 0.4, -1).normalize();
 scene.fog = new THREE.FogExp2(0x000000, 0.0115);
 // ---------- the light of the day (work list I7 cut 2) ----------
 // A street's light is three inputs: its own hue (hoods.js `sky`), the week's weather, and the part of the day. Evening
-// is the one dusk the page has always had, number for number. Morning and afternoon are behind a switch until the
-// builder picks the look: `LIGHT=1 node build.js`, or the look-test `WV_DEBUG.light`. Off, every part is the dusk.
+// is the one dusk the page has always had, number for number. On by the builder's pick (2026-12-11: "On, as
+// pictured"); `LIGHT=0 node build.js` builds the page with every part the dusk, as it was (look-test: `WV_DEBUG.light`
+// turns it on over such a page).
 // What a part sets: the painted sky, the sky's colours the water reflects, the haze, the sky light and the sun (colour,
 // strength, side), the bloom, how brightly lit windows show (`win`, every material with a lit-window map) and how
-// brightly lamps, headlights, neon and beacons show (`glow`, every additive material). Rooms keep the dusk.
+// brightly lamps, headlights, neon and beacons show (`glow`, every additive material). A room's own lamps stay lit.
 var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? composer.passes[1] : null;
 var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
 function lightFor(part) {
@@ -875,6 +876,13 @@ function lightStep(dt) {
   lightApply(lightMix(LT.from, LT.to, e)); skyNext.opacity = e;
   if (LT.k >= 1) { skyPaint.map = skyNext.map; skyPaint.needsUpdate = true; sky2.visible = false; lightApply(LT.to); }
 }
+// The part of the day a street is in carries to what opens off it (builder 2026-12-11: "Follow the street"): its
+// residential block takes the part the street was in (the morning, opened on its own), and a room is lit by the part
+// its own lines are timed in, else by the street's.
+var dayPart = 0;
+function streetPart() { return world && world.setPart ? Math.max(0, world.part) : dayPart; }
+var ROOM_SKY = [['#6fa3dc', '#bcd6ee', '#f3dcc0', '#ffd7a6'], ['#3f84d6', '#86b6e8', '#c6def4', '#deedf8'], ['#27305c', '#8a5a7a', '#e79a62', '#e79a62']]; // a window's sky by part: top, middle, low, horizon
+var FIELD_SKY = [['#5f97d6', '#a9cdee', '#f3dcc0', '#ffd9a8'], ['#2f77cf', '#6fa8e4', '#bcd9f2', '#e3f0fa'], ['#1b2350', '#7a4f7c', '#e9945c', '#f2c27a']];
 function streetLight(warm, cool, fog) { LT.warm = warm; LT.cool = cool; LT.fog = fog || 0.0115; LT.fresh = true; LT.cur = null; setLight(2, true); }
 var rain = null;
 if (WX === 'rain') {
@@ -1670,12 +1678,15 @@ function go(idx, startAt, who, toBlk) {
   setTimeout(function () {
     if (world) { scene.remove(world.root); dispose(world.root); }
     CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); }); pinned = null; openTag = null;
+    var wasHood = world ? cur : -1;
     cur = (idx + DATA.hoods.length) % DATA.hoods.length;
+    if (cur !== wasHood) dayPart = 0; // another neighborhood opens on its morning
     // which of the neighborhood's two streets: the one asked for, else the one the home or the notice being opened is on
     // (`who` is a person's record, or { home: household id }, or { note: index }. A person's record carries a `home` of its own, an object: only a string is a household to open.)
     var homeId = who && typeof who.home === 'string' ? who.home : null;
     var wantBlk = toBlk != null ? !!toBlk : !!(homeId && HOMES[homeId] && HOMES[homeId].blk) || !!(who && who.note != null && noteBlk(cur, who.note));
     blk = wantBlk && !!DATA.hoods[cur].block; world = build(cur, blk); facts();
+    if (blk) setLight(dayPart, true); // the block has no day of its own: it is lit as its street was
     if (DBG && DBG.t0) world.t = DBG.t0;
     if (SOUND && SOUND.enter) SOUND.enter({ name: world.H.name, style: world.ST, water: world.H.lay.water, weather: WX, people: world.H.people.length, places: world.H.lay.places.map(function (p) { return { type: p.type, s: p.s, z: p.z }; }) });
     if (startAt) world.z = 10 - (10 - world.gz) * startAt;
@@ -1694,7 +1705,7 @@ function go(idx, startAt, who, toBlk) {
 // Who is out in a part, and where they walk, is life-people.js (k.setPart) reading each person's own timed lines.
 // The light follows the part (setLight) when the light switch is on; off, the street is still its one dusk.
 var dayHold = DBG && DBG.part != null ? DBG.part : null; // (look-test: WV_DEBUG.part holds the street at a part from the start)
-function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); setLight(w, LT.fresh); LT.fresh = false; paintDay(); }
+function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; dayPart = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); setLight(w, LT.fresh); LT.fresh = false; paintDay(); }
 function paintDay() {
   var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';
   DAY_WORD.forEach(function (word, w) {
@@ -2120,7 +2131,7 @@ function leaveInside() {
   if (!inside) return;
   scene.remove(inside.root); dispose(inside.root); inside.tags.forEach(function (t) { t.el.remove(); });
   inside = null; document.body.classList.remove('inside'); document.body.classList.remove('inlist');
-  camera.clearViewOffset(); resize(); if (world) { world.root.visible = true; if (LIGHT_ON) setLight(world.part < 0 ? 2 : world.part, true); }
+  camera.clearViewOffset(); resize(); if (world) { world.root.visible = true; if (LIGHT_ON) setLight(streetPart(), true); }
 }
 // A club's entry; its ground's entry points at it (build.js CLUB_GROUND) and carries whose room it is.
 function clubOf(id) { var c = (DATA.club || {})[id]; if (c && c.same) { var h = DATA.club[c.same]; if (!h) return null; var o = {}; for (var k in h) o[k] = h[k]; o.of = c.of; return o; } return c; }
@@ -2142,6 +2153,7 @@ function goProg(a, it, part) { // a community program
 function enterPlace(b, part) {
   var W = world; if (!W || !b) return;
   var w = part != null ? part : insidePart(b); if (w == null) w = -1; // no line names the place: the room is there, empty (builder 2026-11-28: every place can be gone into)
+  var RP = LIGHT_ON ? (w >= 0 ? w : streetPart()) : 2; // the part of the day the room is lit by and its windows show
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
   var who = insideWho(b, w), COUNTER = b.kind === 'biz';
   var hue = sectorHue(b.s), rr = rng(hash(b.id + '|inside')), root = new THREE.Group(), ticks = [], Y = IN_Y, HWID = 5.2;
@@ -2295,8 +2307,8 @@ function enterPlace(b, part) {
   col.setHSL(hue / 360, 0.3, 0.2); var wallM = lam(col.clone()); col.setHSL(hue / 360, 0.24, 0.3); var wallL = lam(col.clone());
   if (!FIELD) { slab(0.2, 3.4, LEN + 1, HWID, 1.85, zc, wallM); slab(0.2, 3.4, LEN + 1, -HWID, 1.85, zc, wallL);
   slab(HWID * 2, 3.4, 0.2, 0, 1.85, -LEN, wallL); var frontW = slab(HWID * 2, 3.4, 0.2, 0, 1.85, 1.0, wallM); }
-  // the street side: windows with the dusk in them
-  var duskTex = canvasTex(64, 128, function (g, cw, ch) { var gr = g.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#27305c'); gr.addColorStop(0.6, '#8a5a7a'); gr.addColorStop(1, '#e79a62'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch); g.fillStyle = 'rgba(10,10,20,.85)'; g.fillRect(0, ch * 0.5 - 2, cw, 4); g.fillRect(cw / 2 - 2, 0, 4, ch); });
+  // the street side: windows with the sky of the room's part of the day in them (ROOM_SKY)
+  var duskTex = canvasTex(64, 128, function (g, cw, ch) { var gr = g.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, ROOM_SKY[RP][0]); gr.addColorStop(0.6, ROOM_SKY[RP][1]); gr.addColorStop(1, ROOM_SKY[RP][2]); g.fillStyle = gr; g.fillRect(0, 0, cw, ch); g.fillStyle = 'rgba(10,10,20,.85)'; g.fillRect(0, ch * 0.5 - 2, cw, 4); g.fillRect(cw / 2 - 2, 0, 4, ch); });
   var duskM = new THREE.MeshBasicMaterial({ map: duskTex }); duskM.userData.own = true;
   for (var wz = -1.6; !FIELD && wz > -LEN + 1.2; wz -= 2.6) { var win = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), duskM); win.rotation.y = Math.PI / 2; win.position.set(-HWID + 0.11, Y + 1.95, wz); root.add(win); }
   // the counter, and the shelves behind it
@@ -2363,8 +2375,8 @@ function enterPlace(b, part) {
     F.picture('W', -HWID + 0.12, 1.2, -2.9, 0.5, 0.65, hue + 90); F.picture('W', -HWID + 0.12, 1.2, -5.5, 0.5, 0.65, hue + 200);
     F.bx(1.2, 0.5, 0.4, -4.85, 0.25, -1.3, 0x3a2c22, PI / 2); F.cy(0.1, 0.24, -4.85, 0.62, -1.3, 0x7a9aa8); // a low cabinet by the door, a vase on it
   } else if (FIELD) {
-    // a field at dusk: sky all round, a fence, lines and cones
-    var skyM = new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, function (g2, cw, ch) { var gr = g2.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#1b2350'); gr.addColorStop(0.55, '#7a4f7c'); gr.addColorStop(0.82, '#e9945c'); gr.addColorStop(1, '#f2c27a'); g2.fillStyle = gr; g2.fillRect(0, 0, cw, ch); }), side: THREE.DoubleSide, fog: false }); skyM.userData.own = true;
+    // a field under the sky of its part of the day (FIELD_SKY): sky all round, a fence, lines and cones
+    var skyM = new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, function (g2, cw, ch) { var gr = g2.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, FIELD_SKY[RP][0]); gr.addColorStop(0.55, FIELD_SKY[RP][1]); gr.addColorStop(0.82, FIELD_SKY[RP][2]); gr.addColorStop(1, FIELD_SKY[RP][3]); g2.fillStyle = gr; g2.fillRect(0, 0, cw, ch); }), side: THREE.DoubleSide, fog: false }); skyM.userData.own = true;
     [[0, -45, 0], [45, 0, -Math.PI / 2], [-45, 0, Math.PI / 2], [0, 45, Math.PI]].forEach(function (q) { var sk = new THREE.Mesh(new THREE.PlaneGeometry(92, 40), skyM); sk.position.set(q[0], Y + 19, q[1]); sk.rotation.y = q[2]; root.add(sk); });
     var lineM = lam(0xe8eee0, true), fenceM = lam(0x3a3f47), coneM = lam(0xff7a2a, true);
     function flat(wd, dp, x, z) { var m = new THREE.Mesh(new THREE.PlaneGeometry(wd, dp), lineM); m.rotation.x = -Math.PI / 2; m.position.set(x, Y + 0.162, z); root.add(m); }
@@ -2500,7 +2512,7 @@ function enterPlace(b, part) {
     return t;
   });
   if (world) world.root.visible = false;
-  if (LIGHT_ON) setLight(2, true); // a room is lit as it was drawn: at dusk
+  setLight(RP, true); // the room's light: the part its lines are timed in, else the street's
   inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });

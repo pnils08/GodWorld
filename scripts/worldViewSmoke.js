@@ -68,9 +68,9 @@ const { chromium } = require('playwright');
   if (out.day0[0] !== 'Morning/Afternoon/Evening' || out.day0[1] !== 0) bad.push('a street did not open on its morning with the three parts under its facts');
   if (out.dayHeld[1] !== 2 || !/held/.test(out.dayHeld[2])) bad.push('a tap on Evening did not hold the street at evening');
   if (/held/.test(out.dayRuns[2])) bad.push('a second tap did not let the day run');
-  // the light of the day (I7 cut 2): behind a build switch; on, the morning is daylight; on or off, a street held at evening is the dusk
+  // the light of the day (I7 cut 2): the morning is daylight unless the page was built LIGHT=0; either way a street held at evening is the dusk
   if (out.dayHeld[3]) bad.push('a street held at evening is in daylight');
-  console.log('the light of the day: ' + (out.day0[3] ? 'on (this page was built with LIGHT=1)' : 'off (one dusk)'));
+  console.log('the light of the day: ' + (out.day0[3] ? 'on' : 'off (this page was built with LIGHT=0: one dusk)'));
   const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]); if (!(outOf(out.day0[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(out.day0[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
   if (!/Elected.*Mayor.*Council.*District 1.*Appointed \(\d+\)/i.test(hallAll)) bad.push('city hall did not list its seats, elected first');
   if (!T.hall || !T.hall.worked) skipped.push('no seat worked an initiative this week'); else if (!/Worked this week.*(District \d|Mayor)/i.test(hallAll)) bad.push('city hall did not show the week\'s council work');

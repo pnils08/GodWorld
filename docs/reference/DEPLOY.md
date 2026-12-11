@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-11, engine-sheet, engine.381 A — in use):** engine-sheet holds SANDBOX 1004 for the A-alone bench (branch e381-a, one file): base (PROD stage 120) and candidate, one planted C120 fire each from a fresh live sync, then base restored and resynced. Scripts `output/engine-sheet/2026-12-11-e381-a/`.
+
 **Bench (2026-12-11 15:58, research-build, engine.402):** SANDBOX 1004 code **@360 = PROD stage 120 + engine.402** (2 files at `53c0372bf`, manifest `output/research-build/2026-12-11-e402-bench/bench-pushed-cand.sha256`; @359 = stage 120), data synced to live C119, guard 0, fire records cleared. Arms a/b/c/d PASS, 0 new Engine_Errors (`RESULTS.md` there). Free for the next user; the next push bases on PROD.
 
 **Bench (2026-12-11 15:16, engine-sheet, engine.381 A + B):** SANDBOX 1004 code **@358 = PROD stage 120** (restored, pull-back = `output/engine-sheet/2026-12-11-e381-two/bench-pushed-base.sha256`), data synced to live C119, guard 0, fire record C120 cleared. Arms a3/b3 (neutral) and a4/b4 (six flagged rows' Income planted past the bar, bench only) PASS, 0 new Engine_Errors from the candidate (`RESULTS-compare-final.txt`, `RESULTS-compare-plant.txt`). Free for the next user.

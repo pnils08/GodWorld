@@ -102,7 +102,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Task 1 LIVE @250, card swap live; stance lines not approved; 2 built (lands after Cut 7); 4 bench | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.375 | A business's week is kept: why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Claimed 12-11; plan next | in-progress | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
+| engine.375 | A business's week is kept: why it grew or shrank, on its own row. Plan written 12-11; two calls for Mike first | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.381 | Moves without drama: A approved 12-11 (a leaver who earns up logs moving up), A-alone bench running, then PROD; B–E held, shown one at a time | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 
 ## 4. Queue — ruled, not started (ready)

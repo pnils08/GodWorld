@@ -42,6 +42,23 @@ pointers:
 
 **Builder's words (2026-12-11),** asked whether to take the booming-hood hook (engine.383) into this job: "Yes fix it , it’s either booming or decaying , unless their is disoolacemt happening it shouldn’t be used as a generic". engine.383's hook half is folded here; its initiative-ease half stays on engine.383.
 
+## The plan (2026-12-11, S846) — replaces §The proposal and §Order of work below
+
+Only items with a recorded ruling are in it. Each is built alone, sandbox-proven alone, shown as before / after, and goes live on his word. Nothing else is touched.
+
+| # | What changes | Ruling it rests on | Changes who moves or where? | State |
+|---|---|---|---|---|
+| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; bench running (`output/engine-sheet/2026-12-11-e381-two/`) |
+| B | The `HOUSING_PRESSURE_HIGH` line ("rents climbing, households stretching to stay") is never written, for any hood; `NEIGHBORHOOD_BOOM` still fires. Rent is the rent rule's share of MedianIncome; the pressure number never touches it | 12-08 ruling 7 (research §Note, engine work list); 12-11 yes to fixing the boom hook in this job; 12-11 (twice): no data says rents climb | No | built with A, branch `e381-two` `1a2d659f8` (first cut `698cdff87` was growing hoods only — the bench running is on that cut; this exact commit re-benched after it) |
+| C | The move line stays in the citizen's wake memory like any milestone (`Relocation-*` joins the salient set), so it is still there weeks later | 12-08: the logged move line is the memory chain (plan head) | No | cut alone on branch `e381-memory` `01b5012ce` (Node only, `engine381MoveMemory` 7/7); not merged |
+| D | The `MASS_EXODUS` ("N residents in X planning to leave") and `FORCED_MIGRATION` lines are never written. Both count the MigrationIntent flag — nobody moved. The flag and the score stay as they are | No ruling names these two lines. Shown 12-11 with the C119 count (7 of 51 deck lines had no event: 5 pressure, 2 these). Held for his word like the rest | No | cut alone on branch `e381-flagline` `fc42b51f4`; migrationRelocation 91/91; no bench yet |
+
+**Not in the plan — no ruling on record, so not built:** the hood number's part in a resident's leaving score; the crisis-arc channel; the cost-move wording (drafted words not taken 12-11); any word sweep (turned down 12-11); the instant money-move rule (turned down 12-11); the two parked commits on `e381-engine`.
+
+**Stays as ruled:** the pressure number is built off the hood (12-08 ruling 7); relief on it comes from an initiative in motion — that is engine.383, its own row.
+
+**Seen, not this job:** Players' life lines exist (C119: 250 lines across 61 GAME-clock rows) and the C118 paper's two A's pieces were roster analysis — no row.
+
 ## Where the displacement story comes from (read 2026-12-11, after his words)
 
 - **The movers' own lines mostly say moving up** (46 of 73 since C112). The displacement story reaches the paper from the hood, not the move.

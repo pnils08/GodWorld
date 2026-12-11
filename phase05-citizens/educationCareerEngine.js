@@ -725,7 +725,7 @@ function privateSchoolHouseholds_(ss, ctx) {
 // ═════════════════════════════════════════════════════════════════════
 // engine.396 Task 4 — NOT FINISHING K–8 (builder 2026-12-10, Q2: "Hard family times" — a small chance when
 // the household hits money trouble, a death, or a mid-year move; odds on World_Config).
-//   the roll tab  School_Roll (engine-kept; written by Phase-10 intents, ensure + replace): one row per child aged 5–13 — POPID, Neighborhood,
+//   the roll tab  School_Roll (made once by setup; engine-kept after, written whole by a Phase-10 replace intent): one row per child aged 5–13 — POPID, Neighborhood,
 //                 HouseholdSeen (JSON {member POPID: DebtLevel} of the live household the child was in),
 //                 SeenCycle, MissedK8Cycle. A row with MissedK8Cycle is the sticky mark and is kept for good;
 //                 the child's cell is derived from the mark every Cycle (the mark is the truth, never the cell).
@@ -735,7 +735,7 @@ function privateSchoolHouseholds_(ss, ctx) {
 //                 of DebtLevel, the borrow rule of cityChargeNetWorth_ included). Read by the child, off the
 //                 reading, so a household that broke up this Cycle is still read.
 //   the roll      one draw at schoolMissedK8Chance per child on a hard week. No hard week, or the chance
-//                 at 0 = no draw (the rng stream is today's). Chance 0 and no tab = nothing read or written.
+//                 at 0 = no draw (the rng stream is today's). Chance 0 = nothing read (but the marks) or written. Chance on with no tab = nobody read or rolled, an Engine_Errors line.
 // ═════════════════════════════════════════════════════════════════════
 var SCHOOL_ROLL_TAB_ = 'School_Roll';
 var SCHOOL_ROLL_HEADER_ = ['POPID', 'Neighborhood', 'HouseholdSeen', 'SeenCycle', 'MissedK8Cycle'];
@@ -780,6 +780,11 @@ function missedK8Pass_(ss, ctx, cycle, rng, chance) {
   var out = { marks: {}, hardWeeks: 0, missed: 0 };
   for (var mp in roll.byPop) if (roll.byPop.hasOwnProperty(mp) && roll.byPop[mp].missed > 0) out.marks[mp] = true;
   if (!(chance > 0)) return out;
+  if (!roll.sheet) { // the chance is on with nowhere to keep a reading: nobody is read or rolled, and it is said by name
+    var noTab = new Error('engine.396: schoolMissedK8Chance is ' + chance + ' but the School_Roll tab is not on the sheet — no child was read or rolled this Cycle; the tab is made by setup, never by the Cycle');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-MissedK8', noTab); else Logger.log(noTab.message);
+    return out;
+  }
   if (typeof rng !== 'function') throw new Error('engine.396: the missed-K–8 roll needs the Cycle rng');
   var header = ctx.ledger.headers, rows = ctx.ledger.rows;
   var idx = function(n) { return header.indexOf(n); };
@@ -840,12 +845,11 @@ function missedK8Pass_(ss, ctx, cycle, rng, chance) {
     }
     keep.push([pop, hood, JSON.stringify(seen), Number(cycle), '']);
   }
-  // The roll is saved by the Phase-10 executor, never by this phase: the Cycle does not create a tab mid-run
-  // (engine.119 — a mid-Cycle insertSheet on the bench timed out every later save, 2026-12-11). An ensure intent
-  // makes the tab on first use; the replace intent writes header + rows whole (rows that left are gone with it).
+  // The roll is saved by a Phase-10 replace intent (header + rows, whole), never by this phase, and the Cycle never
+  // creates the tab: on the bench (2026-12-11, three fires) a tab made inside the Cycle — by this phase or by a
+  // Phase-10 ensure intent — came up empty and every later save timed out; the Cycle did not land. School_Roll is
+  // made once by setup, before the chance is turned on (the no-tab stop is at the top of this pass).
   // Nothing this Cycle reads the tab back: this Cycle's marks are `out.marks`.
-  if (!roll.sheet && !keep.length) return out;
-  if (!roll.sheet) queueEnsureTabIntent_(ctx, SCHOOL_ROLL_TAB_, SCHOOL_ROLL_HEADER_, 'engine.396 school roll (lazy tab, Phase-10 ensure)', 'education', 25);
   queueReplaceIntent_(ctx, SCHOOL_ROLL_TAB_, [SCHOOL_ROLL_HEADER_.slice()].concat(keep), 'engine.396 school roll: marks and this Cycle readings', 'education');
   return out;
 }

@@ -291,7 +291,7 @@ var ENGINE396_CONFIG_SEEDS = [
   ['privateSchoolYearlyCost', 0, 'engine.396 the yearly private-school bill per child aged 5-17 at a city-median-rent hood (a family pays this x its hood rent ratio, a quarter at a time, out of the adults\' NetWorth). A household is private when its adults\' NetWorth is strictly over its hood\'s median household NetWorth. 0 = no family is billed and no child reads as private', 0, 1000000, false],
   // Task 4 — not finishing K–8 (builder 2026-12-10: "Hard family times"; the score "1" is his word).
   ['schoolMissedK8Quality', 1, 'engine.396 the SchoolQuality a child carries to 18 once marked as not finishing K-8 (School_Roll MissedK8Cycle)', 1, 10, false],
-  ['schoolMissedK8Chance', 0, 'engine.396 the odds a child aged 5-13 does not finish K-8 on a hard family Cycle (a household member\'s DebtLevel rose, a member died, or the child changed hood since last Cycle): one draw per child per such Cycle. 0 = no draw, no School_Roll tab', 0, 1, false]
+  ['schoolMissedK8Chance', 0, 'engine.396 the odds a child aged 5-13 does not finish K-8 on a hard family Cycle (a household member\'s DebtLevel rose, a member died, or the child changed hood since last Cycle): one draw per child per such Cycle. 0 = no draw. Needs the School_Roll tab on the sheet first (made by setup; without it nobody is rolled and Engine_Errors says so)', 0, 1, false]
 ];
 
 function ensureEngine396Config_(ss) {

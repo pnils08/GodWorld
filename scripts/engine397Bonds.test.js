@@ -10,6 +10,13 @@
  *   N1  the wake nudge: anger (-) heats a rivalry / tension / sports rival, calm (+) cools it; a friendship
  *       moves with the sign; an ended row is missed; a dormant one moves; lastUpdate is never stamped
  *
+ *   F1  feud endings (builder 12-10: "Yes, by the pair's dials" · "1 in 4" · truce "in their hands" · lines
+ *       approved): at bondFeudEndChance 0 no draw and the confrontation is the old one; a truce / cut-off / allies
+ *       by the two draws, each with its line on both lives, a FEUD_ENDED hook, no "did not settle" line; warm
+ *       pairs end more often; a truce tension takes no weekly growth, a plain one does
+ *   S1  a severed row: the loader sets it aside, the key set holds the pair, the saver writes it back
+ *   A1  the ally lift: off at scale 0, the coded multipliers at 1, scaled between; a blank key throws; both
+ *       entry points run it before Phase5-Relationships; runBondEngine_ no longer runs it after
  *   W1  the wake's bond line (builder 12-10 "Approve as written"): each of the eleven types by its own phrase;
  *       a romance is "your spouse" by SpouseId or by the bond's Married stamp, else "someone you're seeing";
  *       the three shown and their order are as before
@@ -36,8 +43,9 @@ const load = (rel, names, extra, pre) => new Function(CAL_SRC + '\n' + (pre || [
 global.__BOND_CFG = {};
 const SEEDS = new Function(R('../phase01-config/engine94SheetContract.js') + '\nreturn ENGINE356_CONFIG_SEEDS;')();
 SEEDS.forEach(s => { global.__BOND_CFG[s[0]] = s[1]; });
-const B = load('../phase05-citizens/bondEngine.js', ['BOND_TYPES', 'updateExistingBonds_', 'processRomanceAndMarriage_', 'bondDial_', 'loadBondDials_', 'getBondKey_'],
-  'loadBondDials_({ config: global.__BOND_CFG }); bondWarmthFactor_ = function () { return 1; }; bondFamilyFactor_ = function () { return 1; }; bondDialPos_ = function () { return 0; }; marryCitizens_ = function () { global.__WED = (global.__WED || 0) + 1; };',
+const B = load('../phase05-citizens/bondEngine.js', ['BOND_TYPES', 'updateExistingBonds_', 'processRomanceAndMarriage_', 'bondDial_', 'loadBondDials_', 'getBondKey_',
+  'checkConfrontationTriggers_', 'applyAllianceBenefits_', 'bondUnderTruce_', 'loadRelationshipBonds_', 'saveRelationshipBonds_', 'buildBondKeySet_'],
+  'loadBondDials_({ config: global.__BOND_CFG }); bondWarmthFactor_ = function () { return 1; }; bondFamilyFactor_ = function () { return 1; }; bondDialPos_ = function (ctx, p, d) { return (global.__POS && global.__POS[d]) || 0; }; requireTab_ = function (ss, n) { return ss.getSheetByName(n); }; initializePersistContext_ = function () {}; queueReplaceIntent_ = function (ctx, tab, rows) { global.__REPLACE = { tab: tab, rows: rows }; }; marryCitizens_ = function () { global.__WED = (global.__WED || 0) + 1; };',
   ['../utilities/safeRand.js', '../phase05-citizens/bondPersistence.js', '../phase04-events/generationalEventsEngine.js']);
 const setDials = over => B.loadBondDials_({ config: Object.assign({}, global.__BOND_CFG, over || {}) });
 
@@ -128,6 +136,92 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   C.nudgeBondIntensity_([capB], tot, 'POP-00001', 'POP-00002', -0.25, 120); C.nudgeBondIntensity_([capB], tot, 'POP-00002', 'POP-00001', -0.25, 120);
   const third = C.nudgeBondIntensity_([capB], tot, 'POP-00001', 'POP-00002', -0.25, 120);
   assert('N1 the per-Cycle cap still holds on a feud (' + C.BOND_NUDGE_CYCLE_CAP + ')', Math.abs(capB.intensity - 6) <= C.BOND_NUDGE_CYCLE_CAP + 1e-9 && (C.BOND_NUDGE_CYCLE_CAP > 0.5 || third === 'capped'), capB.intensity + ' ' + third);
+}
+
+// ── F1 feud endings ────────────────────────────────────────────────────────────
+{
+  const lifeOf = (ctx, r) => String(ctx.ledger.rows[r][LH.indexOf('LifeHistory')] || '');
+  const feud = (rngArr, over, type) => { setDials(over); let n = 0; const q = (rngArr || []).slice();
+    const bond = bondRow('F', 'POP-01', 'POP-02', type || 'rivalry', 9);
+    const ctx = mkCtx([bond], ['POP-01', 'POP-02'], () => { n++; return q.length ? q.shift() : 0.99; });
+    const out = B.checkConfrontationTriggers_(ctx); return { bond, ctx, out, draws: n }; };
+  global.__POS = {};
+  const off = feud([0], { bondFeudEndChance: 0 });
+  assert('F1 at chance 0: no draw, the confrontation as before (9 -> 7, "did not settle" on both)', off.draws === 0 && off.bond.intensity === 7 && off.bond.bondType === 'rivalry' &&
+    off.out.length === 1 && off.out[0].outcome === 'continued' && /did not settle/.test(lifeOf(off.ctx, 0)) && /did not settle/.test(lifeOf(off.ctx, 1)), off.draws + ' ' + off.bond.intensity);
+  const on = feud([0.9]);
+  assert('F1 a miss on the 1-in-4 roll: one draw, the feud carries on', on.draws === 1 && on.bond.intensity === 7 && on.bond.bondType === 'rivalry' && on.out[0].outcome === 'continued');
+  const tr = feud([0.2, 0.1]);
+  assert('F1 truce: a tension at 3 with the truce note', tr.bond.bondType === 'tension' && tr.bond.intensity === 3 && B.bondUnderTruce_(tr.bond) && /\[Confrontation C120\]/.test(tr.bond.notes) && tr.out[0].outcome === 'truce', JSON.stringify(tr.bond));
+  assert('F1 truce: the approved line on both lives, no "did not settle"', lifeOf(tr.ctx, 0).includes('[Bond] called a truce with F1 L1 — not friends, but done fighting') &&
+    lifeOf(tr.ctx, 1).includes('[Bond] called a truce with F0 L0 — not friends, but done fighting') && !/did not settle/.test(lifeOf(tr.ctx, 0) + lifeOf(tr.ctx, 1)), lifeOf(tr.ctx, 0));
+  const hk = (tr.ctx.summary.storyHooks || [])[0];
+  assert('F1 truce: one FEUD_ENDED hook naming both, counted', !!hk && hk.hookType === 'FEUD_ENDED' && /F0 L0 and F1 L1/.test(hk.text) && tr.ctx.summary.feudsEnded.truce === 1, JSON.stringify(hk));
+  const sv = feud([0.2, 0.6]);
+  assert('F1 cut off: status severed at 0, the line on both', sv.bond.status === 'severed' && sv.bond.intensity === 0 && lifeOf(sv.ctx, 0).includes('cut ties with F1 L1 for good') && lifeOf(sv.ctx, 1).includes('cut ties with F0 L0 for good'), JSON.stringify(sv.bond));
+  const al = feud([0.2, 0.95]);
+  assert('F1 allies: an alliance at 6, the line on both', al.bond.bondType === 'alliance' && al.bond.intensity === 6 && al.bond.status === 'active' && lifeOf(al.ctx, 0).includes('ended up on the same side as F1 L1, after everything'), JSON.stringify(al.bond));
+  assert('F1 a sports rival ends the same way', feud([0.2, 0.1], null, 'sports_rival').bond.bondType === 'tension');
+  global.__POS = { warmth: 2, composure: 2 };
+  const warm = feud([0.36, 0.1]);
+  global.__POS = { warmth: -2, composure: -2 };
+  const cold = feud([0.13, 0.1]), cold2 = feud([0.12, 0.5]);
+  global.__POS = {};
+  assert('F1 the dials weigh it: a warm, composed pair ends at 0.36 (x1.5), a cold one not at 0.13 (x0.5)', warm.out[0].outcome === 'truce' && cold.out[0].outcome === 'continued');
+  assert('F1 a cold pair that does end leans to the cut-off', cold2.out[0].outcome === 'severed', cold2.out[0].outcome);
+  setDials({ bondFeudTruceShare: 0, bondFeudSeverShare: 0, bondFeudAllyShare: 0 });
+  assert('F1 all three shares at 0: the feud carries on', (() => { const b = bondRow('F', 'POP-01', 'POP-02', 'rivalry', 9); const c = mkCtx([b], [], () => 0.01); return B.checkConfrontationTriggers_(c)[0].outcome === 'continued' && b.intensity === 7; })());
+  setDials();
+  const truced = bondRow('T1', 'POP-01', 'POP-02', 'tension', 3); truced.notes = '[Confrontation C119] [Uneasy truce C119]';
+  const plain = bondRow('T2', 'POP-03', 'POP-04', 'tension', 3);
+  B.updateExistingBonds_(mkCtx([truced, plain], ['POP-01', 'POP-02', 'POP-03', 'POP-04']));
+  assert('F1 a truce takes no weekly growth in a shared week; a plain tension gains bondWeeklyRival', truced.intensity === 3 && plain.intensity === 3 + B.bondDial_('bondWeeklyRival'), truced.intensity + ' / ' + plain.intensity);
+  const back = bondRow('T3', 'POP-01', 'POP-02', 'tension', 6); back.notes = '[Uneasy truce C110]';
+  B.updateExistingBonds_(mkCtx([back], ['POP-01', 'POP-02']));
+  assert('F1 a truce heated back to 6 is a rivalry again', back.bondType === 'rivalry');
+}
+
+// ── S1 a severed row stays on the record ───────────────────────────────────────
+{
+  const H = ['BondId', 'CitizenA', 'CitizenB', 'BondType', 'Intensity', 'Status', 'Origin', 'DomainTag', 'Neighborhood', 'CycleCreated', 'LastUpdate', 'Notes', 'Holiday', 'HolidayPriority', 'FirstFriday', 'CreationDay', 'SportsSeason'];
+  const row = (id, a, b, type, i, st) => [id, a, b, type, i, st, 'x', '', 'Downtown', 100, 119, '', 'none', 'none', false, false, 'off-season'];
+  const data = [H, row('B1', 'POP-00001', 'POP-00002', 'friendship', 6, 'active'), row('B2', 'POP-00003', 'POP-00004', 'rivalry', 0, 'severed'), row('B3', 'POP-00005', 'POP-00006', 'romantic', 2, 'resolved')];
+  const sheet = { getDataRange: () => ({ getValues: () => data }), getLastColumn: () => H.length, getLastRow: () => data.length, getRange: () => ({ getValues: () => [H.slice(0, 5)] }) };
+  const ctx = { ss: { getSheetByName: () => sheet }, summary: { cycleId: 120 }, config: { cycleCount: 120 }, persist: {} };
+  B.loadRelationshipBonds_(ctx);
+  const S = ctx.summary;
+  assert('S1 the loader: the live row in the working set, the severed row aside, the resolved row skipped (as before)',
+    S.relationshipBonds.length === 1 && S.relationshipBonds[0].bondId === 'B1' && S.relationshipBondsSevered.length === 1 && S.relationshipBondsSevered[0].bondId === 'B2' && S.relationshipBondsLoaded === true);
+  const keys = B.buildBondKeySet_(S.relationshipBonds.concat(S.relationshipBondsSevered));
+  assert('S1 the key set holds the severed pair', keys[B.getBondKey_('POP-00003', 'POP-00004')] === true && !keys[B.getBondKey_('POP-00005', 'POP-00006')]);
+  global.__REPLACE = null; B.saveRelationshipBonds_(ctx);
+  const out = global.__REPLACE && global.__REPLACE.rows;
+  assert('S1 the saver writes header + live + severed, the severed row whole', !!out && out.length === 3 && out[1][0] === 'B1' && out[2][0] === 'B2' && out[2][5] === 'severed' && out[2][1] === 'POP-00003', JSON.stringify(out && out.slice(1)));
+  const src = R('../phase05-citizens/bondEngine.js');
+  assert('S1 runBondEngine_ builds its key set from both', /_bondKeySet = buildBondKeySet_\(ctx\.summary\.relationshipBonds\.concat\(ctx\.summary\.relationshipBondsSevered \|\| \[\]\)\)/.test(src));
+}
+
+// ── A1 the ally lift ───────────────────────────────────────────────────────────
+{
+  const mk = scale => ({ summary: { relationshipBonds: [bondRow('A1', 'POP-01', 'POP-02', 'mentorship', 5), bondRow('A2', 'POP-01', 'POP-03', 'alliance', 5),
+    bondRow('A3', 'POP-04', 'POP-05', 'friendship', 9), Object.assign(bondRow('A4', 'POP-06', 'POP-07', 'neighbor', 5), { status: 'dormant' })] }, config: scale === undefined ? {} : { bondAllyBoostScale: scale } });
+  const c0 = mk(0); B.applyAllianceBenefits_(c0);
+  assert('A1 scale 0: nobody is lifted (as every Cycle before)', Object.keys(c0.summary.allianceBenefits).length === 0);
+  const c1 = mk(1); B.applyAllianceBenefits_(c1); const ab = c1.summary.allianceBenefits;
+  assert('A1 scale 1: mentor x1.3 and ally x1.2 multiply (1.56); the other side of each tie gets its own', ab['POP-01'].boost === 1.56 && ab['POP-02'].boost === 1.3 && ab['POP-03'].boost === 1.2, JSON.stringify(ab));
+  assert('A1 a friendship and a dormant tie lift nobody', !ab['POP-04'] && !ab['POP-06']);
+  const ch = mk(0.5); B.applyAllianceBenefits_(ch);
+  assert('A1 scale 0.5 halves each lift (1.15 x 1.1 = 1.265, to two places)', Math.abs(ch.summary.allianceBenefits['POP-01'].boost - 1.265) <= 0.0051, String(ch.summary.allianceBenefits['POP-01'].boost));
+  let threw = ''; try { B.applyAllianceBenefits_(mk(undefined)); } catch (e) { threw = String(e.message); }
+  assert('A1 a missing bondAllyBoostScale throws by name', /bondAllyBoostScale/.test(threw), threw);
+  const g = R('../phase01-config/godWorldEngine2.js');
+  const order = g.split("'Phase5-AllianceBenefits'").length - 1;
+  const before = g.split("safePhaseCall_(ctx, 'Phase5-Relationships'").slice(0, -1).every(chunk => /Phase5-AllianceBenefits[^\n]*\n\s*\n\s*$/.test(chunk));
+  assert('A1 both entry points run it, each right before Phase5-Relationships', order === 2 && before, String(order));
+  const eng = R('../phase05-citizens/bondEngine.js'); const run = eng.slice(eng.indexOf('function runBondEngine_('), eng.indexOf('function ensureBondEngineData_('));
+  assert('A1 runBondEngine_ no longer computes it after its readers', !/\n\s*applyAllianceBenefits_\(ctx\);/.test(run));
+  const seedOf = k => SEEDS.filter(x => x[0] === k)[0];
+  assert('A1 / F1 the seeds: end 0.25, truce 0.55, cut-off 0.35, allies 0.1, lift 1', seedOf('bondFeudEndChance')[1] === 0.25 && seedOf('bondFeudTruceShare')[1] === 0.55 && seedOf('bondFeudSeverShare')[1] === 0.35 && seedOf('bondFeudAllyShare')[1] === 0.1 && seedOf('bondAllyBoostScale')[1] === 1);
 }
 
 // ── W1 the wake's bond line ────────────────────────────────────────────────────

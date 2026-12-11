@@ -138,6 +138,10 @@ function loadRelationshipBonds_(ctx) {
 
   // Initialize the bonds array
   S.relationshipBonds = [];
+  // engine.397 (builder 2026-12-10: a feud can end with the two cutting each other off "for good"): severed
+  // rows ride beside the working set — no engine loop ticks them, the saver writes them back, and the bond
+  // key set holds the pair so the two never meet again as strangers. Before, the replace dropped the row.
+  S.relationshipBondsSevered = [];
   // engine.94 B.3 v3 F5: false until this load certifies; the saver queues no
   // master replace and the demotion grudge makes no bond while it is false.
   S.relationshipBondsLoaded = false;
@@ -187,8 +191,8 @@ function loadRelationshipBonds_(ctx) {
     var row = data[i];
     var status = col['Status'] !== undefined ? row[col['Status']] : 'active';
 
-    // Skip resolved/severed bonds
-    if (status === 'resolved' || status === 'severed') continue;
+    // Skip resolved bonds (a severed row is kept aside, below)
+    if (status === 'resolved') continue;
 
     var bond = {
       bondId: col['BondId'] !== undefined ? row[col['BondId']] : 'bond_' + i,
@@ -211,6 +215,7 @@ function loadRelationshipBonds_(ctx) {
       sportsSeason: col['SportsSeason'] !== undefined ? row[col['SportsSeason']] : 'off-season'
     };
 
+    if (status === 'severed') { S.relationshipBondsSevered.push(bond); continue; }
     S.relationshipBonds.push(bond);
   }
 
@@ -305,8 +310,11 @@ function saveRelationshipBonds_(ctx) {
   // Build all rows (starting with header)
   var allRows = [BOND_SHEET_HEADERS];
 
-  for (var i = 0; i < bonds.length; i++) {
-    var bond = bonds[i];
+  // engine.397: the severed rows the loader set aside go back on the tab after the working set
+  var keptSevered = S.relationshipBondsSevered || [];
+  var writeSet = keptSevered.length ? bonds.concat(keptSevered) : bonds;
+  for (var i = 0; i < writeSet.length; i++) {
+    var bond = writeSet[i];
     allRows.push([
       bond.bondId || '',
       normalizeBondCitizenId_(ctx, bond.citizenA), // S312 — POPID-canonical at the write boundary
@@ -334,7 +342,7 @@ function saveRelationshipBonds_(ctx) {
     ctx,
     'Relationship_Bonds',
     allRows,
-    'Save ' + bonds.length + ' relationship bonds (master state)',
+    'Save ' + writeSet.length + ' relationship bonds (master state)',
     'citizens',
     50  // Replace ops run first
   );

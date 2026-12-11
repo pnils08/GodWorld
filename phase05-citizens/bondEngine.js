@@ -272,7 +272,7 @@ var BOND_DIAL_KEYS_ = ['bondWeeklyRival', 'bondWeeklySportsRival', 'bondWeeklyAl
   'bondWeeklyFriend', 'bondWeeklyUpkeep', 'bondFadeOneAbsent', 'bondFadeBothAbsent', 'bondEncounterChance', 'bondDeepenAt',
   'bondRomanceAt', 'bondRomanceChance', 'bondRomanceStepChance', 'bondRomanceStepChanceApart', 'bondRomanceStep', 'bondMarriageAt',
   'bondFromMomentCoworker', 'bondFromMomentHousemate',
-  'bondRomanceCarry'];   // engine.397
+  'bondRomanceCarry', 'bondFeudEndChance', 'bondFeudTruceShare', 'bondFeudSeverShare', 'bondFeudAllyShare', 'bondAllyBoostScale'];   // engine.397
 var BOND_DIALS_ = null;
 function loadBondDials_(ctx) {
   var cfg = (ctx && ctx.config) || {}, out = {}, bad = [];
@@ -303,7 +303,7 @@ function runBondEngine_(ctx) {
   ctx.summary.relationshipBonds = ctx.summary.relationshipBonds || [];
 
   // v2.4: Build bond key set for O(1) lookups
-  ctx._bondKeySet = buildBondKeySet_(ctx.summary.relationshipBonds);
+  ctx._bondKeySet = buildBondKeySet_(ctx.summary.relationshipBonds.concat(ctx.summary.relationshipBondsSevered || []));   // engine.397: a severed pair stays known
 
   // v2.2: Get calendar context
   var calendarContext = {
@@ -361,8 +361,8 @@ function runBondEngine_(ctx) {
   var confrontations = checkConfrontationTriggers_(ctx);
   ctx.summary.pendingConfrontations = confrontations;
 
-  // Step 5: Apply alliance benefits
-  applyAllianceBenefits_(ctx);
+  // Step 5 moved (engine.397): applyAllianceBenefits_ runs at Phase5-AllianceBenefits, before its two readers
+  // (Phase5-Relationships, Phase5-CitizenEvents) — here it ran after both and the boost never applied.
 
   // Step 6: Generate bond summary for packet (with calendar context)
   generateBondSummary_(ctx);
@@ -804,7 +804,11 @@ function updateExistingBonds_(ctx) {
 
     if (aActive && bActive) {
       ENGINE59_DIAG.gatePass++;
-      if (bond.bondType === BOND_TYPES.RIVALRY || bond.bondType === BOND_TYPES.TENSION) {
+      if (bond.bondType === BOND_TYPES.TENSION && bondUnderTruce_(bond)) {
+        // engine.397 (builder 2026-12-10, truce: "Yes, in their hands"): after a truce nothing grows by
+        // itself — crossed paths and the two citizens' own thoughts (the Phase 9 nudge) move it. At 6 it is
+        // a rivalry again and grows as one; at 2 it settles into professional respect, as any tension.
+      } else if (bond.bondType === BOND_TYPES.RIVALRY || bond.bondType === BOND_TYPES.TENSION) {
         intensity += bondDial_('bondWeeklyRival');
       } else if (bond.bondType === BOND_TYPES.ALLIANCE) {
         intensity += bondDial_('bondWeeklyAlliance');
@@ -1696,7 +1700,9 @@ function checkConfrontationTriggers_(ctx) {
     if (lastConfront > 0 && currentCycle - lastConfront <= CONFRONT_ADAPT) continue;
 
     if (bond.intensity >= threshold) {
+      var feudEnd = rollFeudEnding_(ctx, bond);   // engine.397: '' = it carries on (always, at bondFeudEndChance 0)
       confrontations.push({
+        outcome: feudEnd || 'continued',
         type: 'CONFRONTATION_EVENT',
         citizenA: bond.citizenA,
         citizenB: bond.citizenB,
@@ -1711,6 +1717,11 @@ function checkConfrontationTriggers_(ctx) {
       });
 
       bond.notes = (bond.notes || '') + ' [Confrontation C' + currentCycle + ']';
+      if (feudEnd) {
+        // engine.397: this one settled — no "it did not settle" line, no -2; the ending sets the bond
+        endFeud_(ctx, bond, feudEnd, currentCycle);
+        continue;
+      }
       bond.intensity -= 2;
       noteBondConnectionShift_(ctx, bond, 'TrustGuarded', currentCycle); // engine.201 Wave 2: a confrontation with someone they know
 
@@ -1731,6 +1742,12 @@ function checkConfrontationTriggers_(ctx) {
 function applyAllianceBenefits_(ctx) {
   var bonds = ctx.summary.relationshipBonds || [];
   var allianceBenefits = {};
+  // engine.397 (builder 2026-12-10 "Turn it on"): World_Config bondAllyBoostScale. Read here, not through
+  // bondDial_ — this runs before runBondEngine_ loads the bond dials. 0 = no lift, as every Cycle before.
+  var rawScale = ctx.config ? ctx.config.bondAllyBoostScale : undefined;
+  var scale = (rawScale === undefined || rawScale === null || typeof rawScale === 'boolean' || String(rawScale).trim() === '') ? NaN : Number(rawScale);
+  if (!isFinite(scale) || scale < 0) throw new Error('applyAllianceBenefits_: World_Config bondAllyBoostScale missing, blank or not a number — ensureEngine356Config_ seeds it');
+  if (scale === 0) { ctx.summary.allianceBenefits = allianceBenefits; return; }
 
   for (var i = 0; i < bonds.length; i++) {
     var bond = bonds[i];
@@ -1746,6 +1763,7 @@ function applyAllianceBenefits_(ctx) {
     else if (bond.bondType === BOND_TYPES.ALLIANCE) boost = 1.2;
     else if (bond.bondType === BOND_TYPES.NEIGHBOR) boost = 1.1;
     else if (bond.bondType === BOND_TYPES.FESTIVAL) boost = 1.15;  // v2.2
+    boost = 1 + (boost - 1) * scale;
 
     var citizens = [bond.citizenA, bond.citizenB];
     for (var c = 0; c < citizens.length; c++) {
@@ -2014,6 +2032,62 @@ function getBondCitizenArc_(ctx, citizenId) {
 // ============================================================
 // RESOLUTION FUNCTIONS
 // ============================================================
+
+// engine.397 (builder 2026-12-10, "Yes, by the pair's dials" · "1 in 4" · truce "Yes, in their hands" · lines
+// "Approve as written"): a feud can end at a confrontation. Until now resolveRivalry_ had no caller — 33 of 53
+// live rivalries sat at 10 and 54 of 65 feuds had confronted, none ever ending.
+var FEUD_END_TEXT = {
+  truce: function(name) { return 'called a truce with ' + name + ' — not friends, but done fighting'; },
+  severed: function(name) { return 'cut ties with ' + name + ' for good'; },
+  alliance: function(name) { return 'ended up on the same side as ' + name + ', after everything'; }
+};
+function bondUnderTruce_(bond) {
+  return /\[Uneasy truce C\d+\]/.test(String((bond && bond.notes) || ''));
+}
+/**
+ * '' (the feud carries on) or 'truce' | 'severed' | 'alliance'. The chance is bondFeudEndChance x 0.5-1.5 by the
+ * four dials (both people's composure and warmth, each -2..+2); the outcome is the three shares, truce and
+ * allies leaning to warm pairs, a cut-off to cold ones. At bondFeudEndChance 0 it draws nothing.
+ */
+function rollFeudEnding_(ctx, bond) {
+  var endChance = bondDial_('bondFeudEndChance');
+  if (!(endChance > 0)) return '';
+  var rng = safeRand_(ctx);
+  var wA = bondDialPos_(ctx, bond.citizenA, 'warmth'), wB = bondDialPos_(ctx, bond.citizenB, 'warmth');
+  var cA = bondDialPos_(ctx, bond.citizenA, 'composure'), cB = bondDialPos_(ctx, bond.citizenB, 'composure');
+  var lean = (wA + wB + cA + cB) / 4;
+  if (!(rng() < endChance * (1 + 0.25 * lean))) return '';
+  var warm = (wA + wB) / 2;
+  var wTruce = bondDial_('bondFeudTruceShare') * (1 + 0.25 * warm);
+  var wAlly = bondDial_('bondFeudAllyShare') * (1 + 0.25 * warm);
+  var wSever = bondDial_('bondFeudSeverShare') * (1 - 0.25 * warm);
+  var total = wTruce + wAlly + wSever;
+  if (!(total > 0)) return '';
+  var pick = rng() * total;
+  return pick < wTruce ? 'truce' : (pick < wTruce + wSever ? 'severed' : 'alliance');
+}
+function endFeud_(ctx, bond, outcome, cycle) {
+  resolveRivalry_(ctx, bond.bondId, outcome);
+  var S = ctx.summary || (ctx.summary = {});
+  S.feudsEnded = S.feudsEnded || { truce: 0, severed: 0, alliance: 0 };
+  S.feudsEnded[outcome] = (S.feudsEnded[outcome] || 0) + 1;
+  if (!ctx.ledger) return;
+  if (!ctx._bondDialIndex) ctx._bondDialIndex = buildBondLedgerIndex_(ctx) || {};
+  var aId = normalizeBondCitizenId_(ctx, bond.citizenA), bId = normalizeBondCitizenId_(ctx, bond.citizenB);
+  var a = ctx._bondDialIndex[aId], b = ctx._bondDialIndex[bId];
+  if (a) appendBondLifeLine_(ctx, a.idx, 'Bond', FEUD_END_TEXT[outcome]((b && b.name) || 'them'), cycle, bId);
+  if (b) appendBondLifeLine_(ctx, b.idx, 'Bond', FEUD_END_TEXT[outcome]((a && a.name) || 'them'), cycle, aId);
+  if (a && b) {
+    var how = outcome === 'truce' ? 'have called a truce' : (outcome === 'severed' ? 'have cut each other off for good' : 'have ended up on the same side');
+    S.storyHooks = S.storyHooks || [];
+    S.storyHooks.push({
+      hookType: 'FEUD_ENDED', severity: 3, priority: 3,
+      description: a.name + ' and ' + b.name + ' — a long feud in ' + (bond.neighborhood || a.hood || 'the city') + ' is over: they ' + how,
+      cycleGenerated: cycle, neighborhood: bond.neighborhood || a.hood || '',
+      domain: 'COMMUNITY', text: a.name + ' and ' + b.name + ' ' + how
+    });
+  }
+}
 
 function resolveRivalry_(ctx, bondId, outcome) {
   var bonds = ctx.summary.relationshipBonds || [];

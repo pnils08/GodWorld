@@ -732,6 +732,7 @@ function runWorldCycleLocked_(ss, fire) {
 
   safePhaseCall_(ctx, 'Phase5-LoadBonds', function() { loadRelationshipBonds_(ctx); });
   safePhaseCall_(ctx, 'Phase5-SeedBonds', function() { seedRelationshipBonds_(ctx); });
+  safePhaseCall_(ctx, 'Phase5-AllianceBenefits', function() { applyAllianceBenefits_(ctx); });   // engine.397: before its readers
 
   safePhaseCall_(ctx, 'Phase5-Relationships', function() { runRelationshipEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Neighborhoods', function() { runNeighborhoodEngine_(ctx); });
@@ -2463,6 +2464,7 @@ function runCyclePhases_(ctx) {
 
   safePhaseCall_(ctx, 'Phase5-LoadBonds', function() { loadRelationshipBonds_(ctx); });
   safePhaseCall_(ctx, 'Phase5-SeedBonds', function() { seedRelationshipBonds_(ctx); });
+  safePhaseCall_(ctx, 'Phase5-AllianceBenefits', function() { applyAllianceBenefits_(ctx); });   // engine.397: before its readers
 
   safePhaseCall_(ctx, 'Phase5-Relationships', function() { runRelationshipEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Neighborhoods', function() { runNeighborhoodEngine_(ctx); });

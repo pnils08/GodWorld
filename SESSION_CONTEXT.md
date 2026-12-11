@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.114 → read Fri 12-11's 18:15 write (send-back round, Jax's gated piece). pipeline.131 → Cut 7 after it, then 8. engine.394 → Task 5 (measure first), 4, then 2. BUILDER: five school calls in the schools plan §Open questions (12-11 overnight); gap G-EC63 wants a row. Hold: IA worker.
 
-**NEXT[engine-sheet]:** civic.53 → plan Task 1 second half, then his calls (§Open calls 3, 5); civic.54 → his A / B / C. infrastructure.19 → README §Next up: C120 page check + smoke before the publish; §Asks. engine.397 → bench after Sun 12-13 behind e390 / e393; wake dry run under his unlock. pipeline.110 → read Mon 12-14. Hold engine.116.
+**NEXT[engine-sheet]:** civic.53 → plan Task 3: what M19 / M20 as built do to INIT-006 and INIT-003; results to him first. infrastructure.19 → README §Next up: C120 page check + smoke before the publish; §Asks. engine.397 → bench after Sun 12-13 behind e390 / e393; wake dry run under his unlock. pipeline.110 → read Mon 12-14. Hold engine.116.

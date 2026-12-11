@@ -90,6 +90,10 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S845) — As_Roster rewritten from the cards on the builder's "Rewrite from cards": 26 cells (Dillon, Morton, Rosado, Mesa, Valdez — each 2041 line incl. WAR), every old value checked first, 26/26 read back (`output/research-build/2026-12-11-e394-task5/apply-roster.js`). Seen: Rosado's card is not self-consistent — 57 H in 184 AB is .310, the card prints .298 (55 H gives .299, the old roster line); its TB 93 needs 57 H. Written as the card says; put to the builder.
+
+- 2026-12-11 (research-build S845) — Builder's rulings on Task 5 (asked with MEASURE.md §Calls): As_Roster's 2041 lines — **"Rewrite from cards"** (Dillon, Morton, Rosado; Valdez and Mesa filled); the store every sports analytics seat reads — **"The cards everywhere"** (Hal, Marbury, `sportsSubstrate` and the bags to the cards; the September mirror retired); players with no ledger row — **"Mint Leo Valdez the others stay card only"**; Oaks cards and the two age splits — **"Idk how these ages keep drifting"** (traced before any age is set).
+
 - 2026-12-11 (research-build S845) — Task 5 measured against the cards folder the builder pointed to (no file there newer than 12-05, so the 12-06 pull is current), then corrected the same day: the Stats Book and the trackers read, ages taken from the live ledger (the 12-06 dump had Carter Jr. and Hayward wrong), the roster's age offset found true to its 2041 Year, the feed's A's Stats compared. Five calls to the builder (MEASURE.md §Calls). Nothing written.
 
 - 2026-12-11 (research-build S843) — Task 4 built on branch e394-task4; the parser removal not done (the contract test pins the dropdowns to them); bench owed.

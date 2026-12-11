@@ -2,7 +2,7 @@
   "generated": "2026-12-10",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1886,
+  "functionsMapped": 1895,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -1086,6 +1086,7 @@
     "storyHooks": {
       "writers": [
         "phase04-events/generationalEventsEngine.js::runGenerationalEngine_",
+        "phase05-citizens/bondEngine.js::endFeud_",
         "phase05-citizens/bondEngine.js::marryCitizens_",
         "phase05-citizens/bondEngine.js::processRomanceAndMarriage_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
@@ -1124,6 +1125,7 @@
         "phase01-config/godWorldEngine2.js::runWorldCycleLocked_",
         "phase03-population/deriveDemographicDrift.js::deriveDemographicDrift_",
         "phase04-events/generationalEventsEngine.js::runGenerationalEngine_",
+        "phase05-citizens/bondEngine.js::endFeud_",
         "phase05-citizens/bondEngine.js::marryCitizens_",
         "phase05-citizens/bondEngine.js::processRomanceAndMarriage_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
@@ -1770,6 +1772,7 @@
         "phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_",
         "phase03-population/applyDemographicDrift.js::businessDistressShare_",
         "phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_",
+        "phase04-events/chaosCarsEngine.js::chaosHitAgain_",
         "phase04-events/chaosCarsEngine.js::runChaosShip_",
         "phase04-events/worldEventsEngine.js::worldEventsEngine_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
@@ -3026,6 +3029,14 @@
         "phase04-events/careJusticeService.js::runCareJusticeDemand_"
       ]
     },
+    "chaosEclDraws": {
+      "writers": [
+        "phase04-events/chaosCarsEngine.js::chaosEclPick_"
+      ],
+      "readers": [
+        "phase04-events/chaosCarsEngine.js::chaosEclPick_"
+      ]
+    },
     "chaosBusinessFold": {
       "writers": [
         "phase04-events/chaosCarsEngine.js::accumulateBusinessEvent_"
@@ -3060,6 +3071,15 @@
         "phase04-events/chaosCarsEngine.js::runChaosShip_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_"
+      ]
+    },
+    "chaosHitsThisCycle": {
+      "writers": [
+        "phase04-events/chaosCarsEngine.js::runChaosEvent_"
+      ],
+      "readers": [
+        "phase04-events/chaosCarsEngine.js::runChaosEvent_",
+        "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
     "chaosTransit": {
@@ -3447,6 +3467,16 @@
         "phase05-citizens/bondEngine.js::generateBondSummary_"
       ]
     },
+    "relationshipBondsSevered": {
+      "writers": [
+        "phase05-citizens/bondPersistence.js::loadRelationshipBonds_"
+      ],
+      "readers": [
+        "phase05-citizens/bondEngine.js::runBondEngine_",
+        "phase05-citizens/bondPersistence.js::loadRelationshipBonds_",
+        "phase05-citizens/bondPersistence.js::saveRelationshipBonds_"
+      ]
+    },
     "cycleActiveCitizens": {
       "writers": [
         "phase05-citizens/bondEngine.js::ensureBondEngineData_",
@@ -3524,6 +3554,14 @@
       "readers": [
         "phase05-citizens/seedRelationBondsv1.js::testBondSeeding_",
         "phase10-persistence/buildCyclePacket.js::buildCyclePacket_"
+      ]
+    },
+    "feudsEnded": {
+      "writers": [
+        "phase05-citizens/bondEngine.js::endFeud_"
+      ],
+      "readers": [
+        "phase05-citizens/bondEngine.js::endFeud_"
       ]
     },
     "bondDialCounts": {
@@ -5111,6 +5149,7 @@
       ],
       "readers": [
         "phase01-config/initSimulationLedger.js::initSimulationLedger_",
+        "phase05-citizens/bondEngine.js::diagnoseBondEngine",
         "phase05-citizens/bondEngine.js::ensureBondEngineData_",
         "phase05-citizens/citizenContextBuilder.js::diagnoseLedgerStructure",
         "phase05-citizens/citizenContextBuilder.js::findInSimulationLedger_",

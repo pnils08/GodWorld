@@ -983,6 +983,17 @@
 - **careJusticeOtherResident_(demand, trackedIntakesByHood, everyHood)**
 
 ### chaosCarsEngine.js
+- **chaosDesk_(vehicleName, scope)**
+
+- **chaosMoodNegative_(scope, outcome)**
+
+- **chaosEclPick_(ctx, rng, family, vehicleName, outcomeName, fallback)**
+  Reads: S.chaosEclDraws
+  Writes: S.chaosEclDraws
+
+- **chaosHitAgain_(S, cycle, hood, outcomeName)**
+  Reads: S.previousCycleState
+
 - **chaosTicketFine_(ctx, row, cycle, cfg)**
 
 - **chaosChargeGravity_(outcome)**
@@ -1055,8 +1066,8 @@
 - **pickTargetByScope_(rng, ctx, scope, vehicle)**
 
 - **runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label)**
-  Reads: S.chaosCarsEvents, S.chaosTransit, S.contractSeeds, S.hospitalEvents, S.judicialEvents, S.storySeeds, S.tier1ChaosEvents
-  Writes: S.chaosCarsEvents, S.chaosTransit, S.hospitalEvents, S.judicialEvents, S.tier1ChaosEvents
+  Reads: S.chaosCarsEvents, S.chaosHitsThisCycle, S.chaosTransit, S.contractSeeds, S.hospitalEvents, S.judicialEvents, S.storySeeds, S.tier1ChaosEvents
+  Writes: S.chaosCarsEvents, S.chaosHitsThisCycle, S.chaosTransit, S.hospitalEvents, S.judicialEvents, S.tier1ChaosEvents
 
 - **chaosLog1p_(x)**
 
@@ -1078,7 +1089,7 @@
   Writes: S.chaosCarsEvents, S.chaosShip
   Config: ctx.config.chaosShipChancePerCycle
 
-- **chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting)**
+- **chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting, rng)**
   Reads: S.worldEvents
   Writes: S.worldEvents
 
@@ -1377,7 +1388,7 @@
 - **bondDial_(key)**
 
 - **runBondEngine_(ctx)**
-  Reads: S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.sportsSeason
+  Reads: S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.relationshipBondsSevered, S.sportsSeason
   Writes: S.pendingConfrontations, S.relationshipBonds
 
 - **ensureBondEngineData_(ctx)**
@@ -1440,6 +1451,7 @@
 - **applyAllianceBenefits_(ctx)**
   Reads: S.relationshipBonds
   Writes: S.allianceBenefits
+  Config: ctx.config.bondAllyBoostScale
 
 - **generateBondSummary_(ctx)**
   Reads: S.pendingConfrontations, S.relationshipBonds
@@ -1461,6 +1473,15 @@
 
 - **getBondCitizenArc_(ctx, citizenId)**
   Reads: S.eventArcs
+
+- **bondUnderTruce_(bond)**
+
+- **rollFeudEnding_(ctx, bond)**
+  RNG: ctx.rng / safeRand_(ctx)
+
+- **endFeud_(ctx, bond, outcome, cycle)**
+  Reads: S.feudsEnded, S.storyHooks
+  Writes: S.feudsEnded, S.storyHooks
 
 - **resolveRivalry_(ctx, bondId, outcome)**
   Reads: S.cycleId, S.relationshipBonds
@@ -1560,7 +1581,7 @@
   Sheets: Relationship_Bond_Ledger
 
 - **diagnoseBondEngine()**
-  Sheets: Relationship_Bonds
+  Sheets: Relationship_Bonds, Simulation_Ledger
 
 ### bondPersistence.js
 - **missingBondHeaders_(headers)**
@@ -1570,14 +1591,14 @@
 - **isLedgerSchema_(headers)**
 
 - **loadRelationshipBonds_(ctx)**
-  Reads: S.relationshipBonds
-  Writes: S.relationshipBonds, S.relationshipBondsLoaded
+  Reads: S.relationshipBonds, S.relationshipBondsSevered
+  Writes: S.relationshipBonds, S.relationshipBondsLoaded, S.relationshipBondsSevered
   Sheets: Relationship_Bonds
 
 - **normalizeBondCitizenId_(ctx, val)**
 
 - **saveRelationshipBonds_(ctx)**
-  Reads: S.cycleId, S.relationshipBonds, S.relationshipBondsLoaded
+  Reads: S.cycleId, S.relationshipBonds, S.relationshipBondsLoaded, S.relationshipBondsSevered
   Config: ctx.config.cycleCount
   Sheets: Relationship_Bonds
 
@@ -3815,7 +3836,7 @@
 - **compactChaosTransit_(ct)**
 
 - **finalizeCycleState_(ctx)**
-  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
+  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosHitsThisCycle, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
   Writes: S.cycleFinalState, S.cycleFinalizedAt, S.previousCycleState
   Config: ctx.config.cycleCount
 
@@ -4962,6 +4983,10 @@
   Sheets: Initiative_Tracker
 
 ### setupSportsFeedValidation.js
+- **isCitizenOnlyFeedEntry_(e)**
+
+- **publicSportsFeedEntries_(entries)**
+
 - **setupSportsFeedValidation()**
   Sheets: Oakland_Sports_Feed
 
@@ -5165,4 +5190,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1886
+**Functions mapped:** 1895

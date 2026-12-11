@@ -90,6 +90,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S845) — Builder: **"All forth wall breaking"** (on the packet rules, stances and bag directives). The cut removes them as fourth-wall breaks: no "Packet", "As_Roster", "TrueSource", sheet or bag name in what a sports seat reads as its instructions. The same rule as the card pull's MAKING filter (gridironCards.js: how a card was made is not what it records). Tool names and the record's own content stay.
+
 - 2026-12-11 (research-build S845) — Builder: **"Nothing tells them what to do"**. For Task 5's cut, the sports seats' instruction text is removed, not reworded to name the cards. That covers the stance lines (cron-desk-writer.js:1558 'Third-person. Audit-grade. As_Roster + TrueSource only. Show AB/IP floors…', :1564; cron-desk-run.js:968, :971), the bag hints (:87-88, :165, :171) and the bags' 'use X only' lines (READER_MAP.md). Their tools (dossier_read on the cards, sheet_read) stay. Any wider sweep over other desks is not this row.
 
 - 2026-12-11 (research-build S845) — Builder: **"Nothing gates on a packet , that's puppeting"** (after "why would Marbury look at old cards for your stupid made up rules"). For Task 5's cut: Marbury reads the cards like the other seats. His package's packet-confinement lines go with it: 'every statistic and rate must be a Packet figure as supplied; the memo performs no arithmetic the Packet has not already worked' (newsroom-wake-packages.json:393) and the 'Packet does not supply' blocker (:399). This row owns that file for the cut. Nothing built yet.

@@ -100,7 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 LIVE @250 (smoke C120 Sun 2026-12-13); Task 3 merged 12-10; next 2 (after Cut 7), 4, 5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.396 | Schools, public and private: Task 1 LIVE @252 (read C120 Sun 2026-12-13); 2a, 2b built, dials off — bench next, then 4, 5 | in-progress | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
+| engine.396 | Schools: Tasks 1, 2a, 2b LIVE @253, dials off (read C120 Sun 2026-12-13: 16 config rows, no error); Task 4 built — bench next; then 5, 3 | in-progress | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
 
 ## 4. Queue — ruled, not started (ready)
 

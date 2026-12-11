@@ -1,0 +1,933 @@
+{
+ "ok": true,
+ "ranMs": 220196,
+ "state": "checkpointed",
+ "lifecycle": "checkpointed",
+ "checkpoint": {
+  "lifecycle": "checkpointed",
+  "gen": "c120-1796977086678",
+  "cycle": 120,
+  "late": false,
+  "forced": false,
+  "saveMs": 3486,
+  "chars": 5733791,
+  "n": 144,
+  "triggerId": "7432933503043371008",
+  "noTrigger": false,
+  "triggerError": null
+ },
+ "diag59": {
+  "cycle": 120,
+  "poolSize": 964,
+  "poolSample": [
+   "Jasmine Torres",
+   "Lourdes Quiroga",
+   "Camila Osman"
+  ],
+  "bonds": 848,
+  "friendGrowths": 388,
+  "factors": [
+   "POP-00476xPOP-01036:1.017",
+   "POP-00017xPOP-00019:1.004",
+   "POP-00759xPOP-00927:1.071",
+   "POP-00233xPOP-00885:1.052",
+   "POP-00304xPOP-00504:1.044"
+  ],
+  "mapKeys": 1922,
+  "mapSample": [
+   "Jasmine Torres",
+   "POP-01111",
+   "Lourdes Quiroga",
+   "POP-01185"
+  ],
+  "gatePass": 716,
+  "friendBondSample": [
+   "POP-00476>active",
+   "POP-01001>dormant",
+   "POP-00017>active"
+  ],
+  "enumFriendship": "friendship"
+ },
+ "diag61": {
+  "rate": 5.24,
+  "desc": "steady",
+  "prevRate": 5.67,
+  "mood": 50,
+  "nudge": 0,
+  "jitter": -0.36,
+  "loop": {
+   "accrued": 981,
+   "debtUp": 1,
+   "debtDown": 31,
+   "leanUp": 1,
+   "leanDown": 31,
+   "eventUp": 0,
+   "eventDown": 0,
+   "defaults": 0,
+   "unmarked": 0,
+   "expense": 6,
+   "windfall": 2
+  },
+  "propertyTax": {
+   "taxDay": true,
+   "households": 131,
+   "payers": 143,
+   "collected": 1131232,
+   "borrowed": 0,
+   "cityTotal": 258105391,
+   "businessTax": 95987296
+  },
+  "mobility": {
+   "events": 0,
+   "up": 0,
+   "down": 0
+  }
+ },
+ "timing": {
+  "cycle": 120,
+  "totalMs": 198806,
+  "phaseCount": 128,
+  "slowest": [
+   {
+    "phase": "Phase5-CitizenEvents",
+    "ms": 52319,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Advancement",
+    "ms": 16096,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenerationalWealth",
+    "ms": 13646,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-HouseholdFormation",
+    "ms": 12509,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Bonds",
+    "ms": 8726,
+    "ok": true
+   }
+  ],
+  "timings": [
+   {
+    "phase": "Phase1-LoadConfig",
+    "ms": 173,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-CanonHoods",
+    "ms": 377,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-AdvanceTime",
+    "ms": 16,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-SeedRng",
+    "ms": 221,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-Calendar",
+    "ms": 11,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-ResetAudit",
+    "ms": 15,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-PrevEvening",
+    "ms": 93,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-PrevCycleState",
+    "ms": 4390,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-SportsSeason",
+    "ms": 877,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-SeasonalWeights",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-SportsFeed",
+    "ms": 938,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CivicSentiment",
+    "ms": 6,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-EditionCoverage",
+    "ms": 313,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CivicStageCohort",
+    "ms": 564,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-InitiativeEffects",
+    "ms": 2122,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-Weather",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CommuteFlows",
+    "ms": 345,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-NeighborhoodState",
+    "ms": 199,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CityDynamics",
+    "ms": 460,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-ContentLedger",
+    "ms": 504,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-UndockedFeed",
+    "ms": 255,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-Transit",
+    "ms": 977,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-Population",
+    "ms": 242,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-Demographics",
+    "ms": 2005,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-CrisisSpikes",
+    "ms": 6,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-CrisisBuckets",
+    "ms": 34,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-Crime",
+    "ms": 1342,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-NeighborhoodDemo",
+    "ms": 1744,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-CycleRecovery",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-DomainCooldowns",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-WorldEvents",
+    "ms": 884,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-FaithEvents",
+    "ms": 2432,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-CareJusticeDemand",
+    "ms": 741,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-ChaosCars",
+    "ms": 1331,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenericCitizens",
+    "ms": 7947,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenericMicroEvents",
+    "ms": 278,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GameModeMicroEvents",
+    "ms": 56,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GameNightMoments",
+    "ms": 49,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureEventsLedger",
+    "ms": 6,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureMediaLedger",
+    "ms": 10,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureEventsV3",
+    "ms": 30,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureBonds",
+    "ms": 651,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-LoadBonds",
+    "ms": 492,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-SeedBonds",
+    "ms": 444,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Relationships",
+    "ms": 51,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Neighborhoods",
+    "ms": 18,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Universe",
+    "ms": 11,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Initiatives",
+    "ms": 1453,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-ApprovalRatings",
+    "ms": 1167,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CivicModeEvents",
+    "ms": 579,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-MediaModeEvents",
+    "ms": 20,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-BusinessDynamics",
+    "ms": 1157,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CivicRoles",
+    "ms": 545,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Maneuver",
+    "ms": 1593,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Career",
+    "ms": 1677,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Education",
+    "ms": 3496,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Household",
+    "ms": 9,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Conduct",
+    "ms": 11,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Generational",
+    "ms": 1627,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Judicial",
+    "ms": 30,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Youth",
+    "ms": 850,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Intake",
+    "ms": 1157,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-NamedCitizens",
+    "ms": 3,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CitizenEvents",
+    "ms": 52319,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Promotions",
+    "ms": 1327,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Bonds",
+    "ms": 8726,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Advancement",
+    "ms": 16096,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-HouseholdFormation",
+    "ms": 12509,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenerationalWealth",
+    "ms": 13646,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EducationCareer",
+    "ms": 1723,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Trajectory",
+    "ms": 347,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-MigrationTracking",
+    "ms": 7354,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-FilterNoise",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Prioritize",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Spotlights",
+    "ms": 9,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-RecurringCitizens",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-CivicLoad",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-EconomicRipple",
+    "ms": 423,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-InitiativeRipple",
+    "ms": 16,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Migration",
+    "ms": 875,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-PatternDetect",
+    "ms": 2387,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-ShockMonitor",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Textures",
+    "ms": 9,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-TransitSignals",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase6.5-Validation",
+    "ms": 22,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-CityEvents",
+    "ms": 346,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Nightlife",
+    "ms": 1110,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Sports",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Food",
+    "ms": 377,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Famous",
+    "ms": 1679,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Scandal",
+    "ms": 40,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-FameFlush",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-EveningMedia",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-CitySystems",
+    "ms": 255,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-MediaPacket",
+    "ms": 6,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-SeasonalSeeds",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-ChaosWeights",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-StorySeeds",
+    "ms": 793,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-ContractSeeds",
+    "ms": 8366,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-V3Preload",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-V3Integration",
+    "ms": 285,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-CycleWeightSignal",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-DemographicDrift",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-DigestSummary",
+    "ms": 22,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-CompressLifeHistory",
+    "ms": 1550,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-FinalizePopulation",
+    "ms": 225,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-EveningSnapshot",
+    "ms": 6,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-FinalizeCycleState",
+    "ms": 3,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-WriteDigest",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CycleWeather",
+    "ms": 147,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-RecordEvents25",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-RecordEventsV3",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-ChaosNbhdResolve",
+    "ms": 798,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-NeighborhoodMap",
+    "ms": 1166,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Bonds",
+    "ms": 314,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-BondLedger",
+    "ms": 82,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Domains",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Seeds",
+    "ms": 698,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Hooks",
+    "ms": 6,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Textures",
+    "ms": 7,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CyclePacket",
+    "ms": 1491,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CareJusticeCensus",
+    "ms": 4674,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-MediaLedger",
+    "ms": 273,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CycleSeed",
+    "ms": 14,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-EveningSnapshot",
+    "ms": 388,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CycleState",
+    "ms": 6809,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-PopIdHighWater",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CommitLedger",
+    "ms": 0,
+    "ok": true
+   }
+  ]
+ },
+ "diag187": {
+  "cycle": 120,
+  "flag": "none",
+  "prevFlag": "none",
+  "reasons": [],
+  "duration": 0,
+  "read": {
+   "chaos": 11,
+   "prevChaos": 10,
+   "chaosSaturationThreshold": 16,
+   "medium": 1,
+   "high": 0,
+   "migration": 1416,
+   "migrationThreshold": 2075,
+   "civicLoadScore": 5,
+   "sentiment": 0.17520000000000002,
+   "prevSentiment": 0.14,
+   "econMood": 50,
+   "weatherImpact": 1,
+   "comfortIndex": 0.75,
+   "conflictPotential": 0,
+   "peakArcs": 0,
+   "highTensionArcs": 0,
+   "coverageIntensity": null,
+   "crisisSaturation": null
+  }
+ },
+ "carryForward": [
+  {
+   "key": "PREV_EVENING_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_EVENING_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_CYCLE_STATE_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_CYCLE_STATE_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_HOOD_ECON_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_HOOD_ECON_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_ACTIVITY_OBS_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_ACTIVITY_OBS_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_STORY_SEEDS_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_STORY_SEEDS_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_CONTRACT_SEEDS_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_CONTRACT_SEEDS_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_CITY_DYN_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_CITY_DYN_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_RELOC_FLOW_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_RELOC_FLOW_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_ARREST_CARRY_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_ARREST_CARRY_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_FRANCHISE_WEIGHT_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "PREV_FRANCHISE_WEIGHT_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  },
+  {
+   "key": "CHAOS_NBHD_FOLD_JSON",
+   "event": "ghost-skipped",
+   "stamped": 120,
+   "cycleId": 120
+  },
+  {
+   "key": "CHAOS_NBHD_FOLD_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 119,
+   "cycleId": 120
+  }
+ ]
+}

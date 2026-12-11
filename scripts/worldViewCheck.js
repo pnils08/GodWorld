@@ -296,6 +296,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       if (typeof id !== 'string' || !/^POP-\d{5}$/.test(id) || !ledger.has(id)) {
         fail('identity', where, 'missing or unknown POPID'); continue;
       }
+      if (shownPeople.has(id)) fail('identity', where, `${id} is drawn on a second street; one body stands on one`);
       shownPeople.add(id);
       const rows = byPerson.get(id) || [];
       if (!rows.length) fail('identity', where, `no current event rows for ${id}`);
@@ -561,12 +562,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     const facts = r => { const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
       return { bc: t.indexOf('bond:called') >= 0, wk: tag('with:'), sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
     const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; f.hood = String(r.Neighborhood || '').trim(); if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
-    // A person's day on a street is their timed rows that happened on that street (the page files a line under
-    // the row's own Neighborhood) plus their rows with none. C118: 8 people moved at the fire — the week's rows
-    // on the old street, the move on the new one — and the citywide count failed each on the new street.
+    // One body (2026-12-10): a person stands on one street and their day is every timed row of theirs this cycle,
+    // whichever street the row names (a mover's week on the old street travels with them to the new one).
     let n = 0, walked = 0;
     for (const h of hoods) for (const p of arr(h?.people || [], `${h?.name}.people`)) {
-      const biz = arr(h.biz || [], `${h.name}.biz`), mine = (timed.get(p?.id) || []).filter(f => !f.hood || f.hood === h.name), day = arr(p?.day || [], `${h.name}.${p?.id}.day`);
+      const biz = arr(h.biz || [], `${h.name}.biz`), mine = (timed.get(p?.id) || []).slice(), day = arr(p?.day || [], `${h.name}.${p?.id}.day`);
       if (day.length !== mine.length) fail('day', `${h.name}/${p?.id}`, `${mine.length} timed rows this cycle, ${day.length} on the day`);
       let last = 0;
       for (const m of day) {

@@ -44,3 +44,11 @@ test('the color says what the leading line is', () => {
   for (const t of ['Divorce', 'Death', 'Hospitalized', 'Critical', 'Sports-Injured', 'Health|chaos_cars|ambulance']) assert.equal(kind(t), 'h', t);
   assert.equal(kind('Relocation-Drive-Up-M'), 'v'); assert.equal(kind('Sports-Win'), 's'); assert.equal(kind('Business-Owner'), 'm');
 });
+
+test('a retiree\'s everyday line is an ordinary day; ties and family lines take the ties color without leading sooner', () => {
+  assert.deepEqual(kindOf('PostCareer-Drive-Up-S|source:retirement'), ['p', 6]);
+  assert.deepEqual(kindOf('PostCareer-Sociability-Down-S'), ['h', 6]);
+  assert.equal(rank('PostCareer-Travel'), 0); assert.equal(rank('PostCareer'), 0);
+  for (const t of ['Bond', 'ConnectionMaintained', 'Daily-Family-Up-M', 'Neighborhood-Family-Up-S']) assert.deepEqual(kindOf(t), ['t', 6], t);
+  for (const t of ['ConnectionWithdrawn', 'TrustGuarded', 'Daily-Family-Down-S']) assert.deepEqual(kindOf(t), ['h', 6], t);
+});

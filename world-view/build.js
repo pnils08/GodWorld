@@ -32,10 +32,17 @@ function kindOf(tag, text) {
   if (/\|chaosOutcome:arrested(\||$)/.test(g)) return ['h', -6];
   if (t === 'Sports-Injured' || (t === 'Health' && /\|chaos_cars\|/.test(g))) return ['h', -5];
   if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', -4];
+  // a retiree's everyday line (PostCareer-<dial>-Up|Down-<size>, the retirement pools) is an ordinary day, not the
+  // turning point; the retirement itself and the post-career events (PostCareer-Travel …) are
+  if (/^PostCareer-[A-Za-z]+-(Up|Down)-[A-Z]$/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
   if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired|Business-Owner)/.test(t)) return ['m', 0];
   if (/^QoL/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
   if (/^(Household|Relationship|Alliance)/.test(t)) return ['t', 2];
   if (/^(Strain|Friction|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];
+  // the legend's colors for the tags the engine writes most: a tie made or kept and a family line are "family and
+  // ties"; a tie gone quiet or a falling-out is "a hard week". Color only: they lead no sooner than before.
+  if (t === 'Bond' || t === 'ConnectionMaintained' || /-Family-Up-[A-Z]$/.test(t)) return ['t', 6];
+  if (t === 'ConnectionWithdrawn' || t === 'TrustGuarded') return ['h', 6];
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
   if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];
@@ -63,10 +70,23 @@ function momentOf(r) {
   return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
 function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
+const ledgerEarly = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
 const byHood = {};
+// One body (work list T1; builder 2026-11-28: "they appear only where there walking body is at"): someone whose
+// lines this week name more than one street — a mover, on the street they left and the one they came to — stands
+// on one: the ledger's home when a line of theirs is there (after a move, the new street), else the street most
+// of their lines name. Every line of theirs is on that one card; a street's line count stays the rows' own.
+const hoodsOf = new Map();
+life.forEach(r => { if (!hoodsOf.has(r.POPID)) hoodsOf.set(r.POPID, new Map()); const m = hoodsOf.get(r.POPID); m.set(r.Neighborhood, (m.get(r.Neighborhood) || 0) + 1); });
+const streetOf = new Map();
+hoodsOf.forEach((m, id) => {
+  if (m.size < 2) return;
+  const L = ledgerEarly.get(id), home = L ? String(L.Neighborhood || '').trim() : '';
+  streetOf.set(id, m.has(home) ? home : Array.from(m).sort((a, b) => b[1] - a[1])[0][0]);
+});
 life.forEach(r => {
-  const h = (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} });
-  h.lines++;
+  (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} }).lines++;
+  const st = streetOf.get(r.POPID) || r.Neighborhood, h = (byHood[st] = byHood[st] || { lines: 0, people: {} });
   const [k, pr] = kindOf(r.EventTag, r.EventText);
   const p = (h.people[r.POPID] = h.people[r.POPID] || { id: r.POPID, n: r.Name || '', c: 0, pr: 99 });
   if (!p.n && r.Name) p.n = r.Name;
@@ -76,7 +96,7 @@ life.forEach(r => {
 });
 
 // ---------- who each person is: sex, age band, role (ledger), and the last thing they said (reflections) ----------
-const ledger = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
+const ledger = ledgerEarly;
 // Same year and same bands the engine uses: simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js)
 // and deriveLifeState_ (phase05-citizens/citizenContextBuilder.js). If either changes there, change it here.
 const SIM_YEAR = 2040 + (Math.ceil(Number(CYCLE) / 52) - 1);

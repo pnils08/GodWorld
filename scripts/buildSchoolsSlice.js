@@ -22,7 +22,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'angela-reyes', name: 'Angela Reyes', popid: 'POP-00156', desk: 'civic',
   kind: 'beat-schools', domain: 'schools', artifact: 'schools', builder: 'buildSchoolsSlice.js',
-  version: 'SCHOOLS-SLICE-5', nameRe: /angela\s*reyes/i,
+  version: 'SCHOOLS-SLICE-6', nameRe: /angela\s*reyes/i,
   allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Neighborhood_Demographics', 'Business_Ledger', 'Employment_Roster', 'Community_Programs', 'LifeHistory_Log'],   // Initiative_Tracker read fail-soft (pipeline.131 Cut 3)
   approach: '',
@@ -38,6 +38,46 @@ const STAFF_CAP = 15;
 
 function personOf(p, hood, why) {
   return K.person(String(p.POPID).toUpperCase(), String(p.Name).trim(), String(p.RoleType || '').trim() || null, hood, why);
+}
+
+// engine.396 Task 3: school money on the page — the city's quarter to the public schools (City_Treasury) and, per
+// hood, the tracked families on the private path and their children (Household_Ledger SchoolPath + the ledger
+// snapshot). Pure; every line is silent until its dial is on (no PUBLIC-SCHOOLS row / no SchoolPath = no facts).
+function schoolMoneyFacts(cycle, treasury, households, profiles, simYear) {
+  const facts = [];
+  for (const t of (treasury || []).filter(r => String(r.Cycle) === String(cycle) && String(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Counterparty).toUpperCase() === 'PUBLIC-SCHOOLS')) {
+    const paid = Math.abs(K.num(t.Amount) || 0);
+    facts.push({ text: 'The city paid $' + K.fmtInt(paid) + ' to the public schools this quarter' + (String(t.Note || '').trim() ? ' — ' + String(t.Note).trim() : '') +
+      (K.num(t.BalanceAfter) != null ? '; the general fund stood at $' + K.fmtInt(K.num(t.BalanceAfter)) + ' after it' : ''),
+      src: 'output/beats/City_Treasury.jsonl PUBLIC-SCHOOLS @C' + cycle });
+  }
+  const decided = (households || []).filter(h => h.SchoolPathCycle !== undefined && String(h.SchoolPathCycle).trim() !== '' && /active/i.test(String(h.Status || '')));
+  if (!decided.length) return facts;
+  const kidsBy = new Map();
+  for (const p of profiles.values()) {
+    const by = K.num(p.BirthYear), hh = String(p.HouseholdId || '').trim();
+    if (!hh || !by || /deceased|inactive|traded/i.test(String(p.Status || ''))) continue;
+    const age = simYear - by;
+    if (age < 5 || age > 17 || String(p.ClockMode || '').toUpperCase() === 'GAME' || String(p.EconomicProfileKey || '') === 'SPORTS_OVERRIDE') continue;
+    kidsBy.set(hh, (kidsBy.get(hh) || 0) + 1);
+  }
+  const by = new Map();
+  for (const h of decided) {
+    const hood = String(h.Neighborhood || '').trim(); if (!hood) continue;
+    const o = by.get(hood) || { privF: 0, privK: 0, pubF: 0, pubK: 0, at: 0 };
+    const kids = kidsBy.get(String(h.HouseholdId).trim()) || 0;
+    if (String(h.SchoolPath || '').trim().toLowerCase() === 'private') { o.privF++; o.privK += kids; } else { o.pubF++; o.pubK += kids; }
+    o.at = Math.max(o.at, K.num(h.SchoolPathCycle) || 0);
+    by.set(hood, o);
+  }
+  const fam = n => n + (n === 1 ? ' family' : ' families'), kid = n => n + (n === 1 ? ' child' : ' children');
+  for (const hood of [...by.keys()].sort((a, b) => a.localeCompare(b))) {
+    const o = by.get(hood);
+    facts.push({ text: hood + ': of the families on the record with school-age children, ' + fam(o.privF) + ' in private school (' + kid(o.privK) + '), ' +
+      fam(o.pubF) + ' in public (' + kid(o.pubK) + ') — as last set at C' + o.at,
+      src: 'output/beats/Household_Ledger.jsonl SchoolPath @C' + cycle });
+  }
+  return facts;
 }
 
 function build(cycle, { root, beats, profiles }) {
@@ -84,6 +124,13 @@ function build(cycle, { root, beats, profiles }) {
   }
   if (prevDemo.state === 'PRIOR_CYCLE_ON_DISK' && !sqiMoved) facts.push({ text: 'The school quality table is unchanged since C' + prevDemo.vs + ' — no score moved this cycle.', src });
   for (const r of rows.slice().sort((a, b) => String(a.hood).localeCompare(String(b.hood)))) facts.push({ text: fmt(r), src });
+
+  // engine.396 Task 3: school money — read fail-soft, a dump without either tab costs only these lines
+  {
+    const { simYearFromCycle } = require('../lib/citizenDerivation');
+    const soft = tab => { try { return K.loadBeatTabs(root, cycle, [tab])[tab] || []; } catch (e) { return []; } };
+    for (const f of schoolMoneyFacts(cycle, beats.City_Treasury || soft('City_Treasury'), beats.Household_Ledger || soft('Household_Ledger'), profiles, simYearFromCycle(cycle))) facts.push(f);
+  }
 
   // The schools, colleges and childcare as businesses, and the programs for the young.
   const SCHOOL_BIZ = /education|school|college|university|academy|childcare|preschool|tutor/i;
@@ -176,5 +223,5 @@ function build(cycle, { root, beats, profiles }) {
 const sitsOutWhenEmpty = true;
 const W = K.wire(SEAT);
 if (require.main === module) W.main();
-module.exports = { SEAT, sitsOutWhenEmpty, loadSlice: W.load, buildSchoolsSlice: W.build, writeSchoolsSlice: W.write, loadSchoolsSlice: W.load,
+module.exports = { SEAT, sitsOutWhenEmpty, schoolMoneyFacts, loadSlice: W.load, buildSchoolsSlice: W.build, writeSchoolsSlice: W.write, loadSchoolsSlice: W.load,
   isSchoolsSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment: W.enrichAssignment, slicePaths: W.paths };

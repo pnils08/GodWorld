@@ -2116,7 +2116,7 @@ function collectPrivateSchool_(ss, ctx, cycle) {
     var ratio = ratios[f.hood];
     var bill = Math.round(f.kids * yearly / 4 * ratio);
     if (!(bill > 0)) continue;
-    var billed = 0, familyPaid = 0, borrowedBy = {};
+    var billed = 0, familyPaid = 0;
     for (var a = 0; a < f.adultRows.length; a++) {
       // the last adult takes the rounding, so the household pays exactly its bill
       var share = a === f.adultRows.length - 1 ? bill - billed
@@ -2129,7 +2129,7 @@ function collectPrivateSchool_(ss, ctx, cycle) {
       results.payers++;
       results.collected += paid.paid;
       familyPaid += paid.paid;
-      if (paid.borrowed) { results.borrowed++; borrowedBy[a] = true; }
+      if (paid.borrowed) { results.borrowed++; }
       if (iWealth >= 0) {
         aRow[iWealth] = deriveWealthLevel_(iInc >= 0 ? (Number(aRow[iInc]) || 0) : 0, iInher >= 0 ? (Number(aRow[iInher]) || 0) : 0,
           Number(aRow[iNW]) || 0, iDebt >= 0 ? (Number(aRow[iDebt]) || 0) : 0);
@@ -2143,8 +2143,8 @@ function collectPrivateSchool_(ss, ctx, cycle) {
     for (var la = 0; la < f.adultRows.length; la++) {
       var lRow = f.adultRows[la].row;
       var life = String(lRow[iLife] || '');
-      lRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] ' +
-        (borrowedBy[la] ? text.replace(/[.!]\s*$/, '') + ' — more than the savings could hold, borrowed to cover it.' : text);
+      // no borrow tail (builder 2026-12-11: no real-world struggle lines) — the line says what the family paid
+      lRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] ' + text;
       results.lines++;
     }
     ctx.ledger.dirty = true;

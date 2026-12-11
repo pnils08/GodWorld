@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** engine.396 → plan §Open questions (builder 12-11 morning): public school is hood tax, no city payment; rebuild so quality follows home values; check agy's review; show one picture, no lists. pipeline.114 → read Fri 12-11's 18:15 write. pipeline.131 → Cut 7, 8. engine.394 → Task 5, 4, 2. G-EC63 wants a row. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.381 → bench result (output/engine-sheet/2026-12-11-e381-bench) to him; PROD. infrastructure.19 → README §Next up: C120 page check + smoke. engine.397 → bench after Sun 12-13 behind e390 / e393. pipeline.110 → read Mon 12-14. Hold civic.53 (his "Idk"), engine.116.
+**NEXT[engine-sheet]:** engine.381 → plan §Order of work: bench the money rule (output/engine-sheet/2026-12-11-e381-bench/rerun3.sh), counts to him, PROD on his go, then the council lens (G-EC64). infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

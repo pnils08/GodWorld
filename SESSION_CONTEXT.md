@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.114 → read 12-11 18:15 write. pipeline.131 → Cut 7, 8. engine.394 → Task 5, 4, 2. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.381 → plan §Order of work: bench the money rule (output/engine-sheet/2026-12-11-e381-bench/rerun3.sh), counts to him, PROD on his go, then the council lens (G-EC64). infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.
+**NEXT[engine-sheet]:** engine.381 → proposal benched (arm b3 PASS, plan Changelog top); the six changes to him one at a time, PROD on his go, then the council lens (G-EC64). infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

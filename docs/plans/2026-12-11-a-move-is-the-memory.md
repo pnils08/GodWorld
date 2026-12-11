@@ -145,6 +145,8 @@ Nothing else is touched in this job.
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet) — Re-bench of the exact proposal (e381-engine `e703efad8` engine files = e381 `c945d19c0`), SANDBOX 1004 @349, arm b3, one C120 fire from a fresh live sync: PASS 232 s, 0 new Engine_Errors. Against arm a (PROD stage 120): planning-to-leave 22 → 21 (a) vs 22 → 1 (b3); DisplacementRisk max 8 vs 3; moves 8 vs 9, every one `opportunity`, lines 'moving up from X' / 'leaving X for a better fit'; HOUSING_PRESSURE_HIGH 5 vs 0, MASS_EXODUS 2 vs 0; premise lines on deck + seeds 14 vs 0. `output/engine-sheet/2026-12-11-e381-bench/RESULTS-compare-b3.txt`. Sandbox resynced to live (bench code = stage 120 + the three files). No external review (no guest lanes up, builder 12-11). No 'moving down' line fired this week (no move down in either arm). PROD on the builder's word.
+
 - 2026-12-11 (engine-sheet) — Money rule (Task 9) dropped on his word ("everyone will move like crazy"); reverted on the branch. Candidate = moving up / moving down lines, no boom flag, no exodus / pressure hooks, today's move pace.
 
 - 2026-12-11 (engine-sheet) — Builder: the move rule — everyone is looking to move; funds → up as soon as they have them; lose money → fall back; a board game; covered as a data point, not a problem. Task 9 (the board-game move rule) opened from it.

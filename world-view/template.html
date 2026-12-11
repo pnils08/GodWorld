@@ -265,6 +265,8 @@ body.dead #keys, body.dead #hint, body.dead #tip, body.dead #legend, body.dead #
 (function () {
 'use strict';
 var DATA = /*__DATA__*/null;
+// the data comes with its repeated strings in a table (build.js packData, work list M1): put each back where it stands
+if (DATA && DATA.T && DATA.D) DATA = (function (T, o) { function back(v) { if (typeof v === 'string') return v.charCodeAt(0) === 1 ? T[parseInt(v.slice(1), 36)] : v; if (v && typeof v === 'object') for (var k in v) v[k] = back(v[k]); return v; } return back(o); })(DATA.T, DATA.D);
 var $ = function (id) { return document.getElementById(id); };
 if (!window.THREE || !DATA) { // no picture: say which it is (work list M3), and take away the keys that would do nothing
   if (!window.THREE) $('note').textContent = 'The 3D drawing library did not load: the connection is offline or is blocking it. Reload the page to try again.';

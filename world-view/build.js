@@ -964,7 +964,19 @@ const committed = (process.env.COMMITTED || '').split(',').filter(Boolean);
 const readLife = f => (committed.includes(f) ? require('child_process').execSync('git show HEAD:world-view/' + f, { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 }) : fs.readFileSync(path.join(__dirname, f), 'utf8'));
 const lifeSrc = process.env.NOLIFE ? '' : LIFE_FILES.filter(f => !process.env.LIFE || process.env.LIFE.split(',').includes(f)).map(f => '// ---- ' + f + ' ----\n' + readLife(f)).join('\n');
 if (!tpl.includes('/*__LIFE__*/')) { console.error('template has no life marker'); process.exit(1); }
-const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
+// Page weight (work list M1): a line of someone's week is on the page several times over (their card, their day, their
+// whole week, the room it happened in). Every string of 13+ characters that occurs more than once is written once, in
+// a table, and stands in the data as \u0001 + its place in base 36; the page puts them back before reading anything
+// (template.html, under `var DATA`). `module.exports.data` is the data as built, unpacked.
+const packData = d => {
+  const seen = new Map(), walk = o => { if (typeof o === 'string') { if (o.length > 12) seen.set(o, (seen.get(o) || 0) + 1); } else if (o && typeof o === 'object') for (const k in o) walk(o[k]); };
+  walk(d);
+  const T = [], at = new Map(); seen.forEach((c, s) => { if (c > 1) { at.set(s, T.length); T.push(s); } });
+  const rep = o => typeof o === 'string' ? (at.has(o) ? '\u0001' + at.get(o).toString(36) : o) : Array.isArray(o) ? o.map(rep) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rep(v)])) : o;
+  return { T, D: rep(d) };
+};
+const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
+const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

@@ -90,7 +90,7 @@ pointers:
 
 ## Changelog
 
-- 2026-12-11 (research-build S846) — Card swap shown for landing after the 18:15 write: not approved. The branch holds; nothing lands.
+- 2026-12-11 (research-build S846) — Card swap lands after the 18:15 write under the 12-11 cards-everywhere ruling (Changelog below). It implements that ruling and goes no wider: Marbury's slice and dossier_read read the cards. Stance, bag and package lines are not in it.
 
 - 2026-12-11 (research-build S846) — Cut built on branch e394-task5 (`5bc1594d6`), not landed. Marbury's pool on the cards vs the mirror: out are Julio Valencia and Louis Cross (no current card) and Antone Bautista (card has no POPID); in is Henry Calzado. The fourth-wall line adds nothing to the cut, and the third Packet line ('every named player…') is not approved.
 

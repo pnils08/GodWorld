@@ -23,6 +23,10 @@ pointers:
 
 **What that overrules here:** the build clock (`civicBuildCycles_*`), the tend pace and the Proposed / Funded / Standing / Delivering stage machine are the old set-up. This plan's Task 3 as first written (stage the two rows on that machine, a 10- and 12-Cycle draw) is dropped and not to be re-offered. Checked the same hour: the three-stage model (propose, vote, pass / fail) runs only rows of `Type = motion`; the fourteen old rows, these two among them, still run on the old machine — civic.51 plan Tasks 3–7 read `not started`, the M19 ride-out is a report, and M20's standing switch `civicStandStartCycle` is 0 on live. The hub is already in the world: `Transit_Metrics` carries a Fruitvale station every Cycle (C119: 3,126 riders) and the business ledger carries Fruitvale Transit Hub Authority (BIZ-00096, 18 staff).
 
+**Builder's words (2026-12-11, third):** "Baylight is built also and has residents , like I said I changed it to a 3 phase system , why would I leave old initiatives on old code and ask council to do seperate jobs"
+
+**What that sets:** one system. Every row on the tracker runs propose / vote / pass-fail; no old row stays on the old machine and the seats get one job, not two. The gap is the build's, not a choice of his: the three-stage code took only `Type = motion` rows and the fourteen older rows were never carried over. Live C119: Baylight District reads 526 residents on the hood table, 12 tracked citizens, 12 ledger businesses, while INIT-006 still reads `construction-active` with nothing drawn. The fourteen: five passed and running (001, 002, 005, 006, 010), three passed and not on the machine (003, 007, 009), six proposed and never voted (008, 011–015).
+
 **Goal:** Baylight and the Fruitvale Transit Hub spend their money and move toward done by the engine's own clock, the A's stadium ready for opening day, and the page reads how far each is built from that record.
 
 **Rows:** civic.53 · **Owner:** engine-sheet
@@ -71,6 +75,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet) — Builder: one system — no old row stays on old code. Scope is all fourteen rows, not two; Baylight is built and lived in.
 - 2026-12-11 (engine-sheet) — Builder: three-stage rollout is the set-up, the hub is already a transit stop, sign it, clerk stays color. The old-machine staging (Task 3 as written) dropped; Task 3 is now the read of M19 / M20 against these two rows. civic.54 closed.
 - 2026-12-11 (engine-sheet) — Task 1 first half: the feed already opens each stadium (A's early-season, Oaks mid-season); live build dials read; a draw posts no treasury line; share needs no column; T7 yields on a staged row. Calls 1, 2, 4 answered by the code.
 - 2026-12-11 (engine-sheet) — Opened on the builder's word. Live rows, spend gates, the conversion table, T7 and the feed's clock read; nothing built. Five calls open. The clerk's filings are civic.54, his call first.

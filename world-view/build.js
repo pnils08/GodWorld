@@ -11,13 +11,38 @@ const rd = f => fs.readFileSync(BEATS + f + '.jsonl', 'utf8').trim().split('\n')
 const meta = JSON.parse(fs.readFileSync(BEATS + 'meta.json', 'utf8'));
 const CYCLE = String(meta.cycle);
 
-function kindOf(tag) {
-  const t = tag.split('|')[0];
-  if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired)/.test(t)) return ['m', 0];
+// Which line leads a card (builder 2026-12-10: "Big life events first" — a wedding, move, birth, injury, hospital
+// stay or arrest leads; an ordinary day only when the week had none; then, asked which others lead: "Divorce,
+// Death, Becoming an owner"; two in one week: "Family first" — birth and death, wedding and divorce, hospital,
+// arrest, injury, a move, then work). The lowest rank leads; a tie keeps the log's order. Read off the tag the
+// engine wrote: an arrest is the chaos car's own outcome (chaosOutcome:arrested), a chaos injury is a Health line
+// from the ambulance car (utilities/chaosCarsConfig.js: its Health outcome is minor_injury; Critical and
+// Hospitalized are its emergency and its accident). A layoff does not lead (not picked).
+// A ledger bookkeeping line (the same prefixes scripts/cron-saturday-run.js LIVED_BOOKKEEPING holds) is on the
+// person's page and never leads their card.
+const BOOKKEEPING = /^(Updated to Tier|Added to Simulation_Ledger|Emerged into Tier|Intake at Tier|Promoted to Tier)/i;
+function kindOf(tag, text) {
+  const g = String(tag || ''), t = g.split('|')[0];
+  if (BOOKKEEPING.test(String(text || ''))) return ['p', 9];
+  if (t === 'Birth') return ['t', -9];
+  if (t === 'Death') return ['h', -9];
+  if (t === 'Wedding') return ['t', -8];
+  if (t === 'Divorce') return ['h', -8];
+  if (t === 'Hospitalized' || t === 'Critical') return ['h', -7];
+  if (/\|chaosOutcome:arrested(\||$)/.test(g)) return ['h', -6];
+  if (t === 'Sports-Injured' || (t === 'Health' && /\|chaos_cars\|/.test(g))) return ['h', -5];
+  if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', -4];
+  // a retiree's everyday line (PostCareer-<dial>-Up|Down-<size>, the retirement pools) is an ordinary day, not the
+  // turning point; the retirement itself and the post-career events (PostCareer-Travel …) are
+  if (/^PostCareer-[A-Za-z]+-(Up|Down)-[A-Z]$/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
+  if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired|Business-Owner)/.test(t)) return ['m', 0];
   if (/^QoL/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
-  if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', 1];
   if (/^(Household|Relationship|Alliance)/.test(t)) return ['t', 2];
   if (/^(Strain|Friction|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];
+  // the legend's colors for the tags the engine writes most: a tie made or kept and a family line are "family and
+  // ties"; a tie gone quiet or a falling-out is "a hard week". Color only: they lead no sooner than before.
+  if (t === 'Bond' || t === 'ConnectionMaintained' || /-Family-Up-[A-Z]$/.test(t)) return ['t', 6];
+  if (t === 'ConnectionWithdrawn' || t === 'TrustGuarded') return ['h', 6];
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
   if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];
@@ -45,11 +70,24 @@ function momentOf(r) {
   return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
 function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
+const ledgerEarly = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
 const byHood = {};
+// One body (work list T1; builder 2026-11-28: "they appear only where there walking body is at"): someone whose
+// lines this week name more than one street — a mover, on the street they left and the one they came to — stands
+// on one: the ledger's home when a line of theirs is there (after a move, the new street), else the street most
+// of their lines name. Every line of theirs is on that one card; a street's line count stays the rows' own.
+const hoodsOf = new Map();
+life.forEach(r => { if (!hoodsOf.has(r.POPID)) hoodsOf.set(r.POPID, new Map()); const m = hoodsOf.get(r.POPID); m.set(r.Neighborhood, (m.get(r.Neighborhood) || 0) + 1); });
+const streetOf = new Map();
+hoodsOf.forEach((m, id) => {
+  if (m.size < 2) return;
+  const L = ledgerEarly.get(id), home = L ? String(L.Neighborhood || '').trim() : '';
+  streetOf.set(id, m.has(home) ? home : Array.from(m).sort((a, b) => b[1] - a[1])[0][0]);
+});
 life.forEach(r => {
-  const h = (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} });
-  h.lines++;
-  const [k, pr] = kindOf(r.EventTag);
+  (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} }).lines++;
+  const st = streetOf.get(r.POPID) || r.Neighborhood, h = (byHood[st] = byHood[st] || { lines: 0, people: {} });
+  const [k, pr] = kindOf(r.EventTag, r.EventText);
   const p = (h.people[r.POPID] = h.people[r.POPID] || { id: r.POPID, n: r.Name || '', c: 0, pr: 99 });
   if (!p.n && r.Name) p.n = r.Name;
   p.c++;
@@ -58,7 +96,7 @@ life.forEach(r => {
 });
 
 // ---------- who each person is: sex, age band, role (ledger), and the last thing they said (reflections) ----------
-const ledger = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
+const ledger = ledgerEarly;
 // Same year and same bands the engine uses: simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js)
 // and deriveLifeState_ (phase05-citizens/citizenContextBuilder.js). If either changes there, change it here.
 const SIM_YEAR = 2040 + (Math.ceil(Number(CYCLE) / 52) - 1);
@@ -90,6 +128,14 @@ biz.forEach(x => { (String(x.Key_Personnel || '').match(/POP-\d+/g) || []).forEa
 function history(text) {
   return String(text || '').split('\n').map(l => /^(Y(\d+)C(\d+))\s+—\s+\[([^\]]+)\]\s+(.+)$/.exec(l.trim())).filter(m => m && (Number(m[2]) - 1) * 52 + Number(m[3]) < Number(CYCLE)).slice(-6).reverse().map(m => [m[1], m[5]]);
 }
+// A hospital stay still open this cycle (work list N5; builder 2026-11-29: "a quiet presence"): the person's page
+// says it beside their lines, from the Hospital_Ledger row's own cause and admit cycle. Open is the health desk's
+// rule (scripts/buildHealthSlice.js stayOpen, engine.364): admitted by this cycle, no discharge or one past it —
+// never StatusNow, which three closed pre-engine.364 rows still carry as 'active'. Nothing is drawn on the street.
+const openStay = new Map();
+{ let hosp = []; try { hosp = rd('Hospital_Ledger'); } catch (e) { console.warn('world-view: no Hospital_Ledger in the dump; no open stays on a person\'s page'); }
+  const num = v => (String(v == null ? '' : v).trim() === '' || !isFinite(Number(v)) ? null : Number(v));
+  hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; if (!openStay.has(r.POPID)) openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); } // the first open row, as the check reads it
 function who(id) {
   const L = ledger.get(id), o = {};
   if (L) {
@@ -111,6 +157,7 @@ function who(id) {
     const rn = runs.get(id); if (rn) o.runs = rn.map(x => ({ id: x.BIZ_ID, n: x.Name, hood: x.Neighborhood }));
     const hist = history(L.LifeHistory); if (hist.length) o.hist = hist;
   }
+  const st = openStay.get(id); if (st) o.care = st;
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -118,7 +165,7 @@ function who(id) {
 
 const notShownEarly = [];
 const loose = new Map();
-lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
+lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag, r.EventText); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
 const placed = new Set();
 // a person whose rows carry no Name takes the ledger's; with no name anywhere they cannot be shown
 Object.keys(byHood).forEach(name => { const h = byHood[name]; Object.keys(h.people).forEach(id => { const p = h.people[id]; if (!p.n) p.n = nameOf(id); if (!p.n) { delete h.people[id]; notShownEarly.push(id); } }); });
@@ -398,7 +445,7 @@ const BLOCK_MIN = 60; // a residential block is at least this long, however few 
 // phase02-world-state/getSimHoliday.js). The sheet says where and how much: the row's Scenes tags (`FirstFriday:4`,
 // `Halloween:3`; authored canon). The tiers are the engine's own (applyCityDynamics.js applyHolidayModifiers_): a First
 // Friday weight of 3 or more is the arts walk's epicentre, 1 or 2 spillover, none the citywide lift (said in the top
-// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it. The name on the banner is the
+// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it; elsewhere it is said, not drawn. The name on the banner is the
 // street's own world event when the week's ledger has one ("KONO First Friday Gallery Hop"), else the calendar's label.
 // NIGHT=<FirstFriday|Halloween|...> draws every street as if the calendar said so (a look-test; the top line says so).
 const nightTest = process.env.NIGHT || '';
@@ -412,8 +459,10 @@ if (nightTest) console.warn('world-view: NIGHT — every street is drawn as on '
     const rowHol = String(row.Holiday || '').trim(), ff = /^true$/i.test(String(row.FirstFriday)) || nightTest === 'FirstFriday';
     const hol = nightTest && nightTest !== 'FirstFriday' ? nightTest : rowHol && rowHol !== 'none' ? rowHol : '';
     let night = null;
-    if (hol && scenes[hol] > 0) night = { n: hol, label: labelOf(hol), w: scenes[hol] };
-    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = { n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 };
+    // a holiday the street's Scenes do not carry is still the calendar's week: said in the top line, nothing drawn (weight 0, as a First Friday off the walk is)
+    if (hol) night = { n: hol, label: labelOf(hol), w: scenes[hol] || 0 };
+    // a First Friday that outweighs (or ties) the holiday is the night; a holiday it displaced that the Scenes do not dress is still said (also)
+    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = Object.assign({ n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 }, night && !night.w ? { also: night.label } : {});
     if (night) { if (nightTest) night.test = 1; h.night = night; }
   });
 }

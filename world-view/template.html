@@ -40,6 +40,7 @@ body { background: var(--night); color: var(--ink); font-family: var(--display);
 #canon { margin: 8px 0 0; font: italic 400 clamp(16px, 2.4vw, 21px)/1.25 var(--story); max-width: 34ch; text-wrap: balance; }
 #facts { margin: 6px 0 0; font-size: 13px; color: var(--dim); max-width: 46ch; line-height: 1.4; }
 #facts b { color: var(--ink); font-weight: 500; }
+#facts button.day[aria-pressed="true"] { color: var(--gold); text-decoration: none; font-weight: 600; }
 #keys { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 #keys:not(.open) .x { display: none; }
 #bMore { padding-inline: 13px; letter-spacing: .08em; }
@@ -238,7 +239,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 </div>
 <div id="places" hidden><svg id="cityMap" role="img" aria-label="The neighborhoods, drawn by which border which"></svg><p id="mapNote"></p><ul id="placeList"></ul></div>
 <div id="people" hidden><div class="in">
-  <label for="q">Find someone by name, job or neighborhood</label>
+  <label for="q">Find someone by name, job, neighborhood, or anything in their week</label>
   <input id="q" type="search" autocomplete="off" spellcheck="false">
   <p id="pcount"></p>
   <ul id="peopleList"></ul>
@@ -1225,7 +1226,8 @@ function build(idx, onBlk) {
     if (d.hh) { var lead = byHome[d.hh]; if (!lead) byHome[d.hh] = o; else { lead.kin = (lead.kin || 0) + 1; o.lead = lead; o.rank = lead.kin; o.post = false; } }
     o.z = o.z0;
   });
-  // People who know each other (DATA.ties) share a side of the street, since nobody here crosses the road: each
+  // People who know each other (DATA.ties) share a side of the street (a walk to someone known does not use the
+  // crossings; a walk to a door, work or a place of the day does — life-people.js canCross): each
   // knot of people tied to one another, households included, gathers on one side along one stretch of it, each
   // of them changing places with someone tied to nobody here. Someone posted outside their business stays there. life-people.js is handed the
   // ties between two people who are both here and not of one household (those already walk together).
@@ -1294,6 +1296,8 @@ function build(idx, onBlk) {
   });
   kit.ties = tiesHere;
   kit.people = people; // (the traffic file finds a citizen here when a chaos car has come for them)
+  // a chaos car's own citizen is on the pavement whatever the part of the day (the car comes for them)
+  (H.chaos || []).forEach(function (ev) { if (ev.p) people.forEach(function (o) { if (o.d.id === ev.p) o.keep = true; }); });
   if (typeof LIFE.people === 'function') LIFE.people(kit, people);
 
   // the way out: a gate onto the next place
@@ -1310,7 +1314,7 @@ function build(idx, onBlk) {
 
   scene.add(root);
   var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
-  return { ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1372,11 +1376,13 @@ function pickNames() {
   CARDS.forEach(function (s, i) { if (s.p && (i >= max || s.p.f < 0.8 || s.p.dist > (walking && s.p !== pinned ? 13 : 34))) { if (s.p === pinned) pinned = null; setCard(s, null); } else if (s.p) setWith(s); });
   var taken = CARDS.filter(function (s) { return s.p; }).map(function (s) { return s.p; });
   var free = CARDS.filter(function (s, i) { return i < max && !s.p; });
+  // someone with a big life event this week gets their card as the flight reaches them, cards on or off (once a pass)
+  if (!cardsOn && !pinned && !walking) { var bigp = world.people.filter(function (p) { return p.d.pr < 0 && !p.seen && p.f > 7 && p.f < 24; }).sort(function (a, b) { return a.d.pr - b.d.pr || a.f - b.f; })[0]; if (bigp) { bigp.seen = true; pinned = bigp; } }
   if (free.length && !cardsOn) { if (pinned && taken.indexOf(pinned) < 0) { taken.push(pinned); setCard(free.shift(), pinned); } }
   else if (free.length) {
     var c = walking
       ? world.people.filter(function (p) { return p.f > 1 && p.dist < 10 && taken.indexOf(p) < 0; }).sort(function (a, b) { return a.dist - b.dist; })
-      : world.people.filter(function (p) { return p.f > 7 && p.f < 24 && taken.indexOf(p) < 0 && !p.seen && (!world.sdNow || Math.abs(world.sdNow) < 0.5 || p.x * world.sdNow > 0); }).sort(function (a, b) { return (b.meet || b.at ? 1 : 0) - (a.meet || a.at ? 1 : 0) || (words ? (b.d.said ? 1 : 0) - (a.d.said ? 1 : 0) : 0) || a.d.pr - b.d.pr || a.f - b.f; });
+      : world.people.filter(function (p) { return p.f > 7 && p.f < 24 && taken.indexOf(p) < 0 && !p.seen && (!world.sdNow || Math.abs(world.sdNow) < 0.5 || p.x * world.sdNow > 0); }).sort(function (a, b) { return (a.d.pr < 0 ? a.d.pr : 0) - (b.d.pr < 0 ? b.d.pr : 0) || (b.meet || b.at ? 1 : 0) - (a.meet || a.at ? 1 : 0) || (words ? (b.d.said ? 1 : 0) - (a.d.said ? 1 : 0) : 0) || a.d.pr - b.d.pr || a.f - b.f; });
     for (var i = 0; i < c.length && free.length; i++) {
       var p = c[i]; if (!walking && taken.some(function (q) { return Math.abs(q.z - p.z) < (q.s === p.s ? 11 : 5); })) continue;
       p.seen = true; taken.push(p); setCard(free.shift(), p);
@@ -1436,13 +1442,24 @@ function facts() {
   // where the street stands on the direction scale, in the engine's own word (decay | steady | growth)
   if (H.state && !H.isBlock) bits.push([(H.state.scale > 0 ? '+' : H.state.scale < 0 ? '\u2212' : '') + Math.abs(H.state.scale), ' ' + H.state.dir + (H.state.since ? ' since week ' + H.state.since : '') + (H.state.test ? ' (look-test)' : '')]);
   // a night out: the calendar's name, and the engine's own three tiers for it
-  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? ' on this street' : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.test ? ' (look-test)' : '')]);
+  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? (H.night.w >= 1 ? ' on this street' : ' this week') : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.also ? ' · ' + H.night.also + ' this week' : '') + (H.night.test ? ' (look-test)' : '')]);
   $('hood').textContent = H.name;
   $('canon').textContent = H.isBlock ? 'The residential block, off the main street' : world.ST.q ? '“' + world.ST.q + '”' : '';
   var fx = $('facts'); fx.textContent = 'Week ' + DATA.cycle + '. ';
   bits.forEach(function (bit, bi) { if (bi) fx.appendChild(document.createTextNode(' \u00B7 ')); bit.forEach(function (part, pi) { if (pi % 2 === 0 && part !== '') { var bEl = document.createElement('b'); bEl.textContent = String(part); fx.appendChild(bEl); } else if (part !== '') fx.appendChild(document.createTextNode(String(part))); }); });
   fx.appendChild(document.createTextNode('.'));
   if (H.nums) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'nums'; nb.textContent = 'The street\u2019s numbers'; nb.addEventListener('click', startNums); fx.appendChild(document.createTextNode(' ')); fx.appendChild(nb); }
+  // The street opens on its sharpest fact of the week (builder 2026-12-10: "Open on the sharp fact"): the person whose
+  // card leads with a big life event (build.js kindOf, rank under 0), the biggest first — their name and the engine's
+  // line, said under the street's facts; tap it for their page. A street with none opens as before.
+  var sharp = H.isBlock ? [] : H.people.filter(function (d) { return d.pr < 0; }).sort(function (a, b) { return a.pr - b.pr; });
+  if (sharp.length) {
+    var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'nums sharp'; sb.textContent = sharp[0].n + ' \u2014 ' + sharp[0].x;
+    sb.addEventListener('click', function () { startVisit(sharp[0]); });
+    fx.appendChild(document.createElement('br')); fx.appendChild(document.createTextNode('This week: ')); fx.appendChild(sb);
+    if (sharp.length > 1) fx.appendChild(document.createTextNode(' \u00B7 and ' + (sharp.length - 1) + ' more with a big week here'));
+  }
+  if (world.setPart) { var db = document.createElement('span'); db.id = 'dayBar'; fx.appendChild(document.createElement('br')); fx.appendChild(db); paintDay(); }
   var loose = looseNotes();
   if (loose.length) { var wb = document.createElement('button'); wb.type = 'button'; wb.className = 'nums'; wb.textContent = 'This week here (' + loose.length + ')'; wb.addEventListener('click', startWeek); fx.appendChild(document.createTextNode(' \u00B7 ')); fx.appendChild(wb); }
 }
@@ -1539,8 +1556,25 @@ function go(idx, startAt, who, toBlk) {
     if (queued) { var q = queued; queued = null; go(q[0], q[1], q[2], q[3]); }
   }, world ? 400 : 0);
 }
+// The day on the street (work list I7; builder 2026-12-10: "People first, light later", and of how it moves: "Both").
+// A pass down a street is its morning, its afternoon and its evening, a third of the way each; the three words under
+// the street's facts say which, and a tap on one holds the street there (a tap on the held one lets the day run).
+// Who is out in a part, and where they walk, is life-people.js (k.setPart) reading each person's own timed lines.
+// The light does not change: the street is still its one dusk.
+var dayHold = DBG && DBG.part != null ? DBG.part : null; // (look-test: WV_DEBUG.part holds the street at a part from the start)
+function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); paintDay(); }
+function paintDay() {
+  var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';
+  DAY_WORD.forEach(function (word, w) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nums day'; b.textContent = word; b.setAttribute('aria-pressed', w === world.part ? 'true' : 'false');
+    b.addEventListener('click', function () { if (dayHold === w) dayHold = null; else { dayHold = w; setDay(w); } paintDay(); });
+    if (w) el.appendChild(document.createTextNode(' \u00B7 ')); el.appendChild(b);
+  });
+  el.appendChild(document.createTextNode(' \u2014 ' + world.outNow() + ' out' + (dayHold != null ? ', held (tap it again to let the day run)' : '')));
+}
 function step(dt) {
   var W = world; W.t += dt;
+  if (W.setPart) { var dayNow = dayHold != null ? dayHold : Math.max(0, Math.min(2, Math.floor((10 - W.z) / (10 - W.gz) * 3))); if (dayNow !== W.part) setDay(dayNow); }
   var t = W.t, i; liftView();
   W.diskMat.uniforms.t.value = t;
   W.gateName.material.opacity = Math.max(0, Math.min(1, (W.z - W.gz - 16) / 14));
@@ -1792,7 +1826,9 @@ window.addEventListener('blur', function () { held = {}; });
 Array.prototype.forEach.call(document.querySelectorAll('#keys button'), function (b) { b.addEventListener('click', function (e) { if (e.detail) b.blur(); }); });
 $('places').addEventListener('click', function (e) { if (e.target.id === 'places') { $('places').hidden = true; $('bPlaces').textContent = 'Places'; } });
 var ALLP = [];
-DATA.hoods.forEach(function (H, hi) { H.people.forEach(function (d) { ALLP.push({ h: hi, d: d, hood: H.name, key: (d.n + ' ' + (d.role || '') + ' ' + H.name).toLowerCase() }); }); });
+DATA.hoods.forEach(function (H, hi) { H.people.forEach(function (d) { ALLP.push({ h: hi, d: d, hood: H.name, key: (d.n + ' ' + (d.role || '') + ' ' + H.name).toLowerCase(),
+  // the rest a search reads (2026-12-10): their id, where they work or worked, what they run, their home street, every line of their week, what they said
+  more: [[d.id || ''], [d.emp ? 'Works at ' + d.emp : ''], [d.fmr && d.fmr !== 'self-employed' ? 'Formerly at ' + d.fmr : ''], (d.runs || []).map(function (x) { return 'Key person at ' + x.n; }), [d.lives ? 'Lives in ' + d.lives : ''], d.all.map(function (a) { return a[1]; }), [d.said ? '\u201C' + d.said.x + '\u201D' : '']].reduce(function (a, b) { return a.concat(b); }, []).filter(Boolean) }); }); });
 var BYID = {}; ALLP.forEach(function (e) { if (e.d.id) BYID[e.d.id] = e; });
 // by name, for rows that name a person without an id (the sports feed): only a name one person on the page has
 var BYNAME = {}, NAMEN = {}; ALLP.forEach(function (e) { NAMEN[e.d.n] = (NAMEN[e.d.n] || 0) + 1; }); ALLP.forEach(function (e) { if (NAMEN[e.d.n] === 1) BYNAME[e.d.n] = e; });
@@ -1810,19 +1846,28 @@ DATA.hoods.forEach(function (H, hi) { (H.notes || []).forEach(function (nt, ni) 
   else if (nt.k === 's' && nt.names) nt.names.split(/,\s*/).forEach(function (raw) { var e = BYNAME[raw.replace(/\s*\([^)]*\)\s*$/, '')]; if (e) put(e.d.id, 'Named on the sports feed: ' + nt.x); });
 }); });
 ALLP.sort(function (a, b) { return (a.d.tier || 9) - (b.d.tier || 9) || (b.d.fame || 0) - (a.d.fame || 0) || b.d.all.length - a.d.all.length || (a.d.n < b.d.n ? -1 : 1); });
+var PSHOW = 60, PQ = null;
 function listPeople() {
-  var q = $('q').value.trim().toLowerCase(), ul = $('peopleList'), hits = q ? ALLP.filter(function (e) { return e.key.indexOf(q) >= 0; }) : ALLP;
+  var q = $('q').value.trim().toLowerCase(), ul = $('peopleList'), hits = ALLP.map(function (e) { return { e: e }; });
+  if (q !== PQ) { PQ = q; PSHOW = 60; }
+  if (q) {
+    // a name, job or street first; then anyone whose id, work, home, a line of their week or own words holds it, with that line shown
+    var named = ALLP.filter(function (e) { return e.key.indexOf(q) >= 0; }), rest = [];
+    ALLP.forEach(function (e) { if (e.key.indexOf(q) >= 0) return; for (var i = 0; i < e.more.length; i++) if (e.more[i].toLowerCase().indexOf(q) >= 0) { rest.push({ e: e, why: e.more[i] }); return; } });
+    hits = named.map(function (e) { return { e: e }; }).concat(rest);
+  }
   ul.textContent = '';
-  hits.slice(0, 60).forEach(function (e) {
-    var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button';
-    b.textContent = e.d.n; sm.textContent = (e.d.role ? e.d.role + ' · ' : '') + e.hood; b.appendChild(sm);
+  hits.slice(0, PSHOW).forEach(function (h) {
+    var e = h.e, li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button';
+    b.textContent = e.d.n; sm.textContent = (e.d.role ? e.d.role + ' · ' : '') + e.hood + (h.why ? ' · ' + (h.why.length > 110 ? h.why.slice(0, 108) + '…' : h.why) : ''); b.appendChild(sm);
     b.addEventListener('click', function () { closePeople(); go(e.h, 0, e.d); });
     li.appendChild(b); ul.appendChild(li);
   });
+  if (hits.length > PSHOW) { var ml = document.createElement('li'), mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Show ' + Math.min(60, hits.length - PSHOW) + ' more'; mb.addEventListener('click', function () { PSHOW += 60; listPeople(); }); ml.appendChild(mb); ul.appendChild(ml); }
   var hidden = q ? (DATA.notShown || []).filter(function (e) { return (e.n + ' ' + (e.role || '')).toLowerCase().indexOf(q) >= 0; }) : [];
   hidden.slice(0, 12).forEach(function (e) { var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button'; b.disabled = true; b.textContent = e.n; sm.textContent = 'Had a week on record, not on a street: ' + e.why + '.'; b.appendChild(sm); li.appendChild(b); ul.appendChild(li); });
   if (!hits.length && hidden.length) { $('pcount').textContent = hidden.length + ' recorded this week but not shown on a street.'; return; }
-  $('pcount').textContent = hits.length ? (q ? hits.length + ' found' : ALLP.length + ' people had a week on record') + (hits.length > 60 ? ', showing 60. Type to narrow it.' : '.') : 'Nobody by that name had a week on record.';
+  $('pcount').textContent = hits.length ? (q ? hits.length + ' found' : ALLP.length + ' people had a week on record') + (hits.length > PSHOW ? ', showing ' + PSHOW + '.' : '.') : 'Nobody had a week on record that says that.';
 }
 // what is under a tap: the nearest person or business sign/front, judged on screen
 function pick(px, py) {
@@ -2669,6 +2714,7 @@ function saidBlock(body, sd) { var bq = mk('blockquote', '“' + sd.x + '”'); 
 function startVisit(d) {
   var p = world.people.filter(function (o) { return o.d === d; })[0]; if (!p) return;
   endVisit(true); if (walking) setWalk(false);
+  if (world.bring) world.bring(p); // whoever is being read about is on the pavement, whatever the part of the day
   visiting = p; world.people.forEach(function (o) { o.hold = o === p || (d.hh && o.d.hh === d.hh); });
   document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var minor = d.ab === 'child' || d.ab === 'teen', bits = [], body = $('pBody');
@@ -2684,6 +2730,7 @@ function startVisit(d) {
   if (d.from) lines.push('From ' + d.from + '.');
   if (d.emp) lines.push('Works at ' + d.emp + '.');
   else if (d.fmr) lines.push(d.fmr === 'self-employed' ? 'Formerly self-employed.' : 'Formerly at ' + d.fmr + '.');
+  if (d.care) lines.push('In care since week ' + d.care.since + ': ' + d.care.cause + '.');
   if (d.runs) lines.push('Key person at ' + d.runs.map(function (x) { return x.n + ' (' + x.hood + ')'; }).join(', ') + '.');
   if (d.mods) lines.push((d.arch ? d.arch + ': ' : '') + d.mods + '.');
   $('pName').textContent = d.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });

@@ -36,6 +36,9 @@ function readSources(root) {
     reflections: readRows(path.join(beats, 'Reflection_Intake.jsonl')),
     businesses: readRows(path.join(beats, 'Business_Ledger.jsonl')),
     households: readRows(path.join(beats, 'Household_Ledger.jsonl')),
+    // the show's applied nights under this root (the run's own tree; a test's private tree has none)
+    undockedNights: (() => { try { return require('./undockedShowRecord.js').loadNights({ root: path.join(root, 'output', 'spacemolt-show') }); } catch (e) { return undefined; } })(),
+    hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
     style: require(path.join(root, 'world-view/hoods.js')),
@@ -162,16 +165,17 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
   // A street's night out (work list I8): shown only when the street's own sheet row says the week is one (FirstFriday
-  // TRUE, or a Holiday its Scenes carry), at the weight its Scenes give. A look-test build (NIGHT=) is reported.
+  // TRUE, or the row's Holiday), at the weight its Scenes give (0: said in the top line, nothing drawn). A look-test build (NIGHT=) is reported.
   {
     const rows = readRows(path.join(process.env.BEATS ? path.resolve(process.env.BEATS) : path.join(__dirname, '..', 'output', 'beats'), 'Neighborhood_Map.jsonl')).filter(r => String(r.Cycle) === String(build.data.cycle)), on = [];
     build.data.hoods.forEach(h => {
       const n = h.night; if (!n) return;
       if (n.test) { on.push(h.name + ' (look-test)'); return; }
       const row = rows.find(r => r.Neighborhood === h.name), sc = {}; String((row || {}).Scenes || '').split(',').forEach(t => { const m = t.trim().match(/^([A-Za-z]+):(\d+)$/); if (m) sc[m[1]] = +m[2]; });
-      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n && sc[n.n] > 0);
+      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n);
       if (!ok) fail('night', h.name, `drawn as on ${n.n}; the sheet row does not say so`);
       else if (n.w !== (sc[n.n] || 0)) fail('night', h.name, `${n.n} weight ${n.w}, the sheet's Scenes give ${sc[n.n] || 0}`);
+      else if (n.also !== undefined && !(n.n === 'FirstFriday' && String(row.Holiday || '').trim() && String(row.Holiday).trim() !== 'none' && !(sc[String(row.Holiday).trim()] > 0))) fail('night', h.name, `also says ${n.also}; the sheet row has no undressed holiday beside the First Friday`);
       else on.push(`${h.name} ${n.label} ${n.w}`);
     });
     if (on.length) reports.push('a night out: ' + on.join(', '));
@@ -210,7 +214,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   // this week, by the show's own reader; named and given a role as the ledger has them; the line is that reader's own.
   {
     const u = build.data?.undocked; let U = null, nights = null;
-    try { U = require('./undockedShowRecord.js'); nights = U.loadNights().filter(n => n.cycle <= Number(build.data.cycle)); } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
+    try { U = require('./undockedShowRecord.js'); nights = (Array.isArray(sources.undockedNights) ? sources.undockedNights : U.loadNights()).filter(n => n.cycle <= Number(build.data.cycle)); /* sources.undockedNights: a test's own nights; the run reads the show's record */ } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
     if (nights) {
       const n = nights[nights.length - 1];
       if (!n) { if (u) fail('undocked', u.id, 'a pilot is shown and the show has no applied night'); }
@@ -296,6 +300,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       if (typeof id !== 'string' || !/^POP-\d{5}$/.test(id) || !ledger.has(id)) {
         fail('identity', where, 'missing or unknown POPID'); continue;
       }
+      if (shownPeople.has(id)) fail('identity', where, `${id} is drawn on a second street; one body stands on one`);
       shownPeople.add(id);
       const rows = byPerson.get(id) || [];
       if (!rows.length) fail('identity', where, `no current event rows for ${id}`);
@@ -352,6 +357,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
           }
           if (p.home.type !== (home.HouseholdType || '') || p.home.housing !== (home.HousingType || '')) fail('home', where, 'household type/housing mismatch');
         }
+      }
+      { // an open hospital stay on the page is the Hospital_Ledger row's own, and every open stay of a shown person is on it
+        const stay = (sources.hospital || []).find(r => r.POPID === id && String(r.Cause || '').trim() && String(r.AdmitCycle).trim() !== '' && Number(r.AdmitCycle) <= Number(cycle) && (String(r.DischargeCycle || '').trim() === '' || Number(r.DischargeCycle) > Number(cycle)));
+        if (p.care !== undefined && !(stay && p.care.since === Number(stay.AdmitCycle) && p.care.cause === String(stay.Cause).trim())) fail('care', where, 'no open Hospital_Ledger stay says this');
+        if (stay && p.care === undefined) fail('care', where, 'an open Hospital_Ledger stay is not on their page');
       }
       if (p.emp !== undefined) {
         const emp = businesses.get(l.EmployerBizId);
@@ -561,12 +571,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     const facts = r => { const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
       return { bc: t.indexOf('bond:called') >= 0, wk: tag('with:'), sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
     const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; f.hood = String(r.Neighborhood || '').trim(); if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
-    // A person's day on a street is their timed rows that happened on that street (the page files a line under
-    // the row's own Neighborhood) plus their rows with none. C118: 8 people moved at the fire — the week's rows
-    // on the old street, the move on the new one — and the citywide count failed each on the new street.
+    // One body (2026-12-10): a person stands on one street and their day is every timed row of theirs this cycle,
+    // whichever street the row names (a mover's week on the old street travels with them to the new one).
     let n = 0, walked = 0;
     for (const h of hoods) for (const p of arr(h?.people || [], `${h?.name}.people`)) {
-      const biz = arr(h.biz || [], `${h.name}.biz`), mine = (timed.get(p?.id) || []).filter(f => !f.hood || f.hood === h.name), day = arr(p?.day || [], `${h.name}.${p?.id}.day`);
+      const biz = arr(h.biz || [], `${h.name}.biz`), mine = (timed.get(p?.id) || []).slice(), day = arr(p?.day || [], `${h.name}.${p?.id}.day`);
       if (day.length !== mine.length) fail('day', `${h.name}/${p?.id}`, `${mine.length} timed rows this cycle, ${day.length} on the day`);
       let last = 0;
       for (const m of day) {

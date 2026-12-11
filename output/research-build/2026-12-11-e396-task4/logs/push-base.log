@@ -1,0 +1,16 @@
+MODE base COMMIT 79c37d279 FILES []
+STAGE_DIR /tmp/claude-0/-root-GodWorld/1cf27083-4b24-44db-aec2-5036861f67a7/scratchpad/e396t4-base-1796979835/stage
+PROD pull = stage 118 (168 files)
+staged differs from stage118 in exactly 0 files: []
+manifest written: /root/GodWorld/output/research-build/2026-12-11-e396-task4/bench-pushed-base.sha256 (168 files)
+PUSH TARGET scriptId (staged .clasp.json): "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2" — SANDBOX, prod id absent
+deployments before:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @339 - bench = stage 117 + engine.396 Task 2a + 2b school money (5 files at 7690dfb4c), arms b and c
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task4/bench-pushed-base.sha256
+DEPLOY TARGET scriptId: "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2"
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @340
+deployments after:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @340 - bench = PROD stage 118 (engine.396 Task 2 arm a), 2026-12-11
+PUSHED_AT 1796979880 Fri Dec 11 03:04:40 CST 2026

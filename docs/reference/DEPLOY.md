@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Current (2026-12-11 03:32, research-build):** PROD = **stage 119 @254** (stage 118 + engine.396 Task 4, 2 files at `79c37d279`; manifest `output/research-build/2026-12-11-e396-task4/stage119.sha256`; DEPLOY_HISTORY §PROD stage 119). Bench SANDBOX 1004 **@341** = stage 119's tree, data synced to live C119, guard 0, fire record C120 cleared, the trial `School_Roll` tab deleted. Next bench user: engine-sheet engine.390 after Sun 2026-12-13, basing on `stage119.sha256` or what follows it here.
+
 **Current (2026-12-11 02:41, research-build):** PROD = **stage 118 @253** (stage 117 + engine.396 Task 2a + 2b, 5 files at `7690dfb4c`; manifest `output/research-build/2026-12-11-e396-task2/stage118.sha256`; DEPLOY_HISTORY §PROD stage 118). Bench SANDBOX 1004 **@339** = stage 118's tree, data synced to live C119, guard 0, fire record C120 cleared, no trial plants left (checked: no `SchoolPath` column, no `School_Roll` tab). Next bench user: research-build engine.396 Task 4 (branch e396-4); engine-sheet engine.390 after Sun 2026-12-13, basing on `stage118.sha256` or what follows it here.
 
 **Current (2026-12-11 01:44, research-build):** PROD = **stage 117 @252** (stage 116 + engine.396 Task 1, 4 files at `861f4f405`; manifest `output/research-build/2026-12-11-e396-task1/stage117.sha256`; DEPLOY_HISTORY §PROD stage 117). Bench SANDBOX 1004 **@337** = stage 117's tree (the e396 candidate), data synced to live C119, guard 0, fire record C120 cleared. Next bench user: research-build engine.396 Task 2a / 2b (tonight); engine-sheet engine.390 after Sun 2026-12-13, basing on `stage117.sha256` or what follows it here.

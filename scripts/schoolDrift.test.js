@@ -108,8 +108,8 @@ console.log('engine.192 — rows without the columns are left alone');
 })();
 
 // ════════ engine.396 Task 2a — the weights as dials, the floor, the mark, the standing school, the public quarter ════════
-const MAIN_DRIFT = (() => { // the drift as main carries it (git show main:...), for the byte-same check; absent in a tree with no git → skipped
-  try { const src = require('child_process').execSync('git show main:phase03-population/updateNeighborhoodDemographics.js', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+const MAIN_DRIFT = (() => { // the drift as it stood before engine.396 Task 2a (commit 861f4f405), for the byte-same check; absent in a tree with no git → skipped
+  try { const src = require('child_process').execSync('git show 861f4f405:phase03-population/updateNeighborhoodDemographics.js', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
     const m = { Logger: { log: () => {} }, Math, Object, Array, Number, String, JSON, Date, isFinite, isNaN, parseFloat, parseInt, console, safeRand_: () => () => 0.5, pushMissingConfigWarning_: () => {}, simYearOf_: () => 2042 };
     vm.createContext(m); vm.runInContext(src, m); return /schoolPressureWeight/.test(src) ? null : m; } catch (e) { return null; }
 })();
@@ -120,7 +120,7 @@ const LIVE_OPTS = { nState: { Downtown: { housingPressure: 6.5, crimeIndex: 0.9 
 
 console.log('engine.396 — at the seeds the drift is the one main carries');
 (function () {
-  if (!MAIN_DRIFT) { console.log('  (main already carries the dials, or no git: byte-same check skipped)'); return; }
+  if (!MAIN_DRIFT) { console.log('  (no git, or the pre-2a commit is not in this clone: byte-same check skipped)'); return; }
   const a = demo(LIVE), b = demo(LIVE);
   let same = true, at = '';
   for (let i = 0; i < 60 && same; i++) {

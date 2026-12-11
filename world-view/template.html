@@ -1225,7 +1225,8 @@ function build(idx, onBlk) {
     if (d.hh) { var lead = byHome[d.hh]; if (!lead) byHome[d.hh] = o; else { lead.kin = (lead.kin || 0) + 1; o.lead = lead; o.rank = lead.kin; o.post = false; } }
     o.z = o.z0;
   });
-  // People who know each other (DATA.ties) share a side of the street, since nobody here crosses the road: each
+  // People who know each other (DATA.ties) share a side of the street (a walk to someone known does not use the
+  // crossings; a walk to a door, work or a place of the day does — life-people.js canCross): each
   // knot of people tied to one another, households included, gathers on one side along one stretch of it, each
   // of them changing places with someone tied to nobody here. Someone posted outside their business stays there. life-people.js is handed the
   // ties between two people who are both here and not of one household (those already walk together).

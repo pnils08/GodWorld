@@ -405,11 +405,38 @@ function journalLinesFromManifest(manifest) {
   return out;
 }
 
+// pipeline.114 (2026-12-10, Jax C119 held: Delia Vargas-Ruiz's own page question read as fabricated speech): a page
+// fact names its page three ways — "…index.jsonl cp-…" (buildVoicesSlice.js :183), "…index.jsonl <docId>" (the roster
+// fact buildJaxRecordSlice.js :44 passes on: the store's doc id, not the customId) and a bare "cp-…" (a street
+// candidate's page evidence, livedExperiencePacket.js evidenceFor). Until this cut only the first resolved, so the
+// 96 page facts on Jax's C119 manifest showed the gate no page at all. Tokens that are no page ("roster", "(…") drop.
+function pageTokensFromFacts(facts) {
+  const out = [];
+  for (const f of facts || []) {
+    const src = String((f && f.src) || '');
+    const m = /citizen_pages\/index\.jsonl (\S+)/.exec(src);
+    const tok = m ? m[1] : (/^cp-\S+$/.test(src) ? src : null);
+    if (!tok || tok === 'roster' || tok.charAt(0) === '(') continue;
+    if (out.indexOf(tok) < 0) out.push(tok);
+  }
+  return out;
+}
+// A draft names the people it quotes. With `deps.draft` set, only the pages of owners the draft names (full name, or
+// the surname as a word) are shown — a roster seat's manifest carries every citizen with a page. No owner named
+// keeps every page: the filter never removes the gate's only evidence.
+function draftNamesOwner(draft, name) {
+  const d = String(draft || ''), n = String(name || '').trim();
+  if (!n) return false;
+  if (d.indexOf(n) >= 0) return true;
+  const last = n.split(/\s+/).pop();
+  return last.length >= 4 && new RegExp('(^|[^A-Za-z])' + last.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z]|$)').test(d);
+}
+
 function pageLinesFromManifest(manifest, deps) {
   const journal = journalLinesFromManifest(manifest);
   const facts = (manifest && manifest.approvedFacts) || [];
   const subjects = new Map(((manifest && manifest.approvedSubjects) || []).map(s => [s.id, s.name]));
-  const wanted = facts.map(f => /citizen_pages\/index\.jsonl (cp-\S+)/.exec(String(f.src || ''))).filter(Boolean).map(m => m[1]);
+  const wanted = pageTokensFromFacts(facts);
   if (!wanted.length) return journal;
   let index = deps && deps.index;
   if (!index) {
@@ -419,14 +446,62 @@ function pageLinesFromManifest(manifest, deps) {
   const nameFor = (deps && deps.nameFor) || (pop => {
     try { const row = require('./livedExperiencePacket').ledgerRowForPop(pop); return row && row.Name; } catch (_) { return null; }
   });
-  const byId = new Map(index.map(r => [r.customId, r]));
-  const out = wanted.map(id => byId.get(id)).filter(r => r && r.content)
-    .map(r => ({ customId: r.customId, name: subjects.get(r.popId) || nameFor(r.popId) || r.popId, text: String(r.content).slice(0, PAGE_LINE_CAP) }));
-  if (out.length < wanted.length) {
-    const missing = wanted.filter(id => !out.some(p => p.customId === id));
-    log.warn('page lines: ' + out.length + '/' + wanted.length + ' resolved; not in the page store: ' + missing.join(', '));
+  const byId = new Map();
+  for (const r of index) { if (r && r.docId) byId.set(r.docId, r); }
+  for (const r of index) { if (r && r.customId) byId.set(r.customId, r); }
+  const seen = new Set();
+  const missing = [];
+  let out = [];
+  for (const id of wanted) {
+    const r = byId.get(id);
+    if (!r || !r.content) { missing.push(id); continue; }
+    if (seen.has(r.customId)) continue;
+    seen.add(r.customId);
+    out.push({ customId: r.customId, popId: r.popId, name: subjects.get(r.popId) || nameFor(r.popId) || r.popId, text: String(r.content).slice(0, PAGE_LINE_CAP) });
+  }
+  if (missing.length) log.warn('page lines: ' + out.length + '/' + wanted.length + ' resolved; not in the page store: ' + missing.join(', '));
+  if (deps && deps.draft) {
+    const named = out.filter(p => draftNamesOwner(deps.draft, p.name));
+    if (named.length) out = named;
   }
   return out.concat(journal);
+}
+
+// pipeline.114 — the gate's speech finding checked against the page itself. The model is shown the pages and still
+// may call an exact page line fabricated; once a flagged piece goes back to its writer that wrong finding is an order
+// to cut a real quote (the 2026-11-20 revert). A speech finding is cleared only when every quoted span in its claim
+// (>= 20 chars) is, character for character after quote/space folding, inside ONE page line shown for this draft
+// whose owner the claim names. The flag stays on the record as severity "cleared" with the page that carries it;
+// a changed word, another citizen's page, or a claim with no quoted span clears nothing.
+function foldQuoteText(s) {
+  return String(s || '').replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
+}
+function quotedSpans(claim) {
+  const out = [];
+  const re = /"([^"]+)"/g;
+  const c = foldQuoteText(claim);
+  let m;
+  while ((m = re.exec(c))) { const q = m[1].trim(); if (q.length >= 20) out.push(q); }
+  return out;
+}
+const SPEECH_FINDING_RE = /fabricat|interview record|invented (speech|quote)|put in (his|her|their) mouth|not in (his|her|their) record/i;
+function clearOwnPageSpeech(flags, pageLines) {
+  const cleared = [];
+  for (const f of flags || []) {
+    if (!f || f.check || String(f.severity || '').toLowerCase() !== 'high') continue;   // model flags only
+    if (!SPEECH_FINDING_RE.test(String(f.issue || ''))) continue;
+    const spans = quotedSpans(f.claim);
+    if (!spans.length) continue;
+    const claim = foldQuoteText(f.claim) + ' ' + foldQuoteText(f.issue);
+    const page = (pageLines || []).find(p => p && p.name && claim.indexOf(foldQuoteText(p.name)) >= 0 &&
+      spans.every(q => foldQuoteText(p.text).indexOf(q) >= 0));
+    if (!page) continue;
+    f.severity = 'cleared';
+    f.cleared = { check: 'own-page', customId: page.customId, owner: page.name,
+      note: 'the quoted words are on ' + page.name + "'s own page, word for word" };
+    cleared.push(f);
+  }
+  return cleared;
 }
 
 function loadReviewContext(persona, articlePacketFile, draftText, cycle) {
@@ -455,7 +530,7 @@ function loadReviewContext(persona, articlePacketFile, draftText, cycle) {
     // rewrite it (Luis's RECORDS_BRIEF swaps his two-range contract for 400-700 + its own open/close).
     contractProfile: packet && packet.reviewProfile && packet.reviewProfile.articleContract ? packet.reviewProfile : profile,
     manifest: packet && packet.manifest ? packet.manifest : null,
-    pageLines: pageLinesFromManifest(packet && packet.manifest),
+    pageLines: pageLinesFromManifest(packet && packet.manifest, { draft: draftText }),
     historyLines: /^nia-rook-undocked/.test(String(profile.id || ''))
       ? require('./undockedHistory').verifiedHistoryClaims(packet && packet.manifest, cycle)
       : [],
@@ -809,7 +884,12 @@ async function main() {
   // inconsistent verdict (pass:true alongside a high-severity flag) must BLOCK, and
   // flags that didn't parse as an array count as unverified → block.
   const flagsArr = Array.isArray(verdict.flags) ? verdict.flags : [];
+  // pipeline.114: a speech finding on words that are the named citizen's own page line is cleared, on the record.
+  const ownPageCleared = clearOwnPageSpeech(flagsArr, reviewContext && reviewContext.pageLines);
+  if (ownPageCleared.length) console.log('own-page speech cleared: ' + ownPageCleared.map(f => f.cleared.customId).join(', '));
   const highSevCount = flagsArr.filter(f => (f.severity || '').toLowerCase() === 'high').length;
+  // The model's pass is "zero high-severity flags" (its own contract): with its only high findings cleared, it passes.
+  const modelPass = verdict.pass === true || (ownPageCleared.length > 0 && verdict.pass === false && highSevCount === 0);
 
   // Deterministic blockers (S344) — these OVERRIDE a model pass. The judge model
   // approved a draft that leaked two POPIDs inside a whole-doc fence and carried a
@@ -846,7 +926,7 @@ async function main() {
         ' (' + c.customId + ') runs the other way: “' + c.excerpt + '”' });
   }
 
-  const gatePass = verdict.pass === true && Array.isArray(verdict.flags) && highSevCount === 0 && detBlockers.length === 0;
+  const gatePass = modelPass && Array.isArray(verdict.flags) && highSevCount === 0 && detBlockers.length === 0;
 
   const out = {
     draft: draftRel, cycle, backend: BACKEND, model: BACKEND === 'api' ? API_MODEL : MODEL,
@@ -855,6 +935,7 @@ async function main() {
     flags: flagsArr,
     flagCount: Array.isArray(verdict.flags) ? verdict.flags.length : null,
     highSeverityCount: Array.isArray(verdict.flags) ? highSevCount : null,
+    ownPageCleared: ownPageCleared.length,
     summary: verdict.summary || '',
     review: verdict.review || (reviewContext ? {
       profileId: reviewContext.profile.id,
@@ -933,5 +1014,5 @@ module.exports = {
   scanEngineVerbiage,
   scanStructuralJunk,
   contractWordFloor, contractWordCount, buildContractPrompt, parseContractScore, // pipeline.77
-  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, // pipeline.85; journal lines pipeline.111
+  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, // pipeline.85; journal lines pipeline.111
 };

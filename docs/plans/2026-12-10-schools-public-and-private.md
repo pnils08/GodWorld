@@ -246,6 +246,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S843) — agy's school-link review checked at the line; agy's target replayed as written (holds only with a frozen centre); the home-value candidate replayed with pressure as today and put to the builder as one picture. Nothing built.
+
 - 2026-12-11 (research-build) — Task 4 defect (the Cycle cannot create School_Roll) found by a fourth bench arm, fixed and LIVE: PROD stage 120 @255. Gap G-EC63 logged for the ensure-intent path.
 - 2026-12-11 (research-build) — Task 4 benched three arms and LIVE with the chance off: PROD stage 119 @254. Task 3's school-money lines built in the schools slice.
 - 2026-12-11 (research-build) — Task 5 pre-cut reads done and recorded in its row; the build is held behind engine.390's PROD (the jobless-student state must sit inside its out-of-work rule).

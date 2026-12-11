@@ -58,7 +58,7 @@ pointers:
 | 1 | Ruling 1 (`migrationTrackingEngine.js` reason block): a planning unit whose income clears the move-up bar (`unit.income >= current.income × misfitRatio`, the misfit lane's own test) takes the opportunity reason, the misfit lane's phrase ("moving up from X" when the destination is richer, "leaving X for a better fit" when not) and its tag (Drive-Up / Composure-Up); the check sits above the displaced branch. Who moves and where are unchanged (same lane odds, same destination scorer). The lane comment at `:545-546` trued to what the scorer does. Unit test with Elle's numbers | es | not started |
 | 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word. The hook description follows (same phrase). Old lines stay as written | es | held — drafted words not taken (builder 12-11); no budget talk on a move up |
 | 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
-| 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | not started — after call 1
+| 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | not started — hook words to him; call 1 parked, so the planning hooks keep counting what the code counts
 | 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
@@ -70,7 +70,7 @@ pointers:
 
 ## Open calls (the builder's)
 
-1. The boom stops counting as anyone's reason to leave: the hood's pressure comes out of each resident's DisplacementRisk (`migrationTrackingEngine.js:247`), so "planning to leave" comes from the household's own rent (and schooling and age on top), the generic MASS_EXODUS count shrinks to real squeezes, and a growing hood's pressure is not a crisis channel. Changes who plans and who moves — one picture to him (before / after on the C119 count).
+1. **Parked (2026-12-11).** Builder, to the picture: "I mean the code has its own truth , I don’t know that you keep framing it as ghetto [slur]" — not a yes; the frame (age, schooling, rent trouble as a story about people) was mine, not the sim's. Not re-asked; nothing built on it. The question was: the boom stops counting as anyone's reason to leave: the hood's pressure comes out of each resident's DisplacementRisk (`migrationTrackingEngine.js:247`), so "planning to leave" comes from the household's own rent (and schooling and age on top), the generic MASS_EXODUS count shrinks to real squeezes, and a growing hood's pressure is not a crisis channel. Changes who plans and who moves — one picture to him (before / after on the C119 count).
 - Not taken (2026-12-11): the drafted budget wording for a money move.
 
 ## Reviews reconciled
@@ -100,6 +100,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Call 1 put as a picture; builder: "the code has its own truth", the framing was mine. Parked, not re-asked. Tasks 1, 3, 6 go on his earlier words.
 
 - 2026-12-11 (engine-sheet) — Builder: fix the boom hook here ("either booming or decaying"). engine.383 hook half folded (Task 6). Counted: 20 of 22 planners are the boom + age + schooling, 1 real squeeze. Call 1 (the boom out of personal risk) to him.
 

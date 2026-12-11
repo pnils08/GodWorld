@@ -2159,6 +2159,7 @@ function leaveInside() {
   if (!inside) return;
   scene.remove(inside.root); dispose(inside.root); inside.tags.forEach(function (t) { t.el.remove(); });
   inside = null; document.body.classList.remove('inside'); document.body.classList.remove('inlist');
+  if (SOUND && SOUND.indoors) SOUND.indoors(false);
   camera.clearViewOffset(); resize(); if (world) { world.root.visible = true; if (LIGHT_ON) setLight(streetPart(), true); }
 }
 // A club's entry; its ground's entry points at it (build.js CLUB_GROUND) and carries whose room it is.
@@ -2543,6 +2544,7 @@ function enterPlace(b, part) {
   });
   if (world) world.root.visible = false;
   setLight(RP, true); // the room's light: the part its lines are timed in, else the street's
+  if (SOUND && SOUND.indoors) SOUND.indoors(true); // the street, heard through the wall (work list I13)
   inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });

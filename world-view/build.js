@@ -136,7 +136,7 @@ const openStay = new Map();
 { let hosp = []; try { hosp = rd('Hospital_Ledger'); } catch (e) { console.warn('world-view: no Hospital_Ledger in the dump; no open stays on a person\'s page'); }
   const num = v => (String(v == null ? '' : v).trim() === '' || !isFinite(Number(v)) ? null : Number(v));
   hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; if (!openStay.has(r.POPID)) openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); } // the first open row, as the check reads it
-// Bets (builder 2026-12-10: "Person page and the game notice"): a Casino_Ledger slip placed or settled this cycle is
+// Bets (builder 2026-12-10: "Person page and the game notice"): a Casino_Ledger slip placed or settled this cycle, or still open, is
 // a line on the bettor's page, in the engine's own words for what it was on (casinoLedgerEngine.js casinoBetWords_)
 // and the row's own stake, payout and status. A payout includes the stake (engine.262), so what was won is
 // payout less stake. Open sports slips are counted per club for the game notice (data.bets).
@@ -147,7 +147,7 @@ const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
   try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { console.warn('world-view: the engine\'s bet words not read (' + e.message + '); no bets shown'); }
   if (typeof words === 'function') slips.forEach(r => {
     const id = String(r.POPID || '').trim(), cp = String(r.CyclePlaced || '').trim(), cs = String(r.CycleSettled || '').trim(), st = String(r.Status || '').trim(), stake = Number(r.Stake), pay = Number(r.Payout);
-    if (!/^POP-\d+$/.test(id) || (cp !== CYCLE && cs !== CYCLE) || !(stake > 0)) return;
+    if (!/^POP-\d+$/.test(id) || (st !== 'open' && cp !== CYCLE && cs !== CYCLE) || !(stake > 0)) return; // an open slip stays on the page until it settles, whatever week it was placed
     const on = words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, nameOfEarly), $ = n => '$' + Math.round(n).toLocaleString('en-US');
     const x = st === 'open' ? 'Has ' + $(stake) + ' on ' + on + ', placed week ' + cp + '.'
       : st === 'settled-win' && pay > stake ? 'Won ' + $(pay - stake) + ' on ' + on + ', week ' + cs + '.'
@@ -762,7 +762,10 @@ const faithOrg = new Map(); try { rd('Faith_Organizations').forEach(o => faithOr
 const TEAM_BIZ = { "A's": 'BIZ-00005', Oaks: 'BIZ-00074' };
 let faithRows = [], sportRows = [];
 try { faithRows = rd('Faith_Ledger').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no Faith_Ledger in the dump; no faith events shown'); }
-try { sportRows = rd('Oakland_Sports_Feed').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no Oakland_Sports_Feed in the dump; no sports rows shown'); }
+// A citizen-only row (EventTrigger `question`, engine.338 / engine.394) is one citizen's private matter: the engine keeps
+// it from the city (utilities/setupSportsFeedValidation.js isCitizenOnlyFeedEntry_), and so it is no notice here.
+const citizenOnlyRow = require('../utilities/setupSportsFeedValidation.js').isCitizenOnlyFeedEntry_;
+try { sportRows = rd('Oakland_Sports_Feed').filter(r => String(r.Cycle) === CYCLE && !citizenOnlyRow({ eventTrigger: r.EventTrigger })); } catch (e) { console.warn('world-view: no Oakland_Sports_Feed in the dump; no sports rows shown'); }
 const noteTo = (nt, hood) => { const h = hoods.find(x => x.name === hood); if (!h || !nt.n || !nt.x) { notesElsewhere.push(Object.assign({ hood: hood || '' }, nt)); return null; } h.notes.push(nt); return h; };
 faithRows.forEach(r => {
   const nt = { k: 'f', n: ws(r.Organization), x: ws(r.EventDescription), type: ws(r.EventType) };

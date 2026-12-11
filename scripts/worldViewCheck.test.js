@@ -489,3 +489,9 @@ test('city hall lists each active seat once, as the offices record has it', () =
   failsWith(/^offices .*no active seat says Mayor: SYNTHETIC Other/, f => { f.sources.offices = rows; const h = hall(); h.elected[0].n = 'SYNTHETIC Other'; f.hood.biz[0].offices = h; f.second = structuredClone(f.build); });
   failsWith(/^offices .*2 active seats on Civic_Office_Ledger, 1 listed/, f => { f.sources.offices = rows; const h = hall(); h.council = []; f.hood.biz[0].offices = h; f.second = structuredClone(f.build); });
 });
+
+test('an open slip from an earlier week is still the bettor\'s, and a private question row is no notice', () => {
+  const slip = { WagerId: 'w2', POPID: 'POP-90001', CyclePlaced: '112', CycleSettled: '', MarketFamily: 'sports', MarketId: 'sports:oaks', Side: 'win', Stake: '50', Payout: '0', Status: 'open' };
+  failsWith(/^bets .*1 slips this cycle on Casino_Ledger, 0 on the page/, f => { f.sources.casino = [slip]; f.build.data.bets = { oaks: { all: 1, hoods: { [f.hood.name]: 1 } }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); });
+  failsWith(/no .*row|not .*(on|in) /i, f => { f.sources.sports = [{ Cycle: String(f.build.data.cycle), EventType: 'player-feature', EventTrigger: 'question', TeamsUsed: 'Oaks', Notes: 'SYNTHETIC private words', StoryAngle: 'SYNTHETIC private words', HomeNeighborhood: f.hood.name }]; (f.hood.notes = f.hood.notes || []).push({ k: 's', n: 'Oaks', x: 'SYNTHETIC private words', type: 'player-feature' }); f.second = structuredClone(f.build); });
+});

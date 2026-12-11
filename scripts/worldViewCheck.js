@@ -7,6 +7,7 @@
 // Explicitly listed businesses outside the street map are known-unplaced.
 // Missing placements on rendered streets still fail; no alias mapping is guessed.
 const fs = require('node:fs');
+const CITIZEN_ONLY = require('../utilities/setupSportsFeedValidation.js').EVENT_TRIGGER_CITIZEN_ONLY;
 const path = require('node:path');
 const vm = require('node:vm');
 const { isDeepStrictEqual: equal } = require('node:util');
@@ -198,7 +199,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (halls.length) reports.push('city hall: ' + act.length + ' active seats listed');
     const bets = build.data.bets;
     if (bets !== undefined) for (const club of ['oaks', 'as']) {
-      const ids = new Set((sources.casino || []).filter(r => String(r.Status).trim() === 'open' && Number(r.Stake) > 0 && /^POP-\d+$/.test(String(r.POPID || '').trim()) && String(r.MarketId || '').indexOf('sports:') === 0 && (String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as') === club && (String(r.CyclePlaced).trim() === String(build.data.cycle) || String(r.CycleSettled).trim() === String(build.data.cycle))).map(r => String(r.POPID).trim()));
+      const ids = new Set((sources.casino || []).filter(r => String(r.Status).trim() === 'open' && Number(r.Stake) > 0 && /^POP-\d+$/.test(String(r.POPID || '').trim()) && String(r.MarketId || '').indexOf('sports:') === 0 && (String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as') === club).map(r => String(r.POPID).trim()));
       const B = bets[club] || {};
       if (B.all !== ids.size) fail('bets', club, `${ids.size} people have an open slip on the club, the notice says ${B.all}`);
       build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
@@ -388,7 +389,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         if (stay && p.care === undefined) fail('care', where, 'an open Hospital_Ledger stay is not on their page');
       }
       { // bets: each line on the page is one Casino_Ledger slip of theirs placed or settled this cycle, its stake and what it was on; every such slip is there
-        const mine = (sources.casino || []).filter(r => r.POPID === id && (String(r.CyclePlaced).trim() === String(cycle) || String(r.CycleSettled).trim() === String(cycle)) && Number(r.Stake) > 0);
+        const mine = (sources.casino || []).filter(r => r.POPID === id && (String(r.Status).trim() === 'open' || String(r.CyclePlaced).trim() === String(cycle) || String(r.CycleSettled).trim() === String(cycle)) && Number(r.Stake) > 0);
         const got = Array.isArray(p.bets) ? p.bets : p.bets === undefined ? [] : null;
         if (!got) fail('bets', where, 'expected a list of lines');
         else {
@@ -676,6 +677,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       want.push({ hood: ws(r.Neighborhood), nt, used: false });
     }
     for (const r of arr(sources.sports || [], 'Oakland_Sports_Feed').filter(thisCycle)) {
+      if (CITIZEN_ONLY.indexOf(String(r.EventTrigger || '').trim().toLowerCase()) >= 0) continue; // one citizen's private row (engine.338 / engine.394) is never a notice: the page showing it fails as a notice no row gives
       const notes = ws(r.Notes), angle = ws(r.StoryAngle), nt = { k: 's', n: dash(r.TeamsUsed), x: angle, type: dash(r.EventType) };
       if (angle && notes) nt.notes = notes;
       for (const [col, key] of [['SeasonType', 'season'], ['Team Record', 'rec'], ['Streak', 'streak'], ['FanSentiment', 'fan'], ['WeekRecord', 'week'], ['NamesUsed', 'names']]) if (dash(r[col])) nt[key] = dash(r[col]);

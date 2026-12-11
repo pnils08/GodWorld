@@ -981,6 +981,80 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S842 Archive Pass (2026-12-11, engine-sheet) — post-S841 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 civic.*.
+
+- **civic.54** [engine-sheet] — Clerk filings: builder 12-11 "A: stays color". Nothing to build **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-11-baylight-and-fruitvale-move]] §Builder's words
+
+This pass: 1 rows — civic.54. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S834 Archive Pass (2026-12-10, engine-sheet) — post-S833 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.89** [research-build] — Every journalist picks: closed 12-10 on the builder's word — 24 of 28 seats pick with tools; the 4 left are pipeline.126; Rhea stays (10-28) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-10-11-media-extension]] §pipeline.89
+
+This pass: 1 rows — pipeline.89. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S834 Archive Pass (2026-12-10, engine-sheet) — post-S833 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.118** [research-build] — City feed: closed on the builder's word 12-10 ("Close it") — reporter records (pipeline.131) cover it **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-26-city-feed]]
+
+This pass: 1 rows — pipeline.118. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S834 Archive Pass (2026-12-10, engine-sheet) — post-S833 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.127** [engine-sheet] — Nia covers UNDOCKED whole: Acceptance 1 + 2 met; Task 4 volume ruled 12-10 "Keep it as is" **State at archive:** done-pending-archive. Pointer: [[../archive/plans/2026-12-04-nia-covers-undocked-whole]]
+
+This pass: 1 rows — pipeline.127. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S825 Archive Pass (2026-12-09, research-build) — post-S824 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 infrastructure.*.
+
+- **infrastructure.22** [engine-sheet] — Column-A fix on the 10 direct appends: all 9 sites anchored (one was already), every tab proven on the sandbox; done 12-09 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-06-sheet-append-lands-at-column-a]] §Not this row
+
+This pass: 1 rows — infrastructure.22. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S820 Archive Pass (2026-12-08, research-build) — post-S819 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 infrastructure.*.
+
+- **infrastructure.20** [engine-sheet] — Shared sheet append at column A: 'Tab'!A:A on main since 12-08 08:15; post-merge rescan 12:47 shifted 0, first live append at column A, 0 range errors **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-06-sheet-append-lands-at-column-a]]
+
+This pass: 1 rows — infrastructure.20. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S819 Archive Pass (2026-12-08, research-build) — post-S818 closures sweep
+
+19 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 7 pipeline.* + 11 engine.* + 1 governance.*.
+
+- **pipeline.128** [research-build] — Mags looks things up before she writes the Pulse: live C118, read 12-08, a look-up reached the page. Builder: "Done, close it" **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-05-mags-pulse-lookups]]
+- **pipeline.124** [research-build] — Citizens wake with their whole week, a memory search, six models: LIVE 12-04; read 12-08, 18 wakes whole, 0 retry **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-03-citizen-wakes-whole-week-and-memory]]
+- **pipeline.122** [research-build] — Pulse paper order, world read, reporter line, seat board (builder 11-30): read 12-08, all met **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-30-mags-picks-and-grades-that-teach]]
+- **pipeline.121** [research-build] — Reporter tools + filing records (builder 11-29): 11 fixes live; reads closed 12-08 (C118 edition clean) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-29-reporter-tools-and-filing-records]]
+- **pipeline.117** [research-build] — Watch: Carmen, Luis, Farrah on one civic story: C118 read 12-08, three stories on one shared record **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-21-reporters-wake-as-themselves]]
+- **engine.356** [engine-sheet] — A moment has a place: the 3 spot asks ran, 2 picks on Spot_Picks read back (Acceptance 3) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-21-a-moment-has-a-place]]
+- **engine.372** [engine-sheet] — Sports lines say a result only when it happened: C119 0 A's result lines in the off-season **State at archive:** done-pending-archive. Pointer: output/production_log_run_cycle_c118_gaps.md G-EC82 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.347** [engine-sheet] — Saved words reach the dials: C119 applied Varek's C118 rows and 226 of 229 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.289** [engine-sheet] — Evening culture and nightlife land on their hood: C119 carry read, four hood bars reached **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-16-evening-reaches-the-hoods]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.338** [engine-sheet] — Former player next chapter: Varek and Ramos woke to their question 11-23, words only, nothing filed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-07-former-player-next-chapter]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **pipeline.130** [engine-sheet] — UNDOCKED board recounts after a fire: C119 read clean (one recount 21:52Z, sidecar aired through 119) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-05-undocked-board-recount-after-fire]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.357** [engine-sheet] — Checker reads its own record: C119 audit clean (no "none" event, stall filed as setback, no measurement listed twice) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-22-checker-reads-its-own-record]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.360** [engine-sheet] — Owner pay share on World_Config: C119 draws at 0.5, owner pay unchanged **State at archive:** done-pending-archive. Pointer: `output/production_log_run_cycle_c117_gaps.md` G-EC49 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.364** [engine-sheet] — Hospital record reads right: C119 carry used, illness demand 34 = admissions 34 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-23-hospital-record-reads-right]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.365** [engine-sheet] — Arrests read right: C119 carry used, 30 charges to arrest = 30 judicial intakes **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-24-arrests-read-right]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **governance.64** [engine-sheet] — Two audit detectors: C119 audit ran both new versions, 0 cascade and 0 repeating-event patterns **State at archive:** done-pending-archive. Pointer: `output/antigravity/2026-11-29-review-g63-task5-detectors.md` §Attack 6 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **pipeline.132** [engine-sheet] — A pilot remembers the whole night: Sun 12-06 pages carry the whole log, route arrows kept **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-05-a-pilot-remembers-the-whole-night]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.354** [engine-sheet] — Job tags LIVE stage 102: C119 0 Engine_Errors; bench C120 no tag lost; suites green 12-08. Week-1 pay organic (sim year week 1) **State at archive:** done-pending-archive. Pointer: `output/engine-sheet/2026-12-06-e354-job-keys/findings.md` · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+- **engine.362** [engine-sheet] — Sports-week columns by name: C119 sighted rows carry Holiday / HolidayPriority / SportsSeason **State at archive:** done-pending-archive. Pointer: `output/engine-sheet/2026-12-06-e362-header-drift/findings.md` · `output/production_log_run_cycle_c119_gaps.md` §C119 reads
+
+This pass: 19 rows — pipeline.128 + pipeline.124 + pipeline.122 + pipeline.121 + pipeline.117 + engine.356 + engine.372 + engine.347 + engine.289 + engine.338 + pipeline.130 + engine.357 + engine.360 + engine.364 + engine.365 + governance.64 + pipeline.132 + engine.354 + engine.362. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S815 Archive Pass (2026-12-06, engine-sheet) — post-S814 closures sweep
 
 5 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 2 civic.* + 2 engine.* + 1 governance.*.

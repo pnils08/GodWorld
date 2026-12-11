@@ -11,12 +11,8 @@
  *   Faith_Organizations — every active congregation (tradition, hood, size, founding, leader, members on the ledger,
  *     character), and every leader as a person on his list (pipeline.111: no congregation in focus).
  *   LifeHistory_Log (source:faith) — the citizens who went to a congregation this cycle, with their own line.
- *   Community_Programs (Name, Founder_POPID, Type, Status) — the quiet work
- *     around the focus congregation.
- *   Story_Hook_Deck — hooks addressed to him by name, plus this cycle's
- *     FAITH-domain rows: the engine's deskMap has no FAITH key, so they land
- *     on "City Desk" with no journalist (engine-side fix filed with
- *     engine-sheet); the domain match is what reaches him until then.
+ *   (No Community_Programs and no Story_Hook_Deck: programs left his morning by the 2026-11-23 ruling — they are his
+ *   sheet tool — and the hooks reader was never called; retired pipeline.131 Cut 6.)
  *
  * Artifacts: output/slices/c{N}/elliot-graye.md · output/cron-compare/faith_slice_c{N}.json
  */
@@ -38,7 +34,7 @@ function foundedAgo(founded) {
 const SEAT = {
   slug: 'elliot-graye', name: 'Elliot Graye', popid: 'POP-00012', desk: 'culture',
   kind: 'beat-faith', domain: 'faith', artifact: 'faith', builder: 'buildFaithSlice.js',
-  version: 'FAITH-SLICE-4', nameRe: /elliot\s*graye/i,
+  version: 'FAITH-SLICE-5', nameRe: /elliot\s*graye/i,
   tabs: ['Faith_Organizations', 'Faith_Ledger', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -46,7 +42,8 @@ const SEAT = {
 };
 
 const EVENT_WINDOW = 7;   // weekly seat — the record since his last slot
-const MAX_EVENTS = 20;
+const MAX_EVENTS = 40;   // pipeline.131 Cut 6: C119 had 35 events in the window and the old 20 dropped 15 (13 of them the houses' own
+                         // programs — tutoring, job training, seniors lunch; none names a Community_Programs program, so the 11-23 ruling holds)
 const PEOPLE_CAP = 30;
 const EVENT_PRIORITY = { crisis_response: 0, holy_day: 1, interfaith_dialogue: 2, community_program: 3, outreach: 4, regular_service: 5 };
 
@@ -68,19 +65,6 @@ function weekEvents(beats, cycle) {
     .slice(0, MAX_EVENTS);
 }
 
-/** Name-matched hooks plus this cycle's FAITH-domain rows (misrouted to "City Desk" engine-side). */
-function faithHooks(beats, cycle) {
-  const named = K.hooksFor(beats, cycle, SEAT.name);
-  const seen = new Set(named.map(h => h.text));
-  const domain = (beats.Story_Hook_Deck || [])
-    .filter(r => Number(r.Cycle) === Number(cycle) && String(r.Domain || '').toUpperCase() === 'FAITH')
-    .map(r => ({
-      text: String(r.HookText || '').trim(), angle: String(r.SuggestedAngle || '').trim() || null,
-      domain: r.Domain || null, hood: r.Neighborhood || null, priority: K.num(r.Priority)
-    }))
-    .filter(h => h.text && !seen.has(h.text));
-  return named.concat(domain);
-}
 
 // pipeline.111 (builder 2026-11-23: "1 - keep it 2 go 3 go"): his record is the city's faith life — the week's events and
 // the last few cycles', every congregation, every leader, and the citizens who went to them. No congregation in focus,

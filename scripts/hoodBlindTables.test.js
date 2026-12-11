@@ -276,6 +276,7 @@ console.log('T10 condition city events land on the hoods carrying the condition 
 t('a low-mood city holds its civic forums in the lowest-mood hoods; a bust holds job fairs in the weakest economies', () => {
   const w = { console, Logger: { log() {} }, Math, JSON };
   vm.createContext(w);
+  load(w, 'utilities/sportsWeekRecord.js');   // engine.387: playedClubPhase_
   load(w, 'phase04-events/buildCityEvents.js');
   const lowHoods = ['Dimond', 'Ivy Hill', 'Glenview'], bustHoods = ['San Antonio', 'Eastlake', 'Brooklyn'];
   const LOW = /(Civic Concern Forum|Neighborhood Watch Meet|Public Dialogue Circle)$/, BUST = /(Job Fair|Community Resource Day|Workers Rights Forum)$/;
@@ -327,6 +328,7 @@ console.log('T12 night spots are Business_Ledger nightlife rows, leaned by hood 
   const mk = (seed, S) => {
     const w = { console, Logger: { log() {} }, Math, JSON, safeRand_: ctx => ctx.rng };
     vm.createContext(w);
+    load(w, 'utilities/sportsWeekRecord.js');   // engine.387: playedClubPhase_
     load(w, 'phase07-evening-media/buildEveningFood.js');
     load(w, 'phase07-evening-media/buildNightLife.js');
     const ctx = { rng: (() => { let i = 0; return () => ((i++ * seed + seed) % 1); })(), config: {},

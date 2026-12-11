@@ -3,23 +3,17 @@
  * buildSchoolsSlice.js — Angela Reyes's schools slice (pipeline.68 Task 4).
  * Sources:
  *   Neighborhood_Demographics (Students, SchoolQualityIndex, GraduationRate,
- *     CollegeReadinessRate, TeacherQuality, Funding) ranked per hood. The
- *     quality table is static backfill — no engine drifts it (drift-engine
- *     proposal filed with engine-sheet, 2026-09-10); enrollment (Students) DOES
- *     drift every cycle, so the slice leads with enrollment movement vs
- *     output/beats/prev/ and says plainly when the quality table is unchanged.
+ *     CollegeReadinessRate, TeacherQuality, Funding) per hood, in name order. The
+ *     quality columns drift now (C118 -> C119: quality index, college readiness and
+ *     teacher quality moved in all 22 hoods, graduation in 20), so each prints its
+ *     change vs output/beats/prev/ (pipeline.131 Cut 6); enrollment leads.
  *   Business_Ledger — the district card (BIZ-00016 by ID, not name: canon.5
  *     holds the OUSD rename).
- *   Story_Hook_Deck — hooks addressed to her by name, plus this cycle's
- *     EDUCATION / DROPOUT_WAVE rows by domain: the engine's deskMap sends
- *     EDUCATION to an "Education Desk" no roster carries, demographic hooks
- *     pre-match a culture generalist, and DROPOUT_WAVE rows carry no desk at
- *     all (engine cuts filed); the domain match is what reaches her until then.
- * Students and educators come from the Simulation_Ledger snapshot — the lead
- *   hood first, then educators citywide when the lead hood has none
+ *   (No Story_Hook_Deck: the hooks reader was never called; retired pipeline.131 Cut 6.)
+ * Educators come from the schools' own rosters (round-robin across each school and role, those with a line this
+ *   Cycle first, up to STAFF_CAP); students and families from their own lines
  *   (Youth_Events is dead by ruling, last row C102, and is not read).
- * Lead hood alternates top/bottom of the table by cycle parity so the seat is
- * not the same school story every cycle.
+ * Every hood's row prints in name order (builder 2026-11-23); no lead hood is picked.
  * Artifacts: output/slices/c{N}/angela-reyes.md · output/cron-compare/schools_slice_c{N}.json
  */
 'use strict';
@@ -28,7 +22,8 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'angela-reyes', name: 'Angela Reyes', popid: 'POP-00156', desk: 'civic',
   kind: 'beat-schools', domain: 'schools', artifact: 'schools', builder: 'buildSchoolsSlice.js',
-  version: 'SCHOOLS-SLICE-4', nameRe: /angela\s*reyes/i,
+  version: 'SCHOOLS-SLICE-6', nameRe: /angela\s*reyes/i,
+  allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Neighborhood_Demographics', 'Business_Ledger', 'Employment_Roster', 'Community_Programs', 'LifeHistory_Log'],   // Initiative_Tracker read fail-soft (pipeline.131 Cut 3)
   approach: '',
   roomIsYours: '',
@@ -41,23 +36,48 @@ const DISTRICT_BIZ_ID = 'BIZ-00016';
 const PEOPLE_CAP = 30;
 const STAFF_CAP = 15;
 
-/** Name-matched hooks plus this cycle's EDUCATION / DROPOUT_WAVE rows (misrouted or unrouted engine-side). */
-function schoolHooks(beats, cycle) {
-  const named = K.hooksFor(beats, cycle, SEAT.name);
-  const seen = new Set(named.map(h => h.text));
-  const domain = (beats.Story_Hook_Deck || [])
-    .filter(r => Number(r.Cycle) === Number(cycle) &&
-      /^(EDUCATION|DROPOUT_WAVE|SCHOOL_QUALITY_CRISIS)$/.test(String(r.Domain || r.HookType || '').toUpperCase()))
-    .map(r => ({
-      text: String(r.HookText || r.Description || '').trim(), angle: String(r.SuggestedAngle || '').trim() || null,
-      domain: r.Domain || r.HookType || null, hood: r.Neighborhood || null, priority: K.num(r.Priority)
-    }))
-    .filter(h => h.text && !seen.has(h.text));
-  return named.concat(domain);
-}
-
 function personOf(p, hood, why) {
   return K.person(String(p.POPID).toUpperCase(), String(p.Name).trim(), String(p.RoleType || '').trim() || null, hood, why);
+}
+
+// engine.396 Task 3: school money on the page — the city's quarter to the public schools (City_Treasury) and, per
+// hood, the tracked families on the private path and their children (Household_Ledger SchoolPath + the ledger
+// snapshot). Pure; every line is silent until its dial is on (no PUBLIC-SCHOOLS row / no SchoolPath = no facts).
+function schoolMoneyFacts(cycle, treasury, households, profiles, simYear) {
+  const facts = [];
+  for (const t of (treasury || []).filter(r => String(r.Cycle) === String(cycle) && String(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Counterparty).toUpperCase() === 'PUBLIC-SCHOOLS')) {
+    const paid = Math.abs(K.num(t.Amount) || 0);
+    facts.push({ text: 'The city paid $' + K.fmtInt(paid) + ' to the public schools this quarter' + (String(t.Note || '').trim() ? ' — ' + String(t.Note).trim() : '') +
+      (K.num(t.BalanceAfter) != null ? '; the general fund stood at $' + K.fmtInt(K.num(t.BalanceAfter)) + ' after it' : ''),
+      src: 'output/beats/City_Treasury.jsonl PUBLIC-SCHOOLS @C' + cycle });
+  }
+  const decided = (households || []).filter(h => h.SchoolPathCycle !== undefined && String(h.SchoolPathCycle).trim() !== '' && /active/i.test(String(h.Status || '')));
+  if (!decided.length) return facts;
+  const kidsBy = new Map();
+  for (const p of profiles.values()) {
+    const by = K.num(p.BirthYear), hh = String(p.HouseholdId || '').trim();
+    if (!hh || !by || /deceased|inactive|traded/i.test(String(p.Status || ''))) continue;
+    const age = simYear - by;
+    if (age < 5 || age > 17 || String(p.ClockMode || '').toUpperCase() === 'GAME' || String(p.EconomicProfileKey || '') === 'SPORTS_OVERRIDE') continue;
+    kidsBy.set(hh, (kidsBy.get(hh) || 0) + 1);
+  }
+  const by = new Map();
+  for (const h of decided) {
+    const hood = String(h.Neighborhood || '').trim(); if (!hood) continue;
+    const o = by.get(hood) || { privF: 0, privK: 0, pubF: 0, pubK: 0, at: 0 };
+    const kids = kidsBy.get(String(h.HouseholdId).trim()) || 0;
+    if (String(h.SchoolPath || '').trim().toLowerCase() === 'private') { o.privF++; o.privK += kids; } else { o.pubF++; o.pubK += kids; }
+    o.at = Math.max(o.at, K.num(h.SchoolPathCycle) || 0);
+    by.set(hood, o);
+  }
+  const fam = n => n + (n === 1 ? ' family' : ' families'), kid = n => n + (n === 1 ? ' child' : ' children');
+  for (const hood of [...by.keys()].sort((a, b) => a.localeCompare(b))) {
+    const o = by.get(hood);
+    facts.push({ text: hood + ': of the families on the record with school-age children, ' + fam(o.privF) + ' in private school (' + kid(o.privK) + '), ' +
+      fam(o.pubF) + ' in public (' + kid(o.pubK) + ') — as last set at C' + o.at,
+      src: 'output/beats/Household_Ledger.jsonl SchoolPath @C' + cycle });
+  }
+  return facts;
 }
 
 function build(cycle, { root, beats, profiles }) {
@@ -67,8 +87,13 @@ function build(cycle, { root, beats, profiles }) {
   })).filter(r => r.hood && r.sqi != null)
     .sort((a, b) => b.sqi - a.sqi || (b.students || 0) - (a.students || 0) || String(a.hood).localeCompare(String(b.hood)));
   if (!rows.length) return K.emptySlice(SEAT, cycle, 'no Neighborhood_Demographics school columns');
-  const prevDemo = K.prevTabRows(root, 'Neighborhood_Demographics');
-  const prevBy = new Map(prevDemo.rows.map(r => [K.hoodKey(r.Neighborhood), { sqi: K.num(r.SchoolQualityIndex), students: K.num(r.Students) }]));
+  const prevDemoRaw = K.prevTabRows(root, 'Neighborhood_Demographics');
+  // agy Cut 6 F1: only last cycle's dump is a baseline
+  const prevDemo = Number(prevDemoRaw.vs) === Number(cycle) - 1 ? prevDemoRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
+  const prevBy = new Map(prevDemo.rows.map(r => [K.hoodKey(r.Neighborhood), { sqi: K.num(r.SchoolQualityIndex), students: K.num(r.Students),
+    grad: K.num(r.GraduationRate), college: K.num(r.CollegeReadinessRate), teacher: K.num(r.TeacherQuality) }]));
+  // pipeline.131 Cut 6: every quality column says where it was last cycle when it moved (only the index did before)
+  const was = (r, k) => { const p = prevBy.get(K.hoodKey(r.hood)); return p && p[k] != null && r[k] != null && p[k] !== r[k] ? ' (was ' + p[k] + ' at C' + prevDemo.vs + ')' : ''; };
   const src = 'output/beats/Neighborhood_Demographics.jsonl @C' + cycle;
 
   // Enrollment is the live number on this table — it drifts every cycle.
@@ -85,8 +110,8 @@ function build(cycle, { root, beats, profiles }) {
   const fmt = r => r.hood + ': school quality index ' + r.sqi +
     (prevBy.get(K.hoodKey(r.hood)) && prevBy.get(K.hoodKey(r.hood)).sqi != null && prevBy.get(K.hoodKey(r.hood)).sqi !== r.sqi
       ? ' (was ' + prevBy.get(K.hoodKey(r.hood)).sqi + ' at C' + prevDemo.vs + ')' : '') +
-    (r.grad != null ? ', graduation ' + r.grad + '%' : '') + (r.college != null ? ', college-ready ' + r.college + '%' : '') +
-    (r.teacher != null ? ', teacher quality ' + r.teacher : '') + (r.funding != null ? ', funding ' + K.fmtInt(r.funding) : '') +
+    (r.grad != null ? ', graduation ' + r.grad + '%' + was(r, 'grad') : '') + (r.college != null ? ', college-ready ' + r.college + '%' + was(r, 'college') : '') +
+    (r.teacher != null ? ', teacher quality ' + r.teacher + was(r, 'teacher') : '') + (r.funding != null ? ', funding ' + K.fmtInt(r.funding) : '') +
     (r.students != null ? ', ' + K.fmtInt(r.students) + ' students' : '');
 
   // pipeline.111 (builder 2026-11-23: "This looks good"): every hood's row in name order; no strongest/weakest pick.
@@ -100,12 +125,21 @@ function build(cycle, { root, beats, profiles }) {
   if (prevDemo.state === 'PRIOR_CYCLE_ON_DISK' && !sqiMoved) facts.push({ text: 'The school quality table is unchanged since C' + prevDemo.vs + ' — no score moved this cycle.', src });
   for (const r of rows.slice().sort((a, b) => String(a.hood).localeCompare(String(b.hood)))) facts.push({ text: fmt(r), src });
 
+  // engine.396 Task 3: school money — read fail-soft, a dump without either tab costs only these lines
+  {
+    const { simYearFromCycle } = require('../lib/citizenDerivation');
+    const soft = tab => { try { return K.loadBeatTabs(root, cycle, [tab])[tab] || []; } catch (e) { return []; } };
+    for (const f of schoolMoneyFacts(cycle, beats.City_Treasury || soft('City_Treasury'), beats.Household_Ledger || soft('Household_Ledger'), profiles, simYearFromCycle(cycle))) facts.push(f);
+  }
+
   // The schools, colleges and childcare as businesses, and the programs for the young.
   const SCHOOL_BIZ = /education|school|college|university|academy|childcare|preschool|tutor/i;
   const schools = (beats.Business_Ledger || []).filter(b => b.BIZ_ID && b.Name && SCHOOL_BIZ.test(String(b.Sector || '') + ' ' + String(b.Name)) && !/dental|medical|cafe/i.test(String(b.Name)));
   for (const b of schools) {
     facts.push({ text: String(b.Name).trim() + ' (' + String(b.Sector || '').trim() + ')' + (b.Neighborhood ? ', ' + b.Neighborhood : '') +
-      (K.num(b.Employee_Count) != null ? ' — ' + K.fmtInt(K.num(b.Employee_Count)) + ' employees' : '') + (K.num(b.Growth_Rate) != null ? ', growing ' + K.num(b.Growth_Rate).toFixed(1) + '% a year' : ''),
+      (K.num(b.Employee_Count) != null ? ' — ' + K.fmtInt(K.num(b.Employee_Count)) + ' employees' : '') +
+      (K.avgPayText(b) ? ', ' + K.avgPayText(b) : '') +   // pipeline.131 Cut 6: the district's (and each school's) pay, Cut 3's wording
+      (K.num(b.Growth_Rate) != null ? ', growing ' + K.num(b.Growth_Rate).toFixed(1) + '% a year' : ''),
       src: 'output/beats/Business_Ledger.jsonl ' + b.BIZ_ID + ' @C' + cycle });
   }
   for (const pr of (beats.Community_Programs || []).filter(p => p.Name && /active/i.test(String(p.Status || '')) && /youth|tech-education|school|academy|apprentice|league|tutor/i.test(String(p.Type || '') + ' ' + String(p.Name)))) {
@@ -189,5 +223,5 @@ function build(cycle, { root, beats, profiles }) {
 const sitsOutWhenEmpty = true;
 const W = K.wire(SEAT);
 if (require.main === module) W.main();
-module.exports = { SEAT, sitsOutWhenEmpty, loadSlice: W.load, buildSchoolsSlice: W.build, writeSchoolsSlice: W.write, loadSchoolsSlice: W.load,
+module.exports = { SEAT, sitsOutWhenEmpty, schoolMoneyFacts, loadSlice: W.load, buildSchoolsSlice: W.build, writeSchoolsSlice: W.write, loadSchoolsSlice: W.load,
   isSchoolsSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment: W.enrichAssignment, slicePaths: W.paths };

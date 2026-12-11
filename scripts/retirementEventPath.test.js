@@ -15,7 +15,7 @@ const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng, Utilities: { forma
   queueAppendIntent_: (ctx, tab, row) => { ctx.logRows.push(row); }, inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) };
 vm.createContext(sb);
-for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'phase05-citizens/educationCareerEngine.js',
+for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', 'phase05-citizens/educationCareerEngine.js',
   'phase05-citizens/runCivicRoleEngine.js', 'phase05-citizens/runCareerEngine.js', 'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js',
   'phase05-citizens/runHouseholdEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js',
   'utilities/citizenMemory.js', 'utilities/citizenDialMap.js', 'utilities/compressLifeHistory.js'])
@@ -24,7 +24,7 @@ const CYCLE = 8002;
 function make(over, cfg) {
   const ctx = { config: Object.assign({ cycleCount: CYCLE, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
     griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3,
-    pensionShare: 0.40, pensionShareMediaCivic: 0.60 }, cfg || {}),
+    pensionShare: 0.40, pensionShareMediaCivic: 0.60, graduationFourYearAt: 8 }, cfg || {}),
     summary: { cycleId: CYCLE }, now: 'synthetic', rng: () => 0.6, logRows: [],
     ss: { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => BIZ.map(r => r.slice()) }) } : null } };
   const v = Object.assign({ POPID: 'SYNTH-RET', First: 'Synthetic', Last: 'Retiree', Tier: 4, ClockMode: 'ENGINE', LifeHistory: '', LastUpdated: '',
@@ -117,5 +117,15 @@ check('(e) retirement and death in one pass: both lines, deceased, Income 0', ()
   assert(/\[Retirement\]/.test(c.life) && /\[Death\]/.test(c.life), c.life);
   assert.strictEqual(String(c.status).toLowerCase(), 'deceased'); assert.strictEqual(c.income, 0);
   assert.strictEqual(c.former, 'BIZ-999999'); assert.strictEqual(c.stage, 'retired');
+});
+check('Cut 3: a heat wave admits a Retired 75-year-old; the intake carries PriorStatus Retired', () => {
+  const ctx = make({ Status: 'Retired', CareerStage: 'retired', RoleType: 'Retired Plumber', EmployerBizId: '', FormerEmployerBizId: 'BIZ-999999', Income: 24494,
+    BirthYear: sb.simYearOf_({ config: { cycleCount: CYCLE }, summary: { cycleId: CYCLE } }, CYCLE) - 75 });
+  ctx.summary.weatherEvents = [{ type: 'heat_wave', salient: true, hoods: ['SYNTHETIC_TEST_HOOD'] }];
+  ctx.rng = () => 0.6; sb.runGenerationalEngine_(ctx); const c = cells(ctx);
+  assert.strictEqual(c.status, 'hospitalized'); assert(/heat exhaustion/.test(c.life), c.life);
+  const intake = (ctx.summary.hospitalEvents || []).find(e => e.kind === 'intake');
+  assert(intake && intake.priorStatus === 'Retired' && intake.intakeType === 'heat', JSON.stringify(intake));
+  ctx.rng = () => 0.6; delete ctx._rng; wealth(ctx); assert.strictEqual(cells(ctx).income, 24494, 'the pension is untouched in hospital');
 });
 console.log('\n' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);

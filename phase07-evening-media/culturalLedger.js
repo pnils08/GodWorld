@@ -51,10 +51,13 @@
  *   The registry stores the intent object reference returned by queue* helpers
  *   plus an accumulator. Repeat calls mutate the intent's `values` in place;
  *   no re-queueing, no second-call snapshot reads needed.
- * - Helpers (updateMediaSpread_, updateTrendTrajectory_, updateCityTier_)
- *   remain caller-passed-sheet direct-write (Phase 42 B4 batch, pending).
- *   They fire only on first-cycle-call for an existing-in-snapshot entity
- *   (registry-miss UPDATE path) so their semantics stay intact pre-B4.
+ * - engine.391 D4: TrendTrajectory, MediaSpread and CityTier are pure
+ *   functions (trendTrajectoryFor_, mediaSpreadAfter_, cityTierFor_), run once
+ *   per sighted existing row at the flush from the final score, written as
+ *   cell intents (culturalFameDerived_). No direct write from this path.
+ *   engine.392 (G-EC58, builder 2026-12-10 "Yes, new job"): also once per row
+ *   whose FameScore moved with no sighting (fade, paper, floor, scandal) —
+ *   trend and tier from the final score; spread moves only on a sighting.
  *
  * v2.3/v2.4 features preserved:
  * - ES5 syntax for Google Apps Script compatibility
@@ -162,7 +165,10 @@ function culturalFameAccum_(ctx) {
   var data = sheet.getDataRange().getValues();
   var h = data[0] || [];
   var acc = { rows: {}, pending: [], floorPops: {}, data: data, iFame: h.indexOf('FameScore'), iPop: h.indexOf('UniverseLinks'),
-              iLast: h.indexOf('LastSeenCycle'), paperCredited: 0, paperNoRow: 0, flushed: null };
+              iLast: h.indexOf('LastSeenCycle'), paperCredited: 0, paperNoRow: 0, flushed: null,
+              // engine.391 D4: the derived cells the after-flush pass writes (absent column = not written)
+              iTrend: h.indexOf('TrendTrajectory'), iSpread: h.indexOf('MediaSpread'), iTier: h.indexOf('CityTier'),
+              iFirstRef: h.indexOf('FirstRefSource'), iMedia: h.indexOf('MediaCount') };
   if (acc.iFame < 0 || acc.iPop < 0 || acc.iLast < 0) {
     throw new Error('engine.312: Cultural_Ledger header lacks FameScore / UniverseLinks / LastSeenCycle — fame cannot be accumulated');
   }
@@ -174,7 +180,7 @@ function culturalFameRow_(acc, rowNum) {
   var e = acc.rows[rowNum];
   if (!e) {
     var src = acc.data[rowNum - 1] || [];
-    e = acc.rows[rowNum] = { base: Number(src[acc.iFame]) || 0, paper: 0, decay: 0, sightings: 0, floor: false };
+    e = acc.rows[rowNum] = { base: Number(src[acc.iFame]) || 0, paper: 0, decay: 0, sightings: 0, scandal: 0, floor: false };
   }
   return e;
 }
@@ -183,7 +189,7 @@ function culturalFameRow_(acc, rowNum) {
 // derived writes (TrendTrajectory, CityTier) and its summaries — PROVISIONAL:
 // a later sighting the same Cycle can still move the final (R2.1 e).
 function culturalFameFinal_(e) {
-  var sum = e.base + e.paper + e.decay + e.sightings;
+  var sum = e.base + e.paper + e.decay + e.sightings + (e.scandal || 0);   // engine.391: the scandal term
   if (e.floor) sum = Math.max(CULTURAL_FAME_BAR, sum);
   return clampCulturalFame_(sum);
 }
@@ -216,6 +222,21 @@ function culturalFameMarkFloor_(ctx, popId) {
   return e.base;
 }
 
+// engine.391 (builder 2026-12-09, "Also a set dial hit"): a scandal's fame hit (scandalFameHit, −2) on the
+// citizen's target row, or on their row being created this Cycle (acc.pending by POPID — agy F5). No row: nothing
+// is minted, returns false. Phase7-Scandal, before the flush.
+function culturalFameAddScandal_(ctx, popId, delta) {
+  var acc = culturalFameAccum_(ctx);
+  var key = String(popId || '').trim().toUpperCase();
+  if (!key) return false;
+  var idx = culturalTargetIdxByPop_(acc.data, key);
+  if (idx > 0) { culturalFameRow_(acc, idx + 1).scandal += delta; return true; }
+  for (var p = 0; p < acc.pending.length; p++) {
+    if (acc.pending[p].pop === key) { acc.pending[p].scandal = (acc.pending[p].scandal || 0) + delta; return true; }
+  }
+  return false;
+}
+
 // Phase7-FameFlush. One FameScore intent per touched row whose final differs
 // from the sheet; each pending CREATE gets its final score in its append row.
 // Runs once a Cycle: a second call returns the first call's counts and queues
@@ -240,6 +261,16 @@ function flushCulturalFame_(ctx) {
     var e = acc.rows[rn];
     out.touched++;
     var fin = culturalFameFinal_(e);
+    // engine.391 D4: a row sighted this Cycle gets trend, spread and tier once, from the final score.
+    // engine.392: so does a row whose score moved with no sighting; a row neither sighted nor moved is untouched.
+    if (e.help || fin !== e.base) {
+      try {
+        culturalFameDerived_(ctx, acc, Number(rn), e, fin, directSheet);
+        out.derived = (out.derived || 0) + 1;
+        if (!e.help) out.derivedUnsighted = (out.derivedUnsighted || 0) + 1;
+      }
+      catch (eD) { out.failed.push('row ' + rn + ' derived cells: ' + eD.message); }
+    }
     if (fin === e.base) continue;
     try {
       if (directSheet) {
@@ -247,7 +278,7 @@ function flushCulturalFame_(ctx) {
       } else {
         queueCellIntent_(ctx, 'Cultural_Ledger', Number(rn), acc.iFame + 1, fin,
           'engine.312 fame ' + e.base + ' -> ' + fin + ' (paper ' + e.paper + ', fade ' + e.decay +
-          ', sightings ' + e.sightings + (e.floor ? ', famous floor' : '') + ')', 'media');
+          ', sightings ' + e.sightings + (e.scandal ? ', scandal ' + e.scandal : '') + (e.floor ? ', famous floor' : '') + ')', 'media');
       }
       out.written++;
     } catch (eW) {
@@ -276,6 +307,33 @@ function flushCulturalFame_(ctx) {
   return out;
 }
 
+// engine.391 D4 (grok fame review §3; agy F4): trend, spread and tier for a row sighted (engine.392: or moved) this Cycle, computed once
+// from the flushed final score, the pre-Cycle score and cells (acc.data), and the Cycle's MediaCount, then queued
+// as cell intents (direct only on the manual path). Spread does not rise for an engine sighting ('SystemEngine' is
+// one source). The result rides on the accumulator row (e.derived) for recordMediaLedger_, which runs before the
+// executor lands these cells.
+function culturalFameDerived_(ctx, acc, rowNum, e, fin, directSheet) {
+  var src = acc.data[rowNum - 1] || [];
+  // engine.392: a row moved with no sighting keeps its pre-Cycle MediaCount and has no source, so its spread holds
+  var mediaCount = e.help ? (Number(e.help.accum.mediaCount) || 0) : (acc.iMedia >= 0 ? (Number(src[acc.iMedia]) || 0) : 0);
+  var source = e.help ? String(e.help.source || '') : '';
+  var spreadPrev = acc.iSpread >= 0 ? (Number(src[acc.iSpread]) || 0) : 0;
+  var spread = mediaSpreadAfter_(spreadPrev, source);
+  var trend = trendTrajectoryFor_(e.base, fin, mediaCount, spread || 1);
+  var tier = cityTierFor_(fin, mediaCount, spread || 1, trend);
+  e.derived = { final: fin, trend: trend, spread: spread, tier: tier };
+  var cells = [];
+  if (acc.iTrend >= 0 && String(src[acc.iTrend] || '') !== trend) cells.push([acc.iTrend, trend, 'TrendTrajectory']);
+  if (acc.iSpread >= 0 && spread !== spreadPrev) cells.push([acc.iSpread, spread, 'MediaSpread']);
+  if (acc.iTier >= 0 && String(src[acc.iTier] || '') !== tier) cells.push([acc.iTier, tier, 'CityTier']);
+  if (acc.iFirstRef >= 0 && !src[acc.iFirstRef] && source && source !== 'SystemEngine') cells.push([acc.iFirstRef, source, 'FirstRefSource']);
+  for (var c = 0; c < cells.length; c++) {
+    if (directSheet) directSheet.getRange(rowNum, cells[c][0] + 1).setValue(cells[c][1]);
+    else queueCellIntent_(ctx, 'Cultural_Ledger', rowNum, cells[c][0] + 1, cells[c][1],
+      'engine.391 ' + cells[c][2] + ' from the flushed score ' + fin, 'media');
+  }
+}
+
 // The manual path's direct sheet (no Phase 10 there). Its queued CREATE
 // intents never execute, so the flush appends them itself.
 function culturalLedgerSheetDirect_(ctx) {
@@ -287,7 +345,7 @@ function culturalLedgerSheetDirect_(ctx) {
 // R3: a new row starts at its linked citizen's paper record (the whole tab,
 // S.paperFameByPop) plus this Cycle's sightings of it; the famous floor; the cap.
 function culturalFamePendingFinal_(acc, paperBy, pc) {
-  var sum = (pc.pop ? (Number(paperBy[pc.pop]) || 0) : 0) + pc.sightings;
+  var sum = (pc.pop ? (Number(paperBy[pc.pop]) || 0) : 0) + pc.sightings + (pc.scandal || 0);   // engine.391 (agy F5)
   if (pc.pop && acc.floorPops[pc.pop]) sum = Math.max(CULTURAL_FAME_BAR, sum);
   return clampCulturalFame_(sum);
 }
@@ -616,17 +674,12 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
     put('sportsSeason', iSportsSeason, sportsSeason || "", 'SportsSeason');
   }
 
-  // Helper updates (B4 batch pending — still caller-passed-sheet direct writes)
-  // on the row's first sighting this Cycle. They read a PROVISIONAL score
-  // (R2.1 e): the accumulator as it stands — paper and fade are in, a later
-  // sighting tonight can still move the flushed final by its +1.
+  // engine.391 D4: no sheet write here any more — the row is marked, and the flush computes trend, spread and tier
+  // once from the final score (culturalFameDerived_). r.accum is live, so a second sighting's MediaCount counts.
   function helpExisting_(r) {
     if (r.helped) return;
     r.helped = true;
-    var provisional = culturalFameFinal_(culturalFameRow_(fameAcc, r.row));
-    if (typeof updateMediaSpread_ === 'function') updateMediaSpread_(sheet, r.row, journalistName);
-    if (typeof updateTrendTrajectory_ === 'function') updateTrendTrajectory_(sheet, r.row, provisional);
-    if (typeof updateCityTier_ === 'function') updateCityTier_(sheet, r.row, provisional, r.accum.mediaCount);
+    culturalFameRow_(fameAcc, r.row).help = { accum: r.accum, source: journalistName || '' };
   }
 
   // ───── REPEAT CALL: snapshot-UPDATE branch ─────

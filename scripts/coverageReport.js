@@ -53,7 +53,8 @@ global.mulberry32_ = mulberry32;
 
 // ── load the real generator whole-file ──
 const loadEngine = (rel, fnName) => {
-  const src = fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
+  const src = fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + '\n' + // engine.380 Task 4
+    fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
   return new Function(src + '\nreturn ' + fnName + ';')();
 };
 const generateCitizensEvents_ = loadEngine(

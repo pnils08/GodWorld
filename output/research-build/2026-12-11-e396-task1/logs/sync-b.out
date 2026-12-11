@@ -1,0 +1,25 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ enable debugging { debug: true }
+source (LIVE): Simulation_Narrative — 91 tabs
+dest (BENCH):  Sandox_104_c109-live_Simulation_Narrative — 92 tabs
+tabs to sync: 91 | missing on bench (will create): 0
+bench-only tabs (untouched): Spot_Diag
+read 99606 rows across 91 tabs from live
+sanitized 11 oversized cell(s) (>49900 chars, values-API cap)
+bench tabs cleared (1 batch call)
+  ...10/91 tabs written
+  ...20/91 tabs written
+  ...30/91 tabs written
+  ...40/91 tabs written
+  ...50/91 tabs written
+  ...60/91 tabs written
+  ...70/91 tabs written
+  ...80/91 tabs written
+  ...90/91 tabs written
+  ...91/91 tabs written
+SYNCED 91 tabs. Bench is live-equivalent.
+  verify LifeHistory_Log: bench 31218 rows vs live 31218 — OK
+  verify LifeHistory_Archive: bench 25682 rows vs live 25682 — OK
+  verify Relationship_Bond_Ledger: bench 4339 rows vs live 4339 — OK
+  verify Reflection_Intake: bench 3637 rows vs live 3637 — OK
+  verify Relationship_Bond_Archive: bench 3212 rows vs live 3212 — OK
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

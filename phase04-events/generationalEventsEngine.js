@@ -77,7 +77,7 @@ var MILESTONE_TYPES = {
 
 var AGE_RANGES = {
   GRADUATION: { min: 22, max: 28 },
-  WEDDING: { min: 24, max: 58 }, // engine.302 (builder 2026-10-19): "Expand to 58" — every wedding path reads this
+  WEDDING: { min: 24, max: 68 }, // engine.302 (builder 2026-10-19): "Expand to 58"; engine.369 Cut 3 (builder 2026-12-08): "68" — every wedding path reads this
   BIRTH: { min: 26, max: 40 }, // engine.339 (builder 2026-11-20): "no one over 40 would have a newborn" (was 42)
   PROMOTION: { min: 28, max: 58 },
   RETIREMENT: { min: 68, max: 72 },
@@ -212,6 +212,9 @@ function runGenerationalEngine_(ctx) {
   // Validate at engine entry so a missing key fails before a death can emit an
   // unpersistable/defaulted cascade. getGriefConfig_ caches on ctx.
   getGriefConfig_(ctx);
+  // engine.396 Task 1: the graduation line, read before any row moves (a graduation is a rare roll — a read
+  // inside it would let a missing dial pass most Cycles unseen).
+  var graduationFourYearAt = graduationFourYearAt_(ctx);
   // engine.369 Cut 2: both pension dials are read before any row moves. A throw inside the loop would leave a
   // citizen Retired at full pay (the phase wrapper logs the error and the Cycle goes on to commit).
   pensionShareFor_(ctx, 'ENGINE');
@@ -305,9 +308,8 @@ function runGenerationalEngine_(ctx) {
   // real story. Chaos-igniter class (chaosCarsEngine engine.67 step 8): the
   // crisis enters the REAL health lifecycle — Status flips here, and this same
   // engine's processHealthLifecycle_ takes over from next cycle. Guards match
-  // the chaos block: only ''/active/recovering flip (a retiree keeps 'retired'
-  // — overwriting it would resurrect their career at discharge; retirees live
-  // the heat through the texture pools instead). Victims: seniors 70+, hottest
+  // the chaos block: ''/active/recovering/retired flip (engine.369 Cut 3: a retiree
+  // is admitted too — PriorStatus carries Retired back at discharge). Victims: seniors 70+, hottest
   // hoods preferred, drawn via engine rng (deterministic).
   var heatEv = null;
   var wEvts = (ctx.summary && ctx.summary.weatherEvents) || [];
@@ -321,7 +323,10 @@ function runGenerationalEngine_(ctx) {
     for (var hr = 0; hr < rows.length; hr++) {
       var hRow = rows[hr];
       var hStatus = String(hRow[iStatus] || '').trim().toLowerCase();
-      if (hStatus !== '' && hStatus !== 'active' && hStatus !== 'recovering') continue;
+      // engine.369 Cut 3 (builder 2026-12-06: "like any adult"): a retiree is hit by the heat like anyone 70+. The
+      // admission carries PriorStatus Retired, and discharge returns them to it (engine.283) — the old worry
+      // ("overwriting it would resurrect their career") is gone.
+      if (hStatus !== '' && hStatus !== 'active' && hStatus !== 'recovering' && hStatus !== 'retired') continue;
       var hBirth = Number(hRow[iBirthYear]);
       if (!hBirth || (simYear - hBirth) < 70) continue;
       heatCands.push(hr);
@@ -528,7 +533,7 @@ function runGenerationalEngine_(ctx) {
         // Education loop (S409): the event WRITES the credential — one writer,
         // one cell. applyMilestone_ appends the single LifeHistory line.
         if (iEducationLevel >= 0) {
-          var earned = graduationCredential_(row[iEducationLevel], iSchoolQuality >= 0 ? row[iSchoolQuality] : '', iSkillTags >= 0 ? row[iSkillTags] : '');
+          var earned = graduationCredential_(row[iEducationLevel], iSchoolQuality >= 0 ? row[iSchoolQuality] : '', iSkillTags >= 0 ? row[iSkillTags] : '', graduationFourYearAt);
           if (earned) { row[iEducationLevel] = earned; gradResult.credential = earned; }
         }
         ctx.summary.generationalEvents.push(applyMilestone_(
@@ -1011,12 +1016,24 @@ function graduationTradeTrack_(skillTags) {
   var first = String(skillTags || '').split('|')[0].trim();
   return !!(first && GRADUATION_TRADE_FIELDS_[first]);
 }
-function graduationCredential_(current, schoolQuality, skillTags) {
+// engine.396 Task 1: the four-year line is World_Config graduationFourYearAt (seeded 8, the value this
+// function carried). A missing, blank or out-of-range cell throws by name (ADR-0015).
+function graduationFourYearAt_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.graduationFourYearAt : null;
+  var v = (raw == null || String(raw).trim() === '' || typeof raw === 'boolean') ? NaN : Number(raw); // a blank cell is missing, not 0
+  if (!isFinite(v) || v < 0 || v > 11) {
+    throw new Error('engine.396: World_Config graduationFourYearAt missing or outside 0..11 (' + raw + ') — ensureEngine396Config_ did not run (ADR-0015)');
+  }
+  return v;
+}
+function graduationCredential_(current, schoolQuality, skillTags, fourYearAt) {
   var cur = String(current || '').trim();
   if (cur === 'hs-diploma') {
     if (graduationTradeTrack_(skillTags)) return 'trade-cert';   // engine.149: the field aims the credential
-    // The four-year track needs the school behind it; otherwise the associate's.
-    return (Number(schoolQuality) >= 8) ? 'bachelors' : 'associates';
+    // The four-year track needs the school behind it; otherwise the associate's. The line is the caller's
+    // dial read — no default here (a call without it throws rather than award on a guess).
+    if (typeof fourYearAt !== 'number' || !isFinite(fourYearAt)) throw new Error('graduationCredential_: fourYearAt required (World_Config graduationFourYearAt)');
+    return (Number(schoolQuality) >= fourYearAt) ? 'bachelors' : 'associates';
   }
   if (Object.prototype.hasOwnProperty.call(GRADUATION_LADDER_, cur)) return GRADUATION_LADDER_[cur];
   return null; // unknown token: record the event, never overwrite what we cannot read

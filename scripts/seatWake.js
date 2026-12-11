@@ -21,8 +21,9 @@ const W = require('./workerWake');
 const { getNeighborhoodsForDistricts } = require('../lib/districtMap');
 const { isJobDaypart } = require('../lib/jobStatementRows');
 
-// The seats that wake on this template. Empty in cut 1 — COUNCIL-D5 goes in only on the builder's word.
-const SEAT_LIVE = new Set();
+// The seats that wake on this template. COUNCIL-D5 on the builder's word 2026-12-10 ("New setup", with city hall's crons
+// back on: "All five, now"); the other eight stay on their persona files.
+const SEAT_LIVE = new Set(['COUNCIL-D5']);
 const isSeatLive = (officeId) => SEAT_LIVE.has(String(officeId || ''));
 const SEAT_RE = /^COUNCIL-D([1-9])$/;
 // cut 2 — the door-knock's own switch (builder 2026-12-01: "yes you can build the canvass as a door knock"). Empty: no seat
@@ -37,16 +38,34 @@ const CHALLENGER_NAMED_BELOW = 40;
 const SEAT_LOST_BELOW = 30;
 const APPROVAL_RULE = 'A challenger is named below ' + CHALLENGER_NAMED_BELOW + '; below ' + SEAT_LOST_BELOW + ' the challenger takes the seat.';
 
-// The wake's allowance, counted by the executor: reads (and asks) and moves apart, so reads never spend a move. The loop's
-// own cap is set past both (reads twice over: a read refused as spent is still a loop call), for the seat call only.
+// The wake's allowance, counted by the executor: reads, asks and moves apart, so none spends another's. An ask is counted by
+// workerAsk's own cap (its tool says "Up to 2 asks"; trial 2 2026-12-10, agy 4.1: a shared read pool refused her second ask
+// unsaid, and she told Mara's record she had asked). The loop's own cap is set past all three (reads and asks twice over: a
+// call refused as spent is still a loop call), for the seat call only.
 const READS_PER_WAKE = 6;
 const MOVES_PER_WAKE = 3;
-const LOOP_CALLS = READS_PER_WAKE * 2 + MOVES_PER_WAKE;
+const ASKS_PER_WAKE = require('./workerAsk').ASKS_PER_WAKE;
+const LOOP_CALLS = (READS_PER_WAKE + ASKS_PER_WAKE) * 2 + MOVES_PER_WAKE;
 const READS_SPENT = 'Your reads for this wake are spent.';
 const MOVES_SPENT = 'Your moves for this wake are spent.';
 const LATE_CALL = 'No more tool calls this wake.';
 const CANVASSED = 'You have knocked on doors this wake already.';
 const REFLECTION_CYCLES = 3;   // the residents' words handed in the pack: this Cycle and the two before
+// A life line lived out in the neighborhood (block 4b; builder 2026-12-10, "Out in the hood only", then "Tighten it": only
+// moments tied to a place or the neighborhood scene). Pure, on the line's EventTag: a place (place: / venue: name one; at: is a
+// kind of place — alone it is only ever "school", and school counts: builder 2026-12-10 "School counts", agy fold H.1)
+// keeps it; a tagged source keeps it only when the source is the street, the civic news, the hood's quality of life, First
+// Friday, a holiday or a faith service; an untagged engine line keeps it when its head is the hood's scene. The private
+// rest (home, family, reflection, identity, media, community life with no place, the hood's mood read inward) stays out.
+const OUT_SOURCES = new Set(['neighborhood', 'civicNews', 'qol', 'firstFriday', 'holiday', 'faith']);
+const SCENE_HEAD = /^(Neighborhood|Civic Perception|FirstFriday|Holiday|Friction|Strain|Cultural)(-|$)/;
+function outInTheHood(tag) {
+  const t = String(tag == null ? '' : tag);
+  if (/\|(place|venue|at):/.test(t)) return true;
+  const src = t.match(/(?:^|\|)source:([A-Za-z]+)/);
+  if (src) return OUT_SOURCES.has(src[1]);
+  return SCENE_HEAD.test(t);
+}
 
 // A file that cannot be read throws, its fault in plain words (workerWake.readFault: no parser text, no errno name): an
 // unreadable record is said as unreadable, never as empty (builder 2026-11-24, RECORD_DUTY). opts.missingIsNone: the file
@@ -261,6 +280,28 @@ async function buildWake(opts) {
     });
   }
 
+  // 4b what her hoods' residents lived out in the neighborhood this Cycle (pipeline.110 Task 11, builder 2026-12-10: "Show
+  // her district" — "Out in the hood only" — "Tighten it"): every LifeHistory_Log line of this Cycle by a resident who lives
+  // there (placed as block 4 places them; office holders out) that outInTheHood keeps. The engine's own line, whole, named.
+  let lifeRows = null, lifeIssue = null;
+  try { lifeRows = await tab('LifeHistory_Log'); } catch (e) { lifeIssue = 'LifeHistory_Log could not be read: ' + e.message; }
+  if (!lifeIssue && !ledger) lifeIssue = 'the citizen ledger snapshot could not be read' + ledgerFault + ', so no resident can be placed in a neighborhood';
+  if (!lifeIssue && c2pIssue) lifeIssue = c2pIssue + ', so a resident of a child area cannot be placed in a neighborhood';
+  for (const hood of office.hoods) {
+    await add('What ' + hood + '\'s residents lived out in the neighborhood, Cycle ' + cycle, async () => {
+      if (lifeIssue) return 'unreadable (' + lifeIssue + ')';
+      const seen = new Set();
+      const lines = lifeRows.filter((r) => {
+        const pop = s(r.POPID).toUpperCase(), h = home.get(pop);
+        return pop && !officePops.has(pop) && h && low(h.hood) === low(hood) && Number(r.Cycle) === cycle && outInTheHood(r.EventTag);
+      }).map((r) => {
+        const text = s(r.EventText).replace(/(\s*\[[^\]]*\])+\s*$/, '').trim();   // the engine's trailing marks are its bookkeeping
+        return text ? '- ' + home.get(s(r.POPID).toUpperCase()).name + ' (' + s(r.POPID).toUpperCase() + '): ' + text : '';
+      }).filter((l) => l && !seen.has(l) && seen.add(l));
+      return lines.length ? lines.join('\n') : 'none this Cycle';
+    });
+  }
+
   // 5 what the city runs in her district: the tracker's rows naming a hood of hers; the treasury's expenses filed to her district
   const mineHood = (v) => s(v).split(/[,;]+/).map(s).filter(Boolean).some((h) => office.hoods.map(low).includes(low(fold(h))));
   await add('What the city runs in your district', async () => {
@@ -402,7 +443,8 @@ function moveTools(wake, gate, validate, canvass) {
   { initiativeId: { type: 'string', enum: renew.map((x) => x.id) }, amount: { type: 'string', description: 'a money string, as $4M' } }, ['initiativeId', 'amount']));
   if (canvass) out.push(fn('canvass', 'Knock on doors in a neighborhood of your district and ask the residents who answer, in your own words. ' +
     'Name the residents you want to see (people), or knock on whoever is home: up to three adults who live there answer, each as themselves, ' +
-    'and you hear what each one says, word for word. What they tell you is theirs too: it goes on their own record. Once a wake.' + CHECKED,
+    'and you hear what each one says, word for word. What they tell you is theirs too: it goes on their own record. Once a wake.' +
+    ' Checked when you knock: the reply is what each resident at the door said, or why no door was knocked.',
   { neighborhood: { type: 'string', enum: office.hoods }, ask: { type: 'string', description: 'what you ask at the door' },
     people: { type: 'array', items: { type: 'string' }, description: 'residents of that neighborhood, by name or POPID (up to three)' } }, ['neighborhood', 'ask']));
   return out;
@@ -450,9 +492,9 @@ function seatExecutor(o) {
       state.rejected.push(r);
       return 'not filed: ' + r.reason;
     }
+    if (name === 'ask_worker') return o.ask ? o.ask.run(input || {}) : 'unknown tool ' + name;   // its own cap (workerAsk)
     if (state.reads >= READS_PER_WAKE) return READS_SPENT;
     state.reads++;
-    if (name === 'ask_worker') return o.ask ? o.ask.run(input || {}) : 'unknown tool ' + name;
     return o.readExec(name, input || {});
   };
   return { exec, state };
@@ -479,6 +521,6 @@ async function canvassMove(o, state, move, input) {
   return require('./canvassDoors').doorsText(v.accepted[0].payload.hood, k);
 }
 
-module.exports = { CANVASS_LIVE, isCanvassOn, CANVASSED, canvassMove, SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
+module.exports = { outInTheHood, CANVASS_LIVE, isCanvassOn, CANVASSED, canvassMove, SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, ASKS_PER_WAKE, LOOP_CALLS,
   READS_SPENT, MOVES_SPENT, LATE_CALL, REFLECTION_CYCLES, MOVE_TOOLS, seatOffice, jobSentence, memoryKey, askerLine, identity, buildWake, foldedMoves,
   stagedGate, moveTools, toolsFor, moveFrom, seatExecutor, readJsonlFile };

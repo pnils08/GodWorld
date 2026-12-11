@@ -21,13 +21,14 @@ global.safeRand_ = function (ctx) { return ctx.rng; };
 // engine.148: the calendar file carries simYearOf_ / simYearFromCycle_ — loaded first, as the flat Apps Script namespace does
 const CAL = R('phase01-config/advanceSimulationCalendar.js') + '\n';
 
-const E = new Function(CAL + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
+const E = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
   'processEducationCareer_, deriveEducationLevels_, deriveMinorEducationStage_, schoolStageForAge_,' +
   'canonicalEducationWrite_, eduRank_, updateCareerProgression_, EDUCATION_LEVELS,' +
   'settleField_, settleYouthCounts_, settleFieldClause_, settleAdulthood_, buildSettleBizPool_,' +
+  'updateMinorSchoolQuality_, schoolDial_, settleDials_, privateSchoolHouseholds_, missedK8Pass_, hardFamilyWeek_, readSchoolRoll_,' +
   'SETTLE_FIELDS, SETTLE_ROLES_BY_FIELD, SETTLE_FIELD_ECON_KEYS, SETTLE_ECON_KEYS, skillTagField_, tagsMatchCategory_, setCurrentField_, roleFieldOf_, credentialRank_ };')();
 const G = new Function(CAL + R('phase04-events/generationalEventsEngine.js') + '\nreturn {' +
-  'checkGraduation_, graduationCredential_, GRADUATION_LADDER_, graduationTradeTrack_, GRADUATION_TRADE_FIELDS_ };')();
+  'checkGraduation_, graduationCredential_, graduationFourYearAt_, runGenerationalEngine_, GRADUATION_LADDER_, graduationTradeTrack_, GRADUATION_TRADE_FIELDS_ };')();
 
 let pass = 0, fail = 0;
 function check(name, cond, detail) {
@@ -43,8 +44,12 @@ const H = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'Econom
 const col = (n) => H.indexOf(n);
 function row(o) { const r = H.map(() => ''); Object.keys(o).forEach(k => { r[col(k)] = o[k]; }); return r; }
 function ledger(rows) { return { headers: H.slice(), rows: rows.map(r => r.slice()), dirty: false }; }
+// engine.396 Task 1: the dials at their seeds — every reader throws on a missing one
+const DIALS = { privateSchoolYearlyCost: 24000, privateSchoolQuality: 10, settleHouseholdTwoAt: 140000, settleHouseholdOneAt: 60000, settleSchoolTwoAt: 8,
+  settleSchoolOneAt: 6, settleRoughDropoutShare: 0.15, graduationFourYearAt: 8 };
+const K8_DIALS = { schoolMissedK8Quality: 1, schoolMissedK8Chance: 0 };
 function ctxOf(rows, rng) {
-  return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: { cycleCount: CYCLE }, rng: rng || (() => 0.5),
+  return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, K8_DIALS), rng: rng || (() => 0.5),
     ss: { getSheetByName() { return null; } }, now: 'now' };
 }
 const kid = (age, edu, extra) => row(Object.assign({ POPID: 'POP-' + age, First: 'K', Last: String(age),
@@ -120,7 +125,8 @@ console.log('\n3. deriveEducationLevels_ fill vocab (plural only):');
 
 console.log('\n4. graduation ladder (pure) — never lowers, plural only:');
 {
-  const gc = G.graduationCredential_;
+  const gcRaw = G.graduationCredential_;
+  const gc = (cur, sq, tags) => gcRaw(cur, sq, tags, 8); // engine.396: the line is the caller's dial read
   check('hs-dropout -> hs-diploma', gc('hs-dropout', '') === 'hs-diploma');
   check('blank -> hs-diploma', gc('', '') === 'hs-diploma');
   check('child-stage leftover -> hs-diploma', gc('High School', 9) === 'hs-diploma');
@@ -271,7 +277,7 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   };
   const mkCtx = (rows, seq) => {
     let i = 0;
-    return { ledger: { headers: H2.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: { cycleId: CYCLE }, config: { cycleCount: CYCLE },
+    return { ledger: { headers: H2.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS),
       rng: () => seq[(i++) % seq.length], now: 'now',
       ss: { getSheetByName(n) { return sheets[n] ? { getDataRange() { return { getValues() { return sheets[n].map(r => r.slice()); } }; } } : null; } } };
   };
@@ -289,8 +295,11 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   check('settled one, rich band (hh 150k + sq 9 + parent masters)', res.settled === 1 && res.rich === 1);
   check('role = field × band table cell', k[col2('RoleType')] === 'Biotech Lab Assistant', k[col2('RoleType')]);
   check('SkillTags = the field, directly', k[col2('SkillTags')] === 'Healthcare');
-  check('[Adulthood] line names the cause', /\[Adulthood\] .* — Biotech Lab Assistant \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
+  check('[Adulthood] line names the cause', /\[Adulthood\] .* — Biotech Lab Assistant(?: at [^(]+)? \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('employer is IN the field (the clinic, not City Hall / the taqueria)', k[col2('EmployerBizId')] === 'BIZ-1', k[col2('EmployerBizId')]);
+  // engine.380 R6 (agy F2/F6): the line names the business that took them on, read from the same Business_Ledger pull
+  // as the hire (this ctx has no Phase-1 cache at all), and a rich-band kid never reads "first paycheck in hand"
+  check('[Adulthood] names the employer from the hire\'s own read', / — Biotech Lab Assistant at Temescal Clinic \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('econ key set', k[col2('EconomicProfileKey')] === 'Medical Lab Technician');
   // same kid, hood decides (roll lands past parent + school on the Food & Culture slice)
   ctx = mkCtx([parent, kid], [0.5, 0.93, 0.5, 0.0]);
@@ -314,7 +323,7 @@ console.log('\n9. engine.144 loop 4 — youth texture, the minors\' whole textur
   global.inWorldStamp_ = () => 'Y3C4';
   const intents = [];
   global.queueAppendIntent_ = (ctx, tab, row) => intents.push({ tab, row });
-  const Y = new Function(CAL + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
+  const Y = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
   const mul = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const YH = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'Neighborhood', 'LifeHistory', 'LastUpdated', 'DialState'];
   const yrow = (pop, by, hood) => { const r = YH.map(() => ''); r[0] = pop; r[1] = pop; r[2] = 'T'; r[3] = by; r[4] = 'active'; r[5] = 'ENGINE'; r[6] = hood || 'Temescal'; return r; };
@@ -382,6 +391,177 @@ console.log('\n12. one year formula (engine.148, backlog 7):');
   check('simYearOf_ reads the calendar first', C.simYearOf_({ summary: { simYear: 2042, cycleId: 52 } }, 52) === 2042);
   check('simYearOf_ derives from the cycle when the calendar has not run', C.simYearOf_({ summary: {} }, 104) === 2041 && C.simYearOf_({ summary: { cycleId: 105 } }) === 2042 && C.simYearOf_({ config: { cycleCount: 156 } }) === 2042);
   check('no engine file re-derives the year itself', !fs.readdirSync(path.resolve(__dirname, '..')).filter(d => /^phase/.test(d)).some(d => fs.readdirSync(path.resolve(__dirname, '..', d)).filter(x => /\.js$/.test(x) && x !== 'advanceSimulationCalendar.js').some(x => /2040 \+ (Math\.floor|\()/.test(fs.readFileSync(path.resolve(__dirname, '..', d, x), 'utf8')))));
+}
+
+console.log('\n13. the child\'s own school score (engine.396 Task 1):');
+{
+  const sheetOf = (tabs) => ({ getSheetByName(n) { return tabs[n] ? { getDataRange() { return { getValues() { return tabs[n].map(r => r.slice()); } }; } } : null; } });
+  const DEMO = [['Neighborhood', 'SchoolQualityIndex'], ['Temescal', 7.25], ['Rockridge', 8.5]];
+  const HH_NO_COL = [['HouseholdId', 'HouseholdIncome', 'Status'], ['HH-1', 90000, 'active'], ['HH-2', 300000, 'active']];
+  const HH_PATH = [['HouseholdId', 'HouseholdIncome', 'Status', 'SchoolPath'], ['HH-1', 90000, 'active', ''], ['HH-2', 300000, 'active', 'private']];
+  const rowsOf = () => [
+    kid(10, 'Elementary', { POPID: 'POP-PUB', HouseholdId: 'HH-1', SchoolQuality: 3 }),
+    kid(10, 'Elementary', { POPID: 'POP-PRI', HouseholdId: 'HH-2', Neighborhood: 'Rockridge', SchoolQuality: 3 }),
+    kid(3, 'Pre-K', { POPID: 'POP-TOT', HouseholdId: 'HH-2', Neighborhood: 'Rockridge', SchoolQuality: 3 }),
+    kid(16, 'High School', { POPID: 'POP-GAME', HouseholdId: 'HH-2', Neighborhood: 'Rockridge', ClockMode: 'GAME', EconomicProfileKey: 'SPORTS_OVERRIDE', SchoolQuality: 6.85, EducationLevel: 'associates' }),
+    kid(16, 'High School', { POPID: 'POP-KEY', HouseholdId: 'HH-1', ClockMode: 'ENGINE', EconomicProfileKey: 'SPORTS_OVERRIDE', SchoolQuality: 4 }),
+    kid(30, 'bachelors', { POPID: 'POP-ADULT', HouseholdId: 'HH-2', SchoolQuality: 5 }),
+    kid(9, 'Elementary', { POPID: 'POP-NOHH', HouseholdId: '', SchoolQuality: 2 })
+  ];
+  const run = (hh, cfg) => {
+    const ctx = ctxOf(rowsOf()); ctx.ss = sheetOf({ Neighborhood_Demographics: DEMO, Household_Ledger: hh });
+    if (cfg) ctx.config = Object.assign({}, ctx.config, cfg);
+    const set = E.updateMinorSchoolQuality_(ctx.ss, ctx, CYCLE);
+    const by = {}; ctx.ledger.rows.forEach(r => { by[r[col('POPID')]] = r[col('SchoolQuality')]; });
+    return { set, by };
+  };
+  const a = run(HH_NO_COL);
+  check('no SchoolPath column = today: both household children read their hood', a.by['POP-PUB'] === 7.25 && a.by['POP-PRI'] === 8.5 && a.by['POP-TOT'] === 8.5, JSON.stringify(a.by));
+  check('a GAME-clock minor keeps the cell they hold', a.by['POP-GAME'] === 6.85, String(a.by['POP-GAME']));
+  check('a SPORTS_OVERRIDE minor on any clock keeps the cell they hold', a.by['POP-KEY'] === 4, String(a.by['POP-KEY']));
+  check('adults and household-less children untouched; count = rows moved', a.by['POP-ADULT'] === 5 && a.by['POP-NOHH'] === 2 && a.set === 3, a.set + ' ' + JSON.stringify(a.by));
+  const b = run(HH_PATH);
+  check('private household: the child 5–17 reads privateSchoolQuality', b.by['POP-PRI'] === 10, String(b.by['POP-PRI']));
+  check('private household: a child under 5 reads the hood', b.by['POP-TOT'] === 8.5, String(b.by['POP-TOT']));
+  check('a public child in the same city reads the hood', b.by['POP-PUB'] === 7.25, String(b.by['POP-PUB']));
+  check('private does not reach the athlete in that household', b.by['POP-GAME'] === 6.85);
+  const c = run(HH_PATH, { privateSchoolQuality: 9 });
+  check('the dial steers: private at 9', c.by['POP-PRI'] === 9, String(c.by['POP-PRI']));
+  const off = run(HH_PATH, { privateSchoolYearlyCost: 0 });
+  check('the private bill off: a marked household reads as public (nobody is paying)', off.by['POP-PRI'] !== 10 && off.by['POP-PRI'] === off.by['POP-TOT'], String(off.by['POP-PRI']));
+  const noHHTab = (() => { const ctx = ctxOf(rowsOf()); ctx.ss = sheetOf({ Neighborhood_Demographics: DEMO }); E.updateMinorSchoolQuality_(ctx.ss, ctx, CYCLE); return ctx.ledger.rows[1][col('SchoolQuality')]; })();
+  check('no Household_Ledger tab = public, no throw', noHHTab === 8.5, String(noHHTab));
+  const hLine = global.heritageRank_; global.heritageRank_ = () => 1;
+  const hctx = ctxOf(rowsOf()); hctx.ss = sheetOf({ Neighborhood_Demographics: DEMO, Household_Ledger: HH_PATH });
+  hctx.summary.heritage = { lineByPop: { 'POP-PUB': { tier: 'Established' }, 'POP-PRI': { tier: 'Established' } } };
+  E.updateMinorSchoolQuality_(hctx.ss, hctx, CYCLE); global.heritageRank_ = hLine;
+  check('heritage still lifts the public child by 1; the private number is the dial', hctx.ledger.rows[0][col('SchoolQuality')] === 8.25 && hctx.ledger.rows[1][col('SchoolQuality')] === 10);
+
+  const throwsNamed = (fn, key) => { try { fn(); return false; } catch (e) { return /engine\.396/.test(e.message) && e.message.indexOf(key) >= 0; } };
+  for (const bad of [undefined, '', '   ', 'x', 0, 11, true]) {
+    check('privateSchoolQuality ' + JSON.stringify(bad) + ' stops the stamp by name', throwsNamed(() => run(HH_NO_COL, { privateSchoolQuality: bad }), 'privateSchoolQuality'));
+  }
+  // the settlement reads all five on a Cycle nobody turns 18 (eager) — each missing one stops it by name
+  for (const key of ['settleHouseholdTwoAt', 'settleHouseholdOneAt', 'settleSchoolTwoAt', 'settleSchoolOneAt', 'settleRoughDropoutShare']) {
+    check(key + ' missing stops the settlement by name, with no 18-year-old on the ledger', throwsNamed(() => {
+      const ctx = ctxOf([kid(10, 'Elementary')]); ctx.config = Object.assign({}, ctx.config); delete ctx.config[key];
+      ctx.ledger.headers = ctx.ledger.headers.concat([]); E.settleAdulthood_(ctx, CYCLE, ctx.rng);
+    }, key));
+  }
+  check('graduationFourYearAt missing / blank / out of range stops by name', [undefined, '', ' ', 12, -1, 'x'].every(bad => throwsNamed(() => G.graduationFourYearAt_({ config: { graduationFourYearAt: bad } }), 'graduationFourYearAt')));
+  check('graduationFourYearAt 0 and 11 are values, not missing', G.graduationFourYearAt_({ config: { graduationFourYearAt: 0 } }) === 0 && G.graduationFourYearAt_({ config: { graduationFourYearAt: 11 } }) === 11);
+  global.getGriefConfig_ = () => ({}); // utilities/compressLifeHistory.js, not loaded here
+  check('the generational engine reads the line before any row (a fire without it throws by name)', throwsNamed(() => G.runGenerationalEngine_({ ledger: { headers: [], rows: [] }, summary: {}, config: {} }), 'graduationFourYearAt'));
+  delete global.getGriefConfig_;
+  check('graduationCredential_ has no default line: a call without it throws', (() => { try { G.graduationCredential_('hs-diploma', 9, ''); return false; } catch (e) { return /fourYearAt required/.test(e.message); } })());
+  check('the graduation line steers: SQ 7 at line 7 -> bachelors; SQ 9 at line 11 -> associates', G.graduationCredential_('hs-diploma', 7, '', 7) === 'bachelors' && G.graduationCredential_('hs-diploma', 9, '', 11) === 'associates');
+
+  // the birthday bands steer — and at the seeds the draw is the one the code carried (block 8's end-to-end run)
+  global.sectorCategory_ = () => 'Small Business'; global.deriveDebtLevel_ = () => 'low'; global.deriveNetWorth_ = () => 1000;
+  global.economicParameters_ = () => JSON.parse(R('data/economic_parameters.json'));
+  const H3 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth']);
+  const r3 = (o) => { const r = H3.map(() => ''); Object.keys(o).forEach(k => { r[H3.indexOf(k)] = o[k]; }); return r; };
+  const settle = (cfg, sq, inc) => {
+    const tabs = { Household_Ledger: [['HouseholdId', 'HouseholdIncome', 'Status'], ['HH-1', inc, 'active']] };
+    const ctx = { ledger: { headers: H3.slice(), rows: [r3({ POPID: 'POP-18', First: 'A', Last: 'B', BirthYear: SIM_YEAR - 18, Status: 'active', ClockMode: 'ENGINE', HouseholdId: 'HH-1', SchoolQuality: sq, Neighborhood: 'Temescal', LifeHistory: 'x' })], dirty: false },
+      summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, cfg || {}), rng: () => 0, now: 'now', ss: sheetOf(tabs) };
+    return E.settleAdulthood_(ctx, CYCLE, ctx.rng);
+  };
+  const s0 = settle(null, 7, 100000), s1 = settle({ settleSchoolTwoAt: 7, settleHouseholdTwoAt: 100000, settleSchoolOneAt: 5 }, 7, 100000);
+  check('seeds: hh 100k (+1) + sq 7 (+1) = solid', s0.solid === 1 && s0.rich === 0, JSON.stringify(s0));
+  check('moved lines: the same child scores 4 (+2, +2) — still solid, and 5 with a parent would be rich', s1.solid === 1, JSON.stringify(s1));
+  const s2 = settle({ settleSchoolOneAt: 11, settleSchoolTwoAt: 11, settleHouseholdOneAt: 10000000, settleHouseholdTwoAt: 10000000 }, 7, 100000);
+  check('lines out of reach: the same child draws rough', s2.rough === 1, JSON.stringify(s2));
+  const drop = (share) => { const tabs = { Household_Ledger: [['HouseholdId', 'HouseholdIncome', 'Status'], ['HH-1', 0, 'active']] };
+    const ctx = { ledger: { headers: H3.slice(), rows: [r3({ POPID: 'POP-18', First: 'A', Last: 'B', BirthYear: SIM_YEAR - 18, Status: 'active', ClockMode: 'ENGINE', HouseholdId: 'HH-1', SchoolQuality: 1, Neighborhood: 'Temescal', LifeHistory: 'x' })], dirty: false },
+      summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, { settleRoughDropoutShare: share }), rng: () => 0.1, now: 'now', ss: sheetOf(tabs) };
+    E.settleAdulthood_(ctx, CYCLE, ctx.rng); return ctx.ledger.rows[0][H3.indexOf('EducationLevel')]; };
+  check('dropout coin at the seed 0.15 (roll .1) -> hs-dropout; at 0 -> hs-diploma', drop(0.15) === 'hs-dropout' && drop(0) === 'hs-diploma', drop(0.15) + ' / ' + drop(0));
+
+  delete global.sectorCategory_; delete global.deriveDebtLevel_; delete global.deriveNetWorth_; delete global.economicParameters_;
+  // wiring: seeds, ensure and the engine open
+  const contract = R('phase01-config/engine94SheetContract.js'), open = R('phase01-config/godWorldEngine2.js');
+  const K = new Function(contract + '\nreturn { ENGINE396_CONFIG_SEEDS, inspectEngine94Config_ };')();
+  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.slice(0, 7).map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).filter(k => k !== 'privateSchoolYearlyCost').map(k => [k, DIALS[k]])) && K.ENGINE396_CONFIG_SEEDS.some(x => x[0] === 'privateSchoolYearlyCost' && x[1] === 0));
+  const plan = K.inspectEngine94Config_([['Key', 'Value', 'Description']], K.ENGINE396_CONFIG_SEEDS);
+  check('an empty World_Config gets every seed row', plan.additions.length === K.ENGINE396_CONFIG_SEEDS.length && plan.additions.length >= 7);
+  check('a seeded cell out of range stops the open by name', (() => { try { K.inspectEngine94Config_([['Key', 'Value', 'Description'], ['privateSchoolQuality', 12, '']], K.ENGINE396_CONFIG_SEEDS); return false; } catch (e) { return /privateSchoolQuality/.test(e.message); } })());
+  check('the engine open calls the seed', /ensureEngine396Config_\(ss\);/.test(open));
+  const src = R('phase05-citizens/educationCareerEngine.js');
+  check('no hard-coded band left on the birthday path', !/hhInc >= \d/.test(src) && !/sq >= \d/.test(src) && !/rng\(\) < 0\.15/.test(src));
+}
+
+console.log('14. not finishing K–8 — "Hard family times" (engine.396 Task 4):');
+{
+  const HK = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'EconomicProfileKey', 'HouseholdId', 'Neighborhood', 'DebtLevel', 'SchoolQuality', 'LifeHistory'];
+  const rk = (o) => HK.map(k => o[k] === undefined ? '' : o[k]);
+  const world = () => [
+    rk({ POPID: 'MOM', BirthYear: SIM_YEAR - 40, Status: 'Active', HouseholdId: 'HH-1', Neighborhood: 'Temescal', DebtLevel: 1 }),
+    rk({ POPID: 'DAD', BirthYear: SIM_YEAR - 42, Status: 'Active', HouseholdId: 'HH-1', Neighborhood: 'Temescal', DebtLevel: 0 }),
+    rk({ POPID: 'KID', BirthYear: SIM_YEAR - 9, Status: 'Active', HouseholdId: 'HH-1', Neighborhood: 'Temescal', SchoolQuality: 7.25, LifeHistory: 'x' }),
+    rk({ POPID: 'TEEN', BirthYear: SIM_YEAR - 15, Status: 'Active', HouseholdId: 'HH-1', Neighborhood: 'Temescal', SchoolQuality: 7.25 }),
+    rk({ POPID: 'PRO', BirthYear: SIM_YEAR - 12, Status: 'Active', HouseholdId: 'HH-1', Neighborhood: 'Temescal', ClockMode: 'GAME', SchoolQuality: 6 })
+  ];
+  const book = (noRoll) => { const tabs = { Neighborhood_Demographics: [['Neighborhood', 'SchoolQualityIndex'], ['Temescal', 7.25], ['Rockridge', 8.5]] }; if (!noRoll) tabs.School_Roll = [['POPID', 'Neighborhood', 'HouseholdSeen', 'SeenCycle', 'MissedK8Cycle']]; let writes = 0;
+    const tab = (n) => ({ getDataRange() { return { getValues() { let g = tabs[n].map(r => r.slice()); while (g.length > 1 && g[g.length - 1].every(c => c === '')) g.pop(); return g; } }; },
+      getRange(r, c, nr, nc) { return { setValues(v) { writes++; for (let i = 0; i < v.length; i++) { while (tabs[n].length < r + i) tabs[n].push([]); for (let j = 0; j < v[i].length; j++) tabs[n][r - 1 + i][c - 1 + j] = v[i][j]; } } }; } });
+    return { tabs, writes: () => writes, getSheetByName(n) { return tabs[n] ? tab(n) : null; }, insertSheet(n) { tabs[n] = []; return tab(n); } }; };
+  // the Phase-10 executor, in small: an ensure makes the tab with its header, a replace rewrites it whole
+  let cur = null, ensures = 0, directWrites = () => cur.writes();
+  global.queueEnsureTabIntent_ = () => { ensures++; };
+  global.queueReplaceIntent_ = (ctx, tab, rows) => { if (!cur.tabs[tab]) throw new Error('replace on a missing tab: ' + tab); cur.tabs[tab] = rows.map(r => r.slice()); };
+  const k8errors = []; global.logEngineError_ = (c, w, e) => k8errors.push(w + ': ' + e.message);
+  let draws = 0;
+  const fire = (ss, rows, cycle, chance, roll) => { cur = ss; const ctx = { ledger: { headers: HK.slice(), rows, dirty: false }, summary: { cycleId: cycle }, config: Object.assign({ cycleCount: cycle }, DIALS, K8_DIALS, { schoolMissedK8Chance: chance }) };
+    const set = E.updateMinorSchoolQuality_(ss, ctx, cycle, () => { draws++; return roll; }); return { ctx, set }; };
+  const at = (rows, pop, c) => rows.find(r => r[0] === pop)[HK.indexOf(c)];
+  const put = (rows, pop, c, v) => { rows.find(r => r[0] === pop)[HK.indexOf(c)] = v; };
+  // chance 0: nothing read, nothing written, no draw, no tab
+  let ss = book(true), w = world(); draws = 0;
+  fire(ss, w, CYCLE, 0, 0); put(w, 'MOM', 'DebtLevel', 3); fire(ss, w, CYCLE + 1, 0, 0);
+  check('chance 0: no tab, no write, no intent, no draw — a hard week moves nothing', !ss.tabs.School_Roll && ss.writes() === 0 && ensures === 0 && draws === 0 && at(w, 'KID', 'SchoolQuality') === 7.25);
+  // chance on: the first Cycle only reads
+  ss = book(); w = world(); draws = 0;
+  fire(ss, w, CYCLE, 1, 0);
+  check('first Cycle on a set-up tab: the child 5–13 is read, nobody rolls', ss.tabs.School_Roll.length === 2 && ss.tabs.School_Roll[1][0] === 'KID' && draws === 0 && JSON.parse(ss.tabs.School_Roll[1][2]).MOM === 1);
+  check('the phase itself writes no sheet and inserts none and queues no ensure: the roll goes by one replace intent', ss.writes() === 0 && ensures === 0 && !/\.insertSheet\(|\.setValues\(/.test(R('phase05-citizens/educationCareerEngine.js').split('function missedK8Pass_')[1].split('\nfunction ')[0]));
+  check('the teen and the athlete are not on the roll', !ss.tabs.School_Roll.some(r => r[0] === 'TEEN' || r[0] === 'PRO'));
+  fire(ss, w, CYCLE + 1, 1, 0);
+  check('a quiet week: no draw, the reading moves on', draws === 0 && ss.tabs.School_Roll[1][3] === CYCLE + 1 && at(w, 'KID', 'SchoolQuality') === 7.25);
+  put(w, 'MOM', 'DebtLevel', 2);
+  fire(ss, w, CYCLE + 2, 1, 0);
+  check('money trouble (a member\'s DebtLevel rose): one draw; a hit writes the number, the mark and the line', draws === 1 && at(w, 'KID', 'SchoolQuality') === 1 && ss.tabs.School_Roll.find(r => r[0] === 'KID')[4] === CYCLE + 2 && /did not finish the school years — money trouble at home$/.test(at(w, 'KID', 'LifeHistory')));
+  put(w, 'KID', 'Neighborhood', 'Rockridge'); put(w, 'KID', 'SchoolQuality', 9);
+  fire(ss, w, CYCLE + 3, 1, 0);
+  check('the mark is the truth: the cell is put back to the number, never rolled again', draws === 1 && at(w, 'KID', 'SchoolQuality') === 1);
+  put(w, 'KID', 'BirthYear', SIM_YEAR - 16); put(w, 'KID', 'HouseholdId', '');
+  fire(ss, w, CYCLE + 4, 0, 0);
+  check('the mark holds past 13, without a household, with the chance back at 0', at(w, 'KID', 'SchoolQuality') === 1 && ss.tabs.School_Roll.find(r => r[0] === 'KID')[4] === CYCLE + 2);
+  { const s0 = book(true), w0 = world(); draws = 0; k8errors.length = 0; fire(s0, w0, CYCLE, 1, 0); put(w0, 'MOM', 'DebtLevel', 4); fire(s0, w0, CYCLE + 1, 1, 0);
+    check('chance on with no School_Roll tab: nobody read or rolled, no tab made, Engine_Errors names it each Cycle', !s0.tabs.School_Roll && draws === 0 && at(w0, 'KID', 'SchoolQuality') === 7.25 && k8errors.length === 2 && /School_Roll tab is not on the sheet/.test(k8errors[0])); }
+  // each trigger, and the miss
+  const trig = (mut, roll) => { const s2 = book(), w2 = world(); draws = 0; fire(s2, w2, CYCLE, 0.3, roll); mut(w2); fire(s2, w2, CYCLE + 1, 0.3, roll); return { s2, w2, d: draws }; };
+  let t = trig(x => put(x, 'DAD', 'Status', 'Deceased'), 0.29);
+  check('a death in the household: one draw under the chance → missed', t.d === 1 && at(t.w2, 'KID', 'SchoolQuality') === 1 && /a death in the family$/.test(at(t.w2, 'KID', 'LifeHistory')));
+  t = trig(x => ['MOM', 'DAD', 'KID', 'TEEN', 'PRO'].forEach(p => put(x, p, 'Neighborhood', 'Rockridge')), 0.29);
+  check('a move: one draw → missed', t.d === 1 && at(t.w2, 'KID', 'SchoolQuality') === 1 && /a move in the middle of the year$/.test(at(t.w2, 'KID', 'LifeHistory')));
+  t = trig(x => put(x, 'MOM', 'DebtLevel', 2), 0.3);
+  check('a draw at the chance or over is a miss of the roll: the child reads the hood, the reading moves on, no mark', t.d === 1 && at(t.w2, 'KID', 'SchoolQuality') === 7.25 && t.s2.tabs.School_Roll[1][4] === '' && JSON.parse(t.s2.tabs.School_Roll[1][2]).MOM === 2);
+  t = trig(x => put(x, 'MOM', 'DebtLevel', 0), 0);
+  check('a debt that fell is no hard week', t.d === 0);
+  t = trig(x => { put(x, 'KID', 'HouseholdId', ''); put(x, 'MOM', 'DebtLevel', 4); }, 0);
+  check('a household that broke up this Cycle is still read off last week\'s reading', t.d === 1 && at(t.w2, 'KID', 'SchoolQuality') === 1);
+  // a gap in the readings is re-read, never rolled; a re-fired Cycle does not roll twice
+  let s3 = book(), w3 = world(); draws = 0; fire(s3, w3, CYCLE, 1, 0); put(w3, 'MOM', 'DebtLevel', 5); fire(s3, w3, CYCLE + 5, 1, 0);
+  check('a gap since the last reading: re-read, no draw', draws === 0 && at(w3, 'KID', 'SchoolQuality') === 7.25 && s3.tabs.School_Roll[1][3] === CYCLE + 5);
+  s3 = book(); w3 = world(); draws = 0; fire(s3, w3, CYCLE, 1, 0.99 + 1); put(w3, 'MOM', 'DebtLevel', 5); fire(s3, w3, CYCLE + 1, 1, 2); const d1 = draws; fire(s3, w3, CYCLE + 1, 1, 0);
+  check('the same Cycle fired again: no second draw', d1 === 1 && draws === 1 && at(w3, 'KID', 'SchoolQuality') === 7.25);
+  // a child who ages out leaves the roll; the tab shrinks clean
+  s3 = book(); w3 = world(); fire(s3, w3, CYCLE, 1, 0); put(w3, 'KID', 'BirthYear', SIM_YEAR - 14); fire(s3, w3, CYCLE + 1, 1, 0);
+  check('past 13 with no mark: off the roll', s3.tabs.School_Roll.length === 1);
+  check('the two dials stop the stamp by name when missing', ['schoolMissedK8Quality', 'schoolMissedK8Chance'].every(k => { try { const c = { ledger: { headers: HK.slice(), rows: world(), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, K8_DIALS) }; delete c.config[k]; E.updateMinorSchoolQuality_(book(), c, CYCLE, () => 0); return false; } catch (e) { return /engine\.396/.test(e.message) && e.message.indexOf(k) >= 0; } }));
+  delete global.queueEnsureTabIntent_; delete global.queueReplaceIntent_; delete global.logEngineError_;
+  check('chance on without the Cycle rng stops by name', (() => { try { const c = { ledger: { headers: HK.slice(), rows: world(), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, K8_DIALS, { schoolMissedK8Chance: 0.5 }) }; E.updateMinorSchoolQuality_(book(), c, CYCLE); return false; } catch (e) { return /needs the Cycle rng/.test(e.message); } })());
 }
 
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');

@@ -525,7 +525,7 @@ function runHouseholdEngine_(ctx) {
   var gameNightPool = [];
   var gameNightTag = "Household-GameNight";
   var gameEntry = null;
-  var feed = S.sportsFeedEntries || [];
+  var feed = (typeof publicSportsFeedEntries_ === 'function' ? publicSportsFeedEntries_(S.sportsFeedEntries || []) : (S.sportsFeedEntries || []));   // engine.394: a question row never names game night
   // engine.331 (codex re-review F1): the first game row of a club that played this week (the city's
   // fan gate, generateCitizensEvents) — a blank, retired or unknown team is no club's night
   var gnTeam = '', gnWeek = null;

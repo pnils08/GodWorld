@@ -82,10 +82,11 @@ function frozen(mode, sourceKind, person, evidence, extra) {
 // `players`) gets its work card from the ledger snapshot. Every read is fail-soft and runs after the mode's own reads, so
 // the dump/ledger throws (ledgerRows, dumpRows) keep their order; a slice stamped `workCard: false` (Voices) gets none.
 const _profilesByRoot = new Map();
-function withWork(candidates, slice, root) {
-  if (slice && slice.workCard === false) return candidates;
-  if (!candidates.some(c => !c.work)) return candidates;
-  let K, profiles, idx;
+function withWork(candidates, slice, root, cycle) {
+  const noWork = slice && slice.workCard === false, noWeek = slice && slice.weekCard === false;
+  if (noWork && noWeek) return candidates;
+  if (!candidates.some(c => (!noWork && !c.work) || (!noWeek && !c.week))) return candidates;
+  let K, profiles, idx, lx;
   try {
     K = require('./beatSliceKit');
     profiles = _profilesByRoot.get(root);
@@ -94,12 +95,14 @@ function withWork(candidates, slice, root) {
       if (profiles.size) _profilesByRoot.set(root, profiles);   // a missing snapshot is never cached
     }
     idx = K.loadBizIndex(root);
+    lx = cycle != null ? K.loadLifeIndex(root, cycle) : null;   // pipeline.131 Cut 5: the week, off the same dump
   } catch (_) { return candidates; }
-  if (!profiles.size || !idx.size) return candidates;
+  if (!profiles.size) return candidates;
   return Object.freeze(candidates.map(c => {
-    if (c.work) return c;
-    const work = K.workFor(profiles, c.pop, idx);
-    return work ? Object.freeze(Object.assign({}, c, { work })) : c;
+    const add = {};
+    if (!noWork && !c.work && idx && idx.size) { const work = K.workFor(profiles, c.pop, idx); if (work) add.work = work; }
+    if (!noWeek && !c.week && lx && lx.byPop.size) { const week = K.lifeLines(lx, c.pop, { idx, profiles, allowPrograms: false }); if (week.length) add.week = Object.freeze(week); }
+    return Object.keys(add).length ? Object.freeze(Object.assign({}, c, add)) : c;
   }));
 }
 function unique(candidates) {
@@ -464,7 +467,7 @@ function buildPool({ mode, story, slice, cycle, seat, root = ROOT, beats, street
     candidates = unique(sliceNamed.concat(result.candidates)); officeRecords = result.records;
   } else if (mode === 'street') candidates = unique(sliceNamed.concat(street(story, slice, cycle, root, seat, streetOptions)));
   else throw new Error('unknown sourcing mode: ' + mode);
-  candidates = withWork(candidates, slice, root);   // pipeline.131 Cut 2
+  candidates = withWork(candidates, slice, root, cycle);   // pipeline.131 Cut 2 + 5
   return Object.freeze({ mode, candidates, officeRecords });
 }
 

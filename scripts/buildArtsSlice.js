@@ -19,6 +19,7 @@ const SEAT = {
   slug: 'kai-marston', name: 'Kai Marston', popid: 'POP-00158', desk: 'culture',
   kind: 'beat-arts', domain: 'arts', artifact: 'arts', builder: 'buildArtsSlice.js',
   version: 'ARTS-SLICE-3', nameRe: /kai\s*marston/i,
+  allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Cultural_Ledger', 'Community_Programs', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -32,14 +33,7 @@ const PEOPLE_CAP = 40;
 function build(cycle, { beats, profiles }) {
   const facts = [];
   const people = [];
-  const has = popid => people.some(p => p.popid === popid);
-  const add = (popid, why) => {
-    if (popid === SEAT.popid || K.isMediaStaff(profiles, popid) || has(popid) || people.length >= PEOPLE_CAP) return;
-    const p = K.personFromProfile(profiles, popid, why);
-    if (!p) return;
-    p.profile = p.profile + ' — ' + why;   // the reason rides where every packet prints the person
-    people.push(p);
-  };
+  const add = K.personAdder(SEAT, profiles, people, PEOPLE_CAP);   // pipeline.131 Cut 6: one kit rule (was copied here)
   const lines = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventText || '').trim());
   const linesOf = popid => lines.filter(r => String(r.POPID).toUpperCase() === popid).slice(0, LINES_PER_FIGURE).map(r => String(r.EventText).trim());
 

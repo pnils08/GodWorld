@@ -101,7 +101,8 @@ function askExecutor(asker, cycle, log, alreadyUsed) {
     catch (e) { a = { officeId: String(input.office || ''), text: '', finish: 'error: ' + String(e && e.message || e).slice(0, 120) }; }
     const finished = isAnswer(a);
     if (finished) answers.push(Object.assign({ question: String(input.question || '').trim() }, a));
-    if (log) log('ask_worker ' + a.officeId + ' (' + (a.name || '?') + '): ' + (a.finish || '?') + ', ' + String(a.text || '').length + ' chars');
+    // answered / not an answer said on the line (agy 2026-12-10 C: a reply cut off as tool markup logged like a clean one)
+    if (log) log('ask_worker ' + a.officeId + ' (' + (a.name || '?') + '): ' + (a.finish || '?') + ', ' + String(a.text || '').length + ' chars, ' + (finished ? 'answered' : 'not an answer'));
     if (finished) return a.name + ', ' + a.title + ', answered:\n' + a.text;
     return a.name ? a.name + ' could not answer this time.' : (a.text || 'no answer');
   };

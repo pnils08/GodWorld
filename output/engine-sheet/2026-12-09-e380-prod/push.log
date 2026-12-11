@@ -1,0 +1,10 @@
+PROD pull = stage 110
+7 files changed + 1 new vs stage 110; staged tree = the bench manifest (@321); manifest /root/GodWorld/output/engine-sheet/2026-12-09-e380-prod/stage111.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @245 - stage 110: engine.387 — the night tells the week: one nightlife volume and stream, sports sites fire on games the feed says were played, night facts in the snapshot for the ECL, same-house spots and dinners, per-club game lines, UNDOCKED on the TV slate, quiet holidays (17 files at 32d980d9d)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-09-e380-prod/stage111.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @246
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @246 - stage 111: engine.380 — work lines know the job: boss / coworker / shift / paycheck lines for ledger and off-ledger jobs, workplace lines for anyone who works, teen first-job lines only with a job, the coming-of-age line names the employer, the career log names the real employer, ECL employerclass + clock terms and $EMPLOYER (8 files at b478eb422)
+PUSHED_AT Wed Dec  9 18:37:10 CST 2026

@@ -141,6 +141,9 @@ t('the pack: a motion is never a board row; it is listed under the board with it
 });
 
 (async () => {
+  // the floor's own run: every seat on its persona files (seatWake's switch emptied for the run; D5 live since 2026-12-10 —
+  // a live seat's system turn on the floor is pinned in seatWake.test.js)
+  const sw = require('./seatWake'); const wasLive = [...sw.SEAT_LIVE]; sw.SEAT_LIVE.clear();
   // one run: fake sheet, fake model; D3's call fails the first time and is asked again on the second run
   const head = ['InitiativeID', 'Name', 'Type', 'Status', 'VoteCycle', 'Notes', 'LastUpdated', 'AffectedNeighborhoods', 'Proposer', 'ProposingOffice', 'ProposedCycle'];
   const tracker = [head.slice(), ['INIT-015', 'Old row', 'vote', 'proposed', '', '', '', 'Ivy Hill', '', '', '']];
@@ -257,5 +260,6 @@ t('the pack: a motion is never a board row; it is listed under the board with it
     const r = await floor.run({ cycle: 118, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.strictEqual(r.closed, true);
   });
+  wasLive.forEach((x) => sw.SEAT_LIVE.add(x));
   console.log('civicFloor: ' + n + ' passed, 0 failed');
 })().catch(e => { console.error('civicFloor FAILED: ' + (e.stack || e.message)); process.exit(1); });

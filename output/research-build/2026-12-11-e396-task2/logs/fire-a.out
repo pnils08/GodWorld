@@ -1,0 +1,212 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{
+ "label": "e396t2-a",
+ "expect": 119,
+ "at": "2026-12-11T08:14:25.273Z",
+ "pre": {
+  "bench": 119,
+  "live": 119,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "wallS": 229,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "checkpointed",
+  "ranMs": 220196,
+  "lifecycle": "checkpointed",
+  "checkpoint": {
+   "lifecycle": "checkpointed",
+   "gen": "c120-1796977086678",
+   "cycle": 120,
+   "late": false,
+   "forced": false,
+   "saveMs": 3486,
+   "chars": 5733791,
+   "n": 144,
+   "triggerId": "7432933503043371008",
+   "noTrigger": false,
+   "triggerError": null
+  },
+  "carryForward": [
+   {
+    "key": "PREV_EVENING_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_EVENING_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CYCLE_STATE_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CYCLE_STATE_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOOD_ECON_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOOD_ECON_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ACTIVITY_OBS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ACTIVITY_OBS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_STORY_SEEDS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_STORY_SEEDS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CONTRACT_SEEDS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CONTRACT_SEEDS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CITY_DYN_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CITY_DYN_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_RELOC_FLOW_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_RELOC_FLOW_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ARREST_CARRY_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ARREST_CARRY_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_FRANCHISE_WEIGHT_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_FRANCHISE_WEIGHT_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   }
+  ]
+ },
+ "post": {
+  "bench": 119,
+  "live": 119,
+  "ee": 11,
+  "rileyLast": 119,
+  "checkpoint": {
+   "schema": 1,
+   "gen": "c120-1796977086678",
+   "cycle": 120,
+   "state": "ready",
+   "n": 144,
+   "chars": 5733791,
+   "sha": "13705820a4c2",
+   "build": 1,
+   "startedMs": 1796976873457,
+   "elapsedMs": 213221,
+   "entryMs": 419,
+   "saveMs": 3486,
+   "late": false,
+   "forced": false,
+   "phasesSaved": 128,
+   "stage": null,
+   "triggerId": "7432933503043371008",
+   "triggerError": null,
+   "result": null
+  }
+ },
+ "newEE": [
+  "[120,\"Phase10-Checkpoint\",\"engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-1796977086678, 213 s elapsed, save 3 s, 144 chunk(s), 5733791 chars; resume trigger 74329335\"]"
+ ],
+ "verdict": "HALT",
+ "why": "bench advanced 0 (want exactly 1)"
+}

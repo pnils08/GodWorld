@@ -1,0 +1,257 @@
+{
+ "base": "57bd029df",
+ "hood": "Fruitvale",
+ "moved": [
+  "BIZ-9"
+ ],
+ "plain": {
+  "0.13": {
+   "sightings": [
+    {
+     "name": "Star 1",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    },
+    {
+     "name": "Star 2",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    },
+    {
+     "name": "Star 4",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    }
+   ],
+   "draws": 10
+  },
+  "0.29": {
+   "sightings": [
+    {
+     "name": "Star 3",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    },
+    {
+     "name": "Star 5",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    },
+    {
+     "name": "Star 0",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 10
+  },
+  "0.37": {
+   "sightings": [
+    {
+     "name": "Star 4",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    },
+    {
+     "name": "Star 0",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.41": {
+   "sightings": [
+    {
+     "name": "Star 4",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    },
+    {
+     "name": "Star 1",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.53": {
+   "sightings": [
+    {
+     "name": "Star 0",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    },
+    {
+     "name": "Star 3",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.61": {
+   "sightings": [
+    {
+     "name": "Star 1",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    },
+    {
+     "name": "Star 5",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.71": {
+   "sightings": [
+    {
+     "name": "Star 2",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    },
+    {
+     "name": "Star 0",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.83": {
+   "sightings": [
+    {
+     "name": "Star 3",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    },
+    {
+     "name": "Star 2",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.89": {
+   "sightings": [
+    {
+     "name": "Star 4",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    },
+    {
+     "name": "Star 3",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-6",
+      "name": "Fruitvale Cantina"
+     }
+    }
+   ],
+   "draws": 7
+  },
+  "0.97": {
+   "sightings": [
+    {
+     "name": "Star 5",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    },
+    {
+     "name": "Star 4",
+     "role": "Actor",
+     "neighborhood": "Fruitvale",
+     "venue": {
+      "bizId": "BIZ-9",
+      "name": "Sports Bar & Dining"
+     }
+    }
+   ],
+   "draws": 7
+  }
+ }
+}

@@ -1,0 +1,63 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+C119 log rows 3399 — with work words 105
+
+BY RECIPIENT CLASS
+   65 biz
+   25 self
+    4 biz/GAME
+    3 none+title
+    2 untracked
+    2 none+title/minor
+    1 untracked/GAME
+    1 biz/Retired
+    1 biz/GAME/minor
+    1 biz/injured/GAME
+
+BY WRITER TAG :: WORD (recipient classes)
+   28 Bond :: colleague {"self":18,"biz":10} 
+        e.g. Ira Leu became a real friend, not just a colleague || Remo Rodriguez became a real friend, not just a colleague
+   20 Work-Drive-Up-M :: finish the count {"untracked/GAME":1,"biz/GAME":2,"biz":16,"biz/GAME/minor":1} 
+        e.g. stayed late to finish the count with Sergio Aybar || stayed late to finish the count with Mark Aitken
+   14 Work-Sociability-Up-M :: took a break {"biz/GAME":2,"biz":12} 
+        e.g. took a break with Norman Kirkland out back and came in laughing || took a break with Otis Redd out back and came in laughing
+   10 Daily-Sociability-Down-S :: the job {"biz":5,"self":3,"none+title":2} 
+        e.g. took the job at the back of the fellowship hall, the one nobody talks during || took the job at the back of the fellowship hall, the one nobody talks during
+    8 PrevEvening-Outabout-Up-S :: coworkers {"biz":5,"self":2,"biz/Retired":1} 
+        e.g. overheard coworkers talking about last night's scene || overheard coworkers talking about last night's scene
+    4 Personal-Integrity-Down-S :: boss {"biz":2,"self":1,"untracked":1} 
+        e.g. nodded when the boss praised a report a coworker had finished || nodded when the boss praised a report a coworker had finished
+    3 Lifestyle-Openness-Down-S :: coworker {"biz":2,"biz/injured/GAME":1} 
+        e.g. steered the talk back to the same complaint after a coworker offered a fix || steered the talk back to the same complaint after a coworker offered a fix
+    2 Background-Outabout-Down-S :: coworker {"biz":1,"self":1} 
+        e.g. told a coworker they were already asleep when the plan for the evening came through || told a coworker they were already asleep when the plan for the evening came through
+    2 Personal-Drive-Down-S :: the job {"biz":2} 
+        e.g. did the job well enough that nobody would say anything and no better || did the job well enough that nobody would say anything and no better
+    2 Background-Openness-Up-S :: shifts {"biz":2} 
+        e.g. noticed minor shifts in everyday neighborhood flow || noticed minor shifts in everyday neighborhood flow
+    1 Sports-Win :: at work {"biz":1} 
+        e.g. argued the team's case at work and won
+    1 Personal-Warmth-Down-S :: coworker {"biz":1} 
+        e.g. watched a coworker struggle with the door and kept both hands on their coffee
+    1 Daily-Composure-Up-S :: paycheck {"untracked":1} 
+        e.g. put half the paycheck toward the past-due notice and breathed easier
+    1 Neighborhood-Sociability-Up-S :: late shift {"none+title":1} 
+        e.g. had a pint at Eastlake Tap Room after the late shift
+    1 Personal-Drive-Up-S :: paycheck {"none+title/minor":1} 
+        e.g. picked up the first paycheck and stood in the bank line like an adult
+    1 Civic-Sociability-Up-S :: the job {"none+title/minor":1} 
+        e.g. helped hand out flyers for the block party and took the job very seriously
+    1 Career-Outabout-Up-S :: after a shift {"biz":1} 
+        e.g. picked something up from a longtime shop after a shift
+    1 LifeEvent-Promotion-Down-S :: break room {"biz":1} 
+        e.g. The Portside Bio break room went quiet when the budget came up.
+    1 LifeEvent-Promotion-Down-S :: coworker {"biz":1} 
+        e.g. A coworker at Port of Oakland with less time in got the assignment they had asked about.
+    1 LifeEvent-Promotion-Down-S :: supervisor {"biz":1} 
+        e.g. A supervisor at Oakland City Schools corrected them in front of a customer.
+    1 LifeEvent-Promotion-Up-S :: coworker {"biz":1} 
+        e.g. A coworker at Oakland Fire Department said the new hires keep getting pointed their way for answers.
+    1 LifeEvent-Promotion-Up-S :: supervisor {"biz":1} 
+        e.g. A supervisor at West Oakland Stabilization Fund asked what they want next, and seemed to mean it.
+
+ACTIVE ENGINE-CLOCK BY CLASS {"biz":471,"self":216,"untracked":69,"none+title":123}
+teens 13-17: 26 with BIZ employer: 11 classes {"biz":11,"none+title":15}

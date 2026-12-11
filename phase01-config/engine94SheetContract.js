@@ -265,6 +265,49 @@ function ensureEngine192Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.396 Task 1 (docs/plans/2026-12-10-schools-public-and-private.md; builder 2026-12-10: "Child gets own
+// score", "private from k-masters would be school quality 10"): the private path's score, and the lines the
+// 18th-birthday draw and the 22-28 graduation carried in code, seeded at those values — a fire at the seeds
+// is today's draw with the same random stream. Readers throw by name (schoolDial_, graduationFourYearAt_).
+var ENGINE396_CONFIG_SEEDS = [
+  ['privateSchoolQuality', 10, 'engine.396 the SchoolQuality a child aged 5-17 carries while their household is on the private path (Household_Ledger SchoolPath = private); a public child carries the hood SchoolQualityIndex', 1, 10, false],
+  ['settleHouseholdTwoAt', 140000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this adds 2 to the draw', 0, 10000000, false],
+  ['settleHouseholdOneAt', 60000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this (and under settleHouseholdTwoAt) adds 1', 0, 10000000, false],
+  ['settleSchoolTwoAt', 8, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this adds 2 (11 = never)', 0, 11, false],
+  ['settleSchoolOneAt', 6, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this (and under settleSchoolTwoAt) adds 1 (11 = never)', 0, 11, false],
+  ['settleRoughDropoutShare', 0.15, 'engine.396 18th-birthday draw: share of rough-band 18-year-olds who start as hs-dropout instead of hs-diploma', 0, 1, false],
+  ['graduationFourYearAt', 8, 'engine.396 the 22-28 [Graduation] from hs-diploma: SchoolQuality at or over this earns bachelors, under it associates (a trade field takes trade-cert either way; 11 = never bachelors)', 0, 11, false],
+  // Task 2a — school money each quarter, public side (builder 2026-12-11: "Quarterly now", "City books it now", "Raises funding",
+  // "Scaled by home values", "Hold it, with a floor", "Yes, size counts", "Both"). At these seeds nothing is paid and the drift is today's.
+  ['schoolQuarterCycles', 13, 'engine.396 the school quarter: school money moves on the weeks of the sim year where (week - schoolQuarterOffset) divides by this; 0 = school money never moves', 0, 52, true],
+  ['schoolQuarterOffset', 0, 'engine.396 the school quarter: weeks the quarter is shifted by (0 with 13 = weeks 13, 26, 39, 52)', 0, 51, true],
+  ['publicSchoolYearlyCostPerChild', 0, 'engine.396 the city\'s yearly public-school spend per student at a city-median-rent hood (a hood pays this x its rent ratio, a quarter at a time, as one City_Treasury EXPENSE PUBLIC-SCHOOLS); what was paid per student becomes the hood Funding. 0 = nothing is paid and Funding is untouched', 0, 1000000, false],
+  ['schoolPressureWeight', 0.2, 'engine.396 school drift: weight of a hood\'s HousingPressure over the city median against its schools (0.2 = the divide-by-5 the code carried; 0 = pressure does not touch schools)', 0, 5, false],
+  ['schoolFundingWeight', 2, 'engine.396 school drift: weight of a hood\'s Funding over the reference (the city median, or schoolFullFundingPerChild when set)', 0, 20, false],
+  ['schoolInitiativeWeight', 10, 'engine.396 school drift: weight of a school-quality effect landing on the hood (a delivering education initiative, a passed school motion, a standing school)', 0, 100, false],
+  ['schoolFundingFloor', 1, 'engine.396 school drift: the lowest level (1-10) money alone can pull a hood\'s schools toward; 1 = no floor above the scale\'s own', 1, 10, false],
+  ['schoolFullFundingPerChild', 0, 'engine.396 school drift: the yearly per-student Funding that counts as fully funded - each hood\'s Funding is read against this instead of the city median, so paying more lifts every hood. 0 = read against the city median, as before', 0, 1000000, false],
+  // Task 2b — the private side (builder 2026-12-10/11: NetWorth against "Each hood's own" line, "Always its own"; private "is a citizen expense").
+  ['privateSchoolYearlyCost', 0, 'engine.396 the yearly private-school bill per child aged 5-17 at a city-median-rent hood (a family pays this x its hood rent ratio, a quarter at a time, out of the adults\' NetWorth). A household is private when its adults\' NetWorth is strictly over its hood\'s median household NetWorth. 0 = no family is billed and no child reads as private', 0, 1000000, false],
+  // Task 4 — not finishing K–8 (builder 2026-12-10: "Hard family times"; the score "1" is his word).
+  ['schoolMissedK8Quality', 1, 'engine.396 the SchoolQuality a child carries to 18 once marked as not finishing K-8 (School_Roll MissedK8Cycle)', 1, 10, false],
+  ['schoolMissedK8Chance', 0, 'engine.396 the odds a child aged 5-13 does not finish K-8 on a hard family Cycle (a household member\'s DebtLevel rose, a member died, or the child changed hood since last Cycle): one draw per child per such Cycle. 0 = no draw. Needs the School_Roll tab on the sheet first (made by setup; without it nobody is rolled and Engine_Errors says so)', 0, 1, false]
+];
+
+function ensureEngine396Config_(ss) {
+  if (!ss) throw new Error('engine.396 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.396 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE396_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE396_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.396 config: post-write verification failed');
+  }
+  Logger.log('engine.396 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // engine.286 Task 6 (builder 2026-10-09 / standing rules 2026-10-10): civic role events —
 // skew up over down, the heavier the rarer (small >= medium >= large at every aura), fires less than every Cycle.
 var ENGINE286_CONFIG_SEEDS = [
@@ -570,6 +613,77 @@ function ensurePipeline125Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.387 (builder 2026-12-09: "Same house", "UNDOCKED on TV"). eveningSameHouseSlots = how many of the night's
+// spots and of its dinners come first from the bars and rooms the game week moved (0 = off; readers
+// eveningSameHouseDraw_ in buildEveningFood.js, for buildNightLife.js and buildEveningFood.js); eveningUndockedOnTv =
+// 1 puts UNDOCKED first on the night's TV slate in a Cycle the show airs (0 = off; reader buildEveningMedia_). Each
+// reader throws by name on a missing or out-of-range value (ADR-0015 §4).
+var ENGINE387_CONFIG_SEEDS = [
+  ['eveningSameHouseSlots', 1, 'engine.387 how many night spots and how many dinners are drawn first from the bars and rooms the game week moved (sportsWeekBars + hoodSpots lift, open only), at the same hood weights; the rest are drawn as before. 0 = off', 0, 4, true],
+  ['eveningUndockedOnTv', 1, 'engine.387 1 = in a Cycle UNDOCKED airs (an Undocked_Feed row at TargetCycle), the title UNDOCKED leads the night\'s TV slate, inside the three titles the snapshot carries; 0 = off', 0, 1, true]
+];
+
+function ensureEngine387Config_(ss) {
+  if (!ss) throw new Error('engine.387 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.387 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE387_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE387_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.387 config: post-write verification failed');
+  }
+  Logger.log('engine.387 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
+// engine.391 (docs/plans/2026-12-09-who-the-night-sees.md; builder 2026-12-09: "Numbers look good", "Let make it 2-3 a
+// month"): the night draw's weights and count, and the scandal roll. The neutral setting — famousFameTilt 0,
+// famousPilotWeight 0, famousCountMode ladder, scandalBaseChance 0 — is today's night with the same random stream.
+// Each reader throws by name on a missing or out-of-range value (engine391Num_ / engine391Str_, ADR-0015 §4).
+var ENGINE391_CONFIG_SEEDS = [
+  ['famousFameTilt', 1, 'engine.391 the night draw weight is 1 + this x FameScore/100 (fame 60 is drawn 1.6x as often as fame 0 at 1); 0 = uniform, today\'s draw', 0, 10, false],
+  ['famousPilotWeight', 1, 'engine.391 an UNDOCKED pilot airing this Cycle joins the night draw at this weight (times the standing lean); 0 = pilots not added', 0, 10, false],
+  ['famousPilotLeaderLean', 1, 'engine.391 standing lean: the board leader x(1 + this), last place x1, straight line between', 0, 10, false],
+  ['famousCountMode', 'world', 'engine.391 world = the count follows the week (keys famousCount*); ladder = the fixed 2/3/4 ladder of before', 'string', /^(ladder|world)$/],
+  ['famousCountBase', 1.5, 'engine.391 expected sightings on a week with nothing on', 0, 10, false],
+  ['famousCountHotStreak', 1, 'engine.391 added per club on a hot streak (the 5-game bar)', 0, 5, false],
+  ['famousCountHoliday', 1, 'engine.391 added on a major or Oakland holiday', 0, 5, false],
+  ['famousCountFirstFriday', 1, 'engine.391 added on First Friday', 0, 5, false],
+  ['famousCountChampionship', 2, 'engine.391 added on the championship rung', 0, 5, false],
+  ['famousCountBoomHood', 0.1, 'engine.391 added per booming hood (growth, momentum >= 8)', 0, 2, false],
+  ['famousCountChaos', 0.5, 'engine.391 added in a week with world events', 0, 5, false],
+  ['famousCountWeather', 0.5, 'engine.391 added in heavy weather (impact >= 1.4)', 0, 5, false],
+  ['famousCountMin', 1, 'engine.391 fewest sightings in a week', 0, 10, true],
+  ['famousCountMax', 5, 'engine.391 most sightings in a week', 1, 10, true],
+  ['scandalBaseChance', 0.01, 'engine.391 scandal chance per citizen with a fact this Cycle, before weights and dials (0.01 = about 2-3 a month citywide); 0 = off', 0, 1, false],
+  ['scandalWeightLapse', 1, 'engine.391 weight of a lapse (an integrity-lowering line this Cycle)', 0, 20, false],
+  ['scandalWeightSetback', 3, 'engine.391 weight of a ticket, a charge, a court fine or a casino setback this Cycle', 0, 20, false],
+  ['scandalWeightBadPress', 3, 'engine.391 weight of a negative-light naming in print this Cycle', 0, 20, false],
+  ['scandalIntegrityLow', 3, 'engine.391 chance multiplier at integrity -2 (straight line to 1 at 0)', 1, 10, false],
+  ['scandalIntegrityHigh', 0.3, 'engine.391 chance multiplier at integrity +2', 0, 1, false],
+  ['scandalOutaboutLow', 0.75, 'engine.391 chance multiplier at outabout -2', 0, 1, false],
+  ['scandalOutaboutHigh', 1.5, 'engine.391 chance multiplier at outabout +2', 1, 10, false],
+  ['scandalComposureBand', 'M', 'engine.391 the scandal line\'s composure band: S -1, M -2, L -4', 'string', /^[SML]$/],
+  ['scandalFameHit', -2, 'engine.391 FameScore change on the citizen\'s fame row (none: nothing minted)', -10, 0, false],
+  ['scandalHookSeverity', 5, 'engine.391 CITIZEN_SCANDAL story hook severity', 1, 10, true],
+  ['scandalExemptPops', 'POP-00001,POP-00003,POP-00018,POP-00019,POP-00021', 'engine.391 never draw a scandal (builder 2026-12-09: "We can keep the pillars out" — the Five Goods)', 'string', /^POP-\d+(\s*,\s*POP-\d+)*$/]
+];
+
+function ensureEngine391Config_(ss) {
+  if (!ss) throw new Error('engine.391 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.391 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE391_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE391_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.391 config: post-write verification failed');
+  }
+  Logger.log('engine.391 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // civic.51 motions (builder 2026-11-30: "how things affect their district once passed likely needs molds
 // that represents the categories … so the ripple effect is known , if this passes expect this , if this
 // fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:
@@ -635,7 +749,7 @@ function civicStandPhase_(phase, priorPhase) {
 // BIZ_CLASS_MINT; program → a Community_Programs row of `placeKind`; none → no row). upkeep = what the city pays
 // for it each Cycle. Any channel after that is what it gives its hood every Cycle it stands (no channel = its
 // ledger row is what it gives). A kind with no stand row — an event — is short-lived and closes as before.
-var CIVIC51_STAND_SHAPE = /^ledger=(business;sector=[A-Za-z][A-Za-z &\/-]*|program;placeKind=[a-z][a-z-]*|none);upkeep=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|health)=\d*\.?\d+)*$/;
+var CIVIC51_STAND_SHAPE = /^ledger=(business;sector=[A-Za-z][A-Za-z &\/-]*|program;placeKind=[a-z][a-z-]*|none);upkeep=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|health|schoolQuality)=\d*\.?\d+)*$/; // engine.396 Task 2a: schoolQuality admitted (builder 2026-12-11 "Both": a built school lifts its hood's schools while it stands)
 var CIVIC51_CONFIG_SEEDS = [
   ['civicMold_school', 'cost=20000000;run=16;sentiment=0.1;communityEngagement=0.06;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_clinic', 'cost=25000000;run=16;health=0.6;sentiment=0.1;communityEngagement=0.04', 'civic.51 mold — clinic / doctors office (health = share of a health program\'s illness relief)', 'string', CIVIC51_MOLD_SHAPE],
@@ -1079,6 +1193,9 @@ function inspectEngine94Config_(values, seedList) {
     }
     existing.push({ key: spec[0], rowNumber: current.rowNumber, value: value });
     normalized[spec[0]] = value;
+  }
+  if (normalized.famousCountMin != null && normalized.famousCountMax != null && normalized.famousCountMin > normalized.famousCountMax) {
+    throw new Error('engine.94 Sheet contract: famousCountMin exceeds famousCountMax');   // engine.391 (agy diff review F4)
   }
   if (normalized.approvalCeilingBaseChance > normalized.approvalCeilingMaxChance) {
     throw new Error('engine.94 Sheet contract: approvalCeilingBaseChance exceeds approvalCeilingMaxChance');

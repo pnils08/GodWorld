@@ -139,6 +139,137 @@ assert.ok(faithPrompt.user.includes('canon name on the right is not an invention
   assert.equal(out[1].text.length, g.PAGE_LINE_CAP, 'pathological page capped');
   assert.deepEqual(g.pageLinesFromManifest({ approvedFacts: [{ src: 'packet.W2[X]' }] }, { index }), [], 'no page facts, no page lines');
   assert.deepEqual(g.pageLinesFromManifest(null, { index }), []);
+// pipeline.114 — a page fact named by the store's doc id (the roster fact Jax's record passes on) or by a bare
+// customId resolves like the Voices form; "roster" and slice refs are no page; one page named twice shows once;
+// with the draft given, only the pages of owners the draft names are shown (none named keeps all).
+{
+  const g = require('./cron-rhea-gate');
+  const index = [
+    { docId: 'UMWcqv6jLTLq6STU2qLq71', customId: 'cp-POP-90011-c999-PRESS-tension', popId: 'POP-90011', content: 'Why are the people who wrote these comments always the last to know what happens to them?' },
+    { docId: 'Ku1merNn6cEugigX5YnK2g', customId: 'cp-POP-90012-c999-night', popId: 'POP-90012', content: 'A second citizen wrote a different line that night, whole.' },
+    { docId: 'wv5CZndJrQTnNrB2DfUh1c', customId: 'cp-POP-90013-c999-work', popId: 'POP-90013', content: 'A third page, reached by its bare custom id.' },
+  ];
+  const names = { 'POP-90011': 'Testa Vargas-Ruiz', 'POP-90012': 'Second Citizen', 'POP-90013': 'Third Person' };
+  const manifest = { approvedFacts: [
+    { src: 'output/citizen_pages/index.jsonl UMWcqv6jLTLq6STU2qLq71' },
+    { src: 'output/citizen_pages/index.jsonl cp-POP-90011-c999-PRESS-tension' },   // the same page, its other name
+    { src: 'output/citizen_pages/index.jsonl Ku1merNn6cEugigX5YnK2g' },
+    { src: 'cp-POP-90013-c999-work' },
+    { src: 'output/citizen_pages/index.jsonl roster' },
+    { src: 'output/citizen_pages/index.jsonl (self-initiated pages, whole store) 2026-01-01' },
+    { src: 'output/beats/Business_Ledger.jsonl BIZ-00001 @C999' },
+  ] };
+  const nameFor = pop => names[pop] || null;
+  assert.deepEqual(g.pageTokensFromFacts(manifest.approvedFacts),
+    ['UMWcqv6jLTLq6STU2qLq71', 'cp-POP-90011-c999-PRESS-tension', 'Ku1merNn6cEugigX5YnK2g', 'cp-POP-90013-c999-work']);
+  const all = g.pageLinesFromManifest(manifest, { index, nameFor });
+  assert.deepEqual(all.map(p => p.customId), ['cp-POP-90011-c999-PRESS-tension', 'cp-POP-90012-c999-night', 'cp-POP-90013-c999-work'],
+    'doc id, custom id and bare custom id all resolve; a page named twice shows once');
+  assert.equal(all[0].name, 'Testa Vargas-Ruiz');
+  assert.equal(all[0].text, index[0].content, 'whole page');
+  const draft = 'Testa Vargas-Ruiz carries the question. Later, Person said nothing, and a Personable clerk waved.';
+  assert.deepEqual(g.pageLinesFromManifest(manifest, { index, nameFor, draft }).map(p => p.popId), ['POP-90011', 'POP-90013'],
+    'full name or surname as a word; "Personable" is not "Person" — but "Person" alone is');
+  assert.equal(g.pageLinesFromManifest(manifest, { index, nameFor, draft: 'Nobody on the roster is named here.' }).length, 3, 'no owner named keeps every page');
+
+  // clearOwnPageSpeech — the C119 flag, as the gate wrote it.
+  const flag = () => ({ claim: 'Testa Vargas-Ruiz, the hub\'s D3 intake liaison, carries the question that fits: "Why are the people who wrote these comments always the last to know what happens to them?"',
+    issue: 'Direct quote attributed to named ledger citizen Testa Vargas-Ruiz (POP-90011) whose interview record does not appear in Section 4 (fabricated speech).', severity: 'high' });
+  let f = flag();
+  {
+    // the C119 verdict driven through the clear and the pass recompute: the flag leaves the findings list
+    const flags = [f, { claim: 'x', issue: 'a style note', severity: 'low' }];
+    const cl = g.clearOwnPageSpeech(flags, all);
+    assert.equal(cl.length, 1, 'her own page line, word for word, is cleared');
+    assert.equal(cl[0].customId, 'cp-POP-90011-c999-PRESS-tension');
+    assert.equal(cl[0].modelSeverity, 'high');
+    assert.deepEqual(flags.map(x => x.severity), ['low'], 'a cleared entry is not left among the findings');
+    assert.equal(g.passAfterClear(false, flags, cl.length), true, 'the model failed it on that flag alone: it passes');
+    assert.equal(g.passAfterClear(false, flags.concat([{ severity: 'high', issue: 'another' }]), cl.length), false, 'another high finding still fails it');
+    assert.equal(g.passAfterClear(false, flags, 0), false, 'nothing cleared, the model\'s fail stands');
+    assert.equal(g.passAfterClear(null, flags, 1), false, 'no verdict is never a pass');
+  }
+  // curly quotes and a line break in the draft's copy still match
+  f = flag(); f.claim = 'Testa Vargas-Ruiz asks: “Why are the people who wrote these comments\nalways the last to know what happens to them?”';
+  assert.equal(g.clearOwnPageSpeech([f], all).length, 1, 'quote marks and spacing fold');
+  // one word changed
+  f = flag(); f.claim = f.claim.replace('always the last', 'never the first');
+  { const fl = [f]; assert.equal(g.clearOwnPageSpeech(fl, all).length, 0, 'a changed word clears nothing'); assert.equal(fl.length, 1); assert.equal(f.severity, 'high'); }
+  // the line put on another citizen
+  f = flag(); f.claim = f.claim.replace('Testa Vargas-Ruiz', 'Second Citizen'); f.issue = f.issue.replace('Testa Vargas-Ruiz (POP-90011)', 'Second Citizen (POP-90012)');
+  assert.equal(g.clearOwnPageSpeech([f], all).length, 0, 'another citizen\'s page clears nothing');
+  // two quoted spans, one of them not on the page
+  f = flag(); f.claim += ' and then "nobody at the hub ever answers the phone on Fridays."';
+  assert.equal(g.clearOwnPageSpeech([f], all).length, 0, 'every quoted span must be on the page');
+  // no quoted span; not a speech finding; a deterministic blocker; a page not shown
+  f = flag(); f.claim = 'Testa Vargas-Ruiz says the people are the last to know.';
+  assert.equal(g.clearOwnPageSpeech([f], all).length, 0, 'no quoted span, nothing to check');
+  f = flag(); f.issue = 'Tenure contradicts the ledger row.';
+  assert.equal(g.clearOwnPageSpeech([f], all).length, 0, 'only a speech finding');
+  f = flag(); f.check = 'intake-quoted-source';
+  assert.equal(g.clearOwnPageSpeech([f], all).length, 0, 'a deterministic blocker is never cleared');
+  f = flag();
+  assert.equal(g.clearOwnPageSpeech([f], all.slice(1)).length, 0, 'a page the draft was not shown clears nothing');
+  assert.equal(g.clearOwnPageSpeech([flag()], []).length, 0);
+  // the model no longer gates quotes: any quote finding it returns leaves the findings list; code checks and
+  // every other finding stay
+  {
+    const flags = [
+      { claim: 'He said "x y z".', issue: 'Fabricated speech attributed to named ledger citizen A B (POP-1).', severity: 'high' },
+      { claim: 'q', issue: 'Direct quote attributed to named ledger citizen C D does not appear in the verified interview record.', severity: 'high' },
+      { claim: 'q', issue: 'Minor quote wording variance from page line canon', severity: 'low' },
+      { claim: 'went 10-8 with a 4.43 ERA', issue: 'Contradicts canonical 2041 season pitching record in ground truth.', severity: 'high' },
+      { claim: 'Stanley is 20 years old', issue: 'Born 2021, making him 21 in cycle 118, not 20.', severity: 'high' },
+      { claim: '"bent words here"', issue: 'These quoted words run close to X\'s own page but are not what it says', severity: 'high', check: 'page-quote-altered' },
+      { issue: 'quoted-source with no wake-2 packet backing: Y', severity: 'high', check: 'intake-quoted-source' },
+    ];
+    const aside = g.setAsideModelQuoteFindings(flags);
+    assert.equal(aside.length, 3, 'the three model quote findings are set aside');
+    assert.deepEqual(flags.map(f => f.check || f.issue.slice(0, 11)), ['Contradicts', 'Born 2021, ', 'page-quote-altered', 'intake-quoted-source'], 'facts and code checks stay');
+    assert.equal(g.passAfterClear(false, [{ severity: 'low', issue: 'style' }], 2), true, 'failed on quotes alone: passes');
+    assert.equal(g.passAfterClear(false, flags, aside.length), false, 'a fact finding still fails it');
+  }
+  // single quotes, an apostrophe inside the words, the reporter's full stop where the page has a question mark (Jax C118)
+  const kp = [{ customId: 'cp-POP-90014-c998-PRESS-tension', popId: 'POP-90014', name: 'Testa Kapoor', text: "Is it enough that I still feel like I'm moving out there while the city outside stays shuttered?" }];
+  f = { severity: 'high', claim: "Teacher Testa Kapoor lives there. She told the paper she still feels like she's 'moving out there while the city outside stays shuttered.'",
+    issue: 'Direct quote attributed to named ledger citizen Testa Kapoor (POP-90014) does not appear in the verified interview record or citizen page lines for this cycle (Class 1: Fabricated Speech).' };
+  assert.equal(g.clearOwnPageSpeech([f], kp).length, 1, 'single-quoted span, closing mark set aside');
+  f = { severity: 'high', claim: "Testa Kapoor said: 'I still feel like I'm moving out there while the city outside stays shuttered'", issue: 'fabricated speech' };
+  assert.equal(g.clearOwnPageSpeech([f], kp).length, 1, 'an apostrophe inside the quoted words does not end the span');
+  f = { severity: 'high', claim: "Testa Kapoor's neighbours' cars were 'parked out there while the city outside stays shuttered'", issue: 'fabricated speech' };
+  assert.equal(g.clearOwnPageSpeech([f], kp).length, 0);
+  // alteredPageQuotes — a shown page line quoted with its words changed is a deterministic high finding
+  const exact = 'Testa Vargas-Ruiz carries the question: "Why are the people who wrote these comments always the last to know what happens to them?"';
+  assert.deepEqual(g.alteredPageQuotes(exact, all, []), [], 'the page line word for word is clean');
+  const bent = exact.replace('always the last to know', 'never the first to hear');
+  const hit = g.alteredPageQuotes(bent, all, []);
+  assert.equal(hit.length, 1, 'changed words inside the quote');
+  assert.equal(hit[0].check, 'page-quote-altered');
+  assert.equal(hit[0].customId, 'cp-POP-90011-c999-PRESS-tension');
+  assert.equal(hit[0].severity, 'high');
+  assert.deepEqual(g.alteredPageQuotes('He said: "The council has not answered a single letter since the spring session ended."', all, []), [], 'speech near no page is the model\'s to judge');
+  assert.deepEqual(g.alteredPageQuotes(bent, all, [bent]), [], 'words on the interview record or an approved fact are not a page copy');
+  assert.deepEqual(g.alteredPageQuotes('"Why are the people who wrote these comments … the last to know what happens to them?"', all, []), [], 'an ellipsis cut, each part word for word');
+  assert.deepEqual(g.alteredPageQuotes('A sign read "last to know".', all, []), [], 'a short quoted phrase is not checked');
+  assert.deepEqual(g.alteredPageQuotes(bent, [], []), [], 'no page shown, nothing to compare');
+  assert.deepEqual(g.alteredPageQuotes('> "Why are the people who wrote *these* comments \u2014 always the last to know what happens to them?"', all, []), [], 'markdown marks and a dash are not words');
+  assert.deepEqual(g.alteredPageQuotes('Testa Vargas-Ruiz: a stray " mark here.\n\nWhy are the people who wrote these comments never the first to hear, he asked. Then "short one".', all, []), [], 'marks pair inside a paragraph');
+  // case, nested quote marks, a bracketed ellipsis: still word for word
+  const p2 = [{ customId: 'cp-POP-90015-c999-night', popId: 'POP-90015', name: 'Testo Boyd', text: 'The readings are falling and nothing is answering them. Give me a reason, not another \u201cbudget room\u201d press release. I sat by the tracks and just stared at the trains for a while, and it is like there is this mix of renewal and neglect out there.' }];
+  assert.deepEqual(g.alteredPageQuotes('Testo Boyd wrote that "the readings are falling and nothing is answering them" this week.', p2, []), [], 'a sentence-opening capital');
+  assert.deepEqual(g.alteredPageQuotes('Boyd put it bluntly: "Give me a reason, not another \'budget room\' press release."', p2, []), [], 'the page\'s own quote marks printed as single');
+  assert.deepEqual(g.alteredPageQuotes('Testo Boyd: "The readings are falling and nothing is answering them. [...] I sat by the tracks and just stared at the trains for a while"', p2, []), [], 'a bracketed cut');
+  // a grammar word dropped or swapped is a low note; a "not" dropped is high
+  let lo = g.alteredPageQuotes('Testo Boyd said the block felt like "a mix of renewal and neglect out there" and "stared at the trains a while, and it is like there is this mix".', p2, []);
+  assert.deepEqual(lo.map(x => [x.check, x.severity]), [['page-quote-loose', 'low'], ['page-quote-loose', 'low']]);
+  lo = g.alteredPageQuotes('Testo Boyd wrote.\n\n"Give me a reason, another budget room press release."', p2, []);
+  assert.deepEqual(lo.map(x => x.check), ['page-quote-altered'], '"not" dropped turns the line over');
+  assert.deepEqual(g.alteredPageQuotes('Another man said it: "Give me a reason, another budget room press release."', p2, []), [], 'the owner is not named near the quote: not his line');
+  lo = g.alteredPageQuotes('Boyd again: "The readings are falling and nothing is answering them. I sat by the tracks and just stared at the trains for a while."', p2, []);
+  assert.deepEqual(lo, [], 'two page sentences joined, the one between left out: each is still his words');
+  lo = g.alteredPageQuotes('Boyd again: "The readings are falling and nothing is answering them. I sat by the tracks and never once stared at the trains for a while."', p2, []);
+  assert.deepEqual(lo.map(x => x.check), ['page-quote-altered'], 'a changed sentence beside a true one is caught alone');
+}
   // the claude backend prompt carries them too (agy #3b)
   const claudePrompt = g.buildPrompt(999, 'draft.md', 'world.md', null, null,
     Object.assign({}, reviewContext, { pageLines: out.slice(0, 1) }));

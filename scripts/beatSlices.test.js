@@ -256,7 +256,7 @@ try {
   ok('bartender at "BART Bar" never attaches', !JSON.stringify(t.citizens).includes('Bartender'));
   ok('profile shape', t.citizens[0].profile === 'Test Operator — Transit Operator (AC Transit) — Test Transit Agency');
   // TRANSIT-SLICE-2 — the week header, the chaos car on the line, the citizens who lived a transit line
-  ok('version bumped (cache refuses the old slice)', t.version === 'TRANSIT-SLICE-4');
+  ok('version bumped (cache refuses the old slice)', t.version === 'TRANSIT-SLICE-5');
   ok('week header unions the engine causes once', (() => { const w = t.facts.find(f => /^The week on the line — every cause on the record this cycle, once: /.test(f.text)); return !!w && /game day: Test Park; storm front/.test(w.text) && (w.text.match(/storm front/g) || []).length === 1; })());
   ok('day type: no frame = ordinary weekday', t.facts.some(f => /^Day type this cycle: ordinary weekday — no citywide cut\./.test(f.text)));
   ok('weather on the record', t.facts.some(f => f.text === 'Weather this cycle: overcast, 52°F' && /Cycle_Weather/.test(f.src)));
@@ -441,7 +441,30 @@ try {
     return m.citizens.some(c => c.popid === 'POP-90001' && /pointed a stranger to the new shop/.test(c.profile)) &&
       pops.includes('POP-90007') && !pops.includes('POP-90002') && !pops.includes('POP-90003') && !pops.includes('POP-00013') && !pops.includes('POP-90008');
   })());
-  ok('maria: no code-picked hood, no hook, no custody/care/tax/debt line', m.hood === null && m.prewrite.hooks.length === 0 && !m.facts.some(f => /custody|in care at the close|Tax day|debt/.test(f.text)));
+  ok('maria: no code-picked hood, no hook, no custody/care/debt line, no city tax total', m.hood === null && m.prewrite.hooks.length === 0 && !m.facts.some(f => /custody|in care at the close|debt|Tax day —/.test(f.text)));
+  // pipeline.131 Cut 9 (builder 2026-12-09): each paying hood's own tax-day line rides as that hood's fact; the stale Cycle's does not
+  ok('maria: a paying hood\'s tax-day line', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    writeJsonl(hk, [
+      { Cycle: String(CYCLE), HookType: 'TAX_DAY', Neighborhood: '', HookText: 'Tax day — the city took in $1M' },
+      { Cycle: String(CYCLE), HookType: 'TAX_DAY', Neighborhood: 'Downtown', HookText: 'Tax day in Downtown — 9 owner households paid $71,800 in property tax' },
+      { Cycle: String(CYCLE - 1), HookType: 'TAX_DAY', Neighborhood: 'Fruitvale', HookText: 'Tax day in Fruitvale — STALE' },
+      { Cycle: String(CYCLE), HookType: 'DEBT_CRISIS', Neighborhood: 'Downtown', HookText: 'a debt line' }
+    ]);
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    if (had === null) fs.rmSync(hk); else fs.writeFileSync(hk, had);
+    const tax = x.facts.filter(f => /^Tax day/.test(f.text));
+    return tax.length === 1 && tax[0].text === 'Tax day in Downtown — 9 owner households paid $71,800 in property tax' && /Story_Hook_Deck\.jsonl @C\d+ TAX_DAY Downtown/.test(tax[0].src);
+  })());
+  ok('maria: no hook deck on disk — no tax line, no throw', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    if (had !== null) fs.rmSync(hk);
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    if (had !== null) fs.writeFileSync(hk, had);
+    return !x.empty && !x.facts.some(f => /^Tax day/.test(f.text));
+  })());
   ok('maria: hood population movement vs prev/', (() => {
     const pd = path.join(output, 'beats', 'prev');
     fs.mkdirSync(pd, { recursive: true });
@@ -451,7 +474,19 @@ try {
     fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: 1 } }));
     const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
     fs.rmSync(pd, { recursive: true, force: true });
-    return x.facts.some(f => /Downtown this cycle: 300 students, 5,000 adults, 600 seniors — moved vs C102: \+10 students, \+50 adults/.test(f.text));
+    return x.facts.some(f => /Downtown this cycle: 300 students, 5,000 adults, 600 seniors, 80 unemployed — moved vs C102: \+10 students, \+50 adults/.test(f.text));
+  })());
+  // pipeline.131 Cut 6: a hood whose head-count held but whose sick count moved is printed, not skipped (Rockridge fixture)
+  ok('maria: unemployed / sick movement alone puts a hood on the record', (() => {
+    const pd = path.join(output, 'beats', 'prev');
+    fs.mkdirSync(pd, { recursive: true });
+    writeJsonl(path.join(pd, 'Neighborhood_Demographics.jsonl'), [
+      { Neighborhood: 'Rockridge', Students: '223', Adults: '2000', Seniors: '300', Unemployed: '50', Sick: '63' }
+    ]);
+    fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: 1 } }));
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    fs.rmSync(pd, { recursive: true, force: true });
+    return x.facts.some(f => /Rockridge this cycle: 223 students, 2,000 adults, 300 seniors, 50 unemployed, 60 sick — moved vs C102: -3 sick$/.test(f.text));
   })());
   ok('maria: deltas typed', m.prewrite.deltas && (m.prewrite.deltas.state === 'NO_PRIOR_CYCLE' || m.prewrite.deltas.state === 'PRIOR_CYCLE_ON_DISK'));
   ok('maria: an empty neighborhood record sits her out', neighborhood.sitsOutWhenEmpty === true);
@@ -571,6 +606,32 @@ try {
     return /^Test New Chef .*gained 1 mention this cycle \(1 total\)/.test(x.facts[0].text) && !x.facts.some(f => /Test Rising Musician/.test(f.text)) &&
       !q.facts.some(f => /gained/.test(f.text));
   })());
+  // engine.391 (builder 2026-12-10): the CITIZEN_SCANDAL lead rides on Celeste's record; the citizen joins her people by a unique name
+  ok('celeste: this Cycle\'s scandal lead is a fact and its citizen a person; a stale or other hook is not', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    const line = 'Test Seasonal Resident — let a question go by rather than learn how much was known (on the record this week: said they had called when the thought alone had been enough)';
+    writeJsonl(hk, [
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Laurel', HookText: line },
+      { Cycle: String(CYCLE - 1), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Laurel', HookText: 'Test Queue Patient — STALE (on the record this week: x)' },
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Nowhere', HookText: 'Nobody On The Ledger — kept their coat on (on the record this week: y)' },
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_TRANSGRESSION', Neighborhood: 'Laurel', HookText: 'an offense line' }
+    ]);
+    const x = trends.buildTrendsSlice(CYCLE, { root });
+    if (had === null) fs.rmSync(hk); else fs.writeFileSync(hk, had);
+    const sc = x.facts.filter(f => /CITIZEN_SCANDAL/.test(f.src));
+    const p = x.citizens.find(c => c.popid === 'POP-90004');
+    return sc.length === 2 && sc.some(f => f.text === line) && !x.facts.some(f => /STALE|an offense line/.test(f.text)) &&
+      !!p && /the talk of the week, C\d+: let a question go by/.test(p.profile) && !x.citizens.some(c => c.popid === 'POP-90007');
+  })());
+  ok('celeste: no hook deck on disk — no scandal fact, no throw', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    if (had !== null) fs.rmSync(hk);
+    const x = trends.buildTrendsSlice(CYCLE, { root });
+    if (had !== null) fs.writeFileSync(hk, had);
+    return !x.facts.some(f => /CITIZEN_SCANDAL/.test(f.src));
+  })());
   ok('celeste: a stale or same-cycle prev/ is not last week (codex 2026-10-16) — no measured gain, never "quiet"', (() => {
     const pd = path.join(output, 'beats', 'prev');
     const run = (vs, rows) => {
@@ -677,6 +738,144 @@ try {
   const desks = d => got.filter(x => x.file.startsWith(d + '_')).length;
   ok('opinion: 20 pieces, sports and wire keep their place behind 18 civic', got.length === 20 && desks('sports') === 3 && desks('wire') === 1);
   fsx.rmSync(root, { recursive: true, force: true });
+}
+
+// pipeline.131 Cut 6 owed pins (agy reviews 2026-12-08): each desk's builder called directly on its own temp root.
+{
+  const fsx2 = require('fs');
+  const r6 = fsx2.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-pins-'));
+  const b6 = path.join(r6, 'output', 'beats'); const p6 = path.join(b6, 'prev');
+  fsx2.mkdirSync(p6, { recursive: true });
+  const prof6 = new Map([['POP-91001', { POPID: 'POP-91001', Name: 'Pin Diner', RoleType: 'Cook', Neighborhood: 'Downtown', Status: 'Active' }],
+    ['POP-91002', { POPID: 'POP-91002', Name: 'Pin Crowd', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
+  // safety: only last cycle's dump is a baseline; clearance compared on the rounded percent
+  const crime = (inc, resp, clr) => ({ Neighborhood: 'Fruitvale', IncidentCount: String(inc), ResponseTimeAvg: String(resp), ClearanceRate: String(clr), PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', PressureRatio: '1.1' });
+  const sbeats = { Crime_Metrics: [crime(6, 9.7, 0.224)] };
+  writeJsonl(path.join(p6, 'Crime_Metrics.jsonl'), [crime(7, 10.5, 0.221)]);
+  fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  const sa = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
+  const fr = (sa.facts.find(f => /^Fruitvale:/.test(f.text)) || {}).text || '';
+  ok('safety: response says where it was last cycle', /response 9\.7 min \(was 10\.5\)/.test(fr));
+  ok('safety: clearance 22% vs 22% prints no "was" (rounded compare)', /clearance 22%/.test(fr) && !/clearance 22% \(was/.test(fr));
+  ok('safety: every hood carries its pressure', /pressure 1\.1× the city median/.test(fr));
+  fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 3 }));
+  const sn = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
+  ok('safety: a dump from another Cycle is no baseline (no "was", no delta)', !sn.facts.some(f => /\(was |vs C/.test(f.text)));
+  // lifestyle: a night out in a named room outranks a crowd mood
+  fsx2.writeFileSync(path.join(r6, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const ev = (pop, kind, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:' + kind, EventText: text, Neighborhood: 'Downtown' });
+  const la = lifestyle.SEAT.build(CYCLE, { root: r6, beats: { LifeHistory_Log: [ev('POP-91002', 'crowd', 'joined the crowd downtown'), ev('POP-91001', 'nightOut', 'spent last night at Pin Tavern')] }, profiles: prof6 });
+  ok('lifestyle: nightOut ranks ahead of crowd', la.citizens.length === 2 && la.citizens[0].popid === 'POP-91001');
+  // liaison: residents planning to leave print even with no Neighborhood_Map row
+  const prof7 = new Map([['POP-91003', { POPID: 'POP-91003', Name: 'Pin Leaver', Neighborhood: 'Downtown', Status: 'Active', MigrationIntent: 'planning-to-leave' }]]);
+  const na = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [] }, profiles: prof7 });
+  ok('liaison: leaving names print without a map row', na.facts.some(f => f.text === 'Downtown — planning to leave: Pin Leaver'));
+  ok('liaison: an empty map says so in the note', /no Neighborhood_Map rows/.test(na.prewrite.note || ''));
+  // builder 2026-12-08 (grok fold #2): on a growing block the pressure is said to be growth's strain; not on decay
+  const mapRow = (hood, p, traj) => ({ Neighborhood: hood, Cycle: String(CYCLE), HousingPressure: String(p), NeighborhoodTrajectory: traj });
+  const nm = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [mapRow('Pin Up', 9, 'growth'), mapRow('Pin Down', 4, 'decay')] }, profiles: prof7 });
+  ok('liaison: a growing block says growth raises the pressure number', nm.facts.some(f => f.text === 'Pin Up — housing pressure 9 (a growing block — growth raises this number); heading: growth'));
+  ok('liaison: a decaying block does not', nm.facts.some(f => f.text === 'Pin Down — housing pressure 4; heading: decay'));
+  fsx2.rmSync(r6, { recursive: true, force: true });
+}
+
+// pipeline.131 Cut 6 owed pins, second batch: trends (watched parse, net movement) and the weather lookbehind —
+// both builders read the world summary, so each gets its own temp root with an empty one.
+{
+  const fsx3 = require('fs');
+  const r7 = fsx3.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-pins2-'));
+  const p7 = path.join(r7, 'output', 'beats', 'prev');
+  fsx3.mkdirSync(p7, { recursive: true });
+  fsx3.writeFileSync(path.join(r7, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const prof8 = new Map(['POP-92001', 'POP-92002', 'POP-92003'].map((id, i) => [id, { POPID: id, Name: 'Pin Viewer ' + (i + 1), RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]));
+  const lh = (pop, tag, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|' + tag, EventText: text, Neighborhood: 'Downtown' });
+  // trends: who watched what — distinct citizens per title; a line with no POPID is not counted
+  const demo = (hood, a, s, e) => ({ Neighborhood: hood, Adults: String(a), Students: String(s), Seniors: String(e) });
+  writeJsonl(path.join(p7, 'Neighborhood_Demographics.jsonl'), [demo('Pin Heights', 100, 10, 15), demo('Pin Flats', 50, 20, 5)]);
+  fsx3.writeFileSync(path.join(p7, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  const tb = trends.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: {
+    Cultural_Ledger: [],
+    Neighborhood_Demographics: [demo('Pin Heights', 100, 10, 20), demo('Pin Flats', 53, 17, 5)],
+    LifeHistory_Log: [
+      lh('POP-92001', 'evening:watched', 'stayed in and watched Pin Show last night'),
+      lh('POP-92001', 'evening:watched', 'watched Pin Show last night again'),
+      lh('POP-92002', 'evening:watched', 'watched Pin Show last night'),
+      lh('POP-92003', 'evening:watchedSports', 'had Pin Game on last night'),
+      lh('', 'evening:watched', 'watched Pin Show last night')] } });
+  const wf = (tb.facts.find(f => /^Who watched what/.test(f.text)) || {}).text || '';
+  ok('trends: watched parse counts distinct citizens per title, both phrasings', wf === 'Who watched what, the night before C' + CYCLE + ': Pin Show 2, Pin Game 1 (citizens\' own evening lines)');
+  ok('trends: one watcher per title on her list', tb.citizens.some(c => c.popid === 'POP-92001') && tb.citizens.some(c => c.popid === 'POP-92003') && !tb.citizens.some(c => c.popid === 'POP-92002'));
+  const mv = (tb.facts.find(f => /^Movement vs C/.test(f.text)) || {}).text || '';
+  ok('trends: seniors count in movement', mv === 'Movement vs C' + (CYCLE - 1) + ': Pin Heights +5 people');
+  ok('trends: offsetting shifts (net 0) are not a mover', !/Pin Flats/.test(mv));
+  // environment: "like weather" is a simile, not weather; "the evening cool" and "looked cold" are weather
+  const eb = environment.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: {
+    Cycle_Weather: [{ CycleID: String(CYCLE), Type: 'clear', Temp: '64' }],
+    LifeHistory_Log: [
+      lh('POP-92001', 'x', 'took a walk in the evening cool along the lake'),
+      lh('POP-92002', 'x', 'felt the mood shift like weather at the office'),
+      lh('POP-92003', 'x', 'the street looked cold under the lamps')] } });
+  ok('environment: "the evening cool" and "looked cold" are weather lines', eb.citizens.some(c => c.popid === 'POP-92001') && eb.citizens.some(c => c.popid === 'POP-92003'));
+  ok('environment: a "like weather" simile is not', !eb.citizens.some(c => c.popid === 'POP-92002'));
+  fsx3.rmSync(r7, { recursive: true, force: true });
+}
+
+// pipeline.131 Cut 6 (N9): the mayor's two passes are told apart; an office holder on the list carries their decisions.
+{
+  const fsx4 = require('fs');
+  const r8 = fsx4.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-n9-'));
+  const cv = path.join(r8, 'output', 'civic-voice'); fsx4.mkdirSync(cv, { recursive: true });
+  const stmt = (speaker, office, decisions) => fsx4.writeFileSync(path.join(cv, office + '_c' + CYCLE + '.json'),
+    JSON.stringify({ office, cycle: CYCLE, speaker, statements: decisions.map((d, i) => ({ statementId: 'S-' + office + '-' + i, topic: d[0], initiative: null, decision: d[1] })) }));
+  stmt('Pin Mayor', 'mayor_open', [['the pin agenda', 'Hold the pin item for a hearing.']]);
+  stmt('Pin Mayor', 'mayor_gavel', [['the pin agenda', 'Approve the pin item.']]);
+  stmt('Dr. Pin Member', 'council_d1', [['pin repairs', 'Ask for a report.'], ['pin parks', 'Fund the cleanup.'], ['pin repairs', 'Second ask.']]);   // agy 6c F3: an honorific the ledger's Holder lacks
+  const offices = [{ OfficeId: 'MAYOR-01', Title: 'Mayor', Holder: 'Pin Mayor', PopId: 'POP-93001' }, { OfficeId: 'D1', Title: 'Council D1', Holder: 'Pin Member', PopId: 'POP-93002' }];
+  const prof9 = new Map([['POP-93002', { POPID: 'POP-93002', Name: 'Pin Member', RoleType: 'Councilmember', Neighborhood: 'Downtown', Status: 'Active' }],
+    ['POP-93003', { POPID: 'POP-93003', Name: 'Pin Resident', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
+  const civ = pop => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'Civic', EventText: 'saw the sign-up sheet', Neighborhood: 'Downtown' });
+  const ob = require('./buildOpinionSlice').SEAT.build(CYCLE, { root: r8, profiles: prof9,
+    beats: { Initiative_Tracker: [], Civic_Office_Ledger: offices, LifeHistory_Log: [civ('POP-93002'), civ('POP-93003')], Story_Hook_Deck: [] } });
+  ok('opinion: the opening agenda says so', ob.facts.some(f => f.text === 'Pin Mayor (Mayor), on the opening agenda before the hearings, decided on the pin agenda: Hold the pin item for a hearing.'));
+  ok('opinion: the gavel says so', ob.facts.some(f => f.text === 'Pin Mayor (Mayor), at the gavel after the hearings, decided on the pin agenda: Approve the pin item.'));
+  ok('opinion: a council decision carries no stage; the honorific still finds the office', ob.facts.some(f => f.text === 'Dr. Pin Member (Council D1) decided on pin parks: Fund the cleanup.'));
+  const mem = ob.citizens.find(c => c.popid === 'POP-93002'), res = ob.citizens.find(c => c.popid === 'POP-93003');
+  ok('opinion: an office holder carries their decision count before their life line (packets clip at 300)', mem && / — in office this cycle: 3 decisions, each on the record under their name — C\d+ in Downtown: saw the sign-up sheet$/.test(mem.profile) && mem.profile.indexOf('in office') < 120);
+  ok('opinion: a resident carries none', res && !/in office this cycle/.test(res.profile));
+  fsx4.rmSync(r8, { recursive: true, force: true });
+}
+
+// pipeline.131 Cut 6 (N3): lifestyle reads the engine's evening snapshot of this Cycle — and only this Cycle's.
+{
+  const fsx5 = require('fs');
+  const r9 = fsx5.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-n3-'));
+  fsx5.mkdirSync(path.join(r9, 'output'), { recursive: true });
+  fsx5.writeFileSync(path.join(r9, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const snap = c => fsx5.writeFileSync(path.join(r9, 'output', 'carry_forward_c' + CYCLE + '.json'), JSON.stringify({ PREV_EVENING_JSON: { cycle: String(c), json: JSON.stringify({
+    cycle: c, topCrowds: { 'Pin Square': 9, 'Pin Row': 0 }, eveningSafety: 'tense', eveningTraffic: 'gridlock', foodTrend: 'pin trend',
+    famousSeen: [{ name: 'Pin Star', neighborhood: 'Downtown', venue: 'Pin Hall' }, { name: 'No Venue', neighborhood: 'Downtown', venue: '' }] }) } }));
+  const lb = () => lifestyle.SEAT.build(CYCLE, { root: r9, beats: { LifeHistory_Log: [{ POPID: 'POP-94001', Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:nightOut', EventText: 'out at Pin Hall', Neighborhood: 'Downtown' }] },
+    profiles: new Map([['POP-94001', { POPID: 'POP-94001', Name: 'Pin Out', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]) });
+  snap(CYCLE);
+  const t = lb().facts.map(f => f.text);
+  ok('lifestyle: crowd score by hood, zero dropped', t.includes('Evening crowds C' + CYCLE + ' (crowd score by neighborhood): Pin Square 9'));
+  ok('lifestyle: evening safety and traffic', t.includes('The evening C' + CYCLE + ': evening safety tense; evening traffic gridlock'));
+  ok('lifestyle: the famous with a venue, not without', t.includes('Where the famous were seen C' + CYCLE + ': Pin Star at Pin Hall (Downtown)'));
+  ok('lifestyle: the food trend is not repeated from the snapshot', !t.some(x => /pin trend/.test(x)));
+  snap(CYCLE - 1);
+  ok('lifestyle: another Cycle\'s snapshot adds nothing', !lb().facts.some(f => /PREV_EVENING_JSON/.test(f.src)));
+  // builder 2026-12-08: Oaks / A's game nights and the UNDOCKED night land as facts (her angle, none written)
+  const feedRow = (team, type, notes) => ({ Cycle: String(CYCLE), TeamsUsed: team, EventType: type, Notes: notes, FanSentiment: 'excited' });
+  const und = (pop, kind, hood) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'Undocked-Audience|source:undocked|ecl:kind:' + kind, EventText: 'at the bar for the show', Neighborhood: hood });
+  const gb = lifestyle.SEAT.build(CYCLE, { root: r9, profiles: new Map(), beats: {
+    Oakland_Sports_Feed: [feedRow('Oaks', 'game-result', 'The Oaks beat Pin City at home, 101 - 99. More detail follows.'), feedRow("A's", 'game-result', "The A's won 3-2 in ten."),
+      feedRow("A's", 'trade-recap', 'A trade happened.'), feedRow('NBA', 'game-result', 'Another league game.')],
+    LifeHistory_Log: [und('POP-94101', 'wager', 'Pin Row'), und('POP-94102', 'argue', 'Pin Row'), und('POP-94102', 'argue', 'Pin Square')] } });
+  const gt = gb.facts.map(f => f.text);
+  ok('lifestyle: an Oaks game night lands, first sentence + fans', gt.includes('Game night C' + CYCLE + ' (Oaks): The Oaks beat Pin City at home, 101 - 99. Fans: excited.'));
+  ok("lifestyle: an A's game night lands; a trade and another league's game do not", gt.includes("Game night C" + CYCLE + " (A's): The A's won 3-2 in ten. Fans: excited.") && !gt.some(x => /trade happened|Another league/.test(x)));
+  ok('lifestyle: the UNDOCKED night — lines, distinct citizens, where, doing', gt.includes('UNDOCKED night C' + CYCLE + ': 3 lines from 2 citizens — lines by neighborhood: Pin Row 2, Pin Square 1; lines by kind: 2 argue, 1 wager'));
+  fsx5.rmSync(r9, { recursive: true, force: true });
 }
 
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }

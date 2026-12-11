@@ -130,13 +130,17 @@ function processGenerationalWealth_(ctx) {
   // Step 1.5 (engine.135 D3, S398): the tracked-employer floor — a citizen
   // working a Business_Ledger employer earns at least that employer's
   // stage-scaled minimum. Raise-only, Tier 3–4 only, sports layer exempt.
-  var floorResults = applyTrackedEmployerFloor_(ctx);
+  // engine.389 (builder 2026-12-09, "Hold until the title rulings"): the citizens World_Config payFloorHold names
+  // are not raised by either floor below until the cell reads none.
+  var floorHold = payFloorHold_(ctx);
+  var floorResults = applyTrackedEmployerFloor_(ctx, floorHold);
   results.employerFloorRaised = floorResults.raised;
 
   // Step 1.6 (engine.135 D4, S399): untracked / self-employed residents earn
   // at least what their job pays. Raise-only.
-  var hoodRefResults = applyUntrackedJobReference_(ctx);
+  var hoodRefResults = applyUntrackedJobReference_(ctx, floorHold);
   results.hoodReferenceRaised = hoodRefResults.raised;
+  results.floorHeld = (floorResults.held || 0) + (hoodRefResults.held || 0);
 
   // Step 1.7 (engine.96 Task 10, S413, builder-direct 2026-09-03): the owner's draw —
   // Key_Personnel is the ownership link. An off-heritage owner is paid by the
@@ -187,6 +191,18 @@ function processGenerationalWealth_(ctx) {
     else Logger.log('collectPropertyTax_: ' + taxErr.message);
   }
   if (ENGINE61_DIAG) ENGINE61_DIAG.propertyTax = results.propertyTax; // the web trigger's answer carries it (bench reconciliation)
+
+  // Step 2.7 (engine.396 Task 2b): the school quarter, private side — each household with a child 5–17 is
+  // read against its hood's own line, SchoolPath is written, and a private family pays the quarter. Runs
+  // before processEducationCareer_ (same phase), so the child's score snaps this Cycle. Its own error row.
+  try {
+    results.privateSchool = collectPrivateSchool_(ss, ctx, cycle);
+  } catch (schoolErr) {
+    results.privateSchool = { error: schoolErr.message };
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', schoolErr);
+    else Logger.log('collectPrivateSchool_: ' + schoolErr.message);
+  }
+  if (ENGINE61_DIAG) ENGINE61_DIAG.privateSchool = results.privateSchool;
 
   // Step 3: Process inheritance for recent deaths
   var inheritanceResults = processInheritance_(ctx, cycle);
@@ -756,8 +772,30 @@ function setHospitalIncomeState_(lifeHistory, statusStart, hit) {
   return out.join('\n');
 }
 
-function applyTrackedEmployerFloor_(ctx) {
-  var out = { checked: 0, raised: 0 };
+/**
+ * engine.389 (builder 2026-12-09): World_Config payFloorHold — POPIDs, comma-separated, or none. A named citizen is
+ * not raised by D3 or D4 while named; nothing else about their pay changes (hires, cuts, role changes still price).
+ * Set for the 37 whose CareerStage went retired → senior on 12-08 (G-EC56): held at their pay until the job-title
+ * fields are ruled; engine.389's deploy sets it to none. Missing, blank or a non-POPID token throws (ADR-0015).
+ * Returns { POPID: true } (empty for none).
+ */
+function payFloorHold_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.payFloorHold : null;
+  if (raw == null || String(raw).trim() === '') throw new Error('engine.389: World_Config payFloorHold missing — set it to a POPID list or none');
+  var s = String(raw).trim(), hold = {};
+  if (s.toLowerCase() === 'none') return hold;
+  s.split(',').forEach(function (p) {
+    p = p.trim();
+    if (!p) return;
+    if (!/^POP-\d{5}$/.test(p)) throw new Error('engine.389: World_Config payFloorHold token "' + p + '" is not a POPID');
+    hold[p] = true;
+  });
+  if (!Object.keys(hold).length) throw new Error('engine.389: World_Config payFloorHold names no POPID — write none to hold nobody');
+  return hold;
+}
+
+function applyTrackedEmployerFloor_(ctx, hold) {
+  var out = { checked: 0, raised: 0, held: 0 };
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -821,6 +859,7 @@ function applyTrackedEmployerFloor_(ctx) {
       floor = Math.round(avg * factor);
     }
     var income = Number(row[iIncome]) || 0;
+    if (income < floor && hold && iPop >= 0 && hold[String(row[iPop]).trim()]) { out.held++; continue; } // engine.389
     if (income < floor) {
       row[iIncome] = floor;
       out.raised++;
@@ -1019,8 +1058,8 @@ function jobReferencePay_(roleText, skillTags, careerStage, seed, profile) {
  * once at or above the reference a row never moves again here — money moves
  * by events after this. Silent, like D3: a description catching up.
  */
-function applyUntrackedJobReference_(ctx) {
-  var out = { checked: 0, raised: 0 };
+function applyUntrackedJobReference_(ctx, hold) {
+  var out = { checked: 0, raised: 0, held: 0 };
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -1045,6 +1084,7 @@ function applyUntrackedJobReference_(ctx) {
     if (ref === null) continue;
     out.checked++;
     var income = Number(row[iIncome]) || 0;
+    if (income < ref && hold && iPop >= 0 && hold[String(row[iPop]).trim()]) { out.held++; continue; } // engine.389
     if (income < ref) { row[iIncome] = ref; out.raised++; }
   }
   if (out.raised > 0) ctx.ledger.dirty = true;
@@ -1870,22 +1910,222 @@ function homeAnnualTax_(ctx, price) {
 // own price), split among its adults by net-worth share as the down payment was;
 // an adult who cannot cover a share goes to zero and up one debt level. The
 // tracked collections scale to the city hood by hood (cityHoodMultipliers_, thin
-// hoods pooled) into one PROPERTY-TAX row; business tax, when its rate is set,
-// is one BUSINESS-TAX row. Nothing is charged unless the treasury and the hood
+// hoods pooled) into one PROPERTY-TAX row. The business tax is not collected
+// here (engine.386): the business step takes it out of each firm's revenue and
+// posts its own BUSINESS-TAX row. Nothing is charged unless the treasury and the hood
 // table are both there to receive it, and never twice inside half a year.
 // No rng.
 // ════════════════════════════════════════════════════════════════════════════
-var TAX_DAY_MIN_GAP = 26; // Cycles — a moved dial or a repeated position cannot bill a household twice in a year
+// ═════════════════════════════════════════════════════════════════════
+// engine.396 Task 2b — THE SCHOOL QUARTER, PRIVATE SIDE (builder 2026-12-10: "private is a citizen expense";
+// the line "Each hood's own", "Always its own"; 2026-12-11 "Quarterly now", SchoolPath header "Yes, add it").
+//   the line   a household's NetWorth = its adult members' NetWorth summed (the tax-day `combined`). A hood's
+//              line = the median of that over every Active household in the hood with an adult. STRICTLY over
+//              → private; at or under → public. A lone household is its own line → public.
+//   the order  every family's path is decided against ONE reading of the lines before any bill is charged —
+//              row order cannot move a line (schoolPathPlan_, pure).
+//   the bill   children aged 5–17 on the ledger under the household (sports-layer rows are not pupils) x
+//              privateSchoolYearlyCost / 4 x the hood's rent ratio, split across the adults by net-worth share
+//              through cityChargeNetWorth_ (a family that cannot cover it borrows by the shock rule), minors
+//              skipped, WealthLevel re-derived, one LifeHistory line per payer. The money leaves the household;
+//              no treasury row.
+//   the mark   Household_Ledger SchoolPath `private` / blank and SchoolPathCycle (the Cycle the path was last
+//              decided) — direct own-tab writes, cells that changed only. The newest SchoolPathCycle is the
+//              once-a-quarter guard (inside half a quarter of it nobody is decided or billed again).
+// privateSchoolYearlyCost 0 = nothing is decided, written or billed, and the child's stamp reads every
+// family as public whatever marks stand (privateSchoolHouseholds_). No rng.
+// ═════════════════════════════════════════════════════════════════════
+var SCHOOL_PATH_COLUMNS_ = ['SchoolPath', 'SchoolPathCycle'];
+function ensureSchoolPathColumn_(sheet, header) {
+  var missing = [];
+  for (var i = 0; i < SCHOOL_PATH_COLUMNS_.length; i++) if (header.indexOf(SCHOOL_PATH_COLUMNS_[i]) === -1) missing.push(SCHOOL_PATH_COLUMNS_[i]);
+  if (!missing.length) return false;
+  var lastCol = sheet.getLastColumn();
+  var short = (lastCol + missing.length) - sheet.getMaxColumns();
+  if (short > 0) sheet.insertColumnsAfter(sheet.getMaxColumns(), short);
+  sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]);
+  Logger.log('generationalWealthEngine: engine.396 appended to Household_Ledger — ' + missing.join(', '));
+  return true;
+}
+// Pure. households: [{ id, hood, nw (adults' NetWorth summed), adults (count), kids (children 5–17) }], every
+// Active household. Returns { lines: {hood: median}, paths: {id: 'private'|'public'} } — paths only for
+// households with a child 5–17 and an adult-bearing hood line.
+function schoolPathPlan_(households) {
+  var byHood = {};
+  for (var i = 0; i < households.length; i++) {
+    var h = households[i];
+    if (!(h.adults > 0) || !h.hood) continue;
+    (byHood[h.hood] = byHood[h.hood] || []).push(h.nw);
+  }
+  var lines = {};
+  for (var hood in byHood) {
+    if (!byHood.hasOwnProperty(hood)) continue;
+    var a = byHood[hood].slice().sort(function(x, y) { return x - y; });
+    var m = Math.floor(a.length / 2);
+    lines[hood] = a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  var paths = {};
+  for (var k = 0; k < households.length; k++) {
+    var f = households[k];
+    if (!(f.kids > 0)) continue;
+    // no adult on the ledger, or a hood with no line: nothing to read the family against → public
+    paths[f.id] = (f.adults > 0 && lines.hasOwnProperty(f.hood) && f.nw > lines[f.hood]) ? 'private' : 'public';
+  }
+  return { lines: lines, paths: paths };
+}
+function collectPrivateSchool_(ss, ctx, cycle) {
+  var results = { quarter: false, families: 0, privateFamilies: 0, children: 0, payers: 0, collected: 0, borrowed: 0, pathChanges: 0 };
+  var yearly = schoolMoneyDial_(ctx, 'privateSchoolYearlyCost', 0, 1000000);
+  var quarterCycles = schoolMoneyDial_(ctx, 'schoolQuarterCycles', 0, 52, true);
+  var offset = schoolMoneyDial_(ctx, 'schoolQuarterOffset', 0, 51, true);
+  if (!(yearly > 0)) return results;
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, 0)) return results;
+  var hhSheet = ss.getSheetByName('Household_Ledger');
+  if (!hhSheet || !ctx.ledger) throw new Error('engine.396 school quarter: Household_Ledger or the ledger missing — nobody decided or billed');
+  var hv = hhSheet.getDataRange().getValues();
+  if (ensureSchoolPathColumn_(hhSheet, hv[0])) hv = hhSheet.getDataRange().getValues();
+  var hh = hv[0];
+  var hj = function(n) { return hh.indexOf(n); };
+  var cId = hj('HouseholdId'), cMem = hj('Members'), cHood = hj('Neighborhood'), cStat = hj('Status'),
+      cPath = hj('SchoolPath'), cPathCycle = hj('SchoolPathCycle');
+  if (cId < 0 || cMem < 0 || cHood < 0 || cPath < 0 || cPathCycle < 0) throw new Error('engine.396 school quarter: Household_Ledger columns missing');
+  var lastDecided = 0;
+  for (var g = 1; g < hv.length; g++) lastDecided = Math.max(lastDecided, Number(hv[g][cPathCycle]) || 0);
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastDecided)) return results;
+  results.quarter = true;
+
+  var header = ctx.ledger.headers, rows = ctx.ledger.rows;
+  var idx = function(n) { return header.indexOf(n); };
+  var iPop = idx('POPID'), iNW = idx('NetWorth'), iDebt = idx('DebtLevel'), iStatus = idx('Status'),
+      iLife = idx('LifeHistory'), iBirth = idx('BirthYear'), iInc = idx('Income'), iHH = idx('HouseholdId'),
+      iWealth = idx('WealthLevel'), iInher = idx('InheritanceReceived'), iClock = idx('ClockMode'), iEcon = idx('EconomicProfileKey');
+  if (iPop < 0 || iNW < 0 || iBirth < 0 || iHH < 0) throw new Error('engine.396 school quarter: POPID / NetWorth / BirthYear / HouseholdId columns missing');
+  var simYear = simYearOf_(ctx, cycle);
+  var live = function(row) { var st = String(row[iStatus] || 'active').toLowerCase(); return !(st === 'deceased' || st === 'inactive' || st === 'traded'); };
+  var rowByPop = {}, kidsByHH = {};
+  for (var r0 = 0; r0 < rows.length; r0++) {
+    var lr = rows[r0];
+    if (!lr || !lr[iPop]) continue;
+    rowByPop[String(lr[iPop]).trim()] = lr;
+    var kby = Number(lr[iBirth]) || 0, kHH = String(lr[iHH] || '').trim();
+    if (!kHH || !(kby > 1900) || !live(lr)) continue;
+    var kAge = simYear - kby;
+    if (kAge < 5 || kAge > 17) continue;
+    // a minor under contract is a professional, not a pupil (the stamp's own skip)
+    if ((iClock >= 0 && String(lr[iClock] || '').trim().toUpperCase() === 'GAME') || (iEcon >= 0 && String(lr[iEcon] || '').trim() === 'SPORTS_OVERRIDE')) continue;
+    kidsByHH[kHH] = (kidsByHH[kHH] || 0) + 1;
+  }
+
+  // one reading of every Active household
+  var households = [], byId = {};
+  for (var q = 1; q < hv.length; q++) {
+    if (cStat >= 0 && String(hv[q][cStat] || '').toLowerCase() !== 'active') continue;
+    var id = String(hv[q][cId] || '').trim();
+    if (!id) continue;
+    var memIds = [];
+    try { memIds = JSON.parse(String(hv[q][cMem] || '[]')); } catch (e) { memIds = []; }
+    var adults = [], combined = 0;
+    for (var m = 0; m < memIds.length; m++) {
+      var mRow = rowByPop[String(memIds[m]).trim()];
+      if (!mRow || !live(mRow)) continue;
+      var by = Number(mRow[iBirth]) || 0;
+      if (by > 1900 && (simYear - by) < 18) continue;
+      var mNW = Number(String(mRow[iNW]).replace(/[$,\s]/g, ''));
+      adults.push({ row: mRow, nw: isFinite(mNW) && mNW > 0 ? mNW : 0 });
+      combined += isFinite(mNW) && mNW > 0 ? mNW : 0;
+    }
+    var rec = { id: id, hood: String(hv[q][cHood] || '').trim(), nw: combined, adults: adults.length, kids: kidsByHH[id] || 0, sheetRow: q + 1, adultRows: adults,
+      wasPath: String(hv[q][cPath] || '').trim().toLowerCase(), wasCycle: hv[q][cPathCycle] };
+    households.push(rec); byId[id] = rec;
+  }
+  var plan = schoolPathPlan_(households);
+  var ratios = schoolRentRatios_(ctx);
+  var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
+
+  // the marks, then the bills — both off the one plan, marks written first. The two columns go back as one column vector each
+  // (the class of updateHouseholdIncomes_), only when a cell in them changed.
+  var pathCol = [], cycleCol = [], pathDirty = false, cycleDirty = false;
+  for (var pc = 1; pc < hv.length; pc++) { pathCol.push([hv[pc][cPath] === undefined ? '' : hv[pc][cPath]]); cycleCol.push([hv[pc][cPathCycle] === undefined ? '' : hv[pc][cPathCycle]]); }
+  var toBill = [], privateIds = {};
+  for (var w = 0; w < households.length; w++) {
+    var f0 = households[w];
+    var path = plan.paths[f0.id];
+    if (path === 'private' && !(ratios[f0.hood] > 0)) {
+      // no rent reading = no bill can be struck; a family nobody bills is not private (a child never reads
+      // the private score unpaid)
+      var noRent = new Error('engine.396 school quarter: ' + f0.id + ' is over the line in ' + f0.hood + ' — no rent reading for the hood, the family stays public this quarter');
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', noRent); else Logger.log(noRent.message);
+      path = 'public';
+    }
+    if (path) results.families++;
+    if (path && Number(f0.wasCycle) !== Number(cycle)) { cycleCol[f0.sheetRow - 2][0] = Number(cycle); cycleDirty = true; }
+    if ((path === 'private') !== (f0.wasPath === 'private')) results.pathChanges++;
+    if (path !== 'private') continue;
+    privateIds[f0.id] = true;
+    results.privateFamilies++;
+    results.children += f0.kids;
+    toBill.push(f0);
+  }
+  // every row of the tab: private only if decided private this quarter (a dissolved household's old mark clears)
+  for (var pr = 1; pr < hv.length; pr++) {
+    var want = privateIds[String(hv[pr][cId] || '').trim()] && (cStat < 0 || String(hv[pr][cStat] || '').toLowerCase() === 'active') ? 'private' : '';
+    if (String(pathCol[pr - 1][0] === undefined ? '' : pathCol[pr - 1][0]) !== want) { pathCol[pr - 1][0] = want; pathDirty = true; }
+  }
+  // the marks land before any charge: a throw in the bills cannot leave a charged family unmarked
+  if (pathDirty) hhSheet.getRange(2, cPath + 1, pathCol.length, 1).setValues(pathCol);
+  if (cycleDirty) hhSheet.getRange(2, cPathCycle + 1, cycleCol.length, 1).setValues(cycleCol);
+  for (var b = 0; b < toBill.length; b++) {
+    var f = toBill[b];
+    var ratio = ratios[f.hood];
+    var bill = Math.round(f.kids * yearly / 4 * ratio);
+    if (!(bill > 0)) continue;
+    var billed = 0;
+    for (var a = 0; a < f.adultRows.length; a++) {
+      // the last adult takes the rounding, so the household pays exactly its bill
+      var share = a === f.adultRows.length - 1 ? bill - billed
+        : Math.round(bill * (f.nw > 0 ? f.adultRows[a].nw / f.nw : 1 / f.adultRows.length));
+      billed += share;
+      if (!(share > 0)) continue;
+      var aRow = f.adultRows[a].row;
+      var paid = cityChargeNetWorth_(aRow, iNW, iDebt, share);
+      if (!paid) continue; // a NetWorth that cannot be read is never overwritten
+      results.payers++;
+      results.collected += paid.paid;
+      if (paid.borrowed) results.borrowed++;
+      if (iWealth >= 0) {
+        aRow[iWealth] = deriveWealthLevel_(iInc >= 0 ? (Number(aRow[iInc]) || 0) : 0, iInher >= 0 ? (Number(aRow[iInher]) || 0) : 0,
+          Number(aRow[iNW]) || 0, iDebt >= 0 ? (Number(aRow[iDebt]) || 0) : 0);
+      }
+      if (iLife >= 0) {
+        var life = String(aRow[iLife] || '');
+        aRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] paid $' + paid.paid + ' for the quarter at private school in ' +
+          (f.hood || 'the neighborhood') + ', ' + f.kids + (f.kids === 1 ? ' child' : ' children') +
+          (paid.borrowed ? ' — more than the savings could hold, borrowed to cover it' : '');
+      }
+    }
+  }
+  if (results.payers) ctx.ledger.dirty = true;
+  S_privateSchoolPublish_(ctx, cycle, results, plan);
+  Logger.log('collectPrivateSchool_ engine.396: C' + cycle + ' ' + results.families + ' families read, ' + results.privateFamilies + ' private (' + results.children + ' children), $' + results.collected + ' paid, ' + results.borrowed + ' borrowed');
+  return results;
+}
+function S_privateSchoolPublish_(ctx, cycle, results, plan) {
+  var S = ctx.summary || {};
+  S.privateSchools = { cycle: Number(cycle), families: results.families, privateFamilies: results.privateFamilies, children: results.children,
+    collected: results.collected, borrowed: results.borrowed, pathChanges: results.pathChanges, lines: plan.lines };
+}
+
 function collectPropertyTax_(ss, ctx, cycle) {
   var results = { taxDay: false, households: 0, payers: 0, collected: 0, borrowed: 0, cityTotal: 0, businessTax: 0 };
   var S = ctx.summary || {};
   var cfg = cityRevenueConfig_(ctx);
-  var position = Number(S.cycleOfYear) || (((cycle - 1) % 52) + 1);
-  if (!(cfg.taxDayCyclePosition > 0) || position !== cfg.taxDayCyclePosition) return results;
+  // engine.386: position and gap are taxDayDue_ (applyInitiativeImplementationEffects.js), asked
+  // here in the order this function always asked them — position, then the treasury, then the gap.
+  if (!taxDayDue_(ctx, cycle, cfg, 0)) return results;
   var treasury = S.treasury;
   if (!treasury || !isFinite(Number(treasury.balance))) throw new Error('engine.271 tax day: no treasury this fire — nothing collected');
   var lastTax = Number(treasury.lastTaxCycle) || 0;
-  if (lastTax > 0 && cycle - lastTax < TAX_DAY_MIN_GAP) return results;
+  if (!taxDayDue_(ctx, cycle, cfg, lastTax)) return results;
   var demand = S.careJusticeDemand;
   if (!demand || !demand.hoods) throw new Error('engine.271 tax day: S.careJusticeDemand missing — no hood scale, nothing collected');
   var hhSheet = ss.getSheetByName('Household_Ledger');
@@ -1979,16 +2219,12 @@ function collectPropertyTax_(ss, ctx, cycle) {
     treasury.lastTaxCycle = cycle;
   }
 
-  if (cfg.businessTaxRate > 0) {
-    var bizSheet = ss.getSheetByName('Business_Ledger');
-    if (bizSheet) {
-      var bv = bizSheet.getDataRange().getValues();
-      var bRev = bv[0].indexOf('Annual_Revenue'), revenue = 0;
-      for (var b = 1; bRev >= 0 && b < bv.length; b++) revenue += Math.max(0, Number(bv[b][bRev]) || 0);
-      results.businessTax = Math.round(revenue * cfg.businessTaxRate);
-      postTreasuryRevenue_(ctx, 'BUSINESS-TAX', results.businessTax, 'business tax on ledger revenue');
-    }
-  }
+  // engine.386 (builder 2026-12-09: "Cut firm revenue"): the business tax is collected by the
+  // business step — applyBusinessDynamics_ takes each firm's levy out of its Annual_Revenue and
+  // posts the BUSINESS-TAX row itself (S.businessTax). This function no longer sums the ledger
+  // or posts: it carries the number for the city's tax-day line. No S.businessTax (not a
+  // business tax day, rate 0, or the business step failed) = no firm paid, nothing to say.
+  results.businessTax = S.businessTax ? (Number(S.businessTax.total) || 0) : 0;
   // The desks hear about tax day through the hook deck: one hook for the city, one
   // per hood that paid (never one per household), and — the first time only — the
   // end of the weekly allocation. A ticket raises no hook: its line is on the row.

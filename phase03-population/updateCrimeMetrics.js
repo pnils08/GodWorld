@@ -165,7 +165,9 @@ function updateCrimeMetrics_Phase3_(ctx) {
 
   var season = (S.season || 'spring').toString();
   var worldEvents = S.worldEvents || [];
-  var storySeeds = S.storySeeds || [];
+  // engine.395 Task 4 (grok §6, agy F4): Phase 7 writes S.storySeeds after this phase, so the read was always [] —
+  // kept at [] by name (the carry would trip the seeds >= 10 reporting surge every Cycle). storySeedCount stays 0.
+  var storySeeds = [];
   var mediaCoverage = Number(S.mediaCoverage || S.mediaCount || 0);
 
   var chaosEvents = 0;

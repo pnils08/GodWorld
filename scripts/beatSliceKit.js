@@ -255,7 +255,7 @@ function employerLine(b) {
  *  Active row whose id resolves on Business_Ledger — SELF_EMPLOYED / UNTRACKED / blank / unresolved / Retired get nothing
  *  (design, not a gap). The pay is always the employer's average (avgPayText), never the person's. Bumping KIT_VERSION
  *  rebuilds every cached slice. */
-const KIT_VERSION = 'KIT-1';
+const KIT_VERSION = 'KIT-2';   // KIT-1 Cut 2 work cards; KIT-2 Cut 5 the week
 function bizIndex(rows) {
   return new Map((rows || []).filter(b => b && b.BIZ_ID).map(b => [String(b.BIZ_ID).trim(), b]));
 }
@@ -301,6 +301,113 @@ function withWorkCards(slice, seat, profiles, idx) {
     if (!c || c.work) continue;
     const line = workFor(profiles, c.popid || c.pop, idx);
     if (line) c.work = line;
+  }
+  return slice;
+}
+/** pipeline.131 Cut 5 (S3 + S2): a person's whole week off LifeHistory_Log — every line of theirs this Cycle, morning to
+ *  night (lines with no `when:` keep their record order, last), each with its room (PlaceId, else the first `place:` tag:
+ *  a business by name; a program by name only where the seat may name programs — off on faith and liaison, builder
+ *  2026-11-23; a household is no room to name), its company (WithPopId by name) and, when two or more citizens drew the
+ *  same sentence, how many — counted by DISTINCT citizen (G12), worded so it never reads as attendance or admissions. */
+const PART_ORDER = { morning: 0, afternoon: 1, evening: 2, night: 3 };
+// The record's own bookkeeping (tier moves, intake, ledger adds, career-state key=value rows) is not a life line — the
+// Lives page has always left it out; the week does the same (agy 2026-12-08 Cut 5 F2: 77 such rows at C119).
+const BOOKKEEPING = /Emerged into Tier|Added to Simulation_Ledger|Updated to Tier|Promoted to Tier|Intake at Tier|Media usage C\d|^[a-z]+=[^|]*\|[a-z]+=/i;
+// The week also leaves out the media desk's own ledger lines (agy Cut 5 re-review: 7 at C119) — the usage count, the fame
+// floor, a tier fading. Lives keeps its own rule (BOOKKEEPING) unchanged; whether Tamsin's page drops these is its own call.
+const WEEK_BOOKKEEPING = /UsageCount now|media usage — permanent|Tier \d+ -> \d+/i;
+const IDS_IN_TEXT = /\s*\((?:POP|BIZ|PRG|HH)-\d+\)/gi;   // a bare id in parentheses, as V2 strips them from profiles
+function tagValue(tag, key) {
+  const m = String(tag || '').match(new RegExp('(?:^|\\|)' + key + ':([^|]+)'));
+  return m ? m[1].trim() : null;
+}
+function lifeLineKey(text) { return String(text || '').replace(/\s+near\s+.*$/i, '').trim(); }
+/** Distinct citizens and neighborhoods per sentence (the ` near …` tail stripped). */
+function sharedCounts(rows) {
+  const out = new Map();
+  for (const r of rows || []) {
+    const k = lifeLineKey(r.EventText);
+    if (!k) continue;
+    if (!out.has(k)) out.set(k, { pops: new Set(), hoods: new Set() });
+    const e = out.get(k);
+    if (r.POPID) e.pops.add(String(r.POPID).trim().toUpperCase());
+    if (r.Neighborhood) e.hoods.add(String(r.Neighborhood).trim());
+  }
+  return new Map([...out].map(([k, e]) => [k, { citizens: e.pops.size, hoods: e.hoods.size }]));
+}
+function sharedText(c) {
+  return 'one of ' + fmtInt(c.citizens) + ' citizens on the record who drew this line this cycle, in ' + fmtInt(c.hoods) +
+    ' neighborhood' + (c.hoods === 1 ? '' : 's');
+}
+/** One Cycle's life lines indexed for the week: by POPID in record order, the shared counts, program names. */
+function lifeIndex(rows, cycle, programs) {
+  const life = (rows || []).filter(r => r && String(r.Cycle) === String(cycle) && String(r.EventText || '').trim() && r.POPID &&
+    !BOOKKEEPING.test(String(r.EventText)) && !WEEK_BOOKKEEPING.test(String(r.EventText)));
+  const byPop = new Map();
+  for (const r of life) {
+    const p = String(r.POPID).trim().toUpperCase();
+    if (!byPop.has(p)) byPop.set(p, []);
+    byPop.get(p).push(r);
+  }
+  return { cycle: Number(cycle), byPop, shared: sharedCounts(life),
+    programs: new Map((programs || []).filter(x => x && x.Program_ID).map(x => [String(x.Program_ID).trim(), String(x.Name || '').trim()])) };
+}
+function lifeLines(lx, popid, opts = {}) {
+  const rows = (lx && lx.byPop.get(String(popid || '').trim().toUpperCase())) || [];
+  const { idx, profiles, allowPrograms } = opts;
+  const lines = rows.map((r, i) => {
+    const tag = String(r.EventTag || '');
+    const placeId = String(r.PlaceId || '').trim() || tagValue(tag, 'place');
+    let place = null;
+    if (placeId && /^BIZ-/.test(placeId)) place = (idx && idx.get(placeId) && String(idx.get(placeId).Name || '').trim()) || null;
+    else if (placeId && /^PRG-/.test(placeId) && allowPrograms) place = lx.programs.get(placeId) || null;
+    const withPop = String(r.WithPopId || '').trim() || tagValue(tag, 'contactPopId');
+    const withRow = withPop && profiles && profiles.get(withPop.toUpperCase());
+    const part = tagValue(tag, 'when');
+    const sh = lx.shared.get(lifeLineKey(r.EventText));
+    const field = tagValue(tag, 'grain') === 'city' ? 'the city' : tagValue(tag, 'spot') ? 'the spot' : null;
+    return { i, line: {
+      text: String(r.EventText).replace(IDS_IN_TEXT, '').trim(),
+      ...(part ? { part } : {}),
+      ...(place ? { place } : {}),
+      ...(withRow && String(withRow.Name || '').trim() ? { with: String(withRow.Name).trim() } : {}),
+      ...(sh && sh.citizens >= 2 ? { sharedBy: sharedText(sh) } : {}),
+      // a field sentence (the engine wrote it about the city or the spot, and gave it to this citizen) says so
+      ...(field ? { lineAbout: field } : {}),
+    } };
+  });
+  const rank = l => (l.line.part in PART_ORDER ? PART_ORDER[l.line.part] : 9);
+  return lines.sort((a, b) => rank(a) - rank(b) || a.i - b.i).map(l => l.line);
+}
+function loadBeatTabsSoft(root, cycle, tab) {
+  try { return fs.readFileSync(path.join(root, 'output', 'beats', tab + '.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l)); }
+  catch (_) { return []; }
+}
+const _lifeByRoot = new Map();
+/** LifeHistory_Log + Community_Programs from the beat dump for one Cycle — fail-soft: no file, an empty index. */
+function loadLifeIndex(root = ROOT, cycle) {
+  const key = root + '|' + cycle;
+  if (_lifeByRoot.has(key)) return _lifeByRoot.get(key);
+  const read = tab => {
+    try {
+      return fs.readFileSync(path.join(root, 'output', 'beats', tab + '.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
+    } catch (_) { return []; }
+  };
+  const lx = lifeIndex(read('LifeHistory_Log'), cycle, read('Community_Programs'));
+  if (lx.byPop.size) _lifeByRoot.set(key, lx);   // a failed or empty read is never cached
+  return lx;
+}
+/** The slice post-pass for the week: `week` on the same first-peopleCap people as the work card. A seat with
+ *  `weekCard: false` (Voices — "never a count, never a statistic", media-extension.md:166) is stamped and gets none. */
+function withWeekCards(slice, seat, profiles, idx, lx) {
+  if (!slice || slice.empty) return slice;
+  if (seat && seat.weekCard === false) { slice.weekCard = false; return slice; }
+  const cap = (slice.prewrite && Number(slice.prewrite.peopleCap)) || 12;
+  const allowPrograms = !!(seat && seat.allowPrograms);
+  for (const c of (slice.citizens || []).slice(0, cap)) {
+    if (!c || (Array.isArray(c.week) && c.week.length)) continue;
+    const week = lifeLines(lx, c.popid || c.pop, { idx, profiles, allowPrograms });
+    if (week.length) c.week = week;
   }
   return slice;
 }
@@ -374,6 +481,30 @@ function person(popid, name, role, hood, why, business) {
     popid, name, role: role || null, neighborhood: hood || null, business: business || null,
     profile: [name, role, business ? business + (hood ? ', ' + hood : '') : hood].filter(Boolean).join(' — '),
     why: why || 'on the beat record this cycle'
+  };
+}
+/**
+ * pipeline.131 Cut 6: the one "add a citizen to this seat's list" rule the arts, lifestyle and trends builders each
+ * copied — a ledger POPID only, never the seat's own reporter, never Tribune staff, once each, to the cap; the reason
+ * rides on the profile line every packet prints. Returns true when the citizen was taken, so a caller can try the next.
+ */
+/**
+ * pipeline.131 Cut 6 (builder 2026-12-08, grok's housing-pressure review, fold #2): HousingPressure is the prosperity
+ * strain growth raises (neighborhoodTrajectoryEngine.js:29 "sustained growth raises it"). On a growing block the line
+ * says so — as what growth does, not what the number did this week (it can fall in a growth week). Never on decay/steady.
+ */
+function pressureText(pressure, trajectory) {
+  return 'housing pressure ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
+}
+function personAdder(seat, profiles, people, cap) {
+  return (popid, why) => {
+    const id = String(popid || '').toUpperCase();
+    if (!/^POP-\d+$/.test(id) || id === seat.popid || isMediaStaff(profiles, id) || people.some(p => p.popid === id) || people.length >= cap) return false;
+    const p = personFromProfile(profiles, id, why);
+    if (!p) return false;
+    p.profile = p.profile + ' — ' + why;
+    people.push(p);
+    return true;
   };
 }
 function personFromProfile(profiles, popid, why, hoodFallback) {
@@ -471,6 +602,7 @@ function formatMarkdown(slice) {
   for (const c of slice.citizens) {
     L.push('- ' + c.profile + ' — ' + c.why);
     if (c.work) L.push('  - ' + c.work);   // pipeline.131 Cut 2
+    for (const w of c.week || []) L.push('  - ' + [w.part, w.text, w.place && 'at ' + w.place, w.with && 'with ' + w.with, w.sharedBy, w.lineAbout && '(a line about ' + w.lineAbout + ')'].filter(Boolean).join(' · '));   // Cut 5
   }
   L.push('');
   if ((slice.prewrite.hooks || []).length) {
@@ -585,6 +717,11 @@ function wire(seat) {
       try {
         const idx = (beats && Array.isArray(beats.Business_Ledger)) ? bizIndex(beats.Business_Ledger) : loadBizIndex(root);
         slice = withWorkCards(slice, seat, profiles, idx);
+        // pipeline.131 Cut 5: their whole week beside it. A missing LifeHistory_Log costs only the week.
+        const lx = (beats && Array.isArray(beats.LifeHistory_Log))
+          ? lifeIndex(beats.LifeHistory_Log, cycle, beats.Community_Programs || loadBeatTabsSoft(root, cycle, 'Community_Programs'))
+          : loadLifeIndex(root, cycle);
+        slice = withWeekCards(slice, seat, profiles, idx, lx);
       } catch (e) { console.error('[work] ' + seat.slug + ': ' + e.message + ' — record left as built'); }
     }
     return slice;
@@ -689,6 +826,27 @@ const TREASURY_SOURCES = {
   'BUSINESS-TAX': 'business tax',
   'GENERAL-FUND': 'the general fund'
 };
+
+/**
+ * engine.386 — did the firms pay business tax this Cycle? On tax day the engine takes each firm's levy out of its
+ * Annual_Revenue and posts the sum as one BUSINESS-TAX revenue row, so every firm's revenue move against the prior dump
+ * carries the tax. The row is the fact (written by the step that debited the firms); the TAX_DAY hook is not — it is
+ * absent when the property side of tax day fails. Returns the words to set beside a firm's revenue move, or ''.
+ */
+/** A dump tab a seat can do without: its rows, or [] when the file is missing or unreadable (a bad line is skipped). */
+function optionalTabRows(root, tab) {
+  try {
+    return fs.readFileSync(path.join(root || ROOT, 'output', 'beats', tab + '.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean)
+      .map(l => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
+  } catch (_) { return []; }
+}
+
+function businessTaxNote(treasuryRows, cycle) {
+  // the amount is read through any currency dress ("$95,987,296") and the entry through stray spaces
+  const paid = (treasuryRows || []).some(r => Number(r.Cycle) === Number(cycle) && String(r.Entry || '').trim().toUpperCase() === 'REVENUE' &&
+    String(r.Counterparty || '').trim().toUpperCase() === 'BUSINESS-TAX' && Number(String(r.Amount == null ? '' : r.Amount).replace(/[^0-9.-]/g, '')) > 0);
+  return paid ? 'after the business tax the city took out of revenue on tax day this cycle' : '';
+}
 
 /**
  * This cycle on City_Treasury: what came in and from where, what went out and to
@@ -1043,6 +1201,7 @@ function recordRef(ref) {
 }
 
 module.exports = {
+  personAdder, pressureText, // pipeline.131 Cut 6
   STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86
@@ -1050,9 +1209,10 @@ module.exports = {
   chaosTable, chaosFacts, chaosTargetWords, CHAOS_SAFETY, CHAOS_HEALTH, // pipeline.131 Cut 3
   avgPayText, employerLine, employerFacts, initiativeRecordLines, // pipeline.131 Cut 3
   KIT_VERSION, bizIndex, loadBizIndex, workOf, workLine, workFor, withWorkCards, // pipeline.131 Cut 2
+  lifeLineKey, sharedCounts, sharedText, lifeIndex, lifeLines, loadLifeIndex, withWeekCards, BOOKKEEPING, // pipeline.131 Cut 5
   loadBeatTabs, loadProfiles, isMediaStaff, prevTabRows, rosterAtSectors, hooksFor, domainHooks, seedsFor,
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10
-  sportsSubject, money, TREASURY_SOURCES, treasuryWeek, courtCases, censusTrail, censusFacts,
+  sportsSubject, money, TREASURY_SOURCES, treasuryWeek, businessTaxNote, optionalTabRows, courtCases, censusTrail, censusFacts,
   custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE
 };

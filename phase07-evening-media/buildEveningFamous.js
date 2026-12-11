@@ -87,7 +87,8 @@ function culturalSightingBuckets_(ctx) {
         if (!/^(active|retired)$/i.test(String(cit[iLSt] || '').trim())) continue;
       }
       var home = link.indexOf('POP-') === 0 ? String(byPop[link][iNh] || '') : String(row[iHood] || '');
-      buckets[key].push({ name: name, role: role, homeNeighborhood: home });
+      // engine.391 (agy F1): the linked citizen rides with the entry, so the draw's fame lookup goes by POPID.
+      buckets[key].push({ name: name, role: role, homeNeighborhood: home, pop: link.indexOf('POP-') === 0 ? link : '' });
     }
   } catch (e) {
     Logger.log('culturalSightingBuckets_: read failed — ' + e.message);
@@ -174,6 +175,7 @@ function buildEveningFamous_(ctx) {
         var _iNeigh = slH.indexOf("Neighborhood");
         var _iTrait = slH.indexOf("TraitProfile");
         var _iRole = slH.indexOf("RoleType");
+        var _iPopL = slH.indexOf("POPID");   // engine.391 (agy F1): every pool entry carries its POPID
 
         for (var p = 0; p < slRows.length; p++) {
           var pr = slRows[p];
@@ -192,6 +194,7 @@ function buildEveningFamous_(ctx) {
             if (lName && lFirst !== lLast) {
               SPORTS_LEGENDS.push({
                 name: lName,
+                pop: _iPopL >= 0 ? String(pr[_iPopL] || '').trim().toUpperCase() : '',   // engine.391 (agy F1)
                 role: "A's legend",
                 tier: pTier,
                 homeNeighborhood: (_iNeigh >= 0) ? (pr[_iNeigh] || "").toString() : "",
@@ -215,6 +218,7 @@ function buildEveningFamous_(ctx) {
 
           REAL_PLAYERS.push({
             name: pName,
+            pop: _iPopL >= 0 ? String(pr[_iPopL] || '').trim().toUpperCase() : '',   // engine.391 (agy F1)
             role: /\blegend\b/i.test(pRole) ? "A's legend" : "A's player",   // engine.296: the ledger's word
             tier: pTier,
             homeNeighborhood: pNeigh,
@@ -240,6 +244,7 @@ function buildEveningFamous_(ctx) {
             if (!fName68 || fName68.indexOf(' ') < 0) continue;
             REAL_PLAYERS.push({
               name: fName68,
+              pop: fPop68,   // engine.391 (agy F1)
               role: cs68.category || 'local figure',
               tier: Number(fr68[_iTier] || 4),
               homeNeighborhood: (_iNeigh >= 0) ? (fr68[_iNeigh] || '').toString() : '',
@@ -400,8 +405,43 @@ function buildEveningFamous_(ctx) {
     }
   }
 
+  // engine.391 (builder 2026-12-09: an airing UNDOCKED pilot is seen "only through the draw", "more the leaders on
+  // the standings"): each pilot airing this Cycle (S.undockedPilots, Phase 2) who is an active ledger citizen joins
+  // the eligible set once; famousPilotWeight 0 = pilots are not added and nobody is re-weighted (neutral).
+  var pilotWeight = engine391Num_(ctx, 'famousPilotWeight', 0, 10);
+  var pilotLean = pilotWeight > 0 ? engine391Num_(ctx, 'famousPilotLeaderLean', 0, 10) : 0;
+  var airing = (pilotWeight > 0 && S.undockedPilots) ? S.undockedPilots : {};
+  var pilotMultByPop = nightPilotMultipliers_(S, airing, pilotLean);
+  if (pilotWeight > 0) {
+    var inPool = {};
+    for (var ip = 0; ip < uniq.length; ip++) if (uniq[ip].pop) inPool[uniq[ip].pop] = true;
+    var pilotRows = nightPilotEntries_(ctx, airing);
+    for (var pe = 0; pe < pilotRows.length; pe++) {
+      if (inPool[pilotRows[pe].pop] || seen[pilotRows[pe].name]) continue;
+      seen[pilotRows[pe].name] = true;
+      uniq.push(pilotRows[pe]);
+    }
+  }
+
+  // engine.391: one weight per entry — 1 + famousFameTilt x FameScore/100 (the committed cultural row, by POPID,
+  // else by exact name, else 0), times famousPilotWeight x the standing lean for an airing pilot. All weights 1 =
+  // today's uniform draw, taken through pickRandomSet_ so the random stream is unchanged.
+  var fameTilt = engine391Num_(ctx, 'famousFameTilt', 0, 10);
+  var nightFame = fameTilt > 0 ? nightFameIndex_(ctx) : null;
+  var weights = [], allOne = true;
+  for (var wi = 0; wi < uniq.length; wi++) {
+    var wEnt = uniq[wi];
+    var wFame = nightFame ? nightFameOf_(nightFame, wEnt) : 0;
+    var w = 1 + fameTilt * wFame / 100;
+    if (wEnt.pop && pilotMultByPop.hasOwnProperty(wEnt.pop)) w = w * pilotWeight * pilotMultByPop[wEnt.pop];
+    weights.push(w);
+    if (w !== 1) allOne = false;
+  }
+
   // Pick 2–4 famous for the evening (v2.2: can be up to 4 on special occasions)
+  var countMode = engine391Str_(ctx, 'famousCountMode', /^(ladder|world)$/);
   var count = 2;
+  if (countMode === 'ladder') {
   if (chaos.length > 0 || rng() < 0.3) count = 3;
   if (weather.impact >= 1.4) count = 3;
 
@@ -409,10 +449,15 @@ function buildEveningFamous_(ctx) {
   if (holidayPriority === "major" || holidayPriority === "oakland") count = Math.max(count, 3);
   if (isFirstFriday) count = Math.max(count, 3);
   if (sportsRung === "championship") count = 4;
+  }
+  if (countMode === 'world') count = nightWorldCount_(ctx, S, rng, { chaos: chaos.length > 0, weatherImpact: weather.impact,
+    holidayPriority: holidayPriority, isFirstFriday: isFirstFriday, sportsRung: sportsRung });
 
-  var selected = typeof pickRandomSet_ === 'function'
+  var selected = allOne
     ? pickRandomSet_(uniq, count, rng)
-    : uniq.sort(function() { return rng() - 0.5; }).slice(0, count);
+    : pickWeightedSet_(uniq, weights, count, rng);
+  S.famousDrawLog = { pool: uniq.length, count: count, countMode: countMode, fameTilt: fameTilt,
+    pilots: Object.keys(pilotMultByPop).length, weighted: !allOne };
 
   // ═══════════════════════════════════════════════════════════════════════════
   // ASSIGN NEIGHBORHOODS (v2.2 - calendar-aware)
@@ -430,27 +475,30 @@ function buildEveningFamous_(ctx) {
   function normHood_(h) {
     return String(h || '').trim().toLowerCase();
   }
-  var venuesByHood = {};
-  try {
-    var vbs = ctx.ss && typeof ctx.ss.getSheetByName === 'function' ? ctx.ss.getSheetByName('Business_Ledger') : null;
-    if (vbs && vbs.getLastRow() > 1) {
-      var vv = vbs.getDataRange().getValues();
-      var vh = vv[0];
-      var iVid = vh.indexOf('BIZ_ID');
-      var iVname = vh.indexOf('Name');
-      var iVhood = vh.indexOf('Neighborhood');
-      if (iVid >= 0 && iVname >= 0 && iVhood >= 0) {
-        for (var vr = 1; vr < vv.length; vr++) {
-          var vhood = normHood_(vv[vr][iVhood]);
-          var vname = String(vv[vr][iVname] || '').trim();
-          if (!vhood || !vname) continue;
-          if (!venuesByHood[vhood]) venuesByHood[vhood] = [];
-          venuesByHood[vhood].push({ bizId: String(vv[vr][iVid] || ''), name: vname });
-        }
+  // engine.387 (builder 2026-12-09: "Same house"): a sighting is an evening out, so the venue is an evening place —
+  // a nightlife, restaurant or fast row of the evening index (buildEveningFoodIndex_, buildEveningFood.js; fail-soft
+  // there), named from that row and keyed by its own hood. A hood with a bar or room the game week moved
+  // (eveningMovedIds_, matched by BIZ_ID) takes its venue from those, marked gameWeek. A hood with no evening row
+  // takes the no-venue path. Until engine.387 any Business_Ledger row of the hood, any sector, could be the venue.
+  var venuesByHood = {}, movedVenuesByHood = {};
+  var venueIndex = buildEveningFoodIndex_(ctx);
+  var venueMoved = eveningMovedIds_(S);
+  var venueSeen = {};
+  var venueLists = [venueIndex.nightlife, venueIndex.restaurants, venueIndex.fast];
+  for (var vl = 0; vl < venueLists.length; vl++) {
+    for (var vr = 0; vr < venueLists[vl].length; vr++) {
+      var vrow = venueLists[vl][vr];
+      var vhood = normHood_(vrow.neighborhood);
+      var vkey = (vrow.bizId || vrow.name) + '|' + vhood;
+      if (!vhood || !vrow.name || venueSeen[vkey]) continue;
+      venueSeen[vkey] = true;
+      if (!venuesByHood[vhood]) venuesByHood[vhood] = [];
+      venuesByHood[vhood].push({ bizId: vrow.bizId, name: vrow.name });
+      if (venueMoved && vrow.bizId && venueMoved[vrow.bizId]) {
+        if (!movedVenuesByHood[vhood]) movedVenuesByHood[vhood] = [];
+        movedVenuesByHood[vhood].push({ bizId: vrow.bizId, name: vrow.name, gameWeek: true });
       }
     }
-  } catch (venueErr) {
-    try { Logger.log('buildEveningFamous_ venue read failed (fail-soft): ' + venueErr); } catch (ig) {}
   }
 
   var famousWithLocations = [];
@@ -493,11 +541,16 @@ function buildEveningFamous_(ctx) {
     // — the sighting is the story-worthy event, the venue is garnish. Without
     // this, hoods with no Business_Ledger venues (Laurel, Grand Lake) never
     // reached the seed deck at all.
-    var hoodVenues = venuesByHood[normHood_(neighborhood)];
+    // engine.387: moved first, while World_Config eveningSameHouseSlots is above 0 (0 = off: the plain venue list, no
+    // gameWeek mark, the same one rng() draw). Read only when a moved venue meets this hood, as eveningSameHouseDraw_.
+    var hoodKey = normHood_(neighborhood);
+    var hoodVenues = venuesByHood[hoodKey];
+    if (movedVenuesByHood[hoodKey] && eveningSameHouseSlots_(ctx) > 0) hoodVenues = movedVenuesByHood[hoodKey];
     if (typeof recordRipple_ === 'function') {
       if (hoodVenues && hoodVenues.length) {
         var venue = hoodVenues[Math.floor(rng() * hoodVenues.length)];
         sighting.venue = { bizId: venue.bizId, name: venue.name };
+        if (venue.gameWeek) sighting.venue.gameWeek = true;
         recordRipple_(ctx, {
           causeType: 'lifestyle-sighting',
           causeId: ent.name,
@@ -618,6 +671,114 @@ function buildEveningFamous_(ctx) {
  *
  * ============================================================================
  */
+
+// ═══════════════════════════════════════════════════════════════════════════
+// engine.391 — who the night sees (docs/plans/2026-12-09-who-the-night-sees.md)
+// ═══════════════════════════════════════════════════════════════════════════
+
+// The committed Cultural_Ledger scores, once per ctx (read in nightFameOf_ in the registrar's order): byPop = engine.313's target row (the highest-FameScore row
+// linked to the POPID that is not a dynasty or an institution, ties to the earlier row — culturalTargetIdxByPop_),
+// byName = the first row of that exact Name. Read-only; no rng.
+function nightFameIndex_(ctx) {
+  if (ctx._nightFameIndex) return ctx._nightFameIndex;
+  var idx = { byPop: {}, byName: {} };
+  ctx._nightFameIndex = idx;
+  var sheet = ctx.ss ? ctx.ss.getSheetByName('Cultural_Ledger') : null;
+  if (!sheet || sheet.getLastRow() < 2) return idx;
+  var rows = sheet.getDataRange().getValues(), h = rows[0];
+  var iName = h.indexOf('Name'), iU = h.indexOf('UniverseLinks'), iFame = h.indexOf('FameScore'),
+      iCat = h.indexOf('FameCategory'), iRole = h.indexOf('RoleType');
+  if (iFame < 0) throw new Error('engine.391: Cultural_Ledger has no FameScore column — the night cannot weigh fame');
+  for (var r = 1; r < rows.length; r++) {
+    var f = Number(rows[r][iFame]) || 0;
+    var nm = iName >= 0 ? String(rows[r][iName] || '').trim() : '';
+    if (nm && !idx.byName.hasOwnProperty(nm)) idx.byName[nm] = f;
+    var pop = iU >= 0 ? String(rows[r][iU] || '').trim().toUpperCase() : '';
+    if (!pop) continue;
+    if (iCat >= 0 && String(rows[r][iCat] || '').trim().toLowerCase() === 'dynasty') continue;
+    if (iRole >= 0 && String(rows[r][iRole] || '').trim().toLowerCase() === 'institution') continue;
+    if (!idx.byPop.hasOwnProperty(pop) || f > idx.byPop[pop]) idx.byPop[pop] = f;
+  }
+  return idx;
+}
+
+// The registrar's sighting order (registerCulturalEntity_, engine.313): exact Name first, then the POPID target row —
+// so the row whose fame weighs the draw is the row the sighting credits (agy diff review F1).
+function nightFameOf_(idx, ent) {
+  if (idx.byName.hasOwnProperty(ent.name)) return Math.max(0, Math.min(100, idx.byName[ent.name]));
+  var pop = String(ent.pop || '').trim().toUpperCase();
+  if (pop && idx.byPop.hasOwnProperty(pop)) return Math.max(0, Math.min(100, idx.byPop[pop]));
+  return 0;
+}
+
+// The standing lean per airing pilot: 1 + lean x (N − rank)/(N − 1) over the engine's own board order
+// (S.undockedBoard.ranking, loadUndockedFeed_, the comparator that names the leader). A pilot off the ranking
+// takes last place. N ≤ 1: the lone pilot is the leader, 1 + lean (agy F2, no 0/0).
+function nightPilotMultipliers_(S, airing, lean) {
+  var out = {};
+  var pops = Object.keys(airing || {});
+  if (!pops.length) return out;
+  var ranking = (S.undockedBoard && S.undockedBoard.ranking) || [];
+  var N = ranking.length;
+  for (var i = 0; i < pops.length; i++) {
+    var p = String(pops[i]).trim().toUpperCase();
+    var at = ranking.indexOf(p);
+    var rank = at >= 0 ? at + 1 : N;
+    out[p] = N <= 1 ? 1 + lean : 1 + lean * Math.max(0, N - rank) / (N - 1);
+  }
+  return out;
+}
+
+// Airing pilots as night entries: an active ledger citizen, First + Last, their hood. Ledger order.
+function nightPilotEntries_(ctx, airing) {
+  var out = [];
+  var L = ctx.ledger;
+  if (!L || !L.headers) return out;
+  var h = L.headers, iPop = h.indexOf('POPID'), iF = h.indexOf('First'), iLa = h.indexOf('Last'),
+      iSt = h.indexOf('Status'), iNh = h.indexOf('Neighborhood');
+  if (iPop < 0 || iF < 0 || iLa < 0 || iSt < 0) return out;
+  for (var r = 0; r < L.rows.length; r++) {
+    var row = L.rows[r];
+    var pop = String(row[iPop] || '').trim().toUpperCase();
+    if (!pop || !airing.hasOwnProperty(pop)) continue;
+    if (String(row[iSt] || '').trim().toLowerCase() !== 'active') continue;
+    var nm = (String(row[iF] || '').trim() + ' ' + String(row[iLa] || '').trim()).trim();
+    if (!nm || nm.indexOf(' ') < 0) continue;
+    out.push({ name: nm, role: 'UNDOCKED pilot', pop: pop, homeNeighborhood: iNh >= 0 ? String(row[iNh] || '') : '' });
+  }
+  return out;
+}
+
+// engine.391 (builder 2026-12-09: "the world should impact how many are seen . Team hot streaks, holidays , booming
+// hoods"): expected = famousCountBase + each club on a hot streak (S.sportsWeek[club].hotCold, the 5-game bar) +
+// a major / Oakland holiday + First Friday + the championship rung + each booming hood (S.neighborhoodTrajectory:
+// growth with momentum >= 8, the engine's NEIGHBORHOOD_BOOM bar, neighborhoodTrajectoryEngine.js) + world events +
+// heavy weather (impact >= 1.4). Count = the whole part, +1 on rng() < the remainder (no draw on a whole number),
+// clamped to famousCountMin..famousCountMax.
+function nightWorldCount_(ctx, S, rng, w) {
+  var exp = engine391Num_(ctx, 'famousCountBase', 0, 10);
+  var hot = 0, sw = S.sportsWeek || {};
+  for (var club in sw) if (sw.hasOwnProperty(club) && sw[club] && sw[club].hotCold === 'hot') hot++;
+  exp += hot * engine391Num_(ctx, 'famousCountHotStreak', 0, 5);
+  if (w.holidayPriority === 'major' || w.holidayPriority === 'oakland') exp += engine391Num_(ctx, 'famousCountHoliday', 0, 5);
+  if (w.isFirstFriday) exp += engine391Num_(ctx, 'famousCountFirstFriday', 0, 5);
+  if (w.sportsRung === 'championship') exp += engine391Num_(ctx, 'famousCountChampionship', 0, 5);
+  var boom = 0, nt = S.neighborhoodTrajectory || {};
+  for (var hood in nt) {
+    if (!nt.hasOwnProperty(hood) || !nt[hood]) continue;
+    if (nt[hood].trajectory === 'growth' && Number(nt[hood].momentum) >= 8) boom++;
+  }
+  exp += boom * engine391Num_(ctx, 'famousCountBoomHood', 0, 2);
+  if (w.chaos) exp += engine391Num_(ctx, 'famousCountChaos', 0, 5);
+  if (Number(w.weatherImpact) >= 1.4) exp += engine391Num_(ctx, 'famousCountWeather', 0, 5);
+  var lo = engine391Num_(ctx, 'famousCountMin', 0, 10), hi = engine391Num_(ctx, 'famousCountMax', 1, 10);
+  var whole = Math.floor(exp), frac = exp - whole;
+  var count = whole + ((frac > 1e-9 && rng() < frac) ? 1 : 0);
+  count = Math.max(lo, Math.min(hi, count));
+  S.famousCountInputs = { expected: Math.round(exp * 100) / 100, hotClubs: hot, boomHoods: boom, holiday: w.holidayPriority,
+    firstFriday: !!w.isFirstFriday, rung: w.sportsRung, chaos: !!w.chaos, count: count };
+  return count;
+}
 
 /**
  * Where an athlete is seen on Opening Day / in a championship run. The sports

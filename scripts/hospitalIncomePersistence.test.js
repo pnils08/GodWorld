@@ -24,7 +24,7 @@ const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng,
   inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) }; // engine.199: live reads the Economic_Parameters tab
 vm.createContext(sb);
-for (const file of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js',
+for (const file of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', // engine.380 Task 4
   'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/runCivicRoleEngine.js', 'phase05-citizens/runCareerEngine.js', // engine.286 Task 2: the die's shared roll
   'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js', // Task 6b: custody clock + seeded dismissal draw
   'phase05-citizens/runHouseholdEngine.js',
@@ -42,7 +42,7 @@ function make(employer) {
     HealthCause: 'SYNTHETIC TEST CAUSE', TraitProfile: '', DialState: '' };
   const ctx = { config: { cycleCount: 8002, griefDurationCycles: 3, griefHolidayDurationCycles: 5,
     griefParticipationMultiplier: 0.8, griefPublicActivityMultiplier: 0.75,
-    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60 }, // engine.369: read at the top of the phase
+    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60, graduationFourYearAt: 8 }, // engine.369: read at the top of the phase
     summary: { cycleId: 8002 }, now: 'synthetic', rng: () => 0.6,
     ledger: { headers: H.slice(), rows: [H.map(name => values[name])], dirty: false }, logRows: [],
     ss: { getSheetByName: name => name === 'Business_Ledger' ?

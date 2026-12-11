@@ -1,0 +1,53 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+{
+ "label": "e396t4-d",
+ "expect": 119,
+ "at": "2026-12-11T09:48:02.464Z",
+ "pre": {
+  "bench": 119,
+  "live": 119,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "wallS": 123,
+ "http": 200,
+ "resp": {
+  "ok": false,
+  "error": "engine.275: Cycle 120 ran but its persistence could not be verified (Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.)",
+  "persistErrors": [
+   "Ensure Ripple_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Ensure Chaos_Cars: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Ensure Content_Telemetry: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Initiative_Tracker: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet City_Treasury: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet LifeHistory_Log: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Business_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Casino_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Simulation_Calendar: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Ripple_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Edition_Coverage_Ratings: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Transit_Metrics: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Crime_Metrics: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Faith_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Chaos_Cars: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Civic_Office_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Content_Telemetry: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Citizen_Media_Usage: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Undocked_Draw: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Cultural_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Riley_Digest: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA.",
+   "Sheet Simulation_Ledger: Service Spreadsheets timed out while accessing document with id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA."
+  ]
+ },
+ "post": {
+  "bench": 119,
+  "live": 119,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "HALT",
+ "why": "bench advanced 0 (want exactly 1)"
+}

@@ -424,6 +424,7 @@ function applyInitiativeImplementationEffects_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
 
   var neighborhoodEffects = {};
+  var schoolStanding = {}; // engine.396 Task 2a: hood -> school-quality lift from standing schools this fire
   var triggers = [];
   var totalSentiment = 0;
   var processed = 0;
@@ -488,7 +489,13 @@ function applyInitiativeImplementationEffects_(ctx) {
                   communityEngagement: 0, sentiment: 0, schoolQuality: 0, advanced: 0 };
               }
               for (var sk in stRow.effects) {
-                if (!stRow.effects.hasOwnProperty(sk) || sk === 'health' || !neighborhoodEffects[stHood].hasOwnProperty(sk)) continue;
+                if (!stRow.effects.hasOwnProperty(sk) || sk === 'health') continue;
+                // engine.396 Task 2a: a standing school's lift goes on its own map, not the initiative bus — the
+                // bus's schoolQuality also grows Funding every Cycle it is positive (driftNeighborhoodEducation_),
+                // and a place that stands for good would compound it without end (the reason M20 left it out).
+                // Routed before the bus guard: this lift never lands on the bus object.
+                if (sk === 'schoolQuality') { schoolStanding[stHood] = (schoolStanding[stHood] || 0) + stRow.effects[sk] * stStrength; continue; }
+                if (!neighborhoodEffects[stHood].hasOwnProperty(sk)) continue;
                 neighborhoodEffects[stHood][sk] += stRow.effects[sk] * stStrength;
               }
               stOn.push(stHood);
@@ -1013,7 +1020,9 @@ function applyInitiativeImplementationEffects_(ctx) {
     }
     S.treasury = { balance: Math.round(treasury.balance), cycle: treasury.cycle,
       entries: treasury.entries.length, underfunded: treasury.underfunded,
-      lastTaxCycle: treasury.lastTaxCycle || 0 }; // engine.271: later phases post revenue against this balance
+      lastTaxCycle: treasury.lastTaxCycle || 0, // engine.271: later phases post revenue against this balance
+      lastBusinessTaxCycle: treasury.lastBusinessTaxCycle || 0, // engine.386
+      lastSchoolCycle: treasury.lastSchoolCycle || 0 }; // engine.396: the public-school quarter's last Cycle
   }
   S.civicStanding = standingSlice;
   S.civicUpkeep = { cycle: implCycle, rows: upkeepSlice,
@@ -1046,6 +1055,7 @@ function applyInitiativeImplementationEffects_(ctx) {
   };
 
   // Merge into existing neighborhood effects (don't overwrite)
+  S.schoolStandingLift = schoolStanding; // engine.396: {hood: lift} from standing schools this fire — read by the school drift
   if (!S.initiativeNeighborhoodEffects) S.initiativeNeighborhoodEffects = {};
   for (var nh in neighborhoodEffects) {
     if (!S.initiativeNeighborhoodEffects[nh]) {
@@ -1301,7 +1311,7 @@ var TREASURY_HEADERS_ = ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAft
 
 /** Read the ledger: balance, and which counterparties were ever appropriated. Pure over rows. */
 function readTreasuryLedger_(rows) {
-  var out = { balance: 0, empty: true, appropriated: {}, revenueCycles: {}, taxLanded: false, lastTaxCycle: 0 };
+  var out = { balance: 0, empty: true, appropriated: {}, revenueCycles: {}, taxLanded: false, lastTaxCycle: 0, lastBusinessTaxCycle: 0, lastSchoolCycle: 0 };
   if (!rows || rows.length < 2) return out;
   var h = rows[0];
   var iC = h.indexOf('Cycle'), iE = h.indexOf('Entry'), iP = h.indexOf('Counterparty'), iB = h.indexOf('BalanceAfter');
@@ -1323,6 +1333,16 @@ function readTreasuryLedger_(rows) {
     if (e === 'REVENUE' && cp === 'PROPERTY-TAX') {
       out.taxLanded = true;
       out.lastTaxCycle = Math.max(out.lastTaxCycle, Number(rows[r][iC]) || 0);
+    }
+    // engine.386: the business tax is collected by the business step, not inside the property-tax
+    // call, so it keeps its own last Cycle — a property tax day that failed and is retried on a
+    // moved dial must not bill the firms a second time.
+    if (e === 'REVENUE' && cp === 'BUSINESS-TAX') {
+      out.lastBusinessTaxCycle = Math.max(out.lastBusinessTaxCycle, Number(rows[r][iC]) || 0);
+    }
+    // engine.396 Task 2a: the school quarter keeps its own last Cycle (a moved quarter dial must not bill twice).
+    if (e === 'EXPENSE' && cp === 'PUBLIC-SCHOOLS') {
+      out.lastSchoolCycle = Math.max(out.lastSchoolCycle, Number(rows[r][iC]) || 0);
     }
   }
   return out;
@@ -1352,6 +1372,37 @@ function cityRevenueConfig_(ctx) {
     out[k] = v;
   }
   return out;
+}
+
+// engine.386 — tax day, asked the same way by both collectors. The week of the sim year is
+// World_Config taxDayCyclePosition (0 = never); `lastCycle` is the last Cycle this payer class
+// was billed (property: S.treasury.lastTaxCycle; business: S.treasury.lastBusinessTaxCycle) —
+// inside TAX_DAY_MIN_GAP Cycles of it nobody is billed again (a moved dial or a repeated
+// position cannot bill twice in a year).
+var TAX_DAY_MIN_GAP = 26;
+function taxDayDue_(ctx, cycle, cfg, lastCycle) {
+  var S = (ctx && ctx.summary) || {};
+  var position = Number(S.cycleOfYear) || (((cycle - 1) % 52) + 1);
+  if (!(cfg.taxDayCyclePosition > 0) || position !== cfg.taxDayCyclePosition) return false;
+  var last = Number(lastCycle) || 0;
+  return !(last > 0 && cycle - last < TAX_DAY_MIN_GAP);
+}
+
+// The business-tax rate the business step applies this Cycle: World_Config businessTaxRate on
+// tax day, 0 on every other Cycle. A tax day with no treasury charges no firm — the city has
+// nowhere to book the money — and says so in Engine_Errors.
+function businessTaxRateToday_(ctx, cycle) {
+  var cfg = cityRevenueConfig_(ctx);
+  if (!(cfg.businessTaxRate > 0)) return 0;
+  var t = ctx && ctx.summary ? ctx.summary.treasury : null;
+  if (!taxDayDue_(ctx, cycle, cfg, t ? t.lastBusinessTaxCycle : 0)) return 0;
+  if (!t || !isFinite(Number(t.balance))) {
+    var lost = new Error('engine.386 tax day: no treasury this fire — no firm charged business tax');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'BusinessTax', lost);
+    else if (typeof Logger !== 'undefined') Logger.log(lost.message);
+    return 0;
+  }
+  return cfg.businessTaxRate;
 }
 
 // A fine in dollars: yearly income x the level's rate, capped. Levels: ticket,
@@ -1415,6 +1466,33 @@ function postTreasuryRevenue_(ctx, counterparty, amount, note, allowZero) {
   var row = [t.cycle, 'REVENUE', amt, String(counterparty), t.balance, note || ''];
   queueAppendIntent_(ctx, 'City_Treasury', row, 'engine.271 treasury ' + counterparty, 'civic', 5);
   return row;
+}
+
+// engine.396 Task 2a — the city pays from a phase after Phase 2 (the public-school quarter posts from Phase 3,
+// beside the school drift). Pays what the treasury holds and never takes it under 0: returns
+// { paid, short, row } — `short` is what was asked and not held. A zero payment still posts its row (the
+// quarter is on the tab, with the shortfall in the note) when allowZero. No treasury this fire: nothing is
+// posted, the ask goes to Engine_Errors by name, and null comes back — the caller leaves what it would have
+// set untouched.
+function postTreasuryExpense_(ctx, counterparty, amount, note, allowZero) {
+  var want = Math.round(Number(amount) || 0);
+  if (!(want > 0) && !(allowZero && want === 0)) return null;
+  var S = ctx.summary || {};
+  var t = S.treasury;
+  if (!t || !isFinite(Number(t.balance))) {
+    var lost = new Error('engine.396: no treasury this fire — ' + counterparty + ' $' + want + ' not paid (' + (note || '') + ')');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'TreasuryPost', lost);
+    else if (typeof Logger !== 'undefined') Logger.log(lost.message);
+    return null;
+  }
+  var draw = treasuryDraw_(t.balance, want);
+  var paid = Math.round(draw.paid);
+  if (!(paid > 0) && !allowZero) return { paid: 0, short: want, row: null };
+  t.balance = Math.round(Number(t.balance) - paid);
+  t.entries = (Number(t.entries) || 0) + 1;
+  var row = [t.cycle, 'EXPENSE', -paid, String(counterparty), t.balance, note || ''];
+  queueAppendIntent_(ctx, 'City_Treasury', row, 'engine.396 treasury ' + counterparty, 'civic', 5);
+  return { paid: paid, short: want - paid, row: row };
 }
 
 // The city multiplier for each hood: its scaled population over its tracked

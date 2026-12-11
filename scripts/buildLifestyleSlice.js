@@ -7,8 +7,13 @@
  * The record as the engine wrote it this Cycle, no line made the story:
  *   output/world_summary_c{N}.md  ## Evening Texture (Riley_Digest): venues, nightlife, city events, sightings, media
  *   output/world_summary_c{N}.md  ## What Moved › city-event, lifestyle-sighting, game-night-texture rows
+ *   Oakland_Sports_Feed (read fail-soft) — the Cycle's Oaks / A's game results; LifeHistory_Log Undocked-Audience — the
+ *     UNDOCKED night (builder 2026-12-08: these events land, covered as her lifestyle angle; no angle is written for her)
+ *   output/carry_forward_c{N}.json PREV_EVENING_JSON — the engine's evening snapshot: crowd score by hood, evening
+ *     safety and traffic, where the famous were seen (pipeline.131 Cut 6, N3)
  *   LifeHistory_Log (this Cycle, source:prevEvening) — each citizen's own line about the night before:
- *     evening:nightlife, cityEventAttend, crowd, safety, traffic. These are the people her beat touched.
+ *     every evening:<kind> the rows carry, a night out in a named room first (EVENING_RANK, pipeline.131 Cut 6).
+ *     These are the people her beat touched.
  * Sighted names resolve to their ledger rows. Fame (Cultural_Ledger) is no longer on the slice; her sheet tool
  * reads it. A Cycle with nothing on the evening record leaves her slice empty, and she sits the day out.
  * Artifacts: output/slices/c{N}/sharon-okafor.md · output/cron-compare/lifestyle_slice_c{N}.json
@@ -21,7 +26,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'sharon-okafor', name: 'Sharon Okafor', popid: 'POP-00159', desk: 'culture',
   kind: 'beat-lifestyle', domain: 'lifestyle', artifact: 'lifestyle', builder: 'buildLifestyleSlice.js',
-  version: 'LIFESTYLE-SLICE-3', nameRe: /sharon\s*okafor/i,
+  version: 'LIFESTYLE-SLICE-6', nameRe: /sharon\s*okafor/i,
   tabs: ['LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -29,7 +34,9 @@ const SEAT = {
 };
 
 // Most-night-out first: a citizen with two evening lines keeps the higher one.
-const EVENING_RANK = ['nightlife', 'cityEventAttend', 'crowd', 'safety', 'traffic'];
+// pipeline.131 Cut 6: every kind the rows carry is ranked (C119: nightOut, dinedOut, sawFamous, cityEvent, watched and
+// watchedSports were unranked and sank below crowd / safety / traffic moods); a night out in a named room leads.
+const EVENING_RANK = ['nightOut', 'dinedOut', 'sawFamous', 'nightlife', 'cityEventAttend', 'cityEvent', 'crowd', 'watchedSports', 'watched', 'safety', 'traffic'];
 const PEOPLE_CAP = 30;
 
 function summaryLines(root, cycle) {
@@ -60,6 +67,47 @@ function eveningLines(beats, cycle) {
     .filter(e => /^POP-\d+$/.test(e.popid) && e.text);
 }
 
+function eveningSnapshotFacts(root, cycle) {
+  const rel = 'output/carry_forward_c' + cycle + '.json';
+  let ev;
+  try { ev = JSON.parse(JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')).PREV_EVENING_JSON.json); } catch (_) { return []; }
+  if (!ev || Number(ev.cycle) !== Number(cycle)) return [];
+  const src = rel + ' PREV_EVENING_JSON (the engine\'s evening snapshot, C' + cycle + ')';
+  const out = [];
+  const crowds = Object.entries(ev.topCrowds || {}).filter(([h, n]) => h && Number(n) > 0);
+  if (crowds.length) out.push({ text: 'Evening crowds C' + cycle + ' (crowd score by neighborhood): ' + crowds.map(([h, n]) => h + ' ' + n).join(', '), src });
+  const st = [ev.eveningSafety && 'evening safety ' + ev.eveningSafety, ev.eveningTraffic && 'evening traffic ' + ev.eveningTraffic].filter(Boolean);
+  if (st.length) out.push({ text: 'The evening C' + cycle + ': ' + st.join('; '), src });
+  const seen = (ev.famousSeen || []).filter(x => x && x.name && x.venue);
+  if (seen.length) out.push({ text: 'Where the famous were seen C' + cycle + ': ' + seen.map(x => x.name + ' at ' + x.venue + (x.neighborhood ? ' (' + x.neighborhood + ')' : '')).join(', '), src });
+  return out;
+}
+
+function gameNightFacts(root, cycle, beats) {
+  let feed = beats.Oakland_Sports_Feed;
+  if (!feed) { try { feed = K.loadBeatTabs(root, cycle, ['Oakland_Sports_Feed']).Oakland_Sports_Feed; } catch (_) { feed = []; } }
+  const out = [];
+  for (const r of (feed || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventType || '').trim() === 'game-result' && /^(Oaks|A's)$/.test(String(r.TeamsUsed || '').trim()))) {
+    const first = (String(r.Notes || '').trim().match(/^.*?[.!?](?=\s|$)/) || [String(r.Notes || '').trim()])[0];
+    if (!first) continue;
+    out.push({ text: 'Game night C' + cycle + ' (' + String(r.TeamsUsed).trim() + '): ' + first + (r.FanSentiment ? ' Fans: ' + String(r.FanSentiment).trim() + '.' : ''),
+      src: 'output/beats/Oakland_Sports_Feed.jsonl @C' + cycle + ' game-result' });
+  }
+  // UNDOCKED: the citizens' own lines about the show's night — how many, where, doing what (watch / wager / argue …)
+  const und = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && /(^|\|)Undocked-Audience(\||$)/.test(String(r.EventTag || '')) &&
+    /^POP-\d+$/i.test(String(r.POPID || '').trim()));
+  if (und.length) {
+    const tally = key => { const m = new Map(); for (const r of und) { const k = key(r); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+    const who = new Set(und.map(r => String(r.POPID).trim().toUpperCase())).size;
+    const hoods = tally(r => String(r.Neighborhood || '').trim());
+    const kinds = tally(r => (String(r.EventTag).match(/ecl:kind:([^|]+)/) || [])[1] || 'watch');
+    out.push({ text: 'UNDOCKED night C' + cycle + ': ' + und.length + ' lines from ' + who + ' citizens — lines by neighborhood: ' + hoods.slice(0, 5).map(([h, n]) => h + ' ' + n).join(', ') +
+      (hoods.length > 5 ? ' (and ' + (hoods.length - 5) + ' more neighborhoods)' : '') + '; lines by kind: ' + kinds.map(([k, n]) => n + ' ' + k).join(', '),
+      src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' Undocked-Audience' });
+  }
+  return out;
+}
+
 function build(cycle, { root, beats, profiles }) {
   const ws = summaryLines(root, cycle);
   const facts = [];
@@ -67,18 +115,20 @@ function build(cycle, { root, beats, profiles }) {
   for (const t of sectionRows(ws, '### city-event')) facts.push({ text: t, src: 'output/world_summary_c' + cycle + '.md ## What Moved › city-event (Ripple_Ledger)' });
   for (const t of sectionRows(ws, '### lifestyle-sighting')) facts.push({ text: t, src: 'output/world_summary_c' + cycle + '.md ## What Moved › lifestyle-sighting (Ripple_Ledger)' });
   for (const t of ws.filter(l => /^- game-night-texture\b/.test(l))) facts.push({ text: t.slice(2), src: 'output/world_summary_c' + cycle + '.md ## What Moved › game-night-texture (Ripple_Ledger)' });
+  // pipeline.131 Cut 6 (N3): the engine's own snapshot of this Cycle's evening (finalizeCycleState.js
+  // snapshotEveningForCarryForward_, saved as PREV_EVENING_JSON) holds what the summary's Evening Texture does not:
+  // the crowd score by hood, the evening's safety and traffic, and where each famous face was seen. Only those —
+  // the food trend repeats the summary, and its nightlife volume / streaming trend are other fields of the same
+  // name. Read fail-soft: no file, or a snapshot of another Cycle, adds nothing.
+  for (const f of eveningSnapshotFacts(root, cycle)) facts.push(f);
+  // builder 2026-12-08 ("Oaks, A's, Undocked events can land but covered as lifestyle angle"): the Cycle's game nights
+  // and the UNDOCKED night land as facts; the angle is hers, none is written here. The feed is read fail-soft.
+  for (const f of gameNightFacts(root, cycle, beats)) facts.push(f);
 
   const byName = new Map();
   for (const [popid, p] of profiles) if (p && p.Name) byName.set(String(p.Name).trim(), popid);
   const people = [];
-  const has = popid => people.some(p => p.popid === popid);
-  const add = (popid, why) => {
-    if (popid === SEAT.popid || K.isMediaStaff(profiles, popid) || has(popid) || people.length >= PEOPLE_CAP) return;   // never her own source, never the paper's staff
-    const p = K.personFromProfile(profiles, popid, why);
-    if (!p) return;
-    p.profile = p.profile + ' — ' + why;   // the reason rides where every packet prints the person
-    people.push(p);
-  };
+  const add = K.personAdder(SEAT, profiles, people, PEOPLE_CAP);   // pipeline.131 Cut 6: one kit rule (was copied here)
   for (const t of sectionRows(ws, '### lifestyle-sighting')) {
     const m = t.match(/^sighting \| (.+?) spotted at (.+?) \| ([^|]+)/);
     if (m && byName.has(m[1].trim())) add(byName.get(m[1].trim()), 'C' + cycle + ': spotted at ' + m[2].trim() + ' (' + m[3].trim() + ')');

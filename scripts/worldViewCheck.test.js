@@ -29,6 +29,7 @@ function fixture() {
   const build = { CYCLE: '115', SIM_YEAR: 2042, canonProblems: [], hoods,
     data: { cycle: 115, hoods, notShown: [], unplacedBiz: [], style: { [hood]: style[hood] } } };
   const sources = {
+    undockedNights: [], // the synthetic week has no show night; the live record is the run's, not a fixture's
     meta: { cycle: 115 }, ledgerMeta: { cycle: 115 }, style, canon: 'SYNTHETIC canon phrase',
     life: [{ POPID: 'POP-90001', Name: name, Neighborhood: hood, Cycle: '115', EventText: person.x }],
     ledger: [
@@ -450,4 +451,69 @@ test('the street\'s numbers are the cells of its own rows', () => {
   assert.deepEqual(check(mk(fixture())), []);
   rejects('numbers', f => { mk(f); f.hood.nums.map.Sentiment = '0.9'; });       // not the row's cell
   rejects('numbers', f => { mk(f); f.hood.nums.crime.Hotspot = 'yes'; });       // a cell the row does not have
+});
+
+// 2026-12-10: the rules added with one body, the open hospital stay and the whole day
+const failsWith = (re, mutate) => { const f = fixture(); mutate(f); const got = check(f); assert.ok(got.some(x => re.test(x)), `expected ${re}, got ${JSON.stringify(got)}`); };
+test('a person drawn on a second street fails', () => {
+  failsWith(/^identity .*second street/, f => { const h2 = structuredClone(f.hood); h2.name = 'SYNTHETIC District Two'; f.build.hoods.push(h2); f.second = structuredClone(f.build); });
+});
+test('an open hospital stay is on the page as its row says, and a closed one is not', () => {
+  const stay = { POPID: 'POP-90001', Cause: 'SYNTHETIC cause', AdmitCycle: '114', DischargeCycle: '' };
+  const withStay = (f, care, row) => { f.sources.hospital = [row || stay]; if (care) f.person.care = care; f.second = structuredClone(f.build); };
+  { const f = fixture(); withStay(f, { since: 114, cause: 'SYNTHETIC cause' }); assert.deepEqual(check(f), []); }
+  failsWith(/^care .*not on their page/, f => withStay(f, null));
+  failsWith(/^care .*no open Hospital_Ledger stay says this/, f => withStay(f, { since: 113, cause: 'SYNTHETIC cause' }));
+  failsWith(/^care .*no open Hospital_Ledger stay says this/, f => withStay(f, { since: 114, cause: 'SYNTHETIC cause' }, Object.assign({}, stay, { DischargeCycle: '115' })));
+  { const f = fixture(); withStay(f, null, Object.assign({}, stay, { DischargeCycle: '115', StatusNow: 'active' })); assert.deepEqual(check(f), []); }
+});
+test('the day is every timed row of the person, whichever street the row names', () => {
+  const timed = { POPID: 'POP-90001', Name: 'SYNTHETIC Citizen One', Neighborhood: 'SYNTHETIC Elsewhere', Cycle: '115', EventTag: 'Daily-Warmth-Up-S|when:morning', EventText: 'SYNTHETIC morning elsewhere.' };
+  const add = f => { f.sources.life.push(timed); f.person.all.push(['p', timed.EventText]); };
+  { const f = fixture(); add(f); f.person.day = [{ w: 0, x: timed.EventText }]; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^day .*1 timed rows this cycle, 0 on the day/, f => { add(f); f.second = structuredClone(f.build); });
+});
+
+test('a bet on the page is the bettor\'s own slip of this cycle, and every such slip is there', () => {
+  const slip = { WagerId: 'w1', POPID: 'POP-90001', CyclePlaced: '115', CycleSettled: '', MarketFamily: 'sports', MarketId: 'sports:oaks', Side: 'win', Stake: '180', Payout: '0', Status: 'open' };
+  const line = 'Has $180 on SYNTHETIC words, placed week 115.';
+  { const f = fixture(); f.sources.casino = [slip]; f.person.bets = [line]; f.build.data.bets = { oaks: { all: 1, hoods: { [f.hood.name]: 1 } }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^bets .*1 slips this cycle on Casino_Ledger, 0 on the page/, f => { f.sources.casino = [slip]; });
+  failsWith(/^bets .*no slip of theirs this cycle says this/, f => { f.sources.casino = [slip]; f.person.bets = ['Has $999 on SYNTHETIC words, placed week 115.']; f.second = structuredClone(f.build); });
+  failsWith(/^bets "oaks": 1 people have an open slip on the club, the notice says 0/, f => { f.sources.casino = [slip]; f.person.bets = [line]; f.build.data.bets = { oaks: { all: 0, hoods: {} }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); });
+});
+test('city hall lists each active seat once, as the offices record has it', () => {
+  const rows = [{ Title: 'Mayor', Type: 'elected', District: 'citywide', Holder: 'SYNTHETIC Mayor', PopId: 'POP-90002', Status: 'active' }, { Title: 'City Council District 1', Type: 'elected', District: 'D1', Holder: 'SYNTHETIC Member', PopId: '', Status: 'active' }, { Title: 'Clerk', Type: 'appointed', District: 'citywide', Holder: 'SYNTHETIC Gone', PopId: '', Status: 'vacant' }];
+  const hall = () => ({ elected: [{ t: 'Mayor', n: 'SYNTHETIC Mayor', id: 'POP-90002' }], council: [{ t: 'District 1', n: 'SYNTHETIC Member' }], appointed: [] });
+  { const f = fixture(); f.sources.offices = rows; f.hood.biz[0].offices = hall(); f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^offices .*no active seat says Mayor: SYNTHETIC Other/, f => { f.sources.offices = rows; const h = hall(); h.elected[0].n = 'SYNTHETIC Other'; f.hood.biz[0].offices = h; f.second = structuredClone(f.build); });
+  failsWith(/^offices .*2 active seats on Civic_Office_Ledger, 1 listed/, f => { f.sources.offices = rows; const h = hall(); h.council = []; f.hood.biz[0].offices = h; f.second = structuredClone(f.build); });
+});
+
+test('an open slip from an earlier week is still the bettor\'s, and a private question row is no notice', () => {
+  const slip = { WagerId: 'w2', POPID: 'POP-90001', CyclePlaced: '112', CycleSettled: '', MarketFamily: 'sports', MarketId: 'sports:oaks', Side: 'win', Stake: '50', Payout: '0', Status: 'open' };
+  failsWith(/^bets .*1 slips this cycle on Casino_Ledger, 0 on the page/, f => { f.sources.casino = [slip]; f.build.data.bets = { oaks: { all: 1, hoods: { [f.hood.name]: 1 } }, as: { all: 0, hoods: {} } }; f.second = structuredClone(f.build); });
+  failsWith(/no .*row|not .*(on|in) /i, f => { f.sources.sports = [{ Cycle: String(f.build.data.cycle), EventType: 'player-feature', EventTrigger: 'question', TeamsUsed: 'Oaks', Notes: 'SYNTHETIC private words', StoryAngle: 'SYNTHETIC private words', HomeNeighborhood: f.hood.name }]; (f.hood.notes = f.hood.notes || []).push({ k: 's', n: 'Oaks', x: 'SYNTHETIC private words', type: 'player-feature' }); f.second = structuredClone(f.build); });
+});
+
+test('last night, a fine, council work and city money are each the record\'s own rows', () => {
+  failsWith(/^night .*0 night lines name this business, 1 on its panel/, f => { f.hood.biz[0].night = [{ id: f.person.id, n: 'SYNTHETIC', x: 'SYNTHETIC was here last night' }]; f.second = structuredClone(f.build); });
+  failsWith(/^night .*their night line names no business, the page has BIZ-90009/, f => { f.person.ln = 'BIZ-90009'; f.second = structuredClone(f.build); });
+  failsWith(/^paid .*City_Treasury gives 0 line\(s\) naming them/, f => { f.person.paid = ['Paid the city $500: SYNTHETIC ticket, week 1.']; f.second = structuredClone(f.build); });
+  const hall = f => { f.sources.offices = [{ Title: 'Mayor', Type: 'elected', District: 'citywide', Holder: 'SYNTHETIC Mayor', PopId: '', Status: 'active' }]; f.hood.biz[0].offices = { elected: [{ t: 'Mayor', n: 'SYNTHETIC Mayor' }], council: [], appointed: [] }; };
+  failsWith(/^worked .*no initiative row of this cycle says Mayor SYNTHETIC Mayor worked SYNTHETIC Plan/, f => { hall(f); f.hood.biz[0].offices.worked = [{ t: 'Mayor', n: 'SYNTHETIC Mayor', init: 'SYNTHETIC Plan' }]; f.second = structuredClone(f.build); });
+  failsWith(/^money .*1 City_Treasury rows this cycle, 0 at/, f => { hall(f); f.sources.treasury = [{ Cycle: String(f.build.data.cycle), Entry: 'REVENUE', Amount: '5', Counterparty: 'SYNTHETIC', BalanceAfter: '5', Note: 'SYNTHETIC' }]; f.second = structuredClone(f.build); });
+  failsWith(/^money .*row 1 is not the treasury's/, f => { hall(f); f.sources.treasury = [{ Cycle: String(f.build.data.cycle), Entry: 'REVENUE', Amount: '5', Counterparty: 'SYNTHETIC', BalanceAfter: '5', Note: 'SYNTHETIC' }]; f.hood.biz[0].offices.money = { rows: [{ amt: 9, cp: 'SYNTHETIC', note: 'SYNTHETIC' }], bal: 5 }; f.second = structuredClone(f.build); });
+});
+
+test('in the paper is a printed piece that names them, headline and byline as the index has them', () => {
+  const piece = f => ({ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id, name: f.person.n }] });
+  { const f = fixture(); f.sources.articles = [piece(f)]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^paper .*1 printed piece\(s\) name them, 0 on the page/, f => { f.sources.articles = [piece(f)]; });
+  failsWith(/^paper .*0 printed piece\(s\) name them, 1 on the page/, f => { f.sources.articles = [Object.assign(piece(f), { published: false })]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
+  failsWith(/^paper .*no printed piece names them with this headline/, f => { f.sources.articles = [piece(f)]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC other', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
+});
+
+test('an article index id attached to another name is not that person in the paper', () => {
+  failsWith(/^paper .*0 printed piece\(s\) name them, 1 on the page/, f => { f.sources.articles = [{ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id, name: 'SYNTHETIC Someone Else' }] }]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
 });

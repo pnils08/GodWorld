@@ -1,0 +1,48 @@
+##### C121: post120 -> post121
+fire: ok true state done ranMs 194180 lifecycle run checkpoint none persistErrors [] citizenArchive {"enabled":true,"candidates":0,"archived":0,"skipped":0,"skippedWhy":{},"remaining":1085,"highWaterBumped":false}
+   phases timed 132, not ok: []; Phase11 entries [{"phase":"Phase11-MediaIntake","ms":1650,"ok":true},{"phase":"Phase11-BusinessArchive","ms":0,"ok":true},{"phase":"Phase11-CitizenArchive","ms":1706,"ok":true},{"phase":"Phase11-MaintainLifeHistoryLog","ms":45667,"ok":true}]
+Engine_Errors 12 -> 12; new 0
+   new Engine_Errors rows mentioning engine.369: 0
+World_Config cycleCount 121; pensionShare ["pensionShare",0.4,"engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)"]; pensionShareMediaCivic ["pensionShareMediaCivic",0.6,"engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)"]
+Engine_Run_Log ~2026-12-08T15:29:37.711Z|~done|~run: state done lifecycle run wallMs 189856 engineErrors 0 logLines 273
+   LOG Tue Dec 08 09:29:43 CST 2026 INFO: engine.369 config ready: seeded 0 row(s)
+   LOG Tue Dec 08 09:32:00 CST 2026 INFO: archiveCitizenExits_ engine.90 C121: no eligible rows
+   LOG Tue Dec 08 09:32:09 CST 2026 INFO: archiveLifeHistory: maxCycle=121, retainCycles=12, cutoff=109, totalRows=36231
+   LOG Tue Dec 08 09:32:09 CST 2026 INFO: archiveLifeHistory: 2193 rows to archive, 34038 rows to keep
+   LOG Tue Dec 08 09:32:09 CST 2026 INFO: archiveLifeHistory: Appended 2193 rows to LifeHistory_Archive (now 29706 rows)
+   LOG Tue Dec 08 09:32:46 CST 2026 INFO: archiveLifeHistory: LifeHistory_Log now has 34038 data rows
+   LOG Tue Dec 08 09:32:46 CST 2026 INFO: Archived: 2193 rows across 1 cycles (C109-C109)
+   LOG Tue Dec 08 09:32:46 CST 2026 INFO: archiveLifeHistory v1.0: COMPLETE — 2193 archived, 34038 retained
+COMMUTE (fire)      Tue Dec 08 09:29:50 CST 2026 INFO: buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (candidate) buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (stage105)  buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+   fire line == candidate prediction: true; rule-home rows {"rows":39,"withEmployerKey":38,"notStatusRetired":[]}
+Citizen_Archive rows 60 -> 60; header cols 63, FormerEmployerBizId at 55, before ArchiveReason: FormerEmployerBizId
+LifeHistory_Log C121 lines 3411; Story_Hook_Deck C121 41, CAREER_STAGNATION 3: ["Theo Park has not advanced in 60 years","Simone Adesanya has not advanced in 60 years","Maya Torres-Dillon has not advanced in 60 years"]
+
+RETIREMENTS C121: [Retirement] lines 1 (POP-00484); Status -> Retired 1 (POP-00484)
+   POP-00484 Tim Allenson
+     Status: "Active" -> "Retired"
+     Income: 67112 -> 26845
+     EmployerBizId: "SELF_EMPLOYED" -> ""
+     FormerEmployerBizId: "" -> "SELF_EMPLOYED"
+     RoleType: "Yoga Studio Owner" -> "Retired Yoga Studio Owner"
+     CareerStage: "retired" -> "retired"
+     Tier: 3 -> 3
+     ClockMode: "ENGINE" -> "ENGINE"
+     EconomicProfileKey: "Personal Trainer / Fitness Instructor" -> "Personal Trainer / Fitness Instructor"
+     CareerMobility: "stagnant" -> "stagnant"
+     HouseholdId: "" -> ""
+     StatusStartCycle: "" -> ""
+     pension: round(67112 x 0.4) = 26845; post Income 26845 -> MATCH
+     C121 life lines (6): ["Civic Perception-Composure-Up-S :: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner","Civic Perception-Composure-Down-S :: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for","Personal-Integrity-Up-S :: kept a small promise to themselves nobody else knew about","Neighborhood-Warmth-Up-M :: stopped by Lo Thoop's place and stayed longer than planned","Neighborhood-Sociability-Up-S :: felt neighbors more engaged with each other","Retirement :: stepped back from professional life"]
+     no HouseholdId
+
+BASELINE RETIRED (39, Retired before C120): changes this fire 0
+   Tier 3-4 at Income 0 in pre120: 32; still 0 now: 32; Tier 1-2 Income kept: true
+   cumulative changes since pre120: 0 []
+   coworkers lines on baseline Retired this fire: 0; on anyone: 10
+   CAREER_STAGNATION naming baseline Retired: 0
+   baseline Retired LifeHistory_Log C121 lines naming work/coworkers/workplace: 0
+   baseline Retired LifeHistory cells: 92 lines stamped Y3C17 added this fire, naming work/coworkers/workplace: 0
+Status changes this fire: 2 ["POP-00484:Active->Retired","POP-01223:injured->Active"]; ledger rows 1085 -> 1085

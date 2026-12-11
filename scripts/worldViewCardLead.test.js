@@ -1,0 +1,54 @@
+'use strict';
+// Which line leads a card on the Oakland week page (world-view/build.js kindOf; builder 2026-12-10).
+// build.js reads the week's dump on load; only its kindOf is used here.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { kindOf } = require('../world-view/build.js');
+
+const rank = (tag, text) => kindOf(tag, text)[1];
+const kind = (tag, text) => kindOf(tag, text)[0];
+// the line that leads: lowest rank, the log's order on a tie (the page's stable sort)
+const lead = rows => rows.map((r, i) => [rank(r[0], r[1]), i, r[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2];
+
+test('a big life event leads over any ordinary line, wherever it fell in the week', () => {
+  const week = [['Neighborhood-Family-Up-M', 'dropped their kid at a youth event'], ['Daily-Sociability-Up-M', 'spent the afternoon out'],
+    ['Neighborhood-Sociability-Down-S', 'crossed the street'], ['Household-Family-Up-S', 'split the errands'], ['Work-Drive-Up-M', 'stayed late'],
+    ['Sports-Win', 'checked the scores'], ['Strain', 'counted it twice']];
+  for (const big of [['Wedding', 'married'], ['Birth', 'born'], ['Death', 'died'], ['Divorce', 'the marriage ended'],
+    ['Hospitalized|chaos_cars|ambulance|chaosOutcome:workplace_accident', 'hospital'], ['Critical', 'emergency'],
+    ['Transgression-Serious|chaos_cars|cop_car|chaosOutcome:arrested', 'arrested'], ['Sports-Injured', 'ice'],
+    ['Health|chaos_cars|ambulance', 'Ambulance: minor injury.'], ['Relocation-Drive-Up-M', 'moved'], ['Business-Owner', 'Became the owner'],
+    ['Retirement', 'retired']]) {
+    assert.equal(lead(week.concat([big])), big[1], big[0]);
+  }
+});
+
+test('two big events in one week: family first, then hospital, arrest, injury, a move, then work', () => {
+  const order = ['Birth', 'Wedding', 'Hospitalized', 'X|chaosOutcome:arrested', 'Sports-Injured', 'Relocation-Composure-Up-M', 'Retirement'];
+  for (let i = 1; i < order.length; i++) assert.ok(rank(order[i - 1]) < rank(order[i]), order[i - 1] + ' before ' + order[i]);
+  assert.equal(rank('Death'), rank('Birth')); assert.equal(rank('Divorce'), rank('Wedding'));
+  assert.equal(rank('Critical'), rank('Hospitalized')); assert.equal(rank('Business-Owner'), rank('Promotion'));
+});
+
+test('what does not lead: a layoff, an everyday health line, another chaos outcome, a bookkeeping line', () => {
+  assert.equal(rank('Career-Layoff'), 6);
+  assert.equal(rank('Health', 'slept badly for a few nights running'), 6);
+  assert.equal(rank('Setback|chaos_cars|street_sweeper|chaosOutcome:parking_ticket'), 6);
+  assert.equal(rank('Promotion', 'Added to Simulation_Ledger as Tier 4. Owner door'), 9);
+  assert.equal(rank('Advancement', 'Intake at Tier 1. Media usage C118'), 9);
+  assert.equal(lead([['Promotion', 'Added to Simulation_Ledger as Tier 4.'], ['Business-Owner', 'Became the owner of OakHouse']]), 'Became the owner of OakHouse');
+});
+
+test('the color says what the leading line is', () => {
+  assert.equal(kind('Wedding'), 't'); assert.equal(kind('Birth'), 't');
+  for (const t of ['Divorce', 'Death', 'Hospitalized', 'Critical', 'Sports-Injured', 'Health|chaos_cars|ambulance']) assert.equal(kind(t), 'h', t);
+  assert.equal(kind('Relocation-Drive-Up-M'), 'v'); assert.equal(kind('Sports-Win'), 's'); assert.equal(kind('Business-Owner'), 'm');
+});
+
+test('a retiree\'s everyday line is an ordinary day; ties and family lines take the ties color without leading sooner', () => {
+  assert.deepEqual(kindOf('PostCareer-Drive-Up-S|source:retirement'), ['p', 6]);
+  assert.deepEqual(kindOf('PostCareer-Sociability-Down-S'), ['h', 6]);
+  assert.equal(rank('PostCareer-Travel'), 0); assert.equal(rank('PostCareer'), 0);
+  for (const t of ['Bond', 'ConnectionMaintained', 'Daily-Family-Up-M', 'Neighborhood-Family-Up-S']) assert.deepEqual(kindOf(t), ['t', 6], t);
+  for (const t of ['ConnectionWithdrawn', 'TrustGuarded', 'Daily-Family-Down-S']) assert.deepEqual(kindOf(t), ['h', 6], t);
+});

@@ -334,9 +334,12 @@ function readOaklandFeedEntries_(ctx, currentCycle) {
  * engine.208 C3 — S.sportsWeek[franchise] from this Cycle's entries + earlier game weeks.
  * The lens is the raw SeasonType of the franchise's LAST row (the plan's sixth block); the
  * weekly result is the folded WeekRecord the reader anchored on the first game row.
+ * engine.387: gamePhase / gameDepth — the deepest canonical SeasonType across the franchise's
+ * marked game rows (weekGames > 0, folded rows included: the rows that make g); '' / 0 when none.
+ * A blank SeasonType on a game row adds nothing. playedClubPhase_ (sportsWeekRecord.js) reads it.
  */
 function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
-  var out = {}, lens = {}, weekly = {}, streak = {}, lastGame = {};
+  var out = {}, lens = {}, weekly = {}, streak = {}, lastGame = {}, gamePhase = {};
   for (var i = 0; i < entries.length; i++) {
     var team = normalizeOaklandFeedTeam_(entries[i].teamsUsed);
     if (team !== "A's" && team !== 'Oaks') continue;
@@ -351,8 +354,15 @@ function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
     // engine.372 (agy review F1): the event library's run terms read the week's LAST game row, WeekRecord typed or
     // not — a trailing game row with a blank WeekRecord (live C110 A's, C116 Oaks) is still the last game played.
     // Its own field: streak / streakRun above (the headline, hotCold, game night) are unchanged.
-    if (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0) {
+    // engine.394 (agy F1): a question row typed game-result is the builder's word to one citizen, not a game played
+    var citizenOnlyRow = (typeof isCitizenOnlyFeedEntry_ === 'function') && isCitizenOnlyFeedEntry_(entries[i]);
+    if (!citizenOnlyRow && (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0)) {
       lastGame[team] = parseSportsStreak_(entries[i].streak);
+    }
+    // engine.387: the phase of the games the feed marked — an unmarked game row neither plays nor sets it
+    if (entries[i].weekGames > 0 && String(entries[i].seasonType || '').trim()) {
+      var gp = canonicalSportsPhase_(entries[i].seasonType);
+      if (!gamePhase.hasOwnProperty(team) || SPORTS_PHASE_DEPTH_[gp] > SPORTS_PHASE_DEPTH_[gamePhase[team]]) gamePhase[team] = gp;
     }
   }
   for (var t in lens) {
@@ -360,6 +370,8 @@ function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
     out[t] = buildSportsWeek_(t, weekly[t] || null, lens[t], history[t] || {}, currentCycle);
     if (streak[t]) out[t].streak = streak[t];
     out[t].lastGameRun = lastGame.hasOwnProperty(t) ? lastGame[t] : null;
+    out[t].gamePhase = gamePhase.hasOwnProperty(t) ? gamePhase[t] : '';
+    out[t].gameDepth = gamePhase.hasOwnProperty(t) ? SPORTS_PHASE_DEPTH_[gamePhase[t]] : 0;
   }
   return out;
 }

@@ -262,6 +262,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build) — Builder on the reworded K–8 line, verbatim: "So real world struggle shit as usual". Done: live `schoolMissedK8Chance` 0.05 → 0 (row 365, read back; nobody had been rolled — first roll was C121); the private bill line's borrow tail cut (branch e396-billline). Missed K–8 stays built and off; not re-proposed.
+
 - 2026-12-11 (research-build) — Builder handed the school design to rb ("build it however you want"). Body trued to the system as it will stand: no city payment, private pays and reads the hood, the 10 at private college; K–8 money cause reworded to the row's own terms ("the year the household took on debt").
 
 - 2026-12-11 (research-build S843) — The city's school payment retired (branch e396-nopay, benching); the private bill line built to his picks (branch e396-billline); grok brief for the words written, grok not signed in.

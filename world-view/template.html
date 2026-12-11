@@ -34,6 +34,7 @@ body { background: var(--night); color: var(--ink); font-family: var(--display);
 .hud button { pointer-events: auto; }
 #top { z-index: 3; top: 0; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start;
   background: linear-gradient(to bottom, rgba(11,13,26,.72), rgba(11,13,26,0)); }
+body.day #top { background: linear-gradient(to bottom, rgba(16,34,70,.6), rgba(16,34,70,0)); } /* by day the band behind the words is the sky's own deep blue, not the dusk's dark */
 #where { min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 18px rgba(0,0,0,.8); position: relative; }
 #where::before { content: ""; position: absolute; inset: -60px -90px -50px -60px; z-index: -1; background: radial-gradient(ellipse at 30% 40%, rgba(11,13,26,.82), rgba(11,13,26,.5) 45%, rgba(11,13,26,0) 72%); }
 #hood { margin: 0; font-weight: 800; font-size: clamp(30px, 7vw, 68px); line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
@@ -683,7 +684,8 @@ var skyMat = new THREE.ShaderMaterial({
 // undersides, loose strokes), wrapped on the dome with the glow down the street. A real painting can replace
 // the canvas later: same dome, same mapping (the far end of the street is at 3/4 across, the horizon halfway down).
 var SKIES = {};
-function paintSky(warm, cool, wx) {
+function paintSky(warm, cool, wx, part) {
+  if (part === 0 || part === 1) return paintDaySky(warm, cool, wx, part);
   var key = warm + '|' + cool + '|' + wx; if (SKIES[key]) return SKIES[key];
   var W = 1024, H = 512, r = rng(hash('sky' + key)), dull = wx === 'clear' ? 1 : 0.4, sunX = 0.75 * W, hz = H * 0.5;
   function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + a + ')'; }
@@ -728,14 +730,74 @@ function paintSky(warm, cool, wx) {
   tex.wrapS = THREE.RepeatWrapping;
   return (SKIES[key] = tex);
 }
+// The morning and afternoon skies (work list I7 cut 2), painted the same way on the same dome: the wash, the sun's
+// glow, clouds with a lit top and a shaded underside, loose strokes. Morning: the sun is low behind the flight (1/4
+// across), so the street ahead is lit from the front and the far horizon keeps a band of the street's own warm colour.
+// Afternoon: the sun is high and a little ahead, the sky its deepest blue. Weather greys both, as it dulls the dusk.
+function paintDaySky(warm, cool, wx, part) {
+  var key = warm + '|' + cool + '|' + wx + '|' + part; if (SKIES[key]) return SKIES[key];
+  var W = 1024, H = 512, r = rng(hash('sky' + key)), clear = wx === 'clear', dull = clear ? 1 : 0.22, hz = H * 0.5, am = part === 0;
+  var blue = 204 + (cool * 360 - 220) * 0.28, lift = wx === 'rain' ? -0.2 : wx === 'overcast' ? -0.08 : wx === 'fog' ? 0.04 : 0;
+  var sunX = (am ? 0.25 : 0.68) * W, sunY = am ? hz - 26 : H * 0.13;
+  function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(Math.max(0, Math.min(1, s)) * 100) + '%,' + Math.round(Math.max(0, Math.min(1, l)) * 100) + '%,' + a + ')'; }
+  var tex = canvasTex(W, H, function (g) {
+    var gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, hsl(blue + 8, (am ? 0.5 : 0.62) * dull, (am ? 0.4 : 0.42) + lift, 1)); gr.addColorStop(0.28, hsl(blue, (am ? 0.5 : 0.58) * dull, (am ? 0.55 : 0.54) + lift, 1));
+    gr.addColorStop(0.43, hsl(blue - 6, (am ? 0.3 : 0.42) * dull, (am ? 0.76 : 0.7) + lift, 1)); if (am) gr.addColorStop(0.475, hsl(warm + 26, 0.5 * dull, 0.84 + lift, 1));
+    gr.addColorStop(0.5, hsl(am ? warm + 14 : blue - 10, (am ? 0.7 : 0.3) * dull, (am ? 0.8 : 0.8) + lift, 1));
+    gr.addColorStop(0.56, hsl(blue, 0.22 * dull, 0.62 + lift, 1)); gr.addColorStop(1, hsl(blue, 0.2 * dull, 0.46 + lift, 1));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // the sun's glow: low and wide behind the flight in the morning, a white haze high up in the afternoon
+    (am ? [[420, 0.3], [240, 0.4], [120, 0.55], [50, 0.8]] : [[300, 0.16], [150, 0.24], [60, 0.5], [22, 0.95]]).forEach(function (q, i) {
+      [0, -W, W].forEach(function (dx) {
+        var cx = sunX + dx, rg = g.createRadialGradient(cx, sunY, 0, cx, sunY, q[0]);
+        rg.addColorStop(0, hsl(am ? warm + 14 + i * 5 : 48, (am ? 0.95 : 0.5) * dull, am ? 0.74 + i * 0.06 : 0.9 + i * 0.03, q[1] * (clear ? 1 : 0.3))); rg.addColorStop(1, hsl(am ? warm + 14 : 48, 0.8, 0.85, 0));
+        g.save(); g.translate(cx, sunY); g.scale(1, am ? 0.4 : 1); g.translate(-cx, -sunY); g.fillStyle = rg; g.fillRect(cx - q[0], sunY - q[0], q[0] * 2, q[0] * 2); g.restore();
+      });
+    });
+    function mark(x, y, rx, ry, rot, fill) { [0, -W, W].forEach(function (dx) { if (x + dx + rx < 0 || x + dx - rx > W) return; g.beginPath(); g.ellipse(x + dx, y, rx, ry, rot, 0, 6.2832); g.fillStyle = fill; g.fill(); }); }
+    var i, j, x, y, n, w, ht;
+    if (clear) {
+      // clouds, each a heap of soft marks: the shaded underside first, the lit top over it
+      n = am ? 16 : 24;
+      for (i = 0; i < n; i++) {
+        x = r() * W; y = hz - 18 - Math.pow(r(), am ? 1.5 : 0.9) * H * (am ? 0.22 : 0.36); w = (am ? 50 : 34) + r() * (am ? 120 : 90); ht = am ? 5 + r() * 8 : 9 + r() * 16;
+        var far = 0.45 + 0.55 * (hz - y) / (H * 0.36); // smaller toward the horizon
+        w *= far; ht *= far;
+        for (j = 0; j < 7; j++) mark(x + (r() - 0.5) * w * 1.3, y + ht * 0.45 + r() * 2, w * (0.35 + r() * 0.4), ht * (0.4 + r() * 0.3), 0, hsl(blue + 14, am ? 0.2 : 0.26, am ? 0.68 : 0.7, 0.2));
+        for (j = 0; j < 12; j++) mark(x + (r() - 0.5) * w * 1.1, y - r() * ht * 0.7, w * (0.2 + r() * 0.3), ht * (0.45 + r() * 0.5), 0, hsl(am ? warm + 16 : 46, am ? 0.85 : 0.3, am ? 0.9 : 0.97, 0.2 + r() * 0.16));
+      }
+    } else {
+      // a lid of cloud: heavy for rain and overcast, thin and high in fog
+      n = wx === 'fog' ? 110 : 460;
+      for (i = 0; i < n; i++) {
+        x = r() * W; y = hz - 4 - Math.pow(r(), 0.75) * H * 0.48;
+        mark(x, y, 40 + r() * 170, 5 + r() * 24, (r() - 0.5) * 0.1, hsl(blue + (r() - 0.5) * 24, 0.1, (wx === 'rain' ? 0.32 : wx === 'fog' ? 0.74 : 0.5) + r() * 0.2, 0.1 + r() * 0.2));
+      }
+    }
+    // loose strokes over everything, so it reads as paint and not a gradient
+    g.lineCap = 'round';
+    for (i = 0; i < 700; i++) {
+      x = r() * W; y = Math.pow(r(), 0.8) * H * 0.6; var len = 14 + r() * 60, bend = (r() - 0.5) * 8;
+      g.strokeStyle = r() < 0.55 ? hsl(blue + (r() - 0.5) * 30, 0.5 * dull, 0.5 + r() * 0.2 + lift, 0.04 + r() * 0.05) : hsl(am ? warm + 10 : 50, 0.5 * dull, 0.9 + lift, 0.03 + r() * 0.05);
+      g.lineWidth = 1.5 + r() * 5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + len / 2, y + bend, x + len, y + (r() - 0.5) * 4); g.stroke();
+    }
+    if (wx === 'fog') { g.fillStyle = hsl(blue, 0.08, 0.78, 0.5); g.fillRect(0, 0, W, H); }
+  });
+  tex.wrapS = THREE.RepeatWrapping;
+  return (SKIES[key] = tex);
+}
 var skyPaint = new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
 var sky = new THREE.Mesh(new THREE.SphereGeometry(600, 48, 24), skyPaint); scene.add(sky);
+// the sky coming in, faded up over the one going out when the part of the day turns
+var skyNext = new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, transparent: true, opacity: 0 });
+var sky2 = new THREE.Mesh(new THREE.SphereGeometry(590, 48, 24), skyNext); sky2.visible = false; sky.add(sky2);
 (function () {
   var r = rng(7), n = 700, pos = new Float32Array(n * 3);
   for (var i = 0; i < n; i++) { var u = r() * Math.PI * 2, v = Math.acos(r() * 0.95), R = 560; pos[i * 3] = Math.sin(v) * Math.cos(u) * R; pos[i * 3 + 1] = Math.cos(v) * R + 20; pos[i * 3 + 2] = Math.sin(v) * Math.sin(u) * R; }
   var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   var stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xfff3da, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.8, fog: false, depthWrite: false }));
-  stars.visible = WX === 'clear'; sky.add(stars);
+  stars.visible = WX === 'clear'; sky.add(stars); sky.userData.stars = stars;
 })();
 var hemi = new THREE.HemisphereLight(0x8899ff, 0x4d4238, WX === 'clear' ? 1.3 : 1.1); scene.add(hemi);
 var sun = new THREE.DirectionalLight(0xffb27a, WX === 'clear' ? 0.95 : 0.3); scene.add(sun); scene.add(sun.target);
@@ -743,6 +805,77 @@ sun.castShadow = quality > 1; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bia
 var sc = sun.shadow.camera; sc.left = -60; sc.right = 60; sc.top = 60; sc.bottom = -60; sc.near = 1; sc.far = 320; sc.updateProjectionMatrix();
 var SUN_DIR = new THREE.Vector3(-0.12, 0.4, -1).normalize();
 scene.fog = new THREE.FogExp2(0x000000, 0.0115);
+// ---------- the light of the day (work list I7 cut 2) ----------
+// A street's light is three inputs: its own hue (hoods.js `sky`), the week's weather, and the part of the day. Evening
+// is the one dusk the page has always had, number for number. Morning and afternoon are behind a switch until the
+// builder picks the look: `LIGHT=1 node build.js`, or the look-test `WV_DEBUG.light`. Off, every part is the dusk.
+// What a part sets: the painted sky, the sky's colours the water reflects, the haze, the sky light and the sun (colour,
+// strength, side), the bloom, how brightly lit windows show (`win`, every material with a lit-window map) and how
+// brightly lamps, headlights, neon and beacons show (`glow`, every additive material). Rooms keep the dusk.
+var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? composer.passes[1] : null;
+var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
+function lightFor(part) {
+  var warm = LT.warm, cool = LT.cool, clear = WX === 'clear', dull = clear ? 1 : 0.35, C = function (h, s, l) { return new THREE.Color().setHSL(((h % 1) + 1) % 1, s, l); };
+  var dens = LT.fog * 0.8 * (WX === 'fog' ? 2.4 : WX === 'rain' ? 1.5 : WX === 'overcast' ? 1.2 : 1);
+  if (part === 2 || !LIGHT_ON) return { part: 2,
+    top: C(cool, 0.55 * dull, clear ? 0.09 : 0.11), low: C(warm / 360, 0.5 * dull, 0.2), glw: C(warm / 360, (warm > 180 ? 0.6 : 0.95) * dull, (warm > 180 ? 0.42 : 0.56) * (clear ? 1 : 0.5)),
+    fog: C(warm / 360, 0.38 * dull, WX === 'fog' ? 0.22 : 0.17), dens: dens,
+    hemi: C(cool, 0.26, 0.68), ground: new THREE.Color(0x4d4238), hemiI: clear ? 1.3 : 1.1, sun: C(warm / 360, 0.9, 0.7), sunI: clear ? 0.95 : 0.3,
+    dir: new THREE.Vector3(-0.12, 0.4, -1).normalize(), bloom: clear ? 0.5 : 0.75, win: 1, glow: 1, stars: 0.8, day: 0, wlow: C(warm / 360, 0.5 * dull, 0.2), wdeep: C(0.56, 0.4, 0.05) };
+  var am = part === 0, blue = (204 + (cool * 360 - 220) * 0.28) / 360, grey = clear ? 1 : 0.25, dim = WX === 'rain' ? 0.72 : WX === 'overcast' ? 0.84 : WX === 'fog' ? 0.9 : 1;
+  return { part: part,
+    top: C(blue, 0.55 * grey, (am ? 0.42 : 0.46) * dim), low: am ? C(warm / 360, 0.5 * grey, 0.72 * dim) : C(blue, 0.3 * grey, 0.74 * dim), glw: am ? C(warm / 360, 0.6 * grey, 0.2) : C(0.13, 0.2 * grey, 0.12),
+    fog: am ? C((warm + 12) / 360, 0.3 * grey, 0.7 * dim) : C(blue, 0.24 * grey, 0.74 * dim), dens: dens * (clear ? (am ? 0.62 : 0.42) : 0.9),
+    hemi: am ? C(blue, 0.3, 0.8) : C(blue, 0.22, 0.86), ground: am ? new THREE.Color(0x6f6257) : new THREE.Color(0x7d766c), hemiI: (am ? 1.22 : 1.3) * dim,
+    sun: am ? C((warm + 16) / 360, 0.85, 0.8) : C(0.12, 0.35, 0.92), sunI: clear ? (am ? 0.9 : 0.95) : 0.22,
+    dir: (am ? new THREE.Vector3(0.42, 0.36, 1) : new THREE.Vector3(-0.38, 1, -0.3)).normalize(), bloom: clear ? (am ? 0.22 : 0.12) : 0.2,
+    win: (am ? 0.3 : 0.1) + (clear ? 0 : 0.25), glow: (am ? 0.3 : 0.12) + (clear ? 0 : 0.3), stars: 0, day: am ? 0.8 : 1,
+    wlow: C(blue, 0.34 * grey, (am ? 0.6 : 0.64) * dim), wdeep: C(blue - 0.01, 0.5 * grey, (am ? 0.17 : 0.21) * dim) };
+}
+// every material on the street whose brightness is its own: lit-window maps and additive glows (its first colour kept)
+function lightMats() {
+  LT.mats = []; LT.seen = 0; if (!world) return;
+  world.root.traverse(function (o) {
+    var m = o.material; if (!m || m.isShaderMaterial || Array.isArray(m)) return;
+    if (m.userData.dayC != null) { if (!m.userData.lc) { m.userData.lc = m.color.clone(); m.userData.dc = new THREE.Color(m.userData.dayC); } LT.mats.push(m); } // (a surface with a daylight colour of its own: the road)
+    else if (m.emissiveMap) LT.mats.push(m);
+    else if (m.userData.lit) { if (!m.userData.lc) m.userData.lc = m.color.clone(); LT.mats.push(m); } // (a window painted lit, with no map of its own for the light)
+    else if (m.blending === THREE.AdditiveBlending && m.color) { if (!m.userData.lc) m.userData.lc = m.color.clone(); LT.mats.push(m); }
+  });
+}
+function lightApply(o) {
+  LT.cur = o;
+  skyMat.uniforms.top.value.copy(o.top); skyMat.uniforms.low.value.copy(o.low); skyMat.uniforms.glow.value.copy(o.glw);
+  var ws = world && world.lake; // the water: its depth is the street's own at dusk, the sky's blue by day; a slow device draws it flat, one colour
+  if (ws && ws.deep0) { var wd = ws.deep0.clone().lerp(o.wdeep, o.day), wm = ws.mat; if (wm) { wm.uniforms.top.value.copy(o.top); wm.uniforms.low.value.copy(o.wlow); wm.uniforms.glow.value.copy(o.glw); wm.uniforms.deep.value.copy(wd); } else if (ws.sea && ws.sea.material && ws.sea.material.color) ws.sea.material.color.copy(wd).lerp(o.wlow, 0.35); }
+  scene.fog.color.copy(o.fog); scene.fog.density = o.dens;
+  hemi.color.copy(o.hemi); hemi.groundColor.copy(o.ground); hemi.intensity = o.hemiI; sun.color.copy(o.sun); sun.intensity = o.sunI; SUN_DIR.copy(o.dir).normalize();
+  if (bloomPass) bloomPass.strength = o.bloom;
+  var st = sky.userData.stars; if (st) { st.material.opacity = o.stars; st.visible = WX === 'clear' && o.stars > 0.01; }
+  for (var i = 0; i < LT.mats.length; i++) { var m = LT.mats[i]; if (m.userData.dc) m.color.copy(m.userData.lc).lerp(m.userData.dc, o.day); else if (m.emissiveMap) m.emissiveIntensity = o.win; else m.color.copy(m.userData.lc).multiplyScalar(m.userData.lit ? 0.38 + 0.62 * o.win : o.glow); }
+}
+function lightMix(a, b, k) {
+  var o = { part: b.part }; ['top', 'low', 'glw', 'fog', 'hemi', 'ground', 'sun', 'wlow', 'wdeep'].forEach(function (f) { o[f] = a[f].clone().lerp(b[f], k); });
+  ['dens', 'hemiI', 'sunI', 'bloom', 'win', 'glow', 'stars', 'day'].forEach(function (f) { o[f] = a[f] + (b[f] - a[f]) * k; });
+  o.dir = a.dir.clone().lerp(b.dir, k); return o;
+}
+// the part of the day turns: at once on a fresh street or a room, else eased over a few seconds
+function setLight(part, snap) {
+  if (!LIGHT_ON) part = 2;
+  if (!snap && LT.cur && LT.to && LT.to.part === part) return; // already there, or on the way
+  var to = lightFor(part); lightMats(); LT.part = part;
+  document.body.classList.toggle('day', LIGHT_ON && part < 2);
+  if (snap || !LT.cur) { LT.k = 1; LT.to = to; sky2.visible = false; skyPaint.map = paintSky(LT.warm, LT.cool, WX, to.part); skyPaint.needsUpdate = true; lightApply(to); return; }
+  if (LT.k < 1) { skyPaint.map = skyNext.map; skyPaint.needsUpdate = true; } // a turn cut short: what was coming in is what goes out
+  LT.from = LT.cur; LT.to = to; LT.k = 0; skyNext.map = paintSky(LT.warm, LT.cool, WX, to.part); skyNext.opacity = 0; skyNext.needsUpdate = true; sky2.visible = true;
+}
+function lightStep(dt) {
+  if (LT.k >= 1) { if (LIGHT_ON && (LT.seen += dt) > 3 && LT.cur) { lightMats(); lightApply(LT.cur); } return; } // (what was added to the street since)
+  LT.k = Math.min(1, LT.k + dt / 3.5); var e = LT.k * LT.k * (3 - 2 * LT.k);
+  lightApply(lightMix(LT.from, LT.to, e)); skyNext.opacity = e;
+  if (LT.k >= 1) { skyPaint.map = skyNext.map; skyPaint.needsUpdate = true; sky2.visible = false; lightApply(LT.to); }
+}
+function streetLight(warm, cool, fog) { LT.warm = warm; LT.cool = cool; LT.fog = fog || 0.0115; LT.fresh = true; LT.cur = null; setLight(2, true); }
 var rain = null;
 if (WX === 'rain') {
   var RN = 700, rp = new Float32Array(RN * 6), rr0 = rng(3);
@@ -785,13 +918,7 @@ function build(idx, onBlk) {
   var has = function (k) { return ST.set.indexOf(k) >= 0; };
 
   var warm = ST.sky != null ? ST.sky : 22, cool = ((hash(H.name) % 50) + 220) / 360, dull = WX === 'clear' ? 1 : 0.35;
-  skyMat.uniforms.top.value.setHSL(cool, 0.55 * dull, WX === 'clear' ? 0.09 : 0.11);
-  skyMat.uniforms.low.value.setHSL(warm / 360, 0.5 * dull, 0.2);
-  skyMat.uniforms.glow.value.setHSL(warm / 360, (warm > 180 ? 0.6 : 0.95) * dull, (warm > 180 ? 0.42 : 0.56) * (WX === 'clear' ? 1 : 0.5));
-  skyPaint.map = paintSky(warm, cool, WX); skyPaint.needsUpdate = true;
-  scene.fog.color.setHSL(warm / 360, 0.38 * dull, WX === 'fog' ? 0.22 : 0.17);
-  scene.fog.density = (ST.fog || 0.0115) * 0.8 * (WX === 'fog' ? 2.4 : WX === 'rain' ? 1.5 : WX === 'overcast' ? 1.2 : 1);
-  hemi.color.setHSL(cool, 0.26, 0.68); sun.color.setHSL(warm / 360, 0.9, 0.7);
+  streetLight(warm, cool, ST.fog); // the sky, haze, sun and sky light: the dusk here, the part of the day once the street knows it (setDay)
 
   var water = LAY.water, slope = LAY.slope, L = LAY.L, sides = water ? [-water] : [-1, 1], n = H.people.length;
   function yAt(z) { return slope * (10 - z); }
@@ -833,6 +960,7 @@ function build(idx, onBlk) {
   var ground = new THREE.Group(); ground.position.set(0, 0, 10); ground.rotation.x = Math.atan(slope); root.add(ground);
   var gl = L + 90, gz0 = -gl / 2 + 30, wet = WX === 'rain';
   var road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD * 2, gl), wet ? new THREE.MeshPhongMaterial({ color: 0x1b1c26, shininess: 90, specular: 0x8a8fa8 }) : new THREE.MeshLambertMaterial({ color: 0x1a1a22 }));
+  road.material.userData.dayC = wet ? 0x2b2d36 : 0x3a3b43; // asphalt by day (the light of the day); the dusk keeps the colour above
   road.rotation.x = -Math.PI / 2; road.position.set(0, 0, gz0); road.receiveShadow = true; ground.add(road);
   [-1, 1].forEach(function (s) {
     var w = new THREE.Mesh(new THREE.BoxGeometry(WALK - ROAD, 0.16, gl), flat([265, 0.1, 0.27])); w.position.set(s * (ROAD + WALK) / 2, 0.08, gz0); w.receiveShadow = true; ground.add(w);
@@ -1056,7 +1184,7 @@ function build(idx, onBlk) {
       var nT = Math.max(3, Math.round(q.w / 6.5)), tw = q.w / nT, rise = 2.4, ry = by + q.h + 0.1;
       for (var k = 0; k < nT; k++) { var zt = q.z + q.w / 2 - k * tw - 0.15; ups.push([bx, ry + rise / 2, zt, q.d - 1, rise, 0.12, 0]); sls.push([bx, ry + rise / 2, zt - tw / 2, q.d - 1, 0.12, Math.sqrt(tw * tw + rise * rise) - 0.1, -Math.atan2(rise, tw - 0.1)]); }
     });
-    [[ups, new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(46 / 360, 0.6, 0.76) })], [sls, new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(220 / 360, 0.05, 0.16) })]].forEach(function (pr) {
+    [[ups, (function (m) { m.userData.lit = true; return m; })(new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(46 / 360, 0.6, 0.76) }))], [sls, new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(220 / 360, 0.05, 0.16) })]].forEach(function (pr) {
       var im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), pr[1], pr[0].length), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
       pr[0].forEach(function (q, n) { M.compose(P3.set(q[0], q[1], q[2]), Q.setFromEuler(E.set(q[6], 0, 0)), S3.set(q[3], q[4], q[5])); im.setMatrixAt(n, M); });
       root.add(im);
@@ -1317,7 +1445,7 @@ function build(idx, onBlk) {
 
   scene.add(root);
   var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
-  return { setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { lake: kit._water, setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1564,9 +1692,9 @@ function go(idx, startAt, who, toBlk) {
 // A pass down a street is its morning, its afternoon and its evening, a third of the way each; the three words under
 // the street's facts say which, and a tap on one holds the street there (a tap on the held one lets the day run).
 // Who is out in a part, and where they walk, is life-people.js (k.setPart) reading each person's own timed lines.
-// The light does not change: the street is still its one dusk.
+// The light follows the part (setLight) when the light switch is on; off, the street is still its one dusk.
 var dayHold = DBG && DBG.part != null ? DBG.part : null; // (look-test: WV_DEBUG.part holds the street at a part from the start)
-function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); paintDay(); }
+function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); setLight(w, LT.fresh); LT.fresh = false; paintDay(); }
 function paintDay() {
   var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';
   DAY_WORD.forEach(function (word, w) {
@@ -1683,6 +1811,7 @@ function step(dt) {
   if (DBG && DBG.follow) { var fo = DBG.follow, fw = typeof fo.who === 'number' ? W.people[fo.who] : W.people.filter(function (o) { return o.d.n === fo.who; })[0]; if (fw) { var fy = W.yAt(fw.z); camera.position.set(fw.x + fo.off[0], fy + fo.off[1], fw.z + fo.off[2]); camera.lookAt(fw.x, fy + (fo.aim != null ? fo.aim : 1.0), fw.z); } }
   sky.position.copy(camera.position);
   sun.target.position.set(camera.position.x, W.yAt(camera.position.z - 25), camera.position.z - 25);
+  lightStep(dt);
   sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 150);
   if (rain) { rain.position.set(camera.position.x, camera.position.y - 6 - ((t * 26) % 0.7), camera.position.z); var ra = rain.geometry.attributes.position.array; for (i = 0; i < ra.length; i += 6) { ra[i + 1] -= 26 * dt; ra[i + 4] -= 26 * dt; if (ra[i + 4] < 0) { ra[i + 1] += 22; ra[i + 4] += 22; } } rain.geometry.attributes.position.needsUpdate = true; rain.position.y = camera.position.y - 8; }
   $('bar').firstElementChild.style.width = (Math.max(0, Math.min(1, (10 - W.z) / (10 - W.gz))) * 100).toFixed(1) + '%';
@@ -1991,7 +2120,7 @@ function leaveInside() {
   if (!inside) return;
   scene.remove(inside.root); dispose(inside.root); inside.tags.forEach(function (t) { t.el.remove(); });
   inside = null; document.body.classList.remove('inside'); document.body.classList.remove('inlist');
-  camera.clearViewOffset(); resize(); if (world) world.root.visible = true;
+  camera.clearViewOffset(); resize(); if (world) { world.root.visible = true; if (LIGHT_ON) setLight(world.part < 0 ? 2 : world.part, true); }
 }
 // A club's entry; its ground's entry points at it (build.js CLUB_GROUND) and carries whose room it is.
 function clubOf(id) { var c = (DATA.club || {})[id]; if (c && c.same) { var h = DATA.club[c.same]; if (!h) return null; var o = {}; for (var k in h) o[k] = h[k]; o.of = c.of; return o; } return c; }
@@ -2371,6 +2500,7 @@ function enterPlace(b, part) {
     return t;
   });
   if (world) world.root.visible = false;
+  if (LIGHT_ON) setLight(2, true); // a room is lit as it was drawn: at dusk
   inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });

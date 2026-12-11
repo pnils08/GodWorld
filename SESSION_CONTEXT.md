@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** engine.396 → plan §Open questions (builder 12-11 morning): public school is hood tax, no city payment; rebuild so quality follows home values; check agy's review; show one picture, no lists. pipeline.114 → read Fri 12-11's 18:15 write. pipeline.131 → Cut 7, 8. engine.394 → Task 5, 4, 2. G-EC63 wants a row. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.381 → build Tasks 1, 3, 6, 7 on e381; bench. infrastructure.19 → README §Next up: C120 page check + smoke before the publish. engine.397 → bench after Sun 12-13 behind e390 / e393. pipeline.110 → read Mon 12-14. Hold civic.53 (his "Idk"), engine.116.
+**NEXT[engine-sheet]:** engine.381 → bench e381 once rb's e396 runs free the sandbox; PROD; agy diff re-review. infrastructure.19 → README §Next up: C120 page check + smoke. engine.397 → bench after Sun 12-13 behind e390 / e393. pipeline.110 → read Mon 12-14. Hold civic.53 (his "Idk"), engine.116.

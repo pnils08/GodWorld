@@ -24,6 +24,8 @@ pointers:
 
 **Standing doctrine (engine.299 §14, Task 7, 2026-10-18):** the intra-city move is income fit against the hood; no displacement, gentrification or priced-out premise on the path. New words stay inside it.
 
+**Builder's words (2026-12-11, last of the day's):** "Nothing about this sim is a hardship ghetto city , idk how often I have to say this , displacement , gentrification, etc , nothing in this sim suggests anything like that , this is a game". Scope widened on it (Task 8): every engine and newsroom-feed source of the premise, not only the move.
+
 **Goal:** every move's logged line says from, to and a true why in plain words, and the citizen still holds it weeks later.
 
 **Rows:** engine.381 · **Owner:** engine-sheet
@@ -60,6 +62,7 @@ pointers:
 | 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
 | 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | not started — hook words to him; call 1 parked, so the planning hooks keep counting what the code counts
 | 7 | The hood's pressure stops being a reason any one resident plans to leave: drop the `Math.floor(pressure / 2)` term from DisplacementRisk (`migrationTrackingEngine.js:247`); the risk is the household's own rent, schooling and age. A growing hood's pressure is not a crisis channel (`generateCrisisBuckets.js:321-325`). Who plans and who moves changes: bench count before / after | es | not started
+| 8 | The sweep: every engine, slice, packet and agent-file source of a displacement / gentrification / priced-out / squeeze / exodus premise (inventory 2026-12-11: ~30 code files, led by `migrationTrackingEngine.js` 32 sites, `updateCrimeMetrics.js`, `buildDecisionQueue.js`, `applyMigrationDrift.js`, `generateCitizensEvents.js`, `buildInitiativePackets.js`, `buildCivicVoicePackets.js`, `buildNeighborhoodTexture.js`; agent files civic-office-opp-faction, civic-office-ind-swing, business-desk, dj-hartley — owned by this row for this change). Each site read: a premise in output is cut or trued to what the row says; a comment or a prohibition stays. Plus a per-Cycle check that flags the words in the engine's hooks, seeds and slices | es | not started — inventory
 | 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
@@ -101,6 +104,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder: nothing in this sim is a hardship city; no displacement, gentrification. Task 8 (the sweep + a per-Cycle check) added; the row widens to the premise everywhere.
 
 - 2026-12-11 (engine-sheet) — Builder: GodWorld is not real-world Oakland; no forced struggle or displacement when nothing like that is happening. Traced the Fruitvale "planning to leave" stories to the pressure term. Call 1 built as Task 7.
 

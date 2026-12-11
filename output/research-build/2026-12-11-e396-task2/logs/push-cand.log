@@ -1,0 +1,18 @@
+MODE cand COMMIT 7690dfb4c FILES [phase01-config/engine94SheetContract.js phase02-world-state/applyInitiativeImplementationEffects.js phase03-population/updateNeighborhoodDemographics.js phase05-citizens/educationCareerEngine.js phase05-citizens/generationalWealthEngine.js ]
+STAGE_DIR /tmp/claude-0/-root-GodWorld/1cf27083-4b24-44db-aec2-5036861f67a7/scratchpad/e396t2-cand-1796977327/stage
+PROD pull = stage 117 (168 files)
+PROD = main in the five files
+staged differs from stage117 in exactly 5 files: [phase01-config/engine94SheetContract.js phase02-world-state/applyInitiativeImplementationEffects.js phase03-population/updateNeighborhoodDemographics.js phase05-citizens/educationCareerEngine.js phase05-citizens/generationalWealthEngine.js ]
+cand marker ok (collectPrivateSchool_)
+manifest written: /root/GodWorld/output/research-build/2026-12-11-e396-task2/bench-pushed-cand.sha256 (168 files)
+PUSH TARGET scriptId (staged .clasp.json): "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2" — SANDBOX, prod id absent
+deployments before:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @338 - bench = PROD stage 117 (engine.396 Task 2 arm a), 2026-12-11
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task2/bench-pushed-cand.sha256
+DEPLOY TARGET scriptId: "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2"
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @339
+deployments after:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @339 - bench = stage 117 + engine.396 Task 2a + 2b school money (5 files at 7690dfb4c), arms b and c
+PUSHED_AT 1796977370 Fri Dec 11 02:22:50 CST 2026

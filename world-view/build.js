@@ -11,13 +11,38 @@ const rd = f => fs.readFileSync(BEATS + f + '.jsonl', 'utf8').trim().split('\n')
 const meta = JSON.parse(fs.readFileSync(BEATS + 'meta.json', 'utf8'));
 const CYCLE = String(meta.cycle);
 
-function kindOf(tag) {
-  const t = tag.split('|')[0];
-  if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired)/.test(t)) return ['m', 0];
+// Which line leads a card (builder 2026-12-10: "Big life events first" — a wedding, move, birth, injury, hospital
+// stay or arrest leads; an ordinary day only when the week had none; then, asked which others lead: "Divorce,
+// Death, Becoming an owner"; two in one week: "Family first" — birth and death, wedding and divorce, hospital,
+// arrest, injury, a move, then work). The lowest rank leads; a tie keeps the log's order. Read off the tag the
+// engine wrote: an arrest is the chaos car's own outcome (chaosOutcome:arrested), a chaos injury is a Health line
+// from the ambulance car (utilities/chaosCarsConfig.js: its Health outcome is minor_injury; Critical and
+// Hospitalized are its emergency and its accident). A layoff does not lead (not picked).
+// A ledger bookkeeping line (the same prefixes scripts/cron-saturday-run.js LIVED_BOOKKEEPING holds) is on the
+// person's page and never leads their card.
+const BOOKKEEPING = /^(Updated to Tier|Added to Simulation_Ledger|Emerged into Tier|Intake at Tier|Promoted to Tier)/i;
+function kindOf(tag, text) {
+  const g = String(tag || ''), t = g.split('|')[0];
+  if (BOOKKEEPING.test(String(text || ''))) return ['p', 9];
+  if (t === 'Birth') return ['t', -9];
+  if (t === 'Death') return ['h', -9];
+  if (t === 'Wedding') return ['t', -8];
+  if (t === 'Divorce') return ['h', -8];
+  if (t === 'Hospitalized' || t === 'Critical') return ['h', -7];
+  if (/\|chaosOutcome:arrested(\||$)/.test(g)) return ['h', -6];
+  if (t === 'Sports-Injured' || (t === 'Health' && /\|chaos_cars\|/.test(g))) return ['h', -5];
+  if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', -4];
+  // a retiree's everyday line (PostCareer-<dial>-Up|Down-<size>, the retirement pools) is an ordinary day, not the
+  // turning point; the retirement itself and the post-career events (PostCareer-Travel …) are
+  if (/^PostCareer-[A-Za-z]+-(Up|Down)-[A-Z]$/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
+  if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired|Business-Owner)/.test(t)) return ['m', 0];
   if (/^QoL/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
-  if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', 1];
   if (/^(Household|Relationship|Alliance)/.test(t)) return ['t', 2];
   if (/^(Strain|Friction|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];
+  // the legend's colors for the tags the engine writes most: a tie made or kept and a family line are "family and
+  // ties"; a tie gone quiet or a falling-out is "a hard week". Color only: they lead no sooner than before.
+  if (t === 'Bond' || t === 'ConnectionMaintained' || /-Family-Up-[A-Z]$/.test(t)) return ['t', 6];
+  if (t === 'ConnectionWithdrawn' || t === 'TrustGuarded') return ['h', 6];
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
   if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];
@@ -26,7 +51,9 @@ function kindOf(tag) {
 }
 
 if (!(Number(CYCLE) > 0)) { throw new Error('world-view: output/beats/meta.json has no valid cycle'); }
-const isEvent = r => String(r.Cycle) === CYCLE && r.EventText && !/^CareerState/.test(r.EventTag || '');
+// A `Question` line is words put to one citizen, private to them (engine.338: applyGameNightMoments.js writes the
+// question as the line) — it is not something they did, and is on no card, page, room or count here.
+const isEvent = r => String(r.Cycle) === CYCLE && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || '');
 const lifeAll = rd('LifeHistory_Log').filter(isEvent);
 const life = lifeAll.filter(r => r.Neighborhood);
 const biz = rd('Business_Ledger');
@@ -45,11 +72,24 @@ function momentOf(r) {
   return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
 function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
+const ledgerEarly = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
 const byHood = {};
+// One body (work list T1; builder 2026-11-28: "they appear only where there walking body is at"): someone whose
+// lines this week name more than one street — a mover, on the street they left and the one they came to — stands
+// on one: the ledger's home when a line of theirs is there (after a move, the new street), else the street most
+// of their lines name. Every line of theirs is on that one card; a street's line count stays the rows' own.
+const hoodsOf = new Map();
+life.forEach(r => { if (!hoodsOf.has(r.POPID)) hoodsOf.set(r.POPID, new Map()); const m = hoodsOf.get(r.POPID); m.set(r.Neighborhood, (m.get(r.Neighborhood) || 0) + 1); });
+const streetOf = new Map();
+hoodsOf.forEach((m, id) => {
+  if (m.size < 2) return;
+  const L = ledgerEarly.get(id), home = L ? String(L.Neighborhood || '').trim() : '';
+  streetOf.set(id, m.has(home) ? home : Array.from(m).sort((a, b) => b[1] - a[1])[0][0]);
+});
 life.forEach(r => {
-  const h = (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} });
-  h.lines++;
-  const [k, pr] = kindOf(r.EventTag);
+  (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} }).lines++;
+  const st = streetOf.get(r.POPID) || r.Neighborhood, h = (byHood[st] = byHood[st] || { lines: 0, people: {} });
+  const [k, pr] = kindOf(r.EventTag, r.EventText);
   const p = (h.people[r.POPID] = h.people[r.POPID] || { id: r.POPID, n: r.Name || '', c: 0, pr: 99 });
   if (!p.n && r.Name) p.n = r.Name;
   p.c++;
@@ -58,7 +98,7 @@ life.forEach(r => {
 });
 
 // ---------- who each person is: sex, age band, role (ledger), and the last thing they said (reflections) ----------
-const ledger = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
+const ledger = ledgerEarly;
 // Same year and same bands the engine uses: simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js)
 // and deriveLifeState_ (phase05-citizens/citizenContextBuilder.js). If either changes there, change it here.
 const SIM_YEAR = 2040 + (Math.ceil(Number(CYCLE) / 52) - 1);
@@ -90,6 +130,59 @@ biz.forEach(x => { (String(x.Key_Personnel || '').match(/POP-\d+/g) || []).forEa
 function history(text) {
   return String(text || '').split('\n').map(l => /^(Y(\d+)C(\d+))\s+—\s+\[([^\]]+)\]\s+(.+)$/.exec(l.trim())).filter(m => m && (Number(m[2]) - 1) * 52 + Number(m[3]) < Number(CYCLE)).slice(-6).reverse().map(m => [m[1], m[5]]);
 }
+// A hospital stay still open this cycle (work list N5; builder 2026-11-29: "a quiet presence"): the person's page
+// says it beside their lines, from the Hospital_Ledger row's own cause and admit cycle. Open is the health desk's
+// rule (scripts/buildHealthSlice.js stayOpen, engine.364): admitted by this cycle, no discharge or one past it —
+// never StatusNow, which three closed pre-engine.364 rows still carry as 'active'. Nothing is drawn on the street.
+const openStay = new Map();
+{ let hosp = []; try { hosp = rd('Hospital_Ledger'); } catch (e) { console.warn('world-view: no Hospital_Ledger in the dump; no open stays on a person\'s page'); }
+  const num = v => (String(v == null ? '' : v).trim() === '' || !isFinite(Number(v)) ? null : Number(v));
+  hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; if (!openStay.has(r.POPID)) openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); } // the first open row, as the check reads it
+// Bets (builder 2026-12-10: "Person page and the game notice"): a Casino_Ledger slip placed or settled this cycle, or still open, is
+// a line on the bettor's page, in the engine's own words for what it was on (casinoLedgerEngine.js casinoBetWords_)
+// and the row's own stake, payout and status. A payout includes the stake (engine.262), so what was won is
+// payout less stake. Open sports slips are counted per club for the game notice (data.bets).
+const nameOfEarly = id => { const L = ledgerEarly.get(id); return L ? (L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim()) : ''; };
+const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
+{ let slips = [], words = null;
+  try { slips = rd('Casino_Ledger'); } catch (e) { console.warn('world-view: no Casino_Ledger in the dump; no bets shown'); }
+  try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { console.warn('world-view: the engine\'s bet words not read (' + e.message + '); no bets shown'); }
+  if (typeof words === 'function') slips.forEach(r => {
+    const id = String(r.POPID || '').trim(), cp = String(r.CyclePlaced || '').trim(), cs = String(r.CycleSettled || '').trim(), st = String(r.Status || '').trim(), stake = Number(r.Stake), pay = Number(r.Payout);
+    if (!/^POP-\d+$/.test(id) || (st !== 'open' && cp !== CYCLE && cs !== CYCLE) || !(stake > 0)) return; // an open slip stays on the page until it settles, whatever week it was placed
+    const on = words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, nameOfEarly), $ = n => '$' + Math.round(n).toLocaleString('en-US');
+    const x = st === 'open' ? 'Has ' + $(stake) + ' on ' + on + ', placed week ' + cp + '.'
+      : st === 'settled-win' && pay > stake ? 'Won ' + $(pay - stake) + ' on ' + on + ', week ' + cs + '.'
+      : st === 'settled-loss' ? 'Lost ' + $(stake) + ' on ' + on + ', week ' + cs + '.'
+      : /^void/.test(st) ? 'Their ' + $(stake) + ' on ' + on + ' came back, week ' + cs + '.' : '';
+    if (!x) { console.warn('world-view: a slip with status "' + st + '" is not shown (' + r.WagerId + ')'); return; }
+    if (!betsOf.has(id)) betsOf.set(id, []); betsOf.get(id).push(x);
+    if (st === 'open' && String(r.MarketId || '').indexOf('sports:') === 0) openOn[String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as'].add(id);
+  }); }
+// Last night at a place (builder 2026-12-10: "Last night at a place"): a night line (source:prevEvening) whose tag
+// names a business (biz:<id>) is on that business's panel, the person and the line as written, and on the person as
+// `ln` (the business id). Paid to the city (builder 2026-12-10: "City money this week"): a City_Treasury row of this
+// cycle whose Note names a citizen is on that citizen's page, amount and note as the row has them.
+const nightAt = new Map(), nightOf = new Map(), paidOf = new Map();
+lifeAll.forEach(r => {
+  const tags = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== CYCLE || tags.indexOf('source:prevEvening') < 0 || !r.POPID) return;
+  const bid = (tags.find(t => t.indexOf('biz:') === 0) || '').slice(4).trim(); if (!bid) return;
+  if (!nightAt.has(bid)) nightAt.set(bid, []); nightAt.get(bid).push({ id: r.POPID, n: r.Name || nameOfEarly(r.POPID), x: String(r.EventText || '').trim() });
+  if (!nightOf.has(r.POPID)) nightOf.set(r.POPID, bid);
+});
+let treasuryRows = []; try { treasuryRows = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no City_Treasury in the dump; no city money shown'); }
+const noPop = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+treasuryRows.forEach(r => { const m = /POP-\d+/.exec(String(r.Note || '')); if (!m || !(Number(r.Amount) > 0)) return; if (!paidOf.has(m[0])) paidOf.set(m[0], []); paidOf.get(m[0]).push('Paid the city $' + Math.round(Number(r.Amount)).toLocaleString('en-US') + ': ' + noPop(r.Note) + ', week ' + CYCLE + '.'); });
+// In the paper (work list I12, builder 2026-11-29 "all sounds cool to me"): a printed piece (archive/ARTICLE_INDEX.jsonl
+// published: true) of this cycle or the one before that names a citizen is on their page — week, headline and byline
+// as the index has them, nothing of the piece itself. An id the index attached to another name is not this person. A piece that passed the gate and was not printed is not "in the paper".
+const paperOf = new Map();
+try {
+  fs.readFileSync(path.join(__dirname, '..', 'archive', 'ARTICLE_INDEX.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
+    .filter(a => a.published === true && (a.cycle === +CYCLE || a.cycle === +CYCLE - 1) && String(a.title || '').trim())
+    .sort((a, b) => b.cycle - a.cycle)
+    .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; if (nameOfEarly(id) !== String(c.name || '').trim()) { console.warn('world-view: the article index gives ' + id + ' the name "' + c.name + '", the ledger "' + nameOfEarly(id) + '"; not listed in the paper'); return; } seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
+} catch (e) { console.warn('world-view: the article index was not read (' + e.message + '); no "in the paper" lines'); }
 function who(id) {
   const L = ledger.get(id), o = {};
   if (L) {
@@ -111,6 +204,11 @@ function who(id) {
     const rn = runs.get(id); if (rn) o.runs = rn.map(x => ({ id: x.BIZ_ID, n: x.Name, hood: x.Neighborhood }));
     const hist = history(L.LifeHistory); if (hist.length) o.hist = hist;
   }
+  const st = openStay.get(id); if (st) o.care = st;
+  if (betsOf.has(id)) o.bets = betsOf.get(id);
+  if (paidOf.has(id)) o.paid = paidOf.get(id);
+  if (paperOf.has(id)) o.paper = paperOf.get(id);
+  if (nightOf.has(id)) o.ln = nightOf.get(id);
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -118,7 +216,7 @@ function who(id) {
 
 const notShownEarly = [];
 const loose = new Map();
-lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
+lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag, r.EventText); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
 const placed = new Set();
 // a person whose rows carry no Name takes the ledger's; with no name anywhere they cannot be shown
 Object.keys(byHood).forEach(name => { const h = byHood[name]; Object.keys(h.people).forEach(id => { const p = h.people[id]; if (!p.n) p.n = nameOf(id); if (!p.n) { delete h.people[id]; notShownEarly.push(id); } }); });
@@ -214,16 +312,49 @@ bizById.forEach((b, id) => {
   const home = [...bizById.keys()].find(k => club[k] && !club[k].same && cw[0].test(String(bizById.get(k).Name || '')));
   if (home) club[id] = { same: home, of: String(bizById.get(home).Name || '') };
 });
+// City hall's seats (builder 2026-12-10: "Elected, then staff"): the active Civic_Office_Ledger rows, on the business
+// whose Sector is the municipal government. Elected citywide seats first (the mayor leading), the council by
+// district, then every other seat. Title, holder and id are the row's own; nothing else of the row is shown.
+let offices = null;
+{ let rows = []; try { rows = rd('Civic_Office_Ledger'); } catch (e) { console.warn('world-view: no Civic_Office_Ledger in the dump; city hall lists no seats'); }
+  const act = rows.filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+  const seat = r => { const o = { t: String(r.Title).trim(), n: String(r.Holder).trim() }; if (/^POP-\d+$/.test(String(r.PopId || '').trim())) o.id = String(r.PopId).trim(); return o; };
+  const isCouncil = r => /^D\d+$/i.test(String(r.District || '').trim()), elected = r => String(r.Type || '').trim().toLowerCase() === 'elected';
+  const o = { elected: act.filter(r => elected(r) && !isCouncil(r)).sort((a, b) => (/^mayor$/i.test(String(b.Title).trim()) ? 1 : 0) - (/^mayor$/i.test(String(a.Title).trim()) ? 1 : 0)).map(seat),
+    council: act.filter(r => elected(r) && isCouncil(r)).sort((a, b) => Number(String(a.District).replace(/\D/g, '')) - Number(String(b.District).replace(/\D/g, ''))).map(r => Object.assign(seat(r), { t: 'District ' + String(r.District).replace(/\D/g, '') })),
+    appointed: act.filter(r => !elected(r)).map(seat) };
+  // Council work (builder 2026-12-10: "Council work at city hall"): an Initiative_Tracker row whose LastWorkCycle is
+  // this cycle, under each seat its LastWorkSeat names. `civic-office-council-d<N>` is the District N seat and
+  // `civic-office-mayor` the mayor (scripts/civicSeat.js); the holder is the offices row's. A project office
+  // (`proj-…`) is no seat on the offices record and is not listed. The initiative's name is the row's own.
+  let inits = []; try { inits = rd('Initiative_Tracker'); } catch (e) { /* said where the notices read it */ }
+  const worked = [];
+  inits.filter(r => String(r.LastWorkCycle || '').trim() === CYCLE && String(r.Name || '').trim()).forEach(r => String(r.LastWorkSeat || '').split(',').map(x => x.trim()).forEach(sid => {
+    const d = /^civic-office-council-d(\d+)$/.exec(sid), row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && elected(a)) : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title).trim())) : null;
+    if (row) worked.push(Object.assign(seat(row), d ? { t: 'District ' + d[1] } : {}, { init: String(r.Name).trim() }));
+  }));
+  worked.sort((a, b) => (a.t === 'Mayor' ? 0 : Number(a.t.replace(/\D/g, '')) || 99) - (b.t === 'Mayor' ? 0 : Number(b.t.replace(/\D/g, '')) || 99));
+  if (worked.length) o.worked = worked;
+  // City money (builder 2026-12-10): the City_Treasury rows of this cycle in the tab's order — amount, counterparty
+  // and note as written; an INIT-<n> counterparty carries the initiative's name, a citizen in a note their name.
+  let money = []; try { money = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { /* said above */ }
+  if (money.length) o.money = { rows: money.map(r => { const m = { amt: Number(r.Amount) || 0, cp: String(r.Counterparty || '').trim(), note: String(r.Note || '').replace(/,?\s*POP-\d+/g, '').trim() };
+      const pid = /POP-\d+/.exec(String(r.Note || '')); if (pid) { m.id = pid[0]; const L = ledgerEarly.get(pid[0]); if (L) m.n = L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim(); }
+      const ini = inits.find(x => String(x.InitiativeID || '').trim() === m.cp); if (ini && String(ini.Name || '').trim()) m.init = String(ini.Name).trim(); return m; }),
+    bal: Number(money[money.length - 1].BalanceAfter) || 0 };
+  if (o.elected.length || o.council.length || o.appointed.length) offices = o; }
 function bizDetail(b) {
   const o = {}, num = v => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
   if (num(b.Avg_Salary) != null) o.pay = num(b.Avg_Salary);
   if (num(b.Annual_Revenue) != null) o.rev = num(b.Annual_Revenue);
   if (num(b.Growth_Rate) != null) o.gr = num(b.Growth_Rate);
   const kp = String(b.Key_Personnel || ''); const keyP = []; kp.replace(/(POP-\d+)\s+([^,;]+)/g, (m, id, label) => { keyP.push({ id, n: label.trim() }); return m; });
+  if (/Municipal Government/i.test(String(b.Sector || '')) && offices) o.offices = offices;
   if (keyP.length) o.keyP = keyP; else { const key = kp.replace(/POP-\d+\s*/g, '').trim(); if (key) o.key = key; }
   const st = (staffOf.get(b.BIZ_ID) || []).filter(x => x.n).sort((x, y) => (x.n < y.n ? -1 : 1));
   if (st.length) o.staff = st.map(x => Object.assign({ id: x.id, n: x.n, role: x.role, st: x.st === 'Active' ? '' : x.st }, looks(x.id)));
   const inn = insideOf.get(b.BIZ_ID); if (inn) o.inn = inn;
+  if (nightAt.has(b.BIZ_ID)) o.night = nightAt.get(b.BIZ_ID);
   return o;
 }
 
@@ -398,7 +529,7 @@ const BLOCK_MIN = 60; // a residential block is at least this long, however few 
 // phase02-world-state/getSimHoliday.js). The sheet says where and how much: the row's Scenes tags (`FirstFriday:4`,
 // `Halloween:3`; authored canon). The tiers are the engine's own (applyCityDynamics.js applyHolidayModifiers_): a First
 // Friday weight of 3 or more is the arts walk's epicentre, 1 or 2 spillover, none the citywide lift (said in the top
-// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it. The name on the banner is the
+// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it; elsewhere it is said, not drawn. The name on the banner is the
 // street's own world event when the week's ledger has one ("KONO First Friday Gallery Hop"), else the calendar's label.
 // NIGHT=<FirstFriday|Halloween|...> draws every street as if the calendar said so (a look-test; the top line says so).
 const nightTest = process.env.NIGHT || '';
@@ -412,8 +543,10 @@ if (nightTest) console.warn('world-view: NIGHT — every street is drawn as on '
     const rowHol = String(row.Holiday || '').trim(), ff = /^true$/i.test(String(row.FirstFriday)) || nightTest === 'FirstFriday';
     const hol = nightTest && nightTest !== 'FirstFriday' ? nightTest : rowHol && rowHol !== 'none' ? rowHol : '';
     let night = null;
-    if (hol && scenes[hol] > 0) night = { n: hol, label: labelOf(hol), w: scenes[hol] };
-    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = { n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 };
+    // a holiday the street's Scenes do not carry is still the calendar's week: said in the top line, nothing drawn (weight 0, as a First Friday off the walk is)
+    if (hol) night = { n: hol, label: labelOf(hol), w: scenes[hol] || 0 };
+    // a First Friday that outweighs (or ties) the holiday is the night; a holiday it displaced that the Scenes do not dress is still said (also)
+    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = Object.assign({ n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 }, night && !night.w ? { also: night.label } : {});
     if (night) { if (nightTest) night.test = 1; h.night = night; }
   });
 }
@@ -678,7 +811,10 @@ const faithOrg = new Map(); try { rd('Faith_Organizations').forEach(o => faithOr
 const TEAM_BIZ = { "A's": 'BIZ-00005', Oaks: 'BIZ-00074' };
 let faithRows = [], sportRows = [];
 try { faithRows = rd('Faith_Ledger').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no Faith_Ledger in the dump; no faith events shown'); }
-try { sportRows = rd('Oakland_Sports_Feed').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no Oakland_Sports_Feed in the dump; no sports rows shown'); }
+// A citizen-only row (EventTrigger `question`, engine.338 / engine.394) is one citizen's private matter: the engine keeps
+// it from the city (utilities/setupSportsFeedValidation.js isCitizenOnlyFeedEntry_), and so it is no notice here.
+const citizenOnlyRow = require('../utilities/setupSportsFeedValidation.js').isCitizenOnlyFeedEntry_;
+try { sportRows = rd('Oakland_Sports_Feed').filter(r => String(r.Cycle) === CYCLE && !citizenOnlyRow({ eventTrigger: r.EventTrigger })); } catch (e) { console.warn('world-view: no Oakland_Sports_Feed in the dump; no sports rows shown'); }
 const noteTo = (nt, hood) => { const h = hoods.find(x => x.name === hood); if (!h || !nt.n || !nt.x) { notesElsewhere.push(Object.assign({ hood: hood || '' }, nt)); return null; } h.notes.push(nt); return h; };
 faithRows.forEach(r => {
   const nt = { k: 'f', n: ws(r.Organization), x: ws(r.EventDescription), type: ws(r.EventType) };
@@ -787,8 +923,11 @@ try {
   const nights = U.loadNights().filter(n => n.cycle <= +CYCLE), n = nights[nights.length - 1];
   if (n) { const L = ledger.get(n.pop), nm = nameOf(n.pop) || n.holder; undocked = { id: n.pop, n: nm, role: L && L.RoleType ? String(L.RoleType).trim() : '', cycle: n.cycle, day: U.dayName(n), fact: U.nightFact(n, nm), nights: U.nightsFor(nights, n.pop).length }; }
 } catch (e) { console.warn('world-view: UNDOCKED record not read (' + e.message + '); no ship in the sky'); }
+const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(h => { const n = h.people.filter(p => all.has(p.id)).length; if (n) byHood[h.name] = n; }); return { all: all.size, hoods: byHood }; };
 const data = {
   cycle: +CYCLE,
+  light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
+  bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
   hoods,
   style: {},
@@ -825,7 +964,19 @@ const committed = (process.env.COMMITTED || '').split(',').filter(Boolean);
 const readLife = f => (committed.includes(f) ? require('child_process').execSync('git show HEAD:world-view/' + f, { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 }) : fs.readFileSync(path.join(__dirname, f), 'utf8'));
 const lifeSrc = process.env.NOLIFE ? '' : LIFE_FILES.filter(f => !process.env.LIFE || process.env.LIFE.split(',').includes(f)).map(f => '// ---- ' + f + ' ----\n' + readLife(f)).join('\n');
 if (!tpl.includes('/*__LIFE__*/')) { console.error('template has no life marker'); process.exit(1); }
-const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
+// Page weight (work list M1): a line of someone's week is on the page several times over (their card, their day, their
+// whole week, the room it happened in). Every string of 13+ characters that occurs more than once is written once, in
+// a table, and stands in the data as \u0001 + its place in base 36; the page puts them back before reading anything
+// (template.html, under `var DATA`). `module.exports.data` is the data as built, unpacked.
+const packData = d => {
+  const seen = new Map(), walk = o => { if (typeof o === 'string') { if (o.length > 12) seen.set(o, (seen.get(o) || 0) + 1); } else if (o && typeof o === 'object') for (const k in o) walk(o[k]); };
+  walk(d);
+  const T = [], at = new Map(); seen.forEach((c, s) => { if (c > 1) { at.set(s, T.length); T.push(s); } });
+  const rep = o => typeof o === 'string' ? (at.has(o) ? '\u0001' + at.get(o).toString(36) : o) : Array.isArray(o) ? o.map(rep) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rep(v)])) : o;
+  return { T, D: rep(d) };
+};
+const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
+const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

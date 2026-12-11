@@ -504,6 +504,7 @@
     if (WX === 'overcast' || WX === 'rain') {
       var cmat = new T.MeshBasicMaterial({ map: cloudTex(), color: new T.Color().setHSL((k.warm || 22) / 360, 0.32, WX === 'rain' ? 0.26 : 0.36), transparent: true, opacity: 0.75, depthWrite: false, fog: false });
       cmat.userData.own = true;
+      cmat.userData.dayC = WX === 'rain' ? 0x6f747d : 0x979ba3; // by day the cloud is grey, not the dusk's warm dark (the page's light of the day)
       var cn = 14, ci = new T.InstancedMesh(new T.PlaneGeometry(1, 1), cmat, cn), cg = new T.Group();
       for (var c = 0; c < cn; c++) { var a = c / cn * 6.2832 + rt() * 0.3, R = 300 + rt() * 120, x = Math.sin(a) * R, z = Math.cos(a) * R; IQ.setFromAxisAngle(IP.set(0, 1, 0), Math.atan2(-x, -z)); IM.compose(IP.set(x, 45 + rt() * 110, z), IQ, IS.set(170 + rt() * 120, 40 + rt() * 40, 1)); ci.setMatrixAt(c, IM); }
       cg.add(ci); ci.frustumCulled = false; k.root.add(cg); heavy.push(cg); clouds = cg;
@@ -511,6 +512,7 @@
     if (WX === 'fog') {
       var fmat = new T.MeshBasicMaterial({ map: cloudTex(), color: new T.Color().setHSL((k.warm || 22) / 360, 0.16, 0.5), transparent: true, opacity: 0.42, depthWrite: false, fog: true });
       fmat.userData.own = true;
+      fmat.userData.dayC = 0xc4c8ce;
       var bn = 8, bi = add(new T.InstancedMesh(new T.PlaneGeometry(1, 1), fmat, bn), null, true);
       banks = { o: bi, list: [], ready: false };
       for (var b = 0; b < bn; b++) banks.list.push({ x: (rt() - 0.5) * 24, y: 1.6 + rt() * 2.2, z: 0, v: (rt() - 0.5) * 1.2, w: 24 + rt() * 18, h: 5 + rt() * 4 });

@@ -1,0 +1,4 @@
+1. stamp, C120, no SchoolPath column — main moved 1 cells, candidate 1; rows that differ: 0
+2. 18th-birthday draw, C157, 20 seeds — settled per run 5; ledgers identical 20/20; rng draw counts identical 20/20
+3. graduation credential, 45570 cases (every ledger row x school score 0-10 x field) — differing: 0
+4. (candidate, SchoolPath header present, every cell blank) rows that differ from no-column: 0

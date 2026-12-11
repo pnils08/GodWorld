@@ -1,7 +1,7 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S835 | Day 251 | Canon C119 | PROD @251 (stage 116; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
+**PIN:** S842 | Day 252 | Canon C119 | PROD @255 (stage 120; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
-**NEXT[research-build]:** pipeline.131 → Cut 6 evening read Thu 12-10 18:15; pass → Cut 9 lands before C120; then 7, 8. engine.394 → merge e394-task3 (agy SHIP) after the 18:15 write; then 4, 5, 2 (after Cut 7). pipeline.114 next (gate finds a real page quote first). engine.396 → redesign Task 2 on the 12-10 rulings. Hold: IA worker.
+**NEXT[research-build]:** engine.396 → plan §Open questions (builder 12-11 morning): public school is hood tax, no city payment; rebuild so quality follows home values; check agy's review; show one picture, no lists. pipeline.114 → read Fri 12-11's 18:15 write. pipeline.131 → Cut 7, 8. engine.394 → Task 5, 4, 2. G-EC63 wants a row. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.397 → builder's word on the ally-lift strength, then bench e397 after Sun 12-13 behind e390 / e393; wake dry run owed under his unlock. pipeline.110 → read D5's Mon 12-14 wake. engine.388 / 389 → bench after C121; show the hold release first. Hold engine.116.
+**NEXT[engine-sheet]:** civic.53 → plan Task 3: what M19 / M20 as built do to INIT-006 and INIT-003; results to him first. infrastructure.19 → README §Next up: C120 page check + smoke before the publish; §Asks. engine.397 → bench after Sun 12-13 behind e390 / e393; wake dry run under his unlock. pipeline.110 → read Mon 12-14. Hold engine.116.

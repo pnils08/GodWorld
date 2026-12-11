@@ -111,9 +111,16 @@ function scanLattice(prose) {
 function scanPatterns(prose, list, check, blob) {
   const hits = [];
   for (const p of list) {
-    if (!p.re.test(prose)) continue;
+    const m = p.re.exec(prose);
+    if (p.re.global) p.re.lastIndex = 0;
+    if (!m) continue;
     if (p.groundedBy && blob && p.groundedBy.test(blob)) continue;
-    hits.push({ check, issue: p.id });
+    // pipeline.114: the sentence the pattern hit rides the finding (additive) — a piece sent back to its writer
+    // names the words, not only the rule's id.
+    const from = Math.max(prose.lastIndexOf('\n', m.index), prose.lastIndexOf('. ', m.index) + 1) + 1;
+    const stop = prose.slice(m.index).search(/[.!?](\s|$)|\n/);
+    const match = prose.slice(from, stop < 0 ? m.index + 200 : m.index + stop + 1).trim().slice(0, 300);
+    hits.push({ check, issue: p.id, match });
   }
   return hits;
 }

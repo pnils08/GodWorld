@@ -68,6 +68,7 @@ assert('updateNeighborhoodDemographics_ loaded', typeof updateNeighborhoodDemogr
 assert('buildHoodEmploymentWeights_ exists', typeof sandbox.buildHoodEmploymentWeights_ === 'function');
 
 const CONFIG = {
+  schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, // engine.396 Task 2a: read at the top of the Phase-3 hood step
   illnessCalmStep: 0.0004, illnessStepUp: 0.0002, illnessStepDown: 0.0002, illnessCap: 0.15,
   illnessSupportThreshold: 0.08, illnessSupportCycles: 3, illnessFallbackRate: 0.05,
   illnessBaseline: 0.035, illnessAttractorPull: 0.12, illnessEventStrain: 0.015, illnessHoodWeightMin: 0.5, illnessHoodWeightMax: 2.0,

@@ -1,0 +1,59 @@
+== arm d (cand) reset Fri Dec 11 03:46:59 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 2 positive
+  Lila Mezran byline-landed sandbox-generic_c119_lila-mezran-1
+  Rachel Torres byline-landed sandbox-generic_c119_rachel-torres-2
+  Angela Reyes byline-landed sandbox-generic_c119_angela-reyes-3
+  Mason Ortega byline-landed sandbox-generic_c119_mason-ortega-4
+  Sharon Okafor byline-landed sandbox-generic_c119_sharon-okafor-5
+  Maria Keen byline-landed sandbox-generic_c119_maria-keen-6
+  Celeste Tran byline-landed sandbox-generic_c119_celeste-tran-7
+  Nia Rook byline-landed sandbox-generic_c119_nia-rook-8
+  Jax Caldera byline-landed sandbox-generic_c119_jax-caldera-9
+  Angela Reyes byline-published sandbox-generic_c119_angela-reyes-10
+  Rachel Torres byline-published sandbox-generic_c119_rachel-torres-11
+  Ines Sorensen byline-published sandbox-generic_c119_ines-sorensen-12
+  Tamsin Pruitt byline-published sandbox-generic_c119_tamsin-pruitt-13
+  Anthony Raines byline-published sandbox-generic_c119_anthony-raines-14
+  Elliot Marbury byline-published sandbox-generic_c119_elliot-marbury-15
+  Hal Richmond byline-published sandbox-generic_c119_hal-richmond-16
+  P Slayer byline-published sandbox-generic_c119_p-slayer-17
+  Nia Rook byline-published sandbox-generic_c119_nia-rook-18
+Oakland_Sports_Feed C120: 1 rows
+  A's off-season season-state none rec - streak - names: -
+  Oaks: sandbox has a C120 row, skipped
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 18 to Citizen_Media_Usage; marked rows on the tab now 18
+appended 1 to Oakland_Sports_Feed; marked rows on the tab now 1
+READ BACK planted the chance only, no tab
+SNAP d-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire d C120 start Fri Dec 11 03:47:57 CST 2026 (1958s since the version cut)
+fire d C120 rc=2 end Fri Dec 11 03:50:12 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 123,
+ "http": 200,
+  "ok": false,
+  "bench": 119,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "HALT",
+ "why": "bench advanced 0 (want exactly 1)"
+SNAP d-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 119 LifeHistory_Log 34166 Engine_Errors 10 Engine_Run_Log 4
+School_Roll made by the engine: header undefined, -1 readings, marked 0, all SeenCycle 120: true
+== arm d done Fri Dec 11 03:51:08 CST 2026
+arm d neither PASS nor resumed — read it
+final sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"unverified"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+CLEAN: School_Roll deleted from the sandbox
+RUN DONE Fri Dec 11 03:51:53 CST 2026

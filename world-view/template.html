@@ -34,12 +34,14 @@ body { background: var(--night); color: var(--ink); font-family: var(--display);
 .hud button { pointer-events: auto; }
 #top { z-index: 3; top: 0; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start;
   background: linear-gradient(to bottom, rgba(11,13,26,.72), rgba(11,13,26,0)); }
+body.day #top { background: linear-gradient(to bottom, rgba(16,34,70,.6), rgba(16,34,70,0)); } /* by day the band behind the words is the sky's own deep blue, not the dusk's dark */
 #where { min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 18px rgba(0,0,0,.8); position: relative; }
 #where::before { content: ""; position: absolute; inset: -60px -90px -50px -60px; z-index: -1; background: radial-gradient(ellipse at 30% 40%, rgba(11,13,26,.82), rgba(11,13,26,.5) 45%, rgba(11,13,26,0) 72%); }
 #hood { margin: 0; font-weight: 800; font-size: clamp(30px, 7vw, 68px); line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
 #canon { margin: 8px 0 0; font: italic 400 clamp(16px, 2.4vw, 21px)/1.25 var(--story); max-width: 34ch; text-wrap: balance; }
 #facts { margin: 6px 0 0; font-size: 13px; color: var(--dim); max-width: 46ch; line-height: 1.4; }
 #facts b { color: var(--ink); font-weight: 500; }
+#facts button.day[aria-pressed="true"] { color: var(--gold); text-decoration: none; font-weight: 600; }
 #keys { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 #keys:not(.open) .x { display: none; }
 #bMore { padding-inline: 13px; letter-spacing: .08em; }
@@ -171,6 +173,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 }
 #person pre.page { font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre; overflow-x: auto; margin: 6px 0; }
 #person .said { font: italic 400 15px/1.3 var(--story); margin: 2px 0 4px; }
+body.dead #keys, body.dead #hint, body.dead #tip, body.dead #legend, body.dead #bar { display: none; }
 #note { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 34ch; text-align: center; font: italic 400 18px/1.4 var(--story); }
 @media (max-width: 720px) { #top { flex-wrap: nowrap; flex-direction: column; } }
 @media (max-width: 560px) { #keys button { padding: 8px 11px; font-size: 12px; } .tag .line { font-size: 14px; } #facts { font-size: 12px; } #legend { display: none; } }
@@ -238,7 +241,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 </div>
 <div id="places" hidden><svg id="cityMap" role="img" aria-label="The neighborhoods, drawn by which border which"></svg><p id="mapNote"></p><ul id="placeList"></ul></div>
 <div id="people" hidden><div class="in">
-  <label for="q">Find someone by name, job or neighborhood</label>
+  <label for="q">Find someone by name, job, neighborhood, or anything in their week</label>
   <input id="q" type="search" autocomplete="off" spellcheck="false">
   <p id="pcount"></p>
   <ul id="peopleList"></ul>
@@ -262,8 +265,12 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 (function () {
 'use strict';
 var DATA = /*__DATA__*/null;
+// the data comes with its repeated strings in a table (build.js packData, work list M1): put each back where it stands
+if (DATA && DATA.T && DATA.D) DATA = (function (T, o) { function back(v) { if (typeof v === 'string') return v.charCodeAt(0) === 1 ? T[parseInt(v.slice(1), 36)] : v; if (v && typeof v === 'object') for (var k in v) v[k] = back(v[k]); return v; } return back(o); })(DATA.T, DATA.D);
 var $ = function (id) { return document.getElementById(id); };
-if (!window.THREE || !DATA) { $('note').hidden = false; return; }
+if (!window.THREE || !DATA) { // no picture: say which it is (work list M3), and take away the keys that would do nothing
+  if (!window.THREE) $('note').textContent = 'The 3D drawing library did not load: the connection is offline or is blocking it. Reload the page to try again.';
+  $('note').hidden = false; document.body.classList.add('dead'); return; }
 
 var KIND = { m: '#ffc94d', v: '#6fd3ff', t: '#ff9ecb', h: '#ff6b5e', s: '#7be08a', p: '#f3e6cf' };
 var ROAD = 6.4, WALK = 10.2, SPEED = 3.2, LANE = 2.4, FLY = 5.2; // FLY: how high the flight rides, clear of the roofs of the vans below it
@@ -307,7 +314,7 @@ function withLine(p) {
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
 if (DBG) { window.__news = function () { return SND.el; }; window.__snd = function () { return SOUND; }; }
-if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
+if (DBG) window.__wv = { biz: function (bi) { startBiz(bi); }, spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, tick: function (dt) { if (!world || busy) return false; step(dt); return true; }, /* the clock alone, nothing drawn: a long stretch of street life in a headless run */ step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -322,7 +329,7 @@ var WX = /rain/.test(WXT) ? 'rain' : /fog/.test(WXT) ? 'fog' : /overcast/.test(W
 // ---------- renderer ----------
 var renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { $('note').hidden = false; return; }
+catch (e) { $('note').hidden = false; document.body.classList.add('dead'); return; } // (3D graphics turned off: the note's own words)
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 $('stage').appendChild(renderer.domElement);
 var scene = new THREE.Scene();
@@ -682,7 +689,8 @@ var skyMat = new THREE.ShaderMaterial({
 // undersides, loose strokes), wrapped on the dome with the glow down the street. A real painting can replace
 // the canvas later: same dome, same mapping (the far end of the street is at 3/4 across, the horizon halfway down).
 var SKIES = {};
-function paintSky(warm, cool, wx) {
+function paintSky(warm, cool, wx, part) {
+  if (part === 0 || part === 1) return paintDaySky(warm, cool, wx, part);
   var key = warm + '|' + cool + '|' + wx; if (SKIES[key]) return SKIES[key];
   var W = 1024, H = 512, r = rng(hash('sky' + key)), dull = wx === 'clear' ? 1 : 0.4, sunX = 0.75 * W, hz = H * 0.5;
   function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + a + ')'; }
@@ -727,14 +735,74 @@ function paintSky(warm, cool, wx) {
   tex.wrapS = THREE.RepeatWrapping;
   return (SKIES[key] = tex);
 }
+// The morning and afternoon skies (work list I7 cut 2), painted the same way on the same dome: the wash, the sun's
+// glow, clouds with a lit top and a shaded underside, loose strokes. Morning: the sun is low behind the flight (1/4
+// across), so the street ahead is lit from the front and the far horizon keeps a band of the street's own warm colour.
+// Afternoon: the sun is high and a little ahead, the sky its deepest blue. Weather greys both, as it dulls the dusk.
+function paintDaySky(warm, cool, wx, part) {
+  var key = warm + '|' + cool + '|' + wx + '|' + part; if (SKIES[key]) return SKIES[key];
+  var W = 1024, H = 512, r = rng(hash('sky' + key)), clear = wx === 'clear', dull = clear ? 1 : 0.22, hz = H * 0.5, am = part === 0;
+  var blue = 204 + (cool * 360 - 220) * 0.28, lift = wx === 'rain' ? -0.2 : wx === 'overcast' ? -0.08 : wx === 'fog' ? 0.04 : 0;
+  var sunX = (am ? 0.25 : 0.68) * W, sunY = am ? hz - 26 : H * 0.13;
+  function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(Math.max(0, Math.min(1, s)) * 100) + '%,' + Math.round(Math.max(0, Math.min(1, l)) * 100) + '%,' + a + ')'; }
+  var tex = canvasTex(W, H, function (g) {
+    var gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, hsl(blue + 8, (am ? 0.5 : 0.62) * dull, (am ? 0.4 : 0.42) + lift, 1)); gr.addColorStop(0.28, hsl(blue, (am ? 0.5 : 0.58) * dull, (am ? 0.55 : 0.54) + lift, 1));
+    gr.addColorStop(0.43, hsl(blue - 6, (am ? 0.3 : 0.42) * dull, (am ? 0.76 : 0.7) + lift, 1)); if (am) gr.addColorStop(0.475, hsl(warm + 26, 0.5 * dull, 0.84 + lift, 1));
+    gr.addColorStop(0.5, hsl(am ? warm + 14 : blue - 10, (am ? 0.7 : 0.3) * dull, (am ? 0.8 : 0.8) + lift, 1));
+    gr.addColorStop(0.56, hsl(blue, 0.22 * dull, 0.62 + lift, 1)); gr.addColorStop(1, hsl(blue, 0.2 * dull, 0.46 + lift, 1));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // the sun's glow: low and wide behind the flight in the morning, a white haze high up in the afternoon
+    (am ? [[420, 0.3], [240, 0.4], [120, 0.55], [50, 0.8]] : [[300, 0.16], [150, 0.24], [60, 0.5], [22, 0.95]]).forEach(function (q, i) {
+      [0, -W, W].forEach(function (dx) {
+        var cx = sunX + dx, rg = g.createRadialGradient(cx, sunY, 0, cx, sunY, q[0]);
+        rg.addColorStop(0, hsl(am ? warm + 14 + i * 5 : 48, (am ? 0.95 : 0.5) * dull, am ? 0.74 + i * 0.06 : 0.9 + i * 0.03, q[1] * (clear ? 1 : 0.3))); rg.addColorStop(1, hsl(am ? warm + 14 : 48, 0.8, 0.85, 0));
+        g.save(); g.translate(cx, sunY); g.scale(1, am ? 0.4 : 1); g.translate(-cx, -sunY); g.fillStyle = rg; g.fillRect(cx - q[0], sunY - q[0], q[0] * 2, q[0] * 2); g.restore();
+      });
+    });
+    function mark(x, y, rx, ry, rot, fill) { [0, -W, W].forEach(function (dx) { if (x + dx + rx < 0 || x + dx - rx > W) return; g.beginPath(); g.ellipse(x + dx, y, rx, ry, rot, 0, 6.2832); g.fillStyle = fill; g.fill(); }); }
+    var i, j, x, y, n, w, ht;
+    if (clear) {
+      // clouds, each a heap of soft marks: the shaded underside first, the lit top over it
+      n = am ? 16 : 24;
+      for (i = 0; i < n; i++) {
+        x = r() * W; y = hz - 18 - Math.pow(r(), am ? 1.5 : 0.9) * H * (am ? 0.22 : 0.36); w = (am ? 50 : 34) + r() * (am ? 120 : 90); ht = am ? 5 + r() * 8 : 9 + r() * 16;
+        var far = 0.45 + 0.55 * (hz - y) / (H * 0.36); // smaller toward the horizon
+        w *= far; ht *= far;
+        for (j = 0; j < 7; j++) mark(x + (r() - 0.5) * w * 1.3, y + ht * 0.45 + r() * 2, w * (0.35 + r() * 0.4), ht * (0.4 + r() * 0.3), 0, hsl(blue + 14, am ? 0.2 : 0.26, am ? 0.68 : 0.7, 0.2));
+        for (j = 0; j < 12; j++) mark(x + (r() - 0.5) * w * 1.1, y - r() * ht * 0.7, w * (0.2 + r() * 0.3), ht * (0.45 + r() * 0.5), 0, hsl(am ? warm + 16 : 46, am ? 0.85 : 0.3, am ? 0.9 : 0.97, 0.2 + r() * 0.16));
+      }
+    } else {
+      // a lid of cloud: heavy for rain and overcast, thin and high in fog
+      n = wx === 'fog' ? 110 : 460;
+      for (i = 0; i < n; i++) {
+        x = r() * W; y = hz - 4 - Math.pow(r(), 0.75) * H * 0.48;
+        mark(x, y, 40 + r() * 170, 5 + r() * 24, (r() - 0.5) * 0.1, hsl(blue + (r() - 0.5) * 24, 0.1, (wx === 'rain' ? 0.32 : wx === 'fog' ? 0.74 : 0.5) + r() * 0.2, 0.1 + r() * 0.2));
+      }
+    }
+    // loose strokes over everything, so it reads as paint and not a gradient
+    g.lineCap = 'round';
+    for (i = 0; i < 700; i++) {
+      x = r() * W; y = Math.pow(r(), 0.8) * H * 0.6; var len = 14 + r() * 60, bend = (r() - 0.5) * 8;
+      g.strokeStyle = r() < 0.55 ? hsl(blue + (r() - 0.5) * 30, 0.5 * dull, 0.5 + r() * 0.2 + lift, 0.04 + r() * 0.05) : hsl(am ? warm + 10 : 50, 0.5 * dull, 0.9 + lift, 0.03 + r() * 0.05);
+      g.lineWidth = 1.5 + r() * 5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + len / 2, y + bend, x + len, y + (r() - 0.5) * 4); g.stroke();
+    }
+    if (wx === 'fog') { g.fillStyle = hsl(blue, 0.08, 0.78, 0.5); g.fillRect(0, 0, W, H); }
+  });
+  tex.wrapS = THREE.RepeatWrapping;
+  return (SKIES[key] = tex);
+}
 var skyPaint = new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
 var sky = new THREE.Mesh(new THREE.SphereGeometry(600, 48, 24), skyPaint); scene.add(sky);
+// the sky coming in, faded up over the one going out when the part of the day turns
+var skyNext = new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, transparent: true, opacity: 0 });
+var sky2 = new THREE.Mesh(new THREE.SphereGeometry(590, 48, 24), skyNext); sky2.visible = false; sky.add(sky2);
 (function () {
   var r = rng(7), n = 700, pos = new Float32Array(n * 3);
   for (var i = 0; i < n; i++) { var u = r() * Math.PI * 2, v = Math.acos(r() * 0.95), R = 560; pos[i * 3] = Math.sin(v) * Math.cos(u) * R; pos[i * 3 + 1] = Math.cos(v) * R + 20; pos[i * 3 + 2] = Math.sin(v) * Math.sin(u) * R; }
   var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   var stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xfff3da, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.8, fog: false, depthWrite: false }));
-  stars.visible = WX === 'clear'; sky.add(stars);
+  stars.visible = WX === 'clear'; sky.add(stars); sky.userData.stars = stars;
 })();
 var hemi = new THREE.HemisphereLight(0x8899ff, 0x4d4238, WX === 'clear' ? 1.3 : 1.1); scene.add(hemi);
 var sun = new THREE.DirectionalLight(0xffb27a, WX === 'clear' ? 0.95 : 0.3); scene.add(sun); scene.add(sun.target);
@@ -742,6 +810,85 @@ sun.castShadow = quality > 1; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bia
 var sc = sun.shadow.camera; sc.left = -60; sc.right = 60; sc.top = 60; sc.bottom = -60; sc.near = 1; sc.far = 320; sc.updateProjectionMatrix();
 var SUN_DIR = new THREE.Vector3(-0.12, 0.4, -1).normalize();
 scene.fog = new THREE.FogExp2(0x000000, 0.0115);
+// ---------- the light of the day (work list I7 cut 2) ----------
+// A street's light is three inputs: its own hue (hoods.js `sky`), the week's weather, and the part of the day. Evening
+// is the one dusk the page has always had, number for number. On by the builder's pick (2026-12-11: "On, as
+// pictured"); `LIGHT=0 node build.js` builds the page with every part the dusk, as it was (look-test: `WV_DEBUG.light`
+// turns it on over such a page).
+// What a part sets: the painted sky, the sky's colours the water reflects, the haze, the sky light and the sun (colour,
+// strength, side), the bloom, how brightly lit windows show (`win`, every material with a lit-window map) and how
+// brightly lamps, headlights, neon and beacons show (`glow`, every additive material). A room's own lamps stay lit.
+var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? composer.passes[1] : null;
+var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
+function lightFor(part) {
+  var warm = LT.warm, cool = LT.cool, clear = WX === 'clear', dull = clear ? 1 : 0.35, C = function (h, s, l) { return new THREE.Color().setHSL(((h % 1) + 1) % 1, s, l); };
+  var dens = LT.fog * 0.8 * (WX === 'fog' ? 2.4 : WX === 'rain' ? 1.5 : WX === 'overcast' ? 1.2 : 1);
+  if (part === 2 || !LIGHT_ON) return { part: 2,
+    top: C(cool, 0.55 * dull, clear ? 0.09 : 0.11), low: C(warm / 360, 0.5 * dull, 0.2), glw: C(warm / 360, (warm > 180 ? 0.6 : 0.95) * dull, (warm > 180 ? 0.42 : 0.56) * (clear ? 1 : 0.5)),
+    fog: C(warm / 360, 0.38 * dull, WX === 'fog' ? 0.22 : 0.17), dens: dens,
+    hemi: C(cool, 0.26, 0.68), ground: new THREE.Color(0x4d4238), hemiI: clear ? 1.3 : 1.1, sun: C(warm / 360, 0.9, 0.7), sunI: clear ? 0.95 : 0.3,
+    dir: new THREE.Vector3(-0.12, 0.4, -1).normalize(), bloom: clear ? 0.5 : 0.75, win: 1, glow: 1, stars: 0.8, day: 0, wlow: C(warm / 360, 0.5 * dull, 0.2), wdeep: C(0.56, 0.4, 0.05) };
+  var am = part === 0, blue = (204 + (cool * 360 - 220) * 0.28) / 360, grey = clear ? 1 : 0.25, dim = WX === 'rain' ? 0.72 : WX === 'overcast' ? 0.84 : WX === 'fog' ? 0.9 : 1;
+  return { part: part,
+    top: C(blue, 0.55 * grey, (am ? 0.42 : 0.46) * dim), low: am ? C(warm / 360, 0.5 * grey, 0.72 * dim) : C(blue, 0.3 * grey, 0.74 * dim), glw: am ? C(warm / 360, 0.6 * grey, 0.2) : C(0.13, 0.2 * grey, 0.12),
+    fog: am ? C((warm + 12) / 360, 0.3 * grey, 0.7 * dim) : C(blue, 0.24 * grey, 0.74 * dim), dens: dens * (clear ? (am ? 0.62 : 0.42) : 0.9),
+    hemi: am ? C(blue, 0.3, 0.8) : C(blue, 0.22, 0.86), ground: am ? new THREE.Color(0x6f6257) : new THREE.Color(0x7d766c), hemiI: (am ? 1.22 : 1.3) * dim,
+    sun: am ? C((warm + 16) / 360, 0.85, 0.8) : C(0.12, 0.35, 0.92), sunI: clear ? (am ? 0.9 : 0.95) : 0.22,
+    dir: (am ? new THREE.Vector3(0.42, 0.36, 1) : new THREE.Vector3(-0.38, 1, -0.3)).normalize(), bloom: clear ? (am ? 0.22 : 0.12) : 0.2,
+    win: (am ? 0.3 : 0.1) + (clear ? 0 : 0.25), glow: (am ? 0.3 : 0.12) + (clear ? 0 : 0.3), stars: 0, day: am ? 0.8 : 1,
+    wlow: C(blue, 0.34 * grey, (am ? 0.6 : 0.64) * dim), wdeep: C(blue - 0.01, 0.5 * grey, (am ? 0.17 : 0.21) * dim) };
+}
+// every material on the street whose brightness is its own: lit-window maps and additive glows (its first colour kept)
+function lightMats() {
+  LT.mats = []; LT.seen = 0; if (!world) return;
+  world.root.traverse(function (o) {
+    var m = o.material; if (!m || m.isShaderMaterial || Array.isArray(m)) return;
+    if (m.userData.dayC != null) { if (!m.userData.lc) { m.userData.lc = m.color.clone(); m.userData.dc = new THREE.Color(m.userData.dayC); } LT.mats.push(m); } // (a surface with a daylight colour of its own: the road)
+    else if (m.emissiveMap) LT.mats.push(m);
+    else if (m.userData.lit) { if (!m.userData.lc) m.userData.lc = m.color.clone(); LT.mats.push(m); } // (a window painted lit, with no map of its own for the light)
+    else if (m.blending === THREE.AdditiveBlending && m.color) { if (!m.userData.lc) m.userData.lc = m.color.clone(); LT.mats.push(m); }
+  });
+}
+function lightApply(o) {
+  LT.cur = o;
+  skyMat.uniforms.top.value.copy(o.top); skyMat.uniforms.low.value.copy(o.low); skyMat.uniforms.glow.value.copy(o.glw);
+  var ws = world && world.lake; // the water: its depth is the street's own at dusk, the sky's blue by day; a slow device draws it flat, one colour
+  if (ws && ws.deep0) { var wd = ws.deep0.clone().lerp(o.wdeep, o.day), wm = ws.mat; if (wm) { wm.uniforms.top.value.copy(o.top); wm.uniforms.low.value.copy(o.wlow); wm.uniforms.glow.value.copy(o.glw); wm.uniforms.deep.value.copy(wd); } else if (ws.sea && ws.sea.material && ws.sea.material.color) ws.sea.material.color.copy(wd).lerp(o.wlow, 0.35); }
+  scene.fog.color.copy(o.fog); scene.fog.density = o.dens;
+  hemi.color.copy(o.hemi); hemi.groundColor.copy(o.ground); hemi.intensity = o.hemiI; sun.color.copy(o.sun); sun.intensity = o.sunI; SUN_DIR.copy(o.dir).normalize();
+  if (bloomPass) bloomPass.strength = o.bloom;
+  var st = sky.userData.stars; if (st) { st.material.opacity = o.stars; st.visible = WX === 'clear' && o.stars > 0.01; }
+  for (var i = 0; i < LT.mats.length; i++) { var m = LT.mats[i]; if (m.userData.dc) m.color.copy(m.userData.lc).lerp(m.userData.dc, o.day); else if (m.emissiveMap) m.emissiveIntensity = o.win; else m.color.copy(m.userData.lc).multiplyScalar(m.userData.lit ? 0.38 + 0.62 * o.win : o.glow); }
+}
+function lightMix(a, b, k) {
+  var o = { part: b.part }; ['top', 'low', 'glw', 'fog', 'hemi', 'ground', 'sun', 'wlow', 'wdeep'].forEach(function (f) { o[f] = a[f].clone().lerp(b[f], k); });
+  ['dens', 'hemiI', 'sunI', 'bloom', 'win', 'glow', 'stars', 'day'].forEach(function (f) { o[f] = a[f] + (b[f] - a[f]) * k; });
+  o.dir = a.dir.clone().lerp(b.dir, k); return o;
+}
+// the part of the day turns: at once on a fresh street or a room, else eased over a few seconds
+function setLight(part, snap) {
+  if (!LIGHT_ON) part = 2;
+  if (!snap && LT.cur && LT.to && LT.to.part === part) return; // already there, or on the way
+  var to = lightFor(part); lightMats(); LT.part = part;
+  document.body.classList.toggle('day', LIGHT_ON && part < 2);
+  if (snap || !LT.cur) { LT.k = 1; LT.to = to; sky2.visible = false; skyPaint.map = paintSky(LT.warm, LT.cool, WX, to.part); skyPaint.needsUpdate = true; lightApply(to); return; }
+  if (LT.k < 1) { skyPaint.map = skyNext.map; skyPaint.needsUpdate = true; } // a turn cut short: what was coming in is what goes out
+  LT.from = LT.cur; LT.to = to; LT.k = 0; skyNext.map = paintSky(LT.warm, LT.cool, WX, to.part); skyNext.opacity = 0; skyNext.needsUpdate = true; sky2.visible = true;
+}
+function lightStep(dt) {
+  if (LT.k >= 1) { if (LIGHT_ON && (LT.seen += dt) > 3 && LT.cur) { lightMats(); lightApply(LT.cur); } return; } // (what was added to the street since)
+  LT.k = Math.min(1, LT.k + dt / 3.5); var e = LT.k * LT.k * (3 - 2 * LT.k);
+  lightApply(lightMix(LT.from, LT.to, e)); skyNext.opacity = e;
+  if (LT.k >= 1) { skyPaint.map = skyNext.map; skyPaint.needsUpdate = true; sky2.visible = false; lightApply(LT.to); }
+}
+// The part of the day a street is in carries to what opens off it (builder 2026-12-11: "Follow the street"): its
+// residential block takes the part the street was in (the morning, opened on its own), and a room is lit by the part
+// its own lines are timed in, else by the street's.
+var dayPart = 0;
+function streetPart() { return world && world.setPart ? Math.max(0, world.part) : dayPart; }
+var ROOM_SKY = [['#6fa3dc', '#bcd6ee', '#f3dcc0', '#ffd7a6'], ['#3f84d6', '#86b6e8', '#c6def4', '#deedf8'], ['#27305c', '#8a5a7a', '#e79a62', '#e79a62']]; // a window's sky by part: top, middle, low, horizon
+var FIELD_SKY = [['#5f97d6', '#a9cdee', '#f3dcc0', '#ffd9a8'], ['#2f77cf', '#6fa8e4', '#bcd9f2', '#e3f0fa'], ['#1b2350', '#7a4f7c', '#e9945c', '#f2c27a']];
+function streetLight(warm, cool, fog) { LT.warm = warm; LT.cool = cool; LT.fog = fog || 0.0115; LT.fresh = true; LT.cur = null; setLight(2, true); }
 var rain = null;
 if (WX === 'rain') {
   var RN = 700, rp = new Float32Array(RN * 6), rr0 = rng(3);
@@ -784,13 +931,7 @@ function build(idx, onBlk) {
   var has = function (k) { return ST.set.indexOf(k) >= 0; };
 
   var warm = ST.sky != null ? ST.sky : 22, cool = ((hash(H.name) % 50) + 220) / 360, dull = WX === 'clear' ? 1 : 0.35;
-  skyMat.uniforms.top.value.setHSL(cool, 0.55 * dull, WX === 'clear' ? 0.09 : 0.11);
-  skyMat.uniforms.low.value.setHSL(warm / 360, 0.5 * dull, 0.2);
-  skyMat.uniforms.glow.value.setHSL(warm / 360, (warm > 180 ? 0.6 : 0.95) * dull, (warm > 180 ? 0.42 : 0.56) * (WX === 'clear' ? 1 : 0.5));
-  skyPaint.map = paintSky(warm, cool, WX); skyPaint.needsUpdate = true;
-  scene.fog.color.setHSL(warm / 360, 0.38 * dull, WX === 'fog' ? 0.22 : 0.17);
-  scene.fog.density = (ST.fog || 0.0115) * 0.8 * (WX === 'fog' ? 2.4 : WX === 'rain' ? 1.5 : WX === 'overcast' ? 1.2 : 1);
-  hemi.color.setHSL(cool, 0.26, 0.68); sun.color.setHSL(warm / 360, 0.9, 0.7);
+  streetLight(warm, cool, ST.fog); // the sky, haze, sun and sky light: the dusk here, the part of the day once the street knows it (setDay)
 
   var water = LAY.water, slope = LAY.slope, L = LAY.L, sides = water ? [-water] : [-1, 1], n = H.people.length;
   function yAt(z) { return slope * (10 - z); }
@@ -832,6 +973,7 @@ function build(idx, onBlk) {
   var ground = new THREE.Group(); ground.position.set(0, 0, 10); ground.rotation.x = Math.atan(slope); root.add(ground);
   var gl = L + 90, gz0 = -gl / 2 + 30, wet = WX === 'rain';
   var road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD * 2, gl), wet ? new THREE.MeshPhongMaterial({ color: 0x1b1c26, shininess: 90, specular: 0x8a8fa8 }) : new THREE.MeshLambertMaterial({ color: 0x1a1a22 }));
+  road.material.userData.dayC = wet ? 0x2b2d36 : 0x3a3b43; // asphalt by day (the light of the day); the dusk keeps the colour above
   road.rotation.x = -Math.PI / 2; road.position.set(0, 0, gz0); road.receiveShadow = true; ground.add(road);
   [-1, 1].forEach(function (s) {
     var w = new THREE.Mesh(new THREE.BoxGeometry(WALK - ROAD, 0.16, gl), flat([265, 0.1, 0.27])); w.position.set(s * (ROAD + WALK) / 2, 0.08, gz0); w.receiveShadow = true; ground.add(w);
@@ -1055,7 +1197,7 @@ function build(idx, onBlk) {
       var nT = Math.max(3, Math.round(q.w / 6.5)), tw = q.w / nT, rise = 2.4, ry = by + q.h + 0.1;
       for (var k = 0; k < nT; k++) { var zt = q.z + q.w / 2 - k * tw - 0.15; ups.push([bx, ry + rise / 2, zt, q.d - 1, rise, 0.12, 0]); sls.push([bx, ry + rise / 2, zt - tw / 2, q.d - 1, 0.12, Math.sqrt(tw * tw + rise * rise) - 0.1, -Math.atan2(rise, tw - 0.1)]); }
     });
-    [[ups, new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(46 / 360, 0.6, 0.76) })], [sls, new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(220 / 360, 0.05, 0.16) })]].forEach(function (pr) {
+    [[ups, (function (m) { m.userData.lit = true; return m; })(new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(46 / 360, 0.6, 0.76) }))], [sls, new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(220 / 360, 0.05, 0.16) })]].forEach(function (pr) {
       var im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), pr[1], pr[0].length), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
       pr[0].forEach(function (q, n) { M.compose(P3.set(q[0], q[1], q[2]), Q.setFromEuler(E.set(q[6], 0, 0)), S3.set(q[3], q[4], q[5])); im.setMatrixAt(n, M); });
       root.add(im);
@@ -1225,7 +1367,8 @@ function build(idx, onBlk) {
     if (d.hh) { var lead = byHome[d.hh]; if (!lead) byHome[d.hh] = o; else { lead.kin = (lead.kin || 0) + 1; o.lead = lead; o.rank = lead.kin; o.post = false; } }
     o.z = o.z0;
   });
-  // People who know each other (DATA.ties) share a side of the street, since nobody here crosses the road: each
+  // People who know each other (DATA.ties) share a side of the street (a walk to someone known does not use the
+  // crossings; a walk to a door, work or a place of the day does — life-people.js canCross): each
   // knot of people tied to one another, households included, gathers on one side along one stretch of it, each
   // of them changing places with someone tied to nobody here. Someone posted outside their business stays there. life-people.js is handed the
   // ties between two people who are both here and not of one household (those already walk together).
@@ -1278,6 +1421,9 @@ function build(idx, onBlk) {
       // standing, when both are on this side of this street (life-people.js sets the spot as they set off)
       else if (m.wi && m.b == null && !m.hh && !m.el) sp.push({ kind: 'moment', meet: 1, s: 0, z: null, n: '', w: m.w, x: m.x, wi: m.wi, ord: mi, bc: m.bc, wk: m.wk });
     });
+    // last night's place (build.js ln), when it is on this street: where they walk in the evening part of the day
+    if (d.ln) { var nb = -1; H.biz.forEach(function (bz, bi) { if (bz.id === d.ln) nb = bi; }); var nl = nb >= 0 && LAY.parcels.filter(function (q) { return q.b === nb; })[0], nx = nb >= 0 && (H.biz[nb].night || []).filter(function (r) { return r.id === d.id; })[0];
+      if (nl && !sp.some(function (q) { return q.kind === 'moment' && q.w === 2 && q.s === nl.s && q.z === nl.z + 1.6; })) sp.push({ kind: 'moment', s: nl.s, z: nl.z + 1.6, n: H.biz[nb].n, w: 2, x: nx ? nx.x : '', wi: '', ord: 99 }); }
     if (sp.length) o.want = sp;
   });
   singles.forEach(function (o) {
@@ -1294,6 +1440,8 @@ function build(idx, onBlk) {
   });
   kit.ties = tiesHere;
   kit.people = people; // (the traffic file finds a citizen here when a chaos car has come for them)
+  // a chaos car's own citizen is on the pavement whatever the part of the day (the car comes for them)
+  (H.chaos || []).forEach(function (ev) { if (ev.p) people.forEach(function (o) { if (o.d.id === ev.p) o.keep = true; }); });
   if (typeof LIFE.people === 'function') LIFE.people(kit, people);
 
   // the way out: a gate onto the next place
@@ -1310,7 +1458,7 @@ function build(idx, onBlk) {
 
   scene.add(root);
   var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
-  return { ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { lake: kit._water, setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1372,11 +1520,13 @@ function pickNames() {
   CARDS.forEach(function (s, i) { if (s.p && (i >= max || s.p.f < 0.8 || s.p.dist > (walking && s.p !== pinned ? 13 : 34))) { if (s.p === pinned) pinned = null; setCard(s, null); } else if (s.p) setWith(s); });
   var taken = CARDS.filter(function (s) { return s.p; }).map(function (s) { return s.p; });
   var free = CARDS.filter(function (s, i) { return i < max && !s.p; });
+  // someone with a big life event this week gets their card as the flight reaches them, cards on or off (once a pass)
+  if (!cardsOn && !pinned && !walking) { var bigp = world.people.filter(function (p) { return p.d.pr < 0 && !p.seen && p.f > 7 && p.f < 24; }).sort(function (a, b) { return a.d.pr - b.d.pr || a.f - b.f; })[0]; if (bigp) { bigp.seen = true; pinned = bigp; } }
   if (free.length && !cardsOn) { if (pinned && taken.indexOf(pinned) < 0) { taken.push(pinned); setCard(free.shift(), pinned); } }
   else if (free.length) {
     var c = walking
       ? world.people.filter(function (p) { return p.f > 1 && p.dist < 10 && taken.indexOf(p) < 0; }).sort(function (a, b) { return a.dist - b.dist; })
-      : world.people.filter(function (p) { return p.f > 7 && p.f < 24 && taken.indexOf(p) < 0 && !p.seen && (!world.sdNow || Math.abs(world.sdNow) < 0.5 || p.x * world.sdNow > 0); }).sort(function (a, b) { return (b.meet || b.at ? 1 : 0) - (a.meet || a.at ? 1 : 0) || (words ? (b.d.said ? 1 : 0) - (a.d.said ? 1 : 0) : 0) || a.d.pr - b.d.pr || a.f - b.f; });
+      : world.people.filter(function (p) { return p.f > 7 && p.f < 24 && taken.indexOf(p) < 0 && !p.seen && (!world.sdNow || Math.abs(world.sdNow) < 0.5 || p.x * world.sdNow > 0); }).sort(function (a, b) { return (a.d.pr < 0 ? a.d.pr : 0) - (b.d.pr < 0 ? b.d.pr : 0) || (b.meet || b.at ? 1 : 0) - (a.meet || a.at ? 1 : 0) || (words ? (b.d.said ? 1 : 0) - (a.d.said ? 1 : 0) : 0) || a.d.pr - b.d.pr || a.f - b.f; });
     for (var i = 0; i < c.length && free.length; i++) {
       var p = c[i]; if (!walking && taken.some(function (q) { return Math.abs(q.z - p.z) < (q.s === p.s ? 11 : 5); })) continue;
       p.seen = true; taken.push(p); setCard(free.shift(), p);
@@ -1436,13 +1586,24 @@ function facts() {
   // where the street stands on the direction scale, in the engine's own word (decay | steady | growth)
   if (H.state && !H.isBlock) bits.push([(H.state.scale > 0 ? '+' : H.state.scale < 0 ? '\u2212' : '') + Math.abs(H.state.scale), ' ' + H.state.dir + (H.state.since ? ' since week ' + H.state.since : '') + (H.state.test ? ' (look-test)' : '')]);
   // a night out: the calendar's name, and the engine's own three tiers for it
-  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? ' on this street' : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.test ? ' (look-test)' : '')]);
+  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? (H.night.w >= 1 ? ' on this street' : ' this week') : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.also ? ' · ' + H.night.also + ' this week' : '') + (H.night.test ? ' (look-test)' : '')]);
   $('hood').textContent = H.name;
   $('canon').textContent = H.isBlock ? 'The residential block, off the main street' : world.ST.q ? '“' + world.ST.q + '”' : '';
   var fx = $('facts'); fx.textContent = 'Week ' + DATA.cycle + '. ';
   bits.forEach(function (bit, bi) { if (bi) fx.appendChild(document.createTextNode(' \u00B7 ')); bit.forEach(function (part, pi) { if (pi % 2 === 0 && part !== '') { var bEl = document.createElement('b'); bEl.textContent = String(part); fx.appendChild(bEl); } else if (part !== '') fx.appendChild(document.createTextNode(String(part))); }); });
   fx.appendChild(document.createTextNode('.'));
   if (H.nums) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'nums'; nb.textContent = 'The street\u2019s numbers'; nb.addEventListener('click', startNums); fx.appendChild(document.createTextNode(' ')); fx.appendChild(nb); }
+  // The street opens on its sharpest fact of the week (builder 2026-12-10: "Open on the sharp fact"): the person whose
+  // card leads with a big life event (build.js kindOf, rank under 0), the biggest first — their name and the engine's
+  // line, said under the street's facts; tap it for their page. A street with none opens as before.
+  var sharp = H.isBlock ? [] : H.people.filter(function (d) { return d.pr < 0; }).sort(function (a, b) { return a.pr - b.pr; });
+  if (sharp.length) {
+    var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'nums sharp'; sb.textContent = sharp[0].n + ' \u2014 ' + sharp[0].x;
+    sb.addEventListener('click', function () { startVisit(sharp[0]); });
+    fx.appendChild(document.createElement('br')); fx.appendChild(document.createTextNode('This week: ')); fx.appendChild(sb);
+    if (sharp.length > 1) fx.appendChild(document.createTextNode(' \u00B7 and ' + (sharp.length - 1) + ' more with a big week here'));
+  }
+  if (world.setPart) { var db = document.createElement('span'); db.id = 'dayBar'; fx.appendChild(document.createElement('br')); fx.appendChild(db); paintDay(); }
   var loose = looseNotes();
   if (loose.length) { var wb = document.createElement('button'); wb.type = 'button'; wb.className = 'nums'; wb.textContent = 'This week here (' + loose.length + ')'; wb.addEventListener('click', startWeek); fx.appendChild(document.createTextNode(' \u00B7 ')); fx.appendChild(wb); }
 }
@@ -1463,6 +1624,7 @@ function startTeam(a) {
     top.appendChild(bt); li.appendChild(top); if (g.nt.x) li.appendChild(mk('p', g.nt.x.length > 150 ? g.nt.x.slice(0, 147) + '\u2026' : g.nt.x, 'pmeta')); ul.appendChild(li);
   });
   body.appendChild(ul);
+  var tbl = betLine(a.nt.n); if (tbl) body.appendChild(mk('p', tbl, 'pmeta'));
   $('bBack').textContent = 'Back to the street';
   $('person').hidden = false; $('person').scrollTop = 0;
 }
@@ -1521,26 +1683,46 @@ function go(idx, startAt, who, toBlk) {
   setTimeout(function () {
     if (world) { scene.remove(world.root); dispose(world.root); }
     CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); }); pinned = null; openTag = null;
+    var wasHood = world ? cur : -1;
     cur = (idx + DATA.hoods.length) % DATA.hoods.length;
+    if (cur !== wasHood) dayPart = 0; // another neighborhood opens on its morning
     // which of the neighborhood's two streets: the one asked for, else the one the home or the notice being opened is on
     // (`who` is a person's record, or { home: household id }, or { note: index }. A person's record carries a `home` of its own, an object: only a string is a household to open.)
     var homeId = who && typeof who.home === 'string' ? who.home : null;
     var wantBlk = toBlk != null ? !!toBlk : !!(homeId && HOMES[homeId] && HOMES[homeId].blk) || !!(who && who.note != null && noteBlk(cur, who.note));
     blk = wantBlk && !!DATA.hoods[cur].block; world = build(cur, blk); facts();
+    if (blk) setLight(dayPart, true); // the block has no day of its own: it is lit as its street was
     if (DBG && DBG.t0) world.t = DBG.t0;
     if (SOUND && SOUND.enter) SOUND.enter({ name: world.H.name, style: world.ST, water: world.H.lay.water, weather: WX, people: world.H.people.length, places: world.H.lay.places.map(function (p) { return { type: p.type, s: p.s, z: p.z }; }) });
     if (startAt) world.z = 10 - (10 - world.gz) * startAt;
     yaw = 0; pitch = 0; step(0); draw();
     last = performance.now(); clock0 = last; slow = 0;
-    try { history.replaceState(null, '', '#' + (who && !homeId && who.note == null ? 'who-' + slug(who.n) + '-' + String(who.id || '').replace(/\D/g, '') : slug(world.H.name) + (blk ? '-homes' : ''))); } catch (e) {}
+    try { history.replaceState(null, '', '#' + (who && !homeId && who.note == null && who.biz == null ? 'who-' + slug(who.n) + '-' + String(who.id || '').replace(/\D/g, '') : slug(world.H.name) + (blk ? '-homes' : ''))); } catch (e) {}
     $('fade').classList.remove('on'); busy = false;
-    if (homeId) openHome(homeId); else if (who && who.note != null) { if (world.notes[who.note]) startNote(world.notes[who.note], true); } else if (who) startVisit(who);
+    if (who && who.biz != null) { startBiz(who.biz); if (who.inside) goInsideNow(who.biz); } else if (homeId) openHome(homeId); else if (who && who.note != null) { if (world.notes[who.note]) startNote(world.notes[who.note], true); } else if (who) startVisit(who);
     if (DBG && DBG.ride != null && world.H.chaos && world.H.chaos[DBG.ride]) startChaos(world.H.chaos[DBG.ride]);
     if (queued) { var q = queued; queued = null; go(q[0], q[1], q[2], q[3]); }
   }, world ? 400 : 0);
 }
+// The day on the street (work list I7; builder 2026-12-10: "People first, light later", and of how it moves: "Both").
+// A pass down a street is its morning, its afternoon and its evening, a third of the way each; the three words under
+// the street's facts say which, and a tap on one holds the street there (a tap on the held one lets the day run).
+// Who is out in a part, and where they walk, is life-people.js (k.setPart) reading each person's own timed lines.
+// The light follows the part (setLight) when the light switch is on; off, the street is still its one dusk.
+var dayHold = DBG && DBG.part != null ? DBG.part : null; // (look-test: WV_DEBUG.part holds the street at a part from the start)
+function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; dayPart = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); setLight(w, LT.fresh); LT.fresh = false; paintDay(); }
+function paintDay() {
+  var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';
+  DAY_WORD.forEach(function (word, w) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nums day'; b.textContent = word; b.setAttribute('aria-pressed', w === world.part ? 'true' : 'false');
+    b.addEventListener('click', function () { if (dayHold === w) dayHold = null; else { dayHold = w; setDay(w); } paintDay(); });
+    if (w) el.appendChild(document.createTextNode(' \u00B7 ')); el.appendChild(b);
+  });
+  el.appendChild(document.createTextNode(' \u2014 ' + world.outNow() + ' out' + (dayHold != null ? ', held (tap it again to let the day run)' : '')));
+}
 function step(dt) {
   var W = world; W.t += dt;
+  if (W.setPart) { var dayNow = dayHold != null ? dayHold : Math.max(0, Math.min(2, Math.floor((10 - W.z) / (10 - W.gz) * 3))); if (dayNow !== W.part) setDay(dayNow); }
   var t = W.t, i; liftView();
   W.diskMat.uniforms.t.value = t;
   W.gateName.material.opacity = Math.max(0, Math.min(1, (W.z - W.gz - 16) / 14));
@@ -1566,7 +1748,13 @@ function step(dt) {
       } else if (bv.rx != null) { W.x = bv.rx - rs * 3.6; W.z = bv.z - rs * (5.5 + bv.ry * 1.3); camera.position.set(W.x + Math.sin(t * 0.3) * 0.15, 1.9 + bv.ry * 0.25, W.z); camera.lookAt(bv.rx - (rwide ? rs * 2.2 : 0), bv.ry * 0.45, bv.z); }
     } else {
     W.x = bv.cx + Math.sin(t * 0.2) * 0.4; W.z = bv.cz + Math.cos(t * 0.17) * 0.5;
-    camera.position.set(W.x, bv.cy + by, W.z); camera.lookAt(bv.lx, bv.ly + by, bv.lz);
+    camera.position.set(W.x, bv.cy + by, W.z);
+    if (DOOR.k !== DOOR.to) DOOR.k = DOOR.to > DOOR.k ? Math.min(DOOR.to, DOOR.k + dt / 0.75) : Math.max(DOOR.to, DOOR.k - dt / 0.9);
+    if (DOOR.k > 0 && bv.z != null) { // up to the door: most of the way to the wall, at head height, looking in
+      var dk = doorEase(DOOR.k), dz = bv.s ? bv.z : bv.lz, dy = W.yAt(dz) + 1.7;
+      camera.position.x += (bv.lx - camera.position.x) * dk * 0.86; camera.position.y += (dy - camera.position.y) * dk; camera.position.z += (dz - camera.position.z) * dk * 0.96;
+      camera.lookAt(bv.lx + (bv.s || 0) * 2 * dk, bv.ly + by + (dy - bv.ly - by) * dk, bv.lz + (dz - bv.lz) * dk);
+    } else camera.lookAt(bv.lx, bv.ly + by, bv.lz);
     }
   } else if (walking) {
     var turn = (held.left ? 1 : 0) - (held.right ? 1 : 0), mv = (held.fwd ? 1 : 0) - (held.back ? 1 : 0), sp = (held.fast ? 13 : 6.5) * Math.max(0.6, Math.sqrt(pace)) * dt;
@@ -1645,6 +1833,7 @@ function step(dt) {
   if (DBG && DBG.follow) { var fo = DBG.follow, fw = typeof fo.who === 'number' ? W.people[fo.who] : W.people.filter(function (o) { return o.d.n === fo.who; })[0]; if (fw) { var fy = W.yAt(fw.z); camera.position.set(fw.x + fo.off[0], fy + fo.off[1], fw.z + fo.off[2]); camera.lookAt(fw.x, fy + (fo.aim != null ? fo.aim : 1.0), fw.z); } }
   sky.position.copy(camera.position);
   sun.target.position.set(camera.position.x, W.yAt(camera.position.z - 25), camera.position.z - 25);
+  lightStep(dt);
   sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 150);
   if (rain) { rain.position.set(camera.position.x, camera.position.y - 6 - ((t * 26) % 0.7), camera.position.z); var ra = rain.geometry.attributes.position.array; for (i = 0; i < ra.length; i += 6) { ra[i + 1] -= 26 * dt; ra[i + 4] -= 26 * dt; if (ra[i + 4] < 0) { ra[i + 1] += 22; ra[i + 4] += 22; } } rain.geometry.attributes.position.needsUpdate = true; rain.position.y = camera.position.y - 8; }
   $('bar').firstElementChild.style.width = (Math.max(0, Math.min(1, (10 - W.z) / (10 - W.gz))) * 100).toFixed(1) + '%';
@@ -1792,7 +1981,9 @@ window.addEventListener('blur', function () { held = {}; });
 Array.prototype.forEach.call(document.querySelectorAll('#keys button'), function (b) { b.addEventListener('click', function (e) { if (e.detail) b.blur(); }); });
 $('places').addEventListener('click', function (e) { if (e.target.id === 'places') { $('places').hidden = true; $('bPlaces').textContent = 'Places'; } });
 var ALLP = [];
-DATA.hoods.forEach(function (H, hi) { H.people.forEach(function (d) { ALLP.push({ h: hi, d: d, hood: H.name, key: (d.n + ' ' + (d.role || '') + ' ' + H.name).toLowerCase() }); }); });
+DATA.hoods.forEach(function (H, hi) { H.people.forEach(function (d) { ALLP.push({ h: hi, d: d, hood: H.name, key: (d.n + ' ' + (d.role || '') + ' ' + H.name).toLowerCase(),
+  // the rest a search reads (2026-12-10): their id, where they work or worked, what they run, their home street, every line of their week, what they said
+  more: [[d.id || ''], [d.emp ? 'Works at ' + d.emp : ''], [d.fmr && d.fmr !== 'self-employed' ? 'Formerly at ' + d.fmr : ''], (d.runs || []).map(function (x) { return 'Key person at ' + x.n; }), [d.lives ? 'Lives in ' + d.lives : ''], d.all.map(function (a) { return a[1]; }), [d.said ? '\u201C' + d.said.x + '\u201D' : '']].reduce(function (a, b) { return a.concat(b); }, []).filter(Boolean) }); }); });
 var BYID = {}; ALLP.forEach(function (e) { if (e.d.id) BYID[e.d.id] = e; });
 // by name, for rows that name a person without an id (the sports feed): only a name one person on the page has
 var BYNAME = {}, NAMEN = {}; ALLP.forEach(function (e) { NAMEN[e.d.n] = (NAMEN[e.d.n] || 0) + 1; }); ALLP.forEach(function (e) { if (NAMEN[e.d.n] === 1) BYNAME[e.d.n] = e; });
@@ -1810,19 +2001,28 @@ DATA.hoods.forEach(function (H, hi) { (H.notes || []).forEach(function (nt, ni) 
   else if (nt.k === 's' && nt.names) nt.names.split(/,\s*/).forEach(function (raw) { var e = BYNAME[raw.replace(/\s*\([^)]*\)\s*$/, '')]; if (e) put(e.d.id, 'Named on the sports feed: ' + nt.x); });
 }); });
 ALLP.sort(function (a, b) { return (a.d.tier || 9) - (b.d.tier || 9) || (b.d.fame || 0) - (a.d.fame || 0) || b.d.all.length - a.d.all.length || (a.d.n < b.d.n ? -1 : 1); });
+var PSHOW = 60, PQ = null;
 function listPeople() {
-  var q = $('q').value.trim().toLowerCase(), ul = $('peopleList'), hits = q ? ALLP.filter(function (e) { return e.key.indexOf(q) >= 0; }) : ALLP;
+  var q = $('q').value.trim().toLowerCase(), ul = $('peopleList'), hits = ALLP.map(function (e) { return { e: e }; });
+  if (q !== PQ) { PQ = q; PSHOW = 60; }
+  if (q) {
+    // a name, job or street first; then anyone whose id, work, home, a line of their week or own words holds it, with that line shown
+    var named = ALLP.filter(function (e) { return e.key.indexOf(q) >= 0; }), rest = [];
+    ALLP.forEach(function (e) { if (e.key.indexOf(q) >= 0) return; for (var i = 0; i < e.more.length; i++) if (e.more[i].toLowerCase().indexOf(q) >= 0) { rest.push({ e: e, why: e.more[i] }); return; } });
+    hits = named.map(function (e) { return { e: e }; }).concat(rest);
+  }
   ul.textContent = '';
-  hits.slice(0, 60).forEach(function (e) {
-    var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button';
-    b.textContent = e.d.n; sm.textContent = (e.d.role ? e.d.role + ' · ' : '') + e.hood; b.appendChild(sm);
+  hits.slice(0, PSHOW).forEach(function (h) {
+    var e = h.e, li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button';
+    b.textContent = e.d.n; sm.textContent = (e.d.role ? e.d.role + ' · ' : '') + e.hood + (h.why ? ' · ' + (h.why.length > 110 ? h.why.slice(0, 108) + '…' : h.why) : ''); b.appendChild(sm);
     b.addEventListener('click', function () { closePeople(); go(e.h, 0, e.d); });
     li.appendChild(b); ul.appendChild(li);
   });
+  if (hits.length > PSHOW) { var ml = document.createElement('li'), mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Show ' + Math.min(60, hits.length - PSHOW) + ' more'; mb.addEventListener('click', function () { PSHOW += 60; listPeople(); }); ml.appendChild(mb); ul.appendChild(ml); }
   var hidden = q ? (DATA.notShown || []).filter(function (e) { return (e.n + ' ' + (e.role || '')).toLowerCase().indexOf(q) >= 0; }) : [];
   hidden.slice(0, 12).forEach(function (e) { var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button'; b.disabled = true; b.textContent = e.n; sm.textContent = 'Had a week on record, not on a street: ' + e.why + '.'; b.appendChild(sm); li.appendChild(b); ul.appendChild(li); });
   if (!hits.length && hidden.length) { $('pcount').textContent = hidden.length + ' recorded this week but not shown on a street.'; return; }
-  $('pcount').textContent = hits.length ? (q ? hits.length + ' found' : ALLP.length + ' people had a week on record') + (hits.length > 60 ? ', showing 60. Type to narrow it.' : '.') : 'Nobody by that name had a week on record.';
+  $('pcount').textContent = hits.length ? (q ? hits.length + ' found' : ALLP.length + ' people had a week on record') + (hits.length > PSHOW ? ', showing ' + PSHOW + '.' : '.') : 'Nobody had a week on record that says that.';
 }
 // what is under a tap: the nearest person or business sign/front, judged on screen
 function pick(px, py) {
@@ -1862,6 +2062,7 @@ function startBiz(bi) {
   else if (plc && plc.half > 0) { var ps = plc.s || 1; v = { s: ps, z: plc.z, cx: -ps * (WALK - 1.2), cy: 3, cz: plc.z + plc.half + 6, lx: ps * (WALK + (wide ? 10 : 5)), ly: wide ? 7 : 5, lz: plc.z + (wide ? ps * 6 : plc.half * 0.4) }; }
   else v = { s: 1, z: -W.L * 0.3, cx: 0, cy: 3.2, cz: -W.L * 0.3 + 16, lx: wide ? 4 : 0, ly: 2.5, lz: -W.L * 0.3 - 10 };
   bizView = v; document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
+  try { history.replaceState(null, '', '#place-' + String(b.id || '').replace(/\D/g, '')); } catch (e) {}
   var body = $('pBody'), lines = [b.s + ' \u00B7 ' + W.H.name];
   lines.push(b.e.toLocaleString('en-US') + (b.e === 1 ? ' person works' : ' people work') + ' here by the ledger\u2019s count.');
   if (b.pay != null) lines.push('Average pay ' + money(b.pay) + ' a year.');
@@ -1875,6 +2076,14 @@ function startBiz(bi) {
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
     var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', (cl ? (cl.of ? ' The ' + cl.of + ' locker room: ' : ' The locker room: ') + cl.lockers.length + ' lockers and the roster board.' : '') + (inN ? ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.') : ' Nobody\u2019s line names it this week: the room is empty.'), 'quiet')); body.appendChild(gp);
+  }
+  var nameBtn = function (li, id, n) { var ent = id && BYID[id]; if (ent) { var nb2 = mk('button', n, 'link'); nb2.type = 'button'; nb2.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(nb2); } else li.appendChild(mk('span', n)); };
+  if (b.night) { section(body, 'Last night'); var nu = mk('ul'); b.night.forEach(function (r) { var li = mk('li'); nameBtn(li, r.id, r.n); li.appendChild(mk('span', ' ' + r.x, 'quiet')); nu.appendChild(li); }); body.appendChild(nu); }
+  if (b.offices && b.offices.worked) { section(body, 'Worked this week'); var wu = mk('ul'); b.offices.worked.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', m.t + '  ', 'quiet')); nameBtn(li, m.id, m.n); li.appendChild(mk('span', ': ' + m.init)); wu.appendChild(li); }); body.appendChild(wu); }
+  if (b.offices && b.offices.money) { section(body, 'City money this week'); var mu = mk('ul'); b.offices.money.rows.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', (m.amt < 0 ? 'Out ' : 'In ') + money(Math.abs(m.amt)) + '  ', 'quiet')); li.appendChild(mk('span', (m.init ? m.init + ': ' : '') + m.note + (m.n ? ', ' : ''))); if (m.n) nameBtn(li, m.id, m.n); mu.appendChild(li); }); body.appendChild(mu); body.appendChild(mk('p', 'The city holds ' + money(b.offices.money.bal) + ' after the week.', 'pmeta')); }
+  if (b.offices) { // city hall: the seats on the offices record, elected first; a holder who is on a street opens
+    var seats = function (title, list) { if (!list.length) return; section(body, title); var sl = mk('ul'); list.forEach(function (m) { var li = mk('li'), ent = m.id && BYID[m.id]; li.appendChild(mk('span', m.t + '  ', 'quiet')); if (ent) { var sb2 = mk('button', m.n, 'link'); sb2.type = 'button'; sb2.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(sb2); } else li.appendChild(mk('span', m.n)); sl.appendChild(li); }); body.appendChild(sl); };
+    seats('Elected', b.offices.elected); seats('Council', b.offices.council); seats('Appointed (' + b.offices.appointed.length + ')', b.offices.appointed);
   }
   if (b.keyP) { section(body, 'Key people'); var kl = mk('ul'); b.keyP.forEach(function (m) { var li = mk('li'), ent = BYID[m.id]; if (ent) { var bt = mk('button', m.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(bt); } else li.appendChild(mk('span', m.n, 'quiet')); kl.appendChild(li); }); body.appendChild(kl); }
   var staff = b.staff || [];
@@ -1929,11 +2138,29 @@ function insidePart(b) { // the part of the day with the most people on record h
   var best = null, bn = -1; insideParts(b).forEach(function (w) { var ids = {}, n = 0; b.inn.forEach(function (r) { if (r.w === w && !ids[r.id]) { ids[r.id] = 1; n++; } }); if (n > bn) { bn = n; best = w; } });
   return best;
 }
+// A move through the door (work list I11, toward T1): going into a place the view walks up to its door, the page dims
+// as it passes through, and inside the view comes in from the doorway to where it stands; coming back out is the same
+// the other way. Nothing moves for someone who asked for less motion, on a ride, or when a room only changes its part.
+var DOOR = { k: 0, to: 0, busy: false, pass: false }; // k: how far the street view is toward the door (0 standing back, 1 at it)
+function doorEase(k) { return k * k * (3 - 2 * k); }
+function doorIn(fn) {
+  DOOR.busy = true; DOOR.to = 1;
+  setTimeout(function () { $('fade').classList.add('on'); }, 380);
+  setTimeout(function () { DOOR.pass = true; try { fn(); } finally { DOOR.pass = false; DOOR.busy = false; DOOR.k = DOOR.to = 0; } if (inside) inside.dk = 1; $('fade').classList.remove('on'); }, 780);
+}
+function doorOut(fn) {
+  if (STILL || !inside || DOOR.busy || (DBG && DBG.manual)) { fn(); return; }
+  DOOR.busy = true; inside.out = true;
+  setTimeout(function () { $('fade').classList.add('on'); }, 160);
+  setTimeout(function () { try { fn(); } finally { DOOR.busy = false; } if (bizView && !bizView.ride) { DOOR.k = 1; DOOR.to = 0; } $('fade').classList.remove('on'); }, 560);
+}
+function goInsideNow(bi) { DOOR.pass = true; try { goInside(bi); } finally { DOOR.pass = false; } } // a link straight into a room lands in it: no walk up to the door
 function leaveInside() {
   if (!inside) return;
   scene.remove(inside.root); dispose(inside.root); inside.tags.forEach(function (t) { t.el.remove(); });
   inside = null; document.body.classList.remove('inside'); document.body.classList.remove('inlist');
-  camera.clearViewOffset(); resize(); if (world) world.root.visible = true;
+  if (SOUND && SOUND.indoors) SOUND.indoors(false);
+  camera.clearViewOffset(); resize(); if (world) { world.root.visible = true; if (LIGHT_ON) setLight(streetPart(), true); }
 }
 // A club's entry; its ground's entry points at it (build.js CLUB_GROUND) and carries whose room it is.
 function clubOf(id) { var c = (DATA.club || {})[id]; if (c && c.same) { var h = DATA.club[c.same]; if (!h) return null; var o = {}; for (var k in h) o[k] = h[k]; o.of = c.of; return o; } return c; }
@@ -1954,7 +2181,10 @@ function goProg(a, it, part) { // a community program
 }
 function enterPlace(b, part) {
   var W = world; if (!W || !b) return;
+  if (!inside && !DOOR.pass && !DOOR.busy && !STILL && bizView && !bizView.ride && !(DBG && DBG.manual)) { doorIn(function () { enterPlace(b, part); }); return; }
+  if (DOOR.busy && !DOOR.pass) return; // already on the way in
   var w = part != null ? part : insidePart(b); if (w == null) w = -1; // no line names the place: the room is there, empty (builder 2026-11-28: every place can be gone into)
+  var RP = LIGHT_ON ? (w >= 0 ? w : streetPart()) : 2; // the part of the day the room is lit by and its windows show
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
   var who = insideWho(b, w), COUNTER = b.kind === 'biz';
   var hue = sectorHue(b.s), rr = rng(hash(b.id + '|inside')), root = new THREE.Group(), ticks = [], Y = IN_Y, HWID = 5.2;
@@ -2108,8 +2338,8 @@ function enterPlace(b, part) {
   col.setHSL(hue / 360, 0.3, 0.2); var wallM = lam(col.clone()); col.setHSL(hue / 360, 0.24, 0.3); var wallL = lam(col.clone());
   if (!FIELD) { slab(0.2, 3.4, LEN + 1, HWID, 1.85, zc, wallM); slab(0.2, 3.4, LEN + 1, -HWID, 1.85, zc, wallL);
   slab(HWID * 2, 3.4, 0.2, 0, 1.85, -LEN, wallL); var frontW = slab(HWID * 2, 3.4, 0.2, 0, 1.85, 1.0, wallM); }
-  // the street side: windows with the dusk in them
-  var duskTex = canvasTex(64, 128, function (g, cw, ch) { var gr = g.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#27305c'); gr.addColorStop(0.6, '#8a5a7a'); gr.addColorStop(1, '#e79a62'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch); g.fillStyle = 'rgba(10,10,20,.85)'; g.fillRect(0, ch * 0.5 - 2, cw, 4); g.fillRect(cw / 2 - 2, 0, 4, ch); });
+  // the street side: windows with the sky of the room's part of the day in them (ROOM_SKY)
+  var duskTex = canvasTex(64, 128, function (g, cw, ch) { var gr = g.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, ROOM_SKY[RP][0]); gr.addColorStop(0.6, ROOM_SKY[RP][1]); gr.addColorStop(1, ROOM_SKY[RP][2]); g.fillStyle = gr; g.fillRect(0, 0, cw, ch); g.fillStyle = 'rgba(10,10,20,.85)'; g.fillRect(0, ch * 0.5 - 2, cw, 4); g.fillRect(cw / 2 - 2, 0, 4, ch); });
   var duskM = new THREE.MeshBasicMaterial({ map: duskTex }); duskM.userData.own = true;
   for (var wz = -1.6; !FIELD && wz > -LEN + 1.2; wz -= 2.6) { var win = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), duskM); win.rotation.y = Math.PI / 2; win.position.set(-HWID + 0.11, Y + 1.95, wz); root.add(win); }
   // the counter, and the shelves behind it
@@ -2176,8 +2406,8 @@ function enterPlace(b, part) {
     F.picture('W', -HWID + 0.12, 1.2, -2.9, 0.5, 0.65, hue + 90); F.picture('W', -HWID + 0.12, 1.2, -5.5, 0.5, 0.65, hue + 200);
     F.bx(1.2, 0.5, 0.4, -4.85, 0.25, -1.3, 0x3a2c22, PI / 2); F.cy(0.1, 0.24, -4.85, 0.62, -1.3, 0x7a9aa8); // a low cabinet by the door, a vase on it
   } else if (FIELD) {
-    // a field at dusk: sky all round, a fence, lines and cones
-    var skyM = new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, function (g2, cw, ch) { var gr = g2.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#1b2350'); gr.addColorStop(0.55, '#7a4f7c'); gr.addColorStop(0.82, '#e9945c'); gr.addColorStop(1, '#f2c27a'); g2.fillStyle = gr; g2.fillRect(0, 0, cw, ch); }), side: THREE.DoubleSide, fog: false }); skyM.userData.own = true;
+    // a field under the sky of its part of the day (FIELD_SKY): sky all round, a fence, lines and cones
+    var skyM = new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, function (g2, cw, ch) { var gr = g2.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, FIELD_SKY[RP][0]); gr.addColorStop(0.55, FIELD_SKY[RP][1]); gr.addColorStop(0.82, FIELD_SKY[RP][2]); gr.addColorStop(1, FIELD_SKY[RP][3]); g2.fillStyle = gr; g2.fillRect(0, 0, cw, ch); }), side: THREE.DoubleSide, fog: false }); skyM.userData.own = true;
     [[0, -45, 0], [45, 0, -Math.PI / 2], [-45, 0, Math.PI / 2], [0, 45, Math.PI]].forEach(function (q) { var sk = new THREE.Mesh(new THREE.PlaneGeometry(92, 40), skyM); sk.position.set(q[0], Y + 19, q[1]); sk.rotation.y = q[2]; root.add(sk); });
     var lineM = lam(0xe8eee0, true), fenceM = lam(0x3a3f47), coneM = lam(0xff7a2a, true);
     function flat(wd, dp, x, z) { var m = new THREE.Mesh(new THREE.PlaneGeometry(wd, dp), lineM); m.rotation.x = -Math.PI / 2; m.position.set(x, Y + 0.162, z); root.add(m); }
@@ -2313,6 +2543,8 @@ function enterPlace(b, part) {
     return t;
   });
   if (world) world.root.visible = false;
+  setLight(RP, true); // the room's light: the part its lines are timed in, else the street's
+  if (SOUND && SOUND.indoors) SOUND.indoors(true); // the street, heard through the wall (work list I13)
   inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
@@ -2321,7 +2553,7 @@ function enterPlace(b, part) {
 function insidePanel(who, behind) {
   var I = inside, b = I.b, body = $('pBody'), parts = insideParts(b);
   $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : b.field ? (/hoop|basketball/i.test(b.n) ? 'On the court' : 'On the field') : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
-  var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { b.back(); }); body.appendChild(mk('p')).appendChild(out);
+  var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { doorOut(b.back); }); body.appendChild(mk('p')).appendChild(out);
   var lt = mk('button', document.body.classList.contains('inlist') ? 'Hide the list' : 'Who is here', 'nar'); lt.type = 'button'; lt.addEventListener('click', function () { var on = document.body.classList.toggle('inlist'); lt.textContent = on ? 'Hide the list' : 'Who is here'; }); out.parentNode.appendChild(document.createTextNode(' ')); out.parentNode.appendChild(lt);
   if (parts.length > 1) {
     var row = mk('p', null, 'parts');
@@ -2398,6 +2630,12 @@ function insideStep(dt) {
   var sway = Math.sin(I.t * 0.12) * 0.5;
   if (wide) { camera.position.set(-4.3 + sway * 0.4, IN_Y + 2.7, 0.35); camera.lookAt(1.3 + sway, IN_Y + 1.15, -Math.min(I.len * 0.55, 7.5)); }
   else { camera.position.set(-3.6 + sway * 0.4, IN_Y + 3.3, 4.6); camera.lookAt(0.4 + sway, IN_Y + 0.9, -Math.min(I.len * 0.5, 6.5)); }
+  if (I.out) I.dk = Math.min(1, (I.dk || 0) + dt / 0.5); else if (I.dk > 0) I.dk = Math.max(0, I.dk - dt / 1.2);
+  if (I.dk > 0) { // in from the doorway, or back out to it (work list I11): the street door is at the near end of the room
+    var ik = doorEase(I.dk), lx0 = wide ? 1.3 : 0.4, lz0 = -Math.min(I.len * (wide ? 0.55 : 0.5), wide ? 7.5 : 6.5);
+    camera.position.x += (0.7 - camera.position.x) * ik; camera.position.y += (IN_Y + 1.75 - camera.position.y) * ik; camera.position.z += ((wide ? 0.75 : 1.4) - camera.position.z) * ik;
+    camera.lookAt(lx0 + sway + (0.7 - lx0) * ik * 0.6, IN_Y + (wide ? 1.15 : 0.9) + 0.4 * ik, lz0);
+  }
   for (i = 0; i < I.ticks.length; i++) I.ticks[i](I.t, dt, camera.position);
   var put = [], cx = camera.position.x, cz2 = camera.position.z;
   I.tags.forEach(function (tg) { var r = tg.r; tg.d2 = (r.x - cx) * (r.x - cx) + (r.z - cz2) * (r.z - cz2); });
@@ -2456,6 +2694,12 @@ function placeNotes() {
   for (i = 0; i < NTAGS.length; i++) if (NTAGS[i]) { NTAGS[i].style.opacity = NTAGS[i]._o ? 1 : 0; NTAGS[i].style.pointerEvents = NTAGS[i]._o ? 'auto' : 'none'; if (!NTAGS[i]._o && openTag === NTAGS[i]) openTag = null; }
 }
 function words_(v) { return String(v || '').replace(/[_-]/g, ' '); }
+// who has money on the club's next game (build.js data.bets: open sports slips on Casino_Ledger, by distinct bettor)
+function betLine(n) {
+  var club = /oaks/i.test(n) ? 'oaks' : /\bA['\u2019]?s\b|athletics/i.test(n) ? 'as' : '', B = club && DATA.bets && DATA.bets[club]; if (!B || !B.all) return '';
+  var here = (world && B.hoods[world.H.name]) || 0;
+  return B.all + (B.all === 1 ? ' person on record has' : ' people on record have') + ' money on the ' + (club === 'oaks' ? 'Oaks' : 'A\u2019s') + '.' + (here ? ' ' + here + ' of them ' + (here === 1 ? 'is' : 'are') + ' on this street.' : '');
+}
 function startNote(a, one) {
   var W = world, nt = a.nt; if (!W) return;
   if (a.group && !one) { startTeam(a); return; }
@@ -2538,6 +2782,7 @@ function startNote(a, one) {
       body.appendChild(ul);
     }
   }
+  if (nt.k === 's') { var bl = betLine(nt.n); if (bl) lines.push(bl); }
   $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
   $('bBack').textContent = 'Back to the street';
   $('person').hidden = false; $('person').scrollTop = 0;
@@ -2669,6 +2914,7 @@ function saidBlock(body, sd) { var bq = mk('blockquote', '“' + sd.x + '”'); 
 function startVisit(d) {
   var p = world.people.filter(function (o) { return o.d === d; })[0]; if (!p) return;
   endVisit(true); if (walking) setWalk(false);
+  if (world.bring) world.bring(p); // whoever is being read about is on the pavement, whatever the part of the day
   visiting = p; world.people.forEach(function (o) { o.hold = o === p || (d.hh && o.d.hh === d.hh); });
   document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var minor = d.ab === 'child' || d.ab === 'teen', bits = [], body = $('pBody');
@@ -2684,6 +2930,7 @@ function startVisit(d) {
   if (d.from) lines.push('From ' + d.from + '.');
   if (d.emp) lines.push('Works at ' + d.emp + '.');
   else if (d.fmr) lines.push(d.fmr === 'self-employed' ? 'Formerly self-employed.' : 'Formerly at ' + d.fmr + '.');
+  if (d.care) lines.push('In care since week ' + d.care.since + ': ' + d.care.cause + '.');
   if (d.runs) lines.push('Key person at ' + d.runs.map(function (x) { return x.n + ' (' + x.hood + ')'; }).join(', ') + '.');
   if (d.mods) lines.push((d.arch ? d.arch + ': ' : '') + d.mods + '.');
   $('pName').textContent = d.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
@@ -2699,6 +2946,9 @@ function startVisit(d) {
   d.all.forEach(function (a) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND[a[0]] || KIND.p; li.appendChild(dot); li.appendChild(mk('span', a[1])); ul.appendChild(li); }); body.appendChild(ul);
   // their day, in the order the engine timed it; each line whole
   if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
+  if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
+  if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
+  if (d.paper) { section(body, 'In the paper'); var au = mk('ul'); d.paper.forEach(function (a) { var li = mk('li'); li.appendChild(mk('span', 'Week ' + a.c + '  ', 'quiet')); li.appendChild(mk('span', '\u201C' + a.t + '\u201D')); if (a.by) li.appendChild(mk('span', '  ' + a.by, 'quiet')); au.appendChild(li); }); body.appendChild(au); }
   if (d.said) { section(body, 'In their words'); saidBlock(body, d.said); (d.saidMore || []).forEach(function (sd) { saidBlock(body, sd); }); }
   // the people the sim holds a tie to: strongest first, each with the tie in the wake's own words, where they are
   // this week, the engine's note on the bond when it carries one, and the pair's latest saved conversation
@@ -2747,7 +2997,9 @@ $('bBack').addEventListener('click', function () { endVisit(false); });
 setPlay(playing);
 // a link can open on one place: #west-oakland, or #west-oakland-at-40 to start 40% of the way down its street
 function fromHash() {
-  var h = (location.hash || '').slice(1), w = h.match(/^who-(.+)$/);
+  var h = (location.hash || '').slice(1), w = h.match(/^who-(.+)$/), pl = h.match(/^place-(\d+)(-inside)?$/);
+  // #place-00041 opens that business where it stands; #place-00041-inside goes into its room (work list M2)
+  if (pl) for (var ph = 0; ph < DATA.hoods.length; ph++) for (var pb = 0; pb < DATA.hoods[ph].biz.length; pb++) if (String(DATA.hoods[ph].biz[pb].id || '').replace(/\D/g, '') === pl[1]) return [ph, 0, null, false, pb, !!pl[2]];
   if (w) { for (var e = 0; e < ALLP.length; e++) if (slug(ALLP[e].d.n) + '-' + String(ALLP[e].d.id || '').replace(/\D/g, '') === w[1]) return [ALLP[e].h, 0, ALLP[e].d]; for (e = 0; e < ALLP.length; e++) if (slug(ALLP[e].d.n) === w[1]) return [ALLP[e].h, 0, ALLP[e].d]; }
   var m = h.match(/^(.*)-at-(\d+)$/), at = 0; if (m) { h = m[1]; at = Math.min(99, +m[2]) / 100; }
   for (var k = 0; k < DATA.hoods.length; k++) if (slug(DATA.hoods[k].name) === h) return [k, at];
@@ -2755,8 +3007,8 @@ function fromHash() {
   var hb = h.match(/^(.*)-homes$/); if (hb) for (k = 0; k < DATA.hoods.length; k++) if (slug(DATA.hoods[k].name) === hb[1] && DATA.hoods[k].block) return [k, at, null, true];
   return [0, 0];
 }
-function start() { var f = fromHash(); clock0 = performance.now(); go(f[0], f[1], f[2], f[3]); requestAnimationFrame(loop); }
-window.addEventListener('hashchange', function () { var f = fromHash(); if (f[2]) { if (!visiting || visiting.d !== f[2]) go(f[0], 0, f[2]); } else if (f[0] !== cur || f[1] || !!f[3] !== blk) go(f[0], f[1], null, !!f[3]); else if (visiting || bizView) endVisit(false); });
+function start() { var f = fromHash(); clock0 = performance.now(); go(f[0], f[1], f[4] != null ? { biz: f[4], inside: f[5] } : f[2], f[3]); requestAnimationFrame(loop); }
+window.addEventListener('hashchange', function () { var f = fromHash(); if (f[4] != null) { if (f[0] !== cur) go(f[0], 0, { biz: f[4], inside: f[5] }); else { startBiz(f[4]); if (f[5]) goInsideNow(f[4]); } } else if (f[2]) { if (!visiting || visiting.d !== f[2]) go(f[0], 0, f[2]); } else if (f[0] !== cur || f[1] || !!f[3] !== blk) go(f[0], f[1], null, !!f[3]); else if (visiting || bizView) endVisit(false); });
 if (document.fonts && document.fonts.ready) { var done = false, kick = function () { if (!done) { done = true; start(); } }; document.fonts.ready.then(kick); setTimeout(kick, 1500); } else start();
 })();
 </script>

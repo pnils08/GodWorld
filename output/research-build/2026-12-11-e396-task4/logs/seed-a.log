@@ -1,0 +1,34 @@
+reading live 1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+
+Edition_Coverage_Ratings C119: 4 rows (window 118,117,116,115,114,113,112,111)
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 2 positive
+Citizen_Media_Usage C119: 18 rows from live C118
+  Lila Mezran byline-landed sandbox-generic_c119_lila-mezran-1
+  Rachel Torres byline-landed sandbox-generic_c119_rachel-torres-2
+  Angela Reyes byline-landed sandbox-generic_c119_angela-reyes-3
+  Mason Ortega byline-landed sandbox-generic_c119_mason-ortega-4
+  Sharon Okafor byline-landed sandbox-generic_c119_sharon-okafor-5
+  Maria Keen byline-landed sandbox-generic_c119_maria-keen-6
+  Celeste Tran byline-landed sandbox-generic_c119_celeste-tran-7
+  Nia Rook byline-landed sandbox-generic_c119_nia-rook-8
+  Jax Caldera byline-landed sandbox-generic_c119_jax-caldera-9
+  Angela Reyes byline-published sandbox-generic_c119_angela-reyes-10
+  Rachel Torres byline-published sandbox-generic_c119_rachel-torres-11
+  Ines Sorensen byline-published sandbox-generic_c119_ines-sorensen-12
+  Tamsin Pruitt byline-published sandbox-generic_c119_tamsin-pruitt-13
+  Anthony Raines byline-published sandbox-generic_c119_anthony-raines-14
+  Elliot Marbury byline-published sandbox-generic_c119_elliot-marbury-15
+  Hal Richmond byline-published sandbox-generic_c119_hal-richmond-16
+  P Slayer byline-published sandbox-generic_c119_p-slayer-17
+  Nia Rook byline-published sandbox-generic_c119_nia-rook-18
+Oakland_Sports_Feed C120: 1 rows
+  A's off-season season-state none rec - streak - names: -
+  Oaks: sandbox has a C120 row, skipped
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 18 to Citizen_Media_Usage; marked rows on the tab now 18
+appended 1 to Oakland_Sports_Feed; marked rows on the tab now 1

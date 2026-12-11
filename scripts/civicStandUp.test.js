@@ -31,8 +31,9 @@ ok(Object.keys(stands).sort().join() === 'building,clinic,housing,park,school,sh
 ok(E.CIVIC51_CONFIG_SEEDS.filter(r => /^civicMoldStand_/.test(r[0])).every(r => r[4] === E.CIVIC51_STAND_SHAPE && r[4].test(r[1])), 'stand rows: every seed is the shape the ensure step checks');
 ok(stands.clinic.ledger === 'business' && stands.clinic.sector === 'Healthcare' && stands.clinic.upkeep === 192308 && stands.clinic.effects.health === 0.12, 'stand rows: the clinic — a Healthcare business, upkeep, relief');
 ok(stands.park.ledger === 'program' && stands.park.placeKind === 'park' && stands.shopping.upkeep === 0 && Object.keys(stands.shopping.effects).length === 0 && stands.housing.ledger === 'none', 'stand rows: a park is a program place; shops cost the city nothing and state no channel; housing has no row of its own');
-ok(!('schoolQuality' in stands.school.effects), 'stand rows: a standing school states no school quality (its reader compounds every Cycle)');
-for (const bad of ['ledger=business;upkeep=5', 'ledger=program;upkeep=5', 'ledger=shop;upkeep=5', 'ledger=none', 'ledger=none;upkeep=5;schoolQuality=0.1', 'ledger=none;upkeep=5;sentiment=-0.1']) {
+ok(!('schoolQuality' in stands.school.effects), 'stand rows: the seeded standing school states no school quality (the builder sets it; engine.396 routes it off the Funding-growing bus)');
+ok(E.parseCivicMoldStand_('ledger=business;sector=Education;upkeep=153846;sentiment=0.02;schoolQuality=0.03').effects.schoolQuality === 0.03, 'stand rows: schoolQuality is a stand channel (engine.396 Task 2a)');
+for (const bad of ['ledger=business;upkeep=5', 'ledger=program;upkeep=5', 'ledger=shop;upkeep=5', 'ledger=none', 'ledger=none;upkeep=5;schoolQuality=-0.1', 'ledger=none;upkeep=5;sentiment=-0.1']) {
   let threw = false; try { E.parseCivicMoldStand_(bad); } catch (e) { threw = true; } ok(threw, 'stand rows: "' + bad + '" is refused'); }
 ok(Object.keys(E.civicMoldStands_({ config: { civicMold_event: SEEDS.civicMold_event } })).length === 0, 'stand rows: none on World_Config → nothing stands');
 

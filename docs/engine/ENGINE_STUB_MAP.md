@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-10 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-11 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -102,6 +102,9 @@
   Sheets: World_Config
 
 - **ensureEngine192Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine396Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine286Config_(ss)**
@@ -445,7 +448,7 @@
 
 - **applyInitiativeImplementationEffects_(ctx)**
   Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.schoolStandingLift, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
@@ -480,6 +483,10 @@
 - **cityChargeNetWorth_(row, iNW, iDebt, amount)**
 
 - **postTreasuryRevenue_(ctx, counterparty, amount, note, allowZero)**
+  Reads: S.treasury
+  Sheets: City_Treasury
+
+- **postTreasuryExpense_(ctx, counterparty, amount, note, allowZero)**
   Reads: S.treasury
   Sheets: City_Treasury
 
@@ -939,8 +946,20 @@
 
 - **schoolDriftConfig_(ctx)**
 
+- **schoolMoneyDial_(ctx, key, min, max, integerOnly)**
+
+- **schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle)**
+  Reads: S.cycleOfYear
+
+- **schoolRentRatios_(ctx)**
+  Reads: S.neighborhoodState
+
+- **postPublicSchools_(ctx, demographics, cycle)**
+  Reads: S.publicSchools, S.treasury
+  Writes: S.publicSchools
+
 - **driftNeighborhoodEducation_(ctx, demographics)**
-  Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState
+  Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState, S.schoolStandingLift
   Writes: S.schoolDrift
 
 ## Phase 4: Events (`phase04-events/`)
@@ -1173,7 +1192,10 @@
 
 - **graduationTradeTrack_(skillTags)**
 
-- **graduationCredential_(current, schoolQuality, skillTags)**
+- **graduationFourYearAt_(ctx)**
+  Config: ctx.config.graduationFourYearAt
+
+- **graduationCredential_(current, schoolQuality, skillTags, fourYearAt)**
 
 - **hasGraduated_(lifeHistory)**
 
@@ -2080,7 +2102,20 @@
   Reads: S.storyHooks
   Writes: S.storyHooks
 
-- **updateMinorSchoolQuality_(ss, ctx, cycle)**
+- **schoolDial_(ctx, key, min, max)**
+
+- **settleDials_(ctx)**
+
+- **privateSchoolHouseholds_(ss, ctx)**
+  Sheets: Household_Ledger
+
+- **readSchoolRoll_(ss)**
+
+- **hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt)**
+
+- **missedK8Pass_(ss, ctx, cycle, rng, chance)**
+
+- **updateMinorSchoolQuality_(ss, ctx, cycle, rng)**
   Reads: S.heritage
   Sheets: Neighborhood_Demographics
 
@@ -2328,6 +2363,16 @@
 
 - **homeAnnualTax_(ctx, price)**
   Config: ctx.config.propertyTaxRate
+
+- **ensureSchoolPathColumn_(sheet, header)**
+
+- **schoolPathPlan_(households)**
+
+- **collectPrivateSchool_(ss, ctx, cycle)**
+  Sheets: Household_Ledger
+
+- **S_privateSchoolPublish_(ctx, cycle, results, plan)**
+  Writes: S.privateSchools
 
 - **collectPropertyTax_(ss, ctx, cycle)**
   Reads: S.businessTax, S.careJusticeDemand, S.storyHooks, S.treasury
@@ -5190,4 +5235,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1895
+**Functions mapped:** 1912

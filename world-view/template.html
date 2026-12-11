@@ -238,7 +238,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 </div>
 <div id="places" hidden><svg id="cityMap" role="img" aria-label="The neighborhoods, drawn by which border which"></svg><p id="mapNote"></p><ul id="placeList"></ul></div>
 <div id="people" hidden><div class="in">
-  <label for="q">Find someone by name, job or neighborhood</label>
+  <label for="q">Find someone by name, job, neighborhood, or anything in their week</label>
   <input id="q" type="search" autocomplete="off" spellcheck="false">
   <p id="pcount"></p>
   <ul id="peopleList"></ul>
@@ -1436,7 +1436,7 @@ function facts() {
   // where the street stands on the direction scale, in the engine's own word (decay | steady | growth)
   if (H.state && !H.isBlock) bits.push([(H.state.scale > 0 ? '+' : H.state.scale < 0 ? '\u2212' : '') + Math.abs(H.state.scale), ' ' + H.state.dir + (H.state.since ? ' since week ' + H.state.since : '') + (H.state.test ? ' (look-test)' : '')]);
   // a night out: the calendar's name, and the engine's own three tiers for it
-  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? ' on this street' : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.test ? ' (look-test)' : '')]);
+  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? (H.night.w >= 1 ? ' on this street' : ' this week') : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.test ? ' (look-test)' : '')]);
   $('hood').textContent = H.name;
   $('canon').textContent = H.isBlock ? 'The residential block, off the main street' : world.ST.q ? '“' + world.ST.q + '”' : '';
   var fx = $('facts'); fx.textContent = 'Week ' + DATA.cycle + '. ';
@@ -1792,7 +1792,9 @@ window.addEventListener('blur', function () { held = {}; });
 Array.prototype.forEach.call(document.querySelectorAll('#keys button'), function (b) { b.addEventListener('click', function (e) { if (e.detail) b.blur(); }); });
 $('places').addEventListener('click', function (e) { if (e.target.id === 'places') { $('places').hidden = true; $('bPlaces').textContent = 'Places'; } });
 var ALLP = [];
-DATA.hoods.forEach(function (H, hi) { H.people.forEach(function (d) { ALLP.push({ h: hi, d: d, hood: H.name, key: (d.n + ' ' + (d.role || '') + ' ' + H.name).toLowerCase() }); }); });
+DATA.hoods.forEach(function (H, hi) { H.people.forEach(function (d) { ALLP.push({ h: hi, d: d, hood: H.name, key: (d.n + ' ' + (d.role || '') + ' ' + H.name).toLowerCase(),
+  // the rest a search reads (2026-12-10): their id, where they work or worked, what they run, their home street, every line of their week, what they said
+  more: [[d.id || ''], [d.emp ? 'Works at ' + d.emp : ''], [d.fmr && d.fmr !== 'self-employed' ? 'Formerly at ' + d.fmr : ''], (d.runs || []).map(function (x) { return 'Key person at ' + x.n; }), [d.lives ? 'Lives in ' + d.lives : ''], d.all.map(function (a) { return a[1]; }), [d.said ? '\u201C' + d.said.x + '\u201D' : '']].reduce(function (a, b) { return a.concat(b); }, []).filter(Boolean) }); }); });
 var BYID = {}; ALLP.forEach(function (e) { if (e.d.id) BYID[e.d.id] = e; });
 // by name, for rows that name a person without an id (the sports feed): only a name one person on the page has
 var BYNAME = {}, NAMEN = {}; ALLP.forEach(function (e) { NAMEN[e.d.n] = (NAMEN[e.d.n] || 0) + 1; }); ALLP.forEach(function (e) { if (NAMEN[e.d.n] === 1) BYNAME[e.d.n] = e; });
@@ -1810,19 +1812,28 @@ DATA.hoods.forEach(function (H, hi) { (H.notes || []).forEach(function (nt, ni) 
   else if (nt.k === 's' && nt.names) nt.names.split(/,\s*/).forEach(function (raw) { var e = BYNAME[raw.replace(/\s*\([^)]*\)\s*$/, '')]; if (e) put(e.d.id, 'Named on the sports feed: ' + nt.x); });
 }); });
 ALLP.sort(function (a, b) { return (a.d.tier || 9) - (b.d.tier || 9) || (b.d.fame || 0) - (a.d.fame || 0) || b.d.all.length - a.d.all.length || (a.d.n < b.d.n ? -1 : 1); });
+var PSHOW = 60, PQ = null;
 function listPeople() {
-  var q = $('q').value.trim().toLowerCase(), ul = $('peopleList'), hits = q ? ALLP.filter(function (e) { return e.key.indexOf(q) >= 0; }) : ALLP;
+  var q = $('q').value.trim().toLowerCase(), ul = $('peopleList'), hits = ALLP.map(function (e) { return { e: e }; });
+  if (q !== PQ) { PQ = q; PSHOW = 60; }
+  if (q) {
+    // a name, job or street first; then anyone whose id, work, home, a line of their week or own words holds it, with that line shown
+    var named = ALLP.filter(function (e) { return e.key.indexOf(q) >= 0; }), rest = [];
+    ALLP.forEach(function (e) { if (e.key.indexOf(q) >= 0) return; for (var i = 0; i < e.more.length; i++) if (e.more[i].toLowerCase().indexOf(q) >= 0) { rest.push({ e: e, why: e.more[i] }); return; } });
+    hits = named.map(function (e) { return { e: e }; }).concat(rest);
+  }
   ul.textContent = '';
-  hits.slice(0, 60).forEach(function (e) {
-    var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button';
-    b.textContent = e.d.n; sm.textContent = (e.d.role ? e.d.role + ' · ' : '') + e.hood; b.appendChild(sm);
+  hits.slice(0, PSHOW).forEach(function (h) {
+    var e = h.e, li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button';
+    b.textContent = e.d.n; sm.textContent = (e.d.role ? e.d.role + ' · ' : '') + e.hood + (h.why ? ' · ' + (h.why.length > 110 ? h.why.slice(0, 108) + '…' : h.why) : ''); b.appendChild(sm);
     b.addEventListener('click', function () { closePeople(); go(e.h, 0, e.d); });
     li.appendChild(b); ul.appendChild(li);
   });
+  if (hits.length > PSHOW) { var ml = document.createElement('li'), mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Show ' + Math.min(60, hits.length - PSHOW) + ' more'; mb.addEventListener('click', function () { PSHOW += 60; listPeople(); }); ml.appendChild(mb); ul.appendChild(ml); }
   var hidden = q ? (DATA.notShown || []).filter(function (e) { return (e.n + ' ' + (e.role || '')).toLowerCase().indexOf(q) >= 0; }) : [];
   hidden.slice(0, 12).forEach(function (e) { var li = document.createElement('li'), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button'; b.disabled = true; b.textContent = e.n; sm.textContent = 'Had a week on record, not on a street: ' + e.why + '.'; b.appendChild(sm); li.appendChild(b); ul.appendChild(li); });
   if (!hits.length && hidden.length) { $('pcount').textContent = hidden.length + ' recorded this week but not shown on a street.'; return; }
-  $('pcount').textContent = hits.length ? (q ? hits.length + ' found' : ALLP.length + ' people had a week on record') + (hits.length > 60 ? ', showing 60. Type to narrow it.' : '.') : 'Nobody by that name had a week on record.';
+  $('pcount').textContent = hits.length ? (q ? hits.length + ' found' : ALLP.length + ' people had a week on record') + (hits.length > PSHOW ? ', showing ' + PSHOW + '.' : '.') : 'Nobody had a week on record that says that.';
 }
 // what is under a tap: the nearest person or business sign/front, judged on screen
 function pick(px, py) {
@@ -2684,6 +2695,7 @@ function startVisit(d) {
   if (d.from) lines.push('From ' + d.from + '.');
   if (d.emp) lines.push('Works at ' + d.emp + '.');
   else if (d.fmr) lines.push(d.fmr === 'self-employed' ? 'Formerly self-employed.' : 'Formerly at ' + d.fmr + '.');
+  if (d.care) lines.push('In care since week ' + d.care.since + ': ' + d.care.cause + '.');
   if (d.runs) lines.push('Key person at ' + d.runs.map(function (x) { return x.n + ' (' + x.hood + ')'; }).join(', ') + '.');
   if (d.mods) lines.push((d.arch ? d.arch + ': ' : '') + d.mods + '.');
   $('pName').textContent = d.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });

@@ -128,6 +128,14 @@ biz.forEach(x => { (String(x.Key_Personnel || '').match(/POP-\d+/g) || []).forEa
 function history(text) {
   return String(text || '').split('\n').map(l => /^(Y(\d+)C(\d+))\s+—\s+\[([^\]]+)\]\s+(.+)$/.exec(l.trim())).filter(m => m && (Number(m[2]) - 1) * 52 + Number(m[3]) < Number(CYCLE)).slice(-6).reverse().map(m => [m[1], m[5]]);
 }
+// A hospital stay still open this cycle (work list N5; builder 2026-11-29: "a quiet presence"): the person's page
+// says it beside their lines, from the Hospital_Ledger row's own cause and admit cycle. Open is the health desk's
+// rule (scripts/buildHealthSlice.js stayOpen, engine.364): admitted by this cycle, no discharge or one past it —
+// never StatusNow, which three closed pre-engine.364 rows still carry as 'active'. Nothing is drawn on the street.
+const openStay = new Map();
+{ let hosp = []; try { hosp = rd('Hospital_Ledger'); } catch (e) { console.warn('world-view: no Hospital_Ledger in the dump; no open stays on a person\'s page'); }
+  const num = v => (String(v == null ? '' : v).trim() === '' || !isFinite(Number(v)) ? null : Number(v));
+  hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); }
 function who(id) {
   const L = ledger.get(id), o = {};
   if (L) {
@@ -149,6 +157,7 @@ function who(id) {
     const rn = runs.get(id); if (rn) o.runs = rn.map(x => ({ id: x.BIZ_ID, n: x.Name, hood: x.Neighborhood }));
     const hist = history(L.LifeHistory); if (hist.length) o.hist = hist;
   }
+  const st = openStay.get(id); if (st) o.care = st;
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -436,7 +445,7 @@ const BLOCK_MIN = 60; // a residential block is at least this long, however few 
 // phase02-world-state/getSimHoliday.js). The sheet says where and how much: the row's Scenes tags (`FirstFriday:4`,
 // `Halloween:3`; authored canon). The tiers are the engine's own (applyCityDynamics.js applyHolidayModifiers_): a First
 // Friday weight of 3 or more is the arts walk's epicentre, 1 or 2 spillover, none the citywide lift (said in the top
-// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it. The name on the banner is the
+// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it; elsewhere it is said, not drawn. The name on the banner is the
 // street's own world event when the week's ledger has one ("KONO First Friday Gallery Hop"), else the calendar's label.
 // NIGHT=<FirstFriday|Halloween|...> draws every street as if the calendar said so (a look-test; the top line says so).
 const nightTest = process.env.NIGHT || '';
@@ -450,7 +459,8 @@ if (nightTest) console.warn('world-view: NIGHT — every street is drawn as on '
     const rowHol = String(row.Holiday || '').trim(), ff = /^true$/i.test(String(row.FirstFriday)) || nightTest === 'FirstFriday';
     const hol = nightTest && nightTest !== 'FirstFriday' ? nightTest : rowHol && rowHol !== 'none' ? rowHol : '';
     let night = null;
-    if (hol && scenes[hol] > 0) night = { n: hol, label: labelOf(hol), w: scenes[hol] };
+    // a holiday the street's Scenes do not carry is still the calendar's week: said in the top line, nothing drawn (weight 0, as a First Friday off the walk is)
+    if (hol) night = { n: hol, label: labelOf(hol), w: scenes[hol] || 0 };
     if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = { n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 };
     if (night) { if (nightTest) night.test = 1; h.night = night; }
   });

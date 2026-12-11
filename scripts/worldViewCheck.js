@@ -36,6 +36,7 @@ function readSources(root) {
     reflections: readRows(path.join(beats, 'Reflection_Intake.jsonl')),
     businesses: readRows(path.join(beats, 'Business_Ledger.jsonl')),
     households: readRows(path.join(beats, 'Household_Ledger.jsonl')),
+    hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
     style: require(path.join(root, 'world-view/hoods.js')),
@@ -162,14 +163,14 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
   // A street's night out (work list I8): shown only when the street's own sheet row says the week is one (FirstFriday
-  // TRUE, or a Holiday its Scenes carry), at the weight its Scenes give. A look-test build (NIGHT=) is reported.
+  // TRUE, or the row's Holiday), at the weight its Scenes give (0: said in the top line, nothing drawn). A look-test build (NIGHT=) is reported.
   {
     const rows = readRows(path.join(process.env.BEATS ? path.resolve(process.env.BEATS) : path.join(__dirname, '..', 'output', 'beats'), 'Neighborhood_Map.jsonl')).filter(r => String(r.Cycle) === String(build.data.cycle)), on = [];
     build.data.hoods.forEach(h => {
       const n = h.night; if (!n) return;
       if (n.test) { on.push(h.name + ' (look-test)'); return; }
       const row = rows.find(r => r.Neighborhood === h.name), sc = {}; String((row || {}).Scenes || '').split(',').forEach(t => { const m = t.trim().match(/^([A-Za-z]+):(\d+)$/); if (m) sc[m[1]] = +m[2]; });
-      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n && sc[n.n] > 0);
+      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n);
       if (!ok) fail('night', h.name, `drawn as on ${n.n}; the sheet row does not say so`);
       else if (n.w !== (sc[n.n] || 0)) fail('night', h.name, `${n.n} weight ${n.w}, the sheet's Scenes give ${sc[n.n] || 0}`);
       else on.push(`${h.name} ${n.label} ${n.w}`);
@@ -353,6 +354,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
           }
           if (p.home.type !== (home.HouseholdType || '') || p.home.housing !== (home.HousingType || '')) fail('home', where, 'household type/housing mismatch');
         }
+      }
+      { // an open hospital stay on the page is the Hospital_Ledger row's own, and every open stay of a shown person is on it
+        const stay = (sources.hospital || []).find(r => r.POPID === id && String(r.Cause || '').trim() && String(r.AdmitCycle).trim() !== '' && Number(r.AdmitCycle) <= Number(cycle) && (String(r.DischargeCycle || '').trim() === '' || Number(r.DischargeCycle) > Number(cycle)));
+        if (p.care !== undefined && !(stay && p.care.since === Number(stay.AdmitCycle) && p.care.cause === String(stay.Cause).trim())) fail('care', where, 'no open Hospital_Ledger stay says this');
+        if (stay && p.care === undefined) fail('care', where, 'an open Hospital_Ledger stay is not on their page');
       }
       if (p.emp !== undefined) {
         const emp = businesses.get(l.EmployerBizId);

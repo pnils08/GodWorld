@@ -504,18 +504,24 @@ function clearOwnPageSpeech(flags, pageLines) {
     const page = (pageLines || []).find(p => p && p.name && claim.indexOf(foldQuoteText(p.name)) >= 0 &&
       spans.every(q => bareText(p.text).indexOf(bareText(q)) >= 0));
     if (!page) continue;
-    f.severity = 'cleared';
-    f.cleared = { check: 'own-page', customId: page.customId, owner: page.name,
-      note: 'the quoted words are on ' + page.name + "'s own page, word for word" };
-    cleared.push(f);
+    cleared.push({ claim: f.claim, issue: f.issue, modelSeverity: f.severity, check: 'own-page', customId: page.customId, owner: page.name,
+      note: 'the quoted words are on ' + page.name + "'s own page, word for word — not a finding" });
   }
+  // A cleared entry is no finding: it leaves the list every reader treats as findings (the flags file, Discord, the
+  // send-back's "every flag") and is kept beside it.
+  for (const c of cleared) { const i = (flags || []).findIndex(f => f.claim === c.claim && f.issue === c.issue); if (i >= 0) flags.splice(i, 1); }
   return cleared;
+}
+// The gate's pass after the clear: the model's own contract is "pass = zero high-severity flags".
+function passAfterClear(verdictPass, flags, clearedCount) {
+  const high = (flags || []).filter(f => String((f && f.severity) || '').toLowerCase() === 'high').length;
+  return verdictPass === true || (clearedCount > 0 && verdictPass === false && high === 0);
 }
 
 // pipeline.114 — the other direction. Replay 2026-12-10 (Jax C119, "always the last to know" changed to "never the
 // first to hear" inside Delia Vargas-Ruiz's quote): shown her page, the model passed the altered line three runs of
 // three. Word-for-word is a machine check. A quoted span in the draft (>= 6 words) that is on no shown page, no
-// journal line, no interview record and no approved fact, yet runs close to a stretch of a shown page (>= 60% of its
+// journal line, no interview record and no approved fact, yet runs close to a stretch of a shown page (>= 75% of its
 // words, in order), is that citizen's line changed — high, deterministic. A span split by an ellipsis is checked part
 // by part. Wholly invented speech (close to no page) stays the model's finding.
 // Grammar words a reporter drops or swaps when fitting a quote into a sentence ("this mix" printed "a mix", "around
@@ -542,7 +548,7 @@ function isRunOf(needle, hay) {
   }
   return false;
 }
-const ALTERED_MIN_WORDS = 6, ALTERED_RATIO = 0.6;
+const ALTERED_MIN_WORDS = 6, ALTERED_RATIO = 0.75;   // 0.6 matched a different speaker's six words sharing a job title with a page (Celeste C118)
 function alteredPageQuotes(draftProse, pageLines, approvedTexts) {
   const out = [];
   const pages = (pageLines || []).filter(p => p && p.text).map(p => {
@@ -551,21 +557,37 @@ function alteredPageQuotes(draftProse, pageLines, approvedTexts) {
   });
   if (!pages.length) return out;
   const known = pages.map(x => x.bare).concat((approvedTexts || []).map(bareText));
+  const knownWords = known.map(t => wordsOf(t));
   const spans = [];
-  const re = /"([^"]+)"/g;
-  const prose = foldQuoteText(draftProse);
-  let m;
-  while ((m = re.exec(prose))) for (const part of m[1].split(/\s*\[?\s*(?:\.\.\.|\u2026)\s*\]?\s*/)) {
-    const q = part.trim().replace(/[.,;:!?]+$/, '').trim();
-    if (q && spans.indexOf(q) < 0) spans.push(q);
-  }
-  for (const q of spans) {
+  // Quote marks pair inside one paragraph: an odd mark or a quote left open across a break must not turn the
+  // reporter's own prose between two quotes into a "span". Each span keeps the paragraph it sits in and the one
+  // before it — where the speaker is named.
+  const paras = String(draftProse || '').split(/\n\s*\n/);
+  paras.forEach((para, pi) => {
+    const re = /"([^"]+)"/g;
+    const prose = foldQuoteText(para);
+    const near = (pi > 0 ? paras[pi - 1] + '\n' : '') + para;
+    let m;
+    while ((m = re.exec(prose))) for (const part of m[1].split(/\s*\[?\s*(?:\.\.\.|\u2026)\s*\]?\s*/)) {
+      const whole = part.trim().replace(/[.,;:!?]+$/, '').trim();
+      if (!whole) continue;
+      // A span that is not one unbroken run of a known text is read sentence by sentence: page sentences joined
+      // with one left out are each still the citizen's words (Farrah C118, Carlos Presti); a changed one is caught alone.
+      const pieces = knownWords.some(t => isRunOf(wordsOf(whole), t)) ? [whole]
+        : whole.split(/(?<=[.!?])\s+/).map(x => x.trim().replace(/[.,;:!?]+$/, '').trim()).filter(Boolean);
+      for (const q of pieces) if (!spans.some(x => x.q === q)) spans.push({ q, near });
+    }
+  });
+  for (const { q, near } of spans) {
     const qw = wordsOf(q);
     if (qw.length < ALTERED_MIN_WORDS) continue;
-    const qb = bareText(q);
-    if (known.some(t => t.indexOf(qb) >= 0)) continue;
+    // word for word = an unbroken run of the words (markdown marks, dashes and quote marks are not words)
+    if (knownWords.some(t => isRunOf(qw, t))) continue;
     let best = null;
-    for (const pg of pages) {
+    // Only a page whose owner the paragraph (or the one before) names: six words that happen to sit on another
+    // citizen's page are not that citizen misquoted (collision run 2026-12-10: Manfred Owens's "handles the stuff
+    // nobody talks about" against Clearence Leighton's page).
+    for (const pg of pages.filter(x => draftNamesOwner(near, x.p.name))) {
       const win = qw.length + 3;
       for (let i = 0; i < pg.words.length; i++) {
         if (qw.indexOf(pg.words[i]) < 0) continue;                       // a window starts on a shared word
@@ -574,6 +596,7 @@ function alteredPageQuotes(draftProse, pageLines, approvedTexts) {
       }
     }
     if (!best) continue;
+    // Loose, not altered: the page's words with grammar words dropped or swapped.
     const loose = isRunOf(qw.filter(w => !LOOSE_WORDS.has(w)), best.pg.core);
     out.push({ severity: loose ? 'low' : 'high', check: loose ? 'page-quote-loose' : 'page-quote-altered', customId: best.pg.p.customId,
       claim: '"' + q + '"',
@@ -967,10 +990,13 @@ async function main() {
   const flagsArr = Array.isArray(verdict.flags) ? verdict.flags : [];
   // pipeline.114: a speech finding on words that are the named citizen's own page line is cleared, on the record.
   const ownPageCleared = clearOwnPageSpeech(flagsArr, reviewContext && reviewContext.pageLines);
-  if (ownPageCleared.length) console.log('own-page speech cleared: ' + ownPageCleared.map(f => f.cleared.customId).join(', '));
+  if (ownPageCleared.length) console.log('own-page speech cleared: ' + ownPageCleared.map(f => f.customId).join(', '));
   const highSevCount = flagsArr.filter(f => (f.severity || '').toLowerCase() === 'high').length;
   // The model's pass is "zero high-severity flags" (its own contract): with its only high findings cleared, it passes.
-  const modelPass = verdict.pass === true || (ownPageCleared.length > 0 && verdict.pass === false && highSevCount === 0);
+  const modelPass = passAfterClear(verdict.pass, flagsArr, ownPageCleared.length);
+  if (ownPageCleared.length && modelPass && verdict.pass !== true) {
+    verdict.summary = 'Passed: the ' + ownPageCleared.length + ' speech finding(s) the model raised are the named citizen\'s own page words (cleared).';
+  }
 
   // Deterministic blockers (S344) — these OVERRIDE a model pass. The judge model
   // approved a draft that leaked two POPIDs inside a whole-doc fence and carried a
@@ -1025,6 +1051,7 @@ async function main() {
     flagCount: Array.isArray(verdict.flags) ? verdict.flags.length : null,
     highSeverityCount: Array.isArray(verdict.flags) ? highSevCount : null,
     ownPageCleared: ownPageCleared.length,
+    clearedFlags: ownPageCleared,
     summary: verdict.summary || '',
     review: verdict.review || (reviewContext ? {
       profileId: reviewContext.profile.id,
@@ -1103,5 +1130,5 @@ module.exports = {
   scanEngineVerbiage,
   scanStructuralJunk,
   contractWordFloor, contractWordCount, buildContractPrompt, parseContractScore, // pipeline.77
-  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, alteredPageQuotes, // pipeline.85; journal lines pipeline.111
+  pageLinesFromManifest, journalLinesFromManifest, PAGE_LINE_CAP, pageTokensFromFacts, draftNamesOwner, clearOwnPageSpeech, passAfterClear, alteredPageQuotes, // pipeline.85; journal lines pipeline.111
 };

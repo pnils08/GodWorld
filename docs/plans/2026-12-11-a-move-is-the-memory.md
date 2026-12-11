@@ -28,6 +28,8 @@ pointers:
 
 **Builder's words (2026-12-11, after the build):** "Why can't people just move without it being so dramatic? People move up and down , why does it have to be some city wide issue ? … Why can't I hear about a family moving down and it not be about displacement ? / This was all / Pattern matching , who knows what you broke / You def editied a ton of shit with no approvals / Blind edits for 40 minutes 👍🏻 / I've approved nothing / Nothing has been shown to me to be edited in this session". The live Node side was reverted the same minute (`dd23f86a4` reverts `a416f0577`); branch e381 kept, never pushed to the sandbox. Nothing is rebuilt or re-landed without each change shown to him first.
 
+**Builder's words (2026-12-11):** "There is not rent climbing , no one is being. Priced out , it's a game , you ascend or fall back , it's not a housing issue it's the game ." Earlier: "Why can't I hear about a family moving down and it not be about displacement ?"
+
 **Goal:** every move's logged line says from, to and a true why in plain words, and the citizen still holds it weeks later.
 
 **Rows:** engine.381 · **Owner:** engine-sheet
@@ -111,6 +113,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder: a game — ascend or fall back, not a housing issue. A move down reads as moving down (Task 2 rebuilt on that, no housing-cost wording).
 
 - 2026-12-11 (engine-sheet) — Bench PASS both arms: flagged-to-leave 22 → 1, exodus hooks 2 → 0, premise lines to reporters 14 → 0, no new errors. To the builder for PROD.
 

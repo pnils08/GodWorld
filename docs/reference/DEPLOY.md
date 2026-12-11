@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-11 17:35, research-build, engine.394 Task 4 — in use):** research-build holds SANDBOX 1004. Two C120 arms from fresh live syncs, no plant: a = PROD stage 122, b = stage 122 + the three Task 4 files at `cb457dd0f` (feed form notes, two comment blocks). Folder `output/research-build/2026-12-11-e394t4-bench/`.
+
 **Current (2026-12-11 17:20, engine-sheet):** PROD = **stage 122 @257** (stage 121 + engine.381 A + the week count, 1 file at `d4738cc95`: `phase05-citizens/migrationTrackingEngine.js`; manifest `output/engine-sheet/2026-12-11-e381-ac/stage122.sha256`; DEPLOY_HISTORY §PROD stage 122). **A bench or PROD push based on stage 121 now has a stale base — rebase on `stage122.sha256`.** Bench SANDBOX 1004 **@368 = stage 121** (one behind PROD; restored after the three arms, pull-back = `bench-pushed-base.sha256` there), data synced to live C119, guard 0, fire record C120 cleared, checkpoint cleared. Free for the next user; the next push bases on stage 122.
 
 **Current (2026-12-11 16:16, research-build):** PROD = **stage 121 @256** (stage 120 + engine.402, 2 files at `53c0372bf`: `phase05-citizens/processAdvancementIntake.js`, `phase05-citizens/migrationTrackingEngine.js`; manifest `output/research-build/2026-12-11-e402-bench/stage121.sha256`; DEPLOY_HISTORY §PROD stage 121). **A bench or PROD push based on stage 120 now has a stale base — rebase on `stage121.sha256`; engine.381's edit to `migrationTrackingEngine.js` (processRelocations_ reason block) merges clean with engine.402's (`git merge-tree` e402 × e381-two clean 12-11).**

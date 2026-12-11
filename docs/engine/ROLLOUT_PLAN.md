@@ -100,6 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 LIVE @250 (smoke C120 Sun 2026-12-13); Task 3 merged 12-10; next 2 (after Cut 7), 4, 5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
+| engine.396 | Schools, public and private: Task 1 LIVE @252 (read C120 Sun 2026-12-13); 2a, 2b built, dials off — bench next, then 4, 5 | in-progress | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -109,9 +110,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
-| engine.396 | Schools, public and private (builder 12-10): child's own score, quarterly school money, college years. Designed 12-11; next build Task 1, then 2a, 2b, 5 | ready | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
 
-| infrastructure.19 | Oakland week flight: 12-10 builds on the page at the next publish. Next: README §Next up — C120 read, the light, friend-crossing smoke; ideas listed | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| infrastructure.19 | Oakland week flight: day light on (12-11), door move, lighter page built; live at the next publish. Next: README §Next up — C120 read; ideas are his | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |

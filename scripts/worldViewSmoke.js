@@ -55,6 +55,29 @@ const { chromium } = require('playwright');
   out.day0 = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayHeld = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayRuns = await dayRead();
+  // a friend across the road, seen to arrive (work list N17): the look-test knob takes every chance to go over, the
+  // clock is stepped with nothing drawn (__wv.tick) until someone who set off for a friend has crossed and met them, or
+  // the pass down the street ends. The busiest streets, each part of the day, until one does.
+  { const order = WV.hoods.map(h => [slugOf(h.name), h.people.length]).sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0]); out.tie = { setOff: 0, runs: 0 };
+    for (const hood of order) { for (const part of [0, 1, 2]) {
+      const tp = await b.newPage({ viewport: { width: 420, height: 800 } }); tp.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+      await tp.addInitScript(pt => { window.WV_DEBUG = { tie: true, manual: true, part: pt }; }, part);
+      await tp.goto('file://' + require('path').resolve(process.argv[2]) + '#' + hood, { waitUntil: 'load' }); await tp.waitForTimeout(3500);
+      const r = await tp.evaluate(() => { let n = 0, ok = true; while (n < 2400 && ok && !(window.__wvTieMet >= 1)) { for (let i = 0; i < 100 && ok; i++) ok = __wv.tick(0.05); n += 100; }
+        return { sim: n * 0.05, over: window.__wvTieOver || 0, crossed: (window.__wvX || []).filter(x => x[2] === 'tie').length, met: window.__wvTieMet || 0 }; });
+      await tp.close(); out.tie.runs++; out.tie.setOff += r.over;
+      if (r.met && r.crossed) { out.tie.met = hood + ', ' + ['morning', 'afternoon', 'evening'][part] + ': ' + r.over + ' set off, ' + r.crossed + ' over the stripes, ' + r.met + ' met, in ' + r.sim + ' s of street time'; break; } }
+      if (out.tie.met) break; } }
+  // through the door (work list I11): from a business's front, Go inside walks up and lands in the room; the way back lands outside
+  if (T.link) { const gp = await b.newPage({ viewport: { width: 420, height: 800 } }); gp.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+    await gp.goto('file://' + require('path').resolve(process.argv[2]) + '#place-' + T.link.num, { waitUntil: 'load' }); await gp.waitForTimeout(4000);
+    const tap = re => gp.evaluate(src => { const x = Array.from(document.querySelectorAll('button')).filter(q => new RegExp(src).test(q.textContent.trim()))[0]; if (x) x.click(); return !!x; }, re);
+    const inNow = () => gp.evaluate(() => document.body.classList.contains('inside'));
+    out.door = [await tap('^Go inside$')]; await gp.waitForTimeout(2500); out.door.push(await inNow()); out.door.push(await tap('^Back to the front of|^Back outside')); await gp.waitForTimeout(2500); out.door.push(await inNow()); await gp.close(); }
+  // the 3D library blocked (work list M3): the page says so in plain words and shows no dead keys
+  { const np = await b.newPage({ viewport: { width: 420, height: 800 } }); await np.route(/cdnjs|jsdelivr/, r => r.abort());
+    await np.goto('file://' + require('path').resolve(process.argv[2]), { waitUntil: 'load' }); await np.waitForTimeout(1500);
+    out.no3d = await np.evaluate(() => { const n = document.getElementById('note'), k = document.getElementById('keys'); return [n.hidden, n.textContent, k ? getComputedStyle(k).display : 'none']; }); await np.close(); }
   const hallAll = out.hall; if (out.hall.length > 300) out.hall = out.hall.slice(0, 120) + ' … ' + out.hall.slice(out.hall.search(/worked this week/i), out.hall.search(/worked this week/i) + 520);
   console.log(JSON.stringify(out, null, 1)); console.log(errs.slice(0, 8).join('\n') || 'no page errors');
   await b.close();
@@ -68,9 +91,9 @@ const { chromium } = require('playwright');
   if (out.day0[0] !== 'Morning/Afternoon/Evening' || out.day0[1] !== 0) bad.push('a street did not open on its morning with the three parts under its facts');
   if (out.dayHeld[1] !== 2 || !/held/.test(out.dayHeld[2])) bad.push('a tap on Evening did not hold the street at evening');
   if (/held/.test(out.dayRuns[2])) bad.push('a second tap did not let the day run');
-  // the light of the day (I7 cut 2): behind a build switch; on, the morning is daylight; on or off, a street held at evening is the dusk
+  // the light of the day (I7 cut 2): the morning is daylight unless the page was built LIGHT=0; either way a street held at evening is the dusk
   if (out.dayHeld[3]) bad.push('a street held at evening is in daylight');
-  console.log('the light of the day: ' + (out.day0[3] ? 'on (this page was built with LIGHT=1)' : 'off (one dusk)'));
+  console.log('the light of the day: ' + (out.day0[3] ? 'on' : 'off (this page was built with LIGHT=0: one dusk)'));
   const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]); if (!(outOf(out.day0[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(out.day0[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
   if (!/Elected.*Mayor.*Council.*District 1.*Appointed \(\d+\)/i.test(hallAll)) bad.push('city hall did not list its seats, elected first');
   if (!T.hall || !T.hall.worked) skipped.push('no seat worked an initiative this week'); else if (!/Worked this week.*(District \d|Mayor)/i.test(hallAll)) bad.push('city hall did not show the week\'s council work');
@@ -80,6 +103,9 @@ const { chromium } = require('playwright');
   if (!/Back to the front of/.test(out.room)) bad.push('a link into a room did not go inside');
   if (!T.paper) skipped.push('nobody on a street is in a printed piece'); else if (!/Week \d+/.test(out.paper)) bad.push('a person named in a printed piece does not show it');
   if (!T.hall || !T.hall.bets) skipped.push('nobody on city hall\'s street has a slip'); else if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
+  if (!T.link) skipped.push('no business on a street to go into'); else if (!(out.door[0] && out.door[1] === true && out.door[2] && out.door[3] === false)) bad.push('Go inside did not land in the room, or the way back did not land outside (' + out.door.join(',') + ')');
+  if (out.no3d[0] || !/did not load/.test(out.no3d[1]) || out.no3d[2] !== 'none') bad.push('with the 3D library blocked the page did not say so, or left its keys up');
+  if (out.tie.met) console.log('a friend across the road: ' + out.tie.met); else if (!out.tie.setOff) skipped.push('nobody had a friend across the road on the six busiest streets'); else bad.push(out.tie.setOff + ' set off across the road for a friend on the six busiest streets and none was seen to arrive');
   if (skipped.length) console.log('skipped (the week has no such row): ' + skipped.join('; '));
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }
   console.log('SMOKE PASS');

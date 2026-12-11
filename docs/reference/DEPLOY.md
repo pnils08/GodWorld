@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Current (2026-12-11 01:44, research-build):** PROD = **stage 117 @252** (stage 116 + engine.396 Task 1, 4 files at `861f4f405`; manifest `output/research-build/2026-12-11-e396-task1/stage117.sha256`; DEPLOY_HISTORY §PROD stage 117). Bench SANDBOX 1004 **@337** = stage 117's tree (the e396 candidate), data synced to live C119, guard 0, fire record C120 cleared. Next bench user: research-build engine.396 Task 2a / 2b (tonight); engine-sheet engine.390 after Sun 2026-12-13, basing on `stage117.sha256` or what follows it here.
+
 **Current (2026-12-10 10:41, research-build):** PROD = **stage 116 @251** (stage 115 + engine.395, 8 files at `eaa89d007`; manifest `output/research-build/2026-12-10-e395-prod/stage116.sha256`; DEPLOY_HISTORY §PROD stage 116). The builder's 179 chaos lines on live Event_Content_Ledger (rows 1318–1496, read back exact). Bench SANDBOX 1004 = stage 116's tree, data synced to live C119, fire record C120/C121 cleared. Next bench user: engine-sheet engine.390 (after the 369 Task 3 push, Sun 2026-12-13).
 
 **Current (2026-12-10 09:04, research-build):** PROD = **stage 115 @250** (stage 114 + engine.394 Task 1, 6 files at `50f6669c5`; manifest `output/research-build/2026-12-10-e394-prod/stage115.sha256`; DEPLOY_HISTORY §PROD stage 115). Bench SANDBOX 1004 = stage 115's tree (the e394 candidate), data synced to live C119, guard 0, fire record C120 cleared. Next bench user: engine-sheet engine.390 (after the 369 Task 3 push, Sun 2026-12-13); research-build engine.395 when built.

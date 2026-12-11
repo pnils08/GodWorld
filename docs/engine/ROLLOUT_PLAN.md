@@ -101,7 +101,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Task 1 LIVE @250 (smoke C120); Task 5 card swap live 12-11; stance and package lines open; next 2 (after Cut 7), 4 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.402 | A new player minted at his roster salary, placed by the move's own pick for that money. Plan written; agy review next, then build | in-progress | research-build | [[../plans/2026-12-11-a-new-player-arrives-at-his-salary]] |
+| engine.402 | A new player minted at his roster salary, placed by the move's own pick for that money. Built on e402, suite green; bench after es frees the sandbox | in-progress | research-build | [[../plans/2026-12-11-a-new-player-arrives-at-his-salary]] |
 | engine.381 | Moves without drama: proposal benched 12-11; nothing approved | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 
 ## 4. Queue — ruled, not started (ready)

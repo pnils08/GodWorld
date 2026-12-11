@@ -107,7 +107,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.402 | A new citizen is placed by salary (builder 12-11 "Engine places by salary"); Leo Valdez's mint waits on it. Plan owed | ready | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] §Changelog 12-11 |
+| engine.402 | A new citizen is minted at their real salary and placed by it (builder 12-11); the $100k base only when none is known. Valdez waits on it. Plan owed | ready | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] §Changelog 12-11 |
 | engine.400 | Crime record true-up (builder 12-10): own crime counts, incidents by kind, fines by severity, short weeks marked; dead crime helpers out. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |

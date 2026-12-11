@@ -61,6 +61,25 @@ pointers:
 - **The move falls out of memory.** The wake shows up to 3 salient lines of any age, the newest texture lines, and the whole current week (`shownLifeOf`). `Relocation-*` is not in `SALIENT_TAG`, so a move is texture: in the wake the week it happened, then gone once two newer texture lines land (a mover gets 1–3 a week; Cilla Hall, moved C118, already has one after it). The memory chain he described breaks a week after the move.
 - **Readers of the reason and tag:** `scripts/queryLedger.js` (shows MigrationReason), `utilities/compressLifeHistory.js:1951` and `lib/citizenDials.js:158` (read the graded tag as its kind). No reader keys on the phrase text.
 
+## The proposal (for agy review, then the builder's word) — 2026-12-11
+
+**Branch `e381-engine` (`e703efad8`), three engine files, nothing else.** Everything else built today on `e381` (the word sweep, the money rule) is dropped and not in this proposal.
+
+| # | Change | File | Why (the builder's words / the code) | Evidence |
+|---|---|---|---|---|
+| P1 | The hood's HousingPressure no longer adds to a resident's DisplacementRisk (and the Neighborhood_Map read for it goes) | `migrationTrackingEngine.js` `assessDisplacementRisk_` | "unless their is disoolacemt happening it shouldn't be used as a generic"; "the boom happened 16 years ago … the city is staying in a boom". The +5 at pressure 10, with no college +2 and over 65 +1, flags residents with nothing on their record | C119: 20 of the 22 flagged units are this alone; 19 of the 20 are retirees, 9 with no income (they can never move), 10 with $1M+ saved; their own life records hold no move intent (two lines, both about moving up) |
+| P2 | The MASS_EXODUS and FORCED_MIGRATION hooks are removed | `migrationTrackingEngine.js` `generateMigrationHooks_` | They count the P1 flag, not a move | C118 seed "10 residents in Fruitvale planning to leave" led Maria Keen's slice and her piece "Ten Households Doing the Math in Fruitvale" |
+| P3 | The HOUSING_PRESSURE_HIGH hook is removed | `neighborhoodTrajectoryEngine.js` | "Rents don't climb". MedianRent = the hood rent share x MedianIncome (`hoodRentFromIncome_`); pressure never touches it | Downtown at pressure 10: rent $3,085 → $3,091 C118→C119, the 0.2% income drift. The boom still reaches the desks through NEIGHBORHOOD_BOOM |
+| P4 | A move reads "moving up from X" / "moving down from X"; a unit past the 1.5x move-up bar reads moving up even when flagged (ruling 1); the risk-9 "displaced" branch goes | `migrationTrackingEngine.js` reason block | "you ascend or fall back, it's not a housing issue"; "Why can't I hear about a family moving down and it not be about displacement" | Elle Lilo (Simulation_Ledger Income $246,097 at C115–C117, Jack London median ~$121k) logged "moving for a better fit between household income and housing costs" into Lake Merritt, the richest hood |
+| P5 | The ten-week settled-in verdict judges every move on the destination's direction (was pressure for a cost move) | `migrationTrackingEngine.js` `processSettledInCheck_` | Pressure is the boom, not a problem: under it a move into a booming hood read "same problems, new address" | unit tests |
+| P6 | A growing hood's pressure is not a crisis strain channel | `generateCrisisBuckets.js` | "it's either booming or decaying" | Named one arc ever (C114 Downtown, transit + housing) |
+
+**Not changed:** how often people move and where they go (the move odds, the destination scorer, the wealth band, the 40% ceiling, the weekly cap); DisplacementRisk and MigrationIntent stay as columns (data points); the wake, packets, council files and newsroom feeds; any line already written.
+
+**Proof:** suites above; sandbox, same live sync, one C120 fire each — PROD stage 120 vs this change: §Bench below.
+
+**Open for the builder after review:** live before C120 (Sun 2026-12-13), or not.
+
 ## Order of work (set 2026-12-11, after the builder: "Just over reacting with no plan")
 
 1. Sandbox: the candidate (Tasks 1, 2, 6, 7 on e381 `c945d19c0`; Task 9 dropped) one C120 fire against arm a (PROD stage 120); the counts to the builder — who moved up, who fell back, what reached the story decks. No live change.

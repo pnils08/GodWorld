@@ -90,7 +90,7 @@ pointers:
 
 ## Changelog
 
-- 2026-12-11 (research-build S845) — Builder: **"All forth wall breaking"** (on the packet rules, stances and bag directives). The cut removes them as fourth-wall breaks: no "Packet", "As_Roster", "TrueSource", sheet or bag name in what a sports seat reads as its instructions. The same rule as the card pull's MAKING filter (gridironCards.js: how a card was made is not what it records). Tool names and the record's own content stay.
+- 2026-12-11 (research-build S845) — Builder: **"All forth wall breaking"**, then **"Not what I said, we just not on the same page at all"** to my reading of it. My reading is withdrawn and the cut stays undecided until he says what he meant.
 
 - 2026-12-11 (research-build S845) — Builder: **"Nothing tells them what to do"**. For Task 5's cut, the sports seats' instruction text is removed, not reworded to name the cards. That covers the stance lines (cron-desk-writer.js:1558 'Third-person. Audit-grade. As_Roster + TrueSource only. Show AB/IP floors…', :1564; cron-desk-run.js:968, :971), the bag hints (:87-88, :165, :171) and the bags' 'use X only' lines (READER_MAP.md). Their tools (dossier_read on the cards, sheet_read) stay. Any wider sweep over other desks is not this row.
 

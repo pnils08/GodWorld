@@ -2088,9 +2088,6 @@
 
 - **settleDials_(ctx)**
 
-- **privateSchoolHouseholds_(ss, ctx)**
-  Sheets: Household_Ledger
-
 - **readSchoolRoll_(ss)**
 
 - **hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt)**
@@ -5224,4 +5221,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1909
+**Functions mapped:** 1908

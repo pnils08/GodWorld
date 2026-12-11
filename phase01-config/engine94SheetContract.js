@@ -270,7 +270,6 @@ function ensureEngine192Config_(ss) {
 // 18th-birthday draw and the 22-28 graduation carried in code, seeded at those values — a fire at the seeds
 // is today's draw with the same random stream. Readers throw by name (schoolDial_, graduationFourYearAt_).
 var ENGINE396_CONFIG_SEEDS = [
-  ['privateSchoolQuality', 10, 'engine.396 the SchoolQuality a child aged 5-17 carries while their household is on the private path (Household_Ledger SchoolPath = private); a public child carries the hood SchoolQualityIndex', 1, 10, false],
   ['settleHouseholdTwoAt', 140000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this adds 2 to the draw', 0, 10000000, false],
   ['settleHouseholdOneAt', 60000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this (and under settleHouseholdTwoAt) adds 1', 0, 10000000, false],
   ['settleSchoolTwoAt', 8, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this adds 2 (11 = never)', 0, 11, false],

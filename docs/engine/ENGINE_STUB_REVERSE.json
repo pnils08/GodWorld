@@ -2,7 +2,7 @@
   "generated": "2026-12-11",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1909,
+  "functionsMapped": 1908,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -5350,7 +5350,6 @@
         "phase05-citizens/bondEngine.js::householdTypeById_",
         "phase05-citizens/bondEngine.js::marryCitizens_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
-        "phase05-citizens/educationCareerEngine.js::privateSchoolHouseholds_",
         "phase05-citizens/educationCareerEngine.js::settleAdulthood_",
         "phase05-citizens/generationalWealthEngine.js::collectPrivateSchool_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",

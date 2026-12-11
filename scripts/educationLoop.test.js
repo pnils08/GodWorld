@@ -25,7 +25,7 @@ const E = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/e
   'processEducationCareer_, deriveEducationLevels_, deriveMinorEducationStage_, schoolStageForAge_,' +
   'canonicalEducationWrite_, eduRank_, updateCareerProgression_, EDUCATION_LEVELS,' +
   'settleField_, settleYouthCounts_, settleFieldClause_, settleAdulthood_, buildSettleBizPool_,' +
-  'updateMinorSchoolQuality_, schoolDial_, settleDials_, privateSchoolHouseholds_, missedK8Pass_, hardFamilyWeek_, readSchoolRoll_,' +
+  'updateMinorSchoolQuality_, schoolDial_, settleDials_, missedK8Pass_, hardFamilyWeek_, readSchoolRoll_,' +
   'SETTLE_FIELDS, SETTLE_ROLES_BY_FIELD, SETTLE_FIELD_ECON_KEYS, SETTLE_ECON_KEYS, skillTagField_, tagsMatchCategory_, setCurrentField_, roleFieldOf_, credentialRank_ };')();
 const G = new Function(CAL + R('phase04-events/generationalEventsEngine.js') + '\nreturn {' +
   'checkGraduation_, graduationCredential_, graduationFourYearAt_, runGenerationalEngine_, GRADUATION_LADDER_, graduationTradeTrack_, GRADUATION_TRADE_FIELDS_ };')();
@@ -45,7 +45,7 @@ const col = (n) => H.indexOf(n);
 function row(o) { const r = H.map(() => ''); Object.keys(o).forEach(k => { r[col(k)] = o[k]; }); return r; }
 function ledger(rows) { return { headers: H.slice(), rows: rows.map(r => r.slice()), dirty: false }; }
 // engine.396 Task 1: the dials at their seeds — every reader throws on a missing one
-const DIALS = { privateSchoolYearlyCost: 24000, privateSchoolQuality: 10, settleHouseholdTwoAt: 140000, settleHouseholdOneAt: 60000, settleSchoolTwoAt: 8,
+const DIALS = { privateSchoolYearlyCost: 24000, settleHouseholdTwoAt: 140000, settleHouseholdOneAt: 60000, settleSchoolTwoAt: 8,
   settleSchoolOneAt: 6, settleRoughDropoutShare: 0.15, graduationFourYearAt: 8 };
 const K8_DIALS = { schoolMissedK8Quality: 1, schoolMissedK8Chance: 0 };
 function ctxOf(rows, rng) {
@@ -421,26 +421,20 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   check('a SPORTS_OVERRIDE minor on any clock keeps the cell they hold', a.by['POP-KEY'] === 4, String(a.by['POP-KEY']));
   check('adults and household-less children untouched; count = rows moved', a.by['POP-ADULT'] === 5 && a.by['POP-NOHH'] === 2 && a.set === 3, a.set + ' ' + JSON.stringify(a.by));
   const b = run(HH_PATH);
-  check('private household: the child 5–17 reads privateSchoolQuality', b.by['POP-PRI'] === 10, String(b.by['POP-PRI']));
-  check('private household: a child under 5 reads the hood', b.by['POP-TOT'] === 8.5, String(b.by['POP-TOT']));
+  // builder 2026-12-11: "Private doesn't mean a 10" — a private household's child reads the hood like any other
+  check('a private household\'s child reads the hood, not a 10', b.by['POP-PRI'] === 8.5 && b.by['POP-TOT'] === 8.5, String(b.by['POP-PRI']));
   check('a public child in the same city reads the hood', b.by['POP-PUB'] === 7.25, String(b.by['POP-PUB']));
   check('private does not reach the athlete in that household', b.by['POP-GAME'] === 6.85);
-  const c = run(HH_PATH, { privateSchoolQuality: 9 });
-  check('the dial steers: private at 9', c.by['POP-PRI'] === 9, String(c.by['POP-PRI']));
-  const off = run(HH_PATH, { privateSchoolYearlyCost: 0 });
-  check('the private bill off: a marked household reads as public (nobody is paying)', off.by['POP-PRI'] !== 10 && off.by['POP-PRI'] === off.by['POP-TOT'], String(off.by['POP-PRI']));
+  check('the stamp no longer reads a private-school score dial', !/privateSchoolQuality/.test(E.updateMinorSchoolQuality_.toString()));
   const noHHTab = (() => { const ctx = ctxOf(rowsOf()); ctx.ss = sheetOf({ Neighborhood_Demographics: DEMO }); E.updateMinorSchoolQuality_(ctx.ss, ctx, CYCLE); return ctx.ledger.rows[1][col('SchoolQuality')]; })();
-  check('no Household_Ledger tab = public, no throw', noHHTab === 8.5, String(noHHTab));
+  check('no Household_Ledger tab = the hood, no throw', noHHTab === 8.5, String(noHHTab));
   const hLine = global.heritageRank_; global.heritageRank_ = () => 1;
   const hctx = ctxOf(rowsOf()); hctx.ss = sheetOf({ Neighborhood_Demographics: DEMO, Household_Ledger: HH_PATH });
   hctx.summary.heritage = { lineByPop: { 'POP-PUB': { tier: 'Established' }, 'POP-PRI': { tier: 'Established' } } };
   E.updateMinorSchoolQuality_(hctx.ss, hctx, CYCLE); global.heritageRank_ = hLine;
-  check('heritage still lifts the public child by 1; the private number is the dial', hctx.ledger.rows[0][col('SchoolQuality')] === 8.25 && hctx.ledger.rows[1][col('SchoolQuality')] === 10);
+  check('heritage lifts every child by 1, private or public', hctx.ledger.rows[0][col('SchoolQuality')] === 8.25 && hctx.ledger.rows[1][col('SchoolQuality')] === 9.5);
 
   const throwsNamed = (fn, key) => { try { fn(); return false; } catch (e) { return /engine\.396/.test(e.message) && e.message.indexOf(key) >= 0; } };
-  for (const bad of [undefined, '', '   ', 'x', 0, 11, true]) {
-    check('privateSchoolQuality ' + JSON.stringify(bad) + ' stops the stamp by name', throwsNamed(() => run(HH_NO_COL, { privateSchoolQuality: bad }), 'privateSchoolQuality'));
-  }
   // the settlement reads all five on a Cycle nobody turns 18 (eager) — each missing one stops it by name
   for (const key of ['settleHouseholdTwoAt', 'settleHouseholdOneAt', 'settleSchoolTwoAt', 'settleSchoolOneAt', 'settleRoughDropoutShare']) {
     check(key + ' missing stops the settlement by name, with no 18-year-old on the ledger', throwsNamed(() => {
@@ -482,10 +476,10 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   // wiring: seeds, ensure and the engine open
   const contract = R('phase01-config/engine94SheetContract.js'), open = R('phase01-config/godWorldEngine2.js');
   const K = new Function(contract + '\nreturn { ENGINE396_CONFIG_SEEDS, inspectEngine94Config_ };')();
-  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.slice(0, 7).map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).filter(k => k !== 'privateSchoolYearlyCost').map(k => [k, DIALS[k]])) && K.ENGINE396_CONFIG_SEEDS.some(x => x[0] === 'privateSchoolYearlyCost' && x[1] === 0));
+  check('the seed list carries exactly the dials the code reads, at the values it carried', JSON.stringify(K.ENGINE396_CONFIG_SEEDS.slice(0, 6).map(x => [x[0], x[1]])) === JSON.stringify(Object.keys(DIALS).filter(k => k !== 'privateSchoolYearlyCost').map(k => [k, DIALS[k]])) && K.ENGINE396_CONFIG_SEEDS.some(x => x[0] === 'privateSchoolYearlyCost' && x[1] === 0));
   const plan = K.inspectEngine94Config_([['Key', 'Value', 'Description']], K.ENGINE396_CONFIG_SEEDS);
-  check('an empty World_Config gets every seed row', plan.additions.length === K.ENGINE396_CONFIG_SEEDS.length && plan.additions.length >= 7);
-  check('a seeded cell out of range stops the open by name', (() => { try { K.inspectEngine94Config_([['Key', 'Value', 'Description'], ['privateSchoolQuality', 12, '']], K.ENGINE396_CONFIG_SEEDS); return false; } catch (e) { return /privateSchoolQuality/.test(e.message); } })());
+  check('an empty World_Config gets every seed row', plan.additions.length === K.ENGINE396_CONFIG_SEEDS.length && plan.additions.length >= 6);
+  check('a seeded cell out of range stops the open by name', (() => { try { K.inspectEngine94Config_([['Key', 'Value', 'Description'], ['settleSchoolTwoAt', 12, '']], K.ENGINE396_CONFIG_SEEDS); return false; } catch (e) { return /settleSchoolTwoAt/.test(e.message); } })());
   check('the engine open calls the seed', /ensureEngine396Config_\(ss\);/.test(open));
   const src = R('phase05-citizens/educationCareerEngine.js');
   check('no hard-coded band left on the birthday path', !/hhInc >= \d/.test(src) && !/sq >= \d/.test(src) && !/rng\(\) < 0\.15/.test(src));

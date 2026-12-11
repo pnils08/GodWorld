@@ -1927,13 +1927,13 @@ function homeAnnualTax_(ctx, price) {
 //   the bill   children aged 5–17 on the ledger under the household (sports-layer rows are not pupils) x
 //              privateSchoolYearlyCost / 4 x the hood's rent ratio, split across the adults by net-worth share
 //              through cityChargeNetWorth_ (a family that cannot cover it borrows by the shock rule), minors
-//              skipped, WealthLevel re-derived, one LifeHistory line per payer. The money leaves the household;
-//              no treasury row.
+//              skipped, WealthLevel re-derived; every adult of the family carries one LifeHistory line naming what the
+//              family paid ("Every adult, whole bill"). The money leaves the household; no treasury row.
 //   the mark   Household_Ledger SchoolPath `private` / blank and SchoolPathCycle (the Cycle the path was last
 //              decided) — direct own-tab writes, cells that changed only. The newest SchoolPathCycle is the
 //              once-a-quarter guard (inside half a quarter of it nobody is decided or billed again).
-// privateSchoolYearlyCost 0 = nothing is decided, written or billed, and the child's stamp reads every
-// family as public whatever marks stand (privateSchoolHouseholds_). No rng.
+// privateSchoolYearlyCost 0 = nothing is decided, written or billed. The path does not set the child's school score
+// ("Private doesn't mean a 10"): the stamp reads the hood for every child. One rng draw per billed family (the line's urn).
 // ═════════════════════════════════════════════════════════════════════
 var SCHOOL_PATH_COLUMNS_ = ['SchoolPath', 'SchoolPathCycle'];
 function ensureSchoolPathColumn_(sheet, header) {

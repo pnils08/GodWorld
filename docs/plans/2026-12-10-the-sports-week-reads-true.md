@@ -90,6 +90,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S845) — Builder on Valdez: pay — **"He salary is his pay"** (Income 28,500,000, his contract); home — **"Engine places by salary"**. Checked at the line: no engine path places a mint by salary (processAdvancementIntake.js:1066-1080 holds a row with no Neighborhood; engine.319 routes only event kind and employer, :841, :1949-2013). Put back to him: build that rule (new row, after C120) or name a hood so he mints Sunday.
+
 - 2026-12-11 (research-build S845) — BirthYear set from the cards for the two 2042 cards that split: Dybantsa 2024→2023, Brooks 2013→2012, read back. Devine, Conrad and Ramiro were in the five I put to the builder, but they were held before any write: their cards are dated to an earlier season (2041, 2039, a reformatted inactive card), and the ledger already gives their 2042 age. My list was wrong, and the builder is told. Valdez's neighborhood: the mint has no placement (a blank Neighborhood waits, engine.351), and the move rule `scoreHoodFit_` at $28.5M scores only growth − pressure (KONO) — back to the builder. Income at mint is the GAME base $100,000 (engine.162).
 
 - 2026-12-11 (research-build S845) — Builder's rulings: ledger BirthYear from the cards (his 11-25 'the card's is right') — **"Set the 5 from the cards"** (Dybantsa, Brooks, Devine, Ramiro, Conrad) plus a card-pull check that lists any later split; Leo Valdez's mint — **"Tier 4"**, neighborhood **"Whichever the engine places him in at his salary"**.

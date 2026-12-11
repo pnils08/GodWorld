@@ -33,11 +33,19 @@ pointers:
 - The feed's clock: last season spring training C82–C84, Opening Day C88 ("As win Opening Day vs Angels 8-1"). A's rows read off-season C111–C119. A year on from C88 is C140. C117 front-office row: the A's "open next season at Civis Systems Field"; C102: the Oaks stadium "ready after allstar weekend".
 - The page draws both stadiums part-built at a fixed share (`world-view/places.js`); no record gives a share (work list I10).
 
+## Task 1 reads (2026-12-11 04:45, code and live World_Config)
+
+- **The opening rule is already in the engine.** `deriveBaylightOpenings_` (`applySportsSeason.js:676-720`): a team has opened in Baylight at its first feed row after C104 whose SeasonType is `early-season` for the A's, `mid-season` for the Oaks (`BAYLIGHT_OPENINGS_`, in code, not on World_Config). That fire T7 writes Baylight `operational` and sports effects move from Jack London / Downtown to Baylight District. So "ready for opening day" and "after allstar weekend" are both the feed's own rows; calls 1 and 2 are answered unless he wants a different rule. Neither has opened: the A's read off-season through C119, the Oaks early-season.
+- **Live dials:** `civicBuildCycles_sports` 12, `civicBuildCycles_transit` 10, `civicCapitalShare` 0.6, `civicOperatingWeeks` 52, tend grace 6 Cycles then −0.15 a Cycle to a floor of 0.3. At full pace Baylight would draw $105M a Cycle for 12 Cycles ($1.26B, the capital share), Fruitvale $13.8M for 10 ($138M); the rest is held as operating money. Baylight was last worked C115, so its pace is already past grace.
+- **A build's draw is a cell on the tracker row, not a treasury line** (`:844-848`): money left and the receipt Cycle. No City_Treasury row is posted, so Baylight stays apart from the general fund as built (call 4 answered by the code).
+- **Built share falls out of the row:** (total − left) ÷ (total × capital share), 0 to 1. No new column is needed for the page.
+- **The collision:** T7 yields on any row with a Stage (`:681`), so a staged Baylight no longer opens off the feed. The cut must let the feed's opening finish a staged Baylight, or the stage machine's own gate (Standing → Delivering) must read the same signal. Not yet read: `civicStageStep_` Standing → Delivering for a sports row, the `silence` charge on these two rows today, and what the transit slice does with a staged hub.
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Reads before a cut: wiring cards for `applyInitiativeImplementationEffects_` and `civicStageStep_`; what T7 loses when INIT-006 carries a Stage and what replaces it; the live `civicBuildCycles_sports` and `civicBuildCycles_transit` (both are build domains, `civicInitiativeEngine.js:4426`; the dial tops out at 52 Cycles); where a Baylight draw posts with the treasury skipping it; the tend rule on a row no seat has worked since C115; what the approval charge on an unstaged row (`silence`) does to these two today | es | not started |
+| 1 | (first half done, §Task 1 reads) Reads before a cut: wiring cards for `applyInitiativeImplementationEffects_` and `civicStageStep_`; what T7 loses when INIT-006 carries a Stage and what replaces it; the live `civicBuildCycles_sports` and `civicBuildCycles_transit` (both are build domains, `civicInitiativeEngine.js:4426`; the dial tops out at 52 Cycles); where a Baylight draw posts with the treasury skipping it; the tend rule on a row no seat has worked since C115; what the approval charge on an unstaged row (`silence`) does to these two today | es | in progress |
 | 2 | Put the open calls below to the builder with the numbers from Task 1 | es | not started |
 | 3 | Build on a worktree branch: the two rows staged by the engine's own conversion path (no hand edit of the tracker), the draw, the built share on the row, T7 kept or replaced; every new number a World_Config dial | es | not started |
 | 4 | Bench on SANDBOX, live-synced, PROD vs candidate; PROD | es | not started |
@@ -59,4 +67,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet) — Task 1 first half: the feed already opens each stadium (A's early-season, Oaks mid-season); live build dials read; a draw posts no treasury line; share needs no column; T7 yields on a staged row. Calls 1, 2, 4 answered by the code.
 - 2026-12-11 (engine-sheet) — Opened on the builder's word. Live rows, spend gates, the conversion table, T7 and the feed's clock read; nothing built. Five calls open. The clerk's filings are civic.54, his call first.

@@ -506,19 +506,24 @@ console.log('14. not finishing K–8 — "Hard family times" (engine.396 Task 4)
     const tab = (n) => ({ getDataRange() { return { getValues() { let g = tabs[n].map(r => r.slice()); while (g.length > 1 && g[g.length - 1].every(c => c === '')) g.pop(); return g; } }; },
       getRange(r, c, nr, nc) { return { setValues(v) { writes++; for (let i = 0; i < v.length; i++) { while (tabs[n].length < r + i) tabs[n].push([]); for (let j = 0; j < v[i].length; j++) tabs[n][r - 1 + i][c - 1 + j] = v[i][j]; } } }; } });
     return { tabs, writes: () => writes, getSheetByName(n) { return tabs[n] ? tab(n) : null; }, insertSheet(n) { tabs[n] = []; return tab(n); } }; };
+  // the Phase-10 executor, in small: an ensure makes the tab with its header, a replace rewrites it whole
+  let cur = null, ensures = 0, directWrites = () => cur.writes();
+  global.queueEnsureTabIntent_ = (ctx, tab, headers) => { ensures++; if (!cur.tabs[tab]) cur.tabs[tab] = [headers.slice()]; };
+  global.queueReplaceIntent_ = (ctx, tab, rows) => { if (!cur.tabs[tab]) throw new Error('replace before ensure: ' + tab); cur.tabs[tab] = rows.map(r => r.slice()); };
   let draws = 0;
-  const fire = (ss, rows, cycle, chance, roll) => { const ctx = { ledger: { headers: HK.slice(), rows, dirty: false }, summary: { cycleId: cycle }, config: Object.assign({ cycleCount: cycle }, DIALS, K8_DIALS, { schoolMissedK8Chance: chance }) };
+  const fire = (ss, rows, cycle, chance, roll) => { cur = ss; const ctx = { ledger: { headers: HK.slice(), rows, dirty: false }, summary: { cycleId: cycle }, config: Object.assign({ cycleCount: cycle }, DIALS, K8_DIALS, { schoolMissedK8Chance: chance }) };
     const set = E.updateMinorSchoolQuality_(ss, ctx, cycle, () => { draws++; return roll; }); return { ctx, set }; };
   const at = (rows, pop, c) => rows.find(r => r[0] === pop)[HK.indexOf(c)];
   const put = (rows, pop, c, v) => { rows.find(r => r[0] === pop)[HK.indexOf(c)] = v; };
   // chance 0: nothing read, nothing written, no draw, no tab
   let ss = book(), w = world(); draws = 0;
   fire(ss, w, CYCLE, 0, 0); put(w, 'MOM', 'DebtLevel', 3); fire(ss, w, CYCLE + 1, 0, 0);
-  check('chance 0: no tab, no write, no draw — a hard week moves nothing', !ss.tabs.School_Roll && ss.writes() === 0 && draws === 0 && at(w, 'KID', 'SchoolQuality') === 7.25);
+  check('chance 0: no tab, no write, no intent, no draw — a hard week moves nothing', !ss.tabs.School_Roll && ss.writes() === 0 && ensures === 0 && draws === 0 && at(w, 'KID', 'SchoolQuality') === 7.25);
   // chance on: the first Cycle only reads
   ss = book(); w = world(); draws = 0;
   fire(ss, w, CYCLE, 1, 0);
   check('first Cycle: the tab is made, the child 5–13 is read, nobody rolls', ss.tabs.School_Roll.length === 2 && ss.tabs.School_Roll[1][0] === 'KID' && draws === 0 && JSON.parse(ss.tabs.School_Roll[1][2]).MOM === 1);
+  check('the phase itself writes no sheet and inserts none (engine.119): the roll goes by ensure + replace intents', ss.writes() === 0 && ensures === 1 && !/\.insertSheet\(|\.setValues\(/.test(R('phase05-citizens/educationCareerEngine.js').split('function missedK8Pass_')[1].split('\nfunction ')[0]));
   check('the teen and the athlete are not on the roll', !ss.tabs.School_Roll.some(r => r[0] === 'TEEN' || r[0] === 'PRO'));
   fire(ss, w, CYCLE + 1, 1, 0);
   check('a quiet week: no draw, the reading moves on', draws === 0 && ss.tabs.School_Roll[1][3] === CYCLE + 1 && at(w, 'KID', 'SchoolQuality') === 7.25);
@@ -550,8 +555,9 @@ console.log('14. not finishing K–8 — "Hard family times" (engine.396 Task 4)
   check('the same Cycle fired again: no second draw', d1 === 1 && draws === 1 && at(w3, 'KID', 'SchoolQuality') === 7.25);
   // a child who ages out leaves the roll; the tab shrinks clean
   s3 = book(); w3 = world(); fire(s3, w3, CYCLE, 1, 0); put(w3, 'KID', 'BirthYear', SIM_YEAR - 14); fire(s3, w3, CYCLE + 1, 1, 0);
-  check('past 13 with no mark: off the roll', s3.tabs.School_Roll.slice(1).every(r => r[0] === ''));
+  check('past 13 with no mark: off the roll', s3.tabs.School_Roll.length === 1);
   check('the two dials stop the stamp by name when missing', ['schoolMissedK8Quality', 'schoolMissedK8Chance'].every(k => { try { const c = { ledger: { headers: HK.slice(), rows: world(), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, K8_DIALS) }; delete c.config[k]; E.updateMinorSchoolQuality_(book(), c, CYCLE, () => 0); return false; } catch (e) { return /engine\.396/.test(e.message) && e.message.indexOf(k) >= 0; } }));
+  delete global.queueEnsureTabIntent_; delete global.queueReplaceIntent_;
   check('chance on without the Cycle rng stops by name', (() => { try { const c = { ledger: { headers: HK.slice(), rows: world(), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, K8_DIALS, { schoolMissedK8Chance: 0.5 }) }; E.updateMinorSchoolQuality_(book(), c, CYCLE); return false; } catch (e) { return /needs the Cycle rng/.test(e.message); } })());
 }
 

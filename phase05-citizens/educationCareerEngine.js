@@ -725,7 +725,7 @@ function privateSchoolHouseholds_(ss, ctx) {
 // ═════════════════════════════════════════════════════════════════════
 // engine.396 Task 4 — NOT FINISHING K–8 (builder 2026-12-10, Q2: "Hard family times" — a small chance when
 // the household hits money trouble, a death, or a mid-year move; odds on World_Config).
-//   the roll tab  School_Roll (engine-kept, own tab): one row per child aged 5–13 — POPID, Neighborhood,
+//   the roll tab  School_Roll (engine-kept; written by Phase-10 intents, ensure + replace): one row per child aged 5–13 — POPID, Neighborhood,
 //                 HouseholdSeen (JSON {member POPID: DebtLevel} of the live household the child was in),
 //                 SeenCycle, MissedK8Cycle. A row with MissedK8Cycle is the sticky mark and is kept for good;
 //                 the child's cell is derived from the mark every Cycle (the mark is the truth, never the cell).
@@ -840,16 +840,13 @@ function missedK8Pass_(ss, ctx, cycle, rng, chance) {
     }
     keep.push([pop, hood, JSON.stringify(seen), Number(cycle), '']);
   }
-  var sheet = roll.sheet;
-  if (!sheet) {
-    if (!keep.length) return out;
-    sheet = ss.insertSheet(SCHOOL_ROLL_TAB_);
-    sheet.getRange(1, 1, 1, SCHOOL_ROLL_HEADER_.length).setValues([SCHOOL_ROLL_HEADER_]);
-    Logger.log('educationCareerEngine: engine.396 created ' + SCHOOL_ROLL_TAB_);
-  }
-  var blank = SCHOOL_ROLL_HEADER_.map(function() { return ''; });
-  while (keep.length < roll.rows) keep.push(blank.slice()); // rows that left the roll are cleared
-  if (keep.length) sheet.getRange(2, 1, keep.length, SCHOOL_ROLL_HEADER_.length).setValues(keep);
+  // The roll is saved by the Phase-10 executor, never by this phase: the Cycle does not create a tab mid-run
+  // (engine.119 — a mid-Cycle insertSheet on the bench timed out every later save, 2026-12-11). An ensure intent
+  // makes the tab on first use; the replace intent writes header + rows whole (rows that left are gone with it).
+  // Nothing this Cycle reads the tab back: this Cycle's marks are `out.marks`.
+  if (!roll.sheet && !keep.length) return out;
+  if (!roll.sheet) queueEnsureTabIntent_(ctx, SCHOOL_ROLL_TAB_, SCHOOL_ROLL_HEADER_, 'engine.396 school roll (lazy tab, Phase-10 ensure)', 'education', 25);
+  queueReplaceIntent_(ctx, SCHOOL_ROLL_TAB_, [SCHOOL_ROLL_HEADER_.slice()].concat(keep), 'engine.396 school roll: marks and this Cycle readings', 'education');
   return out;
 }
 

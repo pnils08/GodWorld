@@ -29,6 +29,7 @@ function fixture() {
   const build = { CYCLE: '115', SIM_YEAR: 2042, canonProblems: [], hoods,
     data: { cycle: 115, hoods, notShown: [], unplacedBiz: [], style: { [hood]: style[hood] } } };
   const sources = {
+    undockedNights: [], // the synthetic week has no show night; the live record is the run's, not a fixture's
     meta: { cycle: 115 }, ledgerMeta: { cycle: 115 }, style, canon: 'SYNTHETIC canon phrase',
     life: [{ POPID: 'POP-90001', Name: name, Neighborhood: hood, Cycle: '115', EventText: person.x }],
     ledger: [
@@ -450,4 +451,25 @@ test('the street\'s numbers are the cells of its own rows', () => {
   assert.deepEqual(check(mk(fixture())), []);
   rejects('numbers', f => { mk(f); f.hood.nums.map.Sentiment = '0.9'; });       // not the row's cell
   rejects('numbers', f => { mk(f); f.hood.nums.crime.Hotspot = 'yes'; });       // a cell the row does not have
+});
+
+// 2026-12-10: the rules added with one body, the open hospital stay and the whole day
+const failsWith = (re, mutate) => { const f = fixture(); mutate(f); const got = check(f); assert.ok(got.some(x => re.test(x)), `expected ${re}, got ${JSON.stringify(got)}`); };
+test('a person drawn on a second street fails', () => {
+  failsWith(/^identity .*second street/, f => { const h2 = structuredClone(f.hood); h2.name = 'SYNTHETIC District Two'; f.build.hoods.push(h2); f.second = structuredClone(f.build); });
+});
+test('an open hospital stay is on the page as its row says, and a closed one is not', () => {
+  const stay = { POPID: 'POP-90001', Cause: 'SYNTHETIC cause', AdmitCycle: '114', DischargeCycle: '' };
+  const withStay = (f, care, row) => { f.sources.hospital = [row || stay]; if (care) f.person.care = care; f.second = structuredClone(f.build); };
+  { const f = fixture(); withStay(f, { since: 114, cause: 'SYNTHETIC cause' }); assert.deepEqual(check(f), []); }
+  failsWith(/^care .*not on their page/, f => withStay(f, null));
+  failsWith(/^care .*no open Hospital_Ledger stay says this/, f => withStay(f, { since: 113, cause: 'SYNTHETIC cause' }));
+  failsWith(/^care .*no open Hospital_Ledger stay says this/, f => withStay(f, { since: 114, cause: 'SYNTHETIC cause' }, Object.assign({}, stay, { DischargeCycle: '115' })));
+  { const f = fixture(); withStay(f, null, Object.assign({}, stay, { DischargeCycle: '115', StatusNow: 'active' })); assert.deepEqual(check(f), []); }
+});
+test('the day is every timed row of the person, whichever street the row names', () => {
+  const timed = { POPID: 'POP-90001', Name: 'SYNTHETIC Citizen One', Neighborhood: 'SYNTHETIC Elsewhere', Cycle: '115', EventTag: 'Daily-Warmth-Up-S|when:morning', EventText: 'SYNTHETIC morning elsewhere.' };
+  const add = f => { f.sources.life.push(timed); f.person.all.push(['p', timed.EventText]); };
+  { const f = fixture(); add(f); f.person.day = [{ w: 0, x: timed.EventText }]; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^day .*1 timed rows this cycle, 0 on the day/, f => { add(f); f.second = structuredClone(f.build); });
 });

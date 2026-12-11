@@ -1437,7 +1437,7 @@ function facts() {
   // where the street stands on the direction scale, in the engine's own word (decay | steady | growth)
   if (H.state && !H.isBlock) bits.push([(H.state.scale > 0 ? '+' : H.state.scale < 0 ? '\u2212' : '') + Math.abs(H.state.scale), ' ' + H.state.dir + (H.state.since ? ' since week ' + H.state.since : '') + (H.state.test ? ' (look-test)' : '')]);
   // a night out: the calendar's name, and the engine's own three tiers for it
-  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? (H.night.w >= 1 ? ' on this street' : ' this week') : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.test ? ' (look-test)' : '')]);
+  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? (H.night.w >= 1 ? ' on this street' : ' this week') : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.also ? ' · ' + H.night.also + ' this week' : '') + (H.night.test ? ' (look-test)' : '')]);
   $('hood').textContent = H.name;
   $('canon').textContent = H.isBlock ? 'The residential block, off the main street' : world.ST.q ? '“' + world.ST.q + '”' : '';
   var fx = $('facts'); fx.textContent = 'Week ' + DATA.cycle + '. ';

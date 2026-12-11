@@ -135,7 +135,7 @@ function history(text) {
 const openStay = new Map();
 { let hosp = []; try { hosp = rd('Hospital_Ledger'); } catch (e) { console.warn('world-view: no Hospital_Ledger in the dump; no open stays on a person\'s page'); }
   const num = v => (String(v == null ? '' : v).trim() === '' || !isFinite(Number(v)) ? null : Number(v));
-  hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); }
+  hosp.forEach(r => { const adm = num(r.AdmitCycle), dis = num(r.DischargeCycle); if (!r.POPID || !String(r.Cause || '').trim() || adm == null || adm > Number(CYCLE) || (dis != null && dis <= Number(CYCLE))) return; if (!openStay.has(r.POPID)) openStay.set(r.POPID, { since: adm, cause: String(r.Cause).trim() }); }); } // the first open row, as the check reads it
 function who(id) {
   const L = ledger.get(id), o = {};
   if (L) {
@@ -461,7 +461,8 @@ if (nightTest) console.warn('world-view: NIGHT — every street is drawn as on '
     let night = null;
     // a holiday the street's Scenes do not carry is still the calendar's week: said in the top line, nothing drawn (weight 0, as a First Friday off the walk is)
     if (hol) night = { n: hol, label: labelOf(hol), w: scenes[hol] || 0 };
-    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = { n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 };
+    // a First Friday that outweighs (or ties) the holiday is the night; a holiday it displaced that the Scenes do not dress is still said (also)
+    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = Object.assign({ n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 }, night && !night.w ? { also: night.label } : {});
     if (night) { if (nightTest) night.test = 1; h.night = night; }
   });
 }

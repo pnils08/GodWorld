@@ -36,6 +36,8 @@ function readSources(root) {
     reflections: readRows(path.join(beats, 'Reflection_Intake.jsonl')),
     businesses: readRows(path.join(beats, 'Business_Ledger.jsonl')),
     households: readRows(path.join(beats, 'Household_Ledger.jsonl')),
+    // the show's applied nights under this root (the run's own tree; a test's private tree has none)
+    undockedNights: (() => { try { return require('./undockedShowRecord.js').loadNights({ root: path.join(root, 'output', 'spacemolt-show') }); } catch (e) { return undefined; } })(),
     hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
@@ -173,6 +175,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n);
       if (!ok) fail('night', h.name, `drawn as on ${n.n}; the sheet row does not say so`);
       else if (n.w !== (sc[n.n] || 0)) fail('night', h.name, `${n.n} weight ${n.w}, the sheet's Scenes give ${sc[n.n] || 0}`);
+      else if (n.also !== undefined && !(n.n === 'FirstFriday' && String(row.Holiday || '').trim() && String(row.Holiday).trim() !== 'none' && !(sc[String(row.Holiday).trim()] > 0))) fail('night', h.name, `also says ${n.also}; the sheet row has no undressed holiday beside the First Friday`);
       else on.push(`${h.name} ${n.label} ${n.w}`);
     });
     if (on.length) reports.push('a night out: ' + on.join(', '));
@@ -211,7 +214,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   // this week, by the show's own reader; named and given a role as the ledger has them; the line is that reader's own.
   {
     const u = build.data?.undocked; let U = null, nights = null;
-    try { U = require('./undockedShowRecord.js'); nights = U.loadNights().filter(n => n.cycle <= Number(build.data.cycle)); } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
+    try { U = require('./undockedShowRecord.js'); nights = (Array.isArray(sources.undockedNights) ? sources.undockedNights : U.loadNights()).filter(n => n.cycle <= Number(build.data.cycle)); /* sources.undockedNights: a test's own nights; the run reads the show's record */ } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
     if (nights) {
       const n = nights[nights.length - 1];
       if (!n) { if (u) fail('undocked', u.id, 'a pilot is shown and the show has no applied night'); }

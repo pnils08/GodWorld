@@ -100,7 +100,17 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   assert('G1 a week she lived: the off-record romance holds (no step on a 0.99 draw)', gc.intensity === 5.5 && gc.status === 'active', String(gc.intensity));
   const gcStep = bondRow('G2', 'POP-01', 'GC:Xavier Johnson', 'romantic', 5.5);
   B.updateExistingBonds_(mkCtx([gcStep], ['POP-01'], () => 0.05));
-  assert('G1 a step at the apart chance lands whole (5.5 -> 5.75)', gcStep.intensity === 5.75, String(gcStep.intensity));
+  assert('G1 a step lands whole (5.5 -> 5.75)', gcStep.intensity === 5.75, String(gcStep.intensity));
+  const gcFast = bondRow('G6', 'POP-01', 'GC:Xavier Johnson', 'romantic', 5.5);
+  B.updateExistingBonds_(mkCtx([gcFast], ['POP-01'], () => 0.6));
+  setDials({ bondRomanceStepChanceOffRecord: 0.1 });
+  const gcOld = bondRow('G7', 'POP-01', 'GC:Xavier Johnson', 'romantic', 5.5);
+  B.updateExistingBonds_(mkCtx([gcOld], ['POP-01'], () => 0.6));
+  setDials();
+  assert('G1 "Speed it up": a 0.6 draw steps at the off-record chance 0.7, not at 0.1 (the chance before)', gcFast.intensity === 5.75 && gcOld.intensity === 5.5, gcFast.intensity + ' / ' + gcOld.intensity);
+  const pairStep = bondRow('G8', 'POP-01', 'POP-02', 'romantic', 5.5);
+  B.updateExistingBonds_(mkCtx([pairStep], ['POP-01', 'POP-02'], () => 0.6));
+  assert('G1 an on-record couple at the same draw does not step (their chance is unchanged)', pairStep.intensity === 5.5, String(pairStep.intensity));
   const gcGone = bondRow('G3', 'POP-01', 'GC:Xavier Johnson', 'romantic', 5.5);
   B.updateExistingBonds_(mkCtx([gcGone], []));
   assert('G1 a week she did not live: it fades at the both-absent rate', gcGone.intensity === 4.8, String(gcGone.intensity));
@@ -221,7 +231,7 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   const eng = R('../phase05-citizens/bondEngine.js'); const run = eng.slice(eng.indexOf('function runBondEngine_('), eng.indexOf('function ensureBondEngineData_('));
   assert('A1 runBondEngine_ no longer computes it after its readers', !/\n\s*applyAllianceBenefits_\(ctx\);/.test(run));
   const seedOf = k => SEEDS.filter(x => x[0] === k)[0];
-  assert('A1 / F1 the seeds: end 0.25, truce 0.55, cut-off 0.35, allies 0.1, lift 1', seedOf('bondFeudEndChance')[1] === 0.25 && seedOf('bondFeudTruceShare')[1] === 0.55 && seedOf('bondFeudSeverShare')[1] === 0.35 && seedOf('bondFeudAllyShare')[1] === 0.1 && seedOf('bondAllyBoostScale')[1] === 1);
+  assert('A1 / F1 the seeds: end 0.25, truce 0.55, cut-off 0.35, allies 0.1, lift 0.5, off-record step 0.7', seedOf('bondFeudEndChance')[1] === 0.25 && seedOf('bondFeudTruceShare')[1] === 0.55 && seedOf('bondFeudSeverShare')[1] === 0.35 && seedOf('bondFeudAllyShare')[1] === 0.1 && seedOf('bondAllyBoostScale')[1] === 0.5 && seedOf('bondRomanceStepChanceOffRecord')[1] === 0.7);
 }
 
 // ── W1 the wake's bond line ────────────────────────────────────────────────────

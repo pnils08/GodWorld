@@ -272,7 +272,7 @@ var BOND_DIAL_KEYS_ = ['bondWeeklyRival', 'bondWeeklySportsRival', 'bondWeeklyAl
   'bondWeeklyFriend', 'bondWeeklyUpkeep', 'bondFadeOneAbsent', 'bondFadeBothAbsent', 'bondEncounterChance', 'bondDeepenAt',
   'bondRomanceAt', 'bondRomanceChance', 'bondRomanceStepChance', 'bondRomanceStepChanceApart', 'bondRomanceStep', 'bondMarriageAt',
   'bondFromMomentCoworker', 'bondFromMomentHousemate',
-  'bondRomanceCarry', 'bondFeudEndChance', 'bondFeudTruceShare', 'bondFeudSeverShare', 'bondFeudAllyShare', 'bondAllyBoostScale'];   // engine.397
+  'bondRomanceCarry', 'bondFeudEndChance', 'bondFeudTruceShare', 'bondFeudSeverShare', 'bondFeudAllyShare', 'bondAllyBoostScale', 'bondRomanceStepChanceOffRecord'];   // engine.397
 var BOND_DIALS_ = null;
 function loadBondDials_(ctx) {
   var cfg = (ctx && ctx.config) || {}, out = {}, bad = [];
@@ -847,6 +847,10 @@ function updateExistingBonds_(ctx) {
     if (bond.bondType === BOND_TYPES.ROMANTIC) {
       var rr = rng();
       var stepP = (aActive && bActive) ? bondDial_('bondRomanceStepChance') : bondDial_('bondRomanceStepChanceApart');
+      // engine.397 (builder 2026-12-10, on the off-record courtship taking about a year: "Speed it up"): in a
+      // week she lived, a GC: romance steps at its own chance. At the apart chance (0.1) 5.5 -> 8 took about
+      // 55 weeks; no shared moment can reach an off-record partner, so the step is all the growth it has.
+      if (aActive && String(bond.citizenB || '').indexOf('GC:') === 0) stepP = bondDial_('bondRomanceStepChanceOffRecord');
       // engine.179 (S438): THE TRIANGLE. When this romance shares an endpoint with a
       // rival's, each maturation tick is contested on warmth + sociability — the winner's
       // bond takes the tick, the loser's does not; the RIVALRY bond keeps burning. §11
@@ -874,7 +878,7 @@ function updateExistingBonds_(ctx) {
         // engine.151 (S413): the pair's best rung pays on the step — pace only; the
         // GC draw stays a lottery (doctrine 10) and the engine.59 flip orbit stays as ruled.
         boost *= courtshipTierBoost_(lkA ? lkA.tier : 4, lkB ? lkB.tier : 4);
-        if (boost > 1) stepP = Math.min(0.5, stepP * boost);
+        if (boost > 1) stepP = Math.max(stepP, Math.min(0.5, stepP * boost));   // engine.397: the 0.5 ceiling never lowers a chance already above it
       }
       if (rr < 0.02) intensity += 1.0;              // the week that changes everything
       else if (rr < 0.02 + stepP) intensity += bondDial_('bondRomanceStep'); // a real step

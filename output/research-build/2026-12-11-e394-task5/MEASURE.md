@@ -33,7 +33,7 @@ Read-only. Nothing written to any sheet, card or output store.
 
 Every other card with a 2041 line agrees with As_Roster on it. Four cards have no season line at all, so there is nothing to compare: Richie Haynes, Sergio Aybar, Marco Fabregas, Giancarlo Hernandez.
 
-**Age:** As_Roster's Age is one less than the card's on 12 rows (Ramos, Horn, Davis, Taveras, Quintero, Reyna, Rivas, Kelley, Ellis, Rosales, Coles, Gonzalez). All 12 rows carry Year 2041, and the Stats Book's 2041 tabs give the same ages, so these are each player's age in the 2041 season — true to the row's own Year, not an error. One roster age runs the other way: Giancarlo Hernandez (roster 24, card 23). **Card vs live ledger** disagrees on 8 A's: Ian Devine (31 / 32), Richie Ramiro (21 / 22), Steve Conrad (29 / 32), and five past players one apart (Rushing, Bubic, Miller, Kerkering, Skenes — their cards are reformatted old cards, and the age may be as of the card's last season).
+**Age:** As_Roster's Age is one less than the card's on 12 rows (Ramos, Horn, Davis, Taveras, Quintero, Reyna, Rivas, Kelley, Ellis, Rosales, Coles, Gonzalez). All 12 rows carry Year 2041, and the Stats Book's 2041 tabs give the same ages, so these are each player's age in the 2041 season — true to the row's own Year, not an error. One roster age runs the other way: Giancarlo Hernandez (roster 24, card 23). **Card vs live ledger** disagrees on 8 A's, but every one is an inactive card whose file is dated to an earlier season (Devine '— 2041', Conrad '— 2039', the reformatted Ramiro, Rushing, Bubic, Miller, Kerkering and Skenes cards). The card's age is as of that season, and the ledger's 2042 age follows from it (Conrad 29 in 2039 = 32 in 2042 = 2042 − 2010), so the ledger is right. Correction 2026-12-11: no A's BirthYear changed.
 
 **Rating:** Giancarlo Hernandez card 78 / roster 70; Mariano Rosales card 95 / roster 94.
 
@@ -49,7 +49,7 @@ Every other card with a 2041 line agrees with As_Roster on it. Four cards have n
 
 - **The cards carry no season stats** ("Not on screens yet"; Adash Stanley's line reads "2041 — Chicago Bulls (regular season)"). `gridironCards.js` skips every basketball card ("not a player card"), so no store a reporter can open reads an Oaks card. Contracts are "Not on screens yet" except Austin Reaves: "3 YRS | $130.45M" vs roster Salary 30,000,000.
 - **Season numbers:** the feed carries a season line for 3 players (Dybantsa, Hayward, Jerome), and the roster agrees with all three. For the other roster players with numbers (Stanley, Reaves, Carter Jr., Brooks, Champagnie, Henderson, Simmons) the feed has no season line, so the roster is the only store for them.
-- **Age, card vs live ledger:** AJ Dybantsa 19 / 18; Dillon Brooks 30 / 29. (Wendell Carter Jr. and Harry Hayward agree on the live ledger; the 12-06 dump had them at 32 and 22.)
+- **Age, card vs live ledger:** AJ Dybantsa 19 / 18; Dillon Brooks 30 / 29 — both 2042 cards; set from the cards 2026-12-11 (BirthYear 2023, 2012; `apply-birthyears.js`, 2/2 read back). (Wendell Carter Jr. and Harry Hayward agree on the live ledger; the 12-06 dump had them at 32 and 22.)
 - **Identity:** Ty Jerome, Justin Champagnie and Ben Simmons have no POPID on the roster and no ledger row; Dame Sarr's roster POPID POP-01025 has no ledger row. Card POPIDs read "Not on screens" for all but Stanley.
 - **J. Valančiūnas** has a card and no roster or ledger row. **Dame Sarr, Coen Carr, Trevor Henderson, Ben Simmons** are on the roster with no card.
 

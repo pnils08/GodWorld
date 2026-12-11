@@ -90,6 +90,10 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S845) — BirthYear set from the cards for the two 2042 cards that split: Dybantsa 2024→2023, Brooks 2013→2012, read back. Devine, Conrad and Ramiro were in the five I put to the builder, but they were held before any write: their cards are dated to an earlier season (2041, 2039, a reformatted inactive card), and the ledger already gives their 2042 age. My list was wrong, and the builder is told. Valdez's neighborhood: the mint has no placement (a blank Neighborhood waits, engine.351), and the move rule `scoreHoodFit_` at $28.5M scores only growth − pressure (KONO) — back to the builder. Income at mint is the GAME base $100,000 (engine.162).
+
+- 2026-12-11 (research-build S845) — Builder's rulings: ledger BirthYear from the cards (his 11-25 'the card's is right') — **"Set the 5 from the cards"** (Dybantsa, Brooks, Devine, Ramiro, Conrad) plus a card-pull check that lists any later split; Leo Valdez's mint — **"Tier 4"**, neighborhood **"Whichever the engine places him in at his salary"**.
+
 - 2026-12-11 (research-build S845) — As_Roster rewritten from the cards on the builder's "Rewrite from cards": 26 cells (Dillon, Morton, Rosado, Mesa, Valdez — each 2041 line incl. WAR), every old value checked first, 26/26 read back (`output/research-build/2026-12-11-e394-task5/apply-roster.js`). Seen: Rosado's card is not self-consistent — 57 H in 184 AB is .310, the card prints .298 (55 H gives .299, the old roster line); its TB 93 needs 57 H. Written as the card says; put to the builder.
 
 - 2026-12-11 (research-build S845) — Builder's rulings on Task 5 (asked with MEASURE.md §Calls): As_Roster's 2041 lines — **"Rewrite from cards"** (Dillon, Morton, Rosado; Valdez and Mesa filled); the store every sports analytics seat reads — **"The cards everywhere"** (Hal, Marbury, `sportsSubstrate` and the bags to the cards; the September mirror retired); players with no ledger row — **"Mint Leo Valdez the others stay card only"**; Oaks cards and the two age splits — **"Idk how these ages keep drifting"** (traced before any age is set).

@@ -23,7 +23,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.132 | Crime readers: the explanation approach withdrawn (builder 12-10, a cron is a life); waits on pipeline.133's design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | pipeline.133 | How Civis's measurement reaches the media and council (builder 12-10): two unmarked scales reach readers (city vs the 1:448 sample). Design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | needs-info | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
-| civic.54 | Clerk filings real? Builder 12-11 "Yes they are looking for the paperwork I guess" against 11-30 "that's the old code". His word which stands | needs-info | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] §Builder's words |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -113,7 +112,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight: day light on (12-11), door move, lighter page built; live at the next publish. Next: README §Next up — C120 read; ideas are his | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| civic.53 | Baylight + Fruitvale move (builder 12-11): a stage, weekly draw, A's stadium ready by opening day; page reads the share. Reads, then his 5 calls | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
+| civic.53 | Baylight + Fruitvale into the 3-stage set-up (builder 12-11; old build clock dropped). Next: what M19 / M20 as built do to the two rows, results to him | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
+| civic.54 | Clerk filings: builder 12-11 "A: stays color". Nothing to build | done-pending-archive | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] §Builder's words |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |

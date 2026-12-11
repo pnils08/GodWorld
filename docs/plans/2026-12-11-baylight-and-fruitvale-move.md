@@ -19,6 +19,10 @@ pointers:
 
 **Builder's words (2026-12-11),** to two questions put to him — (1) should the clerk's folder become real, filings an initiative needs to move a stage, or stay color as ruled 11-29; (2) should Baylight and Fruitvale get a stage so they draw their money week by week: "1. Yes they are looking for the paperwork I guess , 2. Yes As New stadium supposed to be ready for opening day. We I'm Spring , these needs to start moving along"
 
+**Builder's words (2026-12-11, later), to four questions put to him:** on what done means for the hub — "I'm pretty sure we already use it as a transit stop and it's in the world -view , why wound it take 10 cycles? I thought this was changed to 3 phase rollouts , and it's been on the tracker for almost 50 cycles"; on the Mayor's signature — "Record it as signed"; on whether a build needs the seats' work to keep pace — "Again I thought this was changes to a 3 phase rollout"; on the clerk — "A: stays color".
+
+**What that overrules here:** the build clock (`civicBuildCycles_*`), the tend pace and the Proposed / Funded / Standing / Delivering stage machine are the old set-up. This plan's Task 3 as first written (stage the two rows on that machine, a 10- and 12-Cycle draw) is dropped and not to be re-offered. Checked the same hour: the three-stage model (propose, vote, pass / fail) runs only rows of `Type = motion`; the fourteen old rows, these two among them, still run on the old machine — civic.51 plan Tasks 3–7 read `not started`, the M19 ride-out is a report, and M20's standing switch `civicStandStartCycle` is 0 on live. The hub is already in the world: `Transit_Metrics` carries a Fruitvale station every Cycle (C119: 3,126 riders) and the business ledger carries Fruitvale Transit Hub Authority (BIZ-00096, 18 staff).
+
 **Goal:** Baylight and the Fruitvale Transit Hub spend their money and move toward done by the engine's own clock, the A's stadium ready for opening day, and the page reads how far each is built from that record.
 
 **Rows:** civic.53 · **Owner:** engine-sheet
@@ -47,7 +51,7 @@ pointers:
 |---|------|-------|--------|
 | 1 | (first half done, §Task 1 reads) Reads before a cut: wiring cards for `applyInitiativeImplementationEffects_` and `civicStageStep_`; what T7 loses when INIT-006 carries a Stage and what replaces it; the live `civicBuildCycles_sports` and `civicBuildCycles_transit` (both are build domains, `civicInitiativeEngine.js:4426`; the dial tops out at 52 Cycles); where a Baylight draw posts with the treasury skipping it; the tend rule on a row no seat has worked since C115; what the approval charge on an unstaged row (`silence`) does to these two today | es | in progress |
 | 2 | Put the open calls below to the builder with the numbers from Task 1 | es | not started |
-| 3 | Build on a worktree branch: the two rows staged by the engine's own conversion path (no hand edit of the tracker), the draw, the built share on the row, T7 kept or replaced; every new number a World_Config dial | es | not started |
+| 3 | Carry the two rows into the three-stage set-up (they passed: C83, C86): read what M19 and M20, as built, do to INIT-006 and INIT-003 when switched on — money, phase word, what stands — and bring him the result with numbers before any cut. The Mayor's signature on INIT-003 recorded at the C86 vote (his word) | es | not started |
 | 4 | Bench on SANDBOX, live-synced, PROD vs candidate; PROD | es | not started |
 | 5 | The page reads the built share for both stadiums and the hub (work list I10) | es | not started |
 
@@ -67,5 +71,6 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet) — Builder: three-stage rollout is the set-up, the hub is already a transit stop, sign it, clerk stays color. The old-machine staging (Task 3 as written) dropped; Task 3 is now the read of M19 / M20 against these two rows. civic.54 closed.
 - 2026-12-11 (engine-sheet) — Task 1 first half: the feed already opens each stadium (A's early-season, Oaks mid-season); live build dials read; a draw posts no treasury line; share needs no column; T7 yields on a staged row. Calls 1, 2, 4 answered by the code.
 - 2026-12-11 (engine-sheet) — Opened on the builder's word. Live rows, spend gates, the conversion table, T7 and the feed's clock read; nothing built. Five calls open. The clerk's filings are civic.54, his call first.

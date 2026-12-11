@@ -110,7 +110,7 @@ These files live at `/root/GodWorld/` and are catalogued here for completeness. 
 - **[[SIMULATION_LEDGER]]** — Simulation_Ledger reference: 922 rows and 52 columns A–AZ at the S282 verified snapshot. *(reference, citizens, active)*
 - **[[SPREADSHEET]]** — Google Sheets environment, 65 tabs, service account scope. *(reference, infrastructure, active)*
 - **[[SEARCH_FUNCTIONS]]** — every world-data search/retrieval function in one reference: which-tool-for-which-question table, then per-surface entries (MCP tools + internal shelves, queryLedger modes, bot searchDisk, citizen-page recall, Supermemory CLI) with matching semantics, consumers, and staleness model. Written S345, the session the matchers were fixed. *(reference, infrastructure, engine, active)*
-- **[[OAKLAND_SPORTS_FEED]]** — current twenty-column sports-input contract, Phase 2/5/7 and newsroom ripple map, `As_Roster`/`Oaks_Roster` relationship, entry checklist, known drift, and adopted Cycle Sports Workspace direction. *(reference, sports, engine, citizens, active)*
+- **[[OAKLAND_SPORTS_FEED]]** — current nineteen-column sports-input contract, Phase 2/5/7 and newsroom ripple map, `As_Roster`/`Oaks_Roster` relationship, entry checklist, known drift, and adopted Cycle Sports Workspace direction. *(reference, sports, engine, citizens, active)*
 
 ### Research
 - **[[research/RESEARCH_TEMPLATE]]** — pointer only: merged 2026-10-07 into [[plans/PLAN_TEMPLATE]] §Research. *(reference, architecture, active)*

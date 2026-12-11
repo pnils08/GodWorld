@@ -9,7 +9,7 @@
  * Priority order:
  * 1) World_Config override (sportsState_Oakland) — Maker still rules
  * 2) Oakland_Sports_Feed entries for current cycle — SeasonType, TeamsUsed, etc.
- * 3) No data → "unknown" (never guess)
+ * 3) No feed rows this Cycle → "off-season" (no sports atmosphere; never guessed)
  *
  * v3.0 Changes:
  * - Removed deriveCanonSafeSeasonFromMonth_() — no SimMonth dependency

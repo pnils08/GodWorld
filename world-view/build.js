@@ -11,11 +11,29 @@ const rd = f => fs.readFileSync(BEATS + f + '.jsonl', 'utf8').trim().split('\n')
 const meta = JSON.parse(fs.readFileSync(BEATS + 'meta.json', 'utf8'));
 const CYCLE = String(meta.cycle);
 
-function kindOf(tag) {
-  const t = tag.split('|')[0];
-  if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired)/.test(t)) return ['m', 0];
+// Which line leads a card (builder 2026-12-10: "Big life events first" — a wedding, move, birth, injury, hospital
+// stay or arrest leads; an ordinary day only when the week had none; then, asked which others lead: "Divorce,
+// Death, Becoming an owner"; two in one week: "Family first" — birth and death, wedding and divorce, hospital,
+// arrest, injury, a move, then work). The lowest rank leads; a tie keeps the log's order. Read off the tag the
+// engine wrote: an arrest is the chaos car's own outcome (chaosOutcome:arrested), a chaos injury is a Health line
+// from the ambulance car (utilities/chaosCarsConfig.js: its Health outcome is minor_injury; Critical and
+// Hospitalized are its emergency and its accident). A layoff does not lead (not picked).
+// A ledger bookkeeping line (the same prefixes scripts/cron-saturday-run.js LIVED_BOOKKEEPING holds) is on the
+// person's page and never leads their card.
+const BOOKKEEPING = /^(Updated to Tier|Added to Simulation_Ledger|Emerged into Tier|Intake at Tier|Promoted to Tier)/i;
+function kindOf(tag, text) {
+  const g = String(tag || ''), t = g.split('|')[0];
+  if (BOOKKEEPING.test(String(text || ''))) return ['p', 9];
+  if (t === 'Birth') return ['t', -9];
+  if (t === 'Death') return ['h', -9];
+  if (t === 'Wedding') return ['t', -8];
+  if (t === 'Divorce') return ['h', -8];
+  if (t === 'Hospitalized' || t === 'Critical') return ['h', -7];
+  if (/\|chaosOutcome:arrested(\||$)/.test(g)) return ['h', -6];
+  if (t === 'Sports-Injured' || (t === 'Health' && /\|chaos_cars\|/.test(g))) return ['h', -5];
+  if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', -4];
+  if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired|Business-Owner)/.test(t)) return ['m', 0];
   if (/^QoL/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
-  if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', 1];
   if (/^(Household|Relationship|Alliance)/.test(t)) return ['t', 2];
   if (/^(Strain|Friction|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
@@ -49,7 +67,7 @@ const byHood = {};
 life.forEach(r => {
   const h = (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} });
   h.lines++;
-  const [k, pr] = kindOf(r.EventTag);
+  const [k, pr] = kindOf(r.EventTag, r.EventText);
   const p = (h.people[r.POPID] = h.people[r.POPID] || { id: r.POPID, n: r.Name || '', c: 0, pr: 99 });
   if (!p.n && r.Name) p.n = r.Name;
   p.c++;
@@ -118,7 +136,7 @@ function who(id) {
 
 const notShownEarly = [];
 const loose = new Map();
-lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
+lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag, r.EventText); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
 const placed = new Set();
 // a person whose rows carry no Name takes the ledger's; with no name anywhere they cannot be shown
 Object.keys(byHood).forEach(name => { const h = byHood[name]; Object.keys(h.people).forEach(id => { const p = h.people[id]; if (!p.n) p.n = nameOf(id); if (!p.n) { delete h.people[id]; notShownEarly.push(id); } }); });

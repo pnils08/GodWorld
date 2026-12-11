@@ -90,6 +90,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S846) — Card swap shown for landing after the 18:15 write: not approved. The branch holds; nothing lands.
+
 - 2026-12-11 (research-build S846) — Cut built on branch e394-task5 (`5bc1594d6`), not landed. Marbury's pool on the cards vs the mirror: out are Julio Valencia and Louis Cross (no current card) and Antone Bautista (card has no POPID); in is Henry Calzado. The fourth-wall line adds nothing to the cut, and the third Packet line ('every named player…') is not approved.
 
 - 2026-12-11 (research-build S845) — Builder: **"All forth wall breaking"**, then **"Not what I said, we just not on the same page at all"** to my reading of it. My reading is withdrawn and the cut stays undecided until he says what he meant.

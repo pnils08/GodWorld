@@ -1,9 +1,16 @@
 /**
  * ============================================================================
- * updateNeighborhoodDemographics_ v1.3-e133
+ * updateNeighborhoodDemographics_ v1.5-p133
  * ============================================================================
  *
  * Tier 3.2 Implementation: Phase 3 (Population) demographics integration.
+ *
+ * v1.5-p133 (pipeline.133, ruled 2026-12-12): the table counts everyone who
+ * lives in each hood. After the hood loop, tieHoodTableToCity_ multiplies every
+ * hood's Students / Adults / Seniors / Unemployed / Sick by k = city ÷ table, so
+ * Σ hood people = round(S.worldPopulation.totalPopulation) exactly every Cycle
+ * (k ≈ 9.2 the first Cycle, ≈ 1.002 after). The shift check's snapshot takes
+ * the same k, so a restatement is not read as a hood growing.
  *
  * v1.4-e135 (engine.135): hood Unemployed is an adults-normalized ENVELOPE of the
  * city rate, pointed by the authored hood profile (Neighborhood_Map IncomeTier /
@@ -17,10 +24,11 @@
  * Σ inflowMod normalization — Σ hood migration deltas ≈ city migration.
  *
  * Updates Neighborhood_Demographics based on:
- * - Births/deaths (from World_Population changes)
- * - Migration (incoming/outgoing citizen profiles)
+ * - Migration (the city's, scaled to the table's share; the tie restores the total)
  * - Status changes (employment, illness)
  * - Calendar events (holidays affect demographic movement)
+ * - The tie to World_Population (births, deaths and migration reach the hoods
+ *   through it; the per-hood ±1 aging / birth / death dice are texture)
  *
  * Runs as part of Phase 3 after applyDemographicDrift_.
  *
@@ -115,13 +123,15 @@ function updateNeighborhoodDemographics_(ctx) {
     inflowModSum += Number(hModifier.inflowMod) || 0;
   }
   var liveHoodCount = liveHoodNames.length;
-  // engine.249 (builder ruling 2026-09-20, items 1 and 3; size half of item 2): this
-  // table tracks ~11% of the city, but it took the WHOLE city's migration in equal
-  // shares — table +3.2%/cycle against the city's +0.32%, the smallest hoods +13–16%.
-  // (1) the applied migration is the city's scaled by table ÷ city, recomputed each
-  // cycle; (2) each hood's share is its own size × inflowMod; (3) people arrive and
-  // leave in the hood's own age mix. The flow-signed split rides last Cycle's
-  // tracked relocations (relocationTransfer249_ below, builder 2026-09-28).
+  // engine.249 (2026-09-20, items 1 and 3; size half of item 2): the applied
+  // migration is the city's scaled by table ÷ city, recomputed each cycle; each
+  // hood's share is its own size × inflowMod; people arrive and leave in the
+  // hood's own age mix. The flow-signed split rides last Cycle's tracked
+  // relocations (relocationTransfer249_ below, 2026-09-28).
+  // pipeline.133 (2026-12-12): the table counts every resident, so table ÷ city
+  // reads ≈ 1 once the tie below has run a Cycle (≈ 0.11 before the first tie).
+  // The scaling stays: this week's migration decides which hoods gain, and the
+  // tie after the hood loop sets the total to the city's.
   var tableSum249 = 0, sizeWeightSum249 = 0;
   for (var h249 = 0; h249 < liveHoodNames.length; h249++) {
     var d249 = demographics[liveHoodNames[h249]];
@@ -131,7 +141,7 @@ function updateNeighborhoodDemographics_(ctx) {
     sizeWeightSum249 += pop249 * (Number(mod249.inflowMod) || 0);
   }
   var cityPop249 = Number(S.worldPopulation && S.worldPopulation.totalPopulation);
-  if (!(cityPop249 > 0)) throw new Error('updateNeighborhoodDemographics_: S.worldPopulation.totalPopulation missing — cannot scale migration to the tracked table (engine.249)');
+  if (!(cityPop249 > 0)) throw new Error('updateNeighborhoodDemographics_: S.worldPopulation.totalPopulation missing or not positive — cannot scale migration or tie the hood table to the city (engine.249, pipeline.133)');
   var appliedMigration249 = migration * (tableSum249 / cityPop249);
   // engine.249 flow half (builder 2026-09-28, sign-only): last Cycle's tracked
   // relocations point this Cycle's transfer between hoods. Bounded by each hood's
@@ -318,6 +328,16 @@ function updateNeighborhoodDemographics_(ctx) {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
+  // TIE THE TABLE TO THE CITY (pipeline.133)
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Before the schools step and the write, so the sheet, S.neighborhoodDemographics
+  // and the shift check all carry city-size counts; the snapshot taken at the top
+  // takes the same k so calculateDemographicShifts_ compares like with like.
+  var tie133 = tieHoodTableToCity_(demographics, previousDemographics, cityPop249);
+  Logger.log('updateNeighborhoodDemographics_ v1.5-p133: tie table ' + tie133.tableBefore +
+             ' → city ' + tie133.tableAfter + ' (k ' + Math.round(tie133.k * 10000) / 10000 + ')');
+
+  // ═══════════════════════════════════════════════════════════════════════════
   // WRITE UPDATES
   // ═══════════════════════════════════════════════════════════════════════════
   postPublicSchools_(ctx, demographics, cycle);     // engine.396 — on a school quarter the city pays and sets Funding, before the drift reads it
@@ -353,9 +373,91 @@ function updateNeighborhoodDemographics_(ctx) {
   }
 
   ctx.summary = S;
-  Logger.log('updateNeighborhoodDemographics_ v1.4-e135: Updated ' + Object.keys(demographics).length + ' neighborhoods | Cycle ' + cycle);
+  Logger.log('updateNeighborhoodDemographics_ v1.5-p133: Updated ' + Object.keys(demographics).length + ' neighborhoods | Cycle ' + cycle);
 }
 
+
+/**
+ * tieHoodTableToCity_ — pipeline.133 (2026-12-12): a hood's people, sick and
+ * unemployed count everyone who lives there, so the table adds up to the city.
+ *
+ * demographics: { hood: { students, adults, seniors, unemployed, sick, … } },
+ *   changed in place.
+ * previous: the same five fields per hood (the shift check's snapshot), changed
+ *   in place by the same k with plain rounding.
+ * cityPopulation: S.worldPopulation.totalPopulation.
+ *
+ * k = city ÷ Σ(students + adults + seniors). Every hood's five counts × k. The
+ * three people columns are settled across the whole table by largest remainder
+ * (floor every cell, then +1 to the largest fractions, ties in table order then
+ * students / adults / seniors), so Σ people = round(city) exactly. Sick and
+ * Unemployed round on their own, then Sick ≤ the hood's people and Unemployed ≤
+ * its adults. Other fields on a hood row are left as they are.
+ *
+ * Throws on a city figure that is not a positive number, or a table with no
+ * people. Returns { k, tableBefore, tableAfter }.
+ */
+function tieHoodTableToCity_(demographics, previous, cityPopulation) {
+  var city = Number(cityPopulation);
+  if (!(city > 0) || !isFinite(city)) {
+    throw new Error('tieHoodTableToCity_: city population "' + cityPopulation + '" is not a positive number — cannot tie the hood table to the city (pipeline.133)');
+  }
+  var COLS = ['students', 'adults', 'seniors'];
+  var hoods = [];
+  var tableBefore = 0;
+  for (var h in demographics) {
+    if (!demographics.hasOwnProperty(h)) continue;
+    hoods.push(h);
+    for (var c0 = 0; c0 < COLS.length; c0++) tableBefore += Number(demographics[h][COLS[c0]]) || 0;
+  }
+  if (!(tableBefore > 0)) {
+    throw new Error('tieHoodTableToCity_: the hood table holds no people (' + hoods.length + ' hoods) — cannot tie it to the city (pipeline.133)');
+  }
+  var k = city / tableBefore;
+  var target = Math.round(city);
+
+  // People: floor every cell, then hand the remainder to the largest fractions.
+  var cells = [];
+  var floorSum = 0;
+  for (var i = 0; i < hoods.length; i++) {
+    for (var c = 0; c < COLS.length; c++) {
+      var exact = (Number(demographics[hoods[i]][COLS[c]]) || 0) * k;
+      var fl = Math.floor(exact);
+      cells.push({ hood: hoods[i], col: COLS[c], value: fl, frac: exact - fl, order: cells.length });
+      floorSum += fl;
+    }
+  }
+  var remainder = target - floorSum;
+  if (remainder < 0 || remainder > cells.length) {
+    throw new Error('tieHoodTableToCity_: remainder ' + remainder + ' outside 0-' + cells.length + ' (table ' + tableBefore + ', city ' + city + ')');
+  }
+  var ranked = cells.slice().sort(function(a, b) { return (b.frac - a.frac) || (a.order - b.order); });
+  for (var r = 0; r < remainder; r++) ranked[r].value += 1;
+  var tableAfter = 0;
+  for (var j = 0; j < cells.length; j++) {
+    demographics[cells[j].hood][cells[j].col] = cells[j].value;
+    tableAfter += cells[j].value;
+  }
+
+  // Sick and Unemployed: same k, held inside the hood's people and adults.
+  for (var m = 0; m < hoods.length; m++) {
+    var d = demographics[hoods[m]];
+    var people = d.students + d.adults + d.seniors;
+    d.sick = Math.min(people, Math.max(0, Math.round((Number(d.sick) || 0) * k)));
+    d.unemployed = Math.min(d.adults, Math.max(0, Math.round((Number(d.unemployed) || 0) * k)));
+  }
+
+  // The shift check's snapshot, same k.
+  var FIVE = ['students', 'adults', 'seniors', 'unemployed', 'sick'];
+  for (var p in previous) {
+    if (!previous.hasOwnProperty(p) || !previous[p]) continue;
+    for (var f = 0; f < FIVE.length; f++) {
+      previous[p][FIVE[f]] = Math.round((Number(previous[p][FIVE[f]]) || 0) * k);
+    }
+  }
+
+  return { k: k, tableBefore: tableBefore, tableAfter: tableAfter };
+}
 
 /**
  * engine.133 D3 — per-hood illness weights for the city envelope.

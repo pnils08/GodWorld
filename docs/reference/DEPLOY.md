@@ -60,6 +60,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 **Bench (2026-12-11, engine-sheet, engine.403 step 1 — in use):** engine-sheet holds SANDBOX 1004. Two arms, each a fresh live sync then C120–C123 in a row, no plant: a = PROD stage 123, b = stage 123 + `phase05-citizens/migrationTrackingEngine.js` at e403-s1 (the leaving score counts money only — not approved, bench only). Bench code restored to stage 123 and resynced at the end. Folder `output/engine-sheet/2026-12-11-e403-s1/`.
 
+**Bench (2026-12-11 20:05, research-build, engine.375 — in use):** research-build holds SANDBOX 1004 again: the approved candidate `94bbce781` (one engine file), arms a2 (stage 123) / b2 (candidate), then PROD on a pass.
+
 **Bench (2026-12-11 19:36, research-build, engine.375 draft):** two C120 arms PASS, 0 new Engine_Errors (`output/research-build/2026-12-11-e375-bench/RESULTS.md`). SANDBOX 1004 code restored to **stage 123** (pull-back = `bench-pushed-base.sha256` there), data synced to live C119, guard 0, fire record C120 cleared. Free for the next user.
 
 **Current (2026-12-11 17:51, research-build):** PROD = **stage 123 @258** (stage 122 + engine.394 Task 4, 3 files at `cb457dd0f`; manifest `output/research-build/2026-12-11-e394t4-bench/stage123.sha256`; DEPLOY_HISTORY §PROD stage 123). **A bench or PROD push based on stage 122 now has a stale base — rebase on `stage123.sha256`.** Bench SANDBOX 1004 = stage 123 (the candidate), data synced to live C119, guard 0, fire record C120 cleared. Free for the next user. Bench finding: between two live syncs ten minutes apart (17:28, 17:38) 41 CitizenBio cells changed on live — a bench diff in CitizenBio is drift unless the pre-fire snapshots agree.

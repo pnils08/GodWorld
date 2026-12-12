@@ -2,7 +2,7 @@
 # engine.286 N31 bench (research-build, 2026-12-12), from the engine.295 push. BENCH ONLY (SANDBOX 1004).
 #   bash push.sh base|cand [--dry-run]
 #   base = a fresh PROD pull (must equal stage125.sha256), pushed as is.
-#   cand = PROD + the six engine files e286-aim changes at 5cb921d22. PROD must equal the branch point (6f8074bcf) in each.
+#   cand = PROD + the six engine files e286-aim changes at 1d4dd1c34. PROD must equal the branch point (6f8074bcf) in each.
 set -euo pipefail
 MODE=${1:?base|cand}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
@@ -17,25 +17,7 @@ STAGE=$OUT/stage125.sha256
 MAN=$OUT/bench-pushed-$MODE.sha256
 case $MODE in
   base) COMMIT=$MAINREF; WANT=""; DESC="bench = PROD stage 125 (engine.286 N31 arm a), 2026-12-12" ;;
-  cand) COMMIT=5cb921d22; WANT="phase04-events/generationalEventsEngine.js phase05-citizens/bondEngine.js phase05-citizens/generationalWealthEngine.js phase05-citizens/maneuverEngine.js phase05-citizens/runCareerEngine.js utilities/compressLifeHistory.js "; DESC="bench = stage 125 + engine.286 N31 the aim (6 files at $COMMIT), arms b c d" ;;
-  *) echo "mode"; exit 1 ;;
-esac
-FILES=""; [ "$MODE" = base ] || FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
-echo "MODE $MODE COMMIT $COMMIT FILES [$FILES]"
-[ "$FILES" = "$WANT" ] || { echo "expected [$WANT], got [$FILES] — stop"; exit 1; }
-W=phase05-citizens/generationalWealthEngine.js; BD=phase05-citizens/applyBusinessDynamics.js
-NEWFILE=__none__
-PROD_ID=1hL59VnByrXfWdz6EKZZQ1ss8DH1PFfDT9vVDvmjqHY_pwLyTB_N1iKW5
-BENCH_ID=1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2
-BENCH_DEP=AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC
-OUT=/root/GodWorld/output/research-build/2026-12-12-e295-bench
-STAGE=$OUT/stage125.sha256
-MAN=$OUT/bench-pushed-$MODE.sha256
-case $MODE in
-  base) COMMIT=$MAINREF; WANT=""; DESC="bench = PROD stage 125 (engine.295 arm 1), 2026-12-12" ;;
-  t2) COMMIT=5b2703dca; WANT="$GW "; DESC="bench = stage 125 + engine.295 club books (1 file at $COMMIT), arm 2" ;;
-  t3) COMMIT=498031d53; WANT="$GW "; DESC="bench = stage 125 + engine.295 loss rule (1 file at $COMMIT), arm 3" ;;
-  tip) COMMIT=e38e2a8e4; WANT="$BD $GW "; DESC="bench = stage 125 + engine.295 tip (2 files at $COMMIT), arm 4" ;;
+  cand) COMMIT=1d4dd1c34; WANT="phase04-events/generationalEventsEngine.js phase05-citizens/bondEngine.js phase05-citizens/generationalWealthEngine.js phase05-citizens/maneuverEngine.js phase05-citizens/runCareerEngine.js utilities/compressLifeHistory.js "; DESC="bench = stage 125 + engine.286 N31 the aim (6 files at $COMMIT), arms b c d" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" = base ] || FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
@@ -63,7 +45,7 @@ echo "staged differs from stage125 in exactly $(echo $FILES | wc -w) files: [$DI
 has() { grep -qF "$1" "$W/stage/$2"; }
 case $MODE in
   base) ! has "maneuverPeekAims_" $ME && ! has "RI_COL_AIM" $CL || { echo "base carries engine.286 N31 — stop"; exit 1; } ;;
-  cand) has "maneuverPeekAims_" $ME && has "RI_COL_AIM" $CL && has "aim sites" $CL && has "a held setback" phase05-citizens/runCareerEngine.js || { echo "cand marker — stop"; exit 1; } ;;
+  cand) has "maneuverPeekAims_" $ME && has "RI_COL_AIM" $CL && has "aim sites" $CL && has "A held setback" phase05-citizens/runCareerEngine.js && has "function maneuverAimRuled_" $ME && has "maneuverAimCount_" phase05-citizens/runCareerEngine.js || { echo "cand marker — stop"; exit 1; } ;;
 esac
 echo "marker ok ($MODE)"
 echo "manifest written: $MAN ($(wc -l < "$MAN") files)"

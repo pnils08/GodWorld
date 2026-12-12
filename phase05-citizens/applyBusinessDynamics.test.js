@@ -100,7 +100,7 @@ console.log('the pass over a ledger');
   ranges = [];
   const ctx = ctxWith({ S: { neighborhoodState: { Temescal: { retailVitality: 7.2 }, 'West Oakland': { retailVitality: 5.1 } }, chaosBusinessFold: { 'BIZ-00002': -1 }, initiativeNeighborhoodEffects: { Downtown: { traffic: 0.1 } }, editionSentimentBoost: 0.3, previousCycleState: { businessDynamics: { 'BIZ-00004': [2, 0] } } } });
   const out = mod.applyBusinessDynamics_(ctx);
-  assert('4 rows walked; one range intent over Annual_Revenue..Growth_Rate (adjacent, trimmed headers), priority 90', out.rows === 4 && ranges.length === 1 && ranges[0].tab === 'Business_Ledger' && ranges[0].r === 2 && ranges[0].c === 7 && ranges[0].values.length === 4 && ranges[0].values[0].length === 2 && ranges[0].priority === 90, JSON.stringify(ranges.map(x => [x.r, x.c, x.values.length])));
+  assert('4 rows walked; one range intent over Annual_Revenue..Growth_Rate (adjacent, trimmed headers), priority 90; engine.375: the Factors write arms its header at column 10', out.rows === 4 && ranges.length === 2 && ranges[1].r === 1 && ranges[1].c === 10 && ranges[1].values.length === 5 && ranges[1].values[0][0] === 'Factors' && ranges[0].tab === 'Business_Ledger' && ranges[0].r === 2 && ranges[0].c === 7 && ranges[0].values.length === 4 && ranges[0].values[0].length === 2 && ranges[0].priority === 90, JSON.stringify(ranges.map(x => [x.r, x.c, x.values.length])));
   const vals = ranges[0].values;
   assert('"15%" is written back as a number; growth moved on every row', typeof vals[0][1] === 'number' && vals.every((v, i) => v[1] !== mod.bizParseGrowth_(BL[i + 1][7])), JSON.stringify(vals));
   assert('blank revenue row keeps its blank cell', vals[2][0] === '' && out.blankRevenue === 1);
@@ -110,7 +110,7 @@ console.log('the pass over a ledger');
   ranges = [];
   const split = BL.map(r => r.slice()); split.forEach(r => { const g = r[7]; r[7] = r[8]; r[8] = g; }); split[0][7] = 'Key_Personnel'; split[0][8] = 'Growth_Rate';
   mod.applyBusinessDynamics_(ctxWith({ bl: split }));
-  assert('non-adjacent columns → two column intents', ranges.length === 2 && ranges[0].c === 7 && ranges[1].c === 9);
+  assert('non-adjacent columns → two column intents (+ the engine.375 Factors write)', ranges.length === 3 && ranges[0].c === 7 && ranges[1].c === 9 && ranges[2].c === 10);
   let threw = ''; try { mod.applyBusinessDynamics_(ctxWith({ bl: [['BIZ_ID', 'Name'], ['BIZ-1', 'x']] })); } catch (e) { threw = e.message; }
   assert('missing columns throw (fail loud)', /missing one of/.test(threw), threw);
 }
@@ -526,7 +526,7 @@ console.log('engine.386 — the business tax leaves the firm on tax day');
   // non-adjacent columns: the levy rides the revenue column intent
   const split = TL.map(r => r.slice()); split.forEach(r => { const g = r[7]; r[7] = r[8]; r[8] = g; }); split[0][7] = 'Key_Personnel'; split[0][8] = 'Growth_Rate';
   const sOff = pass(0, split), sOn = pass(0.01, split);
-  assert('tax day with Growth_Rate apart from Annual_Revenue: two intents, the revenue one carries the levy', sOn.ranges.length === 2 && sOn.ranges[0].values[0][0] === sOff.ranges[0].values[0][0] - 600000 && sOn.posts[0].amt === 605701);
+  assert('tax day with Growth_Rate apart from Annual_Revenue: two intents, the revenue one carries the levy', sOn.ranges.length === 3 && sOn.ranges[0].values[0][0] === sOff.ranges[0].values[0][0] - 600000 && sOn.posts[0].amt === 605701);
   // the credit cannot post: nothing is written
   treasuryPostFails = true; taxRateToday = 0.01; ranges = []; let threw = '';
   try { mod.applyBusinessDynamics_(ctxWith({ bl: TL.map(r => r.slice()), S: S0() })); } catch (e) { threw = e.message; }
@@ -540,6 +540,27 @@ console.log('engine.386 — the business tax leaves the firm on tax day');
   const e0 = edge(0), e1 = edge(0.01);
   assert('a firm eight weeks down and just over the revenue line stays open on an ordinary Cycle and closes on tax day — the floor reads the taxed revenue',
     e0.out.closed === 0 && e0.rev >= 152000 && e1.out.closed === 1 && e1.rev < 152000 && e1.closures.length === 1, JSON.stringify([e0.rev, e1.rev, e0.out.closed, e1.out.closed]));
+}
+
+console.log('engine.375 — the Factors cell (draft)');
+{
+  ranges = [];
+  const bl = BL.map(r => r.slice()); bl[0] = bl[0].concat(['Factors']); for (let i = 1; i < bl.length; i++) bl[i].push('old');
+  const ctx = ctxWith({ bl, S: { chaosBusinessFold: { 'BIZ-00002': -1 } } });
+  mod.applyBusinessDynamics_(ctx);
+  const fac = ranges.find(x => x.c === 10);
+  assert('an armed column is written from row 2, one cell per row, priority 90', fac && fac.r === 2 && fac.values.length === 4 && fac.priority === 90);
+  const all = fac.values.map(v => v[0]);
+  assert('every row reads "C110: growth a% → b%"', all.every(t => /^C110: growth -?\d+\.\d\d% → -?\d+\.\d\d%/.test(t)), JSON.stringify(all));
+  const brie = all[1];
+  assert('the chaos at Brie Bouquets is named with a minus', /[Cc]haos on the street −\d\.\d\d/.test(brie), brie);
+  // the parts shown add up to the drift's share of the move (no clamp on this row): sum of shown points ≈ growth change
+  const m = brie.match(/growth (-?[\d.]+)% → (-?[\d.]+)%/); const shown = (brie.match(/[+−]\d+\.\d\d/g) || []).map(x => (x[0] === '−' ? -1 : 1) * Number(x.slice(1))).reduce((a, b) => a + b, 0);
+  assert('the parts shown sum to the growth change (within rounding)', Math.abs(shown - (Number(m[2]) - Number(m[1]))) <= 0.02 * 12, brie + ' | ' + shown);
+  assert('the helper: tax day and the spot card read in words', /Tax day: \$1,234 paid\. At the door: down 3 weeks running; let 1 go; minor fire\./.test(
+    mod.bizWeekFactors_(120, 2, { growth: 1.5, drift: -0.5, disrupted: false, parts: { ev: -0.5, vit: 0, pressure: 0, shock: 0, noise: 0, chaos: -0.5, initiative: 0, coverage: 0, sports: 0, weather: 0, settle: 0, ship: 0, tax: 1234 } },
+      CFG, { streak: 3, shed: 1, lift: false, chaos: ['minor_fire'] })));
+  assert('nothing moved → said so', /Nothing moved it\.$/.test(mod.bizWeekFactors_(120, 2, { growth: 2, drift: 0, parts: {} }, CFG, null)));
 }
 
 console.log('engine.375 — the week\'s event causes kept, nothing moved');

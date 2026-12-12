@@ -103,7 +103,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); 2 approved, lands Sat 2026-12-12 evening; stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.375 | A business's week is kept: why it grew or shrank, on its own row. Plan written 12-11; two calls for Mike first | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
+| engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.403 | Housing pressure from what the sim tracks: step 1 built on e403-s1, first bench void. Next: re-bench once the sandbox is free; agy read; step 2 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)

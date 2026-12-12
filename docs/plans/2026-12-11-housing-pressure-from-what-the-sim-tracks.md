@@ -56,9 +56,9 @@ pointers:
 |---|------|-------|--------|
 | 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | done S848 (§The picture) |
 | 2 | Design shown; his word on the shape | es | done S848 — money only (§The shape) |
-| 3 | agy plan read (quota back ~2026-12-12 evening) | es | not started |
+| 3 | agy plan read (quota back ~2026-12-12 evening) — advice, not a gate | es | brief written, not sent (quota) |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
-| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | not started (after Task 3) |
+| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (on stage 123); migrationRelocation 107/107, 3 new asserts fail on main; four-Cycle bench running (`output/engine-sheet/2026-12-11-e403-s1/`). Built ahead of the agy read on his word |
 | 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
 | 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
@@ -97,6 +97,8 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — Step 1 built now on his word (agy read stays owed, advice not a gate): rent terms kept, hood number / degree / age terms and the Neighborhood_Map read out. Bench: PROD stage 123 vs + step 1, C120–C123 each arm.
 
 - 2026-12-11 (engine-sheet, S848) — Shape decided: money only. Step 1 the leaving score (rent and savings; hood number, degree, age out); step 2 the hood number from real fall-backs and rent squeezes. agy plan read next, then step 1 alone.
 

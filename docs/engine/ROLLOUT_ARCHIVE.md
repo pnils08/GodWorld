@@ -981,6 +981,17 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S851 Archive Pass (2026-12-12, engine-sheet) — post-S850 closures sweep
+
+4 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 research.* + 3 engine.*.
+
+- **research.32** [research-build] — Discord lookups: read 12-12, the 12-10 talk answered 5 of 5 on both channels, a search + records line each, 0 errors. Acceptance 4 met **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-05-discord-voices-lookups]]
+- **engine.323** [engine-sheet] — C113 oddities: arrival-title pay live 12-06; suites green 12-08; the comment fix live in PROD stage 102. Done **State at archive:** done-pending-archive. Pointer: `output/engine-sheet/2026-12-06-e323-triage/findings.md`
+- **engine.238** [engine-sheet] — Organic: the chief's first live patrol move landed at the C116 close (MV-115, balanced; World_Config patrolStrategyCycle 116). Done **State at archive:** done-pending-archive. Pointer: [[../plans/2026-09-26-future-build-ideas]] §Builder rulings
+- **engine.260** [engine-sheet] — Organic: first live civic hires landed C112-C113 (POP-00184, POP-00183 at BIZ-00094; INIT-001 open slots 2 to 0). Done **State at archive:** done-pending-archive. Pointer: [[../plans/2026-09-24-initiatives-in-the-world]] Job 4
+
+This pass: 4 rows — research.32 + engine.323 + engine.238 + engine.260. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
 
 3 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 engine.* + 1 pipeline.* + 1 research.*.

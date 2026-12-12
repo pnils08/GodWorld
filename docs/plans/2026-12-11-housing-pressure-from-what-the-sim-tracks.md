@@ -29,17 +29,26 @@ pointers:
 **Live data (read S848):** 73 citizen moves C112–C119 (people, each member logged). By destination against origin (C119 MedianIncome; rent is the hood rent share of it, so a lower median is a cheaper hood): 47 to a richer hood, 26 to a cheaper one. By the engine's own tag: 46 Drive-Up (all richer), 19 Composure-Up "leaving X for a better fit" (all cheaper), 8 Composure-Down cost / displaced (7 cheaper, 1 richer — Elle Lilo, A's case). Out-moves to a cheaper hood by origin: Rockridge 11 of 12, Jack London 7 of 11, Uptown 3 of 7, Downtown 2 of 8, Adams Point / Chinatown / Lake Merritt 1 each, every other hood 0 (Fruitvale 0 of 5). Rent over half of income with under a year saved: 1 active household citywide (Lake Merritt). The cost / displaced tag is the contaminated measure (only the planning flag, which the growth counter feeds, produces it); the destination's cost is not.
 
 **Draft shape:**
-1. A hood's number reads its own households over recent Cycles: (a) of the households that moved out, the share that moved to a cheaper hood (destination against origin, not the move's tag); (b) the hood's households paying over half their income in rent with under a year saved. No growth term — growth stays on momentum and NEIGHBORHOOD_BOOM.
+1. A hood's number reads its own households over recent Cycles: (a) the hood's households that fell back for money — the engine's own cost moves, clean once the leaving score stops reading the hood number (§The picture: 'to a cheaper hood' counted rich households re-sorting); (b) the hood's households paying over half their income in rent with under a year saved. No growth term — growth stays on momentum and NEIGHBORHOOD_BOOM.
 2. Window and weights are World_Config dials, seeded from the C112–C119 data.
 3. Separate change, shown on its own: the leaving score stops reading the hood number (else the number makes the moves that make the number). Today's +pressure/2 term was put before and parked; it changes who moves.
 4. The beat gets the week's moves as a count: moved, up, sideways, back — city and hood.
 5. Every engine reader above (leaving score, destination penalty, Friction and rent lines, debt, schools, QoL, crisis channel) then reads a different number, so who moves and where changes — a multi-Cycle bench, old against new, before any build. Every reader keeps reading the column; the words each shows it under come to him one reader at a time.
 
+## The picture (Task 1, read 2026-12-11 S848, live record, read-only)
+
+- **"To a cheaper hood" is the wrong measure.** Of the 26 moves to a cheaper hood since C112, 18 are the misfit lane — households earning 1.5x+ their hood median re-sorting to a better fit (Benji Dillon's household, $13M, Rockridge → Piedmont Ave; Pablo Almanzar $780k, Jack London → Chinatown). Measured that way Rockridge read highest (8.3). Withdrawn.
+- **The engine's own fall-backs are the boom's echo.** The 8 cost / displaced moves since C112 (the only path down): Elle Lilo (251 months of rent saved), Coen Cartier (398), Cilla Hall (101), Jem Steele (41), Mesi Westin (13) were buffered — the rent term cannot have flagged them; they were flagged on the growth counter +5, no degree +2, over 65 +1. Graciela Foster and Riley Boon have no household row. Juliet Choi (C112, 10 months saved) is the one that may have been rent. Rents after the move: 18–31% of income.
+- **Squeezed now:** 1 household citywide (Lake Merritt) pays over half its income in rent with under a year saved.
+- **So on the sim's own money data almost nobody fell back in eight Cycles,** and a number built from real fall-backs reads ~0 in every hood today, where the growth counter reads 10 in Downtown, Fruitvale, Jack London, Uptown and 8.5 in West Oakland.
+- **Order that follows:** the fall-back count is only clean once the leaving score stops counting the hood number (and the degree, E). Until then the number would be fed by the moves the old number made.
+- Draft scale used for the picture (a starting dial, World_Config): 10 x (fall-back moves out in the last 4 Cycles + people in squeezed households) / (10% of the hood's tracked residents), capped at 10. Script: scratchpad `picture403b.js` (read-only).
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | not started |
+| 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | done S848 (§The picture) |
 | 2 | Design shown; his word on the shape | es | not started |
 | 3 | agy plan read (quota back ~2026-12-12 evening) | es | not started |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
@@ -82,5 +91,7 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — Task 1 picture: 'to a cheaper hood' withdrawn (18 of 26 were rich households re-sorting); the 8 engine fall-backs were flagged by the growth counter, degree and age, not rent; real squeezes: 1 household. A real-data number reads ~0 everywhere today.
 
 - 2026-12-11 (engine-sheet, S848) — Created from engine.381 on his word (own plan). Readers mapped, C112–C119 data read, draft shape carried over; B, D, E held here.

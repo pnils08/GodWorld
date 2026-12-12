@@ -42,6 +42,28 @@ pointers:
 
 **Builder's words (2026-12-11),** asked whether to take the booming-hood hook (engine.383) into this job: "Yes fix it , it’s either booming or decaying , unless their is disoolacemt happening it shouldn’t be used as a generic". engine.383's hook half is folded here; its initiative-ease half stays on engine.383.
 
+## The plan (2026-12-11, S846) — replaces §The proposal and §Order of work below
+
+Only items with a recorded ruling are in it. Each is built alone, sandbox-proven alone, shown as before / after, and goes live on his word. Nothing else is touched.
+
+| # | What changes | Ruling it rests on | Changes who moves or where? | State |
+|---|---|---|---|---|
+| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; benched with B's first cut (`output/engine-sheet/2026-12-11-e381-two/RESULTS-compare.txt`: ledger identical, no planner past the bar that week). Approved 2026-12-11 (S848). Cut alone from main on branch `e381-a` `2b6df7d91` (engine hunk only, no B); migrationRelocation 97/97. LIVE PROD stage 122 @257 (with the week count), benched on stage 121 three arms (`output/engine-sheet/2026-12-11-e381-ac/`). Smoke C120 |
+| B | The `HOUSING_PRESSURE_HIGH` line ("rents climbing, households stretching to stay") is never written, for any hood; `NEIGHBORHOOD_BOOM` still fires. Rent is the rent rule's share of MedianIncome; the pressure number never touches it | 12-08 ruling 7 (research §Note, engine work list); 12-11 yes to fixing the boom hook in this job; 12-11 (twice): no data says rents climb | No | built with A, branch `e381-two` `1a2d659f8` (first cut `698cdff87` was growing hoods only — the bench running is on that cut; this exact commit re-benched after it) — moved to engine.403 (held behind the pressure design) |
+| C | The move line stays in the citizen's wake memory like any milestone (`Relocation-*` joins the salient set), so it is still there weeks later | 12-08: the logged move line is the memory chain (plan head) | No | Approved 2026-12-11 (S848). LIVE on main `23806805f` (Node only: live for the next wake). `engine381MoveMemory` 7/7 on main; employerSuccess, wakeOwedMilestone, cronStance green on main. Read: the first live mover's wake block holds the move after three weeks |
+| E | The degree term (+2 for no college) out of the leaving score; nothing else | 12-11, said twice in S847: a degree has nothing to do with why anyone moves | Yes — who is flagged (C119 data: planning 22 → 2, the two left are unbuffered rent over half of income) | built alone, branch `e381-degree` `ba589b4c3`, migrationRelocation 93/93; not benched, not live — moved to engine.403 (held behind the pressure design) |
+| D | The `MASS_EXODUS` ("N residents in X planning to leave") and `FORCED_MIGRATION` lines are never written. Both count the MigrationIntent flag — nobody moved. The flag and the score stay as they are | No ruling names these two lines. Shown 12-11 with the C119 count (7 of 51 deck lines had no event: 5 pressure, 2 these). Held for his word like the rest | No | cut alone on branch `e381-flagline` `fc42b51f4`; migrationRelocation 91/91; no bench yet — moved to engine.403 (held behind the pressure design) |
+
+**Not in the plan — no ruling on record, so not built:** the hood number's part in a resident's leaving score; the crisis-arc channel; the cost-move wording (drafted words not taken 12-11); any word sweep (turned down 12-11); the instant money-move rule (turned down 12-11); the two parked commits on `e381-engine`.
+
+**Stays as ruled:** the pressure number is built off the hood (12-08 ruling 7); relief on it comes from an initiative in motion — that is engine.383, its own row.
+
+**Seen, not this job:** Players' life lines exist (C119: 250 lines across 61 GAME-clock rows) and the C118 paper's two A's pieces were roster analysis — no row.
+
+## Housing pressure from tracked data
+
+Moved to its own row and plan, engine.403: [[2026-12-11-housing-pressure-from-what-the-sim-tracks]]. B, D and E are held there.
+
 ## Where the displacement story comes from (read 2026-12-11, after his words)
 
 - **The movers' own lines mostly say moving up** (46 of 73 since C112). The displacement story reaches the paper from the hood, not the move.
@@ -118,6 +140,7 @@ Nothing else is touched in this job.
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Plan read (5 questions) | agy | `output/antigravity/2026-12-11-review-e381-plan.md` | SHIP-WITH-FIXES — folded: F1.1 (money-only bar), F1.3 (DialState in Acceptance; settled-in moot — every move judged on direction), F2.1 (N1 reworded), F2.3 (graded regex), F4 (drafts already not taken). Rejected with evidence: F3.1 — Elle's Simulation_Ledger Income read $246,097 in every snapshot C115–C117 (`git show 5445df800`, `aa9ee867d`), the engine's own `unit.income`; she is ruling 1's case. Held: F2.2, F2.4, Q5.6 (New concepts) |
+| A + B built diff | agy | `output/antigravity/2026-12-11-review-e381-two-diff.md` | SHIP — every claim checked against the code (scope of the five values, owned planners skipped at `:725`, settled-in now judges a planner-who-earns-up on the hood's direction, no reader of the removed hook, packet preview slots shift). Two test gaps noted, not blocking: the risk-9 precedence and the lateral branch (the code order puts the earns-up check first) |
 | Housing-pressure review and the builder's eight rulings | grok | [[../research/2026-12-08-grok-housing-pressure]] §Note | read-only — claim-checked 12-08 (G-EC51) |
 
 ### Agreed
@@ -144,6 +167,26 @@ Nothing else is touched in this job.
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — Housing pressure from tracked data split to its own row and plan (engine.403), on his word; B, D, E go with it. This row waits on the C120 smoke.
+
+- 2026-12-11 (engine-sheet, S848) — A + the week count (`MIGRATION_WEEK`) LIVE: PROD stage 122 @257, after three planted C120 arms on stage 121 (all PASS, 0 new errors; A changes only the two planted rows; the count adds one deck row and no ledger cell). The count's words shown and approved before the push. Next: the housing-pressure design from tracked data (simple, built from what the sim tracks, shown before any build).
+
+- 2026-12-11 (engine-sheet, S848) — C approved and live (merged to main; Node side). A + the week count re-benching on stage 121 (PROD moved to 121 during the stage-120 pair; that pair: A PASS, POP-00457 Fruitvale → Piedmont Ave in both arms, 'moving up from Fruitvale', Drive-Up, opportunity in b; ledger a vs b: that row's LifeHistory / MigrationReason / DialState / MemoryRegisters plus 91 CitizenBio cells — whether those were pre-fire drift was not checked before the full snapshots were overwritten; the stage-121 run settles it). The week count (MIGRATION_WEEK deck line) approved to build, built on `e381-count`; agy diff review sent. D and E held behind the housing-pressure design.
+
+- 2026-12-11 (engine-sheet, S848) — A approved. Cut alone from main on `e381-a` (the reason-block hunk of `698cdff87` and its four move asserts; two fail on main). Planted-pair bench of A alone on SANDBOX 1004 started. B–E held, each to be shown alone.
+
+- 2026-12-11 (engine-sheet, S847, close of the exchange) — Nothing in this job is approved: A, B, C, D, E all held. Benches done for A + B; E built, not benched. Nothing live.
+
+- 2026-12-11 (engine-sheet, S847) — E built alone on `e381-degree` on his word that a degree has nothing to do with why anyone moves: the one place schooling entered the move code (+2 on the leaving score) removed. Recomputed from C119 sandbox data: 19 of the 22 flagged were flagged on boom +5, no degree +2, over 65 +1 alone; with E, planning 22 → 2 (Ellis Shaw 58%, Marisol Rivera 50% of income in rent, no cushion). Not benched, not live. D (the exodus line) not taken as a deletion — its cause is the flag.
+
+- 2026-12-11 (engine-sheet, S847) — Bench of A + B final cut (1a2d659f8), SANDBOX 1004, all arms from fresh live syncs. Neutral pair a3 / b3: PASS, ledger identical, HOUSING_PRESSURE_HIGH 5 → 0, 0 new errors from the candidate (a3, the base, checkpointed and resumed). Planted pair a4 / b4 (six flagged rows' Income raised past the bar, bench only): one planted unit drew the move — POP-00457 (solo, no household row) Fruitvale → Piedmont Ave, same destination both arms; a4 'moving for a better fit between household income and housing costs', Composure-Down, reason cost; b4 'moving up from Fruitvale', Drive-Up, reason opportunity. Ledger a4 vs b4 differs on that one row only (LifeHistory, MigrationReason, DialState, MemoryRegisters); the 52 CitizenBio cells differed already pre-fire (live drift between syncs). Acceptance 1 and 2 met. Sandbox restored to stage 120 and resynced. PROD on his word.
+
+- 2026-12-11 (engine-sheet, S847) — A shown alone (Elle Lilo before / after); approved. B shown twice, no yes given; held — nothing goes live without his word (the earlier 'carried' entry withdrawn). No code or engine line was edited this session; the bench arms run the branch built before it. agy A + B diff read: SHIP. Re-bench of the final cut both arms fresh; then a planted pair (six flagged rows raised past the bar, bench only) for A's acceptance. agy diff read of A + B sent (`docs/for-claude-review/2026-12-11-es-brief-agy-e381-two-diff.md`).
+
+- 2026-12-11 (engine-sheet, S845) — This session's notes removed on instruction. What stands as fact: nothing was approved this session, for PROD or as a ruling. Two commits were added to e381-engine without approval (`52d9da4eb`, `aabca78a7`) and benched (arms b4, b5, both PASS); they are parked, not candidates. Live move code as read: up = income >= 1.5x hood median, 15% a week, no flag; down = only through the planning flag (rent >= half of income, or the score >= 8), 35% a week; a forced sale moves nobody; a flagged owner is skipped. Sandbox code put back to stage 120.
+
+- 2026-12-11 (engine-sheet) — Re-bench of the exact proposal (e381-engine `e703efad8` engine files = e381 `c945d19c0`), SANDBOX 1004 @349, arm b3, one C120 fire from a fresh live sync: PASS 232 s, 0 new Engine_Errors. Against arm a (PROD stage 120): planning-to-leave 22 → 21 (a) vs 22 → 1 (b3); DisplacementRisk max 8 vs 3; moves 8 vs 9, every one `opportunity`, lines 'moving up from X' / 'leaving X for a better fit'; HOUSING_PRESSURE_HIGH 5 vs 0, MASS_EXODUS 2 vs 0; premise lines on deck + seeds 14 vs 0. `output/engine-sheet/2026-12-11-e381-bench/RESULTS-compare-b3.txt`. Sandbox resynced to live (bench code = stage 120 + the three files). No external review (no guest lanes up, builder 12-11). No 'moving down' line fired this week (no move down in either arm). PROD on the builder's word.
 
 - 2026-12-11 (engine-sheet) — Money rule (Task 9) dropped on his word ("everyone will move like crazy"); reverted on the branch. Candidate = moving up / moving down lines, no boom flag, no exodus / pressure hooks, today's move pace.
 

@@ -791,7 +791,7 @@ const OPENROUTER_TOOLS = [
 // pipeline.76 — the stats surface: a dossier player's season lines and the rates worked in code,
 // the same lines and arithmetic as the data-desk slice (buildMarburySlice), so the memo still
 // does no arithmetic of its own.
-const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. A player no current card holds answers from the older dossiers (season lines and the rates worked from them). Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
+const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
 const UNDOCKED_HISTORY_TOOL = { type: 'function', function: { name: 'undocked_history', description: 'Earlier gate-approved UNDOCKED feed episodes. An exact pilot name narrows by citizen identity; omit it for the show-wide recent record. beforeCycle pages to earlier nights. The current Cycle is excluded.', parameters: { type: 'object', properties: { pilot: { type: 'string', description: 'optional exact pilot name from the show' }, beforeCycle: { type: 'integer', description: 'optional earlier Cycle for paging' } }, required: [] } } };
 const NIA_CITIZEN_TOOL = { type: 'function', function: { name: 'citizen_lookup', description: 'Exact ledger profile for a named pilot or other citizen; no life-history thread.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } } };
 function isNiaSeat(persona) { return persona === 'nia-rook' || persona === 'nia-rook-weekly'; }
@@ -956,47 +956,21 @@ const MEMORY_TOOLS = [
 ];
 
 // Returns { text, lines:[{text, src}] } — lines are the fact candidates (pipeline.76).
-function toolDossierRead(input, opts) {
-  const want = String(input && input.player || '').trim().toLowerCase();
+// engine.394 Task 5 (the cards everywhere): every caller reads the team cards (output/gridiron/cards.json) —
+// profile, ratings, every season, contract by year, options, awards. The September dossier mirror is no longer read.
+function toolDossierRead(input) {
+  const want = String(input && input.player || '').trim();
   const season = String(input && input.season || '').trim();
   if (!want) return { text: 'dossier_read needs a player name.', lines: [] };
-  // pipeline.111 (Anthony step 3): a seat that holds the team cards (seatDossier) reads them first — profile, ratings,
-  // every season, contract by year, options, awards (output/gridiron/cards.json); a player no current card holds falls
-  // back to the older dossiers below. Every other reader (Hal, Marbury on their own paths) keeps the older dossiers as
-  // before: their prompts promise worked rates and their blockers bar ratings and contracts (agy step 3 #1).
-  if (opts && opts.cards) try {
-    const G = require('./gridiron');
-    const hit = G.cardFor(input.player);
-    if (hit && hit.ambiguous) return { text: '"' + input.player + '" matches ' + hit.ambiguous.length + ' cards: ' + hit.ambiguous.join(', ') + '. Ask again by full name.', lines: [] };
-    if (hit && hit.staff) return { text: hit.staff + '.', lines: [] };
-    if (hit) {
-      const src = 'tool:dossier_read:' + hit.name + (season ? ':' + season : '') + ' (team card)';
-      const lines = G.cardLines(hit, season || null).map((text) => ({ text, src }));
-      return { text: lines.map((l) => l.text).join('\n'), lines };
-    }
-  } catch (e) { /* no team cards on disk: the older dossiers answer */ }
   try {
-    const M = require('./buildMarburySlice');
-    const mirror = JSON.parse(fs.readFileSync(path.join(ROOT, 'output', 'player_truesource_mirror.json'), 'utf8'));
-    const cards = Object.values(mirror).map(M.parseCard).filter(Boolean);
-    // codex pipeline.76 #4: exact name, or a partial that matches exactly one card; never the first of many.
-    let card = cards.find(c => c.name.toLowerCase() === want);
-    if (!card) {
-      const hits = cards.filter(c => c.name.toLowerCase().includes(want) || want.includes(c.name.toLowerCase()));
-      if (hits.length > 1) return { text: '"' + input.player + '" matches ' + hits.length + ' dossiers: ' + hits.map(c => c.name).join(', ') + '. Ask again by full name.', lines: [] };
-      card = hits[0];
-    }
-    if (!card) return { text: 'No dossier for "' + input.player + '". Dossiers on file: ' + cards.map(c => c.name).join(', '), lines: [] };
-    const src = 'tool:dossier_read:' + card.name + (season ? ':' + season : '');
-    const seasons = season ? card.seasons.filter(x => x.year === season) : card.seasons;
-    if (!seasons.length) return { text: card.name + ' has no ' + season + ' season on the dossier. Seasons: ' + card.seasons.map(x => x.year).join(', '), lines: [] };
-    const lines = [{ text: card.name + ' — ' + [card.position, card.team].filter(Boolean).join(', ') + '; ' + card.seasons.length + ' season' + (card.seasons.length === 1 ? '' : 's') + ' on the dossier', src }];
-    for (const x of seasons) lines.push({ text: card.name + ' ' + M.seasonLine(card, x), src });
-    for (const x of seasons) {
-      const r = M.rateLine(card, x);
-      if (r) lines.push({ text: card.name + ' ' + r + ' (worked from the season line)', src });
-    }
-    return { text: lines.map(l => l.text).join('\n'), lines };
+    const G = require('./gridiron');
+    const hit = G.cardFor(want);
+    if (hit && hit.ambiguous) return { text: '"' + want + '" matches ' + hit.ambiguous.length + ' cards: ' + hit.ambiguous.join(', ') + '. Ask again by full name.', lines: [] };
+    if (hit && hit.staff) return { text: hit.staff + '.', lines: [] };
+    if (!hit) return { text: 'No team card for "' + want + '".', lines: [] };
+    const src = 'tool:dossier_read:' + hit.name + (season ? ':' + season : '') + ' (team card)';
+    const lines = G.cardLines(hit, season || null).map((text) => ({ text, src }));
+    return { text: lines.map((l) => l.text).join('\n'), lines };
   } catch (e) { return { text: '(dossier read failed: ' + e.message + ')', lines: [] }; }
 }
 
@@ -1203,7 +1177,7 @@ async function execOpenRouterTool(name, input, memCtx, cycleNow) {
   if (name === 'undocked_history') return isNiaSeat(PERSONA)
     ? require('./undockedHistory').readHistory(input, cycleNow)
     : 'undocked_history is only available to Nia Rook';
-  if (name === 'dossier_read') return toolDossierRead(input, { cards: SEAT_DOSSIER });
+  if (name === 'dossier_read') return toolDossierRead(input);
   if (name === 'memory_note' && memCtx && memCtx.dryNote) return 'noted (test run — not saved): ' + String(input && input.note || '').slice(0, 200);
   if (name === 'canon_recall') return toolCanonRecall(input);
   if (name === 'canon_search') return toolSearchWorld({ query: input.query });

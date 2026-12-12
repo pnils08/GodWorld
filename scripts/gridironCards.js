@@ -15,6 +15,7 @@
  *   node scripts/gridironCards.js            # pull + parse, write cards.json, print a summary
  *   node scripts/gridironCards.js --local    # parse the last pull on disk only (no Drive)
  *   --write-tabs                             # also write <Team>_Player_Data on the sheet, whole, and read it back
+ *   --no-ages                                # skip the card-vs-ledger age check (reads the live ledger, prints only)
  *   parseCard(text) -> { kind, name, team, position, profile, attributes, pitches, seasons, advanced, career, contract, roster, quirks, awards, notes }
  */
 const fs = require('fs');
@@ -278,6 +279,64 @@ async function writeTabs(rec) {
   return out;
 }
 
+// ---- ages: the card against the ledger (builder 2026-11-25 "the card's is right"; engine.394 Task 5, 2026-12-11: a check
+// on every pull so a split shows instead of being fixed by hand). Only a card made from today's game screens carries today's
+// age: every Oaks card, and an A's card the tracker marks "rebuilt" or "new". A "reformatted" card is an old card in the new
+// format; its age is as of its own season (Conrad's 2039 card says 29; the ledger's 2010 gives 32 in 2042), so it is not
+// compared. Prints only; writes nothing. The ledger's age is the current season (2042) minus BirthYear.
+const foldName = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+function trackerStatus(text) {
+  const out = {};
+  for (const l of String(text || '').split('\n')) {
+    const c = l.split('|').map((x) => x.trim());
+    if (c.length >= 6 && /^(rebuilt|new|reformatted)$/i.test(c[4])) out[foldName(c[1])] = c[4].toLowerCase();
+  }
+  return out;
+}
+function ledgerRowFor(rows, popid, name) {
+  if (popid) { const r = rows.find((x) => x.POPID === popid); if (r) return r; }
+  const m = String(name || '').match(/^([A-Z])\.\s*(.+)$/);   // an Oaks card names "A. Dybantsa", "W. Carter Jr."
+  const hits = m
+    ? rows.filter((x) => foldName(x.Last) === foldName(m[2]) && String(x.First || '').trim().charAt(0).toUpperCase() === m[1])
+    : rows.filter((x) => foldName(String(x.First || '') + String(x.Last || '')) === foldName(name));
+  return hits.length === 1 ? hits[0] : null;
+}
+// cards: [{ team, name, popid, age }]; trackers: { As: { foldedName: status } }; rows: ledger objects; season: 2042.
+function ageSplits(cards, trackers, rows, season) {
+  const out = [];
+  for (const c of cards) {
+    if (c.age == null || c.age === '' || isNaN(Number(c.age))) continue;
+    if (c.team === 'As' && !/^(rebuilt|new)$/.test((trackers.As || {})[foldName(c.name)] || '')) continue;
+    const r = ledgerRowFor(rows, c.popid, c.name);
+    if (!r || !(Number(r.BirthYear) > 1900)) continue;
+    const ledgerAge = season - Number(r.BirthYear);
+    if (ledgerAge !== Number(c.age)) out.push({ team: c.team, name: c.name, popid: r.POPID, card: Number(c.age), ledger: ledgerAge, birthYear: Number(r.BirthYear), cardSays: season - Number(c.age) });
+  }
+  return out;
+}
+function oaksRawAges(rawDir) {
+  const dir = path.join(rawDir || RAW_DIR, 'Oaks', 'Players-active');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).map((f) => {
+    const t = fs.readFileSync(path.join(dir, f), 'utf8');
+    const g = (k) => { const m = t.match(new RegExp('^' + k + ':\\s*(.+)$', 'm')); return m ? m[1].trim() : null; };
+    const pop = g('Canonical POPID');
+    return { team: 'Oaks', name: g('Name'), popid: /^POP-\d+$/.test(pop || '') ? pop : null, age: g('Age') };
+  });
+}
+async function printAgeSplits(rec) {
+  let rows;
+  try { rows = await require(path.join(ROOT, 'lib', 'sheets')).getSheetAsObjects('Simulation_Ledger'); }
+  catch (e) { console.log('ages: ledger not read (' + e.message + ') — no age check this pull'); return; }
+  let tracker = '';
+  try { tracker = fs.readFileSync(path.join(RAW_DIR, 'As', 'CARD_TRACKER.txt'), 'utf8'); } catch (e) { /* no tracker: no A's card is compared */ }
+  const cards = ((rec.teams.As || {}).players || []).map((p) => ({ team: 'As', name: p.name, popid: p.popid, age: (p.profile || {}).Age })).concat(oaksRawAges());
+  const splits = ageSplits(cards, { As: trackerStatus(tracker) }, rows, rec.currentSeason);
+  if (!splits.length) { console.log('ages: every current card agrees with the ledger'); return; }
+  console.log('ages: ' + splits.length + ' card(s) disagree with the ledger (the card is right — builder 2026-11-25; nothing written):');
+  for (const s of splits) console.log('  ' + s.team + ' ' + s.name + ' ' + s.popid + ': card ' + s.card + ', ledger ' + s.ledger + ' (BirthYear ' + s.birthYear + '; the card says ' + s.cardSays + ')');
+}
+
 async function main() {
   const local = process.argv.includes('--local');
   const pulled = local ? null : await pull();
@@ -292,7 +351,8 @@ async function main() {
       'contract ' + Object.keys(p.contract).length, p.attributes && Object.keys(p.attributes).length ? 'attrs' : 'NO-ATTRS'].join(' | '));
   }
   if (rec.skipped.length) console.log('skipped:\n  ' + rec.skipped.join('\n  '));
+  if (!process.argv.includes('--no-ages')) await printAgeSplits(rec);
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { parseCard, parseStaff, build, tabRows, writeTabs, TAB_HEADERS, SPORTS_FOLDER, OUT_DIR };
+module.exports = { parseCard, parseStaff, build, tabRows, writeTabs, TAB_HEADERS, SPORTS_FOLDER, OUT_DIR, ageSplits, trackerStatus, ledgerRowFor, oaksRawAges };

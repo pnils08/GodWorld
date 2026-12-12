@@ -2,7 +2,7 @@
   "generated": "2026-12-11",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1909,
+  "functionsMapped": 1914,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2009,6 +2009,7 @@
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/migrationTrackingEngine.js::processRelocations_",
         "phase05-citizens/migrationTrackingEngine.js::processSettledInCheck_",
+        "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
         "phase05-citizens/processAdvancementIntake.js::queueHouseholdIntake_",
         "phase05-citizens/runConductEngine.js::runConductEngine_",
         "phase05-citizens/runNeighborhoodEngine.js::hoodCrimeBar_",

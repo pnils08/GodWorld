@@ -610,6 +610,24 @@ function scoreHoodFit_(unitIncome, hood) {
   return { score: score, burden: burden };
 }
 
+// The move's destination pick: among hoods (in the order given) whose admission band
+// holds this money's WealthLevel and whose rent is within RELOCATION.MAX_BURDEN of it,
+// the best scoreHoodFit_, first best wins; skipHood (the hood a mover is leaving) is
+// never picked. Null when no hood qualifies. engine.402: the mint places a salaried
+// arrival with this same pick (placeBySalary_, processAdvancementIntake.js).
+function bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood) {
+  var best = null, bestName = '';
+  for (var h = 0; h < hoodNames.length; h++) {
+    var name = hoodNames[h];
+    if (name === skipHood) continue;
+    if (typeof hoodAdmits_ === 'function' && !hoodAdmits_((admissionState || {})[name], wealthLevel)) continue;
+    var fit = scoreHoodFit_(income, hoods[name]);
+    if (!fit || fit.burden > RELOCATION.MAX_BURDEN) continue;
+    if (!best || fit.score > best.score) { best = fit; bestName = name; }
+  }
+  return best ? { name: bestName, score: best.score, burden: best.burden } : null;
+}
+
 // engine.161: the per-cycle move ceiling = World_Config relocationMaxShare × the
 // movable units this cycle, at least 1. Missing key throws (ADR-0015, the
 // engine.160 pattern) — the self-arm at open seeds it.
@@ -633,6 +651,7 @@ function processRelocations_(ctx, cycle) {
   var hoods = buildRelocationHoodState_(ctx);
   var hoodNames = Object.keys(hoods).sort(); // sorted — deterministic iteration
   if (hoodNames.length < 2) return { moved: 0 };
+  var weekCount = { people: 0, richer: 0, cheaper: 0, cheaperFrom: {} };
 
   var idx = function(n) { return header.indexOf(n); };
   var iPOPID = idx('POPID'), iFirst = idx('First'), iLast = idx('Last'),
@@ -780,15 +799,8 @@ function processRelocations_(ctx, cycle) {
         if (wlU > unitWealth) unitWealth = wlU;
       }
     }
-    var best = null, bestName = '';
-    for (var h = 0; h < hoodNames.length; h++) {
-      var name = hoodNames[h];
-      if (name === unit.hood) continue;
-      if (typeof hoodAdmits_ === 'function' && !hoodAdmits_(admissionState[name], unitWealth)) continue;
-      var fit = scoreHoodFit_(unit.income, hoods[name]);
-      if (!fit || fit.burden > RELOCATION.MAX_BURDEN) continue;
-      if (!best || fit.score > best.score) { best = fit; bestName = name; }
-    }
+    var best = bestHoodForMoney_(hoods, hoodNames, unit.income, unitWealth, admissionState, unit.hood);
+    var bestName = best ? best.name : '';
     if (!best || best.score < currentFit.score + RELOCATION.MIN_SCORE_GAIN) continue;
 
     // ── Owner move: sell here, then buy or rent there (wealth engine) ──────
@@ -808,7 +820,17 @@ function processRelocations_(ctx, cycle) {
     // drive up; a lateral move to a better fit reads composure up. Band M: a move is rarer and heavier than a
     // day's texture (starting value; rates are the builder's — plan §Rates).
     var reason, phrase, moveTag;
-    if (unit.maxRisk >= 9) {
+    // engine.381 (ruling 1, 2026-12-08): a planning unit whose income clears the plain move-up bar
+    // (MISFIT_INCOME_RATIO x the hood median — money only, neither the openness easing nor the rigid gate)
+    // is moving up: the opportunity reason, the misfit lane's own line and tag, never cost or displaced.
+    // Who moves and where are unchanged — the lane's odds and the destination scorer ran above.
+    var earnsUp = lane === 'pressure' && unit.income >= current.income * RELOCATION.MISFIT_INCOME_RATIO;
+    if (earnsUp) {
+      reason = MIGRATION_REASONS.OPPORTUNITY;
+      var upwardP = hoods[bestName].income > current.income;
+      phrase = (upwardP ? 'moving up from ' + unit.hood : 'leaving ' + unit.hood + ' for a better fit') + (ownerReceipt ? ' — ' + ownerReceipt.phrase : '');
+      moveTag = upwardP ? 'Relocation-Drive-Up-M' : 'Relocation-Composure-Up-M';
+    } else if (unit.maxRisk >= 9) {
       reason = MIGRATION_REASONS.DISPLACED;
       phrase = 'household income fit favored ' + bestName + ' over ' + unit.hood;
       moveTag = 'Relocation-Composure-Down-M';
@@ -907,11 +929,52 @@ function processRelocations_(ctx, cycle) {
     S10.relocationNetFlow[bestName] = (S10.relocationNetFlow[bestName] || 0) + nMembers;
     S10.relocationNetFlow[unit.hood] = (S10.relocationNetFlow[unit.hood] || 0) - nMembers;
 
+    // engine.381 (2026-12-11): the week's moves as a count for the beat — people, by the destination's
+    // MedianIncome against the origin's (rent is the hood rent share of it: lower median = cheaper hood).
+    weekCount.people += nMembers;
+    if (hoods[bestName].income > current.income) weekCount.richer += nMembers;
+    else if (hoods[bestName].income < current.income) {
+      weekCount.cheaper += nMembers;
+      weekCount.cheaperFrom[unit.hood] = (weekCount.cheaperFrom[unit.hood] || 0) + nMembers;
+    }
+
     moved++;
+  }
+
+  if (weekCount.people > 0) {
+    ctx.summary.storyHooks = ctx.summary.storyHooks || [];
+    ctx.summary.storyHooks.push(migrationWeekHook_(weekCount, cycle));
   }
 
   if (moved > 0 || ownedSkipped > 0 || anchoredSkipped > 0) Logger.log('processRelocations_: ' + moved + ' unit(s) relocated; ' + ownedSkipped + ' owned/unknown household unit(s) anchored (G-EC70); ' + anchoredSkipped + ' canon faith-leader unit(s) anchored');
   return { moved: moved };
+}
+
+/**
+ * engine.381 (2026-12-11): the week's moves as one deck line — how many people moved, how many to a richer
+ * neighborhood, how many to a cheaper one and where those came from. Built only from this Cycle's moves. Pure.
+ */
+function migrationWeekHook_(count, cycle) {
+  var text = 'This week ' + count.people + ' moved: ' + count.richer + ' to a richer neighborhood';
+  if (count.cheaper > 0) {
+    var from = Object.keys(count.cheaperFrom).sort(function(a, b) {
+      return (count.cheaperFrom[b] - count.cheaperFrom[a]) || (a < b ? -1 : a > b ? 1 : 0);
+    }).map(function(h) { return h + ' ' + count.cheaperFrom[h]; });
+    text += ', ' + count.cheaper + ' to a cheaper one (' + from.join(', ') + ')';
+  }
+  var same = count.people - count.richer - count.cheaper;
+  if (same > 0) text += ', ' + same + ' to one at the same level';
+  return {
+    hookType: 'MIGRATION_WEEK',
+    domain: 'COMMUNITY',
+    severity: 4,
+    description: text,
+    cycleGenerated: cycle,
+    neighborhood: '',
+    movedPeople: count.people,
+    movedRicher: count.richer,
+    movedCheaper: count.cheaper
+  };
 }
 
 function updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerReceipt) {

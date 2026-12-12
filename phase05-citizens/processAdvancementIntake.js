@@ -295,6 +295,57 @@ function isEmergenceUsage_(usageType) {
 // base is the only number available at the door.
 var SPORTS_BASE_SALARY = 100000;
 
+// engine.402: a player the team roster pays arrives at that salary, not the base. The two roster tabs are
+// read once a run (lazy, only when a GAME row is queued for a new citizen); a roster row is a candidate
+// only when its POPID is blank (a POPID row is already a citizen). Fail-soft: a missing tab or column
+// is no salary. Salary cells are "$28,500,000.00" strings (As_Roster) or bare numbers (Oaks_Roster).
+var ROSTER_SALARY_TABS_ = ['As_Roster', 'Oaks_Roster'];
+function parseRosterSalary_(v) {
+  var n = (typeof v === 'number') ? v : Number(String(v == null ? '' : v).replace(/[$,\s]/g, ''));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function readRosterSalaries_(ss) {
+  var out = {};
+  for (var t = 0; t < ROSTER_SALARY_TABS_.length; t++) {
+    var tab = ROSTER_SALARY_TABS_[t];
+    try {
+      var sh = ss ? ss.getSheetByName(tab) : null;
+      if (!sh) continue;
+      var vals = sh.getDataRange().getValues();
+      if (vals.length < 2) continue;
+      var hd = vals[0].map(function(h) { return String(h || '').trim(); });
+      var iPop = hd.indexOf('POPID'), iF = hd.indexOf('First'), iL = hd.indexOf('Last'), iS = hd.indexOf('Salary');
+      if (iF < 0 || iL < 0 || iS < 0) continue;
+      for (var r = 1; r < vals.length; r++) {
+        if (iPop >= 0 && String(vals[r][iPop] || '').trim()) continue;
+        var key = normalizeCitizenName_(String(vals[r][iF] || '') + ' ' + String(vals[r][iL] || ''));
+        if (!key || key.indexOf(' ') < 0) continue;
+        (out[key] = out[key] || []).push({ tab: tab, salary: parseRosterSalary_(vals[r][iS]) });
+      }
+    } catch (eRoster) {
+      Logger.log('readRosterSalaries_: ' + tab + ' unreadable (' + eRoster + ') — no roster salary from it this run');
+    }
+  }
+  return out;
+}
+// One roster row by First + Last with a salary, or null (no row, more than one, or no salary on it).
+function rosterSalaryFor_(book, first, last) {
+  var hits = (book || {})[normalizeCitizenName_(String(first || '') + ' ' + String(last || ''))];
+  if (!hits || hits.length !== 1 || !(hits[0].salary > 0)) return null;
+  return hits[0];
+}
+// engine.402: where a salaried arrival with no neighborhood lives — the move's own destination pick
+// (bestHoodForMoney_, migrationTrackingEngine.js) on the move's hood state, at the WealthLevel the
+// arrival's NetWorth gives; no hood admitting that band → every hood whose rent the pay carries (the
+// unplaced-citizen picker's rule, runNeighborhoodEngine.js). Null when no hood's rent fits the pay.
+function placeBySalary_(hoods, admissionState, income, netWorth) {
+  if (!(Number(income) > 0) || typeof bestHoodForMoney_ !== 'function') return null;
+  var names = Object.keys(hoods || {}).sort();
+  var wl = (typeof deriveWealthLevel_ === 'function') ? deriveWealthLevel_(0, 0, Number(netWorth) || 0, 0) : 0;
+  return bestHoodForMoney_(hoods, names, Number(income), wl, admissionState, null) ||
+    bestHoodForMoney_(hoods, names, Number(income), 0, admissionState, null);
+}
+
 var USAGE_HONORIFIC_RE = /^(?:dr|rev|revd|fr|prof|professor|mr|mrs|ms|mx|bishop|rabbi|imam|pastor|deacon|sister|father|mother|elder|hon|sen|rep|gov|mayor|councilmember|councilman|councilwoman|capt|lt|sgt|ofc|det|chief)\.?$/i;
 
 function normalizeCitizenName_(name) {
@@ -822,6 +873,16 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   // lazy, read once, only when a queue row re-homes an existing citizen onto a tracked business
   var advBizBook;
   function bizBook_() { if (advBizBook === undefined) advBizBook = readAdvBusinessBook_(ss); return advBizBook; }
+  // engine.402: lazy — the rosters and the move's hood state are read only when a GAME row is queued for a new citizen
+  var advRosterPay, advRelocHoods;
+  function rosterSalaries_() { if (advRosterPay === undefined) advRosterPay = readRosterSalaries_(ss); return advRosterPay; }
+  function relocHoods_() {
+    if (advRelocHoods === undefined) advRelocHoods = (typeof buildRelocationHoodState_ === 'function') ? (buildRelocationHoodState_(ctx) || {}) : {};
+    return advRelocHoods;
+  }
+  function placeByPay_(income, netWorth) {
+    return placeBySalary_(relocHoods_(), (ctx.summary && ctx.summary.neighborhoodState) || {}, income, netWorth);
+  }
 
   // S184 (Phase 4.1.b) — build ledger frequency snapshot ONCE per intake batch.
   // Used by deriveCitizenProfile_ for neighborhood-aware RoleType + EducationLevel draws.
@@ -1071,7 +1132,14 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       var holdBY = (iBirthYear >= 0) ? Number(row[iBirthYear]) : NaN;
       var holdNeeds = [];
       if (!(holdBY > 1900)) holdNeeds.push('BirthYear');
-      if (!(iNeighborhood >= 0 && String(row[iNeighborhood] || '').trim())) holdNeeds.push('Neighborhood');
+      // engine.402: a GAME row the team roster pays (rosterSalaryFor_) arrives at that salary; with no Neighborhood it
+      // is placed by it at the mint (placeBySalary_) — held for Neighborhood only when no hood's rent fits the pay.
+      var rosterPay = (clockMode === 'GAME') ? rosterSalaryFor_(rosterSalaries_(), first, last) : null;
+      var placeByPay = false;
+      if (!(iNeighborhood >= 0 && String(row[iNeighborhood] || '').trim())) {
+        placeByPay = !!(rosterPay && placeByPay_(rosterPay.salary, 0));
+        if (!placeByPay) holdNeeds.push('Neighborhood');
+      }
       if (!rawRole && !(holdBY > 1900 && simYearOf_(ctx, cycle) - holdBY < 18)) holdNeeds.push('RoleType');
       if (holdNeeds.length) {
         var holdText = 'waiting — needs ' + holdNeeds.join(', ') + ' (C' + cycle + ')';
@@ -1148,6 +1216,19 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
         if (!foldedNbhd) throw new Error('processAdvancementIntake_: "' + first + ' ' + last + '" reached the mint with neighborhood "' + rawNbhd + '" off Neighborhood_Map — the queue check above was bypassed (engine.320).');
         rawNbhd = foldedNbhd;
       }
+      // engine.402: a row the hold let through on its roster salary is placed here, before the profile, so the profile's
+      // hood-read draws (education, gender) read the hood he lives in. The NetWorth is the one the mint writes below
+      // (deriveNetWorth_ on the same seed, age, salary and stage — the stage from the row's own RoleType, as the
+      // profile computes it), so the band that placed him is the band on his row. The hold checked a hood fits this
+      // pay; a null here is a broken invariant, not a row to draw a hood for.
+      var payPlacedIn = '';
+      if (placeByPay) {
+        var payStage = computeCareerStage_(seed, age, rawRole);
+        var payPlace = placeByPay_(rosterPay.salary, deriveNetWorth_(seed, age, rosterPay.salary, payStage));
+        if (!payPlace) throw new Error('processAdvancementIntake_: "' + first + ' ' + last + '" passed the hold on a roster salary of ' + rosterPay.salary + ' but no hood was placed at the mint (engine.402).');
+        rawNbhd = payPlace.name;
+        payPlacedIn = payPlace.name;
+      }
       var profile = deriveCitizenProfile_(seed, age, rawNbhd, ledgerFreq, {
         roleTypeOverride: rawRole || null,  // honor explicit intake RoleType if set
         genderOverride: (queuedGender === 'male' || queuedGender === 'female') ? queuedGender : null // engine.109: the household knows
@@ -1204,7 +1285,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lIncomeN >= 0) {
         var intakePay = null;
         if (String(clockMode || '').trim().toUpperCase() === 'GAME') {
-          intakePay = SPORTS_BASE_SALARY;
+          intakePay = rosterPay ? rosterPay.salary : SPORTS_BASE_SALARY; // engine.402: the roster's salary when it carries one
         } else if (typeof jobReferencePay_ === 'function') {
           intakePay = jobReferencePay_(newRoleType, '', profile._careerStage, seed);
         }
@@ -1340,7 +1421,9 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       ctx.mintedThisCycle.pops[newPopId] = true;
       if (logSheet) {
         logSheet.appendRow([now, newPopId, (first + ' ' + last).trim(), 'Promotion',
-          'Added to Simulation_Ledger as Tier ' + tier + '. ' + notes, '', cycle]);
+          'Added to Simulation_Ledger as Tier ' + tier + '. ' +
+          (rosterPay ? 'Income ' + rosterPay.salary + ' from ' + rosterPay.tab + (payPlacedIn ? '; placed in ' + payPlacedIn + ' by salary' : '') + '. '
+            : (String(clockMode || '').toUpperCase() === 'GAME' ? 'Income the base, no roster salary. ' : '')) + notes, '', cycle]);
       }
       // engine.66 — family-drip rows queued under the FAMILY surname; the GC
       // row still carries the birth name, so mark it Emerged by that.

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1914,
+  "functionsMapped": 1923,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2262,8 +2262,10 @@
         "phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_",
         "phase03-population/generateCrisisSpikes.js::generateCrisisSpikes_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/generationalWealthEngine.js::businessProfit_",
         "phase05-citizens/runHouseholdEngine.js::runHouseholdEngine_",
         "phase06-analysis/economicRippleEngine.js::calculateNeighborhoodEconomies_",
         "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_",
@@ -4912,7 +4914,6 @@
         "phase05-citizens/bondEngine.js::loadNeighborhoodsFromSheet_",
         "phase05-citizens/civicInitiativeEngine.js::engineClockHold_",
         "phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_",
-        "phase05-citizens/migrationTrackingEngine.js::buildNeighborhoodPressureMap_",
         "phase05-citizens/migrationTrackingEngine.js::buildRelocationHoodState_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_",
         "phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_",
@@ -4964,6 +4965,7 @@
     },
     "Civic_Office_Ledger": {
       "writers": [
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_"
       ],
@@ -5203,6 +5205,7 @@
     "Initiative_Tracker": {
       "writers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/civicInitiativeEngine.js::createInitiative_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/runCareerEngine.js::runCareerEngine_",
@@ -5241,6 +5244,7 @@
     "Business_Ledger": {
       "writers": [
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/civicInitiativeEngine.js::civicStandUp_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",

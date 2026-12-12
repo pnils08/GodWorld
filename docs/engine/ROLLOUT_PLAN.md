@@ -79,6 +79,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags ruled 12-09, dials.json), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 | engine.381 | Moves without drama: A + week count LIVE @257, C on main. Read C120 Sun 2026-12-13: 0 new errors, count = the moves; few planners under engine.403 @260 | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
+| engine.295 | Club books + owner's loss LIVE stage 126 @261 with the two Oaks cells. Read C120 Sun 2026-12-13 (tax day). Then loss lines (Task 6) | live-observing | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -102,10 +103,9 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
-| engine.295 | The money game: club books + owner's loss built, reviewed, benched 12-12. Next: shown, the two live Oaks cells on a go, PROD; loss lines later | ready | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
 | research.32 | Discord lookups: read 12-12, the 12-10 talk answered 5 of 5 on both channels, a search + records line each, 0 errors. Acceptance 4 met | done-pending-archive | research-build | [[../plans/2026-11-05-discord-voices-lookups]] |
 
-| infrastructure.19 | Oakland week flight. Street and room look built behind a switch (off), pictures shown 12-12. Next: README §Next up — the look's yes/no, C120 read | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| infrastructure.19 | Oakland week flight. Street look on (12-12), live at the C120 publish; a trade's own room behind ROOMS=1, yes/no pending. Next: README §Next up — C120 read | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |

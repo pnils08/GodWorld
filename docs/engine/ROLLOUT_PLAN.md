@@ -93,7 +93,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.404 | Small visits to care: seen and home the same week, city count + named few. all calls ruled, 50 lines approved; built on e404-visits. Next: review, bench | in-progress | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
+| engine.404 | Small visits to care: seen and home the same week, city count + named few. all calls ruled, 50 lines approved; built and reviewed on e404-visits. Next: bench | in-progress | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
 | engine.403 | Housing demand: step 1 LIVE @260, entry-only + two wordings LIVE @264. Read C120 Sun 2026-12-13: few moves, no wave out. Then move lines, readers | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)

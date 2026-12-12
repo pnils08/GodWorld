@@ -119,5 +119,12 @@ check('125 cache price: cached tokens added', c.costUsd === 3.5 && c.cacheUnpric
 check('125 unknown model: cost null', E.priceNight({ tokensIn: 1, tokensOut: 1 }, 'y/unknown', P).costUsd === null);
 check('125 the price file loads and prices the pilot', E.priceNight({ tokensIn: 0, tokensOut: 0 }, 'openrouter/anthropic/claude-haiku-5.5', E.loadPrices()).costUsd === 0);
 
+// pipeline.129 (the night's clock): the client is told the runner's window.
+const ce = E.clientEnv({ PATH: '/x', OPENROUTER_API_KEY: 'old' }, 20, 'k');
+check('clock: the client env names the window in minutes', ce.UNDOCKED_WINDOW_MINUTES === '20');
+check('clock: the key and the rest of the env pass through', ce.OPENROUTER_API_KEY === 'k' && ce.PATH === '/x');
+check('clock: a --minutes override reaches the client', E.clientEnv({}, E.parseArgs(['node', 'x', '--session', 's', '--minutes', '7']).minutes, 'k').UNDOCKED_WINDOW_MINUTES === '7');
+check('clock: the spawn uses it', require('fs').readFileSync(require.resolve('./undockedEpisode'), 'utf8').includes('env: clientEnv(process.env, a.minutes,'));
+
 if (failed) { console.error('undockedEpisode: ' + failed + ' FAIL'); process.exit(1); }
 console.log('undockedEpisode: ok');

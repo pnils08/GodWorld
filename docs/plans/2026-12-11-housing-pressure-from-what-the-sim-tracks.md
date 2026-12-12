@@ -178,6 +178,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 (engine-sheet, S852) — Readers' words, first: the hood line at 8 or above ruled word for word — 'X housing demand at N/10: one of the most wanted neighborhoods in the city, hard to get into', type HOUSING_DEMAND_HIGH. Built on `e403-words` (`9fd33efd5`, on e403-entry; worktree `/root/GodWorld-e403words`); one file, no reader keys on the type name. Bench: one fire with e403-entry after the two-arm run.
+
 - 2026-12-12 (engine-sheet, S852) — Task 13 built on e403-lines: a move's words from lifeEvent.move pools by direction and why, coded phrases out, the run's dice untouched. Line brief written for six pools; grok is not signed in.
 
 - 2026-12-12 (engine-sheet, S852) — Ruled: the entry-only rule stays as built; the move for a hood's good run returns through the citizen's aim (engine.286, research-build). With no own-hood term `demand` cannot be a move's largest gain: the whys are rent, growth, level.

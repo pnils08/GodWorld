@@ -1,7 +1,7 @@
 ---
 title: Housing Pressure From What the Sim Tracks Plan
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 type: plan
 tags: [engine, neighborhoods, draft]
 sources:
@@ -18,7 +18,7 @@ pointers:
 
 **Decided (2026-12-11, S848):** a hood's HousingPressure is rebuilt from what the sim tracks; it gets its own row and plan; the design is shown before any build. The shape asked for: borrows how a city reads housing pressure, worked to the sim, simple, particular to this world.
 
-**Goal:** a hood's housing pressure rises only when its own households move down or are squeezed by rent, and every place that reads it says what it is.
+**Goal (ruled 2026-12-12):** a hood's housing pressure is how many people are leaving it, and every place that reads it says what it is. (Before the ruling: "rises only when its own households move down or are squeezed by rent" — the money-only shape below; its step 1 is live, its step 2 is not taken.)
 
 **Rows:** engine.403 · **Owner:** engine-sheet
 
@@ -44,7 +44,42 @@ pointers:
 - **Order that follows:** the fall-back count is only clean once the leaving score stops counting the hood number (and the degree, E). Until then the number would be fed by the moves the old number made.
 - Draft scale used for the picture (a starting dial, World_Config): 10 x (fall-back moves out in the last 4 Cycles + people in squeezed households) / (10% of the hood's tracked residents), capped at 10. Script: scratchpad `picture403b.js` (read-only).
 
-## The shape (decided 2026-12-11, S848: money only)
+## The shape (ruled 2026-12-12): people leaving
+
+**Ruled:** housing pressure is how many people are leaving a hood. People wanting in is housing demand, a different thing. Hardship is the rarest event. Rents do not rise. Step 2 below (the rent-strain count) is not taken.
+
+**Draft design (engine-sheet 2026-12-12, shown before any build — Task 9):**
+
+1. **The number** = the hood's people who moved out in the last `housingPressureWindowCycles` Cycles (World_Config, seeded 4), one person one point, capped at 10. Each household member counts (the ruling says people). No growth term, no arrivals term, no share of residents: a small hood reads no higher than a large one for the same move, and it does not read the hood table's people columns (pipeline.133 steps those about 9x on its change week). The largest single household move in the 73 was 3 people (four times) — one household alone reaches the bar-3 readers; that goes into the first reader call.
+2. **Source.** A living ledger citizen's neighborhood changes in one place: a move (`processRelocations_`, `migrationTrackingEngine.js:804`; the household row `:965`) — checked across the engine, no other writer. An intake mint sets a new row's hood (an arrival). A row also leaves the active ledger by death, a trade or the archive; those are not moves to another neighborhood and are not in this count — whether they count as leaving is his call, later. The hood table moves on net migration and has no leaving figure of its own.
+3. **Carry.** Gross departures per hood per Cycle (`S.relocationNetFlow` is net: five in and five out read 0). Phase5-Trajectory runs before the moves, so the count rides a saved ring to the next Cycle — the `e403-s2` cost-move carry (`compactCostMoves_` / `seedCarriedCostMoves_`) widened from cost moves to every move. A move lands on the number the Cycle after it.
+4. **Branch.** New worktree branch off main; `e403-s2` stays unmerged as the record of the dropped design.
+5. **The readers are each his call, one at a time, after the number's picture** (Task 10). Each was written against another meaning. On the last four live weeks' count with the readers untouched: the hood Friction tag and the citizen rent lines (bar 3) would print in Rockridge, Jack London, Fruitvale and Downtown; the paper's line (bar 8) nowhere this week (Rockridge read 8 a week earlier); the crisis channel reads the outlier hoods (z 1.5); the destination score takes pressure/4 off a hood people are leaving; school drift and quality of life read it against the city middle; credit over 7; the ten-week verdict under 7; the civic.51 housing motion takes points off it.
+
+**The picture (live LifeHistory_Log, C112–C119, 73 moves, all on the map; followed = living ledger rows C119):**
+
+| Hood | Followed | Left C112–C119 | Arrived | Left C116–C119 (the number) | Cell today |
+|---|---|---|---|---|---|
+| Rockridge | 86 | 12 | 2 | 7 | 3.5 |
+| Jack London | 70 | 11 | 3 | 5 | 10 |
+| Fruitvale | 105 | 5 | 3 | 4 | 10 |
+| Downtown | 87 | 8 | 3 | 3 | 10 |
+| Temescal | 57 | 9 | 0 | 2 | 0 |
+| Laurel | 55 | 4 | 0 | 2 | 0 |
+| East Oakland | 16 | 3 | 3 | 2 | 0 |
+| Grand Lake | 13 | 2 | 2 | 2 | 6.5 |
+| Uptown | 83 | 7 | 0 | 1 | 10 |
+| Chinatown | 66 | 6 | 4 | 1 | 0 |
+| West Oakland | 137 | 1 | 23 | 1 | 8.5 |
+| KONO | 25 | 0 | 8 | 0 | 3 |
+| Piedmont Ave | 76 | 0 | 19 | 0 | 2 |
+| the other nine | 12–103 | 0–1 | 0–3 | 0 | 0 |
+
+- Four-week count at C115 / C116 / C117 / C118 / C119: Rockridge 5 5 7 8 7; Jack London 6 6 5 7 5; Temescal 7 4 3 3 2; Downtown 5 5 3 3 3; Uptown 6 4 4 4 1; Chinatown 5 4 4 2 1; Fruitvale 1 1 3 4 4. No hood reached the cap.
+- The 30 who left in C116–C119 by the engine's own tag: 18 moving up, 7 a better fit, 5 income fit (4 of them Jack London) — all five before step 1 went live (C120 is its first live week).
+- Script: scratchpad `picture.js` (read-only).
+
+## The shape (decided 2026-12-11, S848: money only) — step 1 live, step 2 superseded by the ruling above
 
 1. **Step 1 — the leaving score counts money only.** `assessDisplacementRisk_` (`migrationTrackingEngine.js:183-300`) keeps the rent terms (rent over half of income +4, over 30% +1, only for a renter without a year of rent saved) and drops the hood-number term (`:246-247`), the degree term (`:277-280`, engine.381 E) and the over-65 term (`:282-285`). The intent step (`updateMigrationIntent_`) is unchanged: at a max score of 5 the score-8 bar is never met, so planning = rent at half of income or more, considering = 40% or more — the household's own rent. C119 recount (engine.381 E notes): planning 22 → about 2. Changes who moves. Readers of the column to check at the build: `generateCitizensEvents.js:4159,4343` (`displacement` as an ECL condition field), `buildInitiativePackets.js:345` / `buildCivicVoicePackets.js:167` (count > 0 as at risk), `queryLedger.js:168`.
 2. **Step 2 — the hood number from real fall-backs.** The trajectory engine writes HousingPressure from the hood's own cost moves out (last 4 Cycles, read from the migration engine's moves) plus people in its households over half their income in rent with under a year saved, against 10% of its tracked residents, capped 10 — window and bar as World_Config dials. No growth term; growth stays on momentum and NEIGHBORHOOD_BOOM.
@@ -70,18 +105,23 @@ pointers:
 |---|------|-------|--------|
 | 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | done S848 (§The picture) |
 | 2 | Design shown; his word on the shape | es | done S848 — money only (§The shape) |
-| 3 | agy plan read (quota back ~2026-12-12 evening) — advice, not a gate | es | brief written, not sent (quota) |
+| 3 | agy plan read — advice, not a gate | es | not sent: the brief covers the money-only step 2, which is not taken. A fresh read goes out on the Task 11 diff |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | built on `e403-s2` (`e0940b32e`, `c9e8efdbc`; worktree `/root/GodWorld-e403s2`), not benched — §Step 2 as built. housingPressure403 46/46, migrationRelocation 111/111, 65 test files loading the changed files pass |
 | 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (`792f947a6`, on stage 124); migrationRelocation 107/107. **Benched 2026-12-11 21:25–22:18:** stage 124 vs + step 1, C120–C123 each arm, eight fires PASS, 0 new Engine_Errors — `output/engine-sheet/2026-12-11-e403-s1/RESULTS.md`. Planning 24/21/31/31 → 3/1/1/1; considering ~430 → 6; cost moves 2 → 0; MASS_EXODUS / FORCED_MIGRATION hooks → 0; the move-up pool equal in both arms (94 = 94 households at C120; no flagged household earned past the bar; cap never near) — who moves up differs by the roll order, 18 vs 34 households, not separable in one run. The 20:29 run was void (collision). Shown and approved 2026-12-11. **LIVE PROD stage 125 @260** (22:30; main `44d0e2661`); smoke C120 in DEPLOY_HISTORY §PROD stage 125 |
 | 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | **benched 2026-12-11 23:03 – 12-12 00:22**, C120–C123, three arms (stage 125 / + step 2 / + step 2 with bench-only test rows), 12 fires, 0 new Engine_Errors — `output/engine-sheet/2026-12-11-e403-s2/RESULTS.md`. New number 0 in all 22 hoods as the world stands; HOUSING_PRESSURE_HIGH 5–6 → 0; hood Friction tags 17–34 → 0–1; rent lines 35–39 → 0; school quality in the six growth hoods stops falling (G-EC62); credit's pressure term (+0.09 in five hoods) gone from C121; ten-week verdicts the same; quality-of-life composite not saved, its readers not separated. Moves into the seven high hoods 5 of 28 against 17 of 34 people — one run each, three people moved in both, so the dice are not separated from the number (one household, C120: Rockridge → Piedmont Ave old, → Downtown new). Hayes pair and two Okonkwo off the leaving flag; the books' income also opens reads the member sum did not (a household whose tracked members earn nothing). **Schools are on hold (engine.396) and this moves their drift** — [[../for-claude-review/2026-12-12-es-note-rb-e403-schools]]; his word covers it before PROD. Test rows: squeeze reads, a cost move carries and the window closes; one squeezed person in a 12-resident hood reads 8.33 and fires the hook. Not shown to him yet |
-| 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
+| 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | folded into Task 10 |
+| 8 | Plan trued to the ruling; the ordinary-week picture of the leaver count from the live record (read-only) | es | done 2026-12-12 (§The shape (ruled 2026-12-12)) |
+| 9 | The picture shown (people who moved to another neighborhood, last four weeks, beside today's cell); his yes on the number | es | shown 2026-12-12, waiting |
+| 10 | Each reader, one at a time to him: what it does and says on the leaver count (Friction + rent lines, the paper's line, crisis channel, destination score, schools, quality of life, credit, ten-week verdict, the housing motion; then the text readers) | es | not started |
+| 11 | Build on a new branch off main: gross departures carried, the writer counts leavers, the dial; tests | es | not started — after Task 9 |
+| 12 | Bench old against new over several Cycles on the ordinary week (no planted hardship rows), shown before PROD | es | not started |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
 | D | engine.381 D — MASS_EXODUS / FORCED_MIGRATION lines (branch `e381-flagline`); they count the flag the number feeds | es | held |
 | E | engine.381 E — the degree term out of the leaving score (branch `e381-degree`) | es | held |
 
 ## Acceptance
 
-1. On the bench, a hood with no household moving down or squeezed reads 0 on the new number whatever its growth — multi-Cycle bench.
+1. On the bench, a hood's number equals the people who left it in the window, whatever its growth or arrivals; a hood nobody left reads 0 — multi-Cycle bench, ordinary weeks.
 2. Who moves and where, old against new, shown to him before PROD — bench counts.
 
 ## Reviews reconciled
@@ -110,9 +150,11 @@ pointers:
 
 ## Open questions
 
-- None for him until Task 1's picture.
+- Task 9: is the picture's number the one he means (people who left in the last four weeks, one person one point).
 
 ## Changelog
+
+- 2026-12-12 (engine-sheet, S852) — Plan trued to the ruling: goal, shape and tasks 8–12 for the leaver count; picture from the live record (C116–C119: Rockridge 7, Jack London 5, Fruitvale 4, Downtown 3). The agy brief for the dropped step 2 is not sent.
 
 - 2026-12-12 (engine-sheet, S850) — Offline replay, live C112–C119, households leaving per hood in 4 Cycles: max 6 (Temescal); 34 of 36 leaving units were moving up. At 1 household = 1 point the bar-3 rent lines would fire in 3–6 hoods a week, the paper line never.
 

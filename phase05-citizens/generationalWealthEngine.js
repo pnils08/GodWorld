@@ -1183,16 +1183,12 @@ var CLUB_BOOKS_ = {
 };
 var CLUB_PAYROLL_SKIP_STATUS_ = { deceased: true, retired: true, inactive: true, traded: true };
 
-// The club's books entry, or null for every other business. Only the two club ids reach
-// MINT_GAME_TEAMS_; a club on that list with no entry here is a code fault and throws.
+// The club's books entry, or null for every other business (which never reads MINT_GAME_TEAMS_ here).
+// An entry whose id is not on MINT_GAME_TEAMS_ is a code fault and throws; the suite holds the two
+// lists equal (scripts/clubBooks.test.js).
 function clubBooks_(bizId) {
   var id = String(bizId == null ? '' : bizId).trim();
-  if (!CLUB_BOOKS_.hasOwnProperty(id)) {
-    for (var t = 0; t < MINT_GAME_TEAMS_.length; t++) {
-      if (MINT_GAME_TEAMS_[t][1] === id) throw new Error('clubBooks_: ' + id + ' is on MINT_GAME_TEAMS_ with no CLUB_BOOKS_ entry');
-    }
-    return null;
-  }
+  if (!CLUB_BOOKS_.hasOwnProperty(id)) return null;
   for (var m = 0; m < MINT_GAME_TEAMS_.length; m++) if (MINT_GAME_TEAMS_[m][1] === id) return CLUB_BOOKS_[id];
   throw new Error('clubBooks_: ' + id + ' is in CLUB_BOOKS_ but not on MINT_GAME_TEAMS_');
 }
@@ -1273,8 +1269,11 @@ function applyOwnerDraw_(ctx, cycle) {
   if (!data || data.length < 2) return out;
   var bh = data[0];
   var bId = bh.indexOf('BIZ_ID'), bNm = bh.indexOf('Name'), bRev = bh.indexOf('Annual_Revenue'),
-      bCnt = bh.indexOf('Employee_Count'), bSal = bh.indexOf('Avg_Salary'), bKP = bh.indexOf('Key_Personnel');
+      bCnt = bh.indexOf('Employee_Count'), bSal = bh.indexOf('Avg_Salary'), bKP = bh.indexOf('Key_Personnel'),
+      bSec = bh.indexOf('Sector'); // engine.295: a club's staff field
   if (bKP < 0 || bRev < 0 || bCnt < 0 || bSal < 0) return out;
+  // engine.295 Task 2: the club roster tabs, read once a run and only when an owned club row asks (tab → values, null = missing)
+  var clubRosters = {};
 
   var rowByPop = {}, rowByName = {};
   for (var r0 = 0; r0 < rows.length; r0++) {
@@ -1305,7 +1304,31 @@ function applyOwnerDraw_(ctx, cycle) {
       if (ownerRows.indexOf(orow) < 0) ownerRows.push(orow);
     }
     if (!ownerRows.length) continue;
-    var profit = businessProfit_(data[b][bRev], data[b][bCnt], data[b][bSal]);
+    // engine.295 Task 2: a club's profit is read from the people it pays (clubPayroll_) less its running
+    // costs (clubRunningCosts_), never Employee_Count × its athlete Avg_Salary. Every other row: businessProfit_.
+    // A club whose roster tab is missing or unreadable is skipped loud — an Engine_Errors row naming the tab —
+    // never read on the old books.
+    var clubB = clubBooks_(bId >= 0 ? data[b][bId] : '');
+    var profit;
+    if (clubB) {
+      if (clubProfit_(data[b][bRev], 0, 0) === null) continue; // blank revenue: no signal
+      var clubId = String(data[b][bId]).trim();
+      try {
+        if (!clubRosters.hasOwnProperty(clubB.roster)) {
+          var rsh = ctx.ss.getSheetByName(clubB.roster);
+          clubRosters[clubB.roster] = rsh ? rsh.getDataRange().getValues() : null;
+        }
+        if (!clubRosters[clubB.roster]) throw new Error(clubB.roster + ' tab missing');
+        var clubPay = clubPayroll_(clubId, data[b][bCnt], bSec >= 0 ? data[b][bSec] : '', ctx.ledger, clubRosters[clubB.roster]);
+        profit = clubProfit_(data[b][bRev], clubPay, clubRunningCosts_(ctx, clubId));
+      } catch (clubErr) {
+        logEngineError_(ctx, 'Phase5-OwnerDraw', new Error('applyOwnerDraw_ engine.295: ' + clubId + ' club books unreadable (' +
+          clubB.roster + '): ' + clubErr.message + ' — its owner term skipped this Cycle'));
+        continue;
+      }
+    } else {
+      profit = businessProfit_(data[b][bRev], data[b][bCnt], data[b][bSal]);
+    }
     if (profit === null) continue; // blank revenue: no signal
     if (drawShare === null) {
       // engine.360 (builder 2026-11-23): the owner's share is a World_Config dial, seeded by ensureEngine356Config_

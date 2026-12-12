@@ -117,5 +117,61 @@ console.log('Task 1b — running costs');
   check('loadConfig_ hazard pinned: a cell typed "105,000,002" as text arrives as 105 (parseFloat)', sbc.ctx.config.typedAsText === 105);
 }
 
+// ── the owner pass on the C119 fixture ──
+const WM = load(mainSrc('phase05-citizens/generationalWealthEngine.js'));
+function drawCtx(o) {
+  o = o || {};
+  const tabs = Object.assign({ Business_Ledger: [BH].concat(o.business || F.business), Oaks_Roster: F.oaksRoster, As_Roster: F.asRoster }, o.tabs || {});
+  const reads = [];
+  const rawCfg = Object.assign({ cycleCount: 119, ownerDrawShare: 0.5 }, o.config || {});
+  const config = new Proxy(rawCfg, { get(t, k) { if (typeof k === 'string') reads.push(k); return t[k]; } });
+  const ctx = { ledger: { headers: LH.slice(), rows: (o.ledger || F.ledger).map(r => r.slice()), dirty: false }, summary: o.summary || {}, config, now: 'C119',
+    intents: [], errors: [], configReads: reads, tabReads: [],
+    rng() { throw new Error('applyOwnerDraw_ drew a die'); },
+    ss: { getSheetByName: n => { ctx.tabReads.push(n); return tabs[n] ? { getDataRange: () => ({ getValues: () => tabs[n].map(r => r.slice()) }) } : null; } } };
+  return ctx;
+}
+function runDraw(box, o) {
+  const ctx = drawCtx(o);
+  box.queueAppendIntent_ = (c, tab, row) => c.intents.push({ tab, row: row.slice() });
+  box.logEngineError_ = (c, phase, err) => c.errors.push(phase + ': ' + err.message);
+  const out = box.applyOwnerDraw_(ctx, 119);
+  return { ctx, out };
+}
+const byPop = (ctx, pop) => ctx.ledger.rows.find(r => r[lc('POPID')] === pop);
+const sameRows = (a, b, except) => {
+  const bad = [];
+  for (let i = 0; i < a.ledger.rows.length; i++) {
+    if (except && except.includes(a.ledger.rows[i][lc('POPID')])) continue;
+    if (JSON.stringify(a.ledger.rows[i]) !== JSON.stringify(b.ledger.rows[i])) bad.push(a.ledger.rows[i][lc('POPID')]);
+  }
+  return bad;
+};
+
+console.log('Task 2 — the draw reads true books');
+{
+  const m = runDraw(WM), n = runDraw(W);
+  check('main on the fixture reproduces every C119 Business-Gain row (G22)', JSON.stringify(m.ctx.intents.map(i => i.row[4])) === JSON.stringify([
+    'Civis Systems returned $491357 to the line this week', 'Anchor Build returned $1294612 to the line this week', 'Foothill Builders returned $853293 to the line this week',
+    'Kelley Mercantile returned $2081 to the line this week', 'Dillon Clinic returned $7710 to the line this week', 'Keane Mercantile returned $2061 to the line this week',
+    'Varek Systems returned $35731 to the line this week']), m.ctx.intents.map(i => i.row[4]));
+  const bad = sameRows(n.ctx, m.ctx);
+  check('every ledger row (Income, NetWorth, LifeHistory, LastUpdated …) equal to main on the fixture', bad.length === 0, bad);
+  check('the same LifeHistory_Log rows in the same order, the same counters', JSON.stringify(n.ctx.intents) === JSON.stringify(m.ctx.intents) && JSON.stringify(n.out) === JSON.stringify(m.out), [n.out, m.out]);
+  check('the roster tab is read for the owned club only (the A\'s has no owner), once', n.ctx.tabReads.filter(t => t === 'Oaks_Roster').length === 1 && !n.ctx.tabReads.includes('As_Roster'), n.ctx.tabReads);
+  check('no die drawn (ctx.rng throws if touched) and no Engine_Errors row', n.ctx.errors.length === 0);
+  // test 4: a non-club row never reads the dial
+  const grid = F.business.find(r => /Gridiron/.test(r[bc('Name')]));
+  const withDial = runDraw(W, { config: { ['clubRunningCosts_' + grid[0]]: 999999999 } });
+  check('a clubRunningCosts_ key for a non-club (Gridiron Analytics) changes nothing', sameRows(withDial.ctx, n.ctx).length === 0 && JSON.stringify(withDial.ctx.intents) === JSON.stringify(n.ctx.intents));
+  check('the only dial read is the owned club\'s own (clubRunningCosts_BIZ-00074)', JSON.stringify(n.ctx.configReads.filter(k => /^clubRunningCosts_/.test(k))) === JSON.stringify(['clubRunningCosts_BIZ-00074']), n.ctx.configReads);
+  // test 7: a missing roster tab for a club row
+  const miss = runDraw(W, { tabs: { Oaks_Roster: null } });
+  check('Oaks_Roster missing → one Engine_Errors row naming the tab', miss.ctx.errors.length === 1 && /Oaks_Roster/.test(miss.ctx.errors[0]) && /BIZ-00074/.test(miss.ctx.errors[0]), miss.ctx.errors);
+  check('… the club\'s term skipped, every owner equal to main (the Oaks paid Varek nothing on main either)', sameRows(miss.ctx, m.ctx).length === 0 && miss.out.businesses === m.out.businesses - 1, miss.out);
+  const badHdr = runDraw(W, { tabs: { Oaks_Roster: [['POPID', 'First', 'Last']] } });
+  check('a roster tab without Salary → the same loud skip', badHdr.ctx.errors.length === 1 && /Oaks_Roster/.test(badHdr.ctx.errors[0]));
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

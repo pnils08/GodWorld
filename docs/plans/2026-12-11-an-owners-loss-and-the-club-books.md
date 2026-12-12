@@ -177,6 +177,7 @@ Traced and answered without a call: which people a club pays (the ledger's emplo
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Adversarial diff review (in-session Opus agent, read-only) 2026-12-12 | subagent | this section | 1 major, verified at the line by rb: a roster row with a blank POPID is counted from the roster always, and engine.402 mints exactly those people without writing the POPID back — counted twice once minted (Leo Valdez at C120 on the A's; Ty Jerome on the Oaks +8.9M payroll). Pre-mortem 2's "no double count" was wrong for a blank POPID. Fix on the branch: name match at the club, POPIDs compared upper-cased. Minor, folding: a log line per owned club (takings, payroll, running costs, profit) so a missing or text dial shows; `logEngineError_` guarded and the error no longer names the tab as every fault's cause; suites that shell out to `git show` skip visibly when the object is missing. Recorded: `eclPoolLines_` reads a weight of 0 as 1 (Task 6 authors). Checked clean: every non-club and non-heritage path equals main line by line; loss edges by probe; Task 3b leaks nowhere into the bars list; new names collide with nothing. |
 
 ### Agreed
 

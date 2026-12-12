@@ -158,6 +158,7 @@ Example the design was traced on (real rows, 2026-12-11): Priya Nair (woke 2026-
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Adversarial diff review (in-session Opus agent, read-only; agy out of quota, no codex window) 2026-12-12 | subagent | this section | No blocker, no major; 5 minor verified by probe. Folding before the bench: the drain re-storing an aim Phase 5 ruled moot; an aim Phase 5 cannot persist (no dial base) being weighted; site counters counting where the aim changed nothing. Recorded for later tasks: `scripts/drainReflectionBacklog.js` drops col L (Task 7); `parseAimValue_` reads "let go of the job" as no aim (Task 6). Checked clean: no-aim Phase 5 equals main (probe against main's file), the serialiser carries an aim-only maneuver, no reader of `DialState.maneuver` misreads an entry with no `p`, casino and relocation never see the aim, the 0.5 step cap holds, 28 new names collide with nothing. Spec notes, both as the plan says: a WORK aim opens the mover pool and the field change (a gate, not a scale); a wake-push retreat does not block an aim. Not checked by the reviewer: a whole-fire differential (the bench's arm b). |
 
 ### Agreed
 

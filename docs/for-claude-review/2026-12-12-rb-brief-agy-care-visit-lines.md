@@ -1,6 +1,6 @@
-# grok brief — draft the small-visit kinds and lines for the line library (research-build, 2026-12-12, engine.404)
+# agy brief — draft the small-visit kinds and lines for the line library (research-build, 2026-12-12, engine.404)
 
-**Answer with the two tables only, in the format below. No file edits, no commands.** These are drafts; every kind and every line is approved word for word before anything loads.
+**Write the two tables to `output/antigravity/2026-12-12-care-visit-lines.md`, in the format below. No other file edits, no commands.** These are drafts; every kind and every line is approved word for word before anything loads.
 
 ## What it is
 

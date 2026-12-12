@@ -87,7 +87,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.393 | Line library with weight: built on e393, agy-reviewed, A/B identical. Bench after engine.390's PROD (after Sun 2026-12-13), then PROD switch 0 | blocked | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags ruled 12-09, dials.json), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
-| engine.381 | Moves without drama: A + week count LIVE @257, C live on main. Read C120 Sun 2026-12-13: 0 new errors, the count = the moves, no earner on the cost line | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
+| engine.381 | Moves without drama: A + week count LIVE @257, C on main. Read C120 Sun 2026-12-13: 0 new errors, count = the moves; few planners under engine.403 @260 | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -100,7 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); 2 approved, lands Sat 2026-12-12 evening; stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
-| engine.403 | Housing pressure from what the sim tracks: step 1 benched PASS 12-11 (planning 24–31 → 1–3). Next: his word on PROD; agy read; step 2 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| engine.403 | Housing pressure from what the sim tracks: step 1 LIVE @260. Read C120 Sun 2026-12-13: planners single digits, 0 cost moves. Next: step 2 build; agy read | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)
 

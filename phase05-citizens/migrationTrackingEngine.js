@@ -105,8 +105,6 @@ var RISK_WEIGHTS = {
   RENT_BURDEN_HIGH: 4,        // Rent >50% income
   RENTER: 2,                  // Renter vs owner
   INCOME_BELOW_MEDIAN: 3,     // Income < neighborhood median
-  NO_COLLEGE: 2,              // No bachelor degree
-  SENIOR: 1,                  // Age >65
   RENT_INCREASE_SEVERE: 5     // Rent increase >20% in 1 year
 };
 
@@ -191,16 +189,15 @@ function assessDisplacementRisk_(ctx, cycle) {
 
   var idx = function(n) { return simHeader.indexOf(n); };
   var iStatus = idx('Status');
-  var iBirthYear = idx('BirthYear');
   var iNeighborhood = idx('Neighborhood');
   var iDisplRisk = idx('DisplacementRisk');
-  var iEducation = idx('EducationLevel');
   var iHouseholdId = idx('HouseholdId');
 
   if (iDisplRisk < 0) return { assessed: 0, highRisk: 0 };
 
-  // Load neighborhood housing pressure (Neighborhood_Map — direct read)
-  var neighborhoodPressure = buildNeighborhoodPressureMap_(ss);
+  // engine.403 step 1 (2026-12-11): the leaving score counts money only — the household's rent against its
+  // live income, and whether it holds a year of rent saved. The hood's HousingPressure, schooling and age are
+  // not reasons anyone leaves; their terms and the Neighborhood_Map read for the hood number are gone.
 
   // Load household housing facts (Household_Ledger — direct read; if Week 1 deployed)
   var householdHousing = {};
@@ -226,7 +223,6 @@ function assessDisplacementRisk_(ctx, cycle) {
 
   var assessed = 0;
   var highRisk = 0;
-  var simYear = simYearOf_(ctx, cycle);
 
   for (var r = 0; r < simRows.length; r++) {
     var row = simRows[r];
@@ -234,17 +230,10 @@ function assessDisplacementRisk_(ctx, cycle) {
     if (status === 'deceased' || status === 'traded') continue; // engine.90 Commit 8: a traded-away player carries no Oakland displacement risk or move intent
 
     var neighborhood = row[iNeighborhood] || '';
-    var birthYear = Number(row[iBirthYear]) || 0;
-    var age = birthYear > 0 ? (simYear - birthYear) : 30;
-    var education = iEducation >= 0 ? (row[iEducation] || 'hs-diploma').toString().toLowerCase() : 'hs-diploma';
     var householdId = iHouseholdId >= 0 ? (row[iHouseholdId] || '') : '';
 
     // Calculate displacement risk
     var risk = 0;
-
-    // Neighborhood displacement pressure
-    var pressure = neighborhoodPressure[neighborhood] || 0;
-    risk += Math.floor(pressure / 2); // Pressure 8 → +4 risk
 
     // Rent burden — renters only (S316 fix: owners were getting +5 risk off
     // a housing cost they don't pay as rent), live member income sum first.
@@ -274,16 +263,6 @@ function assessDisplacementRisk_(ctx, cycle) {
       }
     }
 
-    // Education (no college = higher risk)
-    if (education === 'hs-dropout' || education === 'hs-diploma' || education === 'none') {
-      risk += RISK_WEIGHTS.NO_COLLEGE;
-    }
-
-    // Age (seniors more vulnerable)
-    if (age > 65) {
-      risk += RISK_WEIGHTS.SENIOR;
-    }
-
     // Cap at 10
     risk = Math.min(risk, 10);
 
@@ -300,33 +279,6 @@ function assessDisplacementRisk_(ctx, cycle) {
   }
 
   return { assessed: assessed, highRisk: highRisk };
-}
-
-function buildNeighborhoodPressureMap_(ss) {
-  var sheet = ss.getSheetByName('Neighborhood_Map');
-  if (!sheet) return {};
-
-  var values = sheet.getDataRange().getValues();
-  if (values.length < 2) return {};
-
-  var header = values[0];
-  var rows = values.slice(1);
-
-  var idx = function(n) { return header.indexOf(n); };
-  var iNeighborhood = idx('Neighborhood');
-  var iDisplPressure = idx('HousingPressure');
-
-  if (iDisplPressure < 0) return {};
-
-  var map = {};
-  for (var r = 0; r < rows.length; r++) {
-    var row = rows[r];
-    var neighborhood = row[iNeighborhood];
-    var pressure = Number(row[iDisplPressure]) || 0;
-    map[neighborhood] = pressure;
-  }
-
-  return map;
 }
 
 function buildHouseholdHousingMap_(ss) {

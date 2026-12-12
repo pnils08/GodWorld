@@ -660,5 +660,24 @@ console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs
   runBoth(c0);
   assert('engine.381: nobody moved -> no line', c0.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK').length === 0);
 }
+// ═══ engine.403 step 1: the leaving score counts money only ═══
+console.log('engine.403 step 1 — the leaving score: rent and savings only; hood number, degree, age add nothing');
+{
+  const MT = { assessDisplacementRisk_: loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'assessDisplacementRisk_'), updateMigrationIntent_: loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'updateMigrationIntent_') };
+  const nm = nmValues(); nm[1][10] = 10;   // Highgate at HousingPressure 10
+  const score = (opts, hhRow) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const rows = [citizen('POP-9401', 'Ida', 'Score', 'Highgate', opts.income, Object.assign({ birthYear: 1950, edu: 'hs-diploma' }, opts))];
+    const c = buildCtx(rows, hhRow ? [hhRow] : [], () => 0.99, nm);
+    processNeighborhoodTrajectory_(c); MT.assessDisplacementRisk_(c, 200); MT.updateMigrationIntent_(c, 200);
+    return { risk: rows[0][col('DisplacementRisk')], intent: rows[0][col('MigrationIntent')] };
+  };
+  const old = score({ income: 60000 });   // over 65, no degree, hood at 10, no household row
+  assert('engine.403: over 65, no degree, a booming hood, no rent on record -> score 0, staying', old.risk === 0 && /staying/i.test(old.intent), JSON.stringify(old));
+  const sq = score({ income: 40000, hh: 'HH-S1' }, ['HH-S1', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.55 / 12), 0, 40000, 100, '', 'active', '', '']);
+  assert('engine.403: rent over half of income, no cushion -> score 5 (4 + 1), planning', sq.risk === 5 && /planning/i.test(sq.intent), JSON.stringify(sq));
+  const mid = score({ income: 40000, hh: 'HH-S2' }, ['HH-S2', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.42 / 12), 0, 40000, 100, '', 'active', '', '']);
+  assert('engine.403: rent at 42% -> score 1, considering', mid.risk === 1 && /considering/i.test(mid.intent), JSON.stringify(mid));
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

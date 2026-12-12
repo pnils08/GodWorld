@@ -114,6 +114,9 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 (engine-sheet, S850) — Ruled at the showing: housing pressure is how many people are leaving a hood; demand is separate; hardship is the rarest event. Step 2 as benched (rent-strain count) not taken, stays on e403-s2 unmerged. Live cell counts arrivals/growth: runs backwards.
+- 2026-12-12 (engine-sheet, S850) — Live C112–C119 from LifeHistory_Log: 73 moves, 65 moving up / better fit, 8 income fit. Left: Rockridge 12, Jack London 11, Temescal 9, Downtown 8, Uptown 7. West Oakland 1 left / 23 arrived, cell 8.5; Temescal cell 0.
+
 - 2026-12-12 (engine-sheet, S850) — Ruled at the showing: rents do not rise in the sim. Code agrees (rent set at forming, move, purchase only). The bench's raised-rent rows are arithmetic proof, not a world picture; the hook's "rents climbing" is wrong words (Task 7).
 
 - 2026-12-12 (engine-sheet, S850) — Bench read completed: credit, verdict, rent-crisis hook, moves per Cycle, run time added to RESULTS. Step 2 stops the school slide in six hoods; schools are on hold, so that goes to him first.

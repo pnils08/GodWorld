@@ -53,7 +53,7 @@ pointers:
 **Worked on the record (hood state from the C116 / C117 beat files):** Benji Dillon, C117, Rockridge → Piedmont Ave. At his income the rent and income parts read 0 in every hood. Rockridge: steady, number 3.5 → −0.88. Piedmont Ave: growth, number 1.5 → +1.13. Margin 2.0: 1.5 from Piedmont Ave's growth run, 0.5 from its lower number — and 0.88 of the margin is Rockridge's own number counted against it; without that he stays (1.13). The line said "leaving Rockridge for a better fit". On today's values the Jack London, Uptown and Downtown leavers (Almanzar, Morton, Torres, Soto, Mooney) turn on the number at 10 taking 2.5 off the hood they live in.
 
 **Design:**
-1. `scoreHoodFit_` also returns its four parts. At a move, **why** = the part with the largest gain, destination over origin: `rent`, `growth`, `demand`, `level` (a fixed order breaks a tie). **Direction** = `up` when the destination's MedianIncome is above the origin's, else `down` — the test the engine uses today.
+1. `scoreHoodFit_` also returns its four parts. At a move, **why** = the part with the largest gain, destination over origin: `rent`, `growth`, `level` (a fixed order breaks a tie; under the entry-only rule the demand part of a destination is never a gain). **Direction** = `up` when the destination's MedianIncome is above the origin's, else `down` — the test the engine uses today.
 2. The line = one pick from the pool `lifeEvent.move.<why>.<up|down>` on Event_Content_Ledger, by row weight, placeholders `{from}` `{to}`. The pick is seeded from POPID and Cycle (the engine.295 loss-row pattern), not the run's dice — who moves and where is byte-equal to before; only the words change. The owner's receipt ("sold the house in … ") stays appended; it is a fact.
 3. No coded phrase remains. An empty pool writes the bare fact ("moved from A to B") and one counted log line. The rows go on the live tab before the PROD push.
 4. Eight pools. Lines: grok drafts, agy checks, he approves word for word (the ECL line route). `lifeEvent.` is already kept out of the weekly citizen draw and `source:lifeEvent` is on the loader's list.
@@ -174,9 +174,11 @@ pointers:
 
 ## Open questions
 
-- Task 14: under the entry-only rule the Dillon, Keane and Okoro moves to Piedmont Ave's growth run fall under the margin — whether a hood's good run alone should carry a household that can afford it.
+- None open. (Task 14, ruled 2026-12-12: the entry-only rule stays as built; a move to a hood on a good run comes back through the citizen's own aim — engine.286's part of the code, research-build's job, note filed.)
 
 ## Changelog
+
+- 2026-12-12 (engine-sheet, S852) — Ruled: the entry-only rule stays as built; the move for a hood's good run returns through the citizen's aim (engine.286, research-build). With no own-hood term `demand` cannot be a move's largest gain: the whys are rent, growth, level.
 
 - 2026-12-12 (engine-sheet, S852) — Ruled: demand makes a hood harder to get into; it does not count against a household's own hood. Built on e403-entry (Task 14), tests pass, replay 33 → 15 household moves over C115–C119. Bench waits on the sandbox.
 

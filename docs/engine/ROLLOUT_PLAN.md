@@ -22,7 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.254 | Census timing: growth was the tail read filling its 10-block cap (C118 3.7 s, C119 5.2 s, bench C120 4.3 s); no build. Read C120 Sun 2026-12-13: flat → close | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| infrastructure.21 | Model map by class; Mags on the credit (reflections since 12-06). Read Sat 2026-12-12 16:00: first Pulse on the credit; Task 2 after Sun | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
+| infrastructure.21 | Model map by class; Mags on the credit. First Pulse on the credit read 12-12: whole, 1,122 words, end_turn. Task 2 after Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | One life: Status Retired LIVE @239; faith titles and age-65 'retired' stamps settled 12-08. Read C120 Sun 2026-12-13 | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.395 | Chaos reaches the right desk (builder 12-10): LIVE @251 + 179 lines on live ECL. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
 | engine.396 | Schools: HOLD, untouched. LIVE @255 as is | live-observing | research-build | [[../plans/2026-12-10-schools-public-and-private]] |

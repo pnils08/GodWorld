@@ -40,7 +40,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | **Return the five event causes.** `bizDriftOne_` keeps chaos, initiative, coverage and weather as their own `parts` entries beside the existing `sports` (no change to any number: the sum and the clamp are as today). Suite: applyBusinessDynamics.test.js — every existing case byte-equal on growth / revenue / streak; the new parts sum to the pre-clamp `ev`. | rb | not started |
+| 1 | **Return the five event causes.** `bizDriftOne_` keeps chaos, initiative, coverage and weather as their own `parts` entries beside the existing `sports` (no change to any number: the sum and the clamp are as today). Suite: applyBusinessDynamics.test.js — every existing case byte-equal on growth / revenue / streak; the new parts sum to the pre-clamp `ev`. | rb | built 2026-12-11 on branch `e375` (/root/gw-e375): parts.chaos / initiative / coverage / weather; a 1,296-case grid against main's own function returns every number unchanged; the five causes, clamped, equal parts.ev; suite 143/0. Not benched (nothing reads the parts yet) |
 | 2 | **Write the week to the row.** A new Business_Ledger column (name and wording: call 1 below), self-armed append-only like Transit's `Factors` (G8), written in the same Phase-5 range intent as revenue and growth: the week's moving parts in plain words, largest first, zeros left out; for a food or retail row the spot card's facts (streak, shed, game-week lift, the chaos at it). Overwritten each Cycle; last week's stays in the weekly dump's `prev/`. Business_Archive's headers take the column so a closing row keeps its last week (G9). | rb | not started — waits on call 1 |
 | 3 | **Bench.** C120 fire PROD vs candidate on live-synced state: Annual_Revenue and Growth_Rate equal row for row (the change moves no number); the new column filled on every row; a closing row archived with it; 0 new Engine_Errors. Then PROD. | rb | not started |
 | 4 | **Readers.** Which desks and wakes read the new cell is call 2 — not built in this row unless ruled in. | rb | waits on call 2 |
@@ -83,4 +83,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S849) — Task 1 built on e375; no number changes. Next: a bench that writes a draft of the cell on the bench only, so call 1 is shown real rows.
 - 2026-12-11 (research-build S849) — Plan written from the wiring card and the code; nothing approved, nothing built. Two calls for Mike.

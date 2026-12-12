@@ -16,3 +16,13 @@ Twelve bench intake rows (snippet "engine.286 bench row, non-canon"): POP-00539 
 - **d, Phase 5 line:** `9 aimed (1 blocked) {"partner":3,"home":2,"work":2,"establish":1,"child":1}; set 1, reached 0, let go 1, replaced 1`. POP-00963's WORK baseline reads `|UNTRACKED` (no tracked employer).
 - All fifteen bench intake rows flagged applied. Engine_Errors 10 before and after every arm.
 - Not exercised: a reached aim, the member-of-a-debt-household case (no such household in the city), a held work setback, any outcome change (the odds are small; the four-Cycle live read is Task 8).
+
+## Combined arm s (10:00–10:14) — both builds on one candidate
+
+Bench code: stage 125 + `stack-e295-e286` at `becb5668f` (main + e295-club-books + e286-aim merged; 7 engine files; `generationalWealthEngine.js` auto-merged, both builds' suites green on the merged tree). From a fresh live sync, with the twelve aimed rows AND the bench copy's Oaks takings cell + `clubRunningCosts_BIZ-00074`. C120 PASS, Engine_Errors 10 before and after.
+
+- The twelve planted citizens' DialState: equal to arm c, 12 of 12. Phase 5 and drain lines equal to arm c's.
+- Varek NetWorth 10,007,631,981 — equal to engine.295 arms 4 and 5. Club books line: takings $278529984, people $174232000, running costs $105000002, profit $-702018.
+- vs arm c, beyond the club-books effects (Oaks row, City_Treasury, Varek + his line, Baylight on Neighborhood_Map, the dial row): five intake rows that landed on live after arm c's sync (one 07:30 wake, four press answers, 13:30–15:15Z) and those five citizens' dial moves (POP-00996, -01022, -01046, -01110, -01258; Dial_Moves, Dial_Pulse). The two syncs were 6.5 hours apart.
+- After: bench code back to stage 125, live resync verified, fire guard 0.
+

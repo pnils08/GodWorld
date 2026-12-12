@@ -71,3 +71,20 @@ Deaths: POP-00846 at C120 in both a and b; POP-00831 (born 1952) at C121 in c, n
 | KONO | 554 | 5116 | 15 | 139 | 5144 | 141 |
 | Baylight District | 528 | 4876 | 12 | 111 | 4903 | 114 |
 | **City** | 44936 | 414939 | 1672 | 15439 | 417204 | 15445 |
+
+## Reader side on the bench's own tabs (offline, 13:40)
+
+The branch's slice builders (merged tip `fdc779732`) run on a scratch root built from the bench tabs: arm b's C120 tabs over the real C119 dump as `prev/`; arm c's C121 over arm b's C120; arm a's C120 over C119 as the control.
+
+| Root | `demographicsBasisChange` | Health slice | Neighborhood slice | Schools slice |
+|---|---|---|---|---|
+| a over C119 (control) | not changed (cj-2 / cj-2) | sick line carries "vs C119"; citywide "35 admissions; 69 in care at the open, 69 at the close … 35 left care" | each hood line carries "moved vs C119" | "was … at C119" on the school numbers; "Enrollment moved" line present |
+| b over C119 (change week) | changed (cj-3 / cj-2) | "Sick residents by neighborhood: Chinatown 1163 … — 15,439 across 22 neighborhoods", no "vs"; citywide "308 admissions; 614 in care at the close, 613 beds occupied" — no opening, no exits; hood lines "1,163 sick residents → 23 admissions → 46 in care at the close" — no opening, no exits | "Downtown this cycle: 2,299 students, 21,681 adults, 2,216 seniors, 508 unemployed, 637 sick" — no "moved vs" | school numbers keep "was … at C119"; student counts print uncompared; no "Enrollment moved" line |
+| c over b (week after) | not changed (cj-3 / cj-3) | "Chinatown 1170 (+7 vs C120) …"; "311 admissions; 614 in care at the open, 619 at the close, 618 beds occupied; 306 left care" | comparisons back | comparisons back |
+
+Not covered here: `civisJournal.js` (its suite is behind the spend guard), the workers' packs (`workerWake.js`, same guard), `lib/discordLookups.js` (unit suite only, 72/0).
+
+## Two reads behind the numbers
+
+- **Property tax +115 (4.5e-7 of the total).** The city total is each hood's collected tax × that hood's multiplier (`generationalWealthEngine.js:2380-2384`, `cityHoodMultipliers_`); the tied table moves a hood's share by at most 2.1e-6 through whole-person rounding. The multiplier function itself was not opened line by line — the size matches, the cause is INFERRED.
+- **The `[Health]` tag on a minor ambulance line.** A natural-death roll is ×1.5 while a citizen's life text carries `[Health]` (`generationalEventsEngine.js:1497`); three such tags stop further health rolls (`:1577`). Named calls go from about 4 to about 40 a year, so about 40 ledger citizens a year carry the tag for a time. At the code's base odds (0.0001 a Cycle under 65, 0.001 at 65+) the ×1.5 adds well under one death a year (INFERRED from the rates, not measured) — it does not move the yearly picture shown for the ruling.

@@ -963,7 +963,7 @@ try {
 const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(h => { const n = h.people.filter(p => all.has(p.id)).length; if (n) byHood[h.name] = n; }); return { all: all.size, hoods: byHood }; };
 const data = {
   cycle: +CYCLE,
-  look: LOOK ? 1 : 0, // each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
+  look: LOOK ? 1 : undefined, // (absent with the switch off: the page's data is then the page before, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
@@ -987,7 +987,7 @@ const data = {
   notesElsewhere,
   map: cityMap
 };
-hoods.forEach(h => { data.style[h.name] = STYLE[h.name]; });
+hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
 
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };

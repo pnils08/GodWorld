@@ -2227,14 +2227,17 @@ function enterPlace(b, part) {
   // one changes, and only on the row's own words. The sector first: a sector that says bar is a bar, one that names
   // desk work is an office. Where the sector says no more than "Services", the name: a laundry, a barber, a press.
   // A name that tells nothing (a mover, a tailor's neighbour) keeps the general room. "Moltbook" is not a bookshop.
-  var TRADE = '';
+  var TRADE = '', SECBAR = false;
   if (LOOK_ON && COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !STAGE) {
-    if (SHOP && /book/i.test(nm) && !/\bbooks?\b/i.test(nm) && !/retail|shop|store/i.test(KS)) SHOP = false;
+    if (SHOP && !/retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|\bbooks?\b|vintage|florist|hardware|cleaners|menswear/i.test(nm)) SHOP = false; // "book" inside another word is not a bookshop; any other shop word still makes a shop
     if (!SHOP && !OFFICE) {
-      if (/\bbar\b|gentlemen's club/i.test(KS)) BAR = true;
-      else if (/capital|corporate|management|analytics|cloud|platform|development|science|transit|utilit|legal|judicial|government|logistics|communication/i.test(KS)) OFFICE = true;
-      else TRADE = /laundr/i.test(nm) ? 'laundry' : /barber|salon|braid/i.test(nm) ? 'barber' : /school|education|tutoring|college/i.test(KS) ? (/music/i.test(KS) ? 'music' : /preschool|childcare|nursery/i.test(nm) ? 'nursery' : 'school') : /gallery/i.test(KS) ? 'gallery' : /climbing/i.test(nm) ? 'climb' : /\bgym\b|athletic club/i.test(nm) ? 'gym' : /\bauto\b|\btires?\b|transmission/i.test(nm) ? 'garage' : /rowing/i.test(nm) ? 'rowing' : /kayak|paddle/i.test(nm) ? 'kayak' : /\bprint/i.test(nm) ? 'print' : ''; // "Press" alone is not read: in this ledger it is also juice and ironing
+      var BYNAME = /services|\bclub\b/i.test(KS); // the name is read only where the sector says no more than this
+      if (/\b(karaoke|sports|wine|dive|cocktail|piano) bar\b|& bar\b|^bar\b/i.test(KS)) BAR = SECBAR = true; // not every "bar" pours: a juice bar, a nail bar
+      else if (/\bschool\b|\beducation\b|\btutoring\b|\bcollege\b/i.test(KS)) TRADE = /driv|danc|cook|culinar|martial|yoga|beauty|flight|swim|riding/i.test(nm) ? '' : /music/i.test(KS) ? 'music' : /preschool|childcare|nursery/i.test(nm) ? 'nursery' : 'school';
+      else if (/\bgallery\b/i.test(KS)) TRADE = 'gallery';
+      else if (BYNAME) TRADE = /\blaundr/i.test(nm) ? 'laundry' : /\bbarbers?\b/i.test(nm) ? 'barber' : /\bsalon\b|\bbraids?\b/i.test(nm) ? 'salon' : /\bclimbing\b/i.test(nm) ? 'climb' : /\bgym\b|\bathletic club\b/i.test(nm) ? 'gym' : /\bauto\b|\btires?\b|\btransmission\b/i.test(nm) ? 'garage' : /\browing\b/i.test(nm) ? 'rowing' : /\bkayaks?\b|\bpaddle\b/i.test(nm) ? 'kayak' : /\bprint/i.test(nm) ? 'print' : ''; // "Press" alone is not read: in this ledger it is also juice and ironing
       if (TRADE && !(LIFE.rooms.TRADES || {})[TRADE]) TRADE = ''; // only a trade the furniture file can furnish
+      if (!TRADE && !BAR && !/workforce/i.test(KS) && /\bcapital\b|\bcorporate\b|\bmanagement\b|\banalytics\b|\bcloud\b|\bplatform\b|\bdevelopment\b|\bscience\b|\btransit\b|\butilit(y|ies)\b|\blegal\b|\bjudicial\b|\bgovernment\b|\blogistics\b|\bcommunication\b/i.test(KS)) OFFICE = true;
     }
   }
   var dancers = [], seated = [], stools = [], sofa = [], shoppers = [], flock = [], waiting = [], visitors = [];
@@ -2253,13 +2256,14 @@ function enterPlace(b, part) {
   // the pitch is the sport's: a diamond for baseball (and wherever someone's line has them raking the infield),
   // yard lines and posts for football, lanes otherwise. Nobody plays on it without a line that says so.
   var DIAMOND = FIELD && (/baseball|softball/i.test(nm) || rakers.length > 0), GRID = FIELD && !DIAMOND && /football/i.test(nm), COURT = FIELD && !DIAMOND && !GRID && /hoop|basketball/i.test(nm);
-  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' || TRADE ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
+  var nSp = !units.length ? 0 : atCounter.length ? units.length + Math.floor((units.length - 1) / 2) + 1 : units.length; // how far down the room the standing places reach: with someone at the counter the counter side's are skipped (spot index, below), so the same people reach further — counted as units only, the last of them could be placed past the far wall
+  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' || TRADE ? 2 : 3, Math.ceil(nSp / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
   if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
   LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE;
   var flockN = 0; flock.forEach(function (u) { flockN += u.length === 2 ? 3 : 1; });
   // furnished whether or not anyone is in (builder 2026-11-28: "Furnish them , don't make this cheap looking"): a room has its full set of tables, seats and fittings, and is at least long enough to hold it
-  var nTab = FOOD ? Math.max(6, seated.length + seated.length % 2) : 0, nStool = FOOD && !STAGE ? Math.max(5, stools.length) : BAR ? Math.max(7, stools.length) : 0, POOL = BAR && !DANCE;
+  var nTab = FOOD ? Math.max(6, seated.length + seated.length % 2) : 0, nStool = FOOD && !STAGE ? Math.max(5, stools.length) : BAR ? Math.max(7, stools.length) : 0, POOL = BAR && !DANCE && !(SECBAR && !/pool|billiard/i.test(nm)); // a bar read off its sector alone gets a pool table only if its own words say so
   if (nTab) LEN = Math.max(LEN, 3.6 + Math.ceil(nTab / 2) * 2.5 + DANCE); if (nStool) LEN = Math.max(LEN, 3.8 + nStool * 1.05 + DANCE); if (POOL) LEN += 3.8;
   var GEN = COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH; // any other trade
   if (b.kind === 'home') LEN = Math.max(LEN, 11.4); if (b.kind === 'prog' && !FIELD) LEN = Math.max(LEN, 10) + 2.4; if (GEN) LEN += 1.4; if (OFFICE) LEN = Math.max(LEN, 10.5);
@@ -2382,7 +2386,7 @@ function enterPlace(b, part) {
   else if (CLINIC) { F.bx(0.3, 0.02, 0.22, 3.25, 1.0, -2.5, 0xd9d2c0); F.cy(0.05, 0.12, 3.3, 1.05, -3.0, 0x7fb2c9); F.bx(0.5, 1.5, 0.8, 4.82, 1.75, -3.2, 0x9ea3a8); F.bx(0.5, 1.5, 0.8, 4.82, 1.75, -4.1, 0x8d9199); }
   stools.forEach(function (o, j) { F.cy(0.04, 0.1, 3.18, 1.04, -2.3 - j * 1.05, 0xe9e4d6); });
   var food = /bar|pub|brew|loung|night|tap|club|caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|tea/i.test(b.s || '');
-  if (TRADE) food = TRADE === 'barber'; // a trade's shelves hold its own stock; a barber's, bottles
+  if (TRADE) food = TRADE === 'barber' || TRADE === 'salon'; // a trade's shelves hold its own stock; a barber's or a salon's, bottles
   var shelfTex = canvasTex(512, 256, function (g, cw, ch) {
     g.fillStyle = 'hsl(' + hue + ',28%,9%)'; g.fillRect(0, 0, cw, ch);
     for (var sh = 0; sh < 3; sh++) {

@@ -337,7 +337,7 @@ LIFE.rooms = function (K) {
     function waitRow(n) { for (var c = 0; c < Math.min(n, Math.floor((LEN - 3.4) / 0.8)); c++) P.chair(-4.6, -2.0 - c * 0.8, 1.5 * PI, 0x3a2c22, seatC); }
     function legs(x0, z0, w, d, h, c) { [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { bx(0.05, h, 0.05, x0 + q[0] * (w / 2 - 0.05), h / 2, z0 + q[1] * (d / 2 - 0.05), c || DARK); }); }
     function underName(x0) { return x0 > -2.6 && x0 < 1.4; } // the name board hangs on the far wall, from 1.6 up
-    if (kind === 'barber') {
+    if (kind === 'barber' || kind === 'salon') {
       // three chairs before three mirrors across the far end, a shelf of bottles under each; the pole by the counter's end
       [-1.9, 0.0, 1.9].forEach(function (x0, k) { // across the part of the far wall the doorway looks at
         bx(0.86, 0.92, 0.04, x0, 1.1, N + 0.13, 0x2a2420); bx(0.76, 0.82, 0.02, x0, 1.1, N + 0.16, GLASS); bx(0.1, 0.5, 0.01, x0 - 0.2, 1.15, N + 0.175, 0x55707c); bx(1.1, 0.04, 0.26, x0, 0.6, N + 0.25, WOOD);
@@ -346,15 +346,17 @@ LIFE.rooms = function (K) {
         a.c(0.27, 0.04, 0, 0.02, 0, MET); a.c(0.06, 0.4, 0, 0.24, 0, MET); a.b(0.54, 0.13, 0.52, 0, 0.5, 0, lea); a.b(0.5, 0.62, 0.1, 0, 0.86, 0.25, lea); a.b(0.26, 0.15, 0.08, 0, 1.26, 0.27, lea);
         a.b(0.06, 0.05, 0.44, -0.3, 0.68, 0, MET); a.b(0.06, 0.05, 0.44, 0.3, 0.68, 0, MET); a.b(0.38, 0.03, 0.2, 0, 0.2, -0.4, MET);
       });
-      cy(0.085, 0.06, 2.8, 1.05, N + 0.22, MET); cy(0.085, 0.06, 2.8, 1.87, N + 0.22, MET); cy(0.065, 0.76, 2.8, 1.46, N + 0.22, PAPER);
-      for (i = 0; i < 6; i++) cy(0.068, 0.055, 2.8, 1.14 + i * 0.125, N + 0.22, i % 2 ? 0x2f4f9a : 0xb3261e);
+      if (kind === 'barber') { // the pole is a barber's: a salon has none
+        cy(0.085, 0.06, 2.8, 1.05, N + 0.22, MET); cy(0.085, 0.06, 2.8, 1.87, N + 0.22, MET); cy(0.065, 0.76, 2.8, 1.46, N + 0.22, PAPER);
+        for (i = 0; i < 6; i++) cy(0.068, 0.055, 2.8, 1.14 + i * 0.125, N + 0.22, i % 2 ? 0x2f4f9a : 0xb3261e);
+      } else P.plant(2.75, N + 0.5, false);
       waitRow(4); P.plant(-4.55, N + 0.7, true); bx(0.5, 0.42, 0.5, -4.6, 0.21, -5.9, 0x3a2c22); bx(0.3, 0.03, 0.22, -4.6, 0.44, -5.9, PAPER);
       // down the middle: a bench to wait on and a low table of magazines
       P.bench(CX, -3.6, 1.9, PI / 2, hsl(hue + 170, 0.3, 0.26)); bx(0.6, 0.4, 0.6, CX, 0.2, -5.3, 0x3a2c22); bx(0.3, 0.02, 0.22, CX - 0.1, 0.41, -5.25, PAPER); bx(0.3, 0.02, 0.22, CX + 0.12, 0.43, -5.4, hsl(hue + 60, 0.4, 0.5));
     } else if (kind === 'laundry') {
       // machines along the far wall, a second tier clear of the name; more under the windows; the folding table down the middle
       var machine = function (x0, z0, yaw, y) { var a = at(x0, z0, yaw); a.b(0.68, 0.86, 0.64, 0, y, 0, WH); a.b(0.46, 0.46, 0.02, 0, y - 0.05, -0.325, 0x5a5e66); a.b(0.36, 0.36, 0.02, 0, y - 0.05, -0.335, 0x1f2a33); a.b(0.62, 0.08, 0.02, 0, y + 0.36, -0.325, 0x3c3f46); a.g(0.06, 0.03, 0.01, 0.2, y + 0.36, -0.34, 0x7fd08a); };
-      for (x = -4.8; x < 2.7; x += 0.74) { machine(x, N + 0.42, PI, 0.43); if (!underName(x)) machine(x, N + 0.42, PI, 1.31); }
+      for (x = -4.7; x < 2.7; x += 0.74) { machine(x, N + 0.42, PI, 0.43); if (!underName(x)) machine(x, N + 0.42, PI, 1.31); }
       for (z = -2.0; z > N + 1.4; z -= 0.74) machine(W + 0.42, z, 1.5 * PI, 0.43);
       bx(0.9, 0.05, 2.6, CX, 0.88, -4.3, 0x8a877c); legs(CX, -4.3, 0.9, 2.6, 0.86, MET);
       for (i = 0; i < 5; i++) { var fh = 0.05 + Math.floor(R() * 4) * 0.045; bx(0.34, fh, 0.26, CX + (i % 2 ? 0.2 : -0.2), 0.905 + fh / 2, -3.3 - i * 0.42, hsl(R() * 360, 0.35, 0.55)); }
@@ -398,16 +400,16 @@ LIFE.rooms = function (K) {
       P.bench(-3.85, N + 1.35, 1.8, 0, 0x2a2420); cy(0.32, 0.1, 1.7, 0.05, N + 1.1, DARK); ball(0.36, 1.7, 0.5, N + 1.1, hsl(hue + 200, 0.5, 0.4), 1.2); ball(0.2, 1.82, 1.02, N + 1.1, hsl(hue + 20, 0.6, 0.5));
     } else if (kind === 'climb') {
       // the far wall is the climbing wall: panels, holds all over it, mats at its foot; a boulder block down the middle
-      bx(2.7, 3.3, 0.14, -3.85, 1.65, N + 0.17, 0x3b4046); bx(1.5, 3.3, 0.14, 1.95, 1.65, N + 0.17, 0x41464c); bx(3.6, 1.5, 0.14, -0.6, 0.75, N + 0.17, 0x464b52);
+      bx(2.5, 3.3, 0.14, -3.8, 1.65, N + 0.17, 0x3b4046); bx(1.5, 3.3, 0.14, 1.95, 1.65, N + 0.17, 0x41464c); bx(3.6, 1.5, 0.14, -0.6, 0.75, N + 0.17, 0x464b52);
       var HC = [0, 45, 130, 210, 300];
-      for (i = 0; i < 90; i++) { x = -5.1 + R() * 7.7; var hy = 0.25 + R() * 2.95; if (underName(x) && hy > 1.45) continue; ball(0.05 + R() * 0.05, x, hy, N + 0.26, hsl(HC[i % 5], 0.7, 0.5), 0.8); }
+      for (i = 0; i < 90; i++) { x = -4.95 + R() * 7.55; var hy = 0.25 + R() * 2.95; if (underName(x) && hy > 1.45) continue; ball(0.05 + R() * 0.05, x, hy, N + 0.26, hsl(HC[i % 5], 0.7, 0.5), 0.8); }
       bx(7.7, 0.26, 1.45, -1.25, 0.13, N + 0.98, 0x2f5d8a);
       bx(1.1, 1.9, 1.4, CX, 0.95, -4.6, 0x4a4f55); bx(0.8, 0.5, 1.0, CX, 2.1, -4.6, 0x3f444a); bx(1.9, 0.12, 2.4, CX, 0.06, -4.6, 0xc9552a);
       for (i = 0; i < 26; i++) { var sd = i % 3, hz = -5.2 + R() * 1.2, hy2 = 0.3 + R() * 1.5; if (sd === 0) ball(0.06 + R() * 0.04, CX + 0.57, hy2, hz, hsl(HC[i % 5], 0.7, 0.5), 0.8); else if (sd === 1) ball(0.06 + R() * 0.04, CX - 0.57, hy2, hz, hsl(HC[i % 5], 0.7, 0.5), 0.8); else ball(0.06 + R() * 0.04, CX - 0.45 + R() * 0.9, hy2, -3.88, hsl(HC[i % 5], 0.7, 0.5), 0.8); }
       P.bench(-4.7, -3.2, 2.4, PI / 2); cy(0.16, 0.3, -4.6, 0.15, -5.0, 0x2c2a30); cy(0.14, 0.02, -4.6, 0.31, -5.0, PAPER); P.cooler(-4.7, -6.0);
     } else if (kind === 'gym') {
       // a mirror and a rack of dumbbells on the far wall, plates on a tree, big balls under the name; two benches with their bars down the middle
-      bx(2.7, 1.8, 0.04, -3.8, 1.55, N + 0.13, 0x2a2420); bx(2.6, 1.7, 0.02, -3.8, 1.55, N + 0.16, GLASS);
+      bx(2.6, 1.8, 0.04, -3.75, 1.55, N + 0.13, 0x2a2420); bx(2.5, 1.7, 0.02, -3.75, 1.55, N + 0.16, GLASS);
       [0.42, 0.82].forEach(function (sy, k) { bx(2.4, 0.05, 0.42, -0.6, sy, N + 0.42, DARK); for (var d = 0; d < 6; d++) { var r2 = 0.06 + (k ? d : d + 6) * 0.005, dx2 = -1.6 + d * 0.4; ball(r2, dx2, sy + 0.03 + r2, N + 0.32, 0x17181b); ball(r2, dx2, sy + 0.03 + r2, N + 0.54, 0x17181b); bx(0.03, 0.03, 0.2, dx2, sy + 0.03 + r2, N + 0.43, 0x7c8086); } });
       bx(0.06, 0.9, 0.06, -1.78, 0.45, N + 0.42, MET); bx(0.06, 0.9, 0.06, 0.58, 0.45, N + 0.42, MET);
       cy(0.03, 1.0, 2.3, 0.5, N + 0.5, MET); for (i = 0; i < 6; i++) cy(0.22 - i * 0.015, 0.05, 2.3, 0.1 + i * 0.06, N + 0.5, i % 2 ? 0x8a2f2f : 0x17181b);
@@ -462,7 +464,7 @@ LIFE.rooms = function (K) {
       [-4.6, -3.85].forEach(function (x0, k) { cy(0.33, 0.8, x0, 0.4, N + 0.5, PAPER); cy(0.06, 0.82, x0, 0.41, N + 0.5, 0x6b4a30); if (!k) { cy(0.33, 0.8, x0, 1.21, N + 0.5, 0xa39d8e); cy(0.06, 0.82, x0, 1.22, N + 0.5, 0x6b4a30); } });
       [-2.75, 1.95].forEach(function (x0, k) { bx(1.0, 0.12, 0.8, x0, 0.06, N + 0.6, WOOD); bx(0.9, 0.5 + k * 0.3, 0.7, x0, 0.37 + k * 0.15, N + 0.6, PAPER); bx(0.92, 0.03, 0.72, x0, 0.4 + k * 0.1, N + 0.6, 0x8a877c); });
       [-1.7, -0.6, 0.5].forEach(function (x0, k) { P.picture('N', x0, 0.95, N + 0.12, 0.7, 0.9, hue + k * 110); });
-      bx(1.0, 0.9, 0.7, -4.65, 0.45, -2.6, 0x4a4d54); for (i = 0; i < 5; i++) bx(0.02, 0.02, 0.6, -4.14, 0.15 + i * 0.16, -2.6, 0x25222c); bx(1.2, 0.05, 0.9, -4.6, 0.9, -4.6, 0x8a877c); legs(-4.6, -4.6, 1.2, 0.9, 0.88, MET); bx(0.7, 0.02, 0.5, -4.6, 0.935, -4.6, PAPER); bx(0.04, 0.06, 0.8, -4.2, 0.96, -4.6, 0x8a2f2f);
+      bx(1.0, 0.9, 0.7, -4.55, 0.45, -2.6, 0x4a4d54); for (i = 0; i < 5; i++) bx(0.02, 0.02, 0.6, -4.04, 0.15 + i * 0.16, -2.6, 0x25222c); bx(1.1, 0.05, 0.9, -4.5, 0.9, -4.6, 0x8a877c); legs(-4.5, -4.6, 1.1, 0.9, 0.88, MET); bx(0.7, 0.02, 0.5, -4.5, 0.935, -4.6, PAPER); bx(0.04, 0.06, 0.8, -4.1, 0.96, -4.6, 0x8a2f2f);
     }
   };
 
@@ -486,4 +488,4 @@ LIFE.rooms = function (K) {
   };
   return P;
 };
-LIFE.rooms.TRADES = { barber: 1, laundry: 1, school: 1, nursery: 1, music: 1, gallery: 1, climb: 1, gym: 1, garage: 1, rowing: 1, kayak: 1, print: 1 }; // the trades P.trade can furnish
+LIFE.rooms.TRADES = { barber: 1, salon: 1, laundry: 1, school: 1, nursery: 1, music: 1, gallery: 1, climb: 1, gym: 1, garage: 1, rowing: 1, kayak: 1, print: 1 }; // the trades P.trade can furnish

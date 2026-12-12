@@ -332,7 +332,10 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (!st || typeof st.q !== 'string' || !st.q || !sources.canon?.includes(st.q)) {
       fail('canon', h.name, 'missing drawing entry or phrase absent from INSTITUTIONS.md');
     }
-    if (!equal(build.data?.style?.[h.name], st)) fail('canon', h.name, 'rendered style differs from hoods.js');
+    // a page built without the look carries none of it: its style is hoods.js less the look (build.js)
+    const stOnPage = build.data?.look || !st?.look ? st : { ...st, look: undefined };
+    if (!equal(build.data?.style?.[h.name], stOnPage)) fail('canon', h.name, 'rendered style differs from hoods.js');
+    if (!build.data?.look && build.data?.style?.[h.name]?.look) fail('look', h.name, 'a street look on a page built without the look');
     for (const key of st?.set || []) {
       const landmark = sources.style?.LANDMARKS?.[key];
       if (landmark && !sources.canon?.includes(landmark)) fail('canon', h.name, `landmark absent from canon: ${landmark}`);

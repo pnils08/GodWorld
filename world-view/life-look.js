@@ -264,10 +264,15 @@
         bx(-WALK + 0.15, hy - 0.02, lz, 0.5, 0.02, 0.02, IRON); bx(WALK - 0.15, hy - 0.02, lz, 0.5, 0.02, 0.02, IRON); }
     }
     if (extra.indexOf('balustrade') >= 0 && water && !blockSt) { // a stone rail along the water: a plinth, turned balusters, a coping, a pier every few metres
-      var wx = water * (WALK + 0.3), z0b = 8, z1b = -L - 6, mz = (z0b + z1b) / 2, ln = z0b - z1b;
-      bx(wx, PV + 0.1, mz, 0.4, 0.2, ln, STONE); bx(wx, PV + 0.98, mz, 0.42, 0.12, ln, tint(STONE, 1.12));
-      for (var bz3 = z0b; bz3 > z1b; bz3 -= 0.55) cy(wx, PV + 0.56, bz3, 0.075, 0.74, tint(STONE, 1.05));
-      for (bz3 = z0b; bz3 > z1b; bz3 -= 6.6) { bx(wx, PV + 0.6, bz3, 0.5, 1.2, 0.5, STONE); sp(wx, PV + 1.36, bz3, 0.2, tint(STONE, 1.1)); }
+      // where the pergola stands the lake edge is left open (life-water.js, the same stretch): the rail stops either side of it
+      var wx = water * (WALK + 0.3), z0b = 8, z1b = -L - 6, runs = k.ST.set && k.ST.set.indexOf('pergola') >= 0 ? [[z0b, -L * 0.5 + 15.5], [-L * 0.5 - 15.5, z1b]] : [[z0b, z1b]];
+      runs.forEach(function (rn) {
+        var mz = (rn[0] + rn[1]) / 2, ln = rn[0] - rn[1]; if (ln < 1) return;
+        bx(wx, PV + 0.1, mz, 0.4, 0.2, ln, STONE); bx(wx, PV + 0.98, mz, 0.42, 0.12, ln, tint(STONE, 1.12));
+        for (var bz3 = rn[0]; bz3 > rn[1]; bz3 -= 0.55) cy(wx, PV + 0.56, bz3, 0.075, 0.74, tint(STONE, 1.05));
+        for (bz3 = rn[0]; bz3 > rn[1]; bz3 -= 6.6) { bx(wx, PV + 0.6, bz3, 0.5, 1.2, 0.5, STONE); sp(wx, PV + 1.36, bz3, 0.2, tint(STONE, 1.1)); }
+        bx(wx, PV + 0.6, rn[1], 0.5, 1.2, 0.5, STONE); sp(wx, PV + 1.36, rn[1], 0.2, tint(STONE, 1.1)); // a pier where a run ends
+      });
     }
 
     // ---------- flush ----------

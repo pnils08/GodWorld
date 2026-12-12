@@ -186,7 +186,12 @@ test('canon is checked independently of canonProblems and catches changed screen
   rejects('canon', f => { f.sources.style[f.hood.name].set = ['synthetic']; f.sources.style.LANDMARKS.synthetic = 'SYNTHETIC absent landmark'; });
 });
 test('a street look hangs off canon phrases, and its lots and furniture stay off a page built without it', () => {
-  const withLook = f => { f.sources.style[f.hood.name].look = { why: ['SYNTHETIC canon phrase'], pave: 'slab' }; f.build.data.style[f.hood.name] = f.sources.style[f.hood.name]; };
+  const withLook = f => { f.sources.style[f.hood.name].look = { why: ['SYNTHETIC canon phrase'], pave: 'slab' }; f.build.data.style[f.hood.name] = f.sources.style[f.hood.name]; f.build.data.look = 1; };
+  // built without the look, the page carries none of it: the source's look is still checked against canon, the page's style is the source less the look
+  const offLook = f => { withLook(f); delete f.build.data.look; f.build.data.style[f.hood.name] = { ...f.sources.style[f.hood.name], look: undefined }; };
+  { const f = fixture(); offLook(f); assert.deepEqual(check(f), []); }
+  rejects('look', f => { withLook(f); delete f.build.data.look; });
+  rejects('look', f => { offLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
   { const f = fixture(); withLook(f); assert.deepEqual(check(f).filter(x => x.startsWith('look ')), []); }
   rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = []; });
   rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });

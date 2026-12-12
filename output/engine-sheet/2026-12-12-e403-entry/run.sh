@@ -1,5 +1,5 @@
 #!/bin/bash
-# engine.403 entry-only bench: a = PROD stage 127, b = stage 127 + the entry-only rule (demand counts against a hood being entered, not the one lived in). Each arm: fresh live sync, C120..C123 in a row. Then restore base, final sync, clear, compare per Cycle.
+# engine.403 entry-only bench: a = PROD stage 128, b = stage 128 + the entry-only rule (demand counts against a hood being entered, not the one lived in). Each arm: fresh live sync, C120..C123 in a row. Then restore base, final sync, clear, compare per Cycle.
 set -uo pipefail
 D=/root/GodWorld/output/engine-sheet/2026-12-12-e403-entry; L=$D/logs
 echo "RUN START $(date)"

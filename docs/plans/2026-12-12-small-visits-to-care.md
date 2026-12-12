@@ -106,7 +106,7 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 
 ## Acceptance
 
-1. Arm b (dial 0) vs a: every tab identical except Care_Justice_Census's 48 `visit` rows (modelled 0; the ambulance's small calls tracked), the World_Config row; the ambulance's minor calls write exactly what base writes (their chaos rows) and appear only as tracked counts on the visit rows; hospital and judicial census rows identical — proven by the bench tab diff.
+1. Arm b (dial 0) vs a — read arm a's `careJusticeNamed … ambulance` line first. **No named small call that Cycle:** every tab identical except Care_Justice_Census's 48 `visit` rows (all 0) and the World_Config row; hospital and judicial census rows identical. **A named small call:** Phases 1-4 tabs identical except that person's page line and log / Chaos_Cars tag (`Care-Visit` for `Health`); the visit rows count them as tracked; Phase 5+ read for size (P1) — proven by the bench tab diff.
 2. Arm c vs a: Phase 1–5 tabs identical (Crime_Metrics, Neighborhood_Demographics, Chaos_Cars, Hospital_Ledger, Judicial_Ledger, Simulation_Ledger Status / HealthCause / StatusStartCycle, hospital and judicial census rows); citywide visits = Σ hood floor(people × dial + carry); every named visit is in the census tracked count and on LifeHistory_Log; no visited citizen's Status, HealthCause or DialState chaos exposure changed; Phase 6+ read for size, not equality (Design 10).
 3. Talk-back line and BedsOccupied equal to a on c and d; d reads c's visit carry (`seedCarried visit carry … from C120`).
 4. Slices built offline on c's dump: the health slice prints the visit city line and each named visit with kind and place; no visit reads "admitted", "stay" or "hospital stay"; no "tracked" / "modelled" / "other resident" words; Lives slice thread line says sent home the same week.
@@ -129,7 +129,8 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 |---|---|---|---|
 | Hospital ground truth (72 facts) | Opus agent | `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` | read-only; every fact used re-opened at the line (G1–G24); line drift noted (careJusticeAccounting.js +4, buildCyclePacket.js :818 → :819) |
 | Advisor | in-session | 2026-12-12 | design held; folded: G6 / G16 re-anchored on main after engine.286 landed, the three-marks rule and the household ailment tag read at the line, P2 settled (G25), write path and fold order (G25), Q3's wake side effect (G26), block-size readers (G27) |
-| Plan review | codex-rb | Task 1 | not yet run |
+| Advisor, on the built branch | in-session | 2026-12-12 | folded: P1 / Acceptance 1 rewritten (the dial-0 arm is exact only without a named small ambulance call); the ambulance row's Chaos_Cars metric is its tag at magnitude 0 — the desk line prints no metric (chaosCarsEngine.js:850-851, beatSliceKit.js:129-132); the log row fills PlaceId and uses the `citizens` domain; `lib/wakePerception.test.js` 286 / 1 on the branch and on main (the same one case, the wake prompt's opening — not this job) |
+| Plan review | codex-rb | Task 1 | not yet run — no codex window open, agy-rb on its usage screen; the branch diff goes to the first reviewer free, before the bench |
 
 ### Agreed
 
@@ -148,7 +149,7 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 
 | # | Claim | Held by | Proof that settles it | Sources |
 |---|---|---|---|---|
-| P1 | Dial 0 leaves the rng stream and every non-visit tab as base | rb | Acceptance 1 | Design 5 |
+| P1 | Dial 0 leaves the rng stream and every non-visit tab as base **in a Cycle with no named small ambulance call**. Tasks 6-7 are not behind the dial: a named `minor_injury` writes `[Care-Visit]` where base writes `[Health]`, and Phase5-Generational (godWorldEngine2.js:753) reads that page after Phase4-ChaosCars (:714) — that person's death odds (×1.5 gone) and health-roll skip can differ, and one changed roll shifts every later draw | rb | Acceptance 1 as rewritten: arm b's `careJusticeNamed … ambulance` line read first; with no named minor call the tab diff is exact; with one, Phases 1-4 exact, the person's page line and log tag the expected difference, the rest read for size | Design 5; A7 |
 | P2 | The seeded dial is there when `loadConfig_` reads it | rb | settled at the line (G25): live and bench enter by `runWorldCycle`; the dry-run entry does not seed — Task 4's missing-key throw must not fire there (a dry run reads the key the live entry seeded; a sheet never fired live has none) → the dry-run case is in Task 4's suite | G14, G25 |
 | P3 | `exposureDial` live = 1 | rb | live World_Config read at Task 10 | G23 |
 | P4 | The ECL rows for `chaos.ambulance.minor_injury` are on live (rows 1318–1496 per the chaos plan) | rb | live ECL read at Task 2 | ground fact 36 (**INFERRED** live) |
@@ -184,3 +185,4 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 - 2026-12-12 (research-build) — Tasks 6-7 built (`6904a8025`): `minor_injury` carries `Care-Visit`, tells the visit pass with no draw; dial −2, trait as Health's; world-view card rule follows the tag. Line brief for grok written; grok not open. Wake pin on a pre-deploy `[Health]` call line lapses one week (known).
 - 2026-12-12 (research-build) — Tasks 5 and 8 built (`8d30f8309`, `8377867f3`): the pass (last in Phase 5, no draw at dial 0, no words = no named visit) and the census visit System (block 11 rows a scope, never thrown). Suites: pass 28 / 0, census 122 / 0, demand 42 / 0, talk-back 79 / 0. Readers (Task 9) next.
 - 2026-12-12 (research-build) — Task 9 built: health slice city line + named walk-ins (sources), Lives thread line with the place, Discord hood count. Engine and readers are all on e404-visits. Left: words (Task 2, grok not open), external review (Task 1, no reviewer idle), bench (Task 10, sandbox booked by engine-sheet).
+- 2026-12-12 (research-build) — Advisor pass on the built branch folded: Acceptance 1 and P1 rewritten (dial-0 exact only with no named small ambulance call); log row fills PlaceId (`c542ac945`). Suites green; the one wake-suite failure is on main too. Bench also logs the census write time (block 216 → 264 rows; engine.254 watches it).

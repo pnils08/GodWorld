@@ -983,6 +983,16 @@ This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive P
 
 ## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
 
+3 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 engine.* + 1 pipeline.* + 1 research.*.
+
+- **engine.48** [research-build] — Tension seed as writer texture: closed by the builder 12-11; the path died with the v2 packets; the citizen still carries it **State at archive:** wontfix. Pointer: [[../plans/2026-07-06-citizen-loop-deepening]]
+- **pipeline.84** [research-build] — Jax earlier-coverage section: closed by the builder 12-11; overtaken by his record tool (pipeline.111 Task 23) **State at archive:** wontfix. Pointer: [[../plans/2026-10-19-bay-tribune-master-index]]
+- **research.29** [research-build] — UNDOCKED crossover to sports/civic desks: closed by the builder 12-11; UNDOCKED goes to lifestyle (pipeline.131 Cut 6) **State at archive:** wontfix. Pointer: [[../plans/2026-10-16-undocked-crossover-the-city-knows-its-pilots]]
+
+This pass: 3 rows — engine.48 + pipeline.84 + research.29. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
+
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
 
 - **pipeline.85** [research-build] — Flag-was-a-fact read: answered by pipeline.114 Task 7 (12-10: the model wrong on 5 of 9; quotes no longer gated). Closed 12-11 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-10-11-media-extension]] §Status log pipeline.85

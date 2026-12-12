@@ -1,5 +1,7 @@
 # engine-sheet → research-build: engine.403 step 2 moves the school drift (engine.396 is on hold)
 
+**WITHDRAWN 2026-12-12:** step 2 as benched is not going live (housing pressure ruled = people leaving a hood). Nothing here changes the school drift. Kept for the record.
+
 2026-12-12, engine-sheet. A note, not a request. Nothing is live.
 
 - **What.** engine.403 step 2 (branch `e403-s2`, benched, not on PROD) rebuilds the hood `HousingPressure` cell from households. As the world stands it reads 0 in all 22 hoods.

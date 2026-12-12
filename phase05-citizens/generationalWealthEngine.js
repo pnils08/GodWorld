@@ -1101,8 +1101,10 @@ function applyUntrackedJobReference_(ctx, hold) {
 // − Employee_Count × Avg_Salary. Off-heritage owner (no LineageId, ENGINE clock,
 // Tier 3–4 — the engine.135 re-pay rule): Income := profit × OWNER_DRAW_SHARE
 // ÷ owners, the books deciding the draw, cut or raise. Heritage owner: Income
-// untouched, NetWorth += max(0, profit) × HERITAGE_GAIN_SHARE ÷ owners ÷ 52 per
-// cycle. Losses are the lifecycle cut's business (Growth_Rate), not this one's.
+// untouched, NetWorth += profit × HERITAGE_GAIN_SHARE ÷ owners ÷ 52 per cycle,
+// a loss included (engine.295 Task 3: signed, summed per owner, NetWorth floored
+// at 0 with one debt level for the overflow). A club's profit is read from its
+// people and running costs (engine.295, clubPayroll_ / clubRunningCosts_).
 // Owners resolve by NAME against the ledger; a POP id in the cell is verified
 // against the name beside it. Blank revenue = no signal, no draw.
 // ════════════════════════════════════════════════════════════════════════════

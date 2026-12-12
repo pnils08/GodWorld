@@ -14,7 +14,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.43 | School board: T1+T3 LIVE; the schools review it waited on is done (engine.396). Seating and the BOARD-OUSD rename held under the 12-11 schools hold | needs-info | research-build | [[../plans/2026-10-04-school-board]] §Builder's words (2026-10-07) |
 | engine.311 | Business entry by opportunity (builder 2026-10-22): line tier decides which business types open; every business class gets entry gates (none today); line contents in combination raise an opportunity to buy/open; the citizen's wake decides, not a roll. Covers 309's door | needs-info | research-build | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8, builder 2026-10-22 under engine.308 |
 | pipeline.132 | Crime readers: the explanation approach withdrawn (builder 12-10, a cron is a life); waits on pipeline.133's design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
-| pipeline.133 | How Civis's numbers reach readers: reader cut LIVE 12-11 (city numbers, ledger people by name). Left: the city counts sit on mixed bases | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | needs-info | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | research.27 | UNDOCKED stations: Bayline 6 / Oakland 12 seats still open; the wait they named (pipeline.73) closed 12-11. Next: his call on who staffs them | needs-info | research-build | [[../plans/2026-08-07-spacemolt-game-show]] §3.2 + §Post-ship (e)  |
 
@@ -94,6 +93,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: Tasks 1-4, 6 built, reviewed, benched 12-12 (no-aim = PROD). Next: the debt-household case shown, PROD, then Task 7 | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing pressure: step 1 LIVE @260 (read C120 Sun 12-13). Step 2 as benched not taken (12-12): pressure = people leaving a hood. Next: rebuild to count leavers | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| pipeline.133 | One city (ruled 12-12): the hood table counts every resident, tied to the city weekly. Plan written. Next: two calls, review, build, bench | in-progress | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
 
 ## 4. Queue — ruled, not started (ready)
 

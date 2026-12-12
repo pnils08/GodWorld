@@ -92,7 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); 2 approved, lands Sat 2026-12-12 evening; stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: Tasks 1-4, 6 built, reviewed, benched 12-12 (no-aim = PROD). Next: the debt-household case shown, PROD, then Task 7 | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.403 | Housing pressure = people leaving a hood: step 1 LIVE @260 (read C120 Sun 12-13). Leaver count drafted and pictured 12-12; waits on his yes, then build | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| engine.403 | Housing demand: the hood number stays as built (12-12); step 1 LIVE @260 (read C120). Next: readers' words one at a time; move lines say up or down | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | pipeline.133 | One city (ruled 12-12): the hood table counts every resident, tied to the city weekly. Built, benched 12-12 (PASS). Next: hoods shown, PROD, 4-week read | in-progress | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
 
 ## 4. Queue — ruled, not started (ready)

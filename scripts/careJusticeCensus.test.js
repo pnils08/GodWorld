@@ -112,7 +112,7 @@ const text = rows => JSON.stringify(rows);
   assert('1 custody seeds the same way and carries no beds', arr.OtherResidentOccupancy === 6 && arr.Corrections === 3 && arr.BedsOccupied === '');
   const city = cell(w, 110, 'hospital', 'city', '', 'all');
   assert('1 the city row is the covered sum, on the new basis',
-    city.CoveredPopulation === 2300 && city.PopulationBasis === 'covered-sum' && city.ClosingOccupancy === 1 + 4 + 0 + 2 && city.MethodVersion === 'cj-2', text(city));
+    city.CoveredPopulation === 2300 && city.PopulationBasis === 'covered-sum' && city.ClosingOccupancy === 1 + 4 + 0 + 2 && city.MethodVersion === 'cj-3', text(city));
   assert('1 rows written are the validator\'s own balance', box.validateCareJusticeCensus_(block(w, 110)).length === 0);
 }
 

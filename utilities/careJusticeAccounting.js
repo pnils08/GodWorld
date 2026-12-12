@@ -10,7 +10,10 @@
  * from them by Cycle stamp.
  */
 
-var CARE_JUSTICE_METHOD_VERSION = 'cj-2';
+// cj-3 (pipeline.133, 2026-12-12): the hood table counts every resident, so CoveredPopulation,
+// admissions and in-care stock are city-size from the first cj-3 Cycle; the talk-back's middle
+// ends where the version changes (careJusticeHospitalStrain_).
+var CARE_JUSTICE_METHOD_VERSION = 'cj-3';
 
 var CARE_JUSTICE_CENSUS_HEADERS = [
   'Cycle', 'System', 'GeographicScope', 'Neighborhood', 'IntakeType',
@@ -920,11 +923,20 @@ function careJusticeWhole_(v) {
  * incomplete, malformed, warming, ok — only ok strains. `logError` marks the
  * states that write an Engine_Errors row.
  * @param {{cycleNow, anchorCycle, rows, window, band, gain}} input — `rows` are
- *   objects keyed Cycle, System, GeographicScope, IntakeType, Completeness,
- *   BedsOccupied for Cycles anchorCycle-window … anchorCycle; `anchorCycle` is
- *   column A of the anchor row, or null when the tab holds no census row
+ *   objects keyed Cycle, System, GeographicScope, IntakeType, MethodVersion,
+ *   Completeness, BedsOccupied for Cycles anchorCycle-window … anchorCycle;
+ *   `anchorCycle` is column A of the anchor row, or null when the tab holds no
+ *   census row. A row without a MethodVersion field is read with no version test.
  * @return {{state, cycleRead, beds, middle, ratio, applied, cyclesInMiddle, logError, reason}}
  */
+// A census row's MethodVersion as a trimmed string; null when the row object has
+// no MethodVersion field at all (a caller that does not read the column).
+function careJusticeMethodVersion_(row) {
+  if (!row || !Object.prototype.hasOwnProperty.call(row, 'MethodVersion')) return null;
+  var v = row.MethodVersion;
+  return String(v === null || v === undefined ? '' : v).replace(/^\s+|\s+$/g, '');
+}
+
 function careJusticeHospitalStrain_(input) {
   var out = { state: '', cycleRead: null, beds: null, middle: null, ratio: null, applied: 0,
               cyclesInMiddle: 0, logError: false, reason: '' };
@@ -978,17 +990,24 @@ function careJusticeHospitalStrain_(input) {
   out.beds = head.beds;
 
   // The middle: contiguous complete Cycles before K, newest first; any
-  // non-complete Cycle, or no rows at all, ends the run.
-  var sum = 0, n = 0;
+  // non-complete Cycle, a Cycle counted on another census method than K's
+  // (pipeline.133: cj-2 beds are the old hood table's, cj-3 the city's), or no
+  // rows at all, ends the run.
+  var headVersion = careJusticeMethodVersion_(head.row);
+  var sum = 0, n = 0, endedAtVersion = '';
   for (var back = 1; back <= input.window; back++) {
     var cell = cityRow(K - back);
     if (!cell) break;
     if (cell.bad) return done('malformed', cell.bad, true);
+    if (headVersion !== null && careJusticeMethodVersion_(cell.row) !== headVersion) {
+      endedAtVersion = ' (Cycle ' + (K - back) + ' is method "' + careJusticeMethodVersion_(cell.row) + '", Cycle ' + K + ' is "' + headVersion + '")';
+      break;
+    }
     if (cell.completeness !== 'complete') break;
     sum += cell.beds; n++;
   }
   out.cyclesInMiddle = n;
-  if (n < HOSPITAL_STRAIN_MIN_CYCLES) return done('warming', n + ' complete Cycle(s) before ' + K);
+  if (n < HOSPITAL_STRAIN_MIN_CYCLES) return done('warming', n + ' complete Cycle(s) before ' + K + endedAtVersion);
   var middle = sum / n;
   out.middle = Math.round(middle * 100) / 100;
   if (middle < HOSPITAL_STRAIN_MIN_MIDDLE) return done('warming', 'middle ' + out.middle + ' beds under ' + HOSPITAL_STRAIN_MIN_MIDDLE);

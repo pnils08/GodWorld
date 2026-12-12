@@ -25,6 +25,8 @@ const v2 = require('./livedExperiencePacketV2');
 const K = require('./beatSliceKit');
 
 const CYCLE = 103;
+// p133: what a reader of the census is handed never explains the method (the census's tracked / other-resident split).
+const METHOD_WORDS = /\btracked\b|\bfollowed\b|other residents?\b|\bsample\b/i;
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-beat-slices-'));
 
 function writeJsonl(file, rows) {
@@ -305,11 +307,13 @@ try {
   ok('world-summary Health resident joins the slice', h.citizens.some(c => c.popid === 'POP-90004' && c.role === 'Bus Operator') &&
     h.facts.some(f => /Test Seasonal Resident dealt with a seasonal health concern/.test(f.text) && /world_summary_c103\.md/.test(f.src)));
   ok('no hooks (pipeline.111)', h.prewrite.hooks.length === 0);
-  ok('care trail: city line off the city scope only', h.facts.some(f => f.text === 'Citywide hospital this cycle: 6 admissions (3 tracked, 3 other residents); 0 in care at the open, 8 at the close, 6 beds occupied' && /Care_Justice_Census.*city$/.test(f.src)));
-  ok('care trail: hood line = sick → admissions → in care → beds, typed row never added to the all row', h.facts.some(f => f.text === 'Chinatown: 0 in care at the open; 125 sick residents → 4 admissions (1 tracked) → 0 left care → 6 in care at the close (0 tracked, 6 other residents) → 5 beds occupied; tracked: none tracked'));
+  // p133: the city's numbers only — no tracked / other-resident split; the people in care by name under "in care:".
+  ok('care trail: city line off the city scope only', h.facts.some(f => f.text === 'Citywide hospital this cycle: 6 admissions; 0 in care at the open, 8 at the close, 6 beds occupied' && /Care_Justice_Census.*city$/.test(f.src)));
+  ok('care trail: hood line = sick → admissions → in care → beds, typed row never added to the all row; no name, nothing more', h.facts.some(f => f.text === 'Chinatown: 0 in care at the open; 125 sick residents → 4 admissions → 0 left care → 6 in care at the close → 5 beds occupied'));
   // Temescal has no Neighborhood_Demographics row in this fixture → no demand clause; the trail still reads.
-  ok('care trail: tracked patient named off the hospital record', h.facts.some(f => f.text === 'Temescal: 0 in care at the open; 1 admission (1 tracked) → 0 left care → 1 in care at the close (1 tracked, 0 other residents) → 1 beds occupied; tracked: Test Clinic Patient'));
-  ok('care trail: the athlete in care is named on the block line', h.facts.some(f => f.text === 'Downtown: 0 in care at the open; 1 admission (1 tracked) → 0 left care → 1 in care at the close (1 tracked, 0 other residents) → 0 beds occupied; tracked: Test Pro Athlete'));
+  ok('care trail: the patient named off the hospital record', h.facts.some(f => f.text === 'Temescal: 0 in care at the open; 1 admission → 0 left care → 1 in care at the close → 1 beds occupied; in care: Test Clinic Patient'));
+  ok('care trail: the athlete in care is named on the block line', h.facts.some(f => f.text === 'Downtown: 0 in care at the open; 1 admission → 0 left care → 1 in care at the close → 0 beds occupied; in care: Test Pro Athlete'));
+  ok('p133: no method word in the health record (facts or the page)', !h.facts.some(f => METHOD_WORDS.test(f.text)) && !METHOD_WORDS.test(K.wire(health.SEAT).formatMarkdown(h)));
   ok('no hook line (pipeline.111)', h.story.hookLine === '');
 
   console.log('schools:');
@@ -367,9 +371,11 @@ try {
   ok('court: old case never rides; the athlete\'s case is named like anyone\'s, no sports-desk aside', !JSON.stringify(r).includes('Test Old Case') && r.facts.some(f => f.text === 'COURT: Test Pro Athlete (Downtown) — misdemeanor charge, arrested this cycle, in custody (pending)') && !r.facts.some(f => /sports desks/.test(f.text)) && !('sportsCases' in r.court));
   ok('court: defendants are people on the record', r.citizens.some(c => c.popid === 'POP-90040' && c.role === 'Line Cook' && /court record/.test(c.why)) && r.citizens.some(c => c.popid === 'POP-90041' && /in custody/.test(c.why)));
   ok('court: COURT_FINE hook deduped against the case it names', !r.facts.some(f => /^COURT: Test Defendant — fined/.test(f.text)));
-  ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests (2 tracked, 2 other residents); 0 in custody at the open, 5 at the close; 1 left custody'));
-  ok('custody trail: incidents → arrests → in custody with the tracked name', r.facts.some(f => f.text === 'Fruitvale: 0 in custody at the open; 9 incidents → 2 arrests (1 tracked) → 0 left custody → 3 in custody at the close (1 tracked, 2 other residents); tracked: Test Held Resident'));
-  ok('custody trail: explicit none tracked', r.facts.some(f => f.text === 'Rockridge: 0 in custody at the open; 3 incidents → 1 arrest → 0 left custody → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked'));
+  // p133: the city's numbers only — no tracked / other-resident split; the people held by name under "in custody:".
+  ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests; 0 in custody at the open, 5 at the close; 1 left custody'));
+  ok('custody trail: incidents → arrests → in custody with the person held, by name', r.facts.some(f => f.text === 'Fruitvale: 0 in custody at the open; 9 incidents → 2 arrests → 0 left custody → 3 in custody at the close; in custody: Test Held Resident'));
+  ok('custody trail: no one named, nothing more', r.facts.some(f => f.text === 'Rockridge: 0 in custody at the open; 3 incidents → 1 arrest → 0 left custody → 1 in custody at the close'));
+  ok('p133: no method word in the safety record (facts or the page)', !r.facts.some(f => METHOD_WORDS.test(f.text)) && !METHOD_WORDS.test(K.wire(safety.SEAT).formatMarkdown(r)));
   ok('custody trail: incomplete scope withholds its numbers', r.facts.some(f => f.text === 'Chinatown: census incomplete this cycle — numbers withheld'));
   ok('custody trail: never the unallocated or prior-cycle rows', !JSON.stringify(r.facts).includes('99'));
   ok('no hooks (pipeline.111)', r.prewrite.hooks.length === 0);
@@ -675,6 +681,82 @@ try {
   ok('celeste: no hook, no code-written angle (pipeline.111)', ct.prewrite.hooks.length === 0 && ct.hood === null);
   ok('celeste: CELEBRITY/FAME_WATCH are not hers', !ct.prewrite.hooks.some(h => /gala|gaining attention/.test(h.text)));
 
+  console.log('pipeline.133 — last week across a census method change:');
+  {
+    const bd = path.join(output, 'beats');
+    const pd = path.join(bd, 'prev');
+    const censusFile = path.join(bd, 'Care_Justice_Census.jsonl');
+    const censusBefore = fs.readFileSync(censusFile, 'utf8');
+    const census = censusBefore.split('\n').filter(Boolean).map(l => JSON.parse(l));
+    const demoNow = fs.readFileSync(path.join(bd, 'Neighborhood_Demographics.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+    // Last week's table: every count one-tenth-ish of this week's (a restatement), Sick rows giving a sick-share rise.
+    const prevDemo = demoNow.map(r => Object.assign({}, r, { Students: String(Math.round(Number(r.Students) / 9)), Adults: String(Math.round(Number(r.Adults) / 9)),
+      Seniors: String(Math.round(Number(r.Seniors) / 9)), Unemployed: String(Math.round(Number(r.Unemployed) / 9)), Sick: r.Sick === '' ? '' : String(Math.round(Number(r.Sick) / 12)),
+      SchoolQualityIndex: String(Number(r.SchoolQualityIndex) - 1) }));
+    const cityRow = census.find(r => r.System === 'hospital' && r.GeographicScope === 'city' && r.IntakeType === 'all' && Number(r.Cycle) === CYCLE);
+    // methods: [prev Cycle's, this Cycle's]; null prev → no city row for the prev Cycle (the shared fixture's shape)
+    function stage(prevMethod, nowMethod) {
+      const rows = census.map(r => Number(r.Cycle) === CYCLE ? Object.assign({}, r, { MethodVersion: nowMethod }) : r);
+      if (prevMethod) rows.push(Object.assign({}, cityRow, { Cycle: String(CYCLE - 1), MethodVersion: prevMethod }));
+      writeJsonl(censusFile, rows);
+      fs.mkdirSync(pd, { recursive: true });
+      writeJsonl(path.join(pd, 'Neighborhood_Demographics.jsonl'), prevDemo);
+      fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: prevDemo.length } }));
+    }
+    function buildAll() {
+      return {
+        health: health.buildHealthSlice(CYCLE, { root }), neighborhood: neighborhood.buildNeighborhoodSlice(CYCLE, { root }),
+        trends: trends.buildTrendsSlice(CYCLE, { root }), schools: schools.buildSchoolsSlice(CYCLE, { root })
+      };
+    }
+    const texts = b => [].concat(...Object.values(b).map(x => (x.facts || []).map(f => f.text)));
+    const WOW = /vs C102|at C102|since C102|moved vs|Movement vs|Enrollment moved|up from/;
+    try {
+      stage('cj-2', 'cj-3');
+      ok('basis helper: cj-2 prev vs cj-3 now is a change', require('../lib/censusBasis').demographicsBasisChange(bd).changed === true);
+      ok('prevTabRows: across the change the prior rows keep every column but the five head-counts', (() => {
+        const x = K.prevTabRows(root, 'Neighborhood_Demographics');
+        return x.state === 'PRIOR_CYCLE_ON_DISK' && x.vs === CYCLE - 1 && x.rows.length === prevDemo.length &&
+          x.rows.every(r => ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].every(c => !(c in r)) && r.Neighborhood && 'SchoolQualityIndex' in r);
+      })());
+      ok('prevTabRows: another tab is read as before', K.prevTabRows(root, 'Crime_Metrics').state !== 'BASIS_CHANGED');
+      const across = buildAll();
+      // the school table's own columns are not head-counts: its "(was 7.1 at C102)" still rides; no count may
+      const COUNT_WOW = /vs C102|since C102|moved vs|Movement vs|Enrollment moved|up from|students \(was/;
+      ok('across the change: no week-over-week head-count on the health, neighborhood, trends or schools slice', !texts(across).some(t => COUNT_WOW.test(t)),
+        texts(across).filter(t => COUNT_WOW.test(t)).join(' | ').slice(0, 600));
+      ok('across the change: no code word for the change reaches a desk', !JSON.stringify(across).includes('BASIS_CHANGED'));
+      ok('across the change: every hood prints its own line on the neighborhood slice, none as moved', ['Rockridge', 'Chinatown', 'Fruitvale', 'Downtown'].every(h =>
+        across.neighborhood.facts.some(f => f.text.startsWith(h + ' this cycle: ') && !/moved vs/.test(f.text))),
+        across.neighborhood.facts.map(f => f.text).join(' | ').slice(0, 400));
+      ok('across the change: the school table still reads against last week', across.schools.facts.some(f => /\(was [\d.]+ at C102\)/.test(f.text)), across.schools.facts.map(f => f.text).join(' | ').slice(0, 300));
+      const cityHosp = b => (b.health.facts.find(f => /^Citywide hospital this cycle: /.test(f.text)) || {}).text || '';
+      ok('across the change: the citywide hospital line carries admissions and the close — no opening, no exits', /^Citywide hospital this cycle: \d/.test(cityHosp(across)) &&
+        !/at the open|left care/.test(cityHosp(across)) && /at the close/.test(cityHosp(across)) &&
+        !across.health.facts.some(f => /in care at the open/.test(f.text)), cityHosp(across));
+      ok('across the change: the sick table still rides, with no "vs" figure', across.health.facts.some(f => /^Sick residents by neighborhood: Chinatown 125, Fruitvale 110, Rockridge 60/.test(f.text) && !/vs C/.test(f.text)));
+
+      stage('cj-3', 'cj-3');
+      const same = buildAll();
+      ok('same method both weeks: the citywide hospital line opens with who was already there', /at the open/.test(cityHosp(same)), cityHosp(same));
+      ok('same method both weeks: the comparisons print', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK' &&
+        same.neighborhood.facts.some(f => /^Downtown this cycle: .* — moved vs C102: /.test(f.text)) && same.schools.facts.some(f => /vs C102/.test(f.text)) &&
+        same.trends.facts.some(f => /^Movement vs C102/.test(f.text)));
+      // Same-version weeks print what the code without the census test prints: compare against the prev
+      // Cycle with no census row at all (the helper cannot read a method → no change claimed).
+      stage(null, 'cj-3');
+      const unread = buildAll();
+      ok('same method both weeks = no method on record: identical facts on all four slices', JSON.stringify(texts(same)) === JSON.stringify(texts(unread)));
+      stage('cj-2', 'cj-2');
+      ok('cj-2 both weeks: identical facts too', JSON.stringify(texts(buildAll())) === JSON.stringify(texts(unread)));
+      stage('cj-2', '');
+      ok('a blank method this Cycle is unread, never a change', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK');
+    } finally {
+      fs.writeFileSync(censusFile, censusBefore);
+      fs.rmSync(pd, { recursive: true, force: true });
+    }
+  }
+
   console.log('typed packet (LEP/2) per seat:');
   for (const [label, slice, popid] of [['trevor', t, 'POP-00155'], ['lila', h, 'POP-00154'], ['angela', s, 'POP-00156'], ['noah', e, 'POP-00157'], ['graye', f, 'POP-00012'], ['rachel', r, 'POP-00057'], ['kai', k, 'POP-00158'], ['sharon', sh, 'POP-00159'], ['maria', m, 'POP-00013'], ['selena', sg, 'POP-00591'], ['talia', tf, 'POP-00592'], ['celeste', ct, 'POP-00164']]) {
     const pk = v2.buildAnglePacket({ cycle: CYCLE, desk: slice.seat.desk, reporter: { popid, name: slice.seat.name }, story: slice.story, approach: slice.approach, slice, lane: [] });
@@ -774,8 +856,8 @@ try {
   // builder 2026-12-08 (grok fold #2): on a growing block the pressure is said to be growth's strain; not on decay
   const mapRow = (hood, p, traj) => ({ Neighborhood: hood, Cycle: String(CYCLE), HousingPressure: String(p), NeighborhoodTrajectory: traj });
   const nm = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [mapRow('Pin Up', 9, 'growth'), mapRow('Pin Down', 4, 'decay')] }, profiles: prof7 });
-  ok('liaison: a growing block says growth raises the pressure number', nm.facts.some(f => f.text === 'Pin Up — housing pressure 9 (a growing block — growth raises this number); heading: growth'));
-  ok('liaison: a decaying block does not', nm.facts.some(f => f.text === 'Pin Down — housing pressure 4; heading: decay'));
+  ok('liaison: a growing block says growth raises the pressure number', nm.facts.some(f => f.text === 'Pin Up — housing demand 9 (a growing block — growth raises this number); heading: growth'));
+  ok('liaison: a decaying block does not', nm.facts.some(f => f.text === 'Pin Down — housing demand 4; heading: decay'));
   fsx2.rmSync(r6, { recursive: true, force: true });
 }
 

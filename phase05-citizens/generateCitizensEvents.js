@@ -2510,17 +2510,10 @@ function generateCitizensEvents_(ctx) {
       pool.push(makeEntry(reactions[rxi].text, reactions[rxi].tags, reactions[rxi].weight, false));
     }
 
-    // Housing pressure (/10) — prosperity strain: hot blocks price people tight
-    // 2026-09-19: the bar is dialHoodPressureBar (the same World_Config knob the
-    // hood dial line tints on). The literal 6 sat above every live value (C107 max
-    // 5.5) — the rent line never reached a citizen (SIM_DOCTRINE §15).
-    var hp = Number(st.housingPressure) || 0;
-    if (hp > 0 && hp >= pressureBar_(ctx, 'dialHoodPressureBar')) {
-      pool.push(makeEntry("compared rent notes with a neighbor over the fence in " + neighborhood,
-        ["source:nbhdState", "state:housing"], pw(1.1, hp / 10), false));
-      pool.push(makeEntry("ran the numbers on staying put another year",
-        ["source:nbhdState", "state:housing"], pw(1.0, hp / 10), false));
-    }
+    // engine.403 (ruled 2026-12-12): the hood's housing number is how wanted the hood is, and it does not count
+    // against the people who live there. The two rent lines that fired here at dialHoodPressureBar ("compared rent
+    // notes…", "ran the numbers on staying put…", composure down) are out. A citizen's own rent against their own
+    // income is scored in migrationTrackingEngine.
 
     // Live crime carry (engine.45 T3b, prev-cycle Crime_Metrics spikes for
     // THIS hood) — sharper than the stale crimeIndex snapshot below; a spike

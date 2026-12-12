@@ -981,6 +981,46 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S851 Archive Pass (2026-12-12, engine-sheet) — post-S850 closures sweep
+
+4 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 research.* + 3 engine.*.
+
+- **research.32** [research-build] — Discord lookups: read 12-12, the 12-10 talk answered 5 of 5 on both channels, a search + records line each, 0 errors. Acceptance 4 met **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-05-discord-voices-lookups]]
+- **engine.323** [engine-sheet] — C113 oddities: arrival-title pay live 12-06; suites green 12-08; the comment fix live in PROD stage 102. Done **State at archive:** done-pending-archive. Pointer: `output/engine-sheet/2026-12-06-e323-triage/findings.md`
+- **engine.238** [engine-sheet] — Organic: the chief's first live patrol move landed at the C116 close (MV-115, balanced; World_Config patrolStrategyCycle 116). Done **State at archive:** done-pending-archive. Pointer: [[../plans/2026-09-26-future-build-ideas]] §Builder rulings
+- **engine.260** [engine-sheet] — Organic: first live civic hires landed C112-C113 (POP-00184, POP-00183 at BIZ-00094; INIT-001 open slots 2 to 0). Done **State at archive:** done-pending-archive. Pointer: [[../plans/2026-09-24-initiatives-in-the-world]] Job 4
+
+This pass: 4 rows — research.32 + engine.323 + engine.238 + engine.260. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
+
+3 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 engine.* + 1 pipeline.* + 1 research.*.
+
+- **engine.48** [research-build] — Tension seed as writer texture: closed by the builder 12-11; the path died with the v2 packets; the citizen still carries it **State at archive:** wontfix. Pointer: [[../plans/2026-07-06-citizen-loop-deepening]]
+- **pipeline.84** [research-build] — Jax earlier-coverage section: closed by the builder 12-11; overtaken by his record tool (pipeline.111 Task 23) **State at archive:** wontfix. Pointer: [[../plans/2026-10-19-bay-tribune-master-index]]
+- **research.29** [research-build] — UNDOCKED crossover to sports/civic desks: closed by the builder 12-11; UNDOCKED goes to lifestyle (pipeline.131 Cut 6) **State at archive:** wontfix. Pointer: [[../plans/2026-10-16-undocked-crossover-the-city-knows-its-pilots]]
+
+This pass: 3 rows — engine.48 + pipeline.84 + research.29. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.85** [research-build] — Flag-was-a-fact read: answered by pipeline.114 Task 7 (12-10: the model wrong on 5 of 9; quotes no longer gated). Closed 12-11 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-10-11-media-extension]] §Status log pipeline.85
+
+This pass: 1 rows — pipeline.85. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
+
+4 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 3 pipeline.* + 1 engine.*.
+
+- **pipeline.71** [research-build] — Hood vs its own canon: closed by the builder 12-11. Hoods read true on their own (Temescal: behind, winning its health fight); nothing to build **State at archive:** wontfix. Pointer: [[../plans/2026-10-20-hood-character-standing]]
+- **pipeline.88** [research-build] — Daily-seat stems keyed by day: not built (12-11). The spent-plan guard refused 6 stale plans 11-16 to 12-06; day keys would file nothing either **State at archive:** wontfix. Pointer: [[../plans/2026-10-11-media-extension]] §Status log pipeline.87
+- **pipeline.73** [research-build] — Tamsin + Ines: both minted and writing unattended (Task 3); citizens' lives in the slices is pipeline.131 (Task 2). Closed 12-11 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-10-11-media-extension]]
+- **engine.328** [research-build] — Ledger OriginGame column: job killed (builder 12-11). The column stays; the row's reading of it was wrong. Nothing built **State at archive:** wontfix. Pointer: `docs/SIMULATION_LEDGER.md`
+
+This pass: 4 rows — pipeline.71 + pipeline.88 + pipeline.73 + engine.328. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S842 Archive Pass (2026-12-11, engine-sheet) — post-S841 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 civic.*.

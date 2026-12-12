@@ -129,8 +129,10 @@ var REFLECTION_ACCRETION_FRAC = 0.5;
 // E event | F snippet | G applied | H affect | I bondTarget | J tension | K resolves.
 // A-H: citizen-wake.js writer, S262. I-K: engine.101 bond write-back (additive —
 // rows predating it read as ''). Writers: citizen-wake.js, citizen-exchange.js.
+// L: engine.286 N31 the stated aim (one closed word; maneuverEngine.js reads it). The live
+// header stops at H; I-L are written headerless and a row may be shorter than L.
 var RI_COL_POPID = 2, RI_COL_EVENT = 5, RI_COL_SNIPPET = 6, RI_COL_APPLIED = 7, RI_COL_AFFECT = 8;
-var RI_COL_BOND_TARGET = 9, RI_COL_TENSION = 10, RI_COL_RESOLVES = 11;
+var RI_COL_BOND_TARGET = 9, RI_COL_TENSION = 10, RI_COL_RESOLVES = 11, RI_COL_AIM = 12;
 
 // engine.101 bond write-back (research 2026-08-03 §Addendum 2 — "tension/resolves
 // are relationship signals"): a reflection naming a bonded citizen (intake col I)
@@ -442,6 +444,13 @@ function readPendingReflections_(ctx) {
       tension: vrow[RI_COL_TENSION - 1] || '',         // engine.101 (audit/future; not consumed v1)
       resolves: vrow[RI_COL_RESOLVES - 1] || ''        // engine.101 (audit/future; not consumed v1)
     });
+    // engine.286 N31: the stated aim (col L), only when the row carries a word other than NONE
+    var aimW = (vrow.length >= RI_COL_AIM && typeof maneuverAimWord_ === 'function') ? maneuverAimWord_(vrow[RI_COL_AIM - 1]) : '';
+    if (aimW && aimW !== 'NONE') {
+      var pend = out[popId][out[popId].length - 1];
+      pend.aim = aimW;
+      pend.aimPerson = pend.bondTarget;
+    }
   }
   return out;
 }
@@ -574,6 +583,7 @@ function compressLifeHistory_(ctx, options) {
   var foldedEntries = 0, settled = 0; // engine.177 — watermark fold + mood settle counts
   var futureStampedEntries = 0, futureWatermarkRows = 0; // engine.197 — clock errors, counted not folded
   var pushesQueued = 0; // engine.180 — resolves that name an action
+  var aimDrain = null; // engine.286 N31 — what the drain did with stated aims (created on the first)
 
   // engine.94 Task 3: Phase-4 grief cascades drain into the same single-writer
   // MemoryRegisters RMW as biases/unlived. Group by normalized survivor POPID;
@@ -844,6 +854,12 @@ function compressLifeHistory_(ctx, options) {
         pushesQueued++;
         break; // one push per citizen per drain
       }
+      // engine.286 N31: the stated aim of a row Phase5-Maneuver did not see (a wake landing
+      // mid-fire), or the same row again — kept as Phase 5 took it. maneuverEngine.js holds the rule.
+      if (typeof maneuverStoreAimAtDrain_ === 'function') {
+        var aimDid = maneuverStoreAimAtDrain_(ctx, header, row, c, pending);
+        if (aimDid) { aimDrain = aimDrain || {}; aimDrain[aimDid] = (aimDrain[aimDid] || 0) + 1; }
+      }
       // engine.101 bond write-back: same drain, same gate. Nudge the named bond's
       // intensity IN MEMORY — Phase 10 full-replaces Relationship_Bonds from
       // ctx.summary.relationshipBonds, so only an in-memory mutation survives.
@@ -952,6 +968,7 @@ function compressLifeHistory_(ctx, options) {
     dialMoves: dialMoves ? { rows: dialMoves.moveRows.length, moved: dialMoves.moved, crossed: dialMoves.crossed, allMiddle: dialMoves.allMiddle, anyLow: dialMoves.anyLow, unreadable: dialMoves.unreadable, queued: dialMovesQueued } : null, // engine.349
     version: COMPRESS_VERSION
   };
+  if (aimDrain) S.lifeHistoryCompression.aims = aimDrain; // engine.286 N31 — absent when no row carried an aim
 
   ctx.summary = S;
   Logger.log('compressLifeHistory_ v' + COMPRESS_VERSION + ': Updated ' + updated + ', skipped ' + skipped +
@@ -968,7 +985,10 @@ function compressLifeHistory_(ctx, options) {
     ', unlived ' + unlivedApplied +
     (dialMoves ? ', dial moves ' + (dialMovesQueued ? '' : 'NOT QUEUED ') + dialMoves.moved + ' citizens / ' + dialMoves.moveRows.length + ' rows, ' + dialMoves.crossed + ' crossed a band, ' + dialMoves.allMiddle + ' all-middle' : ', dial moves off') + // engine.349
     ', speed x' + dialTune.lineScale + ' direct ' + dialTune.directShare + // engine.349
-    ', bonds nudged ' + bondsNudged + (bondTargetsMissed ? ' (missed ' + bondTargetsMissed + ')' : ''));
+    ', bonds nudged ' + bondsNudged + (bondTargetsMissed ? ' (missed ' + bondTargetsMissed + ')' : '') +
+    (aimDrain ? ', aims ' + JSON.stringify(aimDrain) : '') + // engine.286 N31
+    // the fire's aimed rolls by call site (counted at each roll since Phase 5) — absent when no citizen aims
+    ((S.maneuver && S.maneuver.counts && S.maneuver.counts.aim) ? ', aim sites ' + JSON.stringify(S.maneuver.counts.aim.sites) : ''));
 }
 
 // ============================================================================

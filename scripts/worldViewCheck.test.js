@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { checkWorldView, loadEngine, run } = require('./worldViewCheck');
+const { checkWorldView, loadEngine, run, ROOM_WORDS } = require('./worldViewCheck');
+const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
 const ROOT = path.resolve(__dirname, '..');
 const engine = loadEngine(ROOT);
 
@@ -184,6 +185,53 @@ test('canon is checked independently of canonProblems and catches changed screen
   rejects('canon', f => { f.build.data.style[f.hood.name] = { q: 'SYNTHETIC invented' }; });
   rejects('canon', f => { f.build.canonProblems.push('SYNTHETIC missing landmark'); });
   rejects('canon', f => { f.sources.style[f.hood.name].set = ['synthetic']; f.sources.style.LANDMARKS.synthetic = 'SYNTHETIC absent landmark'; });
+});
+test('a street look hangs off canon phrases, and its lots and furniture stay off a page built without it', () => {
+  const withLook = f => { f.sources.style[f.hood.name].look = { why: ['SYNTHETIC canon phrase'], pave: 'slab' }; f.build.data.style[f.hood.name] = f.sources.style[f.hood.name]; f.build.data.look = 1; };
+  // built without the look, the page carries none of it: the source's look is still checked against canon, the page's style is the source less the look
+  const offLook = f => { withLook(f); delete f.build.data.look; f.build.data.style[f.hood.name] = { ...f.sources.style[f.hood.name], look: undefined }; };
+  { const f = fixture(); offLook(f); assert.deepEqual(check(f), []); }
+  rejects('look', f => { withLook(f); delete f.build.data.look; });
+  rejects('look', f => { offLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
+  { const f = fixture(); withLook(f); assert.deepEqual(check(f).filter(x => x.startsWith('look ')), []); }
+  rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = []; });
+  rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
+  rejects('look', f => { f.hood.lay.furn = { kerb: ['bench'], shop: [] }; });
+  rejects('look', f => { f.hood.lay.parcels[1].wall = 'flats'; });
+});
+test("a room is the kind the ledger row's own words give, and a trade's room needs its word in the row", () => {
+  const kind = (n, s, on = true, can = ROOM_TRADES) => ROOM_KIND(n, s, on, can).kind;
+  // the reads, one row each: what a name or a sector may and may not be taken to say
+  assert.equal(kind('SYNTHETIC Printing', 'Services'), 'print');
+  assert.equal(kind('SYNTHETIC Press', 'Services'), 'general'); // "Press" alone is not a print shop
+  assert.equal(kind('SYNTHETIC Press & Bowl', 'Juice Bar / Cafe'), 'food');
+  assert.equal(kind('SYNTHETIC Squeeze', 'Juice Bar'), 'general'); // not every bar pours
+  assert.equal(kind('SYNTHETIC Karaoke', 'Karaoke Bar'), 'bar');
+  assert.equal(kind('SYNTHETIC Barbers', 'Services'), 'barber');
+  assert.equal(kind('SYNTHETIC Salon', 'Hair Salon / Services'), 'salon');
+  assert.equal(kind('SYNTHETIC Growing Supply', 'Services'), 'general'); // "rowing" inside another word
+  assert.equal(kind('SYNTHETIC Rowing Club', 'Private Club'), 'rowing');
+  assert.equal(kind('SYNTHETICbook', 'Agent Communication'), 'office'); // "book" inside a name is not a bookshop
+  assert.equal(kind('SYNTHETIC Books', 'Retail'), 'shop');
+  assert.equal(kind('SYNTHETIC Pipeline', 'Workforce Development'), 'general');
+  assert.equal(kind('SYNTHETIC Fund', 'Community Development'), 'office');
+  assert.equal(kind('SYNTHETIC Driving School', 'Education'), 'general');
+  assert.equal(kind('SYNTHETIC Childcare', 'Preschool & Early Education'), 'nursery');
+  assert.equal(kind('SYNTHETIC Laundry', 'Property Management'), 'office'); // the name is read only where the sector says no more than Services
+  assert.equal(kind('SYNTHETIC Laundry', 'Services'), 'laundry');
+  assert.equal(kind('SYNTHETIC Laundry', 'Services', false), 'general'); // built without the rooms
+  assert.equal(kind('SYNTHETIC Laundry', 'Services', true, {}), 'general'); // a trade the furniture file cannot furnish
+  assert.equal(kind('SYNTHETIC Cafe', 'Restaurant & Dining', false), kind('SYNTHETIC Cafe', 'Restaurant & Dining')); // a room that was never the general one does not change
+  // every trade the furniture file can furnish has its word stated in the check, and the word is in a row read as that trade
+  Object.keys(ROOM_TRADES).forEach(k => assert.ok(ROOM_WORDS[k] instanceof RegExp, `no word stated for ${k}`));
+  [['SYNTHETIC Laundry', 'Services'], ['SYNTHETIC Barbers', 'Services'], ['SYNTHETIC Auto', 'Services'], ['SYNTHETIC Gallery', 'Art Gallery'], ['SYNTHETIC Kayak & Paddle', 'Outdoor Rental / Services']]
+    .forEach(([n, s]) => { const k = kind(n, s); assert.ok(ROOM_TRADES[k] && ROOM_WORDS[k].test(`${s} ${n}`), `${n}: ${k}`); });
+  // on the page: each business carries the kind its row gives; none of it on a page built without the rooms
+  const withRooms = f => { f.build.data.rooms = 1; f.hood.biz.forEach(b => { b.rk = kind(b.n, b.s); }); };
+  { const f = fixture(); withRooms(f); assert.deepEqual(check(f).filter(x => x.startsWith('room ')), []); }
+  rejects('room', f => { withRooms(f); f.hood.biz[0].rk = 'barber'; });
+  rejects('room', f => { withRooms(f); delete f.hood.biz[0].rk; });
+  rejects('room', f => { f.hood.biz[0].rk = 'general'; });
 });
 test('sex and role resolve to the actual snapshot rather than arbitrary prefix guesses', () => {
   rejects('sex', f => { f.person.g = 'm'; });

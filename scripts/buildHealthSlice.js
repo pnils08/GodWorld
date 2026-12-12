@@ -9,8 +9,8 @@
  * athlete on the hospital record is a sports story, not a health one (same
  * rule as the civic desk).
  * engine.254 Task 10: the care trail (Care_Justice_Census, hospital system:
- * sick residents → admissions → in care and beds, per hood, tracked names or
- * "none tracked").
+ * sick residents → admissions → in care and beds, per hood, then the people in
+ * care there by name; p133: no tracked / other-resident split reaches the line).
  * Hood illness spike (care-and-justice plan, 2026-10-02): a hood whose Sick
  * share of residents is at or over the 6% watch bar, or up a quarter on the
  * previous cycle, puts up to two of its tracked residents on the slice as
@@ -147,8 +147,8 @@ function build(cycle, { root, beats, profiles }) {
   }
   // engine.254 Task 10 — the care trail, one scope per line: sick residents
   // (Neighborhood_Demographics.Sick, the demand side) → admissions → in care and
-  // beds at the close, tracked and other residents apart, with the tracked names
-  // off the hospital record or an explicit "none tracked".
+  // beds at the close, then the people in care there by name off the hospital
+  // record (p133: the city's numbers only — no tracked / other-resident split).
   const trail = K.censusTrail(beats.Care_Justice_Census, cycle, 'hospital', {
     demandByHood: new Map(demo.map(r => [K.hoodKey(r.hood), r.sick])),
     namesByHood: K.careNamesByHood(beats.Hospital_Ledger, profiles, cycle)
@@ -185,7 +185,7 @@ function build(cycle, { root, beats, profiles }) {
 
   // pipeline.131 Cut 3 (S5, agy F3 #1): the city's hospitals and clinics as employers — headcount, the employer's average
   // pay, growth (Business_Ledger) — and who on the roster works each one: every name when the roster is CLINIC_STAFF or
-  // fewer, else the roster's count only (naming the first few of the hospital's 80 would be a code-picked source).
+  // fewer, else no roster clause (naming the first few of the hospital's 80 would be a code-picked source; p133 took the count off).
   // Veterinary clinics are not the beat; pharmacies sit under Retail on the ledger and are not matched.
   const CLINIC_SECTOR = /health\s*care|healthcare|clinic|medical|hospital|home health/i;
   const CLINIC_STAFF = 4;
@@ -205,8 +205,9 @@ function build(cycle, { root, beats, profiles }) {
   for (const b of clinics) {
     const staff = rosterBy.get(b.BIZ_ID) || [];
     facts.push({
-      text: K.employerLine(b) + (!staff.length ? '' : staff.length <= CLINIC_STAFF ? '; on the roster: ' + staff.join('; ')
-        : '; ' + staff.length + ' of its workers are on the tracked roster (Employment_Roster)'),
+      // p133: past CLINIC_STAFF the roster's count is a ledger-scale number beside the employer's city headcount — not
+      // printed (the reader is handed the city's numbers and people by name); the employer line carries the headcount.
+      text: K.employerLine(b) + (staff.length && staff.length <= CLINIC_STAFF ? '; on the roster: ' + staff.join('; ') : ''),
       src: 'output/beats/Business_Ledger.jsonl ' + b.BIZ_ID + ' + Employment_Roster.jsonl @C' + cycle
     });
   }

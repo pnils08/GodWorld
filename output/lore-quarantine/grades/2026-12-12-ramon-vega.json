@@ -1,0 +1,88 @@
+{
+  "piece": "output/lore-quarantine/ramon_vega_deep_dive/ramon_vega_profile.md",
+  "verdict": "fail",
+  "fourthWall": [
+    "Section I: \"an attorney who began attending municipal hearings during the Carter administration\" names a real-world U.S. presidency (1977-81), an event/person outside this world. It also cannot be true of this citizen (BirthYear 1978)."
+  ],
+  "fourthWallNotes": [
+    "Single blocking item. Rest of the body is clean: no sim/engine/AI/dial vocabulary, no real-world years (the only digits are ledger numbers and in-world cycle tags), no real NBA names, no real-world Oakland people or events. 'Oaks' and 'the A's' are in-world canon.",
+    "Not blocking: real street/place names (MacArthur Boulevard, Grand Avenue, Broadway, BART, Lake Merritt) read as this world's own Oakland.",
+    "One-phrase fix: delete 'who began attending municipal hearings during the Carter administration' (or swap for 'who has attended municipal hearings for four decades'). With that cut and the repairs below the piece would grade pass-with-repairs. Per G-ES12 the fourth wall is the only blocker, so the verdict is fail until the phrase is cut."
+  ],
+  "contradictions": [
+    {
+      "line": "Section I: \"leaving the city's spring sports calendar entirely to the early-season struggles of the minor-league Oaks.\"",
+      "claim": "The Oaks are a minor-league club that is struggling early in the season",
+      "recordValue": "At C119 (Y3C15) the Oaks are 15-4, first in the conference and first in the division, after a 116-110 win in Charlotte; they play in a Cup and beat Denver, Golden State, San Antonio. world_summary_c119.md calendar: 'Oaks early-season, A's off-season'. The Oaks are a major-circuit team, not minor-league.",
+      "source": "output/beats/Oakland_Sports_Feed.jsonl (Cycle 119 team-update, game-result); output/world_summary_c119.md line 6",
+      "repair": "\"...leaving the city's spring sports calendar to the Oaks, fifteen and four and early in their season.\""
+    },
+    {
+      "line": "Section III: \"after he secured an explicit amendment placing Cohort 2 deployments directly into District 4, Vega flipped to yes\" (Y2C43)",
+      "claim": "Vega obtained a formal amendment as the price of his flip",
+      "recordValue": "Edition 95 (C95 = Y2C43): Vega's condition was a Cohort 2 deployment in D4 in rotation 2, weeks ten-eleven; 'Tran's operational plan already sequences D4 into that window. No motion amendment required.' The flip is on the renewal, with D4 inclusion as a conditional-yes on expansion. Thirteen cycles (C82 to C95) is correct.",
+      "source": "editions/cycle_pulse_edition_95.txt lines 90-94; simulation_ledger_snapshot.jsonl POP-00042 CitizenBio ('switched to yes on its renewal once his district was included')",
+      "repair": "\"after the expansion plan already sequenced Cohort 2 into District 4, Vega flipped to yes on the renewal.\""
+    },
+    {
+      "line": "Section III: West Oakland Stabilization Fund (Y2C26) \"requiring a strict six-vote threshold ... providing the decisive sixth vote to pass the fund 6-3, but only after attaching stringent reporting gates to the Office of Economic and Workforce Development\"",
+      "claim": "Six votes were the required threshold and Vega's was the decisive sixth; the fund is called the 'Emergency' Stabilization Fund; reporting gates were attached to OEWD",
+      "recordValue": "INIT-001 is named 'West Oakland Stabilization Fund' (no 'Emergency'), $28M, VoteCycle 78 (= Y2C26, correct), Passed 6-3, Vega yes, Tran no, Crane yes remotely (matches). The VoteRequirement field '6-3' is the projected count, not a six-vote threshold; a 6-3 result on a nine-seat council does not make any one yes vote the sixth-vote hinge. Nothing in the record puts reporting gates on OEWD at that vote.",
+      "source": "output/beats/Initiative_Tracker.jsonl INIT-001 (Name, VoteRequirement, VoteCycle, Notes)",
+      "repair": "Use the fund's real name; say 'passed 6-3 with Vega voting yes'; drop 'strict six-vote threshold' and 'decisive sixth vote'; soften or cut the OEWD reporting-gates clause."
+    },
+    {
+      "line": "Section IV: \"The disagreement hung between them for nearly two years.\" (Fruitvale hearings to the Y3C14 reconciliation)",
+      "claim": "Vega and Johnson were estranged for close to two years",
+      "recordValue": "Fruitvale Phase II 8-0 vote was C94 (Y2C42); the catch game is Y3C14 (C118), 24 cycles later; a year is 52 cycles, so about half a year, not two. The earliest record of Johnson's grievance is Vega's reflection at C113 (Y3C9). Bond BOND-71D67F81 is friendship, origin neighbor, created C103, LastUpdate 114, status active, intensity 9.16; no record of an estrangement.",
+      "source": "editions/cycle_pulse_edition_94.txt lines 61, 83; output/beats/Reflection_Intake.jsonl (POP-00042 Cycle 113); output/beats/Relationship_Bonds.jsonl BOND-71D67F81; output/beats/LifeHistory_Log.jsonl Y3C14 (Daily-Family-Up-M, with:friend)",
+      "repair": "\"The disagreement hung between them for the better part of a season.\" or \"for months.\""
+    },
+    {
+      "line": "Section I: \"a solo apartment where the lease costs him $4,644 every cycle\"",
+      "claim": "Rent $4,644 per cycle",
+      "recordValue": "HH-0110-F001 MonthlyRent 4644, rented, solo, Lake Merritt (the figure is correct; the period is monthly). A cycle is one week of the 52-cycle year, so 'every cycle' misstates it. The piece's own CITIZEN USAGE LOG says '/month'.",
+      "source": "output/beats/Household_Ledger.jsonl HH-0110-F001 (MonthlyRent); output/simulation_ledger_snapshot.jsonl POP-00042 HouseholdId",
+      "repair": "\"...the lease costs him $4,644 a month...\""
+    },
+    {
+      "line": "Section II: \"In his private wakes during Y3C13 and Y3C15, Vega refused to sugarcoat the Dimond indicators: neighborhood sentiment sat at -0.18, the crime index registered at 0.71, and retail vitality hovered at 6.02.\"",
+      "claim": "The same three Dimond readings hold at both Y3C13 and Y3C15",
+      "recordValue": "-0.18 / 0.71 / 6.02 are the C119 (Y3C15) values. At C117 (Y3C13) Dimond was sentiment -0.01, RetailVitality 4.38, CrimeIndex 0.69 (C118: -0.02 / 6.39 / 0.70).",
+      "source": "output/world_summary_c119.md neighborhood table; output/world_summary_c117.md line 48; output/world_summary_c118.md line 46",
+      "repair": "Attribute the three numbers to Y3C15 only (\"In Y3C15 the Dimond indicators sat at -0.18, 0.71 and 6.02\") and drop 'Y3C13' from that sentence."
+    }
+  ],
+  "rowSplits": [
+    "Christopher Johnson POP-00211: RoleType 'Janitor', EmployerBizId BIZ-00015 (Oakland Hospital), but CareerStage 'retired' with YearsInCareer 39.6. Piece says he 'works as a janitor'. Matches the role fields, not the career stage. Row split, not a contradiction.",
+    "Ramon Vega POP-00042: ledger gives MaritalStatus 'widowed', SpouseId empty, NumChildren 0 (piece: widower, childless, matches). LifeHistory Y3C13 has 'said the sharp thing to their sister'. The piece's wife, the wife's death and the 'student balances' behind the debt are not in the record either way. The only record fact is Y3C9 'the last debt cleared'. Invented background, not contradicted.",
+    "Vega lives in Lake Merritt (INSTITUTIONS.md: Lake Merritt is anchored D8, Nina Chen); his seat is D4 (COUNCIL-D4, Civic_Office_Ledger). Residency outside the district is not a contradiction and the piece does not claim otherwise.",
+    "Vega EducationLevel is 'bachelors' with no law-degree record; the 'attorney' mention is a simile for his suits, not a stated career, so not a contradiction."
+  ],
+  "tag": "Y3C15",
+  "checked": [
+    "Vega POP-00042: age 64 (BirthYear 1978, Y3=2042), widowed, NumChildren 0, Lake Merritt, HH-0110-F001, Income 123000, NetWorth 1014479, SavingsRate 0.094, DebtLevel 0, YearsInCareer 40, Independent Council President, D4 (simulation_ledger_snapshot.jsonl; Civic_Office_Ledger COUNCIL-D4 Faction IND, Notes 'Council President')",
+    "Y3C9 'the last debt cleared — the ledger finally reads clean' (LifeHistory POP-00042)",
+    "Y3C14 Lakeside Rowing Club jukebox, and Y3C14 catch with Christopher Johnson 'until it got too dark' (LifeHistory POP-00042; LifeHistory_Log Y3C14, contactPopId POP-00211, firstFriday tag consistent with 'Friday evening'); BIZ-00236 Lakeside Rowing Club, Private Club, Lake Merritt, 11 employees (Business_Ledger)",
+    "Y3C15 gym bag by the door second week, Art of the City, $392 on the A's voided because the A's season ended (LifeHistory; Casino_Ledger WagerId a98b174b0884e430, placed 117, settled 119, void-gate, Stake 392); A's off-season at C119 (world_summary_c119.md)",
+    "Y3C15 = engine cycle 119 (2*52+15); calendar holiday Easter, spring, 63F clear (world_summary_c119.md). Y2C26=78, Y2C30=82, Y2C43=95, Y2C46=98, Y2C51=103, Y3C9=113, Y3C11=115, Y3C13=117, Y3C14=118 all compute correctly; none exceeds 52",
+    "Christopher Johnson POP-00211: 66 (1976), widowed, solo renter HH-0106-F011 MonthlyRent 4634, Lake Merritt, Janitor BIZ-00015, NetWorth 2948767, Income 112980 (snapshot; Household_Ledger); friendship bond with Vega active (Relationship_Bonds BOND-71D67F81)",
+    "Stabilization Fund: INIT-001 $28M, VoteCycle 78 = Y2C26, passed 6-3, Vega yes, Tran no, Crane yes remotely; Crane hospital/video link per CitizenBio (Initiative_Tracker; snapshot POP-00044)",
+    "OARI: INIT-002 vote C82 (Y2C30) passed 5-4, Vega no, Tran yes; Vega flip to yes at C95 (Y2C43) after 13 cycles; 'including me' quote and renewal switch in CitizenBio (Initiative_Tracker; editions/cycle_pulse_edition_95.txt)",
+    "Fruitvale Transit Hub Phase II $230M, INIT-003, 8-0 vote with one absent at C94 (Y2C42) (editions/cycle_pulse_edition_94.txt lines 61, 83); CitizenBio 'Carried the Fruitvale Transit Hub to an 8-0 vote'",
+    "Youth Apprenticeship Pipeline $12.5M passed 9-0 at C98 = Y2C46 (editions/cycle_pulse_edition_98.txt); INIT-007 Budget $12.5M",
+    "Quotes found at source: Y3C9 Christopher reflection (Reflection_Intake POP-00042 Cycle 113); Y3C11 'Mild doesn't have to mean weak ... clear easy weather' (Reflection_Intake Cycle 115; weather streak 'clear' hits 5 at C115, Cycle_Weather); hum-of-the-city reflection (research-build page cp-POP-00042-c103-evening, tag c103 = Y2C51; Reflection_Intake logs it as Cycle 102, a one-cycle discrepancy in the source, so the piece's Y2C51 follows the citizen page); 'Three titles are not three public purposes' (production_log_c119.md); 'No, not yet ... nothing official has come back to me in writing' to Del Rio (editions/cycle_pulse_c117.txt line 240, Del Rio byline); 'I set the floor schedule...' (CitizenBio)",
+    "Dimond/Glenview/Ivy Hill as D4 villages, organized-crime past, Mims last living link, $25M inheritance, lives in West Oakland (docs/canon/INSTITUTIONS.md lines 386-390; snapshot POP-00023: InheritanceReceived 25000000, NetWorth 12828141, West Oakland, married, born 1990 so 52)",
+    "Baylight is D2 (Tran), a $2.1B stadium district (INSTITUTIONS.md line 353); Tran POP-00502 54, divorced, Downtown, D2 IND; Crane POP-00044 D6 Uptown, married, 61; Rivers POP-00043 D5 Piedmont Ave, married, 57; Santana POP-00034 56, Rockridge, married, civil rights attorney (CitizenBio); Del Rio POP-00161 49, divorced, NumChildren 2, Temescal, Journalist Civic & Cultural Opinion",
+    "Dimond C119 readings -0.18 / 6.02 / 0.71 (world_summary_c119.md)",
+    "Injection scan not run here (read-only constraint); body read in full, no instruction-bearing text found."
+  ],
+  "unverified": [
+    "Vega quote 'Sit down, sit down ... A referral can start the correction. It cannot substitute for verification' (Section II): only the 'three titles' sentence is at source (production_log_c119.md); the rest is not found in Reflection_Intake or citizen pages. Unverified, not a fail.",
+    "Fuller Vega reply to Del Rio ('When it does, you'll hear it from me first ...', 'four initiatives'): only the first sentence of the answer is at source (editions/cycle_pulse_c117.txt). Unverified.",
+    "Vega 'Y2C51 ... lake dark' reflection is real but its Fruitvale framing is the citizen's own; fine.",
+    "Johnson 'sets up folding chairs before meetings' echoes Elliott Crane's Y3C9 LifeHistory line, not Johnson's; invented texture."
+  ],
+  "ownerCall": "2026-12-12: fix it and put in canon",
+  "repaired": "fourth-wall phrase cut; six repairs applied in the quarantine copy as graded; ingested PASS Y3C15 (NotebookLM + bay-tribune, source 29ea37b0-087b-4e9d-8a86-d06d85839313)"
+}

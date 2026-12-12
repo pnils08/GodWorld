@@ -314,7 +314,7 @@ function withLine(p) {
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
 if (DBG) { window.__news = function () { return SND.el; }; window.__snd = function () { return SOUND; }; }
-if (DBG) window.__wv = { biz: function (bi) { startBiz(bi); }, spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, tick: function (dt) { if (!world || busy) return false; step(dt); return true; }, /* the clock alone, nothing drawn: a long stretch of street life in a headless run */ step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
+if (DBG) window.__wv = { biz: function (bi) { startBiz(bi); }, spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, tick: function (dt) { if (!world || busy) return false; step(dt); return true; }, roomTick: function (dt) { if (!inside || busy) return false; insideStep(dt); return true; }, /* a room's clock alone: a headless run draws few frames, and the people walk in on the room's own time */ /* the clock alone, nothing drawn: a long stretch of street life in a headless run */ step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -378,7 +378,8 @@ var WALLS = {
   stucco: { n: 3, win: [20, 24], base: '#d6d0c8', tile: [7, 8], frame: '#57524c', bars: 'rail' },
   concrete: { n: 4, win: [18, 18], base: '#c2c2c8', tile: [8, 9], frame: '#3d4148', bars: 'post' },
   glass: { n: 4, win: [27, 27], base: '#6f7986', tile: [8, 9] },
-  house: { n: 2, win: [22, 26], base: '#d8d2ca', tile: [40, 40] }
+  house: { n: 2, win: [22, 26], base: '#d8d2ca', tile: [40, 40] },
+  flats: { n: 3, win: [30, 26], base: '#e6e3dc', tile: [9, 9], frame: '#2e3238', bars: 'post' } // new-build housing (LOOK): wide windows in a panelled wall (life-street.js and life-look.js keep the same row)
 };
 var PAIRS = {};
 function wallPair(kind, lit) {
@@ -406,6 +407,12 @@ function wallPair(kind, lit) {
       speckle(g, 1500, 3, 0.035);
       g.fillStyle = 'rgba(0,0,0,.26)'; for (q = 0; q < W.n; q++) { g.fillRect(0, Math.round(q * cell), S, 3); g.fillRect(Math.round(q * cell), 0, 3, S); }
       g.fillStyle = 'rgba(0,0,0,.2)'; for (y = 0; y < W.n; y++) for (x = 0; x < W.n; x++) [[14, 14], [cell - 14, 14], [14, cell - 14], [cell - 14, cell - 14]].forEach(function (h) { g.beginPath(); g.arc(x * cell + h[0], y * cell + h[1], 2.2, 0, 7); g.fill(); });
+    } else if (kind === 'flats') {
+      // new-build housing: smooth panels, a joint at each bay and each floor, a darker panel under every window
+      speckle(g, 900, 2.5, 0.02);
+      g.fillStyle = 'rgba(0,0,0,.2)'; for (q = 0; q < W.n; q++) { g.fillRect(0, Math.round(q * cell), S, 3); g.fillRect(Math.round(q * cell), 0, 2, S); }
+      g.fillStyle = 'rgba(255,255,255,.25)'; for (q = 0; q < W.n; q++) g.fillRect(0, Math.round(q * cell) + 3, S, 2);
+      each(function (x0, y0) { g.fillStyle = 'rgba(40,52,70,.26)'; g.fillRect(x0, y0 + wh, ww, cell - (y0 % cell) - wh - 2); });
     } else if (glassWall) {
       // a curtain wall: the frame is the wall, with a band across at each floor
       g.fillStyle = 'rgba(0,0,0,.3)'; for (q = 0; q < W.n; q++) { g.fillRect(0, Math.round(q * cell), S, 5); g.fillRect(Math.round(q * cell), 0, 4, S); }
@@ -818,6 +825,7 @@ scene.fog = new THREE.FogExp2(0x000000, 0.0115);
 // What a part sets: the painted sky, the sky's colours the water reflects, the haze, the sky light and the sun (colour,
 // strength, side), the bloom, how brightly lit windows show (`win`, every material with a lit-window map) and how
 // brightly lamps, headlights, neon and beacons show (`glow`, every additive material). A room's own lamps stay lit.
+var LOOK_ON = !!DATA.look, ROOMS_ON = !!DATA.rooms; // each street's own dress (life-look.js; on unless built with LOOK=0), and a trade's own room (room-kind.js; on unless built with ROOMS=0)
 var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? composer.passes[1] : null;
 var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
 function lightFor(part) {
@@ -975,9 +983,10 @@ function build(idx, onBlk) {
   var road = new THREE.Mesh(new THREE.PlaneGeometry(ROAD * 2, gl), wet ? new THREE.MeshPhongMaterial({ color: 0x1b1c26, shininess: 90, specular: 0x8a8fa8 }) : new THREE.MeshLambertMaterial({ color: 0x1a1a22 }));
   road.material.userData.dayC = wet ? 0x2b2d36 : 0x3a3b43; // asphalt by day (the light of the day); the dusk keeps the colour above
   road.rotation.x = -Math.PI / 2; road.position.set(0, 0, gz0); road.receiveShadow = true; ground.add(road);
+  var paveM = [], kerbM = [];
   [-1, 1].forEach(function (s) {
-    var w = new THREE.Mesh(new THREE.BoxGeometry(WALK - ROAD, 0.16, gl), flat([265, 0.1, 0.27])); w.position.set(s * (ROAD + WALK) / 2, 0.08, gz0); w.receiveShadow = true; ground.add(w);
-    var curb = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.2, gl), flat([265, 0.06, 0.4])); curb.position.set(s * (ROAD + 0.09), 0.1, gz0); ground.add(curb);
+    var w = new THREE.Mesh(new THREE.BoxGeometry(WALK - ROAD, 0.16, gl), flat([265, 0.1, 0.27])); w.position.set(s * (ROAD + WALK) / 2, 0.08, gz0); w.receiveShadow = true; ground.add(w); paveM.push(w);
+    var curb = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.2, gl), flat([265, 0.06, 0.4])); curb.position.set(s * (ROAD + 0.09), 0.1, gz0); ground.add(curb); kerbM.push(curb);
   });
   var land = new THREE.Mesh(new THREE.PlaneGeometry(water ? 400 : 700, gl + 400), new THREE.MeshLambertMaterial({ color: 0x0d0d14 })); land.rotation.x = -Math.PI / 2; land.position.set(water ? water * WALK - water * 200 : 0, -0.03, gz0); land.receiveShadow = true; ground.add(land);
   var dashN = Math.floor(gl / 6), dash = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.02, 2.2), new THREE.MeshBasicMaterial({ color: 0x8a7f66 }), dashN);
@@ -985,7 +994,7 @@ function build(idx, onBlk) {
 
   var carSpots = [], lampSpots = [];
   var kit = { pave: pave, THREE: THREE, root: root, ground: ground, H: H, ST: ST, LAY: LAY, L: L, gz: gz, water: water, slope: slope, WALK: WALK, ROAD: ROAD, LANE: LANE, WX: WX, temp: parseFloat(DATA.weather.temp), warm: warm, r: r, yAt: yAt, held: held, box: box, walled: walled, blade: blade, glow: glow, crane: crane, flat: flat, beacons: beacons, ticks: ticks, signs: signs, trees: trees, carSpots: carSpots, lampSpots: lampSpots, nameTex: nameTex, signTex: signTex, canvasTex: canvasTex, glowTex: TEX_GLOW, sectorHue: sectorHue, roofGeo: roofGeo, camera: camera, quality: function () { return quality; } };
-  kit.softTex = softTex;
+  kit.softTex = softTex; kit.paves = paveM; kit.kerbs = kerbM; kit.land = land; // (the pavement, kerb and ground meshes: life-look.js gives a street its own)
   kit.solids = []; // what stands on the pavement where people walk: [x, z, radius, what] (life-people.js keeps them off these)
 
   // water side (the water module may draw the surface itself)
@@ -1122,7 +1131,8 @@ function build(idx, onBlk) {
       return;
     }
     var wm = walled(p.w, p.h, p.d, s * (WALK + p.d / 2), p.z, p.wall, p.lit, p.tone, 3); p.B = wm.userData.B; p.F = wm.userData.F;
-    if (p.wall !== 'glass') box(p.d + 0.5, 0.35, p.w + 0.3, s * (WALK + p.d / 2), p.h + 0.17 + yAt(p.z), p.z, [p.tone[0], p.tone[1] * 0.6, p.tone[2] * 0.5]);
+    var lkRoof = LOOK_ON && ST.look ? (p.wall === 'flats' ? 'coping' : (p.wk || p.c) ? null : ST.look.roof) : null; // (LOOK: life-look.js draws the line along the roof, and the roof under it)
+    if (p.wall !== 'glass' && !(lkRoof && lkRoof !== 'cap')) box(p.d + 0.5, 0.35, p.w + 0.3, s * (WALK + p.d / 2), p.h + 0.17 + yAt(p.z), p.z, [p.tone[0], p.tone[1] * 0.6, p.tone[2] * 0.5]);
     if (p.h > 6 && r() < 0.5) { var rbx = box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]); if ((p.c || p.wk) && p.wall !== 'glass') { root.remove(rbx); rbx.geometry.dispose(); } }
     if (p.wk) worksRoof(p); // (a converted works nobody on record trades in: the shed's roof, no name and no lobby) // (the same draws; a works roof has its lights where the plant box would stand)
     if (b) {
@@ -1178,7 +1188,7 @@ function build(idx, onBlk) {
   scafWant.forEach(function (p) {
     var za = p.z - p.w / 2, zb = p.z + p.w / 2;
     if (scaf >= 3 || signs.some(function (q) { return q[0] === p.s && q[1] > za - 6 && q[1] < zb + 0.8; }) || pave.some(function (q) { return q[0] === p.s && q[1] < zb + 0.5 && q[2] > za - 0.5; })) return;
-    scaffold(p); scaf++;
+    scaffold(p); scaf++; (kit.scaffolded || (kit.scaffolded = [])).push(p);
   });
   if (dress.length) { // window boxes and scaffolding: every box of them in one draw
     var dm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: 0xffffff }), dress.length), dc = new THREE.Color();
@@ -1442,6 +1452,7 @@ function build(idx, onBlk) {
   kit.people = people; // (the traffic file finds a citizen here when a chaos car has come for them)
   // a chaos car's own citizen is on the pavement whatever the part of the day (the car comes for them)
   (H.chaos || []).forEach(function (ev) { if (ev.p) people.forEach(function (o) { if (o.d.id === ev.p) o.keep = true; }); });
+  if (LOOK_ON && typeof LIFE.look === 'function') { kit.houseList = homes; kit.lookN = LIFE.look(kit); } // the street's own dress: before the people, who keep off what it stands on the pavement
   if (typeof LIFE.people === 'function') LIFE.people(kit, people);
 
   // the way out: a gate onto the next place
@@ -2201,17 +2212,13 @@ function enterPlace(b, part) {
   // and who sits, stands or dances in it. Dancing: at a bar, in the evening, those whose own dials make them fun
   // (build.js funOf) — a pair dances when both are. Seats: pairs at tables where food is served, singles on stools
   // at the counter, one or two on the sofa at home. Everyone else stands as before.
-  var nm = (b.s || '') + ' ' + (b.n || ''), BAR = COUNTER && /tavern|\bpub\b|brew|lounge|nightlife|night ?club|dance club|tap ?room|cocktail|saloon|(sports|wine|dive) bar|^bar\b/i.test(b.s || ''); // by the sector, not the name: a supper club or a ramen bar is a place to eat
-  var FOOD = COUNTER && !BAR && /caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|\btea|pizza|diner|eatery/i.test(nm);
-  var FIELD = b.kind === 'prog' && /sport|speed|league|athlet|soccer|basketball|baseball|softball|track|\brun|drill|football/i.test(nm);
   // more kinds of room (builder 2026-11-28: "then we do more rooms"): a shop with aisles of goods to browse, a place
   // of worship with rows facing the front, an office with desks, a clinic's waiting chairs, a club with a stage.
-  var KS = b.s || '', STAGE = COUNTER && /comedy|theat|venue|concert|cinema|jazz/i.test(KS);
-  var FAITH = b.kind === 'biz' && NOCTR, RUGS = FAITH && /masjid|mosque|islam/i.test(nm);
-  var CLINIC = COUNTER && !FAITH && /health|medical|clinic|dental|hospital|therapy/i.test(KS);
-  if (STAGE) { BAR = false; FOOD = true; } if (FAITH || CLINIC) { BAR = false; FOOD = false; }
-  var SHOP = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && /retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|book|vintage|florist|hardware|cleaners|menswear/i.test(nm);
-  var OFFICE = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !SHOP && /research|architect|construction|systems|software|tech|law|consult|engineer|office|studio|public safety|crisis|authority|agency|media|financ|bank|insurance|real estate/i.test(KS);
+  // The kind is read off the row's own words in one place, room-kind.js: the page check reads the same function.
+  var nm = (b.s || '') + ' ' + (b.n || ''), KS = b.s || '', RK = COUNTER ? ROOM_KIND(b.n, b.s, ROOMS_ON, LIFE.rooms && LIFE.rooms.TRADES) : {};
+  var BAR = !!RK.BAR, FOOD = !!RK.FOOD, STAGE = !!RK.STAGE, FAITH = !!RK.FAITH, CLINIC = !!RK.CLINIC, SHOP = !!RK.SHOP, OFFICE = !!RK.OFFICE, TRADE = RK.TRADE || '', SECBAR = !!RK.SECBAR;
+  var FIELD = b.kind === 'prog' && /sport|speed|league|athlet|soccer|basketball|baseball|softball|track|\brun|drill|football/i.test(nm);
+  var RUGS = FAITH && /masjid|mosque|islam/i.test(nm);
   var dancers = [], seated = [], stools = [], sofa = [], shoppers = [], flock = [], waiting = [], visitors = [];
   if (BAR && w === 2) units = units.filter(function (u) { if (dancers.length < 9 && u.every(function (o) { return o.fun; })) { dancers.push(u); return false; } return true; });
   if (FOOD) { units.forEach(function (u) { if (u.length === 2 || stools.length >= 5) seated.push(u); else stools.push(u[0]); }); units = []; }
@@ -2228,20 +2235,22 @@ function enterPlace(b, part) {
   // the pitch is the sport's: a diamond for baseball (and wherever someone's line has them raking the infield),
   // yard lines and posts for football, lanes otherwise. Nobody plays on it without a line that says so.
   var DIAMOND = FIELD && (/baseball|softball/i.test(nm) || rakers.length > 0), GRID = FIELD && !DIAMOND && /football/i.test(nm), COURT = FIELD && !DIAMOND && !GRID && /hoop|basketball/i.test(nm);
-  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
+  var nSp = !units.length ? 0 : atCounter.length ? units.length + Math.floor((units.length - 1) / 2) + 1 : units.length; // how far down the room the standing places reach: with someone at the counter the counter side's are skipped (spot index, below), so the same people reach further — counted as units only, the last of them could be placed past the far wall
+  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' || TRADE ? 2 : 3, Math.ceil(nSp / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
   if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
   LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE;
   var flockN = 0; flock.forEach(function (u) { flockN += u.length === 2 ? 3 : 1; });
   // furnished whether or not anyone is in (builder 2026-11-28: "Furnish them , don't make this cheap looking"): a room has its full set of tables, seats and fittings, and is at least long enough to hold it
-  var nTab = FOOD ? Math.max(6, seated.length + seated.length % 2) : 0, nStool = FOOD && !STAGE ? Math.max(5, stools.length) : BAR ? Math.max(7, stools.length) : 0, POOL = BAR && !DANCE;
+  var nTab = FOOD ? Math.max(6, seated.length + seated.length % 2) : 0, nStool = FOOD && !STAGE ? Math.max(5, stools.length) : BAR ? Math.max(7, stools.length) : 0, POOL = BAR && !DANCE && !(SECBAR && !/pool|billiard/i.test(nm)); // a bar read off its sector alone gets a pool table only if its own words say so
   if (nTab) LEN = Math.max(LEN, 3.6 + Math.ceil(nTab / 2) * 2.5 + DANCE); if (nStool) LEN = Math.max(LEN, 3.8 + nStool * 1.05 + DANCE); if (POOL) LEN += 3.8;
   var GEN = COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH; // any other trade
   if (b.kind === 'home') LEN = Math.max(LEN, 11.4); if (b.kind === 'prog' && !FIELD) LEN = Math.max(LEN, 10) + 2.4; if (GEN) LEN += 1.4; if (OFFICE) LEN = Math.max(LEN, 10.5);
   if (SHOP) LEN = Math.max(LEN, 10, 4.8 + Math.ceil(shoppers.length / 4) * 1.6); if (FAITH) LEN = Math.max(LEN, 7.6 + Math.max(3, Math.ceil(flockN / 4)) * 1.5); var nWait = 0; waiting.forEach(function (u) { nWait += u.length; }); var WCAP = Math.max(6, Math.ceil(nWait / 2)); // waiting chairs: a row down the window side and a row facing it, as long as the wait
   if (CLINIC) LEN = Math.max(LEN, 11.5, 6.6 + WCAP * 0.95); if (STAGE) LEN += 3.2;
   if (FIELD) LEN = Math.max(LEN + 3, 6 + fence.length * 1.9, 12);
-  function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
+  if (TRADE) ST = [[1, 2.1], [-1, 2.4], [-1, 3.9]]; // a trade's own things stand down the middle: the window side stands a step wider of them
+  function spot(i) { return i === 2 ? (TRADE ? [1, 0.9] : [-1, 0.7]) : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle (in a trade's room, on the counter side of what stands there)
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
     var r = { d: d, o: o, s: s, x: s * lane, z0: z, amp: 0, sc: (IN_SIZE[d.ab] || 1) * (0.95 + rr() * 0.12) * (d.g === 'f' ? 0.96 : 1), z: z, long: d.g === 'f' && rr() < 0.75, post: !!post, kc: '#000000' }; // kc black: no week light indoors
@@ -2356,6 +2365,7 @@ function enterPlace(b, part) {
   else if (CLINIC) { F.bx(0.3, 0.02, 0.22, 3.25, 1.0, -2.5, 0xd9d2c0); F.cy(0.05, 0.12, 3.3, 1.05, -3.0, 0x7fb2c9); F.bx(0.5, 1.5, 0.8, 4.82, 1.75, -3.2, 0x9ea3a8); F.bx(0.5, 1.5, 0.8, 4.82, 1.75, -4.1, 0x8d9199); }
   stools.forEach(function (o, j) { F.cy(0.04, 0.1, 3.18, 1.04, -2.3 - j * 1.05, 0xe9e4d6); });
   var food = /bar|pub|brew|loung|night|tap|club|caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|tea/i.test(b.s || '');
+  if (TRADE) food = TRADE === 'barber' || TRADE === 'salon'; // a trade's shelves hold its own stock; a barber's or a salon's, bottles
   var shelfTex = canvasTex(512, 256, function (g, cw, ch) {
     g.fillStyle = 'hsl(' + hue + ',28%,9%)'; g.fillRect(0, 0, cw, ch);
     for (var sh = 0; sh < 3; sh++) {
@@ -2504,7 +2514,8 @@ function enterPlace(b, part) {
   if (BAR) { F.tvWall(-HWID + 0.13, 2.75, -2.9, 1.3, 'W', 130); if (POOL) { F.pool(-3.0, -LEN + 2.4); F.rug(-3.0, -LEN + 2.4, 3.2, 4.2, 355); F.bx(0.9, 0.05, 0.06, -4.98, 1.5, -LEN + 2.4, 0x3a2416, PI / 2); for (var cu = 0; cu < 3; cu++) F.bx(0.025, 1.3, 0.025, -5.0, 0.95, -LEN + 2.1 + cu * 0.3, 0xb08a58); }
     for (var ct = 0; ct < TR; ct++) { var cz2 = -3.3 - ct * STEP; F.tall(-0.6, cz2, 0x6b4a30); F.stool(-0.6, cz2 - 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.stool(-0.6, cz2 + 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.cy(0.03, 0.08, -0.5, 1.06, cz2 + 0.1, 0x9aa3aa); } // a row of tall tables down the middle, a stool either side
     for (var bt = 0; bt < Math.min(3, Math.floor((LEN - DANCE - 6) / 3.2)); bt++) F.picture('W', -HWID + 0.12, 1.15, -5.5 - bt * 2.6, 0.6, 0.45, hue + bt * 80); }
-  if (COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH) { // any other trade: a place to wait under the windows, a rug, pictures, green
+  if (TRADE) F.trade(TRADE, HWID, LEN, hue, seatC);
+  else if (COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH) { // any other trade: a place to wait under the windows, a rug, pictures, green
     for (var wc = 0; wc < Math.min(5, Math.floor((LEN - 3.4) / 0.8)); wc++) F.chair(-4.6, -2.0 - wc * 0.8, 1.5 * PI, 0x3a2c22, seatC);
     F.rug(-2.0, -LEN + 1.9, 4.6, 3.2, 355); F.corner(-2.6, -LEN + 0.75, F.hsl(hue + 150, 0.25, 0.3)); F.floorLamp(-4.5, -LEN + 0.7); F.plant(1.6, -LEN + 0.7, true); F.picture('N', 2.6, 2.0, -LEN + 0.12, 1.1, 0.8, hue);
   }
@@ -2545,7 +2556,7 @@ function enterPlace(b, part) {
   if (world) world.root.visible = false;
   setLight(RP, true); // the room's light: the part its lines are timed in, else the street's
   if (SOUND && SOUND.indoors) SOUND.indoors(true); // the street, heard through the wall (work list I13)
-  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
+  inside = { b: b, kind: FIELD ? 'field' : b.club ? 'club' : b.kind !== 'biz' ? b.kind : STAGE ? 'stage' : BAR ? 'bar' : FOOD ? 'food' : FAITH ? 'faith' : CLINIC ? 'clinic' : SHOP ? 'shop' : OFFICE ? 'office' : TRADE || 'general', w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
   insidePanel(who, behind);

@@ -9,7 +9,7 @@
   // texture; how many bays and floors a building has comes from the page on each lot (p.B, p.F)
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var WALLS = { brick: { n: 2, win: [30, 38], tile: [6, 7] }, works: { n: 2, win: [46, 42], tile: [6, 7] }, loft: { n: 2, win: [46, 42], tile: [6, 7] }, stucco: { n: 3, win: [20, 24], tile: [7, 8] }, concrete: { n: 4, win: [18, 18], tile: [8, 9] }, glass: { n: 4, win: [27, 27], tile: [8, 9] } };
+  var WALLS = { brick: { n: 2, win: [30, 38], tile: [6, 7] }, works: { n: 2, win: [46, 42], tile: [6, 7] }, loft: { n: 2, win: [46, 42], tile: [6, 7] }, stucco: { n: 3, win: [20, 24], tile: [7, 8] }, concrete: { n: 4, win: [18, 18], tile: [8, 9] }, glass: { n: 4, win: [27, 27], tile: [8, 9] }, flats: { n: 3, win: [30, 26], tile: [9, 9] } };
   var CELLS = {};
   function cellsOf(kind, lit) { // which cells of the wall texture are lit, exactly as the page's wallPair draws them
     var key = kind + lit; if (CELLS[key]) return CELLS[key];

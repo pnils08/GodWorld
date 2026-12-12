@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1914,
+  "functionsMapped": 1952,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -726,6 +726,7 @@
         "phase05-citizens/householdFormationEngine.js::processHouseholdFormation_",
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
+        "phase05-citizens/maneuverEngine.js::maneuverAimRowFacts_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
         "phase05-citizens/migrationTrackingEngine.js::processMigrationTracking_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::processNeighborhoodTrajectory_",
@@ -2072,6 +2073,7 @@
       ],
       "readers": [
         "phase02-world-state/applyCityDynamics.js::applyCityDynamics_",
+        "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
         "phase04-events/generationalEventsEngine.js::checkHealthEvent_",
         "phase06-analysis/prioritizeEvents.js::prioritizeEvents_",
@@ -2262,8 +2264,10 @@
         "phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_",
         "phase03-population/generateCrisisSpikes.js::generateCrisisSpikes_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/generationalWealthEngine.js::businessProfit_",
         "phase05-citizens/runHouseholdEngine.js::runHouseholdEngine_",
         "phase06-analysis/economicRippleEngine.js::calculateNeighborhoodEconomies_",
         "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_",
@@ -3938,8 +3942,13 @@
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_"
       ],
       "readers": [
+        "phase05-citizens/maneuverEngine.js::maneuverAimCount_",
+        "phase05-citizens/maneuverEngine.js::maneuverAimHit_",
+        "phase05-citizens/maneuverEngine.js::maneuverPartnerHit_",
         "phase05-citizens/maneuverEngine.js::maneuverPostureOf_",
-        "phase05-citizens/maneuverEngine.js::runManeuverEngine_"
+        "phase05-citizens/maneuverEngine.js::maneuverStoreAimAtDrain_",
+        "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
       ]
     },
     "neighborhoodTrajectory": {
@@ -4882,7 +4891,9 @@
       "writers": [
         "utilities/compressLifeHistory.js::compressLifeHistory_"
       ],
-      "readers": []
+      "readers": [
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ]
     },
     "frequentCitizens": {
       "writers": [],
@@ -4912,7 +4923,6 @@
         "phase05-citizens/bondEngine.js::loadNeighborhoodsFromSheet_",
         "phase05-citizens/civicInitiativeEngine.js::engineClockHold_",
         "phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_",
-        "phase05-citizens/migrationTrackingEngine.js::buildNeighborhoodPressureMap_",
         "phase05-citizens/migrationTrackingEngine.js::buildRelocationHoodState_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_",
         "phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_",
@@ -4964,6 +4974,7 @@
     },
     "Civic_Office_Ledger": {
       "writers": [
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_"
       ],
@@ -5203,6 +5214,7 @@
     "Initiative_Tracker": {
       "writers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/civicInitiativeEngine.js::createInitiative_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/runCareerEngine.js::runCareerEngine_",
@@ -5241,6 +5253,7 @@
     "Business_Ledger": {
       "writers": [
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/civicInitiativeEngine.js::civicStandUp_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
@@ -5555,6 +5568,19 @@
         "phase05-citizens/generateMonthlyCivicSweep.js::generateMonthlyCivicSweep"
       ]
     },
+    "Reflection_Intake": {
+      "writers": [
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ],
+      "readers": [
+        "phase05-citizens/maneuverEngine.js::maneuverPeekAims_",
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_",
+        "utilities/compressLifeHistory.js::getGriefConfig_",
+        "utilities/compressLifeHistory.js::readPendingReflections_"
+      ]
+    },
     "Advancement_Intake1": {
       "writers": [],
       "readers": [
@@ -5563,18 +5589,6 @@
         "phase07-evening-media/mediaRoomIntake.js::flagCitizenForTierReview_",
         "phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_",
         "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_"
-      ]
-    },
-    "Reflection_Intake": {
-      "writers": [
-        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
-        "utilities/compressLifeHistory.js::compressLifeHistory_"
-      ],
-      "readers": [
-        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
-        "utilities/compressLifeHistory.js::compressLifeHistory_",
-        "utilities/compressLifeHistory.js::getGriefConfig_",
-        "utilities/compressLifeHistory.js::readPendingReflections_"
       ]
     },
     "Story_Seed_Deck": {

@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-11 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-12 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -927,10 +927,12 @@
 
 ### updateNeighborhoodDemographics.js
 - **updateNeighborhoodDemographics_(ctx)**
-  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
+  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodDemographics, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
   Writes: S.demographicShifts, S.demographicShiftsCount, S.neighborhoodDemographics
   Config: ctx.config.cycleCount, ctx.config.employmentFallbackRate, ctx.config.illnessFallbackRate
   RNG: ctx.rng / safeRand_(ctx)
+
+- **tieHoodTableToCity_(demographics, previous, cityPopulation)**
 
 - **relocationTransfer249_(prevFlow, appliedMigration, shareWeights)**
 
@@ -1312,6 +1314,12 @@
 
 - **bizOwnerDials_(ctx, keyPersonnelCell)**
 
+- **bizFmtPts_(x)**
+
+- **bizFmtMoney_(x)**
+
+- **bizWeekFactors_(cycle, before, d, cfg, spot)**
+
 - **bizDriftOne_(cfg, biz, prevState, inputs, cycle)**
   Reads: S.weather
 
@@ -1339,10 +1347,14 @@
   Sheets: Business_Archive, Business_Ledger
 
 ### applyBusinessDynamics.test.js
+- **gitShowOrNull(hash, rel)**
+
+- **skipNoGit(hash, what)**
+
 - **assert(label, cond, detail)**
 
 - **ctxWith(o)**
-  Reads: S.businessClosures, S.businessDeclines, S.businessDynamicsState, S.businessTax, S.initiativeNeighborhoodEffects, S.sportsWeekBars, S.worldEvents
+  Reads: S.businessClosures, S.businessDeclines, S.businessDynamicsState, S.businessTax, S.initiativeNeighborhoodEffects, S.sportsWeek, S.sportsWeekBars, S.worldEvents
   Sheets: Business_Ledger, Civic_Office_Ledger, Initiative_Tracker
 
 ### applyGameNightMoments.js
@@ -2304,6 +2316,15 @@
 - **resolveOwnerRow_(entry, rowByPop, rowByName)**
 
 - **businessProfit_(rev, empCount, avgSalary)**
+  Reads: S.sportsWeek
+
+- **clubBooks_(bizId)**
+
+- **clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows)**
+
+- **clubRunningCosts_(ctx, bizId)**
+
+- **clubProfit_(rev, payroll, runningCosts)**
 
 - **applyOwnerDraw_(ctx, cycle)**
   Config: ctx.config.ownerDrawShare
@@ -2578,6 +2599,39 @@
 - **maneuverLines_(ctx)**
   Sheets: Heritage_Ledger
 
+- **maneuverAimWord_(v)**
+
+- **maneuverAimOfIntakeRow_(vrow)**
+
+- **maneuverReadIntakeAims_(values)**
+
+- **maneuverPickAim_(words, hhId, isGame, counts)**
+
+- **maneuverAimSameWord_(a, b)**
+
+- **maneuverPeekAims_(ctx)**
+  Sheets: Reflection_Intake
+
+- **maneuverAimKind_(word, hhId)**
+
+- **maneuverAimEligible_(kind, isGame)**
+
+- **maneuverAimCols_(header)**
+
+- **maneuverAimNow_(kind, row, cols, households)**
+
+- **maneuverAimReached_(aim, row, cols, households)**
+
+- **maneuverAimTally_(counts)**
+
+- **maneuverAimStep_(standing, peek, row, cols, hhId, households, isGame, cycle, counts)**
+
+- **maneuverPutAim_(dialObj, aim)**
+
+- **maneuverAimRuled_(result, peek)**
+
+- **maneuverAimOnEntry_(entry, aim, block, counts, cycle)**
+
 - **runManeuverEngine_(ctx)**
   Reads: S.cycleId, S.maneuver
   Writes: S.maneuver
@@ -2587,10 +2641,38 @@
 - **maneuverPostureOf_(ctx, popId)**
   Reads: S.maneuver
 
+- **maneuverClimbOdds_(ctx)**
+
+- **maneuverAimHit_(ctx, popId, kind, site)**
+  Reads: S.maneuver
+
+- **maneuverAimCount_(ctx, site, hit)**
+  Reads: S.maneuver
+
+- **maneuverAimFactor_(ctx, popId, kind, site)**
+
+- **maneuverAtClimb_(ctx, popId, kind, site)**
+
 - **maneuverFactor_(ctx, popId, goalFilter)**
+
+- **maneuverPartnerNarrows_(popId, person, bonds)**
+
+- **maneuverPartnerHit_(ctx, popId, otherPop, bonds)**
+  Reads: S.maneuver
+
+- **maneuverPartnerAimFor_(ctx, popId, otherPop, bonds)**
+
+- **maneuverPairAimFactor_(ctx, popA, popB, bonds, site)**
 
 - **maneuverWillingCrossField_(ctx, popId)**
   Config: ctx.config.maneuverClimbBar
+
+- **maneuverAimRowFacts_(ctx, header, row)**
+  Reads: S.cycleId
+  Config: ctx.config.cycleCount
+
+- **maneuverStoreAimAtDrain_(ctx, header, row, c, pending)**
+  Reads: S.maneuver
 
 ### migrationTrackingEngine.js
 - **processMigrationTracking_(ctx)**
@@ -2598,9 +2680,6 @@
   Config: ctx.config.cycleCount
 
 - **assessDisplacementRisk_(ctx, cycle)**
-
-- **buildNeighborhoodPressureMap_(ss)**
-  Sheets: Neighborhood_Map
 
 - **buildHouseholdHousingMap_(ss)**
   Sheets: Household_Ledger
@@ -2616,7 +2695,7 @@
   Reads: S.neighborhoodTrajectory
   Sheets: Neighborhood_Map
 
-- **scoreHoodFit_(unitIncome, hood)**
+- **scoreHoodFit_(unitIncome, hood, livesThere)**
 
 - **bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood)**
 
@@ -2628,6 +2707,8 @@
   Writes: S.storyHooks
   Sheets: Faith_Organizations, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
+
+- **migrationWeekHook_(count, cycle)**
 
 - **updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerReceipt)**
   Sheets: Household_Ledger
@@ -4320,6 +4401,8 @@
 
 - **careJusticeWhole_(v)**
 
+- **careJusticeMethodVersion_(row)**
+
 - **careJusticeHospitalStrain_(input)**
 
 ### chaosCarsConfig.js
@@ -4530,7 +4613,7 @@
 - **nudgeBondIntensity_(bonds, totals, fromPop, toPop, delta, cycle)**
 
 - **compressLifeHistory_(ctx, options)**
-  Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.pendingCascades, S.pressureCounts, S.relationshipBonds
+  Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.lifeHistoryCompression, S.maneuver, S.pendingCascades, S.pressureCounts, S.relationshipBonds
   Writes: S.lifeHistoryCompression
   Config: ctx.config.integrityWearFloor, ctx.config.integrityWearRate
   Sheets: Dial_Pulse, Reflection_Intake
@@ -5235,4 +5318,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1914
+**Functions mapped:** 1952

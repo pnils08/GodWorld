@@ -1,6 +1,6 @@
-# grok brief — draft move lines for the line library (engine-sheet, 2026-12-12, engine.403 Task 13)
+# agy brief — draft move lines for the line library (engine-sheet, 2026-12-12, engine.403 Task 13)
 
-**Write ONE file only: `docs/for-claude-review/2026-12-12-grok-move-lines.md`. Edit no other file, run no sheet write, no cron, no commit of code.** These are drafts; every line is approved word for word before anything loads.
+**Write ONE file only: `output/antigravity/2026-12-12-review-move-lines-draft.md`, committed alone. Edit no other file, run no sheet write, no cron, no code change.** (grok is not available today; this drafting job comes to you. engine-sheet checks each line against the rules below before it is shown.) These are drafts; every line is approved word for word before anything loads.
 
 Plan: `docs/plans/2026-12-11-housing-pressure-from-what-the-sim-tracks.md` §Move lines from the line library. Until now a household that moved got one of four coded phrases ("moving up from Temescal", "leaving Rockridge for a better fit"…). They are coming out. A move's words will be drawn from Event_Content_Ledger by what the move was.
 

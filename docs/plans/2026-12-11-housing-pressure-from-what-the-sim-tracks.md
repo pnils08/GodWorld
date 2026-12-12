@@ -136,6 +136,7 @@ pointers:
 | 9 | The picture shown (people who moved to another neighborhood, last four weeks, beside today's cell) | es | shown 2026-12-12 — not taken: the number stays as built, as housing demand |
 | 10 | Each reader, one at a time to him, before / after: what it does and says with the number as housing demand (Friction + rent lines, the paper's line, crisis channel, destination score, schools, quality of life, credit, ten-week verdict, the housing motion; then the text readers) | es | not started |
 | 11 | ~~Build the leaver count~~ | es | dropped 2026-12-12 (writer unchanged) |
+| 14 | Demand counts on the way in, not against the hood a household lives in (ruled 2026-12-12) — `scoreHoodFit_(…, livesThere)` | es | built on `e403-entry` (`7ca47b24a`, worktree `/root/GodWorld-e403entry`), 1 engine file; migrationRelocation 112/112 (two new cases fail on main), the four other suites loading the file pass. Replay on the record (C115–C119, week-of hood state, today's incomes): 33 household moves → 15 (by week 12/5/4/9/3 → 8/0/1/4/2); the 15 are 13 up, 2 down; pulled by rent 8, growth run 6, income level 1. Dillon (1.13), Keane (1.47), Okoro (1.11) fall under the 1.5 margin — the growth run alone no longer carries a household whose rent and income parts read 0. Not benched: SANDBOX 1004 is research-build's (engine.286). Shown to him 12-12 |
 | 12 | Bench each reader change that alters engine behaviour, ordinary weeks, shown before PROD | es | not started |
 | 13 | Move lines match the move and say up or down. Live C112–C119 check (73 moves): 46 'moving up' all to a richer hood; 19 'leaving X for a better fit' all to a lower-priced hood, every household out-earning the hood it left by 1.5x or more; 8 income / cost lines 7 lower, 1 richer (Jack London → Lake Merritt). On today's hood values the 19 turn on the destination score's growth (+1.5) and −pressure/4 terms — the money and class terms read 0 or near it for these incomes | es | check done 2026-12-12; the 19 put to him |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
@@ -173,9 +174,11 @@ pointers:
 
 ## Open questions
 
-- Task 13: does the demand number count against a hood for the people already living in it, or only for people trying to get in.
+- Task 14: under the entry-only rule the Dillon, Keane and Okoro moves to Piedmont Ave's growth run fall under the margin — whether a hood's good run alone should carry a household that can afford it.
 
 ## Changelog
+
+- 2026-12-12 (engine-sheet, S852) — Ruled: demand makes a hood harder to get into; it does not count against a household's own hood. Built on e403-entry (Task 14), tests pass, replay 33 → 15 household moves over C115–C119. Bench waits on the sandbox.
 
 - 2026-12-12 (engine-sheet, S852) — Direction: coded move phrases out, a move's line drawn by weight from Event_Content_Ledger by what the move was; demand keeps an effect on moving. Design written (§Move lines from the line library): why from the destination score's own parts, eight pools, seeded pick. Dillon's C117 move worked from the beat files: growth run 1.5 of the 2.0 margin, lower number 0.5.
 

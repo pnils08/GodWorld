@@ -53,6 +53,13 @@ Rotation (`pickPilot`: fewest flights this Cycle, then slot): Tue cast-5/6 (new)
 
 Nightly read from Wed 12-09 (Task 8): grep the episode log for `Handoff attempt 1 got no note`, `No handoff generated —` and `Handoff: partial note kept` — a kept partial still makes the sidecar read `handoffSaved: true`, so the table says "partial" when that line is there. Wilton (POP-00215) returns with no TODO.md, like Samson; neither gets a hand-written one. Spend: the sidecar's costUsd counts usage events and never included the handoff call; from Wed the handoff request carries the show's tag, so tag-side spend gains that call from night 4 on.
 
+### The night's clock (built 2026-12-11, not merged)
+
+- Found Thu 12-10: the brief says "About 20 minutes" and the client's between-turn prompt carries no time. Amara Osei read the night as past its twenty minutes at 12 and stopped (row above; C119 gap log, pipeline.129 night 5).
+- Client half: branch `p129-clock` at `b0b4af3` (worktree `/root/gw-commander-p129-clock`). `nightClockLine` / `nightWindowMinutes` in `src/loop.ts`; the commander puts `The night: N of about M minutes gone.` ahead of the continue prompt when env `UNDOCKED_WINDOW_MINUTES` is set; not set = no line. `src/clock.test.ts`; client 62/62.
+- Runner half, owed: the episode runner's spawn of the client passes its window in that env (GodWorld worktree `/root/GodWorld-p129clock`, branch `p129-clock`, no commit yet). The edit was stopped by the spend guard, which flags the runner file.
+- Lands only on his word on the line a pilot sees; merge outside 20:15–21:45.
+
 ## Builder rulings
 
 - 2026-12-08 — Samson's lost handoff (G-EC46), offered as "open the client fix as a new job, or leave it": "2 , then 1" — the fix is built. Carried as Task 7 here, not a new row: Task 4's goal (the handoff saves before the night is cut) is this row's and is not met while a long command can still lose it.
@@ -74,7 +81,9 @@ Nightly read from Wed 12-09 (Task 8): grep the episode log for `Handoff attempt 
 
 ## Changelog
 
-- 2026-12-11 (engine-sheet, S850) — Night 5 of 7 read (Thu 12-10): cast, briefs, stops, handoffs and canary clean; Samson's handoff saved (first TODO.md). Osei ended her own night at 15 m 30 s believing the twenty minutes were past — the pilot is shown no clock; her night cost ~$0.38 against Samson's ~$0.07. Left: Fri 12-11 and Sat 12-12.
+- 2026-12-11 (engine-sheet, S850) — The night's clock: client half built on client branch `p129-clock` (62/62), not merged; runner half held at the spend guard; the pilot-facing line waits on his word (§The night's clock).
+
+- 2026-12-11 (engine-sheet, S850) — Night 5 of 7 read (Thu 12-10): clean; Samson's first saved handoff. Osei ended her own night at 15 m 30 s reading the twenty minutes as past — no clock shown; ~$0.38 vs Samson's ~$0.07. Left: Fri 12-11, Sat 12-12.
 
 - 2026-12-08 (engine-sheet, S820) — Task 9 merged to client main `5764760` on the builder's word ("lets chase the captains log issue"): the captain's-log write has a deadline inside the runner's grace; agy review folded; flies Wed 12-09 20:30 with Task 8.
 

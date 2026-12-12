@@ -91,7 +91,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); 2 approved, lands Sat 2026-12-12 evening; stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
-| engine.286 | The wake is a turn: go 12-12; Tasks 1-4, 6 building on e286-aim (suites only). Next: bench, PROD, then the wake writes the aim (Task 7) | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
+| engine.286 | The wake is a turn: Tasks 1-4, 6 built on e286-aim, diff read. Next: bench after engine.295's, the debt-household case shown, PROD, then Task 7 | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing pressure: step 1 LIVE @260 (read C120 Sun 12-13). Step 2 as benched not taken (12-12): pressure = people leaving a hood. Next: rebuild to count leavers | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)

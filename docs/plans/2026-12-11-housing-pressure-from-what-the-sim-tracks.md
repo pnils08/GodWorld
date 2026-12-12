@@ -114,6 +114,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 (engine-sheet, S850) — Offline replay, live C112–C119, households leaving per hood in 4 Cycles: max 6 (Temescal); 34 of 36 leaving units were moving up. At 1 household = 1 point the bar-3 rent lines would fire in 3–6 hoods a week, the paper line never.
+
 - 2026-12-12 (engine-sheet, S850) — Ruled at the showing: housing pressure is how many people are leaving a hood; demand is separate; hardship is the rarest event. Step 2 as benched (rent-strain count) not taken, stays on e403-s2 unmerged. Live cell counts arrivals/growth: runs backwards.
 - 2026-12-12 (engine-sheet, S850) — Live C112–C119 from LifeHistory_Log: 73 moves, 65 moving up / better fit, 8 income fit. Left: Rockridge 12, Jack London 11, Temescal 9, Downtown 8, Uptown 7. West Oakland 1 left / 23 arrived, cell 8.5; Temescal cell 0.
 

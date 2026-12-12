@@ -592,7 +592,11 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     if (!(cfg.lifeEventFireChance > 0) || rng() >= cfg.lifeEventFireChance) continue; // a zero gate draws nothing
     var tierN = Number(row[c.iTier]);
     var aura = 1 + (tierN === 3 ? 0.15 : 0) + (driveThird[staff[i].ri] === 1 ? 0.2 : (driveThird[staff[i].ri] === -1 ? -0.1 : 0));
-    var ev = lifeEventRoll_(rng, cfg, growthThird[staff[i].bizId] || 0, aura);
+    // engine.286 N31: a stated WORK aim leans the sign one notch up, capped at +1 (0.6 → 0.8 at a
+    // mid-third employer); lifeEventRoll_ itself and its draws are unchanged.
+    var dieLean = growthThird[staff[i].bizId] || 0;
+    if (typeof maneuverAimHit_ === 'function' && maneuverAimHit_(ctx, row[c.iPop], 'work', 'work.die') === 'applied') dieLean = Math.min(1, dieLean + 1);
+    var ev = lifeEventRoll_(rng, cfg, dieLean, aura);
     if (ev.band === 'M' && !lifeEventCanHold_(row, c.iDS)) { ev.band = 'S'; out.demoted++; } // codex F2
     out.fired++; out[ev.dir]++; out[ev.band]++;
     var text = pick(ev.dir, ev.band, row, bz);
@@ -631,7 +635,16 @@ function applyEmployerSuccess_(ctx, cycle, roll, logRows, S, gapFactor) {
   var rows = book.rows, biz = book.biz, cols = book.cols;
   var iPop = cols.iPop, iIncome = cols.iIncome, iTier = cols.iTier, iLastPromo = cols.iLastPromo,
       iLife = cols.iLife, iEdu = cols.iEdu; // engine.144
-  var liftOf = function(r0) { return lifeEventLiftOf_(S, r0[iPop]); }; // engine.286 Task 2
+  // engine.286 N31: a stated WORK aim lifts the wait by the climb odds — the larger of a held
+  // medium break and the aim, never both. Read once per citizen (the comparator calls this often).
+  var aimLift = {};
+  var liftOf = function(r0) { // engine.286 Task 2
+    var lf = lifeEventLiftOf_(S, r0[iPop]);
+    if (typeof maneuverAimHit_ !== 'function') return lf;
+    var lp = String(r0[iPop] || '').trim();
+    if (!aimLift.hasOwnProperty(lp)) aimLift[lp] = maneuverAimHit_(ctx, lp, 'work', 'work.lift') === 'applied' ? maneuverClimbOdds_(ctx) : 0;
+    return aimLift[lp] > lf ? aimLift[lp] : lf;
+  };
   // codex review: a citizen the die already promoted or laid off this Cycle is not the budget's.
   var touched = S.lifeEventTouched || {};
   for (var tb in biz) {
@@ -1856,7 +1869,9 @@ function runCareerEngine_(ctx) {
         if (!mTags) continue;
         if (typeof maneuverPostureOf_ !== 'function') continue;
         var mPosture = maneuverPostureOf_(ctx, safeStr(mRow[iPopID]));
-        if (!mPosture || mPosture.posture !== 'climb') continue;
+        // engine.286 N31: an unblocked WORK aim is admitted as at climb (maneuverAtClimb_)
+        if ((!mPosture || mPosture.posture !== 'climb') &&
+            !(typeof maneuverAtClimb_ === 'function' && maneuverAtClimb_(ctx, safeStr(mRow[iPopID]), 'work', 'work.movers'))) continue;
         civicMovers.push({ r: mr, tags: mTags.split('|'), income: Number(mRow[iIncome]) || 0, pop: safeStr(mRow[iPopID]),
           edu: iEduLevel >= 0 ? credentialRankOf_(mRow, iEduLevel) : 0, eduLabel: iEduLevel >= 0 ? safeStr(mRow[iEduLevel]).trim() : '',
           tier: Math.round(Number(mRow[iTier])) || 4, oldBizId: mEmp });

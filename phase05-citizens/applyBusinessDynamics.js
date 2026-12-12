@@ -455,7 +455,6 @@ function bizWeekFactors_(cycle, before, d, cfg, spot) {
   else if (cfg && g1 >= cfg.bizGrowthCeil) out += ' (at the ceiling)';
   var said = parts.map(function(x) { return x[0] + ' ' + bizFmtPts_(x[1]); }).join('; ');
   out += parts.length ? '. ' + said.charAt(0).toUpperCase() + said.slice(1) + '.' : '. Nothing moved it.';
-  if (d.disrupted) out += ' Disrupted this week.';
   if (p.tax) out += ' Tax day: ' + bizFmtMoney_(p.tax) + ' paid.';
   if (spot) {
     var bits = [];

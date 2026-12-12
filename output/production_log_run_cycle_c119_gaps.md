@@ -442,3 +442,8 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **In progress:** an Opus read-only map of every non-sim source the civic system reads and what its output actually moves in the engine → `docs/for-claude-review/2026-12-11-es-civic-contaminant-map.md`. No edit made; the fix goes to the builder first.
 - **Builder, same thread:** "This isn't a bigger ghetto city , nothing about this is Oakland … the boom happened 16 years ago in this project". Then, correcting engine-sheet's reading of the INSTITUTIONS hood lines: "Nothing about those hood lines suggest it's active boom and the city is staying in a boom even if it started 16 years ago" — the city stays in a boom; growth is the steady state, never hardship.
 - **Rows:** civic.50 (the seats' rewrite, builder 12-01 "the council crons will all need a rewrite"), civic.53 (one system), engine.381.
+
+## 2026-12-12 — testNeighborhoodLoop fails two cases on main (engine-sheet, seen during engine.403)
+
+- **What:** `node scripts/testNeighborhoodLoop.js` on main = 67 passed, 2 failed: C2g3 ("checked 2280 suffixed 0" — no reaction line carries a venue suffix) and C8f ("one-sided: complain"). Same two on the engine.403 branches; not caused by them.
+- **Not built here.** The hood-reaction lines are engine.214's; whoever next cuts there reads these first.

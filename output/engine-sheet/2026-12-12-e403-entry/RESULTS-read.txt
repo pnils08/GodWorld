@@ -1,0 +1,101 @@
+
+C120 arm a: 12 households, 12 people
+   Hal Richmond: West Oakland (8.5) -> Piedmont Ave (2) up [opportunity]
+   Kevin Clark: Jack London (10) -> KONO (3) down [opportunity]
+   Lou Hollis: Rockridge (3.5) -> Piedmont Ave (2) down [opportunity]
+   Juliette Park: West Oakland (8.5) -> Lake Merritt (0) up [opportunity]
+   Mike Paulson: West Oakland (8.5) -> Piedmont Ave (2) up [opportunity]
+   Linda Chow: West Oakland (8.5) -> Piedmont Ave (2) up [opportunity]
+   Robert Hayes: West Oakland (8.5) -> East Oakland (0) down [cost]
+   Amal Nair: KONO (3) -> Downtown (10) up [opportunity]
+   Maeve Pillai: Chinatown (0) -> Piedmont Ave (2) up [opportunity]
+   Helena Voss-Adeyemi: Rockridge (3.5) -> Piedmont Ave (2) down [opportunity]
+   Priyanka Raman: West Oakland (8.5) -> Piedmont Ave (2) up [opportunity]
+   Marcus Tan: Fruitvale (10) -> KONO (3) down [opportunity]
+   life lines this Cycle 3497; Relocation lines 12; rent lines 33
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C120 arm b: 4 households, 4 people
+   Bryce Lee: Temescal (0) -> Downtown (10) up [opportunity]
+   Kendra Lyle-Nnamdi: East Oakland (0) -> West Oakland (8.5) up [opportunity]
+   Devin Castellanos: Dimond (0) -> Downtown (10) up [opportunity]
+   Luis Ferreira-Nash: Glenview (0) -> KONO (3) up [opportunity]
+   life lines this Cycle 3483; Relocation lines 4; rent lines 43
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C121 arm a: 9 households, 13 people
+   Henry Rivas: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   Ariana Reyes +1: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   Priya Nair +2: Downtown (10) -> Rockridge (3) up [opportunity]
+   Darius Cike: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   Wilson Shepard: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   Austin Reaves: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   Theodore Lindqvist: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   Tomas Reinholt: Laurel (0) -> West Oakland (9.5) up [opportunity]
+   Grace Oyelaran +1: West Oakland (9.5) -> Rockridge (3) up [opportunity]
+   life lines this Cycle 3373; Relocation lines 13; rent lines 45
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C121 arm b: 2 households, 3 people
+   John Ellis: Laurel (0) -> Rockridge (3) up [opportunity]
+   Ximena Salcedo +1: San Antonio (0) -> KONO (4) up [opportunity]
+   life lines this Cycle 3451; Relocation lines 3; rent lines 47
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C122 arm a: 8 households, 11 people
+   Danny Horn: Temescal (0) -> Lake Merritt (0) up [opportunity]
+   Tobert Lewis +1: Downtown (10) -> Lake Merritt (0) up [opportunity]
+   Collete Allen: Laurel (0) -> Downtown (10) up [opportunity]
+   Gloria Meeks +2: Downtown (10) -> Lake Merritt (0) up [opportunity]
+   Wendell Carter Jr.: Piedmont Ave (4) -> Lake Merritt (0) up [opportunity]
+   Desmond Achebe: West Oakland (10) -> Lake Merritt (0) up [opportunity]
+   Helena Voss-Adeyemi: Piedmont Ave (4) -> Lake Merritt (0) up [opportunity]
+   Naomi Castellanos: Piedmont Ave (4) -> Lake Merritt (0) up [opportunity]
+   life lines this Cycle 3480; Relocation lines 11; rent lines 36
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C122 arm b: 3 households, 5 people
+   Isabel Lopes +1: Fruitvale (10) -> West Oakland (10) up [opportunity]
+   Manju Abebe +1: Chinatown (0) -> Rockridge (3.5) up [opportunity]
+   Hector Quintanilla: East Oakland (0) -> Jack London (10) up [opportunity]
+   life lines this Cycle 3488; Relocation lines 5; rent lines 27
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C123 arm a: 6 households, 7 people
+   Lucia Polito +1: Fruitvale (10) -> Piedmont Ave (3.5) up [opportunity]
+   Arturo Ramos: Laurel (0) -> Piedmont Ave (3.5) up [opportunity]
+   Ernesto Quintero: Baylight District (0) -> Piedmont Ave (3.5) up [opportunity]
+   Benjamin Tsai: Chinatown (0) -> Downtown (10) up [opportunity]
+   Naomi Fairweather: Adams Point (0) -> Chinatown (0) down [opportunity]
+   Dominic Okeke-Brandt: Laurel (0) -> West Oakland (10) up [opportunity]
+   life lines this Cycle 3547; Relocation lines 7; rent lines 35
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+C123 arm b: 4 households, 7 people
+   Arturo Ramos: Laurel (0) -> Rockridge (4.5) up [opportunity]
+   Collete Allen: Laurel (0) -> Downtown (10) up [opportunity]
+   Tomás Villanueva +3: San Antonio (0) -> Rockridge (4.5) up [opportunity]
+   Naomi Fairweather: Adams Point (0) -> Chinatown (0) down [opportunity]
+   life lines this Cycle 3511; Relocation lines 7; rent lines 42
+   hook: HOUSING_PRESSURE_HIGH | Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   hook: HOUSING_PRESSURE_HIGH | West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   Engine_Errors rows 11
+
+TOTAL a: 35 household moves, 43 people, up 29, down 6, left a hood at 10: 7, reasons {"opportunity":34,"cost":1}
+
+TOTAL b: 13 household moves, 19 people, up 12, down 1, left a hood at 10: 1, reasons {"opportunity":13}
+same household same Cycle in both arms: 2; only in a: 33; only in b: 11

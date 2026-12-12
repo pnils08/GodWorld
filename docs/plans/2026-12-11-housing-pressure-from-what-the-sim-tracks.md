@@ -178,6 +178,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 17:58 (engine-sheet, S852) — Move lines: pool `lifeEvent.move.up` approved, all eight as drafted. Pool 2 (`lifeEvent.move.down`) shown.
+
 - 2026-12-12 17:50 (engine-sheet, S852) — Move lines: agy drafted six pools, 40 lines, 17:34 (`output/antigravity/2026-12-12-review-move-lines-draft.md`, `9ebf4168f`, one file). Checked line by line: no full stop, capital, number, unknown token, engine word, hardship or rent-rise word; no repeated opener in a pool; direction plain in all 40. Read against the code: 'pricier' is true of a richer hood (rent is rendered from income); `up.growth` #4 says the streets left were less calm — not something the move knows. e403-lines `90abdd1ba`: a growth line is drawn only when the hood moved to is on a growth run. Approval word for word, one pool at a time: pool 1 (`lifeEvent.move.up`) shown.
 
 - 2026-12-12 17:27 (engine-sheet, S852) — The weekly line drafter (run-cycle step 5.6) landed on main (`a99a17de7`, merge `3b7ab7342`): each hood is handed as `housingDemand` + `trajectory`; `displacement` is out of the facts and out of the gate list the model is offered; the offline backend's two lines from the number are gone. Its offline test 60/60 (run on the spend unlock set by hand 17:24; no paid call); the two other suites loading it pass. Not run: the script itself against live facts — the step guard holds it to the run-cycle chain; first real run is C120's step 5.6. The loader still accepts a `displacement` gate (0 rows use it).

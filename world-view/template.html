@@ -825,7 +825,7 @@ scene.fog = new THREE.FogExp2(0x000000, 0.0115);
 // What a part sets: the painted sky, the sky's colours the water reflects, the haze, the sky light and the sun (colour,
 // strength, side), the bloom, how brightly lit windows show (`win`, every material with a lit-window map) and how
 // brightly lamps, headlights, neon and beacons show (`glow`, every additive material). A room's own lamps stay lit.
-var LOOK_ON = !!DATA.look; // each street's own dress (life-look.js): on a page built with LOOK=1
+var LOOK_ON = !!DATA.look, ROOMS_ON = !!DATA.rooms; // each street's own dress (life-look.js; on unless built with LOOK=0), and a trade's own room (built with ROOMS=1)
 var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? composer.passes[1] : null;
 var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
 function lightFor(part) {
@@ -2223,12 +2223,12 @@ function enterPlace(b, part) {
   if (STAGE) { BAR = false; FOOD = true; } if (FAITH || CLINIC) { BAR = false; FOOD = false; }
   var SHOP = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && /retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|book|vintage|florist|hardware|cleaners|menswear/i.test(nm);
   var OFFICE = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !SHOP && /research|architect|construction|systems|software|tech|law|consult|engineer|office|studio|public safety|crisis|authority|agency|media|financ|bank|insurance|real estate/i.test(KS);
-  // a trade's own room (a street's own look; off without the switch): only a room that would otherwise be the general
+  // a trade's own room (ROOMS=1; off without the switch): only a room that would otherwise be the general
   // one changes, and only on the row's own words. The sector first: a sector that says bar is a bar, one that names
   // desk work is an office. Where the sector says no more than "Services", the name: a laundry, a barber, a press.
   // A name that tells nothing (a mover, a tailor's neighbour) keeps the general room. "Moltbook" is not a bookshop.
   var TRADE = '', SECBAR = false;
-  if (LOOK_ON && COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !STAGE) {
+  if (ROOMS_ON && COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !STAGE) {
     if (SHOP && !/retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|\bbooks?\b|vintage|florist|hardware|cleaners|menswear/i.test(nm)) SHOP = false; // "book" inside another word is not a bookshop; any other shop word still makes a shop
     if (!SHOP && !OFFICE) {
       var BYNAME = /services|\bclub\b/i.test(KS); // the name is read only where the sector says no more than this

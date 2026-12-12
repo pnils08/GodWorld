@@ -11,8 +11,8 @@
 //      (stadiums, theaters, city hall, houses of worship, the market) come from the
 //      Business_Ledger in build.js, each on its own parcel.
 //
-// look: the street's own dress, drawn by life-look.js when the page is built with LOOK=1 (off until the builder
-//      has seen it). Every choice hangs off a phrase of that neighborhood's canon paragraph, listed in `why`;
+// look: the street's own dress, drawn by life-look.js (on since 2026-12-12; LOOK=0 builds the page
+//      without it). Every choice hangs off a phrase of that neighborhood's canon paragraph, listed in `why`;
 //      build.js refuses to build if one is no longer in INSTITUTIONS.md.
 //   tones   wall colours a building takes one of (the street's `tone` when absent)
 //   wall    another wall kind for the street's buildings ('flats': new-build housing)

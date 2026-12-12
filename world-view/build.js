@@ -469,9 +469,10 @@ hoods.forEach(h => {
     (st.look.why || []).forEach(w => { if (!canon.includes(w)) missing.push(h.name + ': look phrase not in INSTITUTIONS.md: ' + w); });
   }
 });
-// LOOK=1 builds the page with each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws
-// it). Off by default until the builder has seen it: without it the page is the one before, lot for lot.
-const LOOK = process.env.LOOK === '1';
+// Each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws it): on since 2026-12-12, when
+// the pictures of all 22 streets got a yes. LOOK=0 builds the page without it, lot for lot the page before.
+// ROOMS=1 builds a trade's own room (template.html TRADE, life-rooms.js P.trade): its own switch, off until it has its yes.
+const LOOK = process.env.LOOK !== '0', ROOMS = process.env.ROOMS === '1';
 if (missing.length && require.main === module) { console.error(missing.join('\n')); process.exit(1); }
 
 // ---------- parcels ----------
@@ -963,7 +964,8 @@ try {
 const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(h => { const n = h.people.filter(p => all.has(p.id)).length; if (n) byHood[h.name] = n; }); return { all: all.size, hoods: byHood }; };
 const data = {
   cycle: +CYCLE,
-  look: LOOK ? 1 : undefined, // (absent with the switch off: the page's data is then the page before, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
+  rooms: ROOMS ? 1 : undefined, // a trade's own room (ROOMS=1; off until approved)
+  look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },

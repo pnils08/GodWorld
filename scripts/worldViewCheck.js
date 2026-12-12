@@ -340,7 +340,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const landmark = sources.style?.LANDMARKS?.[key];
       if (landmark && !sources.canon?.includes(landmark)) fail('canon', h.name, `landmark absent from canon: ${landmark}`);
     }
-    // The street's own dress (hoods.js look; drawn only on a page built with LOOK=1): every entry names at least one
+    // The street's own dress (hoods.js look; not drawn on a page built with LOOK=0): every entry names at least one
     // phrase of the canon file, and each is in it. New-build walls and pavement furniture are on a page only when the
     // look is on.
     if (st?.look) {

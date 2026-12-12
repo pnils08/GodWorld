@@ -1,5 +1,5 @@
 // A street's own dress. LIFE.look(kit) is called once per place, after the lots, lamps, traffic and street detail are
-// built and before the people. It runs only on a page built with LOOK=1 (build.js; off until the builder has seen it).
+// built and before the people. It runs unless the page is built with LOOK=0 (build.js; on since 2026-12-12).
 //
 // Two sources, neither of them this file:
 //   k.ST.look   hoods.js: the pavement, the line along the roofs, what stands on them, what stands proud of a front,

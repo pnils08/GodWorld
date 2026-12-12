@@ -141,6 +141,7 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 | A4 | The city count lives on the census as its own System; readers already filter by System | rb | Design 8; G9–G11 |
 | A5 | The ordinary week as shown is right: about 417 treated and sent home citywide, one or two followed people most weeks, a visit never a stay. `careVisitPerResident` seeds at 0.001 | ruling 2026-12-12 | §The ordinary week; Task 4 |
 | A6 | Place: Fruitvale → Fruitvale Community Clinic (BIZ-00026); Temescal → Temescal Urgent Care (BIZ-00218); Rockridge → Dillon Clinic (BIZ-00182); Piedmont Ave → Piedmont Avenue Medical Center (BIZ-00025); the other 18 hoods → Oakland Hospital (BIZ-00015). The dentist, optometry, specialists, Estuary Pediatrics and the Temescal health center are not places of a small visit | ruling 2026-12-12 | Design 7; G17; Business_Ledger dump read 2026-12-12 |
+| A7 | A small ambulance call stops counting as an illness: its page line moves off `[Health]` to the visit mark, so it no longer multiplies natural-death odds or counts toward the three that stop the health roll; it counts as one of the week's small visits. Its owed wake stands (the chaos pin follows the config's tag, wakePerception.js:1357); after the owed window the line rides as texture, not a salient slot (G26) | ruling 2026-12-12 | Design 4; Task 6; G6, G26 |
 
 ### Needs proof
 
@@ -167,7 +168,6 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 
 ## Open questions
 
-- Should a small ambulance call, like a twisted ankle at the curb, stop counting on the person's page as an illness — the mark that today makes a natural death half again as likely for a while, and three of which stop further illnesses? (Yes also takes the call out of the events the person's own wake holds as salient, G26.) — blocks Task 6.
 - Does being seen for something small leave the person a little shaken that week, the way a cold on their page does today (the household ailment line, tag `Health`, composure −2: runHouseholdEngine.js:694-695, citizenDialMap.js:128)? — blocks Task 7.
 - Are these the small things people here get seen for, in these words: [the drafted list and lines, shown]? — blocks the ECL load and Task 11.
 
@@ -179,3 +179,4 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 - 2026-12-12 (research-build) — Task 4 built on e404-visits (`cde6bf957`): hood visits in the demand, no draw; dial self-arms at 0.001; carry seeded and saved. Demand suite 42 / 0; census, accounting, talk-back, contract, chaos suites green. External plan review not yet run (no reviewer lane idle).
 - 2026-12-12 (research-build) — Ruled: the place list as shown (A6). Three world calls open: the small ambulance call's mark, whether a visit moves the person's week, the words.
 - 2026-12-12 (research-build) — Task 3 built (`0ff324e1d`): kinds (the three ruled) and places (A6) in `utilities/careVisitConfig.js`; one-draw uniform kind pick, draw-free place. Suite 14 / 0.
+- 2026-12-12 (research-build) — Ruled: a small ambulance call stops counting as an illness (A7); Task 6 moves `minor_injury` to the visit mark. Two world calls open: whether a visit moves the person's week, the words.

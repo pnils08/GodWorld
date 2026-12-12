@@ -330,10 +330,11 @@ console.log('A3 pressure lane household move');
   const moveLines = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-[A-Z][a-z]+-(Up|Down)-M$/.test(a.row[3]));
   assert('LifeHistory line per moved member', moveLines.length === 3, String(moveLines.length));
 
-  assert('line names both hoods and the why', moveLines.every(a => /moved from Highgate to Lowmarket — /.test(a.row[4])), moveLines[0] && moveLines[0].row[4]);
-  assert('move log and hook describe income fit, not displacement or being priced out',
-    moveLines.every(a => /income fit|household income/.test(a.row[4]) && !/displaced|priced out/.test(a.row[4])) &&
-    /income fit|household income/.test(moveHooks[0].description) && !/displaced|priced out/.test(moveHooks[0].description));
+  // engine.403 Task 13: the words come from Event_Content_Ledger; this harness loads no tab, so the move is written bare
+  assert('line names both hoods (no pool on the tab: the bare move)', moveLines.every(a => a.row[4] === 'moved from Highgate to Lowmarket'), moveLines[0] && moveLines[0].row[4]);
+  assert('no coded phrase on the log or the hook (income fit, better fit, moving up, displaced, priced out)',
+    moveLines.every(a => !/income fit|household income|better fit|moving up|displaced|priced out/.test(a.row[4])) &&
+    !/income fit|household income|better fit|moving up|displaced|priced out/.test(moveHooks[0].description));
   assert('no LifeHistory line for the bystander', !appendIntents.some(a => a.row[1] === 'POP-13'));
 }
 
@@ -546,7 +547,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
     assert('GAME-clock renter moves like anyone', sl[0][col('Neighborhood')] !== 'Lowmarket', sl[0][col('Neighborhood')]);
     assert('ENGINE-clock twin moves too', sl[1][col('Neighborhood')] !== 'Lowmarket', sl[1][col('Neighborhood')]);
     const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
-    assert('a move into a richer hood (Lowmarket → Highgate) reads moving up', hk && hk.neighborhood === 'Highgate' && /moving up from Lowmarket/.test(hk.description), hk && hk.description);
+    assert('a move into a richer hood (Lowmarket → Highgate) carries direction up on its hook', hk && hk.neighborhood === 'Highgate' && hk.moveDirection === 'up' && !/moving up from/.test(hk.description), hk && JSON.stringify(hk));
   }
   // Without the wealth engine loaded the mover must fail loudly, never skip the sale.
   delete global.planOwnerMove_;
@@ -629,8 +630,8 @@ console.log('engine.381 A — a planner past the move-up bar reads moving up');
   const down = move(40000);   // under the bar -> the cost move, unchanged
   assert('engine.381: a planner past the bar moves', up.hood !== 'Middleton' && !!up.tag, JSON.stringify(up));
   assert('engine.381: ...logged opportunity, never cost or displaced', up.reason === 'opportunity', JSON.stringify(up));
-  assert('engine.381: ...with the move-up line and tag', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /moving up from Middleton|leaving Middleton for a better fit/.test(up.text || '') && !/housing costs|income fit favored/.test(up.text || ''), JSON.stringify(up));
-  assert('engine.381: a planner under the bar is unchanged (cost line, Composure-Down)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /housing costs/.test(down.text || ''), JSON.stringify(down));
+  assert('engine.381: ...with the move-up tag (words: engine.403 Task 13, none coded)', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /^moved from Middleton to \w+$/.test(up.text || ''), JSON.stringify(up));
+  assert('engine.381: a planner under the bar is unchanged (cost reason, Composure-Down; no coded words)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /^moved from Middleton to \w+$/.test(down.text || ''), JSON.stringify(down));
 }
 // ═══ engine.381: the week's moves as one count line for the beat ═══
 console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
@@ -705,6 +706,66 @@ console.log('engine.403 demand counts on the way in, not against the hood a hous
   const hoods = { Home: { rent: 1875, income: 75000, trajectory: 'decay', pressure: 0 }, Wanted: at(10), Quiet: at(0) };
   const pick = bestHoodForMoney_(hoods, ['Wanted', 'Quiet', 'Home'], 75000, 0, {}, 'Home');
   assert('two hoods alike but for the number: the mover is placed in the one at 0', pick && pick.name === 'Quiet', JSON.stringify(pick));
+}
+// ═══ engine.403 Task 13: a move's words are drawn from Event_Content_Ledger by what the move was ═══
+console.log('engine.403 Task 13 — move lines from the line library');
+{
+  const MTsrc = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/migrationTrackingEngine.js'), 'utf8');
+  const M = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + MTsrc + '\nreturn { scoreHoodFit_, moveWhy_, moveLineStream_, RELOCATION };')();
+  // 1. the score is the number it was: the old sum, written out, against the new one on a sweep
+  const oldScore = (inc, h) => { const b = h.rent / (inc / 12); let sc = 0; sc += Math.max(0, 4 - Math.abs(b - M.RELOCATION.TARGET_BURDEN) * 20); if (h.trajectory === 'growth') sc += 1.5; else if (h.trajectory === 'decay') sc -= 2; sc -= h.pressure / 4; sc += Math.max(0, 3 - Math.abs(inc - h.income) / 25000); return sc; };
+  let same = 0, n = 0;
+  for (const inc of [30000, 61234, 98765, 150000, 420000, 13e6]) for (const tr of ['growth', 'steady', 'decay']) for (const pr of [0, 0.5, 3.35, 7, 10]) for (const med of [68341, 100579, 162254]) {
+    n++; const h = { rent: Math.round(med * 0.3 / 12), income: med, trajectory: tr, pressure: pr };
+    const f = M.scoreHoodFit_(inc, h); if (f.score === oldScore(inc, h) && Math.abs(f.parts.rent + f.parts.growth + f.parts.demand + f.parts.level - f.score) < 1e-9) same++;
+  }
+  assert('the score equals the old sum on ' + n + ' cases, and its four parts add up to it', same === n, same + '/' + n);
+  // 2. the why
+  const P = (rent, growth, level) => ({ rent, growth, demand: 0, level });
+  assert('why: the rent part gained most', M.moveWhy_(P(1, 0, 0), P(3, 0, 0.5)) === 'rent');
+  assert('why: the run gained most (decay → growth)', M.moveWhy_(P(2, -2, 1), P(2.5, 1.5, 1)) === 'growth');
+  assert('why: the income level gained most', M.moveWhy_(P(1, 0, 0), P(1, 0, 2)) === 'level');
+  assert('why: a tie goes to rent, then growth', M.moveWhy_(P(0, 0, 0), P(1.5, 1.5, 1.5)) === 'rent' && M.moveWhy_(P(2, 0, 0), P(2, 1.5, 1.5)) === 'growth');
+  assert('why: demand is never the answer, whatever it reads', M.moveWhy_({ rent: 0, growth: 0, demand: -2.5, level: 0 }, { rent: 0.1, growth: 0, demand: 0, level: 0 }) === 'rent');
+  assert('the line stream is the same for the same Cycle and differs across Cycles', M.moveLineStream_(120)() === M.moveLineStream_(120)() && M.moveLineStream_(120)() !== M.moveLineStream_(121)());
+
+  // 3. end to end, with the shared urn loaded as the engine has it (flat namespace)
+  const CR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runCivicRoleEngine.js'), 'utf8') + '\nreturn { eclPoolLines_, eclUrnPick_ };')();
+  const run = (lines, nCit) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const sl = []; for (let i = 0; i < (nCit || 1); i++) sl.push(citizen('POP-13' + i, 'Vera', 'Rich' + i, 'Lowmarket', 160000, { edu: 'masters' }));
+    let calls = 0; const ctx = buildCtx(sl, [], () => { calls++; return 0.0; });
+    if (lines) ctx.summary.contentLedger = { lines };
+    runBoth(ctx);
+    return { hoods: sl.map(r => r[col('Neighborhood')]).join(','), calls, S: ctx.summary,
+      texts: appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4]),
+      hook: ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED') };
+  };
+  const L = (...t) => t.map(text => ({ text, weight: 1 }));
+  const bare = run(null);
+  global.eclPoolLines_ = CR.eclPoolLines_; global.eclUrnPick_ = CR.eclUrnPick_;
+  try {
+    const none = run({});
+    assert('no move pool on the tab: the bare move, counted', none.texts[0] === 'moved from Lowmarket to Highgate' && none.S.moveLines.bare === 1 && none.S.moveLines.drawn === 0, JSON.stringify([none.texts, none.S.moveLines]));
+    const why = none.hook.moveWhy;
+    assert('the hook carries up and one of the three whys', none.hook.moveDirection === 'up' && ['rent', 'growth', 'level'].indexOf(why) >= 0, JSON.stringify(none.hook));
+    const full = run({ ['lifeEvent.move.up.' + why]: L('left {from} because {to} suited the household better'), 'lifeEvent.move.up': L('PLAIN UP'), 'lifeEvent.move.down': L('PLAIN DOWN'), ['lifeEvent.move.down.' + why]: L('WRONG DIRECTION') });
+    assert('the line is the pool\'s for this direction and why, {from} and {to} filled', full.texts[0] === 'moved from Lowmarket to Highgate — left Lowmarket because Highgate suited the household better', full.texts[0]);
+    assert('the hook says the same words', / moved from Lowmarket to Highgate — left Lowmarket because Highgate suited the household better$/.test(full.hook.description), full.hook.description);
+    assert('counted by pool', full.S.moveLines.drawn === 1 && full.S.moveLines.bare === 0 && full.S.moveLines.byPool['up.' + why] === 1, JSON.stringify(full.S.moveLines));
+    const plain = run({ 'lifeEvent.move.up': L('PLAIN UP'), 'lifeEvent.move.down': L('PLAIN DOWN') });
+    assert('no pool for this why: the plain pool of the direction', plain.texts[0] === 'moved from Lowmarket to Highgate — PLAIN UP' && plain.S.moveLines.byPool.up === 1, JSON.stringify([plain.texts, plain.S.moveLines]));
+    const other = run({ ['lifeEvent.move.down.' + why]: L('WRONG DIRECTION'), 'lifeEvent.move.down': L('PLAIN DOWN') });
+    assert('only the other direction has lines: the bare move, never a down line on an up move', other.texts[0] === 'moved from Lowmarket to Highgate' && other.S.moveLines.bare === 1, JSON.stringify(other.texts));
+    // the run's dice: with or without lines the same people move to the same hoods on the same number of rolls
+    const many0 = run({}, 60), many1 = run({ 'lifeEvent.move.up': L('one', 'two', 'three'), 'lifeEvent.move.down': L('d') }, 60);
+    assert('60 movers: the same hoods and the same count of dice rolls with lines as without', many0.hoods === many1.hoods && many0.calls === many1.calls && bare.calls === none.calls, many0.calls + ' / ' + many1.calls);
+    assert('three moves, a pool of three: three different lines (no repeat while one is unused)', many1.texts.length === 3 && new Set(many1.texts).size === 3, JSON.stringify(many1.texts));
+    const again = run({ 'lifeEvent.move.up': L('one', 'two', 'three'), 'lifeEvent.move.down': L('d') }, 60);
+    assert('the same Cycle draws the same lines on a second run', JSON.stringify(again.texts) === JSON.stringify(many1.texts));
+  } finally { delete global.eclPoolLines_; delete global.eclUrnPick_; }
+  assert('without the urn in scope (a harness): the bare move', bare.texts[0] === 'moved from Lowmarket to Highgate', bare.texts[0]);
+  assert('no coded move phrase is left in the engine file', !/moving up from|for a better fit|income fit favored|between household income and housing costs/.test(MTsrc.replace(/\/\/.*$/gm, '')));
 }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

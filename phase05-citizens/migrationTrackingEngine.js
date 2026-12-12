@@ -549,20 +549,76 @@ function scoreHoodFit_(unitIncome, hood, livesThere) {
   var monthly = unitIncome / 12;
   if (monthly <= 0) return null;
   var burden = hood.rent / monthly;
-  var score = 0;
+  // engine.403 Task 13: the score keeps its four parts, so a move can say which one carried it (moveWhy_).
+  var parts = { rent: 0, growth: 0, demand: 0, level: 0 };
   // Affordability: peak at TARGET_BURDEN, falls off both directions
-  score += Math.max(0, 4 - Math.abs(burden - RELOCATION.TARGET_BURDEN) * 20);
+  parts.rent = Math.max(0, 4 - Math.abs(burden - RELOCATION.TARGET_BURDEN) * 20);
   // Trajectory: growth pulls, decay repels
-  if (hood.trajectory === 'growth') score += 1.5;
-  else if (hood.trajectory === 'decay') score -= 2;
+  if (hood.trajectory === 'growth') parts.growth = 1.5;
+  else if (hood.trajectory === 'decay') parts.growth = -2;
   // engine.403 (ruled 2026-12-12): HousingPressure is housing demand — a wanted hood is harder to get
   // into. It counts against a hood being entered, never against the hood a household already lives in
   // (livesThere): before, the same subtraction on the mover's own hood sent households out of every hood
   // at 10 (18 of 33 recorded moves C115–C119 cleared the margin only for that).
-  if (!livesThere) score -= hood.pressure / 4;
+  if (!livesThere) parts.demand = -(hood.pressure / 4);
   // Class alignment: income proximity to hood median
-  score += Math.max(0, 3 - Math.abs(unitIncome - hood.income) / 25000);
-  return { score: score, burden: burden };
+  parts.level = Math.max(0, 3 - Math.abs(unitIncome - hood.income) / 25000);
+  // summed in the order the terms were added before the parts existed — the score is the same number
+  var score = 0;
+  score += parts.rent;
+  score += parts.growth;
+  score += parts.demand;
+  score += parts.level;
+  return { score: score, burden: burden, parts: parts };
+}
+
+// engine.403 Task 13 — what carried a move: the part of the score that gained most, the hood moved to over
+// the hood left. 'rent' (the rent sits better against the household's income), 'growth' (the hood's run:
+// growth pulls, decay repels), 'level' (the household's income sits nearer the hood's own). Demand is never a
+// gain — it counts only against the hood being entered. A tie goes to the first in MOVE_WHYS_. Pure.
+var MOVE_WHYS_ = ['rent', 'growth', 'level'];
+function moveWhy_(fromParts, toParts) {
+  var why = MOVE_WHYS_[0], top = -Infinity;
+  for (var i = 0; i < MOVE_WHYS_.length; i++) {
+    var k = MOVE_WHYS_[i];
+    var gain = (Number(toParts && toParts[k]) || 0) - (Number(fromParts && fromParts[k]) || 0);
+    if (gain > top) { top = gain; why = k; }
+  }
+  return why;
+}
+
+// engine.403 Task 13 — the move's words come from Event_Content_Ledger, never from this file: one pick from
+// the pool lifeEvent.move.<up|down>.<why>, else the plain lifeEvent.move.<up|down> pool (the shared urn's own
+// fallback, eclUrnPick_ in runCivicRoleEngine.js — no line twice in a Cycle while another is unused).
+// {from} and {to} are filled. The pick runs on its own stream seeded from the Cycle, not the run's dice:
+// who moves, and every roll after a move, are what they were before the words moved to the tab. Both pools
+// empty → '' (the caller writes the bare move) and the Cycle's count in S.moveLines.bare.
+function moveLineStream_(cycle) {
+  var h = 2166136261, str = 'move-lines|' + cycle;
+  for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  var seed = h;
+  return function() {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function moveLine_(ctx, cycle, dir, why, fromHood, toHood) {
+  var S = ctx.summary;
+  if (!S.moveLines) S.moveLines = { drawn: 0, bare: 0, byPool: {} };
+  var has = function(key) { return typeof eclPoolLines_ === 'function' && eclPoolLines_(S, key).length > 0; };
+  var base = 'lifeEvent.move';
+  if (typeof eclUrnPick_ !== 'function' || (!has(base + '.' + dir + '.' + why) && !has(base + '.' + dir))) {
+    S.moveLines.bare++;
+    return '';
+  }
+  if (!ctx._moveLineRng || ctx._moveLineCycle !== cycle) { ctx._moveLineRng = moveLineStream_(cycle); ctx._moveLineDraws = {}; ctx._moveLineCycle = cycle; }
+  var text = eclUrnPick_(ctx._moveLineRng, S, base, dir, why, ctx._moveLineDraws, [], 'hardcoded.move.' + dir, false);
+  var pool = has(base + '.' + dir + '.' + why) ? dir + '.' + why : dir;
+  S.moveLines.drawn++;
+  S.moveLines.byPool[pool] = (S.moveLines.byPool[pool] || 0) + 1;
+  return String(text).replace(/\{from\}/g, fromHood).replace(/\{to\}/g, toHood);
 }
 
 // The move's destination pick: among hoods (in the order given) whose admission band
@@ -580,7 +636,7 @@ function bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState
     if (!fit || fit.burden > RELOCATION.MAX_BURDEN) continue;
     if (!best || fit.score > best.score) { best = fit; bestName = name; }
   }
-  return best ? { name: bestName, score: best.score, burden: best.burden } : null;
+  return best ? { name: bestName, score: best.score, burden: best.burden, parts: best.parts } : null;
 }
 
 // engine.161: the per-cycle move ceiling = World_Config relocationMaxShare × the
@@ -777,29 +833,32 @@ function processRelocations_(ctx, cycle) {
     var reason, phrase, moveTag;
     // engine.381 (ruling 1, 2026-12-08): a planning unit whose income clears the plain move-up bar
     // (MISFIT_INCOME_RATIO x the hood median — money only, neither the openness easing nor the rigid gate)
-    // is moving up: the opportunity reason, the misfit lane's own line and tag, never cost or displaced.
+    // is moving up: the opportunity reason and the misfit lane's own tag, never cost or displaced.
     // Who moves and where are unchanged — the lane's odds and the destination scorer ran above.
     var earnsUp = lane === 'pressure' && unit.income >= current.income * RELOCATION.MISFIT_INCOME_RATIO;
+    // the misfit lane sorts to the best FIT, which is not always a richer hood
+    var upward = hoods[bestName].income > current.income;
     if (earnsUp) {
       reason = MIGRATION_REASONS.OPPORTUNITY;
-      var upwardP = hoods[bestName].income > current.income;
-      phrase = (upwardP ? 'moving up from ' + unit.hood : 'leaving ' + unit.hood + ' for a better fit') + (ownerReceipt ? ' — ' + ownerReceipt.phrase : '');
-      moveTag = upwardP ? 'Relocation-Drive-Up-M' : 'Relocation-Composure-Up-M';
+      moveTag = upward ? 'Relocation-Drive-Up-M' : 'Relocation-Composure-Up-M';
     } else if (unit.maxRisk >= 9) {
       reason = MIGRATION_REASONS.DISPLACED;
-      phrase = 'household income fit favored ' + bestName + ' over ' + unit.hood;
       moveTag = 'Relocation-Composure-Down-M';
     } else if (lane === 'pressure') {
       reason = MIGRATION_REASONS.COST;
-      phrase = 'moving for a better fit between household income and housing costs';
       moveTag = 'Relocation-Composure-Down-M';
     } else {
       reason = MIGRATION_REASONS.OPPORTUNITY;
-      // the misfit lane sorts to the best FIT, which is not always a richer hood
-      var upward = hoods[bestName].income > current.income;
-      phrase = (upward ? 'moving up from ' + unit.hood : 'leaving ' + unit.hood + ' for a better fit') + (ownerReceipt ? ' — ' + ownerReceipt.phrase : '');
       moveTag = upward ? 'Relocation-Drive-Up-M' : 'Relocation-Composure-Up-M';
     }
+    // engine.403 Task 13 (2026-12-12: the coded move phrases come out; a move's line is drawn by weight from
+    // Event_Content_Ledger by what the move was). Up or down = the hood moved to against the hood left, by
+    // MedianIncome; why = the part of the destination score that carried it. The owner's receipt is a fact
+    // and stays appended. No pool on the tab → the bare move.
+    var moveDir = upward ? 'up' : 'down';
+    var moveWhy = moveWhy_(currentFit.parts, best.parts);
+    var moveWords = moveLine_(ctx, cycle, moveDir, moveWhy, unit.hood, bestName);
+    phrase = moveWords + (ownerReceipt ? (moveWords ? ' — ' : '') + ownerReceipt.phrase : '');
 
     // ── Execute: mutate every member row in ctx.ledger (Phase 10 commits) ──
     for (var m = 0; m < unit.rowIdxs.length; m++) {
@@ -817,7 +876,7 @@ function processRelocations_(ctx, cycle) {
     // later — from the cron-wake point of view citizens teleported.
     // engine.299: the move is written to each member's LifeHistory cell (Phase 9 folds the cell) as well as the
     // log, with the same graded tag — before, the log carried a bare 'Neighborhood' and the cell nothing.
-    var moveText = 'moved from ' + unit.hood + ' to ' + bestName + ' — ' + phrase;
+    var moveText = 'moved from ' + unit.hood + ' to ' + bestName + (phrase ? ' — ' + phrase : '');
     var moveStamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);
     for (var lh = 0; lh < unit.rowIdxs.length; lh++) {
       var lhRow = rows[unit.rowIdxs[lh]];
@@ -845,12 +904,14 @@ function processRelocations_(ctx, cycle) {
       hookType: 'CITIZEN_RELOCATED',
       domain: 'COMMUNITY',
       severity: 5,
-      description: who + ' moved from ' + unit.hood + ' to ' + bestName + ' — ' + phrase,
+      description: who + ' moved from ' + unit.hood + ' to ' + bestName + (phrase ? ' — ' + phrase : ''),
       cycleGenerated: cycle,
       popid: headRow[iPOPID],
       neighborhood: bestName,
       fromNeighborhood: unit.hood,
       reason: reason,
+      moveDirection: moveDir,   // engine.403 Task 13: up | down, the hood moved to against the hood left
+      moveWhy: moveWhy,         // rent | growth | level — what carried the move
       eventType: EVENT_TYPES.MOVED_WITHIN
     };
     ctx.summary.storyHooks.push(moveHook);

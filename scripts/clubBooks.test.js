@@ -88,6 +88,20 @@ console.log('Task 1 — the club books, pure');
   const pay = W.clubPayroll_('BIZ-00074', 10, 'Sports', L, RO);
   // people: POP-1 20M + POP-6 1M (injured counts) + Sarr 7.5M + Jerome 9M + base 0.1M = 5 people, 37,600,000; rest 5 × 62,000
   check('Wilson Shepard counted once at the ledger\'s 20,000,000; Dame Sarr from the roster; traded/retired/deceased/inactive rows and a traded roster row not counted', pay === 37600000 + 5 * 62000, pay);
+  // engine.402 mints a blank-POPID roster player onto the ledger at the club and never writes the POPID back to the roster
+  {
+    const oaksR = bizRow('BIZ-00074');
+    const mint = (first, last, emp, status) => { const L = ledgerOf(); L.rows.push(LH.map(hh => ({ POPID: 'POP-09999', First: first, Last: last, Status: status || 'Active', Income: 9000000, EmployerBizId: emp, ClockMode: 'GAME' })[hh] ?? '')); return L; };
+    const pay = L => W.clubPayroll_('BIZ-00074', 250, oaksR[bc('Sector')], L, F.oaksRoster);
+    check('a minted Ty Jerome (ledger row at the Oaks, roster POPID still blank) → Oaks payroll unchanged at 174,232,000 (rest 236, counted once from the ledger)', pay(mint('Ty', 'Jerome', 'BIZ-00074')) === 174232000, pay(mint('Ty', 'Jerome', 'BIZ-00074')));
+    check('… the name matches across case, accents and punctuation ("TY" "Jérôme.")', pay(mint('TY', 'Jérôme.', 'BIZ-00074')) === 174232000, pay(mint('TY', 'Jérôme.', 'BIZ-00074')));
+    check('… a namesake employed elsewhere does not stop the roster row (the match is at this club only: Jerome still counted from the roster)', pay(mint('Ty', 'Jerome', 'BIZ-00001')) === 174232000, pay(mint('Ty', 'Jerome', 'BIZ-00001')));
+    check('… a traded Ty Jerome at the Oaks keeps the roster row out (174,232,000 − 9,000,000 + one more seat at 62,000 = 165,294,000)', pay(mint('Ty', 'Jerome', 'BIZ-00074', 'traded')) === 174232000 - 9000000 + 62000, pay(mint('Ty', 'Jerome', 'BIZ-00074', 'traded')));
+    const lowerRoster = F.oaksRoster.map((r, i) => i && r[0] ? [String(r[0]).toLowerCase()].concat(r.slice(1)) : r);
+    check('a roster POPID in lower case matches the ledger\'s (pop-01022 = POP-01022)', W.clubPayroll_('BIZ-00074', 250, oaksR[bc('Sector')], ledgerOf(), lowerRoster) === 174232000);
+    const noNames = ledgerOf(); noNames.headers = noNames.headers.map(hh => hh === 'First' ? 'FirstX' : hh === 'Last' ? 'LastX' : hh);
+    check('no First/Last on the ledger: name matching off, no throw, POPID matching still works', W.clubPayroll_('BIZ-00074', 250, oaksR[bc('Sector')], noNames, F.oaksRoster) === 174232000);
+  }
   check('more people than Employee_Count → no negative rest', W.clubPayroll_('BIZ-00074', 2, 'Sports', L, RO) === 37600000);
   let t1 = ''; try { W.clubPayroll_('BIZ-00074', 10, 'Sports', L, [['POPID', 'First', 'Last']]); } catch (e) { t1 = e.message; }
   check('a roster without a Salary column throws naming the tab', /Oaks_Roster/.test(t1), t1);

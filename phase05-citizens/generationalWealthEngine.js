@@ -1207,13 +1207,22 @@ function clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows) {
   if (iPop < 0 || iEmp < 0 || iInc < 0 || iSt < 0) throw new Error('clubPayroll_: Simulation_Ledger needs POPID, EmployerBizId, Income and Status');
   if (!rosterRows || !rosterRows.length) throw new Error('clubPayroll_: ' + club.roster + ' has no header row');
   var money = function(v) { return Number(String(v == null ? '' : v).replace(/[$,\s]/g, '')) || 0; };
-  var onLedger = {}, people = 0, pay = 0;
+  // A roster row with a blank POPID is who engine.402 mints onto the ledger at this club, and nothing writes the new
+  // POPID back to the roster — so a roster row is also matched to this club's ledger rows by name (counted or
+  // skipped for status alike). No First/Last on the ledger: name matching off, POPID matching only.
+  var nameKey = function(f, l) {
+    var raw = String(f || '') + ' ' + String(l || '');
+    return (typeof normalizeCitizenName_ === 'function') ? normalizeCitizenName_(raw) : raw.toLowerCase().replace(/\s+/g, ' ').trim();
+  };
+  var iFirstN = h.indexOf('First'), iLastN = h.indexOf('Last'), byName = iFirstN >= 0 && iLastN >= 0;
+  var onLedger = {}, atClubName = {}, people = 0, pay = 0;
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (!row) continue;
-    var pop = String(row[iPop] || '').trim();
+    var pop = String(row[iPop] || '').trim().toUpperCase();
     if (pop) onLedger[pop] = true;
     if (String(row[iEmp] || '').trim() !== id) continue;
+    if (byName) { var nk = nameKey(row[iFirstN], row[iLastN]); if (nk) atClubName[nk] = true; }
     if (CLUB_PAYROLL_SKIP_STATUS_[String(row[iSt] || '').trim().toLowerCase()]) continue;
     people++; pay += money(row[iInc]);
   }
@@ -1223,9 +1232,10 @@ function clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows) {
   for (var q = 1; q < rosterRows.length; q++) {
     var rr = rosterRows[q];
     if (!rr) continue;
-    var rp = String(rr[rPop] || '').trim();
+    var rp = String(rr[rPop] || '').trim().toUpperCase();
     if (!rp && !String(rr[rF] || '').trim() && !String(rr[rL] || '').trim()) continue; // an empty row
     if (rp && onLedger[rp]) continue;                                                     // the ledger pays them
+    if (byName && atClubName[nameKey(rr[rF], rr[rL])]) continue;                         // minted at this club (engine.402), or skipped there for status
     if (String(rr[rS] == null ? '' : rr[rS]).trim().toLowerCase() === 'traded') continue;
     people++; pay += parseRosterSalary_(rr[rS]) || SPORTS_BASE_SALARY;
   }

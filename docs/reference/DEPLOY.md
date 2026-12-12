@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-11, engine-sheet, engine.403 step 1 — in use):** engine-sheet holds SANDBOX 1004. Two arms, each a fresh live sync then C120–C123 in a row, no plant: a = PROD stage 123, b = stage 123 + `phase05-citizens/migrationTrackingEngine.js` at e403-s1 (the leaving score counts money only — not approved, bench only). Bench code restored to stage 123 and resynced at the end. Folder `output/engine-sheet/2026-12-11-e403-s1/`.
+**Bench (2026-12-11 20:29–20:48, engine-sheet, engine.403 step 1 — VOID, collision):** research-build booked the sandbox at 20:36 for the engine.375 final candidate while this run was live; both C120 arms HALT (bench World_Config and four other tabs emptied mid-run), the final sync failed read-back. engine-sheet is off the sandbox; it is research-build's until marked free. Note `docs/for-claude-review/2026-12-11-es-note-rb-sandbox-collision.md`. Re-run after.
 
 **Bench (2026-12-11 20:05, research-build, engine.375 — in use):** research-build holds SANDBOX 1004 again: the approved candidate `94bbce781` (one engine file), arms a2 (stage 123) / b2 (candidate), then PROD on a pass.
 

@@ -825,7 +825,7 @@ scene.fog = new THREE.FogExp2(0x000000, 0.0115);
 // What a part sets: the painted sky, the sky's colours the water reflects, the haze, the sky light and the sun (colour,
 // strength, side), the bloom, how brightly lit windows show (`win`, every material with a lit-window map) and how
 // brightly lamps, headlights, neon and beacons show (`glow`, every additive material). A room's own lamps stay lit.
-var LOOK_ON = !!DATA.look; // each street's own dress (life-look.js): on a page built with LOOK=1
+var LOOK_ON = !!DATA.look, ROOMS_ON = !!DATA.rooms; // each street's own dress (life-look.js; on unless built with LOOK=0), and a trade's own room (room-kind.js; on unless built with ROOMS=0)
 var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? composer.passes[1] : null;
 var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
 function lightFor(part) {
@@ -2212,34 +2212,13 @@ function enterPlace(b, part) {
   // and who sits, stands or dances in it. Dancing: at a bar, in the evening, those whose own dials make them fun
   // (build.js funOf) — a pair dances when both are. Seats: pairs at tables where food is served, singles on stools
   // at the counter, one or two on the sofa at home. Everyone else stands as before.
-  var nm = (b.s || '') + ' ' + (b.n || ''), BAR = COUNTER && /tavern|\bpub\b|brew|lounge|nightlife|night ?club|dance club|tap ?room|cocktail|saloon|(sports|wine|dive) bar|^bar\b/i.test(b.s || ''); // by the sector, not the name: a supper club or a ramen bar is a place to eat
-  var FOOD = COUNTER && !BAR && /caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|\btea|pizza|diner|eatery/i.test(nm);
-  var FIELD = b.kind === 'prog' && /sport|speed|league|athlet|soccer|basketball|baseball|softball|track|\brun|drill|football/i.test(nm);
   // more kinds of room (builder 2026-11-28: "then we do more rooms"): a shop with aisles of goods to browse, a place
   // of worship with rows facing the front, an office with desks, a clinic's waiting chairs, a club with a stage.
-  var KS = b.s || '', STAGE = COUNTER && /comedy|theat|venue|concert|cinema|jazz/i.test(KS);
-  var FAITH = b.kind === 'biz' && NOCTR, RUGS = FAITH && /masjid|mosque|islam/i.test(nm);
-  var CLINIC = COUNTER && !FAITH && /health|medical|clinic|dental|hospital|therapy/i.test(KS);
-  if (STAGE) { BAR = false; FOOD = true; } if (FAITH || CLINIC) { BAR = false; FOOD = false; }
-  var SHOP = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && /retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|book|vintage|florist|hardware|cleaners|menswear/i.test(nm);
-  var OFFICE = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !SHOP && /research|architect|construction|systems|software|tech|law|consult|engineer|office|studio|public safety|crisis|authority|agency|media|financ|bank|insurance|real estate/i.test(KS);
-  // a trade's own room (a street's own look; off without the switch): only a room that would otherwise be the general
-  // one changes, and only on the row's own words. The sector first: a sector that says bar is a bar, one that names
-  // desk work is an office. Where the sector says no more than "Services", the name: a laundry, a barber, a press.
-  // A name that tells nothing (a mover, a tailor's neighbour) keeps the general room. "Moltbook" is not a bookshop.
-  var TRADE = '', SECBAR = false;
-  if (LOOK_ON && COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !STAGE) {
-    if (SHOP && !/retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|\bbooks?\b|vintage|florist|hardware|cleaners|menswear/i.test(nm)) SHOP = false; // "book" inside another word is not a bookshop; any other shop word still makes a shop
-    if (!SHOP && !OFFICE) {
-      var BYNAME = /services|\bclub\b/i.test(KS); // the name is read only where the sector says no more than this
-      if (/\b(karaoke|sports|wine|dive|cocktail|piano) bar\b|& bar\b|^bar\b/i.test(KS)) BAR = SECBAR = true; // not every "bar" pours: a juice bar, a nail bar
-      else if (/\bschool\b|\beducation\b|\btutoring\b|\bcollege\b/i.test(KS)) TRADE = /driv|danc|cook|culinar|martial|yoga|beauty|flight|swim|riding/i.test(nm) ? '' : /music/i.test(KS) ? 'music' : /preschool|childcare|nursery/i.test(nm) ? 'nursery' : 'school';
-      else if (/\bgallery\b/i.test(KS)) TRADE = 'gallery';
-      else if (BYNAME) TRADE = /\blaundr/i.test(nm) ? 'laundry' : /\bbarbers?\b/i.test(nm) ? 'barber' : /\bsalon\b|\bbraids?\b/i.test(nm) ? 'salon' : /\bclimbing\b/i.test(nm) ? 'climb' : /\bgym\b|\bathletic club\b/i.test(nm) ? 'gym' : /\bauto\b|\btires?\b|\btransmission\b/i.test(nm) ? 'garage' : /\browing\b/i.test(nm) ? 'rowing' : /\bkayaks?\b|\bpaddle\b/i.test(nm) ? 'kayak' : /\bprint/i.test(nm) ? 'print' : ''; // "Press" alone is not read: in this ledger it is also juice and ironing
-      if (TRADE && !(LIFE.rooms.TRADES || {})[TRADE]) TRADE = ''; // only a trade the furniture file can furnish
-      if (!TRADE && !BAR && !/workforce/i.test(KS) && /\bcapital\b|\bcorporate\b|\bmanagement\b|\banalytics\b|\bcloud\b|\bplatform\b|\bdevelopment\b|\bscience\b|\btransit\b|\butilit(y|ies)\b|\blegal\b|\bjudicial\b|\bgovernment\b|\blogistics\b|\bcommunication\b/i.test(KS)) OFFICE = true;
-    }
-  }
+  // The kind is read off the row's own words in one place, room-kind.js: the page check reads the same function.
+  var nm = (b.s || '') + ' ' + (b.n || ''), KS = b.s || '', RK = COUNTER ? ROOM_KIND(b.n, b.s, ROOMS_ON, LIFE.rooms && LIFE.rooms.TRADES) : {};
+  var BAR = !!RK.BAR, FOOD = !!RK.FOOD, STAGE = !!RK.STAGE, FAITH = !!RK.FAITH, CLINIC = !!RK.CLINIC, SHOP = !!RK.SHOP, OFFICE = !!RK.OFFICE, TRADE = RK.TRADE || '', SECBAR = !!RK.SECBAR;
+  var FIELD = b.kind === 'prog' && /sport|speed|league|athlet|soccer|basketball|baseball|softball|track|\brun|drill|football/i.test(nm);
+  var RUGS = FAITH && /masjid|mosque|islam/i.test(nm);
   var dancers = [], seated = [], stools = [], sofa = [], shoppers = [], flock = [], waiting = [], visitors = [];
   if (BAR && w === 2) units = units.filter(function (u) { if (dancers.length < 9 && u.every(function (o) { return o.fun; })) { dancers.push(u); return false; } return true; });
   if (FOOD) { units.forEach(function (u) { if (u.length === 2 || stools.length >= 5) seated.push(u); else stools.push(u[0]); }); units = []; }

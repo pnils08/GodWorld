@@ -204,7 +204,11 @@ function isMediaStaff(profiles, popid) {
   return !!(r && /^y/i.test(String(r['MED (y/n)'] || '').trim()));
 }
 
-/** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw. */
+/** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw.
+ *  pipeline.133: across a census method change (cj-2 → cj-3, the hood table restated to every resident) last week's
+ *  Neighborhood_Demographics head-counts are another basis, so the five count columns are left off the prior rows —
+ *  no week-over-week count; every other column (the school table) is still last week's (lib/censusBasis.js). */
+const HOOD_COUNT_COLUMNS = ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'];
 function prevTabRows(root, tab) {
   const dir = path.join(root, 'output', 'beats', 'prev');
   const meta = loadJson(path.join(dir, 'meta.json'));
@@ -212,6 +216,9 @@ function prevTabRows(root, tab) {
   try {
     const rows = fs.readFileSync(path.join(dir, tab + '.jsonl'), 'utf8').split('\n')
       .filter(Boolean).map(line => JSON.parse(line));
+    if (tab === 'Neighborhood_Demographics' && require('../lib/censusBasis').demographicsBasisChange(path.join(root, 'output', 'beats')).changed) {
+      for (const r of rows) for (const c of HOOD_COUNT_COLUMNS) delete r[c];
+    }
     return { state: 'PRIOR_CYCLE_ON_DISK', vs: Number(meta.cycle), rows };
   } catch (_) {
     return { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
@@ -965,6 +972,15 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
     if (!kindsOf.has(k)) kindsOf.set(k, []);
     kindsOf.get(k).push({ kind, intakes: num(r.TotalIntakes) });
   }
+  // pipeline.133: the first Cycle on a new census method (cj-2 → cj-3) restates the hospital's stock — its opening is
+  // last Cycle's on the old method and its exits are not people leaving, so neither is handed on; the line reads
+  // admissions and the close. One Cycle; the judicial counts do not come off the hood table and are not touched.
+  const methodOf = (c) => {
+    const row = (censusRows || []).find(r => Number(r.Cycle) === Number(c) && String(r.System || '') === system &&
+      String(r.GeographicScope || '') === 'city' && String(r.IntakeType || '') === 'all');
+    return row && String(row.MethodVersion || '').trim() ? String(row.MethodVersion).trim() : null;
+  };
+  const restated = system === 'hospital' && methodOf(cycle) != null && methodOf(Number(cycle) - 1) != null && methodOf(cycle) !== methodOf(Number(cycle) - 1);
   const read = r => {
     const complete = String(r.Completeness || '') === 'complete';
     const key = hoodKey(r.Neighborhood);
@@ -972,9 +988,9 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
       scope: r.GeographicScope, hood: String(r.Neighborhood || '').trim() || null, complete, completeness: String(r.Completeness || '') || 'unrecorded',
       demand: demandByHood && demandByHood.has(key) ? demandByHood.get(key) : null,
       intakes: complete ? num(r.TotalIntakes) : null, tracked: complete ? num(r.TrackedIntakes) : null, other: complete ? num(r.OtherResidentIntakes) : null,
-      opening: complete ? num(r.OpeningOccupancy) : null,
+      opening: complete && !restated ? num(r.OpeningOccupancy) : null,
       closing: complete ? num(r.ClosingOccupancy) : null, trackedOcc: complete ? num(r.TrackedOccupancy) : null, otherOcc: complete ? num(r.OtherResidentOccupancy) : null,
-      beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete ? num(r.Exits) : null,
+      beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete && !restated ? num(r.Exits) : null,
       kinds: complete ? (kindsOf.get(String(r.GeographicScope || '') + '|' + key) || []) : [],
       names: (namesByHood && namesByHood.get(key)) || []
     };

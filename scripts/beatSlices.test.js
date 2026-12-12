@@ -681,6 +681,82 @@ try {
   ok('celeste: no hook, no code-written angle (pipeline.111)', ct.prewrite.hooks.length === 0 && ct.hood === null);
   ok('celeste: CELEBRITY/FAME_WATCH are not hers', !ct.prewrite.hooks.some(h => /gala|gaining attention/.test(h.text)));
 
+  console.log('pipeline.133 — last week across a census method change:');
+  {
+    const bd = path.join(output, 'beats');
+    const pd = path.join(bd, 'prev');
+    const censusFile = path.join(bd, 'Care_Justice_Census.jsonl');
+    const censusBefore = fs.readFileSync(censusFile, 'utf8');
+    const census = censusBefore.split('\n').filter(Boolean).map(l => JSON.parse(l));
+    const demoNow = fs.readFileSync(path.join(bd, 'Neighborhood_Demographics.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+    // Last week's table: every count one-tenth-ish of this week's (a restatement), Sick rows giving a sick-share rise.
+    const prevDemo = demoNow.map(r => Object.assign({}, r, { Students: String(Math.round(Number(r.Students) / 9)), Adults: String(Math.round(Number(r.Adults) / 9)),
+      Seniors: String(Math.round(Number(r.Seniors) / 9)), Unemployed: String(Math.round(Number(r.Unemployed) / 9)), Sick: r.Sick === '' ? '' : String(Math.round(Number(r.Sick) / 12)),
+      SchoolQualityIndex: String(Number(r.SchoolQualityIndex) - 1) }));
+    const cityRow = census.find(r => r.System === 'hospital' && r.GeographicScope === 'city' && r.IntakeType === 'all' && Number(r.Cycle) === CYCLE);
+    // methods: [prev Cycle's, this Cycle's]; null prev → no city row for the prev Cycle (the shared fixture's shape)
+    function stage(prevMethod, nowMethod) {
+      const rows = census.map(r => Number(r.Cycle) === CYCLE ? Object.assign({}, r, { MethodVersion: nowMethod }) : r);
+      if (prevMethod) rows.push(Object.assign({}, cityRow, { Cycle: String(CYCLE - 1), MethodVersion: prevMethod }));
+      writeJsonl(censusFile, rows);
+      fs.mkdirSync(pd, { recursive: true });
+      writeJsonl(path.join(pd, 'Neighborhood_Demographics.jsonl'), prevDemo);
+      fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: prevDemo.length } }));
+    }
+    function buildAll() {
+      return {
+        health: health.buildHealthSlice(CYCLE, { root }), neighborhood: neighborhood.buildNeighborhoodSlice(CYCLE, { root }),
+        trends: trends.buildTrendsSlice(CYCLE, { root }), schools: schools.buildSchoolsSlice(CYCLE, { root })
+      };
+    }
+    const texts = b => [].concat(...Object.values(b).map(x => (x.facts || []).map(f => f.text)));
+    const WOW = /vs C102|at C102|since C102|moved vs|Movement vs|Enrollment moved|up from/;
+    try {
+      stage('cj-2', 'cj-3');
+      ok('basis helper: cj-2 prev vs cj-3 now is a change', require('../lib/censusBasis').demographicsBasisChange(bd).changed === true);
+      ok('prevTabRows: across the change the prior rows keep every column but the five head-counts', (() => {
+        const x = K.prevTabRows(root, 'Neighborhood_Demographics');
+        return x.state === 'PRIOR_CYCLE_ON_DISK' && x.vs === CYCLE - 1 && x.rows.length === prevDemo.length &&
+          x.rows.every(r => ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].every(c => !(c in r)) && r.Neighborhood && 'SchoolQualityIndex' in r);
+      })());
+      ok('prevTabRows: another tab is read as before', K.prevTabRows(root, 'Crime_Metrics').state !== 'BASIS_CHANGED');
+      const across = buildAll();
+      // the school table's own columns are not head-counts: its "(was 7.1 at C102)" still rides; no count may
+      const COUNT_WOW = /vs C102|since C102|moved vs|Movement vs|Enrollment moved|up from|students \(was/;
+      ok('across the change: no week-over-week head-count on the health, neighborhood, trends or schools slice', !texts(across).some(t => COUNT_WOW.test(t)),
+        texts(across).filter(t => COUNT_WOW.test(t)).join(' | ').slice(0, 600));
+      ok('across the change: no code word for the change reaches a desk', !JSON.stringify(across).includes('BASIS_CHANGED'));
+      ok('across the change: every hood prints its own line on the neighborhood slice, none as moved', ['Rockridge', 'Chinatown', 'Fruitvale', 'Downtown'].every(h =>
+        across.neighborhood.facts.some(f => f.text.startsWith(h + ' this cycle: ') && !/moved vs/.test(f.text))),
+        across.neighborhood.facts.map(f => f.text).join(' | ').slice(0, 400));
+      ok('across the change: the school table still reads against last week', across.schools.facts.some(f => /\(was [\d.]+ at C102\)/.test(f.text)), across.schools.facts.map(f => f.text).join(' | ').slice(0, 300));
+      const cityHosp = b => (b.health.facts.find(f => /^Citywide hospital this cycle: /.test(f.text)) || {}).text || '';
+      ok('across the change: the citywide hospital line carries admissions and the close — no opening, no exits', /^Citywide hospital this cycle: \d/.test(cityHosp(across)) &&
+        !/at the open|left care/.test(cityHosp(across)) && /at the close/.test(cityHosp(across)) &&
+        !across.health.facts.some(f => /in care at the open/.test(f.text)), cityHosp(across));
+      ok('across the change: the sick table still rides, with no "vs" figure', across.health.facts.some(f => /^Sick residents by neighborhood: Chinatown 125, Fruitvale 110, Rockridge 60/.test(f.text) && !/vs C/.test(f.text)));
+
+      stage('cj-3', 'cj-3');
+      const same = buildAll();
+      ok('same method both weeks: the citywide hospital line opens with who was already there', /at the open/.test(cityHosp(same)), cityHosp(same));
+      ok('same method both weeks: the comparisons print', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK' &&
+        same.neighborhood.facts.some(f => /^Downtown this cycle: .* — moved vs C102: /.test(f.text)) && same.schools.facts.some(f => /vs C102/.test(f.text)) &&
+        same.trends.facts.some(f => /^Movement vs C102/.test(f.text)));
+      // Same-version weeks print what the code without the census test prints: compare against the prev
+      // Cycle with no census row at all (the helper cannot read a method → no change claimed).
+      stage(null, 'cj-3');
+      const unread = buildAll();
+      ok('same method both weeks = no method on record: identical facts on all four slices', JSON.stringify(texts(same)) === JSON.stringify(texts(unread)));
+      stage('cj-2', 'cj-2');
+      ok('cj-2 both weeks: identical facts too', JSON.stringify(texts(buildAll())) === JSON.stringify(texts(unread)));
+      stage('cj-2', '');
+      ok('a blank method this Cycle is unread, never a change', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK');
+    } finally {
+      fs.writeFileSync(censusFile, censusBefore);
+      fs.rmSync(pd, { recursive: true, force: true });
+    }
+  }
+
   console.log('typed packet (LEP/2) per seat:');
   for (const [label, slice, popid] of [['trevor', t, 'POP-00155'], ['lila', h, 'POP-00154'], ['angela', s, 'POP-00156'], ['noah', e, 'POP-00157'], ['graye', f, 'POP-00012'], ['rachel', r, 'POP-00057'], ['kai', k, 'POP-00158'], ['sharon', sh, 'POP-00159'], ['maria', m, 'POP-00013'], ['selena', sg, 'POP-00591'], ['talia', tf, 'POP-00592'], ['celeste', ct, 'POP-00164']]) {
     const pk = v2.buildAnglePacket({ cycle: CYCLE, desk: slice.seat.desk, reporter: { popid, name: slice.seat.name }, story: slice.story, approach: slice.approach, slice, lane: [] });

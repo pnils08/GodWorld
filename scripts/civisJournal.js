@@ -187,11 +187,13 @@ function beatDeltas(beats, previousCycle) {
   if (!fs.existsSync(path.join(beats, tab)) || !fs.existsSync(path.join(prev, tab))) {
     throw new Error('demographics beat dump missing for previousCycle comparison');
   }
+  // pipeline.133: across a census method change last week's counts are another basis — no demographic movement.
+  const basisChanged = require('../lib/censusBasis').demographicsBasisChange(beats).changed;
   const oldRows = new Map(lines(path.join(prev, tab))
     .filter(row => row.Neighborhood).map(row => [String(row.Neighborhood).trim(), row]));
   const numeric = value => value == null || String(value).trim() === '' ? null : Number(value);
   const deltas = [];
-  for (const row of lines(path.join(beats, tab))) {
+  for (const row of basisChanged ? [] : lines(path.join(beats, tab))) {
     const place = String(row.Neighborhood || '').trim();
     const old = oldRows.get(place);
     if (!place || !old) continue;

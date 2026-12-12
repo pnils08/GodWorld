@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-11 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-12 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -927,10 +927,12 @@
 
 ### updateNeighborhoodDemographics.js
 - **updateNeighborhoodDemographics_(ctx)**
-  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
+  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodDemographics, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
   Writes: S.demographicShifts, S.demographicShiftsCount, S.neighborhoodDemographics
   Config: ctx.config.cycleCount, ctx.config.employmentFallbackRate, ctx.config.illnessFallbackRate
   RNG: ctx.rng / safeRand_(ctx)
+
+- **tieHoodTableToCity_(demographics, previous, cityPopulation)**
 
 - **relocationTransfer249_(prevFlow, appliedMigration, shareWeights)**
 
@@ -1312,6 +1314,12 @@
 
 - **bizOwnerDials_(ctx, keyPersonnelCell)**
 
+- **bizFmtPts_(x)**
+
+- **bizFmtMoney_(x)**
+
+- **bizWeekFactors_(cycle, before, d, cfg, spot)**
+
 - **bizDriftOne_(cfg, biz, prevState, inputs, cycle)**
   Reads: S.weather
 
@@ -1339,10 +1347,14 @@
   Sheets: Business_Archive, Business_Ledger
 
 ### applyBusinessDynamics.test.js
+- **gitShowOrNull(hash, rel)**
+
+- **skipNoGit(hash, what)**
+
 - **assert(label, cond, detail)**
 
 - **ctxWith(o)**
-  Reads: S.businessClosures, S.businessDeclines, S.businessDynamicsState, S.businessTax, S.initiativeNeighborhoodEffects, S.sportsWeekBars, S.worldEvents
+  Reads: S.businessClosures, S.businessDeclines, S.businessDynamicsState, S.businessTax, S.initiativeNeighborhoodEffects, S.sportsWeek, S.sportsWeekBars, S.worldEvents
   Sheets: Business_Ledger, Civic_Office_Ledger, Initiative_Tracker
 
 ### applyGameNightMoments.js
@@ -2304,6 +2316,15 @@
 - **resolveOwnerRow_(entry, rowByPop, rowByName)**
 
 - **businessProfit_(rev, empCount, avgSalary)**
+  Reads: S.sportsWeek
+
+- **clubBooks_(bizId)**
+
+- **clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows)**
+
+- **clubRunningCosts_(ctx, bizId)**
+
+- **clubProfit_(rev, payroll, runningCosts)**
 
 - **applyOwnerDraw_(ctx, cycle)**
   Config: ctx.config.ownerDrawShare
@@ -2599,9 +2620,6 @@
 
 - **assessDisplacementRisk_(ctx, cycle)**
 
-- **buildNeighborhoodPressureMap_(ss)**
-  Sheets: Neighborhood_Map
-
 - **buildHouseholdHousingMap_(ss)**
   Sheets: Household_Ledger
 
@@ -2628,6 +2646,8 @@
   Writes: S.storyHooks
   Sheets: Faith_Organizations, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
+
+- **migrationWeekHook_(count, cycle)**
 
 - **updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerReceipt)**
   Sheets: Household_Ledger
@@ -4320,6 +4340,8 @@
 
 - **careJusticeWhole_(v)**
 
+- **careJusticeMethodVersion_(row)**
+
 - **careJusticeHospitalStrain_(input)**
 
 ### chaosCarsConfig.js
@@ -5235,4 +5257,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1914
+**Functions mapped:** 1925

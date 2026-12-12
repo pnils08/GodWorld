@@ -112,7 +112,7 @@ const text = rows => JSON.stringify(rows);
   assert('1 custody seeds the same way and carries no beds', arr.OtherResidentOccupancy === 6 && arr.Corrections === 3 && arr.BedsOccupied === '');
   const city = cell(w, 110, 'hospital', 'city', '', 'all');
   assert('1 the city row is the covered sum, on the new basis',
-    city.CoveredPopulation === 2300 && city.PopulationBasis === 'covered-sum' && city.ClosingOccupancy === 1 + 4 + 0 + 2 && city.MethodVersion === 'cj-2', text(city));
+    city.CoveredPopulation === 2300 && city.PopulationBasis === 'covered-sum' && city.ClosingOccupancy === 1 + 4 + 0 + 2 && city.MethodVersion === 'cj-3', text(city));
   assert('1 rows written are the validator\'s own balance', box.validateCareJusticeCensus_(block(w, 110)).length === 0);
 }
 
@@ -214,6 +214,35 @@ for (const outcome of ['recovered', 'recovered-reconciled']) {
   w.intakes.Alder = [1, 1]; run(w, 115);
   const o = c => cell(w, c, 'hospital', 'neighborhood', 'Alder', 'illness').OtherResidentOccupancy;
   assert('7 stay 3: 113 = 2 + est 5 + 5; 114 = est 5 + 5 + 1 (the estimate did not resize); 115 = 5 + 1 + 1', o(113) === 12 && o(114) === 11 && o(115) === 7, [o(113), o(114), o(115)].join(','));
+}
+
+// ── 7b. pipeline.133: the census method changes (cj-2 → cj-3) — the hospital's unnamed stock steps, custody does not ──
+{
+  const w = world();
+  w.intakes.Alder = [2, 1]; w.intakes.Cedar = [1, 3]; run(w, 110); run(w, 111);
+  // Cycles 110-111 were counted on the old method: restamp what is on the tab.
+  const iM = HEADERS.indexOf('MethodVersion');
+  for (let i = 1; i < w.census.rows.length; i++) w.census.rows[i][iM] = 'cj-2';
+  const before = cell(w, 111, 'hospital', 'neighborhood', 'Alder', 'illness');
+  w.intakes.Alder = [18, 1]; w.intakes.Cedar = [9, 3]; run(w, 112);   // the hood table now counts every resident
+  const ill = cell(w, 112, 'hospital', 'neighborhood', 'Alder', 'illness');
+  assert('7b the first cj-3 Cycle: in care is stay × this Cycle\'s intakes, not last Cycle\'s old-method 2 + 18',
+    before.OtherResidentOccupancy === 4 && ill.MethodVersion === 'cj-3' && ill.OpeningOccupancy === 4 && ill.OtherResidentIntakes === 18 &&
+    ill.OtherResidentOccupancy === 36 && ill.Exits === 0 && ill.Corrections === 14 && ill.BedsOccupied === 36, text(ill));
+  const arr = cell(w, 112, 'judicial', 'neighborhood', 'Cedar', 'arrest');
+  assert('7b custody reads its window as before across the change (3 last Cycle + 3 this)', arr.OtherResidentOccupancy === 6 && arr.Corrections === 0 && arr.Exits === 3, text(arr));
+  assert('7b the block balances', box.validateCareJusticeCensus_(block(w, 112)).length === 0);
+  w.intakes.Alder = [17, 1]; run(w, 113);
+  const next = cell(w, 113, 'hospital', 'neighborhood', 'Alder', 'illness');
+  assert('7b the next Cycle is ordinary: 18 + 17 in care, 18 left, no correction', next.OtherResidentOccupancy === 35 && next.Exits === 18 && next.Corrections === 0, text(next));
+}
+{
+  // Same method both Cycles: the window reads last Cycle's intakes (no step).
+  const w = world();
+  w.intakes.Alder = [2, 1]; run(w, 110); run(w, 111);
+  w.intakes.Alder = [18, 1]; run(w, 112);
+  const ill = cell(w, 112, 'hospital', 'neighborhood', 'Alder', 'illness');
+  assert('7b control: on one method the stock is last Cycle\'s 2 + this Cycle\'s 18', ill.OtherResidentOccupancy === 20 && ill.Corrections === 0, text(ill));
 }
 
 // ── 8. Too many missing Cycles; a tab ahead of the engine ──

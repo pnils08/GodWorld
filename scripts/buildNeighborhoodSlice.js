@@ -86,9 +86,13 @@ function build(cycle, { root, beats, profiles }) {
   const prevRaw = K.prevTabRows(root, 'Neighborhood_Demographics');
   const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
   for (const demo of (beats.Neighborhood_Demographics || []).filter(r => r.Neighborhood)) {
-    const prevDemo = prev.rows.find(r => K.hoodKey(r.Neighborhood) === K.hoodKey(demo.Neighborhood));
+    const COUNTS = ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'];
+    const prevRow = prev.rows.find(r => K.hoodKey(r.Neighborhood) === K.hoodKey(demo.Neighborhood));
+    // pipeline.133: across a census method change the prior row carries no head-counts (K.prevTabRows) — no baseline,
+    // so the hood prints its line with no comparison, as on a first Cycle.
+    const prevDemo = prevRow && COUNTS.some(c => K.num(prevRow[c]) != null) ? prevRow : undefined;
     // pipeline.131 Cut 6: a hood whose head-count held but whose unemployed or sick moved is no longer skipped (the suite's Rockridge pin)
-    const moved = prevDemo && ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].some(c => K.num(demo[c]) != null && K.num(prevDemo[c]) != null && K.num(demo[c]) !== K.num(prevDemo[c]));
+    const moved = prevDemo && COUNTS.some(c => K.num(demo[c]) != null && K.num(prevDemo[c]) != null && K.num(demo[c]) !== K.num(prevDemo[c]));
     if (prevDemo && !moved) continue;   // a hood whose population held is on Neighborhood_Demographics
     facts.push({ text: populationLine(String(demo.Neighborhood).trim(), demo, prevDemo, prev.vs),
       src: 'output/beats/Neighborhood_Demographics.jsonl @C' + cycle + (prevDemo ? ' vs prev/' : '') });

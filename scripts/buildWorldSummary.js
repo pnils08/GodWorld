@@ -146,15 +146,10 @@ function classifyDelta(curr, prev) {
 // SECTION EMITTERS
 // ============================================================================
 
-// The engine's S.sportsSeason is NOT a season — it is an atmosphere off-switch
-// that happens to be spelled "off-season" (applySportsSeason.js:77 forces it
-// whenever the feed HAS entries, so ~40 downstream files stop synthesizing
-// playoff texture; the companion boolean sportsAtmosphereEnabled carries the
-// same signal honestly). Printing that sentinel here told every reader of this
-// document — including every citizen-voice prompt via lib/mags.loadWorldState —
-// that there is no baseball, while the Sports section of the SAME file showed
-// the A's two games from the end of the year. Read the real label off the feed
-// rows this script already loads.
+// The engine's S.sportsSeason is one city-wide word: the deepest phase across
+// both clubs on a feed week, "off-season" when the feed has no rows this Cycle
+// (applySportsSeason_). It is not printed here; this header reads each club's
+// label off the feed rows this script already loads.
 // PER TEAM, never one global string. Oakland runs two franchises on separate
 // calendars — at C104 the A's are late-season while the Oaks are in preseason.
 // A single world-wide "sports season" value is wrong for at least one of them

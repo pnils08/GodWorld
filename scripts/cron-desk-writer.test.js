@@ -115,26 +115,28 @@ console.log('cron-desk-writer artifact-tag tests: PASS');
   assert.equal(require('../lib/articleIntake').parse(quoted).errors.length, 0);
 }
 
-// pipeline.76 — dossier_read returns the slice's own lines (same parser, same worked rates), sourced tool:dossier_read
+// pipeline.76 / engine.394 Task 5 — dossier_read answers from the team cards for every caller, sourced tool:dossier_read
 {
   const fs = require('fs');
   const path = require('path');
-  const mirrorPath = path.join(__dirname, '..', 'output', 'player_truesource_mirror.json');
-  if (fs.existsSync(mirrorPath)) {
+  const cardsPath = path.join(__dirname, '..', 'output', 'gridiron', 'cards.json');
+  if (fs.existsSync(cardsPath)) {
     const { toolDossierRead } = require('./cron-desk-writer');
-    const M = require('./buildMarburySlice');
-    const card = Object.values(JSON.parse(fs.readFileSync(mirrorPath, 'utf8'))).map(M.parseCard).find(Boolean);
+    const G = require('./gridiron');
+    const players = Object.values(JSON.parse(fs.readFileSync(cardsPath, 'utf8')).teams || {}).flatMap(t => t.players || []);
+    const card = players.find(p => (p.seasons || []).filter(x => Number(x.G) > 0).length >= 2 && players.filter(q => q.name === p.name).length === 1);
     const all = toolDossierRead({ player: card.name });
-    assert.ok(all.lines.length >= 1 + card.seasons.length);
-    assert.ok(all.lines.every(l => l.src === 'tool:dossier_read:' + card.name));
-    assert.ok(all.lines.some(l => l.text === card.name + ' ' + M.seasonLine(card, card.seasons[0])));
-    const one = toolDossierRead({ player: card.name, season: card.seasons[0].year });
-    assert.ok(one.lines.every(l => l.src === 'tool:dossier_read:' + card.name + ':' + card.seasons[0].year));
-    assert.match(toolDossierRead({ player: 'TEST-ONLY Nobody' }).text, /No dossier/);
+    assert.deepStrictEqual(all.lines.map(l => l.text), G.cardLines(card, null), 'the card\'s own lines');
+    assert.ok(all.lines.every(l => l.src === 'tool:dossier_read:' + card.name + ' (team card)'));
+    const yr = String(card.seasons.find(x => Number(x.G) > 0).YEAR);
+    const one = toolDossierRead({ player: card.name, season: yr });
+    assert.ok(one.lines.every(l => l.src === 'tool:dossier_read:' + card.name + ':' + yr + ' (team card)'));
+    assert.ok(one.lines.some(l => l.text.startsWith(card.name + ' ' + yr + ' ')), 'the asked season is on it');
+    assert.match(toolDossierRead({ player: 'TEST-ONLY Nobody' }).text, /No team card/);
+    assert.ok(!/mirror|older dossier/i.test(toolDossierRead({ player: 'TEST-ONLY Nobody' }).text), 'no fallback to the retired mirror');
     // codex #4: a partial that matches several cards asks again, never picks the first
-    const cardsAll = Object.values(JSON.parse(fs.readFileSync(mirrorPath, 'utf8'))).map(M.parseCard).filter(Boolean);
-    const shared = ['Mar', 'Ra', 'a'].find(q => cardsAll.filter(c => c.name.toLowerCase().includes(q.toLowerCase())).length > 1);
-    if (shared) { const amb = toolDossierRead({ player: shared }); assert.equal(amb.lines.length, 0); assert.match(amb.text, /matches \d+ dossiers/); }
+    const shared = ['Mar', 'Ra', 'a'].find(q => players.filter(c => c.name.toLowerCase().includes(q.toLowerCase())).length > 1);
+    if (shared) { const amb = toolDossierRead({ player: shared }); assert.equal(amb.lines.length, 0); assert.match(amb.text, /matches \d+ cards/); }
     assert.ok(!all.text.includes('POP-'), 'no POPID in tool output');
   }
 }

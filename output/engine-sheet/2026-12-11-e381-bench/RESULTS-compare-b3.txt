@@ -1,0 +1,42 @@
+
+=== arm a
+planning-to-leave rows: before fire 22, after 21
+DisplacementRisk spread after: {"0":166,"1":118,"2":195,"3":104,"4":63,"5":137,"6":78,"7":195,"8":20}
+moved at C120: 8 rows, reasons {"opportunity":8}
+   [Relocation-Composure-Up-M] POP-00019 moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00598 moved from Fruitvale to Piedmont Ave — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00749 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00908 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00923 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01094 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Composure-Up-M] POP-01095 moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit
+   [Relocation-Drive-Up-M] POP-01099 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":7,"MASS_EXODUS":2}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MASS_EXODUS: 8 residents in Fruitvale planning to leave for a better household-income fit
+   MASS_EXODUS: 5 residents in Uptown planning to leave for a better household-income fit
+premise lines reaching the deck/seeds/events this fire: hooks 7, seeds 7, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b3
+planning-to-leave rows: before fire 22, after 1
+DisplacementRisk spread after: {"0":464,"1":34,"2":512,"3":66}
+moved at C120: 9 rows, reasons {"opportunity":9}
+   [Relocation-Composure-Up-M] POP-00019 moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00598 moved from Fruitvale to Piedmont Ave — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00747 moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up
+   [Relocation-Drive-Up-M] POP-00750 moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up
+   [Relocation-Drive-Up-M] POP-00974 moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up
+   [Relocation-Drive-Up-M] POP-00918 moved from Chinatown to Piedmont Ave — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-00933 moved from Chinatown to Piedmont Ave — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-01027 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Composure-Up-M] POP-01109 moved from Fruitvale to KONO — leaving Fruitvale for a better fit
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":6}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+ledger a vs b3, columns that differ (rows): {"DisplacementRisk":681,"MigrationIntent":430,"LifeHistory":15,"DialState":15,"Neighborhood":13,"NetWorth":6,"MigrationReason":6,"MigrationDestination":13,"MigratedCycle":13,"MemoryRegisters":13}

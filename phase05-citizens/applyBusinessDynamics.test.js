@@ -579,9 +579,9 @@ console.log('engine.375 — the Factors cell (draft)');
 
 console.log('engine.375 — the week\'s event causes kept, nothing moved');
 {
-  // main's bizDriftOne_ beside this one, on a grid of inputs: every number equal; the causes sum to the pre-clamp events
+  // the pre-engine.375 bizDriftOne_ (main 7370e3476 = PROD stage 123) beside this one, on a grid of inputs: every number equal; the causes sum to the pre-clamp events
   const vm = require('vm'), cp = require('child_process');
-  const mainSrc = cp.execSync('git show main:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8' });
+  const mainSrc = cp.execSync('git show 7370e3476:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8' });
   const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_, module: { exports: {} } };
   vm.createContext(box); vm.runInContext(mainSrc, box);
   const old = box.bizDriftOne_;
@@ -593,8 +593,8 @@ console.log('engine.375 — the week\'s event causes kept, nothing moved');
       vitality: 6, vitalityMedian: 6, mayorApproval: 60, hoodScore: 0.2, classMiddle: 2, taxLevy: n % 5 ? 0 : 900 };
     const ps = { streak: n % 4, win: n % 3, ship: 0 };
     const a = old(CFG, biz, ps, inp, 110 + (n % 3)), b = mod.bizDriftOne_(CFG, biz, ps, inp, 110 + (n % 3));
-    const pa = Object.assign({}, b.parts); delete pa.chaos; delete pa.initiative; delete pa.coverage; delete pa.weather;
-    if (JSON.stringify(Object.assign({}, a, { parts: a.parts })) === JSON.stringify(Object.assign({}, b, { parts: pa }))) same++; else if (!bad) bad = JSON.stringify([a, b]).slice(0, 300);
+    const strip = (x) => { const q = Object.assign({}, x.parts); delete q.chaos; delete q.initiative; delete q.coverage; delete q.weather; return Object.assign({}, x, { parts: q }); };
+    if (JSON.stringify(strip(a)) === JSON.stringify(strip(b))) same++; else if (!bad) bad = JSON.stringify([a, b]).slice(0, 300);
     const raw = b.parts.chaos + b.parts.initiative + b.parts.coverage + b.parts.sports + b.parts.weather;
     const cap = CFG.bizEventCap; if (Math.abs(Math.max(-cap, Math.min(cap, raw)) - b.parts.ev) < 1e-9) sums++;
     n++;

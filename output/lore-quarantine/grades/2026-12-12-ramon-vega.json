@@ -82,5 +82,7 @@
     "Fuller Vega reply to Del Rio ('When it does, you'll hear it from me first ...', 'four initiatives'): only the first sentence of the answer is at source (editions/cycle_pulse_c117.txt). Unverified.",
     "Vega 'Y2C51 ... lake dark' reflection is real but its Fruitvale framing is the citizen's own; fine.",
     "Johnson 'sets up folding chairs before meetings' echoes Elliott Crane's Y3C9 LifeHistory line, not Johnson's; invented texture."
-  ]
+  ],
+  "ownerCall": "2026-12-12: fix it and put in canon",
+  "repaired": "fourth-wall phrase cut; six repairs applied in the quarantine copy as graded; ingested PASS Y3C15 (NotebookLM + bay-tribune, source 29ea37b0-087b-4e9d-8a86-d06d85839313)"
 }

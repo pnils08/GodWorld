@@ -983,6 +983,14 @@ This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive P
 
 ## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
 
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.85** [research-build] — Flag-was-a-fact read: answered by pipeline.114 Task 7 (12-10: the model wrong on 5 of 9; quotes no longer gated). Closed 12-11 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-10-11-media-extension]] §Status log pipeline.85
+
+This pass: 1 rows — pipeline.85. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
+## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
+
 4 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 3 pipeline.* + 1 engine.*.
 
 - **pipeline.71** [research-build] — Hood vs its own canon: closed by the builder 12-11. Hoods read true on their own (Temescal: behind, winning its health fight); nothing to build **State at archive:** wontfix. Pointer: [[../plans/2026-10-20-hood-character-standing]]

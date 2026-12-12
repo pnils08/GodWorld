@@ -644,6 +644,36 @@ function maneuverFactor_(ctx, popId, goalFilter) {
   return 1;
 }
 
+// engine.286 N31 Task 3: the PARTNER aim on a romance step or a friendship → romance flip.
+// The named person (intake col I) narrows the aim to that pair only when an active ROMANTIC or
+// FRIENDSHIP bond joins the citizen to that person; otherwise the aim reaches every such bond
+// of the citizen. The pair takes the larger of its two factors. 1 with no aim anywhere.
+var MANEUVER_PARTNER_BOND_TYPES = { romantic: true, friendship: true };
+function maneuverPartnerNarrows_(popId, person, bonds) {
+  var a = String(popId || '').trim().toUpperCase(), t = String(person || '').trim().toUpperCase();
+  for (var i = 0; i < (bonds || []).length; i++) {
+    var bd = bonds[i];
+    if (!bd || String(bd.status || 'active').toLowerCase() !== 'active') continue;
+    if (!MANEUVER_PARTNER_BOND_TYPES[String(bd.bondType || '').toLowerCase()]) continue;
+    var x = String(bd.citizenA || '').trim().toUpperCase(), y = String(bd.citizenB || '').trim().toUpperCase();
+    if ((x === a && y === t) || (x === t && y === a)) return true;
+  }
+  return false;
+}
+function maneuverPartnerAimFor_(ctx, popId, otherPop, bonds, site) {
+  var S = ctx && ctx.summary;
+  if (!S || !S.maneuver || !S.maneuver.byPop) return 1;
+  var e = S.maneuver.byPop[String(popId || '').trim()];
+  if (!e || e.aim !== 'partner') return 1;
+  if (e.aimT && e.aimT !== String(otherPop || '').trim().toUpperCase() && maneuverPartnerNarrows_(popId, e.aimT, bonds)) return 1; // aimed at someone else
+  return maneuverAimFactor_(ctx, popId, 'partner', site);
+}
+function maneuverPairAimFactor_(ctx, popA, popB, bonds, site) {
+  var fa = maneuverPartnerAimFor_(ctx, popA, popB, bonds, site);
+  var fb = maneuverPartnerAimFor_(ctx, popB, popA, bonds, site);
+  return fa > fb ? fa : fb;
+}
+
 // A climber open enough to change fields — the citizen's side of the
 // engine.135 E3 ruling (a field change is a story in a life, never a filler).
 // engine.286 N31: an unblocked WORK aim stands in for the climb; the openness bar stays.
@@ -725,6 +755,7 @@ if (typeof module !== 'undefined' && module.exports) {
     maneuverAimStep_: maneuverAimStep_, maneuverPutAim_: maneuverPutAim_,
     maneuverClimbOdds_: maneuverClimbOdds_, maneuverAimHit_: maneuverAimHit_, maneuverAimFactor_: maneuverAimFactor_,
     maneuverAtClimb_: maneuverAtClimb_, maneuverAimRowFacts_: maneuverAimRowFacts_,
-    maneuverStoreAimAtDrain_: maneuverStoreAimAtDrain_
+    maneuverStoreAimAtDrain_: maneuverStoreAimAtDrain_,
+    maneuverPartnerNarrows_: maneuverPartnerNarrows_, maneuverPartnerAimFor_: maneuverPartnerAimFor_, maneuverPairAimFactor_: maneuverPairAimFactor_
   };
 }

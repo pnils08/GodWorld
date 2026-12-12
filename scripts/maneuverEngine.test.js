@@ -330,5 +330,29 @@ console.log('the aim — it stands, and it clears');
   assert('G24: hold → climb rebuilds {p, g, a, c} and carries the aim', m6.p === 'climb' && m6.aim && m6.aim.g === 'home' && m6.aim.c === 106);
 }
 
+console.log('the aim — PARTNER on a pair (Task 3)');
+{
+  const bd = (a, b, type, status) => ({ citizenA: a, citizenB: b, bondType: type, status: status || 'active' });
+  const bonds = [bd('POP-1', 'POP-2', 'friendship'), bd('POP-1', 'POP-3', 'romantic'), bd('POP-1', 'POP-9', 'professional'), bd('POP-4', 'POP-5', 'romantic')];
+  const byPop = {
+    'POP-1': { posture: 'hold', goal: 'establish', aim: 'partner', aimT: 'POP-2', aimBlock: '' },   // named, and a friendship joins them
+    'POP-4': { posture: 'hold', goal: 'establish', aim: 'partner', aimT: 'POP-9', aimBlock: '' },   // named, no romantic/friendship bond with POP-9
+    'POP-6': { posture: 'hold', goal: 'establish', aim: 'partner', aimBlock: '' },                  // no one named
+    'POP-7': { posture: 'retreat', goal: 'home', reason: 'debt', aim: 'partner', aimBlock: 'debt' }, // blocked
+    'POP-8': { aimOnly: true, aim: 'partner', aimBlock: '' }                                          // GAME, aim-only
+  };
+  const ctx = { config: CFG, summary: { maneuver: { byPop, counts: {} } } };
+  const f = (a, b) => M.maneuverPairAimFactor_(ctx, a, b, bonds, 'partner.t');
+  assert('a named person with a friendship / romance narrows the aim to that pair', f('POP-1', 'POP-2') === 1.5 && f('POP-1', 'POP-3') === 1);
+  assert('a named person with no friendship / romance bond does not narrow: every such bond of the citizen', f('POP-4', 'POP-5') === 1.5);
+  assert('no one named: every romance / friendship of the citizen', f('POP-6', 'POP-10') === 1.5);
+  assert('the pair takes the larger of its two factors (either order)', f('POP-5', 'POP-4') === 1.5 && f('POP-7', 'POP-6') === 1.5);
+  assert('blocked by a debt retreat: 1; a pair with no aim: 1', f('POP-7', 'POP-10') === 1 && f('POP-10', 'POP-11') === 1);
+  assert('a GAME citizen\'s aim-only PARTNER reaches his pair', f('POP-8', 'POP-12') === 1.5);
+  assert('a severed friendship does not narrow', M.maneuverPartnerNarrows_('POP-1', 'POP-2', [bd('POP-1', 'POP-2', 'friendship', 'severed')]) === false);
+  assert('the site counts applied and blocked', ctx.summary.maneuver.counts.aim.sites['partner.t'].applied >= 5 && ctx.summary.maneuver.counts.aim.sites['partner.t'].blocked >= 1);
+  assert('phase not run: the pair factor is 1', M.maneuverPairAimFactor_({ config: CFG, summary: {} }, 'POP-1', 'POP-2', bonds, 'x') === 1);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

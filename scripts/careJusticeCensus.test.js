@@ -39,7 +39,7 @@ const HOSPITAL_HEADER = ['AdmissionId', 'POPID', 'Name', 'Neighborhood', 'Cause'
   'SourceEventId', 'TransferFromId', 'PriorStatus'];
 const JUDICIAL_HEADER = jl.JUDICIAL_CASE_FIELDS_.slice();
 const HOODS = { Alder: 1000, Birch: 500, Cedar: 800 };
-const BLOCK = (Object.keys(HOODS).length + 2) * 9; // 45
+const BLOCK = (Object.keys(HOODS).length + 2) * 11; // 55: 9 a scope for hospital + judicial, 2 for small visits (engine.404)
 
 function tab(header) {
   const rows = [header.slice()];
@@ -79,7 +79,10 @@ function run(w, cycle, extra) {
   const ctx = Object.assign({
     config: { careJusticeOtherHospitalStayCycles: w.stays.hospital, careJusticeOtherCustodyStayCycles: w.stays.judicial },
     summary: { cycleId: cycle, careJusticeDemand: { cycle, hoods }, careJusticeWriteStatus: { hospital: 'ok', judicial: 'ok' },
-      hospitalEvents: [], judicialEvents: [] },
+      hospitalEvents: [], judicialEvents: [],
+      // engine.404: the visit pass ran and saw nobody (w.visits overrides; null = the pass left no result)
+      careVisitResult: w.visits === null ? undefined : (w.visits || { status: 'ok',
+        byHood: Object.keys(HOODS).reduce((o, h) => { o[h] = { modelled: 0, tracked: 0 }; return o; }, {}) }) },
     ledger: { headers: ['POPID', 'Status', 'Neighborhood'], rows: w.people },
     ss: { getSheetByName: name => w.missing[name] ? null : ({ Hospital_Ledger: w.hospital, Judicial_Ledger: w.judicial, Care_Justice_Census: w.census })[name] || null }
   }, {});
@@ -600,6 +603,91 @@ for (const stay of [1, 2, 3]) {
   const demand = { cycle: 110, hoods: { Alder: { hospitalIntakes: 1, judicialIntakes: 1 }, Birch: { hospitalIntakes: 0, judicialIntakes: 0 } } };
   throws('the other-resident helper refuses a hood with no tracked count when asked for every hood',
     () => box.careJusticeOtherResident_(demand, { Alder: { hospital: { illness: 0 }, judicial: { arrest: 0 } } }, true), 'count missing for Birch');
+}
+
+// ── engine.404: small visits ride the census as their own System ──
+{
+  const V = (alder, birch, cedar) => ({ status: 'ok', byHood: { Alder: { modelled: alder[0], tracked: alder[1] },
+    Birch: { modelled: birch[0], tracked: birch[1] }, Cedar: { modelled: cedar[0], tracked: cedar[1] } } });
+  const seed = w => { w.hospital.rows.push(hrow('H-C110-P1', 'P1', 'Alder', 110, 'hospitalized', { type: 'illness', system: 'health-engine', event: 'health-engine:C:illness:P1' })); return w; };
+  const strip = rows => text(rows.filter(r => r.System !== 'visit'));
+  const withV = seed(world()); withV.visits = V([5, 1], [0, 0], [2, 3]);
+  const without = seed(world());
+  const resV = run(withV, 110); run(without, 110);
+  const vrow = (w, scope, hood, type) => cell(w, 110, 'visit', scope, hood, type || 'treated-and-released');
+  const al = vrow(withV, 'neighborhood', 'Alder'), ce = vrow(withV, 'neighborhood', 'Cedar'), bi = vrow(withV, 'neighborhood', 'Birch');
+  const city = vrow(withV, 'city', ''), cityAll = vrow(withV, 'city', '', 'all'), un = vrow(withV, 'unallocated', '');
+  assert('404-1 a hood\'s visits: total, the followed inside it, the rest other residents; all leave the week they came',
+    al.TotalIntakes === 5 && al.TrackedIntakes === 1 && al.OtherResidentIntakes === 4 && al.Exits === 5 &&
+    al.OpeningOccupancy === 0 && al.ClosingOccupancy === 0 && al.TrackedOccupancy === 0 && al.OtherResidentOccupancy === 0 &&
+    al.TransfersIn === 0 && al.TransfersOut === 0 && al.Corrections === 0, text(al));
+  assert('404-2 a visit row holds no bed, is measured same-week, and is complete on this census method',
+    al.BedsOccupied === '' && al.OccupancyMeasure === 'same-week' && al.Completeness === 'complete' &&
+    al.MethodVersion === box.CARE_JUSTICE_METHOD_VERSION && al.PopulationBasis === 'hood-table' && al.CoveredPopulation === 1000);
+  assert('404-3 more followed residents seen than modelled: the total is the followed, nobody else',
+    ce.TotalIntakes === 3 && ce.TrackedIntakes === 3 && ce.OtherResidentIntakes === 0 && bi.TotalIntakes === 0);
+  assert('404-4 the city rows are the sum of the hoods; nobody is counted outside the table',
+    city.TotalIntakes === 8 && city.TrackedIntakes === 4 && city.OtherResidentIntakes === 4 && city.Exits === 8 &&
+    text(Object.assign({}, cityAll, { IntakeType: 'treated-and-released' })) === text(city) && un.TotalIntakes === 0 && un.Completeness === 'complete');
+  assert('404-5 the block is 2 visit rows a scope after the two systems\' 9, and the whole block balances',
+    block(withV, 110).length === BLOCK && block(withV, 110).filter(r => r.System === 'visit').length === 10 &&
+    block(withV, 110).slice(-10).every(r => r.System === 'visit') &&
+    box.validateCareJusticeCensus_(block(withV, 110)).length === 0 && resV.completeness.visit === 'complete');
+  assert('404-6 hospital and judicial rows are the same with and without visits — beds and in-care included',
+    strip(block(withV, 110)) === strip(block(without, 110)) &&
+    cell(withV, 110, 'hospital', 'city', '', 'all').BedsOccupied === cell(without, 110, 'hospital', 'city', '', 'all').BedsOccupied);
+
+  // The week after: last week's visit rows in the tail open nothing and move no hospital number.
+  withV.visits = V([4, 0], [1, 0], [2, 0]);
+  run(withV, 111); run(without, 111);
+  assert('404-7 next Cycle opens at 0 visits whatever last week held, and the two systems still match',
+    cell(withV, 111, 'visit', 'neighborhood', 'Alder', 'treated-and-released').OpeningOccupancy === 0 &&
+    cell(withV, 111, 'visit', 'city', '', 'all').TotalIntakes === 7 && strip(block(withV, 111)) === strip(block(without, 111)));
+  const strainRows = w => w.census.rows.slice(1).map(r => { const x = {}; HEADERS.forEach((h, i) => { x[h] = r[i]; }); return x; });
+  const strain = w => text(box.careJusticeHospitalStrain_({ cycleNow: 112, anchorCycle: 111, rows: strainRows(w), unavailable: '', window: 8, band: 0.25, gain: 0.02 }));
+  assert('404-8 the hospital talk-back reads the same with and without visit rows', strain(withV) === strain(without));
+
+  // The pass left no result, or a broken one: the visit rows are blank and labelled; the two systems stand.
+  const none = seed(world()); none.visits = null;
+  const resNone = run(none, 110);
+  assert('404-9 no visit result: visit rows unavailable and blank, never zero; hospital and judicial written complete',
+    block(none, 110).filter(r => r.System === 'visit').every(r => r.Completeness === 'unavailable' && r.TotalIntakes === '' && r.Exits === '' && r.ClosingOccupancy === '') &&
+    strip(block(none, 110)) === strip(block(without, 110)) && resNone.completeness.visit === 'unavailable' && resNone.completeness.hospital === 'complete');
+  const broken = [
+    { status: 'failed', byHood: {} }, { status: 'ok' }, { status: 'ok', byHood: { Alder: { modelled: 1, tracked: 0 } } },
+    V([1.5, 0], [0, 0], [0, 0]), V([1, -1], [0, 0], [0, 0]), V(['3', 0], [0, 0], [0, 0]),
+    { status: 'ok', get byHood() { throw new Error('synthetic fault'); } }
+  ];
+  const survived = broken.filter(b => {
+    const w = seed(world()); w.visits = b;
+    try { const r = run(w, 110); return r.completeness.visit === 'unavailable' && r.completeness.hospital === 'complete' && strip(block(w, 110)) === strip(block(without, 110)); }
+    catch (e) { return false; }
+  });
+  assert('404-10 a failed, partial, fractional, negative, text or throwing visit result never costs the Cycle its census',
+    survived.length === broken.length, survived.length + ' of ' + broken.length);
+  const reasons = box.careJusticeVisitRows_(110, [{ scope: 'neighborhood', neighborhood: 'Alder', coveredPopulation: 10 }], { status: 'ok', byHood: {} }, false);
+  assert('404-11 the reason names what was missing', reasons.completeness === 'unavailable' && reasons.reason === 'no visit count for Alder' && reasons.rows.length === 4);
+
+  // A block written by the code before this (9 rows a scope) is rewritten whole on a re-run.
+  const old = seed(world()); old.visits = V([5, 1], [0, 0], [2, 3]);
+  run(old, 110);
+  const full = text(block(old, 110));
+  old.census.rows.splice(old.census.rows.length - 10, 10);   // the visit rows were never there
+  const again = run(old, 110);
+  assert('404-12 a Cycle block from before the visit rows is rewritten to the whole block on a re-run',
+    again.action === 'write' && block(old, 110).length === BLOCK && text(block(old, 110)) === full && old.census.rows.length === 1 + BLOCK);
+  const twice = run(old, 110);
+  assert('404-13 a second run of the same Cycle finds its block and writes nothing', twice.action === 'skip');
+
+  // A missed week's block carries the visit rows too, unavailable, with no covered population.
+  const gapW = seed(world()); gapW.visits = V([1, 0], [0, 0], [0, 0]);
+  run(gapW, 110); run(gapW, 112);
+  const gapV = block(gapW, 111).filter(r => r.System === 'visit');
+  assert('404-14 a missed Cycle\'s block is whole: its visit rows are unavailable, blank, with no covered population',
+    block(gapW, 111).length === BLOCK && gapV.length === 10 && gapV.every(r => r.Completeness === 'unavailable' && r.TotalIntakes === '' && r.CoveredPopulation === ''));
+  const src = fs.readFileSync(path.join(ROOT, 'utilities/careJusticeAccounting.js'), 'utf8');
+  assert('404-15 the visit system stays out of the two systems\' type and measure maps',
+    !box.CARE_JUSTICE_TYPES.visit && !/CARE_JUSTICE_MEASURE = \{[^}]*visit/.test(src) && box.CARE_JUSTICE_VISIT_TYPE === 'treated-and-released');
 }
 
 console.log('\ncareJusticeCensus: ' + passed + ' passed, ' + failed + ' failed');

@@ -1,0 +1,86 @@
+---
+title: Housing Pressure From What the Sim Tracks Plan
+created: 2026-12-11
+updated: 2026-12-11
+type: plan
+tags: [engine, neighborhoods, draft]
+sources:
+  - phase05-citizens/neighborhoodTrajectoryEngine.js:234-276 (the only writer of HousingPressure)
+  - live LifeHistory_Log Relocation-* lines C112–C119, Neighborhood_Map and Household_Ledger (read 2026-12-11, S848)
+  - docs/plans/2026-12-11-a-move-is-the-memory.md (engine.381 — where this began; B, D, E)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.403"
+  - "[[2026-12-11-a-move-is-the-memory]] — engine.381: the move line, the week count (MIGRATION_WEEK, live @257)"
+  - "[[../research/2026-12-08-grok-housing-pressure]] — earlier pressure rulings (engine.382, engine.383 are its other rows)"
+---
+
+# Housing Pressure From What the Sim Tracks Plan
+
+**Decided (2026-12-11, S848):** a hood's HousingPressure is rebuilt from what the sim tracks; it gets its own row and plan; the design is shown before any build. The shape asked for: borrows how a city reads housing pressure, worked to the sim, simple, particular to this world.
+
+**Goal:** a hood's housing pressure rises only when its own households move down or are squeezed by rent, and every place that reads it says what it is.
+
+**Rows:** engine.403 · **Owner:** engine-sheet
+
+**Decided 2026-12-11 (S848):** the hood's HousingPressure is rebuilt from what the sim tracks, design shown before any build. B is held behind it (the hook's words follow whatever the number becomes).
+
+**Today (code read S848):** HousingPressure is a growth counter — growth +0.5 / +1 a Cycle, steady −0.5, decay −1, +0.1 per arriving household, −0.05 per leaving one, minus a passed housing motion (`neighborhoodTrajectoryEngine.js:234-276`). Its readers: engine — DisplacementRisk +pressure/2 (`migrationTrackingEngine.js:247`), destination score −pressure/4 (`:585`), the ten-week verdict for cost moves (`:511-519`), the hood Friction tag and its rent lines (`runNeighborhoodEngine.js:701`, `citizenDialMap.js:608`), two rent-worry event lines (`generateCitizensEvents.js:2517`), the debt lean (`generationalWealthEngine.js:383`), school drift (`updateNeighborhoodDemographics.js:821`), the QoL index (`updateCrimeMetrics.js:1119`), the crisis channel 'Housing Squeeze' (`generateCrisisBuckets.js:106,321`); text — the hook, reporter / economy / civic slices (`beatSliceKit.js:493`), neighborhoodSlice, texture grounding, cards, both packets, `draftContentRows.js:227` (as `displacement`), workerWake, civicBrief, civisJournal, cron-civic-run, the two auditors, the dashboard.
+
+**Live data (read S848):** 73 citizen moves C112–C119 (people, each member logged). By destination against origin (C119 MedianIncome; rent is the hood rent share of it, so a lower median is a cheaper hood): 47 to a richer hood, 26 to a cheaper one. By the engine's own tag: 46 Drive-Up (all richer), 19 Composure-Up "leaving X for a better fit" (all cheaper), 8 Composure-Down cost / displaced (7 cheaper, 1 richer — Elle Lilo, A's case). Out-moves to a cheaper hood by origin: Rockridge 11 of 12, Jack London 7 of 11, Uptown 3 of 7, Downtown 2 of 8, Adams Point / Chinatown / Lake Merritt 1 each, every other hood 0 (Fruitvale 0 of 5). Rent over half of income with under a year saved: 1 active household citywide (Lake Merritt). The cost / displaced tag is the contaminated measure (only the planning flag, which the growth counter feeds, produces it); the destination's cost is not.
+
+**Draft shape:**
+1. A hood's number reads its own households over recent Cycles: (a) of the households that moved out, the share that moved to a cheaper hood (destination against origin, not the move's tag); (b) the hood's households paying over half their income in rent with under a year saved. No growth term — growth stays on momentum and NEIGHBORHOOD_BOOM.
+2. Window and weights are World_Config dials, seeded from the C112–C119 data.
+3. Separate change, shown on its own: the leaving score stops reading the hood number (else the number makes the moves that make the number). Today's +pressure/2 term was put before and parked; it changes who moves.
+4. The beat gets the week's moves as a count: moved, up, sideways, back — city and hood.
+5. Every engine reader above (leaving score, destination penalty, Friction and rent lines, debt, schools, QoL, crisis channel) then reads a different number, so who moves and where changes — a multi-Cycle bench, old against new, before any build. Every reader keeps reading the column; the words each shows it under come to him one reader at a time.
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | not started |
+| 2 | Design shown; his word on the shape | es | not started |
+| 3 | agy plan read (quota back ~2026-12-12 evening) | es | not started |
+| 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
+| 5 | The leaving score stops reading the hood number — shown alone, its own before / after | es | not started |
+| 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
+| 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
+| B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
+| D | engine.381 D — MASS_EXODUS / FORCED_MIGRATION lines (branch `e381-flagline`); they count the flag the number feeds | es | held |
+| E | engine.381 E — the degree term out of the leaving score (branch `e381-degree`) | es | held |
+
+## Acceptance
+
+1. On the bench, a hood with no household moving down or squeezed reads 0 on the new number whatever its growth — multi-Cycle bench.
+2. Who moves and where, old against new, shown to him before PROD — bench counts.
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| (none yet) | | | |
+
+### Agreed
+
+| # | Item | Held by | Sources |
+|---|---|---|---|
+
+### Needs proof
+
+| # | Claim | Held by | Proof that settles it | Sources |
+|---|---|---|---|---|
+| P1 | The tracked sample is small (73 people moved in eight Cycles; 0–12 per hood), so a hood number from moves needs a window of several Cycles to mean anything | es | Task 1 picture | live read S848 |
+
+### New concepts
+
+| # | Concept | Origin | What it adds | Status |
+|---|---|---|---|---|
+
+## Open questions
+
+- None for him until Task 1's picture.
+
+## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — Created from engine.381 on his word (own plan). Readers mapped, C112–C119 data read, draft shape carried over; B, D, E held here.

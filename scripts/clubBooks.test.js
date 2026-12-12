@@ -95,5 +95,27 @@ console.log('Task 1 — the club books, pure');
   check('no roster rows for a club throws naming the tab', /Oaks_Roster/.test(t2), t2);
 }
 
+console.log('Task 1b — running costs');
+{
+  const oaks = bizRow('BIZ-00074');
+  const pay = W.clubPayroll_('BIZ-00074', 250, oaks[bc('Sector')], ledgerOf(), F.oaksRoster);
+  const dial = { config: { 'clubRunningCosts_BIZ-00074': 105000002 } };
+  check('the dial reads as written', W.clubRunningCosts_(dial, 'BIZ-00074') === 105000002);
+  check('Oaks profit on the takings (278,529,984), the people (174,232,000) and the dial (105,000,002) = −702,018',
+    W.clubProfit_(278529984, pay, W.clubRunningCosts_(dial, 'BIZ-00074')) === -702018, W.clubProfit_(278529984, pay, W.clubRunningCosts_(dial, 'BIZ-00074')));
+  check('dial absent → 0 → payroll-only profit (C119 books: 62,949,536 − 174,232,000 = −111,282,464)',
+    W.clubRunningCosts_({ config: {} }, 'BIZ-00074') === 0 && W.clubProfit_(oaks[bc('Annual_Revenue')], pay, W.clubRunningCosts_({ config: {} }, 'BIZ-00074')) === -111282464);
+  check('blank, negative, text and non-finite cells read 0; another club\'s key is not this club\'s',
+    [ '', -5, 'abc', '$105,000,002', Infinity, NaN, null ].every(v => W.clubRunningCosts_({ config: { 'clubRunningCosts_BIZ-00074': v } }, 'BIZ-00074') === 0) &&
+    W.clubRunningCosts_(dial, 'BIZ-00005') === 0 && W.clubRunningCosts_(null, 'BIZ-00074') === 0);
+  check('blank revenue → null club profit (no signal)', W.clubProfit_('', pay, 105000002) === null);
+  // loadConfig_ (godWorldEngine2.js) — every World_Config row lands in ctx.config under its own key; a numeric cell stays a number
+  const ge = R('phase01-config/godWorldEngine2.js'); const m = ge.match(/function loadConfig_\(ctx\) \{[\s\S]*?\n\}\n/);
+  const sbc = { ctx: { config: {}, cache: { getData: () => ({ exists: true, values: [['Key', 'Value'], ['clubRunningCosts_BIZ-00074', 105000002], ['  ownerDrawShare ', '0.5'], ['typedAsText', '105,000,002']] }) } } };
+  vm.createContext(sbc); vm.runInContext(m[0] + '\nloadConfig_(ctx);', sbc);
+  check('loadConfig_ carries an unknown World_Config key as written (number in, number out)', sbc.ctx.config['clubRunningCosts_BIZ-00074'] === 105000002 && sbc.ctx.config.ownerDrawShare === 0.5);
+  check('loadConfig_ hazard pinned: a cell typed "105,000,002" as text arrives as 105 (parseFloat)', sbc.ctx.config.typedAsText === 105);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

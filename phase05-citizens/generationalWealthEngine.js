@@ -1238,6 +1238,25 @@ function clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows) {
   return Math.round(pay + rest * band.med);
 }
 
+// engine.295 Task 1b — a club's running costs: what it spends that is not pay (team and arena
+// operations, promotions), a per-club World_Config dial `clubRunningCosts_<BIZ_ID>`. Absent, blank
+// or not a finite number ≥ 0 = 0. loadConfig_ copies every World_Config row into ctx.config and
+// parseFloats a string cell, so the cell must hold a bare number ("105,000,002" typed as text reads 105).
+function clubRunningCosts_(ctx, bizId) {
+  var key = 'clubRunningCosts_' + String(bizId == null ? '' : bizId).trim();
+  var v = ctx && ctx.config ? ctx.config[key] : undefined;
+  if (v === undefined || v === null || v === '') return 0;
+  var n = typeof v === 'number' ? v : NaN;
+  if (isFinite(n) && n >= 0) return n;
+  Logger.log('clubRunningCosts_: World_Config ' + key + ' is "' + v + '" — not a number ≥ 0, read as 0');
+  return 0;
+}
+
+// A club's profit: revenue − the people payroll − running costs; blank revenue = null (no signal), as businessProfit_.
+function clubProfit_(rev, payroll, runningCosts) {
+  return businessProfit_(rev, 1, (Number(payroll) || 0) + (Number(runningCosts) || 0));
+}
+
 function applyOwnerDraw_(ctx, cycle) {
   var drawShare = null;   // engine.360: read from World_Config at the first business with a profit
   var out = { businesses: 0, owners: 0, paid: 0, gains: 0, unresolved: 0 };

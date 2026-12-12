@@ -56,7 +56,7 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 | 2 | **The census version and the talk-back.** utilities/careJusticeAccounting.js: cj-3; `careJusticeHospitalStrain_` reads MethodVersion per city row and ends the middle where it differs from the head row's. phase03-population/applyDemographicDrift.js `readHospitalCensusTail_`: MethodVersion added to `names`. Suite cases: 8 cj-2 Cycles at ~68 then cj-3 345, 620, 620… → `warming` × 4 then `ok` with applied 0; an all-cj-2 tail reads as today. `basis: 'hood-table'` strings stay (still the hood table; CENSUS_SPLIT_COLS readers untouched) | rb | built `9aec006de` — hospitalTalkback 79/0 |
 | 3 | **Readers across the change.** scripts/beatSliceKit.js `prevTabRows` (Design 4) + scripts/civisJournal.js:194 + lib/discordLookups.js `prevDemo`; stale words trued: buildWorldSummary.js:222-225, judicialLifecycle.js:503-506 comment. beatSlices.test.js / civisJournal.test.js cases: a cj-2 prev against a cj-3 current prints no week-over-week figure on the four slices; same-version weeks unchanged | rb | built `8f0e4f9ad` + `15193f03a` — beatSlices PASS, discordLookups 72/0; civisJournal.test.js not run (spend guard) |
 | 4 | **Bench, SANDBOX 1004, the exact candidate, fresh live sync.** Fire A (the switch week): table sum = city exactly; every hood's share of the table as before to rounding; Crime_Metrics IncidentCount, arrests, COURT money, the named cop-car expectation, tax multipliers = the base arm; illness admissions ≈ sick × 0.02; `demographicShifts` no larger than the base arm's; talk-back `warming`, applied 0; 0 new Engine_Errors. Fire B (the next Cycle on that state): k within 1% of 1; in care ≈ 2 × admissions; no drift in any ratio. The `careJusticeNamed … ambulance expected=` line recorded from both. Queues behind the bench's version clearing and engine.286's wide arms | rb | not started |
-| 5 | **Shown, then PROD.** The bench's before / after per hood shown first (the weekly write is 22 rows × 5 columns — an engine write, on his go). Blocked by Q1 and Q2. PROD push, DEPLOY_HISTORY §PROD, stub map, SHEETS_MANIFEST (Neighborhood_Demographics line), ENGINE_COUPLING_MAP, the engine.249 note | rb | not started |
+| 5 | **Shown, then PROD.** The bench's before / after per hood shown first (the weekly write is 22 rows × 5 columns — an engine write, on his go). Blocked by Q2. PROD push, DEPLOY_HISTORY §PROD, stub map, SHEETS_MANIFEST (Neighborhood_Demographics line), ENGINE_COUPLING_MAP, the engine.249 note | rb | not started |
 | 6 | **Live read**, the first fire after PROD and the fourth after it: table = city; desks' first slices carry no week-over-week jump; the talk-back leaves `warming` with applied 0; named ambulance draws against the expectation in G6 | rb | not started |
 
 ## Acceptance
@@ -95,6 +95,8 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 | A4 | The tie wrote a non-number count as 0 (review #5) | reviewer · rb | folded `50dfb2b21` — throws |
 | A5 | The in-care stock ramped over two Cycles (69 → 345 → 620), a second surge week the reader guard did not cover (review #2, part) | reviewer · rb | folded `50dfb2b21` — one step, Design 3 |
 
+| A6 | Ledger citizens take the city's ambulance odds (shown per year: about 40 calls, 18 hospital stays, 10 critical, about 6 deaths, against 4 / 2 / 1 / under 1 today). The hospital serves small to large issues; minor ones (a cold, a sprained wrist) are fine to track | ruling 2026-12-12 | G6 |
+
 ### Needs proof
 
 | # | Claim | Held by | Proof that settles it | Sources |
@@ -107,15 +109,14 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 
 | # | Concept | Origin | What it adds | Status |
 |---|---|---|---|---|
-| N1 | Hold the ambulance's reach on ledger citizens where it is (a second, ambulance-only exposure dial on World_Config, set from the measured table ÷ city) | REPORT §3.3 · rb | named hospital stays and deaths stay at today's rarity | held — Q1 |
+| N1 | Hold the ambulance's reach on ledger citizens where it is (a second, ambulance-only exposure dial on World_Config, set from the measured table ÷ city) | REPORT §3.3 · rb | named hospital stays and deaths stay at today's rarity | dropped — ruled 2026-12-12: ledger citizens take the city's odds |
 | N2 | The ±1 aging / birth / death dice at city size | rb | — | parked (trigger: a hood's age mix is asked to move) |
 | N3 | `publicSchoolYearlyCostPerChild` bills the full student count (×9.2 against a value sized to the old table); 0 on live (review #4) | reviewer · rb | the dial is set per child of the whole city when engine.396 arms it | held — engine.396's hold; noted on its plan at Task 5 |
 | N4 | The workers' census-by-Cycle tables (workerWake.js:338-361) and the weekly summary line print admissions 36 → about 310 with nothing said (review #2, rest) | reviewer · rb | — | held — Q2 |
-| N5 | A named draw is with replacement: at ten times the draws one citizen can be hit twice in a Cycle | reviewer (inferred) | — | held — Q1 |
+| N5 | A named draw is with replacement: at ten times the draws one citizen can be hit twice in a Cycle | reviewer (inferred) | — | parked (trigger: two hits on one citizen in a Cycle are seen) |
 
 ## Open questions
 
-- Q1: At city size the ambulance reaches a ledger citizen about ten times as often (G6: per year about 40 calls, 18 hospital stays, 10 critical — and a critical citizen dies 40% a Cycle). Do ledger citizens take the city's odds, or is the ambulance's reach on them held where it is today (N1)? Blocks Task 5. Supersedes the "about twice as often" shown with the 12-12 picture, which counted hospital stays from every path against an inferred base.
 - Q2: Desks carry last week's printed counts in their own memory and in canon; the first week at city size they will meet "673 sick" after "73". What the world says about that week, if anything, is not the scripts' to decide. Blocks Task 5.
 
 ## Changelog
@@ -123,3 +124,4 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 - 2026-12-12 (research-build) — Created on the one-city ruling. Readers opened from the wiring card; ambulance consequence measured from the engine's own logs (G6) and put as Q1; design: one weekly tie, census version bump, talk-back middle ends at the version change, last week no baseline across it.
 - 2026-12-12 (research-build) — Tasks 1–3 built on branch p133-one-city (worktree /root/gw-p133; Opus agent, checked at the line by rb). Design 4 changed in the build: across the method change the prior hood rows keep every column but the five head-counts (no state word on a desk's page; the school table still reads against last week). Suites green beside main; civisJournal.test.js blocked by the spend guard, not routed around. G1 note: the tracked dump in a fresh worktree is C117 (table 44,471); the C119 figures are main's working copy.
 - 2026-12-12 (research-build) — Diff review (Opus agent, adversarial) folded on the branch `50dfb2b21`: hood lines print uncompared across the change; the hospital stock steps once with a Correction instead of ramping; the tie throws on a non-number count. Acceptance 2 narrowed for the random-stream shift. Bench scripts ready (`output/research-build/2026-12-12-p133-bench/`, dry run clean against stage 126); the bench waits on the sandbox's version clearing.
+- 2026-12-12 (research-build) — Q1 ruled: ledger citizens take the city's ambulance odds; N1 (the hold) dropped. Said with it: the hospital helps with small to large issues and minor ones are fine to track — today a minor ambulance call writes no hospital record (chaosCarsEngine.js:582-583); no row opened for that. Bench started 12:31 (a = stage 126, b / c = `50dfb2b21`).

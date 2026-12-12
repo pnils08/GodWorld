@@ -178,7 +178,7 @@ pointers:
 
 ## Changelog
 
-- 2026-12-12 17:58 (engine-sheet, S852) — Move lines: pool `lifeEvent.move.up` approved, all eight as drafted. Pool 2 (`lifeEvent.move.down`) approved 18:00, all eight as drafted. Pool 3 (`lifeEvent.move.up.rent`) shown.
+- 2026-12-12 17:58 (engine-sheet, S852) — Move lines: pool `lifeEvent.move.up` approved, all eight as drafted. Pool 2 (`lifeEvent.move.down`) approved 18:00, all eight as drafted. Pool 3 (`lifeEvent.move.up.rent`) ruled 18:03: lines 1, 2, 4, 5, 6 approved as drafted; line 3 ('earning past {from}, they took a step up…') out. Pool 4 (`lifeEvent.move.up.growth`) shown.
 
 - 2026-12-12 17:50 (engine-sheet, S852) — Move lines: agy drafted six pools, 40 lines, 17:34 (`output/antigravity/2026-12-12-review-move-lines-draft.md`, `9ebf4168f`, one file). Checked line by line: no full stop, capital, number, unknown token, engine word, hardship or rent-rise word; no repeated opener in a pool; direction plain in all 40. Read against the code: 'pricier' is true of a richer hood (rent is rendered from income); `up.growth` #4 says the streets left were less calm — not something the move knows. e403-lines `90abdd1ba`: a growth line is drawn only when the hood moved to is on a growth run. Approval word for word, one pool at a time: pool 1 (`lifeEvent.move.up`) shown.
 

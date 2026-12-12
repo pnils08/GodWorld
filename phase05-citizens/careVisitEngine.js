@@ -179,8 +179,9 @@ function runCareVisitPass_(ctx) {
         ctx.ledger.dirty = true;
         var name = ((iFirst >= 0 ? row[iFirst] : '') + ' ' + (iLast >= 0 ? row[iLast] : '')).toString().trim();
         queueAppendIntent_(ctx, 'LifeHistory_Log',
-          [stamp, popId, name, CARE_VISIT_TAG + '|care_visit|kind:' + kind.key + '|place:' + place.bizId, text, hood, cycle],
-          'care visit', 'health');
+          // the two right-edge cells (engine.356 cut A5): PlaceId = where they were seen; no second person
+          [stamp, popId, name, CARE_VISIT_TAG + '|care_visit|kind:' + kind.key + '|place:' + place.bizId, text, hood, cycle, place.bizId, ''],
+          'care visit', 'citizens');
         seen[popId] = true;
         byHood[hood].tracked++;
         named++;

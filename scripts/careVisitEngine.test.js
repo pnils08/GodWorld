@@ -100,7 +100,8 @@ const snapshot = ctx => JSON.stringify(ctx.ledger.rows);
   check('B3 the log row: tag carries kind and place; text, hood and Cycle ride with it',
     log.tab === 'LifeHistory_Log' && log.row[1] === 'SYN-001' && log.row[2] === 'Syn 001' &&
     log.row[3] === 'Care-Visit|care_visit|kind:twisted_ankle|place:BIZ-00026' && log.row[4] === row[5].split('] ')[1] &&
-    log.row[5] === 'Fruitvale' && log.row[6] === 120 && log.domain === 'health', JSON.stringify(log.row));
+    log.row[5] === 'Fruitvale' && log.row[6] === 120 && log.row[7] === 'BIZ-00026' && log.row[8] === '' && log.row.length === 9 &&
+    log.domain === 'citizens', JSON.stringify(log.row));
   check('B4 the visit record carries the desk\'s words: kind label and place name',
     JSON.stringify(c.summary.careVisits[0]) === JSON.stringify({ popId: 'SYN-001', name: 'Syn 001', hood: 'Fruitvale', kind: 'twisted_ankle',
       kindLabel: 'a twisted ankle', place: 'BIZ-00026', placeName: 'Fruitvale Community Clinic', source: 'walk-in' }));

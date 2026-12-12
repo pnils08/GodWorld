@@ -26,7 +26,7 @@ const CASINO = require('../phase05-citizens/casinoLedgerEngine.js');
 const SEAT = {
   slug: 'business-desk', name: 'Jordan Velez', popid: 'POP-00153', desk: 'business',
   kind: 'beat-economy', domain: 'economy', artifact: 'economy', builder: 'buildEconomySlice.js',
-  version: 'ECONOMY-SLICE-8', nameRe: /jordan\s*velez/i,   // 8: engine.386 — a revenue move on tax day names the business tax (on Cut 6's 7)
+  version: 'ECONOMY-SLICE-9', nameRe: /jordan\s*velez/i,   // 9: engine.375 — a business's line carries its Factors cell, the why of the week's move (on engine.386's 8: a revenue move on tax day names the business tax; Cut 6's 7)
   tabs: ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -106,6 +106,8 @@ function build(cycle, { root, beats, profiles }) {
     if (x.dr) moves.push('revenue ' + (x.dr > 0 ? '+' : '') + money(x.dr) + (taxNote ? ' (' + taxNote + ')' : ''));
     if (x.de) moves.push((x.de > 0 ? '+' : '') + x.de + ' employees');
     if (moves.length) bits.push('since C' + prev.vs + ': ' + moves.join(', '));
+    const weekLine = String(x.b.Factors == null ? '' : x.b.Factors).trim();   // engine.375: why the business moved, one cell per Cycle, verbatim; a missing column or blank cell prints nothing
+    if (weekLine) bits.push('week line: ' + weekLine);
     facts.push({ text: bits.join(' — '), src: 'output/beats/Business_Ledger.jsonl @C' + cycle + ' ' + x.b.BIZ_ID + (x.hasPrev ? ' vs prev/' : '') });
   }
   // The engine's own business events.

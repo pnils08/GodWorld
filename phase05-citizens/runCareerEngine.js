@@ -636,11 +636,13 @@ function applyEmployerSuccess_(ctx, cycle, roll, logRows, S, gapFactor) {
   var iPop = cols.iPop, iIncome = cols.iIncome, iTier = cols.iTier, iLastPromo = cols.iLastPromo,
       iLife = cols.iLife, iEdu = cols.iEdu; // engine.144
   // engine.286 N31: a stated WORK aim lifts the wait by the climb odds — the larger of a held
-  // medium break and the aim, never both. Read once per citizen (the comparator calls this often).
+  // medium break and the aim, never both. A held setback (a lift below 1, the die's medium
+  // down) stands: the aim does not lift over an outcome the engine gave, as a debt or standing
+  // retreat blocks it. Read once per citizen (the comparator calls this often).
   var aimLift = {};
   var liftOf = function(r0) { // engine.286 Task 2
     var lf = lifeEventLiftOf_(S, r0[iPop]);
-    if (typeof maneuverAimHit_ !== 'function') return lf;
+    if (typeof maneuverAimHit_ !== 'function' || lf < 1) return lf;
     var lp = String(r0[iPop] || '').trim();
     if (!aimLift.hasOwnProperty(lp)) aimLift[lp] = maneuverAimHit_(ctx, lp, 'work', 'work.lift') === 'applied' ? maneuverClimbOdds_(ctx) : 0;
     return aimLift[lp] > lf ? aimLift[lp] : lf;

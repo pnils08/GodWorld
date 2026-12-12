@@ -359,7 +359,8 @@ const bl = rows => [BLH].concat(rows);
   assert('N31 lift: P2 aims WORK — 90 x 1.5 = 135 ranks over 100', lifted.who === 'P2');
   assert('N31 lift: counted once per citizen at work.lift', lifted.ctx.summary.maneuver.counts.aim.sites['work.lift'].applied === 1, JSON.stringify(lifted.ctx.summary.maneuver.counts.aim.sites));
   assert('N31 lift: never both — a held break (1.5) and the aim give 1.5, not 2.25 (60 x 1.5 = 90 < 100)', order(60, aimP2, { P2: 1.5 }).who === 'P1' && order(60, null, { P2: 1.5 }).who === 'P1');
-  assert('N31 lift: the larger of the two — a held drop (0.5) with the aim reads 1.5 (70 x 1.5 = 105 > 100)', order(70, aimP2, { P2: 0.5 }).who === 'P2' && order(70, null, { P2: 0.5 }).who === 'P1');
+  assert('N31 lift: a held setback stands — a held drop (0.5) with the aim reads 0.5, as without it (70 x 0.5 = 35 < 100)', order(70, aimP2, { P2: 0.5 }).who === 'P1' && order(70, null, { P2: 0.5 }).who === 'P1');
+  assert('N31 lift: a held setback stands even where the aim alone would win (90 x 0.5 = 45 < 100; 90 x 1.5 = 135 without the drop)', order(90, aimP2, { P2: 0.5 }).who === 'P1' && order(90, aimP2).who === 'P2');
   assert('N31 lift: a blocked aim leaves the held drop as it is', order(70, { P2: { posture: 'retreat', reason: 'debt', aim: 'work', aimBlock: 'debt' } }, { P2: 0.5 }).who === 'P1');
   // the civic-openings mover pool admits an unblocked WORK aim as at climb (the predicate, and the pool's call to it)
   const mctx = { config: { maneuverClimbOdds: 1.5 }, summary: { maneuver: { byPop: { A: { posture: 'climb' }, B: { posture: 'hold', aim: 'work', aimBlock: '' }, C: { posture: 'hold' }, D: { posture: 'retreat', aim: 'work', aimBlock: 'debt' }, G: { aimOnly: true, aim: 'partner', aimBlock: '' } }, counts: {} } } };

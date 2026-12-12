@@ -1321,8 +1321,9 @@ function applyOwnerDraw_(ctx, cycle) {
     if (!ownerRows.length) continue;
     // engine.295 Task 2: a club's profit is read from the people it pays (clubPayroll_) less its running
     // costs (clubRunningCosts_), never Employee_Count × its athlete Avg_Salary. Every other row: businessProfit_.
-    // A club whose roster tab is missing or unreadable is skipped loud — an Engine_Errors row naming the tab —
-    // never read on the old books.
+    // A club whose books cannot be read (a missing or unreadable roster tab, a missing column) is skipped loud —
+    // an Engine_Errors row saying why — never read on the old books. Each fire logs the club's books in one line,
+    // so a missing running-costs dial (0) or a text cell that parsed short shows in the run's record.
     var clubB = clubBooks_(bId >= 0 ? data[b][bId] : '');
     var profit;
     if (clubB) {
@@ -1335,10 +1336,15 @@ function applyOwnerDraw_(ctx, cycle) {
         }
         if (!clubRosters[clubB.roster]) throw new Error(clubB.roster + ' tab missing');
         var clubPay = clubPayroll_(clubId, data[b][bCnt], bSec >= 0 ? data[b][bSec] : '', ctx.ledger, clubRosters[clubB.roster]);
-        profit = clubProfit_(data[b][bRev], clubPay, clubRunningCosts_(ctx, clubId));
+        var clubRun = clubRunningCosts_(ctx, clubId);
+        profit = clubProfit_(data[b][bRev], clubPay, clubRun);
+        Logger.log('applyOwnerDraw_ engine.295 club books: ' + clubId + ' takings $' +
+          Math.round(Number(String(data[b][bRev]).replace(/[$,\s]/g, '')) || 0) + ', people $' + Math.round(clubPay) +
+          ', running costs $' + Math.round(clubRun) + ', profit $' + profit);
       } catch (clubErr) {
-        logEngineError_(ctx, 'Phase5-OwnerDraw', new Error('applyOwnerDraw_ engine.295: ' + clubId + ' club books unreadable (' +
-          clubB.roster + '): ' + clubErr.message + ' — its owner term skipped this Cycle'));
+        var clubMsg = 'applyOwnerDraw_ engine.295: club books unreadable for ' + clubId + ': ' + clubErr.message + ' — its owner term skipped this Cycle';
+        if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-OwnerDraw', new Error(clubMsg));
+        else Logger.log(clubMsg);
         continue;
       }
     } else {

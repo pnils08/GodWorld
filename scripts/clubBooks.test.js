@@ -198,6 +198,26 @@ console.log('Task 2 — the draw reads true books');
   check('… the club\'s term skipped, every owner equal to main (Varek keeps his two gains; the Oaks paid him nothing on main either)', sameRows(miss.ctx, m.ctx).length === 0 && miss.out.businesses === m.out.businesses - 1 && !miss.out.losses, miss.out);
   const badHdr = runDraw(W, { tabs: { Oaks_Roster: [['POPID', 'First', 'Last']] } });
   check('a roster tab without Salary → the same loud skip', badHdr.ctx.errors.length === 1 && /Oaks_Roster/.test(badHdr.ctx.errors[0]));
+  check('the error says "club books unreadable for <id>: <cause>" and the cause names the tab when the tab is the fault',
+    /club books unreadable for BIZ-00074: Oaks_Roster tab missing/.test(miss.ctx.errors[0]) && /club books unreadable for BIZ-00074: clubPayroll_: Oaks_Roster needs/.test(badHdr.ctx.errors[0]), [miss.ctx.errors[0], badHdr.ctx.errors[0]]);
+  // no logEngineError_ in scope → the same message to Logger, the club still skipped, nothing thrown
+  {
+    const logs = [], W3 = load(); W3.Logger = { log: m => logs.push(String(m)) };
+    const ctx3 = drawCtx({ tabs: { Oaks_Roster: null } });
+    W3.queueAppendIntent_ = (c, tab, row) => c.intents.push({ tab, row: row.slice() });
+    let threw = ''; try { W3.applyOwnerDraw_(ctx3, 119); } catch (e) { threw = e.message; }
+    check('no logEngineError_ in scope → Logger carries "club books unreadable for BIZ-00074: Oaks_Roster tab missing", no throw, rows equal to main',
+      !threw && logs.some(l => /club books unreadable for BIZ-00074: Oaks_Roster tab missing/.test(l)) && sameRows(ctx3, m.ctx).length === 0, threw || logs);
+  }
+  // one books line per owned club row each fire: takings, people, running costs, profit
+  {
+    const bookLines = (o) => { const logs = []; const W4 = load(); W4.Logger = { log: x => logs.push(String(x)) }; runDraw(W4, o); return logs.filter(l => /engine\.295 club books:/.test(l)); };
+    const plain = bookLines(), dial = bookLines({ config: { 'clubRunningCosts_BIZ-00074': 105000002 } }), text = bookLines({ config: { 'clubRunningCosts_BIZ-00074': 105 } });
+    check('the books line, dial absent: "BIZ-00074 takings $62949536, people $174232000, running costs $0, profit $-111282464" (one line; the A\'s has no owner)',
+      plain.length === 1 && /BIZ-00074 takings \$62949536, people \$174232000, running costs \$0, profit \$-111282464$/.test(plain[0]), plain);
+    check('… with the dial: running costs $105000002, profit $-216282466', dial.length === 1 && /running costs \$105000002, profit \$-216282466$/.test(dial[0]), dial);
+    check('… a text cell that parsed to 105 shows as running costs $105', text.length === 1 && /running costs \$105, /.test(text[0]), text);
+  }
 }
 
 console.log('Task 3 — the loss rule');

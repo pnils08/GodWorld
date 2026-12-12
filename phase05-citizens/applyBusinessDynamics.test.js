@@ -542,5 +542,34 @@ console.log('engine.386 — the business tax leaves the firm on tax day');
     e0.out.closed === 0 && e0.rev >= 152000 && e1.out.closed === 1 && e1.rev < 152000 && e1.closures.length === 1, JSON.stringify([e0.rev, e1.rev, e0.out.closed, e1.out.closed]));
 }
 
+console.log('engine.375 — the week\'s event causes kept, nothing moved');
+{
+  // main's bizDriftOne_ beside this one, on a grid of inputs: every number equal; the causes sum to the pre-clamp events
+  const vm = require('vm'), cp = require('child_process');
+  const mainSrc = cp.execSync('git show main:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8' });
+  const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_, module: { exports: {} } };
+  vm.createContext(box); vm.runInContext(mainSrc, box);
+  const old = box.bizDriftOne_;
+  let n = 0, same = 0, sums = 0, bad = '';
+  const S = [-1, 0, 1], cov = [null, -0.3, 0.05, 0.4], wx = [null, 1, 1.25], sw = [0, -1, 0.6];
+  for (const ca of S) for (const ch of S) for (const ia of [false, true]) for (const fl of [false, true]) for (const cd of cov) for (const w of wx) for (const sp of sw) {
+    const biz = { id: 'BIZ-' + (n % 7), sector: n % 2 ? 'Retail & Food' : 'Civic Tech', hood: 'Temescal', growth: (n % 9) - 3, revenue: 500000 + n, stated: n % 3 ? 20 : 1200 };
+    const inp = { chaosAtBusiness: ca, chaosInHood: ch, initiativeAdvanced: ia, initiativeFailing: fl, coverageDeviation: cd, weatherImpact: w, sportsWeek: sp,
+      vitality: 6, vitalityMedian: 6, mayorApproval: 60, hoodScore: 0.2, classMiddle: 2, taxLevy: n % 5 ? 0 : 900 };
+    const ps = { streak: n % 4, win: n % 3, ship: 0 };
+    const a = old(CFG, biz, ps, inp, 110 + (n % 3)), b = mod.bizDriftOne_(CFG, biz, ps, inp, 110 + (n % 3));
+    const pa = Object.assign({}, b.parts); delete pa.chaos; delete pa.initiative; delete pa.coverage; delete pa.weather;
+    if (JSON.stringify(Object.assign({}, a, { parts: a.parts })) === JSON.stringify(Object.assign({}, b, { parts: pa }))) same++; else if (!bad) bad = JSON.stringify([a, b]).slice(0, 300);
+    const raw = b.parts.chaos + b.parts.initiative + b.parts.coverage + b.parts.sports + b.parts.weather;
+    const cap = CFG.bizEventCap; if (Math.abs(Math.max(-cap, Math.min(cap, raw)) - b.parts.ev) < 1e-9) sums++;
+    n++;
+  }
+  assert('every number main returns is returned unchanged (' + n + ' cases)', same === n, bad);
+  assert('chaos + initiative + coverage + game week + weather, clamped, = the events part (' + n + ' cases)', sums === n);
+  const q = mod.bizDriftOne_(CFG, { id: 'BIZ-Q', sector: 'Retail', hood: 'Temescal', growth: 1, revenue: 1000 }, { streak: 0, win: 0 },
+    { chaosAtBusiness: -1, chaosInHood: 0, initiativeFailing: true, coverageDeviation: 0.05, weatherImpact: 1.2, vitality: 6, vitalityMedian: 6, mayorApproval: 60 }, 110);
+  assert('each cause carries its own sign', q.parts.chaos < 0 && q.parts.initiative < 0 && q.parts.coverage > 0 && q.parts.weather < 0, JSON.stringify(q.parts));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

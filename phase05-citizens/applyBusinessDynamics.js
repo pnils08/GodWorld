@@ -439,6 +439,9 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // truck cheered up dragged every shop in it. chaosAtBusiness = the outcomes' summed
   // bizEvent; chaosInHood = the hood's fresh chaos swing, signed (chaosHoodSign_, ±1).
   var ev = 0;
+  // engine.375: each cause of the week's events is kept beside the sum (the sum itself is unchanged).
+  var evChaos = (Number(inputs.chaosAtBusiness) || 0) * scale + (Number(inputs.chaosInHood) || 0) * scale;
+  var evInit = 0, evCov = 0, evWx = 0;
   ev += (Number(inputs.chaosAtBusiness) || 0) * scale;
   ev += (Number(inputs.chaosInHood) || 0) * scale;
   // engine.250: positives are EVENTS, negatives are CONDITIONS (the engine.139 rule).
@@ -449,8 +452,8 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // Cycle it stays that way. Presence alone used to pay +scale: once the bus was
   // revived that would have pinned max-up drift on every business in an
   // initiative hood for as long as the initiative existed.
-  if (inputs.initiativeAdvanced) ev += scale;
-  if (inputs.initiativeFailing) ev -= scale * cfg.bizInitiativeStallDrag;   // builder-ruled half weight: a stall stings, one forgotten project does not close a block
+  if (inputs.initiativeAdvanced) { ev += scale; evInit += scale; }
+  if (inputs.initiativeFailing) { ev -= scale * cfg.bizInitiativeStallDrag; evInit -= scale * cfg.bizInitiativeStallDrag; }   // builder-ruled half weight: a stall stings, one forgotten project does not close a block
   // engine.193: coverage is read against its own recent weeks, not its sign. The
   // city-level score was positive ~7 of 8 weeks, so `> 0 → +0.5` paid every business
   // every week and Growth_Rate ratcheted (173 of 174 positive on live C108). Now a
@@ -458,7 +461,8 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // (±0.5 at ±bizCoverageUnit). No carried baseline yet → no term.
   var covDev = inputs.coverageDeviation;
   if (covDev !== null && covDev !== undefined && isFinite(covDev)) {
-    ev += bizClamp_(covDev / cfg.bizCoverageUnit, -1, 1) * 0.5 * scale;
+    evCov = bizClamp_(covDev / cfg.bizCoverageUnit, -1, 1) * 0.5 * scale;
+    ev += evCov;
   }
   // engine.205 slice D: a game week at the bars — the signed result as this business's hood
   // felt it (sportsBarTerm_, ±1 at full strength), an EVENT both ways: a home loss empties
@@ -470,7 +474,7 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // C107–C116 ran 1.00–1.33); a business that follows its hood loses (impact − 1) × bizWeatherPp. An
   // institution, a franchise or a City-wide row: no term (inputs.weatherImpact null).
   var wxImp = inputs.weatherImpact;
-  if (wxImp !== null && wxImp !== undefined && isFinite(Number(wxImp)) && Number(wxImp) > 1) ev -= (Number(wxImp) - 1) * cfg.bizWeatherPp * scale;
+  if (wxImp !== null && wxImp !== undefined && isFinite(Number(wxImp)) && Number(wxImp) > 1) { evWx = -(Number(wxImp) - 1) * cfg.bizWeatherPp * scale; ev -= (Number(wxImp) - 1) * cfg.bizWeatherPp * scale; }
   // engine.356: the week's news on top of the hood — capped at bizEventCap (was 2.0 in code)
   ev = bizClamp_(ev, -cfg.bizEventCap, cfg.bizEventCap);
 
@@ -541,7 +545,9 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   if (taxLevy) revenue -= taxLevy;
   var streak = growth < 0 ? (Number(prevState.streak) || 0) + 1 : 0;
   return { growth: growth, revenue: revenue, drift: drift, streak: streak, win: win, disrupted: disrupted, cls: cls, ship: shipApplied,
-    parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle, tax: taxLevy } };
+    parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle, tax: taxLevy,
+      // engine.375: the week's event causes before the bizEventCap clamp (ev is their clamped sum with sports)
+      chaos: evChaos, initiative: evInit, coverage: evCov, weather: evWx } };
 }
 
 // engine.356 — how a hood performs, one number per hood in [-1, 1]: the weighted mean of every hood

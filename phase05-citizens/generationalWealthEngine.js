@@ -2390,6 +2390,18 @@ function trackHomeOwnership_(ss, ctx, cycle) {
     var headPop = cHead >= 0 ? String(hv[q][cHead] || '').trim() : '';
     if (!headPop && memIds.length) headPop = String(memIds[0]).trim();
     var homeF = (typeof maneuverFactor_ === 'function') ? maneuverFactor_(ctx, headPop, 'home') : 1;
+    // engine.286 N31: a household event is every member's (R3, 286 plan :291) — the factor is the
+    // larger of the head's (posture or his own aim) and any member's unblocked HOME aim. Minors never
+    // carry an aim (Phase5-Maneuver). A member without an applied aim does not enter the comparison.
+    if (typeof maneuverAimHit_ === 'function') {
+      for (var am = 0; am < members.length; am++) {
+        var amPop = String(members[am][iPop] || '').trim();
+        if (!amPop || amPop === headPop) continue;
+        if (maneuverAimHit_(ctx, amPop, 'home', 'home.member') !== 'applied') continue;
+        var amF = maneuverClimbOdds_(ctx);
+        if (amF > homeF) homeF = amF;
+      }
+    }
     // engine.286 Task 2: the home die on a qualified renting household — aura is the rung plus
     // a deep margin over the down payment; size only, never frequency.
     die.renting++;

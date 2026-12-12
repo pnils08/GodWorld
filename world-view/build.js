@@ -359,6 +359,9 @@ function bizDetail(b) {
 }
 
 const CAP = 140;
+// A trade's own room (room-kind.js reads the kind off the ledger row; life-rooms.js P.trade furnishes it): on since
+// 2026-12-12, on its own yes. ROOMS=0 builds the page with the general room for every such business, as before.
+const ROOMS = process.env.ROOMS !== '0', ROOM_KIND = require('./room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
 const hoods = Object.keys(byHood).map(name => {
   const h = byHood[name];
   const all = Object.values(h.people);
@@ -385,7 +388,8 @@ const hoods = Object.keys(byHood).map(name => {
     lines: h.lines,
     total: all.length,
     people: shown.map(p => Object.assign({ id: p.id, n: p.n, k: p.k, x: p.x, c: p.c, pr: p.pr, all: p.all.map(a => [a[1], a[2]]) }, p.noPlace ? { noPlace: 1 } : {}, (dy => dy.length ? { day: dy } : {})(dayFor(p)), who(p.id))),
-    biz: hoodBiz.map(b => Object.assign({ id: b.BIZ_ID, n: b.Name, s: b.Sector, e: Number(b.Employee_Count) || 1 }, bizDetail(b))),
+    // rk: the kind of room the row's own words give (room-kind.js); the page works it out again from the same function when the room is gone into, and the check holds the two to the ledger row
+    biz: hoodBiz.map(b => Object.assign({ id: b.BIZ_ID, n: b.Name, s: b.Sector, e: Number(b.Employee_Count) || 1 }, ROOMS ? { rk: ROOM_KIND(b.Name, b.Sector, true, ROOM_TRADES).kind } : {}, bizDetail(b))),
     pop: d ? { a: +d.Adults, st: +d.Students, se: +d.Seniors } : null
   };
 }).sort((a, b) => (b.name === 'Grand Lake') - (a.name === 'Grand Lake') || b.lines - a.lines);
@@ -471,8 +475,7 @@ hoods.forEach(h => {
 });
 // Each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws it): on since 2026-12-12, when
 // the pictures of all 22 streets got a yes. LOOK=0 builds the page without it, lot for lot the page before.
-// ROOMS=1 builds a trade's own room (template.html TRADE, life-rooms.js P.trade): its own switch, off until it has its yes.
-const LOOK = process.env.LOOK !== '0', ROOMS = process.env.ROOMS === '1';
+const LOOK = process.env.LOOK !== '0';
 if (missing.length && require.main === module) { console.error(missing.join('\n')); process.exit(1); }
 
 // ---------- parcels ----------
@@ -964,7 +967,7 @@ try {
 const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(h => { const n = h.people.filter(p => all.has(p.id)).length; if (n) byHood[h.name] = n; }); return { all: all.size, hoods: byHood }; };
 const data = {
   cycle: +CYCLE,
-  rooms: ROOMS ? 1 : undefined, // a trade's own room (ROOMS=1; off until approved)
+  rooms: ROOMS ? 1 : undefined, // a trade's own room (absent with ROOMS=0)
   look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
@@ -1016,7 +1019,8 @@ const packData = d => {
   return { T, D: rep(d) };
 };
 const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
-const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__dirname, 'room-kind.js'), 'utf8') + '\n'; // always on the page: every room is read through it
+const out = tpl.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

@@ -446,6 +446,20 @@ console.log('═══ Section N31 — the stated aim across Phase 5 and the Pha
     MAN.runManeuverEngine_(next);
     assert('N4 PARTNER: next fire, married → cleared', aimAt(next, 0) === undefined);
   }
+  // behaviour 4, HOME with no household: the solo door forms one the same fire — Phase 9 keeps the
+  // establish aim as Phase 5 took it (no re-resolve to home), the next fire clears it as reached
+  {
+    const rows = [nrow(adult({ POPID: 'POP-H' }))];
+    const ctx = nctx(rows, [nri('POP-H', 'HOME')], 120);
+    MAN.runManeuverEngine_(ctx);
+    const p5 = JSON.stringify(aimAt(ctx, 0));
+    rows[0][NH.indexOf('HouseholdId')] = 'HH-0120-F001';      // householdFormationEngine.js solo door, same fire
+    C.compressLifeHistory_(ctx, { forceAll: true }); commit(ctx);
+    assert('N4 HOME: Phase 9 after a same-fire solo door keeps establish as taken (not re-read as a house aim)', JSON.stringify(aimAt(ctx, 0)) === p5 && JSON.parse(p5).g === 'establish' && ctx.summary.lifeHistoryCompression.aims.kept === 1, JSON.stringify(aimAt(ctx, 0)));
+    const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
+    MAN.runManeuverEngine_(next);
+    assert('N4 HOME: next fire, the household formed → cleared', aimAt(next, 0) === undefined);
+  }
   // a wake landing mid-fire: Phase 5 saw nothing, Phase 9 stores the word, the next Phase 5 takes the baseline
   {
     const rows = [nrow(adult({ POPID: 'POP-M', HouseholdId: 'HH-1', NumChildren: 0, EmployerBizId: 'BIZ-1', LastPromotionCycle: 100 }))];

@@ -284,6 +284,9 @@ console.log('the aim — taking it, blocking it, the factor');
   assert('9 GAME: the partner factor reaches him', M.maneuverAimFactor_(ctx, 'POP-6', 'partner', 't') === 1.5);
   const oG = M.runManeuverEngine_(aimCtx(rows, [RI_HEAD, ri('POP-6', 'WORK')], 107, HH2));
   assert('9 GAME: his WORK word is not his aim (ignored, does not replace PARTNER)', oG.counts.aim.ignored === 1 && aimOf(rows, 5).g === 'partner' && oG.byPop['POP-6'].aim === 'partner');
+  const rS = aimSeed();
+  const oS = M.runManeuverEngine_(aimCtx(rS, [RI_HEAD, ri('POP-6', 'PARTNER', { person: 'POP-77' }), ri('POP-6', 'WORK')], 106, HH2));
+  assert('9 GAME: a newer WORK in the same batch does not shadow his older PARTNER', oS.byPop['POP-6'].aim === 'partner' && aimOf(rS, 5).t === 'POP-77' && oS.counts.aim.ignored === 1, JSON.stringify(oS.counts.aim));
   const rG = aimSeed();
   const oG2 = M.runManeuverEngine_(aimCtx(rG, [RI_HEAD, ri('POP-6', 'WORK'), ri('POP-6', 'HOME')], 106, HH2));
   assert('9 GAME: HOME without a household → an aim-only establish entry', oG2.byPop['POP-6'].aimOnly && oG2.byPop['POP-6'].aim === 'establish' && M.maneuverFactor_({ config: CFG, summary: { maneuver: oG2 } }, 'POP-6', 'establish') === 1.5);
@@ -351,6 +354,7 @@ console.log('the aim — PARTNER on a pair (Task 3)');
   assert('a GAME citizen\'s aim-only PARTNER reaches his pair', f('POP-8', 'POP-12') === 1.5);
   assert('a severed friendship does not narrow', M.maneuverPartnerNarrows_('POP-1', 'POP-2', [bd('POP-1', 'POP-2', 'friendship', 'severed')]) === false);
   assert('the site counts applied and blocked', ctx.summary.maneuver.counts.aim.sites['partner.t'].applied >= 5 && ctx.summary.maneuver.counts.aim.sites['partner.t'].blocked >= 1);
+  assert('§10: a Generic_Citizens courtship (GC: endpoint) is never weighted', f('POP-6', 'GC:Rosa Lane') === 1 && f('GC:Rosa Lane', 'POP-1') === 1);
   assert('phase not run: the pair factor is 1', M.maneuverPairAimFactor_({ config: CFG, summary: {} }, 'POP-1', 'POP-2', bonds, 'x') === 1);
 }
 

@@ -254,9 +254,9 @@ function maneuverAimOfIntakeRow_(vrow) {
   return { w: w, t: String(vrow[c.PERSON - 1] || '').trim().toUpperCase() };
 }
 
-// The grid (row 0 = header) → { popIdCell: { w, t, row } }, the newest row with a word
-// winning. Keyed on the popId cell as the drain keys it, so a row read here is one the
-// drain marks. Pure.
+// The grid (row 0 = header) → { popIdCell: [{ w, t, row }, ...] } in sheet order (newest
+// last). Keyed on the popId cell as the drain keys it, so a row read here is one the drain
+// marks. Pure.
 function maneuverReadIntakeAims_(values) {
   var out = {};
   if (!values || values.length < 2) return out;
@@ -264,9 +264,29 @@ function maneuverReadIntakeAims_(values) {
     var a = maneuverAimOfIntakeRow_(values[r]);
     if (!a) continue;
     a.row = r + 1;
-    out[values[r][MANEUVER_RI_COL.POPID - 1]] = a;
+    var key = values[r][MANEUVER_RI_COL.POPID - 1];
+    (out[key] || (out[key] = [])).push(a);
   }
   return out;
+}
+
+// The newest stated word this citizen may carry: walks newest → oldest, skipping (and
+// counting) a word that is not theirs (a GAME citizen's WORK), so it never shadows an older
+// PARTNER or HOME. words = [{ w, t }] in sheet order. Returns { kind, t } or null.
+function maneuverPickAim_(words, hhId, isGame, counts) {
+  for (var i = (words || []).length - 1; i >= 0; i--) {
+    var kind = maneuverAimKind_(words[i].w, hhId);
+    if (!kind) continue;
+    if (maneuverAimEligible_(kind, isGame)) return { kind: kind, t: kind === 'partner' ? String(words[i].t || '') : '' };
+    if (counts) maneuverAimTally_(counts).ignored++;
+  }
+  return null;
+}
+
+// HOME is one word whether it resolved to establish or home; the drain keeps either as taken.
+function maneuverAimSameWord_(a, b) {
+  if (a === b) return true;
+  return (a === 'home' || a === 'establish') && (b === 'home' || b === 'establish');
 }
 
 // Read-only peek at the pending intake rows. {} when the sheet or tab is absent.
@@ -360,10 +380,10 @@ function maneuverAimTally_(counts) {
 }
 
 // One citizen's aim for this fire. standing = DialState.maneuver.aim (or null); peek =
-// { w, t } from the intake (or null). Order: reached first (an old aim met clears), then
-// the newest stated word (LETGO clears; the same kind keeps its baseline — so the Phase 9
-// read of the same row changes nothing; a different kind replaces), then the baseline for
-// an aim that has none. Returns { aim, changed }.
+// [{ w, t }] from the intake, sheet order (or null). Order: reached first (an old aim met
+// clears), then the newest word this citizen may carry (LETGO clears; the same kind keeps its
+// baseline — so the Phase 9 read of the same row changes nothing; a different kind replaces),
+// then the baseline for an aim that has none. Returns { aim, changed }.
 function maneuverAimStep_(standing, peek, row, cols, hhId, households, isGame, cycle, counts) {
   var aim = null, changed = false;
   if (standing && typeof standing === 'object' && standing.g) {
@@ -373,20 +393,17 @@ function maneuverAimStep_(standing, peek, row, cols, hhId, households, isGame, c
   if (aim && aim.n !== undefined && maneuverAimReached_(aim, row, cols, households)) {
     maneuverAimTally_(counts).reached++; aim = null; changed = true;
   }
-  if (peek) {
-    var kind = maneuverAimKind_(peek.w, hhId);
-    if (kind === 'letgo') {
+  var said = peek ? maneuverPickAim_(peek, hhId, isGame, counts) : null;
+  if (said) {
+    if (said.kind === 'letgo') {
       if (aim) { maneuverAimTally_(counts).letGo++; aim = null; changed = true; }
-    } else if (maneuverAimEligible_(kind, isGame)) {
-      var t = kind === 'partner' ? String(peek.t || '') : '';
-      if (aim && aim.g === kind) {
-        if (aim.t !== t) { aim.t = t; changed = true; }
-      } else {
-        if (aim) maneuverAimTally_(counts).replaced++;
-        aim = { g: kind, t: t, c: cycle }; changed = true;
-        maneuverAimTally_(counts).set++;
-      }
-    } else if (kind) maneuverAimTally_(counts).ignored++;
+    } else if (aim && aim.g === said.kind) {
+      if (aim.t !== said.t) { aim.t = said.t; changed = true; }
+    } else {
+      if (aim) maneuverAimTally_(counts).replaced++;
+      aim = { g: said.kind, t: said.t, c: cycle }; changed = true;
+      maneuverAimTally_(counts).set++;
+    }
   }
   if (aim && aim.n === undefined) {
     var now = maneuverAimNow_(aim.g, row, cols, households);
@@ -669,6 +686,8 @@ function maneuverPartnerAimFor_(ctx, popId, otherPop, bonds, site) {
   return maneuverAimFactor_(ctx, popId, 'partner', site);
 }
 function maneuverPairAimFactor_(ctx, popA, popB, bonds, site) {
+  // a Generic_Citizens courtship (a 'GC:' endpoint) is the GC lottery's — §10, never weighted
+  if (String(popA || '').indexOf('GC:') === 0 || String(popB || '').indexOf('GC:') === 0) return 1;
   var fa = maneuverPartnerAimFor_(ctx, popA, popB, bonds, site);
   var fb = maneuverPartnerAimFor_(ctx, popB, popA, bonds, site);
   return fa > fb ? fa : fb;
@@ -708,26 +727,26 @@ function maneuverAimRowFacts_(ctx, header, row) {
 // same row already took it, with its baseline); LETGO clears; a different kind is stored
 // without a baseline — the next Phase 5 takes it. Returns what happened, '' for nothing.
 function maneuverStoreAimAtDrain_(ctx, header, row, c, pending) {
-  var last = null;
-  for (var p = 0; p < (pending || []).length; p++) if (pending[p] && pending[p].aim) last = pending[p];
-  if (!last || !c) return '';
+  var words = [];
+  for (var p = 0; p < (pending || []).length; p++) if (pending[p] && pending[p].aim) words.push({ w: maneuverAimWord_(pending[p].aim), t: pending[p].aimPerson });
+  if (!words.length || !c) return '';
   var facts = maneuverAimRowFacts_(ctx, header, row);
   if (facts.bar) return 'barred';
-  var kind = maneuverAimKind_(maneuverAimWord_(last.aim), facts.hh);
+  var said = maneuverPickAim_(words, facts.hh, facts.game, null);
+  if (!said) return 'ignored';
   var standing = (c.maneuver && c.maneuver.aim && c.maneuver.aim.g) ? c.maneuver.aim : null;
-  if (kind === 'letgo') {
+  if (said.kind === 'letgo') {
     if (!standing) return '';
     maneuverPutAim_(c, null);
     return 'letGo';
   }
-  if (!maneuverAimEligible_(kind, facts.game)) return kind ? 'ignored' : '';
-  var t = kind === 'partner' ? String(last.aimPerson || '') : '';
-  if (standing && standing.g === kind) {
-    if (String(standing.t || '') === t) return 'kept';
-    standing.t = t;
+  // the same word kept as Phase 5 took it — HOME too when the solo door formed a household this fire
+  if (standing && maneuverAimSameWord_(standing.g, said.kind)) {
+    if (String(standing.t || '') === said.t) return 'kept';
+    standing.t = said.t;
     return 'person';
   }
-  maneuverPutAim_(c, { g: kind, t: t, c: facts.cycle });
+  maneuverPutAim_(c, { g: said.kind, t: said.t, c: facts.cycle });
   return standing ? 'replaced' : 'set';
 }
 
@@ -750,6 +769,7 @@ if (typeof module !== 'undefined' && module.exports) {
     MANEUVER_AIM_WORDS: MANEUVER_AIM_WORDS, MANEUVER_RI_COL: MANEUVER_RI_COL,
     maneuverAimWord_: maneuverAimWord_, maneuverAimOfIntakeRow_: maneuverAimOfIntakeRow_,
     maneuverReadIntakeAims_: maneuverReadIntakeAims_, maneuverPeekAims_: maneuverPeekAims_,
+    maneuverPickAim_: maneuverPickAim_, maneuverAimSameWord_: maneuverAimSameWord_,
     maneuverAimKind_: maneuverAimKind_, maneuverAimEligible_: maneuverAimEligible_,
     maneuverAimCols_: maneuverAimCols_, maneuverAimNow_: maneuverAimNow_, maneuverAimReached_: maneuverAimReached_,
     maneuverAimStep_: maneuverAimStep_, maneuverPutAim_: maneuverPutAim_,

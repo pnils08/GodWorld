@@ -154,6 +154,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 (engine-sheet, S852) — Open at the showing: whether the number is demand (as the live cell behaves) or leaving. Read for it: the engine's own words carry the displacement reading to the desks — the HOUSING_PRESSURE_HIGH line ("rents climbing, households stretching to stay"), `draftContentRows.js:227` (the cell passed under the key `displacement`), the two citizen rent lines, the bare `housing pressure: N` in `neighborhoodSlice.js:91`. A hood average of the citizens' intent figure: C119 ledger (pre step 1) considering = Fruitvale 98 of 106, Downtown 84 of 88, Uptown 79 of 84, West Oakland 73 of 138, Jack London 65 of 70 — the hood cell pushed onto its citizens; since step 1 the figure reads only the household's own rent, income and savings (bench: 1–3 planning, about 6 considering citywide). Task 9's leaver count waits on this.
+
 - 2026-12-12 (engine-sheet, S852) — Plan trued to the ruling: goal, shape and tasks 8–12 for the leaver count; picture from the live record (C116–C119: Rockridge 7, Jack London 5, Fruitvale 4, Downtown 3). The agy brief for the dropped step 2 is not sent.
 
 - 2026-12-12 (engine-sheet, S850) — Offline replay, live C112–C119, households leaving per hood in 4 Cycles: max 6 (Temescal); 34 of 36 leaving units were moving up. At 1 household = 1 point the bar-3 rent lines would fire in 3–6 hoods a week, the paper line never.

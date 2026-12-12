@@ -344,7 +344,7 @@ function loadTurfMetrics(audit, hoods) {
       if (row.CrimeIndex != null && row.CrimeIndex !== '') bits.push('crime index ' + row.CrimeIndex);
     }
     if (row.RetailVitality != null && row.RetailVitality !== '') bits.push('retail ' + row.RetailVitality);
-    if (row.HousingPressure != null && row.HousingPressure !== '') bits.push('housing pressure ' + row.HousingPressure);
+    if (row.HousingPressure != null && row.HousingPressure !== '') bits.push('housing demand ' + row.HousingPressure);
     if (row.NeighborhoodTrajectory) bits.push(String(row.NeighborhoodTrajectory));
     if (row.TrajectoryMomentum != null && row.TrajectoryMomentum !== '') bits.push('momentum ' + row.TrajectoryMomentum);
     if (!bits.length) continue;

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** engine.394 → Task 2 lands Sat 12-12 evening once Cut 7's live wakes read clean (merge main into e394-task2 first). engine.375 → 4b owner's wake after Task 2, shown first. pipeline.131 → Cut 8 Mon 12-14. pipeline.114 → Jax Wed 12-16. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.403 → bench e403-entry + e403-lines (rebase on PROD) once rb frees SANDBOX 1004, show, PROD. Move lines: grok brief written, grok not signed in (agy back ~17:00 12-12); his word per line. Then readers' words. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.
+**NEXT[engine-sheet]:** engine.403 → bench e403-entry (rebase on PROD) once rb frees SANDBOX 1004, show, PROD alone. e403-lines waits on approved lines (grok needs sign-in; brief written) — never PROD with empty pools. Then readers' words. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

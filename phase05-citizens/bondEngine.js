@@ -871,6 +871,10 @@ function updateExistingBonds_(ctx) {
         boost *= courtshipTierBoost_(lkA ? lkA.tier : 4, lkB ? lkB.tier : 4);
         if (boost > 1) stepP = Math.min(0.5, stepP * boost);
       }
+      // engine.286 N31: a stated PARTNER aim on either side multiplies the step — pace only,
+      // inside the same 0.5 cap; 1 (the step as it is) when neither aims. Same draw (rr).
+      var aimPF = (typeof maneuverPairAimFactor_ === 'function') ? maneuverPairAimFactor_(ctx, bond.citizenA, bond.citizenB, bonds, 'partner.step') : 1;
+      if (aimPF !== 1) stepP = Math.min(0.5, stepP * aimPF);
       if (rr < 0.02) intensity += 1.0;              // the week that changes everything
       else if (rr < 0.02 + stepP) intensity += bondDial_('bondRomanceStep'); // a real step
       // else: an ordinary week — nothing moves
@@ -2495,7 +2499,8 @@ function processRomanceAndMarriage_(ctx) {
         Number(bond.intensity) >= bondDial_('bondRomanceAt') &&
         romCompat >= 6 &&
         bothCanCourt && ageOk && oppositeSex &&
-        rng() < bondDial_('bondRomanceChance') * tierFactor * pairFitness * bondFamilyFactor_(ctx, bond.citizenA, bond.citizenB)) {
+        rng() < bondDial_('bondRomanceChance') * tierFactor * pairFitness * bondFamilyFactor_(ctx, bond.citizenA, bond.citizenB) *
+          (typeof maneuverPairAimFactor_ === 'function' ? maneuverPairAimFactor_(ctx, bond.citizenA, bond.citizenB, bonds, 'partner.flip') : 1)) { // engine.286 N31: a stated PARTNER aim (x1 with none)
       bond.bondType = BOND_TYPES.ROMANTIC;
       bond.notes = 'Grew from friendship (C' + cycle + ')';
       bond.lastUpdate = cycle;

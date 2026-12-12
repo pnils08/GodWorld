@@ -23,6 +23,7 @@ case $MODE in
   t2) COMMIT=5b2703dca; WANT="$GW "; DESC="bench = stage 125 + engine.295 club books (1 file at $COMMIT), arm 2" ;;
   t3) COMMIT=498031d53; WANT="$GW "; DESC="bench = stage 125 + engine.295 loss rule (1 file at $COMMIT), arm 3" ;;
   tip) COMMIT=e38e2a8e4; WANT="$BD $GW "; DESC="bench = stage 125 + engine.295 tip (2 files at $COMMIT), arm 4" ;;
+  fix) COMMIT=2dc5f20e9; WANT="$BD $GW "; DESC="bench = stage 125 + engine.295 review fixes (2 files at $COMMIT), arm 5" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" = base ] || FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
@@ -53,6 +54,7 @@ case $MODE in
   t2) has "function clubPayroll_" $GW && ! has "heritageWeek" $GW && ! has "clubTerm" $BD || { echo "t2 marker — stop"; exit 1; } ;;
   t3) has "heritageWeek" $GW && ! has "clubTerm" $BD || { echo "t3 marker — stop"; exit 1; } ;;
   tip) has "heritageWeek" $GW && has "clubTerm" $BD || { echo "tip marker — stop"; exit 1; } ;;
+  fix) has "heritageWeek" $GW && has "clubTerm" $BD && has "atClubName" $GW && has "engine.295 club books:" $GW || { echo "fix marker — stop"; exit 1; } ;;
 esac
 echo "marker ok ($MODE)"
 echo "manifest written: $MAN ($(wc -l < "$MAN") files)"

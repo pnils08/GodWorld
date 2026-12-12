@@ -205,18 +205,20 @@ function isMediaStaff(profiles, popid) {
 }
 
 /** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw.
- *  pipeline.133: Neighborhood_Demographics across a census method change (cj-2 → cj-3, the table restated to
- *  every resident) is BASIS_CHANGED — no prior Cycle, so no week-over-week figure (lib/censusBasis.js). */
+ *  pipeline.133: across a census method change (cj-2 → cj-3, the hood table restated to every resident) last week's
+ *  Neighborhood_Demographics head-counts are another basis, so the five count columns are left off the prior rows —
+ *  no week-over-week count; every other column (the school table) is still last week's (lib/censusBasis.js). */
+const HOOD_COUNT_COLUMNS = ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'];
 function prevTabRows(root, tab) {
   const dir = path.join(root, 'output', 'beats', 'prev');
   const meta = loadJson(path.join(dir, 'meta.json'));
   if (!meta) return { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
-  if (tab === 'Neighborhood_Demographics' && require('../lib/censusBasis').demographicsBasisChange(path.join(root, 'output', 'beats')).changed) {
-    return { state: 'BASIS_CHANGED', vs: null, rows: [] };
-  }
   try {
     const rows = fs.readFileSync(path.join(dir, tab + '.jsonl'), 'utf8').split('\n')
       .filter(Boolean).map(line => JSON.parse(line));
+    if (tab === 'Neighborhood_Demographics' && require('../lib/censusBasis').demographicsBasisChange(path.join(root, 'output', 'beats')).changed) {
+      for (const r of rows) for (const c of HOOD_COUNT_COLUMNS) delete r[c];
+    }
     return { state: 'PRIOR_CYCLE_ON_DISK', vs: Number(meta.cycle), rows };
   } catch (_) {
     return { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };

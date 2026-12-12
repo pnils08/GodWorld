@@ -714,17 +714,20 @@ try {
     try {
       stage('cj-2', 'cj-3');
       ok('basis helper: cj-2 prev vs cj-3 now is a change', require('../lib/censusBasis').demographicsBasisChange(bd).changed === true);
-      ok('prevTabRows: Neighborhood_Demographics across the change → BASIS_CHANGED, no rows', (() => {
+      ok('prevTabRows: across the change the prior rows keep every column but the five head-counts', (() => {
         const x = K.prevTabRows(root, 'Neighborhood_Demographics');
-        return x.state === 'BASIS_CHANGED' && x.vs === null && x.rows.length === 0;
+        return x.state === 'PRIOR_CYCLE_ON_DISK' && x.vs === CYCLE - 1 && x.rows.length === prevDemo.length &&
+          x.rows.every(r => ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].every(c => !(c in r)) && r.Neighborhood && 'SchoolQualityIndex' in r);
       })());
       ok('prevTabRows: another tab is read as before', K.prevTabRows(root, 'Crime_Metrics').state !== 'BASIS_CHANGED');
       const across = buildAll();
-      ok('across the change: no week-over-week figure on the health, neighborhood, trends or schools slice', !texts(across).some(t => WOW.test(t)),
-        texts(across).filter(t => WOW.test(t)).join(' | '));
-      ok('across the change: the health slice says why there is no prior Cycle', across.health.prewrite.deltas.state === 'BASIS_CHANGED' && across.health.prewrite.deltas.vs === null);
-      ok('across the change: each hood keeps its own population line', ['Rockridge', 'Chinatown', 'Fruitvale', 'Downtown'].every(h =>
-        across.neighborhood.facts.some(f => f.text.startsWith(h + ' this cycle: '))));
+      // the school table's own columns are not head-counts: its "(was 7.1 at C102)" still rides; no count may
+      const COUNT_WOW = /vs C102|since C102|moved vs|Movement vs|Enrollment moved|up from|students \(was/;
+      ok('across the change: no week-over-week head-count on the health, neighborhood, trends or schools slice', !texts(across).some(t => COUNT_WOW.test(t)),
+        texts(across).filter(t => COUNT_WOW.test(t)).join(' | ').slice(0, 600));
+      ok('across the change: no code word for the change reaches a desk', !JSON.stringify(across).includes('BASIS_CHANGED'));
+      ok('across the change: no hood reads as moved on the neighborhood slice', !across.neighborhood.facts.some(f => / this cycle: .* — moved vs /.test(f.text)));
+      ok('across the change: the school table still reads against last week', across.schools.facts.some(f => /\(was [\d.]+ at C102\)/.test(f.text)), across.schools.facts.map(f => f.text).join(' | ').slice(0, 300));
       ok('across the change: the sick table still rides, with no "vs" figure', across.health.facts.some(f => /^Sick residents by neighborhood: Chinatown 125, Fruitvale 110, Rockridge 60/.test(f.text) && !/vs C/.test(f.text)));
 
       stage('cj-3', 'cj-3');

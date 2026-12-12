@@ -337,11 +337,10 @@ rngImpl = mulberry32(2026);
     warmHits.length === 1 && warmHits[0] === 'Rockridge', warmHits.join(',') || 'none');
 
   // T6 neighborhood-state texture — decay/housing strain in Fruitvale, retail in Rockridge
-  // The rent line's bar is World_Config dialHoodPressureBar (2026-09-19; contract 3), not the old literal 6:
-  // Fruitvale 7, West Oakland 4, Temescal 3 clear it; Rockridge 1 does not.
-  const rentHits = inHoods('compared rent notes').sort();
-  assert('C2g housing-pressure line ONLY where HousingPressure >= dialHoodPressureBar (Fruitvale 7, Temescal 3, West Oakland 4)',
-    rentHits.join(',') === 'Fruitvale,Temescal,West Oakland', rentHits.join(',') || 'none');
+  // engine.403 (ruled 2026-12-12): the hood's housing number no longer reaches the people who live there as a rent
+  // line — Fruitvale 7, West Oakland 4, Temescal 3 all clear dialHoodPressureBar and none draws one.
+  const rentHits = inHoods('compared rent notes').concat(inHoods('ran the numbers on staying put')).sort();
+  assert('C2g no rent line in any hood, whatever its HousingPressure', rentHits.length === 0, rentHits.join(',') || 'none');
   // engine.214 8a Cut B: the trajectory reaches a citizen as a reaction, each side in its own hood, each line
   // written with its own sign (growth fixture Rockridge, decay fixture Fruitvale).
   const REACT = {

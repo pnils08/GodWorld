@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-11 21:25, engine-sheet, engine.403 step 1 — IN USE):** engine-sheet holds SANDBOX 1004 for the step 1 re-run: arm a = PROD stage 124, arm b = stage 124 + 1 file (`phase05-citizens/migrationTrackingEngine.js`, branch e403-s1), each from a fresh live sync, C120–C123 in a row; code restored to stage 124 after, final sync, then marked free here. Booked after re-reading this file (free mark 21:20, `7dc7c6ab4`) and `ps` (no bench process). Do not push, sync or fire until the free mark.
+
 **Bench (2026-12-11 20:29–20:48, engine-sheet, engine.403 step 1 — VOID, collision):** research-build booked the sandbox at 20:36 for the engine.375 final candidate while this run was live; both C120 arms HALT (bench World_Config and four other tabs emptied mid-run), the final sync failed read-back. engine-sheet is off the sandbox; it is research-build's until marked free. Note `docs/for-claude-review/2026-12-11-es-note-rb-sandbox-collision.md`. Re-run after.
 
 **Current (2026-12-11 21:20, research-build):** PROD = **stage 124 @259** (stage 123 + engine.375, 1 file at `94bbce781`; manifest `output/research-build/2026-12-11-e375-bench/stage124.sha256`; DEPLOY_HISTORY §PROD stage 124). **A push based on stage 123 now has a stale base — rebase on `stage124.sha256`.** **SANDBOX 1004 is FREE:** code = stage 123 (one behind PROD; pull-back = `bench-pushed-base.sha256` there), data synced to live C119, guard 0, fire record C120 cleared. The 20:36 research-build run was void (booked over engine-sheet's engine.403 bench); the clean a3/b3 rerun ended 21:16.

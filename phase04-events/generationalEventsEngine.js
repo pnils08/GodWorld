@@ -1189,6 +1189,10 @@ function checkBirth_(ctx, popId, age, lifeHistory, cal, hasHousehold, marital, h
     c *= HERITAGE_BIRTH_MULT[hTier];
   }
 
+  // engine.286 N31: a stated CHILD aim weights this citizen's chance by the climb odds, before the
+  // floor (1 with no aim, a blocked aim, or Phase5-Maneuver not run). The draw is the same one.
+  if (typeof maneuverAimFactor_ === 'function') c *= maneuverAimFactor_(ctx, popId, 'child', 'child');
+
   if (c < 0.0005) c = 0.0005;
   if (!chance_(ctx, c)) return null;
 

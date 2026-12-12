@@ -2,7 +2,7 @@
   "generated": "2026-12-12",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1925,
+  "functionsMapped": 1952,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -726,6 +726,7 @@
         "phase05-citizens/householdFormationEngine.js::processHouseholdFormation_",
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
+        "phase05-citizens/maneuverEngine.js::maneuverAimRowFacts_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
         "phase05-citizens/migrationTrackingEngine.js::processMigrationTracking_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::processNeighborhoodTrajectory_",
@@ -3941,8 +3942,13 @@
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_"
       ],
       "readers": [
+        "phase05-citizens/maneuverEngine.js::maneuverAimCount_",
+        "phase05-citizens/maneuverEngine.js::maneuverAimHit_",
+        "phase05-citizens/maneuverEngine.js::maneuverPartnerHit_",
         "phase05-citizens/maneuverEngine.js::maneuverPostureOf_",
-        "phase05-citizens/maneuverEngine.js::runManeuverEngine_"
+        "phase05-citizens/maneuverEngine.js::maneuverStoreAimAtDrain_",
+        "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
       ]
     },
     "neighborhoodTrajectory": {
@@ -4885,7 +4891,9 @@
       "writers": [
         "utilities/compressLifeHistory.js::compressLifeHistory_"
       ],
-      "readers": []
+      "readers": [
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ]
     },
     "frequentCitizens": {
       "writers": [],
@@ -5560,6 +5568,19 @@
         "phase05-citizens/generateMonthlyCivicSweep.js::generateMonthlyCivicSweep"
       ]
     },
+    "Reflection_Intake": {
+      "writers": [
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ],
+      "readers": [
+        "phase05-citizens/maneuverEngine.js::maneuverPeekAims_",
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_",
+        "utilities/compressLifeHistory.js::getGriefConfig_",
+        "utilities/compressLifeHistory.js::readPendingReflections_"
+      ]
+    },
     "Advancement_Intake1": {
       "writers": [],
       "readers": [
@@ -5568,18 +5589,6 @@
         "phase07-evening-media/mediaRoomIntake.js::flagCitizenForTierReview_",
         "phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_",
         "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_"
-      ]
-    },
-    "Reflection_Intake": {
-      "writers": [
-        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
-        "utilities/compressLifeHistory.js::compressLifeHistory_"
-      ],
-      "readers": [
-        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
-        "utilities/compressLifeHistory.js::compressLifeHistory_",
-        "utilities/compressLifeHistory.js::getGriefConfig_",
-        "utilities/compressLifeHistory.js::readPendingReflections_"
       ]
     },
     "Story_Seed_Deck": {

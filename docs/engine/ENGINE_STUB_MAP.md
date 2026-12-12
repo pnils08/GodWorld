@@ -2599,6 +2599,39 @@
 - **maneuverLines_(ctx)**
   Sheets: Heritage_Ledger
 
+- **maneuverAimWord_(v)**
+
+- **maneuverAimOfIntakeRow_(vrow)**
+
+- **maneuverReadIntakeAims_(values)**
+
+- **maneuverPickAim_(words, hhId, isGame, counts)**
+
+- **maneuverAimSameWord_(a, b)**
+
+- **maneuverPeekAims_(ctx)**
+  Sheets: Reflection_Intake
+
+- **maneuverAimKind_(word, hhId)**
+
+- **maneuverAimEligible_(kind, isGame)**
+
+- **maneuverAimCols_(header)**
+
+- **maneuverAimNow_(kind, row, cols, households)**
+
+- **maneuverAimReached_(aim, row, cols, households)**
+
+- **maneuverAimTally_(counts)**
+
+- **maneuverAimStep_(standing, peek, row, cols, hhId, households, isGame, cycle, counts)**
+
+- **maneuverPutAim_(dialObj, aim)**
+
+- **maneuverAimRuled_(result, peek)**
+
+- **maneuverAimOnEntry_(entry, aim, block, counts, cycle)**
+
 - **runManeuverEngine_(ctx)**
   Reads: S.cycleId, S.maneuver
   Writes: S.maneuver
@@ -2608,10 +2641,38 @@
 - **maneuverPostureOf_(ctx, popId)**
   Reads: S.maneuver
 
+- **maneuverClimbOdds_(ctx)**
+
+- **maneuverAimHit_(ctx, popId, kind, site)**
+  Reads: S.maneuver
+
+- **maneuverAimCount_(ctx, site, hit)**
+  Reads: S.maneuver
+
+- **maneuverAimFactor_(ctx, popId, kind, site)**
+
+- **maneuverAtClimb_(ctx, popId, kind, site)**
+
 - **maneuverFactor_(ctx, popId, goalFilter)**
+
+- **maneuverPartnerNarrows_(popId, person, bonds)**
+
+- **maneuverPartnerHit_(ctx, popId, otherPop, bonds)**
+  Reads: S.maneuver
+
+- **maneuverPartnerAimFor_(ctx, popId, otherPop, bonds)**
+
+- **maneuverPairAimFactor_(ctx, popA, popB, bonds, site)**
 
 - **maneuverWillingCrossField_(ctx, popId)**
   Config: ctx.config.maneuverClimbBar
+
+- **maneuverAimRowFacts_(ctx, header, row)**
+  Reads: S.cycleId
+  Config: ctx.config.cycleCount
+
+- **maneuverStoreAimAtDrain_(ctx, header, row, c, pending)**
+  Reads: S.maneuver
 
 ### migrationTrackingEngine.js
 - **processMigrationTracking_(ctx)**
@@ -4552,7 +4613,7 @@
 - **nudgeBondIntensity_(bonds, totals, fromPop, toPop, delta, cycle)**
 
 - **compressLifeHistory_(ctx, options)**
-  Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.pendingCascades, S.pressureCounts, S.relationshipBonds
+  Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.lifeHistoryCompression, S.maneuver, S.pendingCascades, S.pressureCounts, S.relationshipBonds
   Writes: S.lifeHistoryCompression
   Config: ctx.config.integrityWearFloor, ctx.config.integrityWearRate
   Sheets: Dial_Pulse, Reflection_Intake
@@ -5257,4 +5318,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1925
+**Functions mapped:** 1952

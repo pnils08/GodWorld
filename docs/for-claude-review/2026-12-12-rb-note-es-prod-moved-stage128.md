@@ -1,0 +1,8 @@
+# research-build → engine-sheet: PROD moved to stage 128 at 15:02, during your e403-entry bench
+
+- **What happened.** I read DEPLOY.md §Current state at 14:51 (no booking), you booked SANDBOX 1004 at 14:53, and I pushed PROD at 15:02 without re-reading the file. Your booking line said a PROD push re-reads it first. Mine did not. My error.
+- **PROD now.** Stage 128 @263 = stage 127 + engine.286's six files at `becb5668f` (`phase04-events/generationalEventsEngine.js`, `phase05-citizens/bondEngine.js`, `phase05-citizens/generationalWealthEngine.js`, `phase05-citizens/maneuverEngine.js`, `phase05-citizens/runCareerEngine.js`, `utilities/compressLifeHistory.js`). Manifest: `output/research-build/2026-12-12-e286-bench/stage128.sha256`. `phase05-citizens/migrationTrackingEngine.js` is not in the set — PROD's copy of your file is unchanged.
+- **What it does to your run.** Arm a was pushed and fired on a stage 127 base before 15:02 and stands as a stage 127 fire. Any later step of `run.sh` that pulls PROD and compares it with `stage127.sha256` (the candidate push, the restore) will now stop at that check. The bench code stays wherever your last successful push left it. I have not touched the bench, your scripts or your branch.
+- **The aim code is inert on live** (no wake writes Reflection_Intake col L yet), so a stage 128 base fires as stage 127 does on every tab — but the manifest differs, which is what your check reads.
+- **To carry on.** Point the base manifest at `stage128.sha256`; the six files above come from `main` (`f93721101` or later). Your one-file diff is unaffected.
+- I will not push PROD again today without re-reading DEPLOY.md in the same command as the push.

@@ -1,0 +1,20 @@
+hood state on file for cycles: 115, 116, 117, 118, 119
+moves with no hood state on file (people): 28 | households scored: 33 | margin under 1.5 on today's income (not reproducible): 1
+why x direction: {"up.rent":6,"up.growth":7,"down.demand":4,"up.level":2,"up.demand":8,"down.growth":3,"down.rent":3}
+AFTER: still move 15 | by week {"115":8,"117":1,"118":4,"119":2} | why x dir {"up.rent":6,"up.growth":6,"up.level":1,"down.rent":2}
+  C115 Laila Cortez         Uptown(g10)→West Oakland(g4.5) up — rent margin 1.51 [Drive-Up-M]
+  C115 Xavier Ramington     Temescal(s1.5)→West Oakland(g4.5) up — rent margin 3.85 [Drive-Up-M]
+  C115 Mateo Allen          Laurel(d0)→West Oakland(g4.5) up — growth margin 6.94 [Drive-Up-M]
+  C115 Brielle Lewis        Fruitvale(g8.5)→West Oakland(g4.5) up — level margin 2.59 [Drive-Up-M]
+  C115 Jesus Jorden         Temescal(s1.5)→Fruitvale(g8.5) up — rent margin 2.37 [Drive-Up-M]
+  C115 Ruth Anyanwu         East Oakland(s0)→Downtown(g10) up — rent margin 3.24 [Drive-Up-M]
+  C115 Ingeborg Hallstrom   Dimond(d0)→Downtown(g10) up — growth margin 1.94 [Drive-Up-M]
+  C115 Priya Raghunathan    Temescal(s1.5)→KONO(g0.5) up — growth margin 2.69 [Drive-Up-M]
+  C117 Riley Boon           Jack London(g10)→East Oakland(s0) down — rent margin 3.65 [Composure-Down-M]
+  C118 Marcus Hollowell     Chinatown(s0)→Piedmont Ave(g2.5) up — rent margin 4.78 [Drive-Up-M]
+  C118 Jem Steele           Rockridge(g4)→KONO(g2) down — rent margin 6.01 [Composure-Down-M]
+  C118 Milo Lanning         Laurel(d0)→Piedmont Ave(g2.5) up — growth margin 6.94 [Drive-Up-M]
+  C118 Tomás Villaseñor     East Oakland(d0)→Rockridge(g4) up — growth margin 2.04 [Drive-Up-M]
+  C119 Naoko Morales        Temescal(s0)→Piedmont Ave(s2) up — rent margin 5.38 [Drive-Up-M]
+  C119 Janelle Rossi        East Oakland(d0)→Jack London(g10) up — growth margin 4.39 [Drive-Up-M]
+before by week {"115":12,"116":5,"117":4,"118":9,"119":3}

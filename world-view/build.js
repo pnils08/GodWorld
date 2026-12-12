@@ -359,6 +359,9 @@ function bizDetail(b) {
 }
 
 const CAP = 140;
+// A trade's own room (room-kind.js reads the kind off the ledger row; life-rooms.js P.trade furnishes it): on since
+// 2026-12-12, on its own yes. ROOMS=0 builds the page with the general room for every such business, as before.
+const ROOMS = process.env.ROOMS !== '0', ROOM_KIND = require('./room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
 const hoods = Object.keys(byHood).map(name => {
   const h = byHood[name];
   const all = Object.values(h.people);
@@ -385,7 +388,8 @@ const hoods = Object.keys(byHood).map(name => {
     lines: h.lines,
     total: all.length,
     people: shown.map(p => Object.assign({ id: p.id, n: p.n, k: p.k, x: p.x, c: p.c, pr: p.pr, all: p.all.map(a => [a[1], a[2]]) }, p.noPlace ? { noPlace: 1 } : {}, (dy => dy.length ? { day: dy } : {})(dayFor(p)), who(p.id))),
-    biz: hoodBiz.map(b => Object.assign({ id: b.BIZ_ID, n: b.Name, s: b.Sector, e: Number(b.Employee_Count) || 1 }, bizDetail(b))),
+    // rk: the kind of room the row's own words give (room-kind.js); the page works it out again from the same function when the room is gone into, and the check holds the two to the ledger row
+    biz: hoodBiz.map(b => Object.assign({ id: b.BIZ_ID, n: b.Name, s: b.Sector, e: Number(b.Employee_Count) || 1 }, ROOMS ? { rk: ROOM_KIND(b.Name, b.Sector, true, ROOM_TRADES).kind } : {}, bizDetail(b))),
     pop: d ? { a: +d.Adults, st: +d.Students, se: +d.Seniors } : null
   };
 }).sort((a, b) => (b.name === 'Grand Lake') - (a.name === 'Grand Lake') || b.lines - a.lines);
@@ -464,7 +468,14 @@ hoods.forEach(h => {
   if (!st) { missing.push('no drawing entry for neighborhood: ' + h.name); return; }
   if (!canon.includes(st.q)) missing.push(h.name + ': phrase not in INSTITUTIONS.md: ' + st.q);
   (st.set || []).forEach(k => { const n = STYLE.LANDMARKS[k]; if (n && !canon.includes(n)) missing.push(h.name + ': landmark not in INSTITUTIONS.md: ' + n); });
+  if (st.look) { // the street's own dress (LOOK): each entry names the canon phrases it is read off
+    if (!(st.look.why || []).length) missing.push(h.name + ': look with no canon phrase (why)');
+    (st.look.why || []).forEach(w => { if (!canon.includes(w)) missing.push(h.name + ': look phrase not in INSTITUTIONS.md: ' + w); });
+  }
 });
+// Each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws it): on since 2026-12-12, when
+// the pictures of all 22 streets got a yes. LOOK=0 builds the page without it, lot for lot the page before.
+const LOOK = process.env.LOOK !== '0';
 if (missing.length && require.main === module) { console.error(missing.join('\n')); process.exit(1); }
 
 // ---------- parcels ----------
@@ -564,6 +575,28 @@ if (nightTest) console.warn('world-view: NIGHT — every street is drawn as on '
 // line that is built and of its windows that are lit. Their sizes (BACK) are drawing numbers, the builder's to change. The engine's campus texture lines speak of students and lectures; nothing
 // here is drawn from those.
 const STREET_CHARACTER = { campus: { works: true, lofts: true } };
+// What stands on a street's pavement (LOOK), by the same label and never by neighbourhood. One row a label of the
+// sheet's column; a label with no row gets a bench and a bin. The shapes are life-look.js's; nothing is lettered.
+//   kerb: along the kerb between the lamps        shop: at the front of a business (food: where food or drink is sold)
+const STREET_FURN = {
+  institutional: { kerb: ['flag', 'bollard', 'stoneplanter', 'bench', 'bin'], shop: ['planter'] },
+  clinic: { kerb: ['bench', 'bin'], shop: [] },
+  'schools-retail': { kerb: ['schoolsign', 'bikerack', 'bench', 'bin'], shop: ['aboard', 'planter'] },
+  campus: { kerb: ['bikerack', 'bench', 'planter', 'bin'], shop: ['planter'], food: ['table'] },
+  'transit-retail': { kerb: ['bikerack', 'shelter', 'bin', 'planter'], shop: ['aboard', 'crate'], food: ['table'] },
+  nightlife: { kerb: ['bin', 'planter', 'bikerack'], shop: ['planter'], food: ['table', 'table'] },
+  professional: { kerb: ['bench', 'boxball', 'bin'], shop: ['boxball', 'planter'], food: ['table'] },
+  residential: { kerb: ['bench', 'bikerack', 'bin'], shop: ['planter'] },
+  retail: { kerb: ['bench', 'planter', 'bin', 'bikerack'], shop: ['aboard', 'planter', 'crate'], food: ['table'] },
+  medical: { kerb: ['bench', 'boxball', 'bin'], shop: ['boxball'] },
+  'family-retail': { kerb: ['bin', 'bikerack'], shop: ['crate', 'crate', 'aboard'], food: ['crate', 'table'] },
+  mixed: { kerb: ['bench', 'bin'], shop: ['aboard'] },
+  'village-retail': { kerb: ['barrel', 'bench'], shop: ['barrel', 'aboard'] },
+  'service-labor': { kerb: ['bin', 'bikerack'], shop: ['crate'] },
+  arts: { kerb: ['banner', 'drum', 'bikerack', 'bin'], shop: ['aboard', 'planter'], food: ['table'] },
+  stadium: { kerb: ['banner', 'bollard', 'bench', 'bin'], shop: ['planter'], food: ['table'] },
+  construction: { kerb: ['cone', 'bin', 'barrier'], shop: [], lot: 'hoarding' }
+};
 const BACK = { w: [26, 42], h: [15, 22], d: [18, 26], gap: [5, 14], off: 16 }; // metres: along the street, tall, deep, between two, behind the pavement's back edge
 function layout(H) {
   const ST = Object.assign({}, DEF, STYLE[H.name]);
@@ -597,11 +630,17 @@ function layout(H) {
   const station = onStreet.find(p => p.type === 'station');
   // lit windows follow the direction scale: 14% of the street's own share for each notch (0.3 of it at -5, 1.7 at +5), kept to steps of 0.05 so streets share wall tiles
   const sc = H.state ? H.state.scale : 0, lit = v => sc ? Math.round(Math.max(0.05, Math.min(0.95, v * (1 + 0.14 * sc))) * 20) / 20 : v;
+  // LOOK: a building takes one of the street's wall colours (hoods.js look.tones; a side with a style of its own keeps
+  // that side's), by a draw of its own so the lots fall where they did; the blocks by a station are new housing
+  // ("new housing above the platform"), not office glass, and a street of new build wears it throughout.
+  const LK = LOOK ? ST.look || {} : {}, rT = rng(hash(H.name + '|tones')), flatT = [[40, 0.1, 0.8], [200, 0.1, 0.74], [28, 0.28, 0.66], [0, 0, 0.84]];
+  const toneOf = (p, st) => { const k = rT(), pal = p.s < 0 && ST.left ? st.tones : LK.tones; return pal && pal.length ? pal[Math.floor(k * pal.length)] : st.tone; };
   const out = parcels.map(p => {
-    const st = p.st, b = p.b != null ? H.biz[p.b] : null, near = station && Math.abs(p.z - station.z) < 38;
+    const st = p.st, b = p.b != null ? H.biz[p.b] : null, near = station && Math.abs(p.z - station.z) < 38, tn = toneOf(p, st), kF = rT();
     const o = { id: p.id, s: p.s, z: r2(p.z), w: r2(p.w) };
-    if (st.fill === 'house' && !b) { o.k = 'h'; o.h = r2(rr(st.h)); o.d = r2(7 + r() * 2); o.tone = st.tone; o.lit = lit(st.lit); o.tr = st.trees; return o; }
-    o.k = 'b'; o.d = r2(8 + r() * 5); o.wall = near ? 'glass' : st.wall; o.tone = near ? [200, 0.2, 0.6] : st.tone;
+    if (st.fill === 'house' && !b) { o.k = 'h'; o.h = r2(rr(st.h)); o.d = r2(7 + r() * 2); o.tone = tn; o.lit = lit(st.lit); o.tr = st.trees; return o; }
+    o.k = 'b'; o.d = r2(8 + r() * 5); o.wall = near ? (LOOK ? 'flats' : 'glass') : st.wall; o.tone = near ? (LOOK ? flatT[Math.floor(kF * flatT.length)] : [200, 0.2, 0.6]) : tn;
+    if (LOOK && !near && LK.wall && !(p.s < 0 && ST.left)) o.wall = LK.wall;
     o.h = r2(near ? 15 + r() * 8 : b ? (st.fill === 'house' ? 4.6 + r() * 1.4 : st.h[0] + Math.min(st.h[1] - st.h[0], Math.sqrt(b.e) * 1.3)) : rr(st.h));
     const camp = !!b && CAMPUS.test(String(b.s || ''));
     o.lit = lit(camp ? 0.85 : near ? 0.45 : b ? Math.max(st.lit, 0.45) : st.lit); o.tr = st.trees; o.neon = st.neon;
@@ -644,7 +683,8 @@ function layout(H) {
     const hs = sideStyle(sides[0]), row = hs.fill !== 'house' && (hs.gap[1] <= 1 || hs.wall === 'glass' || hs.wall === 'brick');
     const dim = hs.fill === 'house' ? { w: [hs.w[0] * 0.8, hs.w[1] * 0.8], g: hs.gap, h: hs.h } : row ? { w: [6, 7.5], g: [0.1, 0.4], h: [6, 8.5] } : { w: [8, 10], g: [0.5, 1.2], h: [4, 5.6] };
     const bs = [-1, 1], cur = { '-1': 42, 1: 42 }, kk = { '-1': 0, 1: 0 }, bout = [], lots = [];
-    const lot = s => { const w = rrH(dim.w), g = rrH(dim.g), o = { id: slug(H.name) + '-r' + (s < 0 ? 'w' : 'e') + String(++kk[s]).padStart(2, '0'), s, z: r2(cur[s] - w / 2), w: r2(w), k: 'h', h: r2(rrH(dim.h)), d: r2(7 + rH() * 2), tone: hs.tone, lit: lit(Math.max(hs.lit, 0.45)), tr: Math.max(hs.trees || 0, 0.35), res: 1 }; cur[s] -= w + g; bout.push(o); return o; };
+    const rBT = rng(hash(H.name + '|block-tones'));
+    const lot = s => { const w = rrH(dim.w), g = rrH(dim.g), o = { id: slug(H.name) + '-r' + (s < 0 ? 'w' : 'e') + String(++kk[s]).padStart(2, '0'), s, z: r2(cur[s] - w / 2), w: r2(w), k: 'h', h: r2(rrH(dim.h)), d: r2(7 + rH() * 2), tone: LK.tones && !ST.left ? LK.tones[Math.floor(rBT() * LK.tones.length)] : hs.tone, lit: lit(Math.max(hs.lit, 0.45)), tr: Math.max(hs.trees || 0, 0.35), res: 1 }; cur[s] -= w + g; bout.push(o); return o; };
     bs.forEach(s => { while (cur[s] > 4) lot(s); });                       // houses behind where the block is entered
     const n = left.length + Math.max(2, Math.round(left.length * 0.15));   // a sixth more lots than households, at least two
     for (let i = 0; lots.length < n || Math.max(cur[-1], cur[1]) > -BLOCK_MIN + 6; i++) lots.push(lot(bs[i % 2])); // and never a block shorter than BLOCK_MIN
@@ -678,7 +718,8 @@ function layout(H) {
       }
     });
   }
-  return { back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
+  const furn = LOOK ? STREET_FURN[String(nm.EmployerCharacter || '').trim()] || { kerb: ['bench', 'bin'], shop: [] } : undefined;
+  return { furn, back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
 }
 hoods.forEach(h => { const lay = layout(h); h.homes = lay.homes; delete lay.homes; if (lay.block) h.block = lay.block; delete lay.block; h.lay = lay; if (RAIL[h.name]) h.rail = RAIL[h.name]; });
 const homesElsewhere = []; Object.keys(hhByHood).forEach(n => { if (!hoods.some(h => h.name === n)) hhByHood[n].forEach(h => homesElsewhere.push({ hh: h.HouseholdId, hood: n })); });
@@ -926,6 +967,8 @@ try {
 const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(h => { const n = h.people.filter(p => all.has(p.id)).length; if (n) byHood[h.name] = n; }); return { all: all.size, hoods: byHood }; };
 const data = {
   cycle: +CYCLE,
+  rooms: ROOMS ? 1 : undefined, // a trade's own room (absent with ROOMS=0)
+  look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
@@ -949,7 +992,7 @@ const data = {
   notesElsewhere,
   map: cityMap
 };
-hoods.forEach(h => { data.style[h.name] = STYLE[h.name]; });
+hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
 
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
@@ -957,7 +1000,7 @@ if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
 if (!tpl.includes('/*__PLACES__*/')) { console.error('template has no places marker'); process.exit(1); }
-const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'sound.js'];
+const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js', 'sound.js'];
 // NOLIFE=1 builds without the ambient modules; LIFE=life-water.js,sound.js builds with only those (to publish while another is mid-edit)
 // COMMITTED=life-water.js takes those files as last committed, not as they sit on disk (one may be mid-edit by a helper).
 const committed = (process.env.COMMITTED || '').split(',').filter(Boolean);
@@ -976,7 +1019,8 @@ const packData = d => {
   return { T, D: rep(d) };
 };
 const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
-const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__dirname, 'room-kind.js'), 'utf8') + '\n'; // always on the page: every room is read through it
+const out = tpl.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

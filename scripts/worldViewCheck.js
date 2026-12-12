@@ -102,6 +102,12 @@ const normalize = text => String(text || '').replace(/\s+/g, ' ').trim();
 const sexOf = value => ({ m: 'm', male: 'm', f: 'f', female: 'f' })[String(value || '').trim().toLowerCase()] || '';
 const validCycle = value => /^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
 
+// A trade's own room: the word the ledger row must carry (in its Sector or its Name) for the room to be drawn. Every
+// trade the furniture file can furnish has a line here; one without a line fails every business given that room.
+const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
+const ROOM_WORDS = { laundry: /\blaundr/i, barber: /\bbarbers?\b/i, salon: /\bsalon\b|\bbraids?\b/i, school: /\bschool\b|\beducation\b|\btutoring\b|\bcollege\b/i,
+  nursery: /preschool|childcare|nursery/i, music: /\bmusic\b/i, gallery: /\bgallery\b/i, climb: /\bclimbing\b/i, gym: /\bgym\b|\bathletic club\b/i,
+  garage: /\bauto\b|\btires?\b|\btransmission\b/i, rowing: /\browing\b/i, kayak: /\bkayaks?\b|\bpaddle\b/i, print: /\bprint/i };
 function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   const failures = [];
   const fail = (code, where, message) => failures.push(`${code} ${JSON.stringify(where)}: ${String(message).replace(/[\r\n]+/g, ' ')}`);
@@ -332,10 +338,25 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (!st || typeof st.q !== 'string' || !st.q || !sources.canon?.includes(st.q)) {
       fail('canon', h.name, 'missing drawing entry or phrase absent from INSTITUTIONS.md');
     }
-    if (!equal(build.data?.style?.[h.name], st)) fail('canon', h.name, 'rendered style differs from hoods.js');
+    // a page built without the look carries none of it: its style is hoods.js less the look (build.js)
+    const stOnPage = build.data?.look || !st?.look ? st : { ...st, look: undefined };
+    if (!equal(build.data?.style?.[h.name], stOnPage)) fail('canon', h.name, 'rendered style differs from hoods.js');
+    if (!build.data?.look && build.data?.style?.[h.name]?.look) fail('look', h.name, 'a street look on a page built without the look');
     for (const key of st?.set || []) {
       const landmark = sources.style?.LANDMARKS?.[key];
       if (landmark && !sources.canon?.includes(landmark)) fail('canon', h.name, `landmark absent from canon: ${landmark}`);
+    }
+    // The street's own dress (hoods.js look; not drawn on a page built with LOOK=0): every entry names at least one
+    // phrase of the canon file, and each is in it. New-build walls and pavement furniture are on a page only when the
+    // look is on.
+    if (st?.look) {
+      const why = Array.isArray(st.look.why) ? st.look.why : [];
+      if (!why.length) fail('look', h.name, 'a look with no canon phrase');
+      for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('look', h.name, `look phrase absent from canon: ${w}`);
+    }
+    if (!build.data?.look) {
+      if (h.lay?.furn) fail('look', h.name, 'pavement furniture on a page built without the look');
+      for (const p of h.lay?.parcels || []) if (p.wall === 'flats') fail('look', p.id, 'a new-build wall on a page built without the look');
     }
     const biz = arr(h.biz, `${h.name}.biz`);
     for (const b of biz) {
@@ -345,6 +366,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const source = businesses.get(b.id);
       if (!source || source.Neighborhood !== h.name || source.Name !== b.n || source.Sector !== b.s) {
         fail('business', `${h.name}/${b.id}`, 'name, sector or neighborhood does not match Business_Ledger');
+      }
+      // The room a business is given (room-kind.js; a trade's own room): the kind on the page is the one the ledger
+      // row's own words give, and a trade's room needs that trade's word in the row — stated here a second time, on
+      // its own, so a loosened read in room-kind.js fails here. None of it on a page built without the rooms.
+      if (!build.data?.rooms) { if (b.rk) fail('room', b.id, 'a room kind on a page built without the rooms'); }
+      else if (source) {
+        const want = ROOM_KIND(source.Name, source.Sector, true, ROOM_TRADES).kind, word = ROOM_WORDS[b.rk];
+        if (b.rk !== want) fail('room', b.id, `room kind ${b.rk} is not what the row's own words give (${want})`);
+        else if (ROOM_TRADES[b.rk] && !(word && word.test(`${source.Sector} ${source.Name}`))) fail('room', b.id, `a ${b.rk} room with no such word in the row`);
       }
     }
     const placements = [
@@ -847,4 +877,4 @@ if (require.main === module) {
   if (process.argv.length > 2) { console.error('FAIL usage: node scripts/worldViewCheck.js (no arguments)'); process.exitCode = 1; }
   else process.exitCode = run();
 }
-module.exports = { checkWorldView, loadEngine, readSources, run };
+module.exports = { checkWorldView, loadEngine, readSources, run, ROOM_WORDS };

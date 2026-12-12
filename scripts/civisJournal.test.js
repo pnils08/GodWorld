@@ -50,6 +50,20 @@ assert.doesNotMatch(prompt.user.split('YOUR PRIOR JOURNAL ENTRIES')[0], /\b(?:cy
 fs.writeFileSync(path.join(prev, 'meta.json'), JSON.stringify({ cycle: 997 }));
 assert.throws(() => journal.loadFrame(999, root), /previous beat dump cycle mismatch/);
 fs.writeFileSync(path.join(prev, 'meta.json'), JSON.stringify({ cycle: 998 }));
+// pipeline.133: across a census method change (cj-2 last week, cj-3 this week) last week's hood counts are
+// another basis — no demographic movement; the crime movement (another tab) still reads. Same method both
+// weeks reads exactly as with no census on disk.
+{
+  const censusFile = path.join(beats, 'Care_Justice_Census.jsonl');
+  const cityRow = (cycle, method) => JSON.stringify({ Cycle: String(cycle), System: 'hospital', GeographicScope: 'city', Neighborhood: '', IntakeType: 'all', MethodVersion: method, Completeness: 'complete', BedsOccupied: '6' });
+  fs.writeFileSync(censusFile, cityRow(998, 'cj-2') + '\n' + cityRow(999, 'cj-3') + '\n');
+  assert.deepEqual(journal.loadFrame(999, root).deltas, ['Test District: recorded incidents fell']);
+  fs.writeFileSync(censusFile, cityRow(998, 'cj-3') + '\n' + cityRow(999, 'cj-3') + '\n');
+  assert.deepEqual(journal.loadFrame(999, root).deltas, frame.deltas);
+  fs.writeFileSync(censusFile, cityRow(998, 'cj-2') + '\n' + cityRow(999, 'cj-2') + '\n');
+  assert.deepEqual(journal.loadFrame(999, root).deltas, frame.deltas);
+  fs.unlinkSync(censusFile);
+}
 for (const name of ['IDENTITY.md', 'LENS.md', 'RULES.md']) {
   assert.ok(prompt.system.includes('TEST-ONLY ' + name + ' voice context'));
 }
@@ -106,7 +120,7 @@ assert.match(journal.translate(strain).text, /\u201cstrain\u201d \u2014 three we
 const decay = (hood, signals, rank, gap = 'no-mitigator-needs-new-initiative') => ({ type: 'math-imbalance', affectedEntities: { neighborhoods: [hood] },
   evidence: { fields: { Neighborhood: hood, decaySignals: signals, mitigatorState: gap, standing: { Sentiment: { rank, of: 22 } } } } });
 assert.equal(journal.translate(decay('Test District', ['Sentiment -0.170', 'HousingPressure +1.000'], 1)).text,
-  'Test District: mood fell and housing pressure climbed this week, with no city program aimed at it.');
+  'Test District: mood fell and housing demand climbed this week, with no city program aimed at it.');
 for (const p of [stuck, strain, decay('Test District', ['Sentiment -0.170', 'RetailVitality -2.04'], 1)]) {
   assert.doesNotMatch(journal.translate(p).text, /\d/, 'no digit reaches the writer');
 }
@@ -118,7 +132,7 @@ const folded = journal.foldDistricts(pats.map((p, i) => ({ id: 'F' + i, type: p.
 assert.deepEqual(folded.map(x => x.id), ['F0', 'F1', 'F4']);
 assert.deepEqual(folded[1].covers, ['F1', 'F2', 'F3']);
 assert.equal(folded[1].civisFinding, 'Readings decayed in three districts this week, and no city program is aimed at most of them. ' +
-  'Mood fell in North, South and East; street trade cooled in North; housing pressure climbed in South. North still carries the brightest mood in the city; South and East the lowest.');
+  'Mood fell in North, South and East; street trade cooled in North; housing demand climbed in South. North still carries the brightest mood in the city; South and East the lowest.');
 assert.equal(folded[2].civisFinding, 'Mood rose in two districts this week: North and South.');
 // "I", not "we"; and a sentence that already ran is never printed twice.
 assert.match(journal.assertEntry(prose.replace(/\bI\b/g, 'we'), frame, ids).failures.join(';'), /first-person/);

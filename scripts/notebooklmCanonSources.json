@@ -51,7 +51,8 @@
     "4a60554f-6c74-4823-820b-9f8e341d5023",
     "afb5ffdb-5a20-4a19-9414-b1e22fba4e04",
     "7080a30e-41ef-42f9-a9c9-c68a3d98f092",
-    "397f3a98-f455-412b-9df5-31d1c65523b3"
+    "397f3a98-f455-412b-9df5-31d1c65523b3",
+    "225fe510-d6db-4309-a485-1d417a18a656"
   ],
   "allowedCanonReferenceSourceIds": [
     "c31ff29f-42d5-4ed3-ba71-620c463a39a6",
@@ -106,7 +107,8 @@
     "5d22edc8-c0b3-4d39-a83c-ea2a3ebee3cf",
     "6d8ccf6b-9911-4e15-8432-918cbad5eb3b",
     "62214063-6988-46ae-b7c7-7daad347bfb1",
-    "6369b3db-7d0f-4a14-a867-6b380ea3859c"
+    "6369b3db-7d0f-4a14-a867-6b380ea3859c",
+    "29ea37b0-087b-4e9d-8a86-d06d85839313"
   ],
   "decisions": {
     "5a519026-77a2-46c6-87ea-e9dcb5c229d1": {
@@ -936,6 +938,24 @@
       "evidence": [
         "Source file: output/lore-quarantine/brenda-okoro-deep-dive.md",
         "Cycle placement: Y3C12",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "225fe510-d6db-4309-a485-1d417a18a656": {
+      "title": "The Cycle Pulse — Y3C15",
+      "classification": "published",
+      "reason": "Published Cycle Pulse edition, added to the permanent notebook by the Saturday run (cron-saturday-run.js stepPublish).",
+      "evidence": [
+        "editions/cycle_pulse_c119.txt"
+      ]
+    },
+    "29ea37b0-087b-4e9d-8a86-d06d85839313": {
+      "title": "Lore: ramon_vega_profile (Y3C15)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/ramon_vega_deep_dive/ramon_vega_profile.md",
+        "Cycle placement: Y3C15",
         "Verdict: pass (rhea)"
       ]
     }

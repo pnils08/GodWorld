@@ -983,8 +983,20 @@ function toolCitizenLookup(input) {
   } catch (e) { return '(citizen lookup failed: ' + e.message + ')'; }
 }
 
-// The feed's private rows (engine.338) off a raw read of Oakland_Sports_Feed; any other tab as read.
+// p133 (2026-12-11): the census's split between the residents the city's measuring firm follows by name and the rest
+// never reaches a reader — a reader is a life in the world and is handed the city's numbers only. The dump and the sheet
+// keep the columns; the reporters' and the workers' sheet_read (workerWake.sheetRead) both come through here.
+// PopulationBasis goes with them: its unallocated rows read "tracked-outside-table".
+const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis'];
+function censusSplitOff(data) {
+  if (!Array.isArray(data) || !data.length) return data;
+  const drop = new Set(CENSUS_SPLIT_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
+  return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;
+}
+// The feed's private rows (engine.338) off a raw read of Oakland_Sports_Feed; the census split (p133) off
+// Care_Justice_Census; any other tab as read.
 function privateRowsOff(tab, data) {
+  if (tab === 'Care_Justice_Census') return censusSplitOff(data);
   if (tab !== 'Oakland_Sports_Feed' || !Array.isArray(data) || !data.length) return data;
   const fp = require('../lib/feedPrivacy');
   const it = (data[0] || []).indexOf('EventTrigger');
@@ -1985,7 +1997,7 @@ if (require.main === module) {
   main().catch(err => { log.error('Fatal: ' + err.message); process.exit(1); });
 }
 
-module.exports = { privateRowsOff,
+module.exports = { privateRowsOff, CENSUS_SPLIT_COLS,
   UNDOCKED_HISTORY_TOOL,   // pipeline.111: Nia's seat-file morning
   toolMemoryRecall, MEMORY_TOOLS, DOSSIER_TOOL,   // pipeline.111: a seat's own memory (seatMemory)
   toolDossierRead, // pipeline.76

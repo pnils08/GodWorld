@@ -502,8 +502,10 @@ function judicialSettleFine_(ctx, row, c, cycle, cols, cfg, statusBefore) {
 // engine.271: what the city's court takes in this Cycle from everyone who is not a
 // tracked defendant — per hood, the cleared charges (S.careJusticeDemand
 // judicialIntakes) less the tracked arrests opened there this Cycle, each at the
-// minor fine on the hood's own median income. One incident is one charge (builder
-// 2026-09-29), so the count is already the city's and nothing is scaled.
+// minor fine on the hood's own median income. One incident is one charge
+// (2026-09-29), so the count is already the city's and nothing is scaled; the
+// incident count is scale-free in the hood table's size, so tying the table to
+// the city (pipeline.133) leaves it as it was.
 function cityCourtRevenue_(ctx, cfg, trackedIntakesByHood) {
   var S = ctx.summary || {};
   var demand = S.careJusticeDemand, hoodState = S.neighborhoodState || {};

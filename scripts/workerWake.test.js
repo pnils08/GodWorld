@@ -218,6 +218,24 @@ test('sheet_read: a sheet kept by Cycle reads newest first; from_cycle / to_cycl
   assert.match(await ww.sheetRead({ tab: 'Event_Arc_Ledger', from_cycle: 200 }, d), /^no row in Event_Arc_Ledger in Cycles 200–latest \(57 rows read\)/);
 });
 
+// p133 (2026-12-11): a worker is a life in the world — the census reaches him as the city's numbers, never the split
+// between the residents the measuring firm follows and the rest, and nothing he is handed says "tracked".
+test('p133: the census a worker reads carries the city numbers only — no tracked / other-resident split, no method word', async () => workspace(async (root) => {
+  const METHOD_WORDS = /\btracked\b|\bfollowed\b|other ?residents?\b|\bsample\b/i;
+  const row = (cy, scope, hood) => ({ Cycle: String(cy), System: 'hospital', GeographicScope: scope, Neighborhood: hood, IntakeType: 'all', PopulationBasis: scope === 'unallocated' ? 'tracked-outside-table' : 'hood-table', TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34',
+    OpeningOccupancy: '68', ClosingOccupancy: '69', TrackedOccupancy: '1', OtherResidentOccupancy: '68', BedsOccupied: '68', TransfersIn: '0', TransfersOut: '0', Exits: '35' });
+  const tabs = { Care_Justice_Census: [row(116, 'city', ''), row(116, 'neighborhood', 'KONO'), row(116, 'unallocated', '')], Hospital_Ledger: [{ AdmissionId: 'H-C116-POP-1', POPID: 'POP-1', Name: 'A Patient', StatusNow: 'active' }] };
+  const d = deps(root, { sheets: { getSheetAsObjects: async (tab) => tabs[tab] || [], getRawSheetData: async (tab) => { const r = tabs[tab] || []; return r.length ? [Object.keys(r[0])].concat(r.map((x) => Object.values(x))) : [[]]; } } });
+  const read = await ww.sheetRead({ tab: 'Care_Justice_Census' }, d);
+  assert.match(read, /^Cycle \| System \| GeographicScope \| Neighborhood \| IntakeType \| TotalIntakes \| OpeningOccupancy \| ClosingOccupancy \| BedsOccupied/);
+  assert.match(read, /116 \| hospital \| city \|  \| all \| 36 \| 68 \| 69 \| 68 \| 0 \| 0 \| 35/);   // the numbers left are the city's, unchanged
+  assert.doesNotMatch(read, METHOD_WORDS);
+  const ems = await ww.FILLS['EMS-DIR'].build(116, { deps: d, nameOf: () => '', window: 1 });
+  const handed = ems.blocks.map((b) => b.title + '\n' + b.text).join('\n');
+  assert.match(handed, /Residents on the hospital ledger/);
+  assert.doesNotMatch(handed, METHOD_WORDS);
+}));
+
 test('window: a by-Cycle record is handed for the Cycles named and its title says which; a one-Cycle tab is never cut; unset hands every Cycle', async () => workspace(async (root) => {
   const ev = (c, id) => ({ Cycle: String(c), Domain: 'WEATHER', Neighborhood: 'Downtown', Severity: 'low', EventDescription: id });
   const tabs = {

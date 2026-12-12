@@ -20,7 +20,7 @@ const FIRST = [
 const SECOND = [['POP-00797', 'LETGO', '', 'clears BUSINESS'], ['POP-00963', 'WORK', '', 'replaces MONEY'], ['POP-00539', 'NONE', '', 'HOME stands']];
 (async () => {
   const apply = process.argv.includes('--apply');
-  if (!['rows', 'aims', 'd'].includes(mode)) throw new Error('mode rows|aims|d');
+  if (!['rows', 'aims', 'd', 'wrows', 'waims'].includes(mode)) throw new Error('mode rows|aims|d|wrows|waims');
   if (BENCH === LIVE) throw new Error('bench = live');
   const client = await sheets.getClient();
   const meta = (await client.spreadsheets.get({ spreadsheetId: BENCH, fields: 'properties.title' })).data;
@@ -32,7 +32,9 @@ const SECOND = [['POP-00797', 'LETGO', '', 'clears BUSINESS'], ['POP-00963', 'WO
   const tail = ri.slice(-300).filter(r => r[4] && r[7]); const freq = {};
   tail.forEach(r => { const k = r[4] + '|' + r[7]; freq[k] = (freq[k] || 0) + 1; });
   const [ev, af] = Object.keys(freq).sort((x, y) => freq[y] - freq[x])[0].split('|');
-  const set = mode === 'd' ? SECOND : FIRST, withAim = mode !== 'rows';
+  // wrows / waims = the twelve plus wide.json (pickwide.js: citizens who pass the gates ahead of the child, home and work rolls)
+  const WIDE = mode[0] === 'w' ? FIRST.concat(require('./wide.json')) : null;
+  const set = WIDE || (mode === 'd' ? SECOND : FIRST), withAim = mode !== 'rows' && mode !== 'wrows';
   if (set.some(s => ri.some(r => r[1] === s[0] && String(r[5] || '').indexOf('engine.286 bench') === 0 && String(r[6]).toLowerCase() !== 'yes'))) throw new Error('a pending bench row already sits on the bench intake');
   const rows = set.map(s => { const r = ['2026-12-12T00:00:00.000Z', s[0], cyc, 'bench', ev, 'engine.286 bench row, non-canon: ' + s[3], 'no', af, s[2], '', '']; if (withAim) r.push(s[1]); return r; });
   const at = ri.length + 1;

@@ -559,6 +559,8 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
       B.updateExistingBonds_(ctx); return b.intensity <= 5; })());
   const gcStep = (byPop) => { const b = bondRow('BG', 'POP-01', 'GC:Rosa Lane', 'romantic', 5); const ctx = deepCtx([b], ['POP-01']); ctx.rng = () => 0.12; if (byPop) aimOn(ctx, byPop); B.updateExistingBonds_(ctx); return b.intensity; };
   assert('N31 step: a GC courtship (GC: endpoint) is not paced by a PARTNER aim (§10)', gcStep() === gcStep({ 'POP-01': hold('partner') }), gcStep() + ' vs ' + gcStep({ 'POP-01': hold('partner') }));
+  const both = step(0.25, { 'POP-01': hold('partner'), 'POP-02': hold('partner') });
+  assert('R3 partner.step: both endpoints aim — counted once for the bond evaluation, not twice', both.ctx.summary.maneuver.counts.aim.sites['partner.step'].applied === 1 && s1.ctx.summary.maneuver.counts.aim.sites['partner.step'].applied === 1, JSON.stringify(both.ctx.summary.maneuver.counts.aim.sites));
   assert('N31 step: counted at partner.step', s1.ctx.summary.maneuver.counts.aim.sites['partner.step'].applied >= 1);
   // the flip: a friendship at 7 between opposite-sex singles, compat 10. Find the no-aim threshold, then show the aim moves it x1.5.
   const flip = (v, byPop) => { const fb = bondRow('BX', 'POP-01', 'POP-02', 'friendship', 7); fb.notes = '[Deepened into friendship C112]';

@@ -85,10 +85,10 @@ check('a spouse off camera (no POPID on the ledger) blocks nothing', () => {
 // same one draw. Real path for the aim: Phase5-Maneuver over the couple's rows with a Reflection_Intake row.
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'phase05-citizens/maneuverEngine.js'), 'utf8'), sb, { filename: 'phase05-citizens/maneuverEngine.js' });
 const MCFG = { maneuverClimbBar: 60, maneuverRetreatDebt: 6, maneuverStandingMargin: 5, maneuverClimbOdds: 1.5, maneuverRetreatOdds: 0.5, maneuverDriveWeight: 0.7 };
-function birthAt(intake, x, debt) {
+function birthAt(intake, x, debt, dial) {
   const rows = couple(30, 33);
-  const HM = H.concat(['DebtLevel']);
-  rows.forEach(r => r.push(debt || 0));
+  const HM = H.concat(['DebtLevel', 'DialState']);
+  rows.forEach(r => r.push(debt || 0, dial === undefined ? '{"base":{}}' : dial)); // the aim needs a DialState with a base to be kept
   const grid = [['ts', 'popId', 'cycle', 'wake', 'event', 'snippet', 'applied', 'affect']].concat(intake);
   let draws = 0;
   const ctx = { config: Object.assign({ cycleCount: CYC }, MCFG), summary: { cycleId: CYC }, now: 't',
@@ -115,6 +115,12 @@ check('N31 the aim is the citizen\'s own: the spouse\'s CHILD aim does not weigh
 check('N31 a debt-held retreat blocks the CHILD aim: the chance stays 0.005', () => {
   assert.ok(!birthAt([childRow('POP-90001', 'CHILD')], 0.0051, 7).born);
   assert.strictEqual(birthAt([childRow('POP-90001', 'CHILD')], 0.0051, 7).ctx.summary.maneuver.counts.aim.sites.child.blocked, 1);
+});
+check('N31 review 2: a citizen with no DialState base aiming CHILD is not weighted this fire (0.0051 misses, no site count)', () => {
+  for (const d of ['', '{"streak":{}}']) {
+    const r = birthAt([childRow('POP-90001', 'CHILD')], 0.0051, 0, d);
+    assert.ok(!r.born); assert.strictEqual(r.ctx.summary.maneuver.counts.aim, undefined); assert.strictEqual(r.ctx.summary.maneuver.aimRows, undefined);
+  }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

@@ -426,7 +426,7 @@ console.log('═══ Section N31 — the stated aim across Phase 5 and the Pha
     rows[0][NH.indexOf('NumChildren')] = 2;                   // the birth lands in Phase 5 (Generational), same fire
     C.compressLifeHistory_(ctx, { forceAll: true });
     assert('N10 idempotent: Phase 9 reading the same row leaves one aim with the same baseline (n stays 1, not re-captured at 2)', JSON.stringify(aimAt(ctx, 0)) === p5, JSON.stringify(aimAt(ctx, 0)));
-    assert('N10 ...the drain counts it kept', ctx.summary.lifeHistoryCompression.aims && ctx.summary.lifeHistoryCompression.aims.kept === 1, JSON.stringify(ctx.summary.lifeHistoryCompression.aims));
+    assert('N10 ...the drain skips the row Phase 5 already ruled on (no drain aim action)', ctx.summary.maneuver.aimRows[2] === true && ctx.summary.lifeHistoryCompression.aims === undefined, JSON.stringify(ctx.summary.lifeHistoryCompression.aims));
     commit(ctx);
     assert('N4 the row was marked applied', ctx.grid[1][6] === 'yes');
     const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
@@ -455,10 +455,36 @@ console.log('═══ Section N31 — the stated aim across Phase 5 and the Pha
     const p5 = JSON.stringify(aimAt(ctx, 0));
     rows[0][NH.indexOf('HouseholdId')] = 'HH-0120-F001';      // householdFormationEngine.js solo door, same fire
     C.compressLifeHistory_(ctx, { forceAll: true }); commit(ctx);
-    assert('N4 HOME: Phase 9 after a same-fire solo door keeps establish as taken (not re-read as a house aim)', JSON.stringify(aimAt(ctx, 0)) === p5 && JSON.parse(p5).g === 'establish' && ctx.summary.lifeHistoryCompression.aims.kept === 1, JSON.stringify(aimAt(ctx, 0)));
+    assert('N4 HOME: Phase 9 after a same-fire solo door keeps establish as taken (not re-read as a house aim)', JSON.stringify(aimAt(ctx, 0)) === p5 && JSON.parse(p5).g === 'establish' && ctx.summary.lifeHistoryCompression.aims === undefined, JSON.stringify(aimAt(ctx, 0)));
     const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
     MAN.runManeuverEngine_(next);
     assert('N4 HOME: next fire, the household formed → cleared', aimAt(next, 0) === undefined);
+  }
+  // review 1: a moot aim (a married citizen's PARTNER) — Phase 5 drops it once; the drain does not re-store it
+  {
+    const rows = [nrow(adult({ POPID: 'POP-W', MaritalStatus: 'married', SpouseId: 'POP-V' }))];
+    const ctx = nctx(rows, [nri('POP-W', 'PARTNER')], 120);
+    const o5 = MAN.runManeuverEngine_(ctx);
+    assert('R1 Phase 5: a married PARTNER is moot — set 1, moot 1, not kept', o5.counts.aim.set === 1 && o5.counts.aim.moot === 1 && aimAt(ctx, 0) === undefined, JSON.stringify(o5.counts.aim));
+    C.compressLifeHistory_(ctx, { forceAll: true }); commit(ctx);
+    assert('R1 Phase 9: the drain does not re-store it (no aim on DialState, no drain action)', aimAt(ctx, 0) === undefined && ctx.summary.lifeHistoryCompression.aims === undefined, JSON.stringify(ctx.summary.lifeHistoryCompression.aims));
+    const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
+    const o6 = MAN.runManeuverEngine_(next);
+    assert('R1 next Phase 5: nothing to drop again (no aim tally, no aim)', o6.counts.aim === undefined && aimAt(next, 0) === undefined);
+  }
+  // review 2: no DialState base — not weighted this fire; the drain stores it; the next fire (a base now) baselines it
+  {
+    const rows = [nrow(adult({ POPID: 'POP-B', HouseholdId: 'HH-1', MaritalStatus: 'married', NumChildren: 1, DialState: '' }))];
+    const ctx = nctx(rows, [nri('POP-B', 'CHILD')], 120);
+    const o5 = MAN.runManeuverEngine_(ctx);
+    assert('R2 Phase 5: a no-base citizen\'s CHILD aim is not on the entry, not weighted, not counted, not ruled on',
+      !('aim' in o5.byPop['POP-B']) && MAN.maneuverAimFactor_(ctx, 'POP-B', 'child', 'child') === 1 && o5.counts.aim === undefined && o5.aimRows === undefined);
+    C.compressLifeHistory_(ctx, { forceAll: true }); commit(ctx);
+    const at9 = aimAt(ctx, 0);
+    assert('R2 Phase 9: the drain stores it with no baseline', at9 && at9.g === 'child' && at9.n === undefined && ctx.summary.lifeHistoryCompression.aims.set === 1, JSON.stringify(at9));
+    const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
+    const o6 = MAN.runManeuverEngine_(next);
+    assert('R2 next fire, a base now: Phase 5 baselines it (n = 1) and it weights', aimAt(next, 0).n === 1 && o6.byPop['POP-B'].aim === 'child' && MAN.maneuverAimFactor_(next, 'POP-B', 'child') === 1.5);
   }
   // a wake landing mid-fire: Phase 5 saw nothing, Phase 9 stores the word, the next Phase 5 takes the baseline
   {

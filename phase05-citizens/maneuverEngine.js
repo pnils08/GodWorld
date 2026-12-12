@@ -429,6 +429,15 @@ function maneuverPutAim_(dialObj, aim) {
   if (!any) delete dialObj.maneuver;
 }
 
+// Phase 5 ruled on these intake rows (sheet row numbers); the drain stores an aim only from a
+// pending row not ruled on here. Created on the first, so a fire with no aim is unchanged.
+function maneuverAimRuled_(result, peek) {
+  for (var i = 0; i < (peek || []).length; i++) {
+    if (!peek[i] || !peek[i].row) continue;
+    (result.aimRows || (result.aimRows = {}))[peek[i].row] = true;
+  }
+}
+
 // The aim's fields on the S.maneuver.byPop entry (only when there is one — an entry
 // without an aim is unchanged). aim = the kind word engine.311 / engine.295 read.
 function maneuverAimOnEntry_(entry, aim, block, counts, cycle) {
@@ -487,6 +496,9 @@ function runManeuverEngine_(ctx) {
       var gDial = iDial >= 0 ? maneuverParseDial_(row[iDial]) : null;
       var gStanding = (gDial && gDial.maneuver && gDial.maneuver.aim) ? gDial.maneuver.aim : null;
       if (!gPeek && !gStanding) continue;
+      // an aim this phase cannot write is not weighted (the drain stores it; the next fire takes it)
+      if (!gDial || !gDial.base) continue;
+      maneuverAimRuled_(result, gPeek);
       var gHH = iHH >= 0 ? String(row[iHH] || '').trim() : '';
       var gStep = maneuverAimStep_(gStanding, gPeek, row, aimCols, gHH, households, true, cycle, result.counts);
       if (gStep.aim) {
@@ -496,7 +508,7 @@ function runManeuverEngine_(ctx) {
         maneuverAimOnEntry_(gEntry, gStep.aim, gCause.posture === 'retreat' ? gCause.reason : '', result.counts, cycle);
         result.byPop[pop] = gEntry;
       }
-      if (gStep.changed && gDial && gDial.base) {
+      if (gStep.changed) {
         maneuverPutAim_(gDial, gStep.aim);
         row[iDial] = JSON.stringify(gDial);
         ctx.ledger.dirty = true;
@@ -530,7 +542,8 @@ function runManeuverEngine_(ctx) {
     var aimStep = null;
     var aimPeek = peekAims[row[iPop]] || null;
     var aimStanding = (pushDial && pushDial.maneuver && pushDial.maneuver.aim) ? pushDial.maneuver.aim : null;
-    if (aimPeek || aimStanding) {
+    if ((aimPeek || aimStanding) && pushDial && pushDial.base) { // an aim this phase cannot write is not weighted
+      maneuverAimRuled_(result, aimPeek);
       aimStep = maneuverAimStep_(aimStanding, aimPeek, row, aimCols, hhId, households, false, cycle, result.counts);
       var aimHeld = decided.posture === 'retreat' && (decided.reason === 'debt' || decided.reason === 'standing');
       maneuverAimOnEntry_(entry, aimStep.aim, aimHeld ? decided.reason : '', result.counts, cycle);
@@ -615,19 +628,23 @@ function maneuverClimbOdds_(ctx) {
 }
 
 // engine.286 N31: does this citizen's aim weight this roll? 'applied' | 'blocked' | ''.
-// Counts per call site on S.maneuver.counts.aim.sites[site] — a count only, never an outcome.
+// With a site, counts on S.maneuver.counts.aim.sites[site]; a caller that counts only when the
+// aim changed the roll's number passes no site and calls maneuverAimCount_ itself. A count only.
 function maneuverAimHit_(ctx, popId, kind, site) {
   var S = ctx && ctx.summary;
   if (!S || !S.maneuver || !S.maneuver.byPop) return '';
   var e = S.maneuver.byPop[String(popId || '').trim()];
   if (!e || !e.aim || e.aim !== kind) return '';
   var hit = e.aimBlock ? 'blocked' : 'applied';
-  if (site && S.maneuver.counts) {
-    var sites = maneuverAimTally_(S.maneuver.counts).sites;
-    var sc = sites[site] || (sites[site] = { applied: 0, blocked: 0 });
-    sc[hit]++;
-  }
+  if (site) maneuverAimCount_(ctx, site, hit);
   return hit;
+}
+function maneuverAimCount_(ctx, site, hit) {
+  var S = ctx && ctx.summary;
+  if (!site || !hit || !S || !S.maneuver || !S.maneuver.counts) return;
+  var sites = maneuverAimTally_(S.maneuver.counts).sites;
+  var sc = sites[site] || (sites[site] = { applied: 0, blocked: 0 });
+  sc[hit]++;
 }
 
 // The aimed factor for a roll that reads no posture: the climb odds when the aim is
@@ -677,20 +694,27 @@ function maneuverPartnerNarrows_(popId, person, bonds) {
   }
   return false;
 }
-function maneuverPartnerAimFor_(ctx, popId, otherPop, bonds, site) {
+// One endpoint's PARTNER aim on this pair: 'applied' | 'blocked' | '' (none, or aimed at someone else). No count.
+function maneuverPartnerHit_(ctx, popId, otherPop, bonds) {
   var S = ctx && ctx.summary;
-  if (!S || !S.maneuver || !S.maneuver.byPop) return 1;
+  if (!S || !S.maneuver || !S.maneuver.byPop) return '';
   var e = S.maneuver.byPop[String(popId || '').trim()];
-  if (!e || e.aim !== 'partner') return 1;
-  if (e.aimT && e.aimT !== String(otherPop || '').trim().toUpperCase() && maneuverPartnerNarrows_(popId, e.aimT, bonds)) return 1; // aimed at someone else
-  return maneuverAimFactor_(ctx, popId, 'partner', site);
+  if (!e || e.aim !== 'partner') return '';
+  if (e.aimT && e.aimT !== String(otherPop || '').trim().toUpperCase() && maneuverPartnerNarrows_(popId, e.aimT, bonds)) return ''; // aimed at someone else
+  return maneuverAimHit_(ctx, popId, 'partner', null);
 }
+function maneuverPartnerAimFor_(ctx, popId, otherPop, bonds) {
+  return maneuverPartnerHit_(ctx, popId, otherPop, bonds) === 'applied' ? maneuverClimbOdds_(ctx) : 1;
+}
+// Counted once per bond evaluation: 'applied' when an endpoint's aim set the factor, else
+// 'blocked' when an endpoint's aim was held by a retreat.
 function maneuverPairAimFactor_(ctx, popA, popB, bonds, site) {
   // a Generic_Citizens courtship (a 'GC:' endpoint) is the GC lottery's — §10, never weighted
   if (String(popA || '').indexOf('GC:') === 0 || String(popB || '').indexOf('GC:') === 0) return 1;
-  var fa = maneuverPartnerAimFor_(ctx, popA, popB, bonds, site);
-  var fb = maneuverPartnerAimFor_(ctx, popB, popA, bonds, site);
-  return fa > fb ? fa : fb;
+  var ha = maneuverPartnerHit_(ctx, popA, popB, bonds), hb = maneuverPartnerHit_(ctx, popB, popA, bonds);
+  if (ha === 'applied' || hb === 'applied') { maneuverAimCount_(ctx, site, 'applied'); return maneuverClimbOdds_(ctx); }
+  if (ha === 'blocked' || hb === 'blocked') maneuverAimCount_(ctx, site, 'blocked');
+  return 1;
 }
 
 // A climber open enough to change fields — the citizen's side of the
@@ -699,10 +723,17 @@ function maneuverPairAimFactor_(ctx, popA, popB, bonds, site) {
 function maneuverWillingCrossField_(ctx, popId) {
   var e = maneuverPostureOf_(ctx, popId);
   if (!e) return false;
-  if (e.posture !== 'climb' && maneuverAimHit_(ctx, popId, 'work', 'work.fieldChange') !== 'applied') return false;
+  var byAim = false;
+  if (e.posture !== 'climb') {
+    var wh = maneuverAimHit_(ctx, popId, 'work', null);
+    if (wh !== 'applied') { maneuverAimCount_(ctx, 'work.fieldChange', wh); return false; }
+    byAim = true;
+  }
   var bar = Number(ctx.config && ctx.config.maneuverClimbBar);
   if (isNaN(bar)) bar = 60;
-  return (Number(e.openness) || 0) >= bar;
+  var willing = (Number(e.openness) || 0) >= bar;
+  if (byAim && willing) maneuverAimCount_(ctx, 'work.fieldChange', 'applied'); // the aim is what admitted them
+  return willing;
 }
 
 // ── engine.286 N31: the Phase 9 entrance (compressLifeHistory.js drain) ─────────
@@ -728,7 +759,12 @@ function maneuverAimRowFacts_(ctx, header, row) {
 // without a baseline — the next Phase 5 takes it. Returns what happened, '' for nothing.
 function maneuverStoreAimAtDrain_(ctx, header, row, c, pending) {
   var words = [];
-  for (var p = 0; p < (pending || []).length; p++) if (pending[p] && pending[p].aim) words.push({ w: maneuverAimWord_(pending[p].aim), t: pending[p].aimPerson });
+  var ruled = (ctx && ctx.summary && ctx.summary.maneuver && ctx.summary.maneuver.aimRows) || null; // rows Phase 5 already took
+  for (var p = 0; p < (pending || []).length; p++) {
+    if (!pending[p] || !pending[p].aim) continue;
+    if (ruled && ruled[pending[p].rowNum]) continue;
+    words.push({ w: maneuverAimWord_(pending[p].aim), t: pending[p].aimPerson });
+  }
   if (!words.length || !c) return '';
   var facts = maneuverAimRowFacts_(ctx, header, row);
   if (facts.bar) return 'barred';
@@ -770,6 +806,7 @@ if (typeof module !== 'undefined' && module.exports) {
     maneuverAimWord_: maneuverAimWord_, maneuverAimOfIntakeRow_: maneuverAimOfIntakeRow_,
     maneuverReadIntakeAims_: maneuverReadIntakeAims_, maneuverPeekAims_: maneuverPeekAims_,
     maneuverPickAim_: maneuverPickAim_, maneuverAimSameWord_: maneuverAimSameWord_,
+    maneuverAimRuled_: maneuverAimRuled_, maneuverAimCount_: maneuverAimCount_, maneuverPartnerHit_: maneuverPartnerHit_,
     maneuverAimKind_: maneuverAimKind_, maneuverAimEligible_: maneuverAimEligible_,
     maneuverAimCols_: maneuverAimCols_, maneuverAimNow_: maneuverAimNow_, maneuverAimReached_: maneuverAimReached_,
     maneuverAimStep_: maneuverAimStep_, maneuverPutAim_: maneuverPutAim_,

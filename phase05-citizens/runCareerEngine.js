@@ -595,7 +595,14 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     // engine.286 N31: a stated WORK aim leans the sign one notch up, capped at +1 (0.6 → 0.8 at a
     // mid-third employer); lifeEventRoll_ itself and its draws are unchanged.
     var dieLean = growthThird[staff[i].bizId] || 0;
-    if (typeof maneuverAimHit_ === 'function' && maneuverAimHit_(ctx, row[c.iPop], 'work', 'work.die') === 'applied') dieLean = Math.min(1, dieLean + 1);
+    if (typeof maneuverAimHit_ === 'function') {
+      var dieHit = maneuverAimHit_(ctx, row[c.iPop], 'work', null);
+      if (dieHit === 'applied') {
+        var leanUp = Math.min(1, dieLean + 1);
+        if (leanUp > dieLean && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'work.die', 'applied'); // counted only when the lean rose
+        dieLean = leanUp;
+      } else if (dieHit === 'blocked' && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'work.die', 'blocked');
+    }
     var ev = lifeEventRoll_(rng, cfg, dieLean, aura);
     if (ev.band === 'M' && !lifeEventCanHold_(row, c.iDS)) { ev.band = 'S'; out.demoted++; } // codex F2
     out.fired++; out[ev.dir]++; out[ev.band]++;

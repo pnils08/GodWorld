@@ -414,13 +414,13 @@ const DIE_WAKE = {};
       EmployerBizId: 'BIZ-SYNTHETIC-W1', LifeHistory: careerState }, overrides));
     return r.concat(['Updated:c199', w.serializeDialState_(c)]);
   }
-  function run(r, growth, stated, sequence, maneuver, cfgOver, bizOver) {
+  function run(r, growth, stated, sequence, maneuver, cfgOver, bizOver, extraBiz) {
     errors.length = 0; writes.length = 0;
     let draw = 0;
-    const business = [BLH.slice(), (bizOver || ['BIZ-SYNTHETIC-W1', 'Synthetic W1 Business', 'Bakery', 'Temescal']).concat([stated, 50000, 100000, growth])];
+    const business = [BLH.slice(), (bizOver || ['BIZ-SYNTHETIC-W1', 'Synthetic W1 Business', 'Bakery', 'Temescal']).concat([stated, 50000, 100000, growth])].concat(extraBiz || []);
     const ctx = { mode: {}, config: Object.assign({ cycleCount: 200, judicialDismissAfterCycles: 3 }, LIFE_EVENT_OFF, cfgOver || {}), now: 'C200',
       cache: { getData: tab => tab === 'Judicial_Ledger' ? { exists: true, values: [w.JUDICIAL_CASE_FIELDS_.slice()] } : { exists: false, values: [] } },
-      summary: { absoluteCycle: 200, maneuver: { byPop: maneuver || {} } },
+      summary: { absoluteCycle: 200, maneuver: { byPop: maneuver || {}, counts: {} } },
       rng: () => draw < sequence.length ? sequence[draw++] : 0.999,
       ledger: { headers, rows: [r], dirty: false },
       ss: { getSheetByName: tab => tab === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => business.map(row => row.slice()) }) } : null }
@@ -580,6 +580,19 @@ const DIE_WAKE = {};
     assert('N31 field change: at hold with openness 80 and no aim, not willing (no hire)', fc({ [POP]: { posture: 'hold', openness: 80 } }).crossField === 0);
     assert('N31 field change: a WORK aim at hold with openness 80 is admitted as at climb', fc(aimW({ openness: 80 })).crossField === 1);
     assert('N31 field change: the openness bar stays — a WORK aim with openness 50 is not willing', fc(aimW({ openness: 50 })).crossField === 0);
+    // review 3: each site counts only when the aim changed the roll's number
+    const dieRun = (extraBiz, maneuver) => run(fixture({ SkillTags: '' }), 0, 1, [0.999, 0.999, 0, 0.7, 0.99, 0, 0.5], maneuver, LIFE_ON, null, extraBiz).ctx.summary;
+    const midS = dieRun(null, aimW());
+    assert('R3 work.die: a mid-third employer — the lean rose, counted applied 1', midS.maneuver.counts.aim.sites['work.die'].applied === 1);
+    const topBiz = [['BIZ-LOW1', 'Low One', 'Retail', 'Temescal', 5, 50000, 100000, -20], ['BIZ-LOW2', 'Low Two', 'Retail', 'Temescal', 5, 50000, 100000, -10]];
+    const topS = dieRun(topBiz, aimW()), topPlain = dieRun(topBiz, null);
+    assert('R3 work.die: a top-third employer (lean already +1) — the aim changes nothing, no count, same outcome',
+      (!topS.maneuver.counts.aim || !topS.maneuver.counts.aim.sites['work.die']) && topS.lifeEventDice.promotion.up === topPlain.lifeEventDice.promotion.up && topS.lifeEventDice.promotion.up === 1, JSON.stringify(topS.maneuver.counts));
+    const fcS = (maneuver) => run(fixture({ EmployerBizId: '', SkillTags: 'Healthcare', RoleType: 'Nurse' }), 100, 52, [0.999, 0.999, 0.5], maneuver).ctx.summary.maneuver.counts;
+    const fcSite = (cts) => (cts.aim && cts.aim.sites['work.fieldChange']) || { applied: 0, blocked: 0 };
+    assert('R3 work.fieldChange: counted applied only when the aim admitted them (hold, openness 80)', fcSite(fcS(aimW({ openness: 80 }))).applied >= 1);
+    assert('R3 work.fieldChange: not counted when the openness bar fails (openness 50)', fcSite(fcS(aimW({ openness: 50 }))).applied === 0);
+    assert('R3 work.fieldChange: not counted when the posture already climbs', fcSite(fcS(aimW({ openness: 80, posture: 'climb' }))).applied === 0);
     assert('N31 field change: a debt-blocked WORK aim is not admitted', fc(aimW({ openness: 80, posture: 'retreat', reason: 'debt', aimBlock: 'debt' })).crossField === 0);
   }
 

@@ -282,7 +282,7 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
 // misses on 0.9, then the purchase draw. Tier 4 at the rung: homeBuyChance_ 0.01 x homeF.
 {
   const M = require('../phase05-citizens/maneuverEngine.js');
-  ['maneuverFactor_', 'maneuverAimHit_', 'maneuverClimbOdds_', 'maneuverPostureOf_'].forEach(k => { global[k] = M[k]; });
+  ['maneuverFactor_', 'maneuverAimHit_', 'maneuverAimCount_', 'maneuverClimbOdds_', 'maneuverPostureOf_'].forEach(k => { global[k] = M[k]; });
   const SRC3 = ['../phase02-world-state/loadNeighborhoodState.js', '../phase05-citizens/runCivicRoleEngine.js', '../phase05-citizens/generationalWealthEngine.js',
     '../phase05-citizens/migrationTrackingEngine.js', '../phase05-citizens/processAdvancementIntake.js'].map(read).join('\n');
   const D3 = new Function(CAL + '\n' + SRC3 + '\nreturn { trackHomeOwnership_ };')();
@@ -325,10 +325,13 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
   const c7 = fire(7, [aimRow('POP-M', 'HOME')], 0.0151);
   ok('N31 CASE 7: same draw count as without the aim; the member site counted applied', c7.calls === fire(7, [], 0.0151).calls &&
     c7.ctx.summary.maneuver.counts.aim.sites['home.member'].applied === 1 && c7.ctx.summary.maneuver.counts.aim.sites['factor.home'] === undefined, JSON.stringify(c7.ctx.summary.maneuver.counts.aim));
+  const both = fire(0, [aimRow('POP-H', 'HOME'), aimRow('POP-M', 'HOME')], 0.0151);
+  ok('R3 home.member: the head already reads 1.5 (his own aim) — the member\'s aim replaces nothing, not counted',
+    !both.owned && both.ctx.summary.maneuver.counts.aim.sites['home.member'] === undefined && both.ctx.summary.maneuver.counts.aim.sites['factor.home'].applied === 1, JSON.stringify(both.ctx.summary.maneuver.counts.aim.sites));
   // a member's aim blocked by the member's own retreat does not lift the roll; another kind does not either
   ok('N31 a member in debt retreat aiming HOME: blocked, no lift (factor stays 1)', fire(0, [aimRow('POP-M', 'HOME')], 0.0101, 7).owned === false && fire(0, [aimRow('POP-M', 'HOME')], 0.0099, 7).owned === true);
   ok('N31 a member\'s CHILD aim is not a HOME aim: no lift', at(0, [aimRow('POP-M', 'CHILD')], 0.0101) === false);
-  ['maneuverFactor_', 'maneuverAimHit_', 'maneuverClimbOdds_', 'maneuverPostureOf_'].forEach(k => { delete global[k]; });
+  ['maneuverFactor_', 'maneuverAimHit_', 'maneuverAimCount_', 'maneuverClimbOdds_', 'maneuverPostureOf_'].forEach(k => { delete global[k]; });
 }
 
 console.log('homeSale.test.js: ' + passed + ' passed, ' + failed + ' failed');

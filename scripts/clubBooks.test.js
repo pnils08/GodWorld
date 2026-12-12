@@ -155,9 +155,14 @@ console.log('Task 2 — the draw reads true books');
     'Civis Systems returned $491357 to the line this week', 'Anchor Build returned $1294612 to the line this week', 'Foothill Builders returned $853293 to the line this week',
     'Kelley Mercantile returned $2081 to the line this week', 'Dillon Clinic returned $7710 to the line this week', 'Keane Mercantile returned $2061 to the line this week',
     'Varek Systems returned $35731 to the line this week']), m.ctx.intents.map(i => i.row[4]));
-  const bad = sameRows(n.ctx, m.ctx);
-  check('every ledger row (Income, NetWorth, LifeHistory, LastUpdated …) equal to main on the fixture', bad.length === 0, bad);
-  check('the same LifeHistory_Log rows in the same order, the same counters', JSON.stringify(n.ctx.intents) === JSON.stringify(m.ctx.intents) && JSON.stringify(n.out) === JSON.stringify(m.out), [n.out, m.out]);
+  // Task 2 alone (5b2703dca) equalled main on every row; with Task 3 on top only Varek moves — by his Oaks term on true books
+  const bad = sameRows(n.ctx, m.ctx, ['POP-00789']);
+  check('every other ledger row (Income, NetWorth, DebtLevel, LifeHistory, LastUpdated …) equal to main on the fixture', bad.length === 0, bad);
+  const vN = byPop(n.ctx, 'POP-00789'), vM = byPop(m.ctx, 'POP-00789');
+  check('Varek: Income untouched, NetWorth differs from main by exactly his Oaks term on true books, round(−111,282,464 × 0.5 ÷ 52) − 0 = −1,070,024',
+    vN[lc('Income')] === vM[lc('Income')] && vN[lc('NetWorth')] - vM[lc('NetWorth')] === -1070024 && vN[lc('DebtLevel')] === vM[lc('DebtLevel')], [vN[lc('NetWorth')], vM[lc('NetWorth')]]);
+  const { losses, ...nOut } = n.out;
+  check('the same LifeHistory_Log rows in the same order (the empty pool adds none), the same counters plus one loss', JSON.stringify(n.ctx.intents) === JSON.stringify(m.ctx.intents) && JSON.stringify(nOut) === JSON.stringify(m.out) && losses === 1, [n.out, m.out]);
   check('the roster tab is read for the owned club only (the A\'s has no owner), once', n.ctx.tabReads.filter(t => t === 'Oaks_Roster').length === 1 && !n.ctx.tabReads.includes('As_Roster'), n.ctx.tabReads);
   check('no die drawn (ctx.rng throws if touched) and no Engine_Errors row', n.ctx.errors.length === 0);
   // test 4: a non-club row never reads the dial
@@ -168,9 +173,75 @@ console.log('Task 2 — the draw reads true books');
   // test 7: a missing roster tab for a club row
   const miss = runDraw(W, { tabs: { Oaks_Roster: null } });
   check('Oaks_Roster missing → one Engine_Errors row naming the tab', miss.ctx.errors.length === 1 && /Oaks_Roster/.test(miss.ctx.errors[0]) && /BIZ-00074/.test(miss.ctx.errors[0]), miss.ctx.errors);
-  check('… the club\'s term skipped, every owner equal to main (the Oaks paid Varek nothing on main either)', sameRows(miss.ctx, m.ctx).length === 0 && miss.out.businesses === m.out.businesses - 1, miss.out);
+  check('… the club\'s term skipped, every owner equal to main (Varek keeps his two gains; the Oaks paid him nothing on main either)', sameRows(miss.ctx, m.ctx).length === 0 && miss.out.businesses === m.out.businesses - 1 && !miss.out.losses, miss.out);
   const badHdr = runDraw(W, { tabs: { Oaks_Roster: [['POPID', 'First', 'Last']] } });
   check('a roster tab without Salary → the same loud skip', badHdr.ctx.errors.length === 1 && /Oaks_Roster/.test(badHdr.ctx.errors[0]));
+}
+
+console.log('Task 3 — the loss rule');
+{
+  const NW0 = 10006632450;
+  const vNW = c => byPop(c, 'POP-00789')[lc('NetWorth')];
+  check('fixture: Varek\'s C119 NetWorth 10,006,632,450', byPop(drawCtx(), 'POP-00789')[lc('NetWorth')] === NW0);
+  // (c) true club books, no running-costs dial: Civis +491,357, Varek Systems +35,731, Oaks −1,070,024
+  const c = runDraw(W), drawCtxMain = runDraw(WM);
+  check('arm c — Varek\'s week on true books, no dial: −542,936', vNW(c.ctx) - NW0 === -542936, vNW(c.ctx) - NW0);
+  check('… both gain rows still written (Civis, Varek Systems), text unchanged', c.ctx.intents.filter(i => i.row[1] === 'POP-00789').map(i => i.row[4]).join(' / ') ===
+    'Civis Systems returned $491357 to the line this week / Varek Systems returned $35731 to the line this week');
+  // (b) the club books left out: the Oaks on Employee_Count × Avg_Salary (−3,847,764,714/yr → −36,997,738/wk)
+  const Wb = load(); Wb.CLUB_BOOKS_ = {};
+  const bArm = runDraw(Wb);
+  check('arm b — the loss rule on today\'s club books: −36,470,650', vNW(bArm.ctx) - NW0 === -36470650, vNW(bArm.ctx) - NW0);
+  // the finance screen: takings 278,529,984, running costs 105,000,002 → Oaks −702,018/yr → round(−702,018 × 0.5 ÷ 52) = −6,750
+  const screen = F.business.map(r => r[0] === 'BIZ-00074' ? r.map((v, i) => i === bc('Annual_Revenue') ? 278529984 : v) : r);
+  const s = runDraw(W, { business: screen, config: { 'clubRunningCosts_BIZ-00074': 105000002 } });
+  check('takings + dial — Varek\'s Oaks term −6,750, his week nets +520,338 (491,357 + 35,731 − 6,750)', vNW(s.ctx) - NW0 === 520338, vNW(s.ctx) - NW0);
+  check('every other row equal to arm c (only Varek\'s week moves with the screen)', sameRows(s.ctx, c.ctx, ['POP-00789']).length === 0);
+  check('empty pool → no Business-Loss row, no throw, no die', !c.ctx.intents.some(i => i.row[3] === 'Business-Loss') && c.ctx.errors.length === 0);
+
+  // synthetic owners: a $1 fortune, debt at the top, blank revenue, gains beside main
+  const SH = LH;
+  const mk = o => SH.map(h => o[h] !== undefined ? o[h] : '');
+  const people = [
+    mk({ POPID: 'POP-91001', First: 'Tiny', Last: 'Fortune', Status: 'Active', Tier: 3, ClockMode: 'ENGINE', Income: 50000, NetWorth: 1, DebtLevel: 2, LineageId: 'LIN-91', Neighborhood: 'Temescal' }),
+    mk({ POPID: 'POP-91002', First: 'Top', Last: 'Debt', Status: 'Active', Tier: 3, ClockMode: 'ENGINE', Income: 50000, NetWorth: 10, DebtLevel: 6, LineageId: 'LIN-92', Neighborhood: 'Temescal' }),
+    mk({ POPID: 'POP-91003', First: 'Blank', Last: 'Books', Status: 'Active', Tier: 3, ClockMode: 'ENGINE', Income: 50000, NetWorth: 500, DebtLevel: 0, LineageId: 'LIN-93', Neighborhood: 'Temescal' }),
+    mk({ POPID: 'POP-91004', First: 'Even', Last: 'Steven', Status: 'Active', Tier: 3, ClockMode: 'ENGINE', Income: 50000, NetWorth: 5200, DebtLevel: 1, LineageId: 'LIN-94', Neighborhood: 'Temescal' }),
+    mk({ POPID: 'POP-91005', First: 'Good', Last: 'Year', Status: 'Active', Tier: 3, ClockMode: 'ENGINE', Income: 50000, NetWorth: 7000, DebtLevel: 0, LineageId: 'LIN-95', Neighborhood: 'Temescal' })];
+  const books = [
+    ['BIZ-91001', 'Tiny Shop', 'Retail', 'Temescal', 2, 60000, 16000, 1, 'POP-91001 Tiny Fortune'],     // −104,000/yr → −1,000/wk
+    ['BIZ-91002', 'Top Shop', 'Retail', 'Temescal', 2, 60000, 16000, 1, 'POP-91002 Top Debt'],
+    ['BIZ-91003', 'Blank Shop', 'Retail', 'Temescal', 2, 60000, '', 1, 'POP-91003 Blank Books'],
+    ['BIZ-91004', 'Even Shop', 'Retail', 'Temescal', 2, 60000, 109600, 1, 'POP-91004 Even Steven'],   // −10,400/yr → −100/wk ... vs NetWorth
+    ['BIZ-91005', 'Good Shop', 'Retail', 'Temescal', 2, 60000, 224000, 1, 'POP-91005 Good Year']];    // +104,000/yr → +1,000/wk
+  const syn = o => runDraw(o.box, { ledger: people, business: books, summary: o.summary });
+  const sn = syn({ box: W }), sm = syn({ box: WM });
+  const g = (c, p, col) => byPop(c, p)[lc(col)];
+  check('a $1 heritage owner with a −1,000 week → NetWorth 0, DebtLevel 2 → 3', g(sn.ctx, 'POP-91001', 'NetWorth') === 0 && g(sn.ctx, 'POP-91001', 'DebtLevel') === 3);
+  check('DebtLevel already at the top (6) stays 6, NetWorth 0', g(sn.ctx, 'POP-91002', 'NetWorth') === 0 && g(sn.ctx, 'POP-91002', 'DebtLevel') === 6);
+  check('blank revenue → no term (NetWorth, DebtLevel, LastUpdated untouched)', g(sn.ctx, 'POP-91003', 'NetWorth') === 500 && g(sn.ctx, 'POP-91003', 'DebtLevel') === 0 && g(sn.ctx, 'POP-91003', 'LastUpdated') === '');
+  const evenStart = 5200, evenTerm = Math.round((109600 - 120000) * 0.5 / 52);
+  check('a loss smaller than the fortune comes straight off, no debt', g(sn.ctx, 'POP-91004', 'NetWorth') === evenStart + evenTerm && g(sn.ctx, 'POP-91004', 'DebtLevel') === 1, [evenTerm, g(sn.ctx, 'POP-91004', 'NetWorth')]);
+  check('a gain byte-equal to main (row and log line)', JSON.stringify(byPop(sn.ctx, 'POP-91005')) === JSON.stringify(byPop(sm.ctx, 'POP-91005')) &&
+    JSON.stringify(sn.ctx.intents) === JSON.stringify(sm.ctx.intents), [sn.ctx.intents, sm.ctx.intents]);
+  check('off-heritage owners on the C119 fixture unchanged (every row with no LineageId equals main)', c.ctx.ledger.rows.every((r, i) => String(r[lc('LineageId')] || '').trim() !== '' ||
+    JSON.stringify(r) === JSON.stringify(drawCtxMain.ctx.ledger.rows[i])));
+  // a loss exactly equal to the fortune → 0, no debt (the shock's own rule: only more than the savings borrows)
+  const exact = people.map(r => r[0] === 'POP-91001' ? r.map((v, i) => i === lc('NetWorth') ? 1000 : v) : r);
+  const ex = runDraw(W, { ledger: exact, business: books });
+  check('a loss equal to NetWorth → 0 and no debt level', g(ex.ctx, 'POP-91001', 'NetWorth') === 0 && g(ex.ctx, 'POP-91001', 'DebtLevel') === 2);
+
+  // a filled pool (fixture lines, not canon): one row per losing business, the same line for the same POPID + BIZ_ID + Cycle, no die
+  const pool = { contentLedger: { lines: { 'lifeEvent.business.down': [{ text: 'POOL LINE A', weight: 1 }, { text: 'POOL LINE B', weight: 2 }, { text: 'POOL LINE C', weight: 1 }, { text: 'skipped $ slot line', weight: 5 }] } } };
+  const f1 = syn({ box: W, summary: pool }), f2 = syn({ box: W, summary: JSON.parse(JSON.stringify(pool)) });
+  const lossRows = c2 => c2.ctx.intents.filter(i => i.row[3] === 'Business-Loss');
+  check('filled pool → one Business-Loss row per losing business (Tiny, Top, Even)', lossRows(f1).length === 3 && lossRows(f1).map(i => i.row[1]).join() === 'POP-91001,POP-91002,POP-91004', lossRows(f1).map(i => i.row));
+  check('… the same line for the same POPID + BIZ_ID + Cycle, from the pool only', JSON.stringify(lossRows(f1)) === JSON.stringify(lossRows(f2)) &&
+    lossRows(f1).every(i => /^POOL LINE [ABC]$/.test(i.row[4])), lossRows(f1).map(i => i.row[4]));
+  const u = W.seedUnit_('POP-91001|BIZ-91001|119') * 4; const want = u < 1 ? 'POOL LINE A' : u < 3 ? 'POOL LINE B' : 'POOL LINE C';
+  check('… the pick is seedUnit_(POPID|BIZ_ID|Cycle) over the weights', lossRows(f1)[0].row[4] === want, [u, lossRows(f1)[0].row[4]]);
+  check('… the row: in-world stamp, POPID, name, Business-Loss, line, hood, Cycle', JSON.stringify(lossRows(f1)[0].row.filter((v, i) => i !== 4)) === JSON.stringify(['Y3C15', 'POP-91001', 'Tiny Fortune', 'Business-Loss', 'Temescal', 119]), lossRows(f1)[0].row);
+  check('… the money is the same with or without the pool (rows equal), no die drawn', sameRows(f1.ctx, sn.ctx).length === 0 && f1.ctx.errors.length === 0);
 }
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

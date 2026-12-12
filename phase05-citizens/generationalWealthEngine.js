@@ -1261,7 +1261,8 @@ function applyOwnerDraw_(ctx, cycle) {
   var idx = function(n) { return header.indexOf(n); };
   var iPop = idx('POPID'), iFirst = idx('First'), iLast = idx('Last'), iIncome = idx('Income'), iNW = idx('NetWorth'),
       iLin = idx('LineageId'), iStatus = idx('Status'), iTier = idx('Tier'), iClock = idx('ClockMode'),
-      iEcon = idx('EconomicProfileKey'), iLife = idx('LifeHistory'), iLastUpd = idx('LastUpdated'), iHood = idx('Neighborhood');
+      iEcon = idx('EconomicProfileKey'), iLife = idx('LifeHistory'), iLastUpd = idx('LastUpdated'), iHood = idx('Neighborhood'),
+      iDebt = idx('DebtLevel'); // engine.295 Task 3: a loss past NetWorth is one debt level
   if (iPop < 0 || iIncome < 0 || iNW < 0) return out;
   var sheet = ctx.ss ? ctx.ss.getSheetByName('Business_Ledger') : null;
   if (!sheet) return out;
@@ -1294,6 +1295,8 @@ function applyOwnerDraw_(ctx, cycle) {
   }
 
   var ownerPay = { rows: [], total: [], names: [] }; // engine.370: off-heritage draw per owner, summed over their businesses
+  var heritageWeek = { rows: [], total: [] };          // engine.295 Task 3: a heritage owner's signed week, summed over their businesses
+  var lossLines = null;                                // engine.295 Task 3: the lifeEvent.business.down pool, read at the first loss
   for (var b = 1; b < data.length; b++) {
     var entries = parseKeyPersonnelOwners_(data[b][bKP]);
     var ownerRows = [];
@@ -1343,19 +1346,38 @@ function applyOwnerDraw_(ctx, cycle) {
       var onLine = iLin >= 0 && String(orw[iLin] || '').trim() !== '' &&
         (activeLine === null || !!activeLine[String(orw[iPop]).trim()]);
       if (onLine) {
-        // heritage: gains on top of income, positive profit only
-        var gain = Math.round(Math.max(0, profit) * HERITAGE_GAIN_SHARE / ownerRows.length / 52);
-        if (gain <= 0) continue;
-        var nw0 = Number(String(orw[iNW]).replace(/[$,\s]/g, '')) || 0;
-        orw[iNW] = nw0 + gain;
+        // heritage: the business's week on top of income — engine.295 Task 3 (ruling 2026-12-11): a loss comes out of
+        // the fortune the way profit goes in. Each business's term is rounded, summed per owner and applied once below,
+        // so a loss and a gain in the same week net before the floor. Each business keeps its own log row.
+        var term = Math.round(profit * HERITAGE_GAIN_SHARE / ownerRows.length / 52);
+        if (term === 0) continue;
+        var hk = heritageWeek.rows.indexOf(orw);
+        if (hk < 0) { heritageWeek.rows.push(orw); heritageWeek.total.push(0); hk = heritageWeek.rows.length - 1; }
+        heritageWeek.total[hk] += term;
         if (iLastUpd >= 0) orw[iLastUpd] = ctx.now;
-        out.gains++;
         ctx.ledger.dirty = true;
-        if (typeof queueAppendIntent_ === 'function') {
-          // C117 gap log: the in-world stamp (was ctx.now, the wall clock) and the owner's name and hood, like every milestone row
-          var gName = ((iFirst >= 0 ? orw[iFirst] : '') + ' ' + (iLast >= 0 ? orw[iLast] : '')).trim();
-          queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, orw[iPop], gName, 'Business-Gain',
-            bizName + ' returned $' + gain + ' to the line this week', iHood >= 0 ? (orw[iHood] || '') : '', cycle]);
+        var gName = ((iFirst >= 0 ? orw[iFirst] : '') + ' ' + (iLast >= 0 ? orw[iLast] : '')).trim();
+        if (term > 0) {
+          out.gains++;
+          if (typeof queueAppendIntent_ === 'function') {
+            // C117 gap log: the in-world stamp (was ctx.now, the wall clock) and the owner's name and hood, like every milestone row
+            queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, orw[iPop], gName, 'Business-Gain',
+              bizName + ' returned $' + term + ' to the line this week', iHood >= 0 ? (orw[iHood] || '') : '', cycle]);
+          }
+          continue;
+        }
+        out.losses = (out.losses || 0) + 1;
+        // The loss row's words come only from the Event_Content_Ledger pool lifeEvent.business.down (no line in code);
+        // an empty pool writes no row (the money still moves). The line is picked by a seeded hash of the owner, the
+        // business and the Cycle — no die (applyOwnerDraw_ draws none; one here would move every later roll).
+        if (lossLines === null) lossLines = eclPoolLines_(ctx.summary || {}, 'lifeEvent.business.down');
+        if (lossLines.length && typeof queueAppendIntent_ === 'function') {
+          var wSum = 0;
+          for (var lw = 0; lw < lossLines.length; lw++) wSum += lossLines[lw].weight;
+          var at = seedUnit_(String(orw[iPop]).trim() + '|' + String(bId >= 0 ? data[b][bId] : '').trim() + '|' + cycle) * wSum, pickL = lossLines.length - 1;
+          for (var lk = 0; lk < lossLines.length; lk++) { at -= lossLines[lk].weight; if (at < 0) { pickL = lk; break; } }
+          queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, orw[iPop], gName, 'Business-Loss',
+            lossLines[pickL].text, iHood >= 0 ? (orw[iHood] || '') : '', cycle]);
         }
         continue;
       }
@@ -1374,6 +1396,21 @@ function applyOwnerDraw_(ctx, cycle) {
       ownerPay.total[pk] += share;
       ownerPay.names[pk].push(bizName);
     }
+  }
+  // engine.295 Task 3: the heritage week, once per owner. NetWorth never goes below 0: a loss bigger than the
+  // fortune sets it to 0 and adds one debt level below DEBT_TOP — the money loop's own overflow (borrowed to cover it).
+  for (var hw = 0; hw < heritageWeek.rows.length; hw++) {
+    var hrow = heritageWeek.rows[hw];
+    var nwAfter = (Number(String(hrow[iNW]).replace(/[$,\s]/g, '')) || 0) + heritageWeek.total[hw];
+    if (nwAfter < 0) {
+      nwAfter = 0;
+      if (iDebt >= 0) {
+        var debtNow = Number(hrow[iDebt]) || 0;
+        if (debtNow < DEBT_TOP) hrow[iDebt] = debtNow + 1;
+      }
+      out.borrowed = (out.borrowed || 0) + 1;
+    }
+    hrow[iNW] = nwAfter;
   }
   for (var p = 0; p < ownerPay.rows.length; p++) {
     var orw2 = ownerPay.rows[p];
@@ -1396,7 +1433,7 @@ function applyOwnerDraw_(ctx, cycle) {
       if (lifeO.indexOf(stamp + ' — [' + tagO + '] ' + label) < 0 && lifeO.indexOf(stamp + ' — [Business] ' + label) < 0) orw2[iLife] = (lifeO ? lifeO + '\n' : '') + lineO;
     }
   }
-  if (out.paid || out.gains) Logger.log('applyOwnerDraw_ engine.96 T10: ' + out.businesses + ' businesses, ' + out.owners + ' owners, ' + out.paid + ' paid, ' + out.gains + ' gains, ' + out.unresolved + ' unresolved');
+  if (out.paid || out.gains || out.losses) Logger.log('applyOwnerDraw_ engine.96 T10: ' + out.businesses + ' businesses, ' + out.owners + ' owners, ' + out.paid + ' paid, ' + out.gains + ' gains, ' + (out.losses || 0) + ' losses, ' + (out.borrowed || 0) + ' borrowed, ' + out.unresolved + ' unresolved');
   return out;
 }
 

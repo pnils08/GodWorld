@@ -141,6 +141,7 @@ Off at C112: retail 7 of 22, trajectory (growth/decay × momentum) 10, migration
 
 ## Changelog
 
+- 2026-12-11 (research-build S851) — Closed by the builder: Temescal reads as fighting its health crisis and winning, and the hoods hold their canon without a measure built for it. Nothing built; row wontfix.
 - 2026-12-11 (research-build S851) — Re-read for the builder (Opus agent, checked at the line): readers get a hood's numbers week over week (buildNeighborhoodSlice.js) and the council one city-relative heat score (buildCivicOfficeSlice.js:334-400, the single axis the 10-20 ruling replaced); canon character reaches only the texture writer, told not to print it. Three hoods at C119: Lake Merritt and Fruitvale read true to their canon; Temescal half — income 22nd, schools 22nd, jobless share 1st of 22 match 'left behind', but sick share is 19th of 22 (73, from 111 at C108) since INIT-005 opened, so the 'health crisis' does not show. Note: §header says calls A–C do not stand, the changelog says A and B open; call B asks for a number, which the 12-11 rule bars. Put to the builder with Temescal as the picture.
 - 2026-10-20 — Design superseded: per-hood character baselines, not one tech-boom axis (builder). Rewrite next; probe and delivery path kept.
 - 2026-10-20 — Axis named the tech boom in every writer-facing line (builder).

@@ -83,5 +83,6 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S849) — Draft cell benched (`output/research-build/2026-12-11-e375-bench/RESULTS.md`): two C120 arms PASS, revenue and growth equal on all 292 rows, 292 cells filled. Archive copy not exercised (no closure). Not approved; call 1 next with real rows.
 - 2026-12-11 (research-build S849) — Task 1 built on e375; no number changes. Next: a bench that writes a draft of the cell on the bench only, so call 1 is shown real rows.
 - 2026-12-11 (research-build S849) — Plan written from the wiring card and the code; nothing approved, nothing built. Two calls for Mike.

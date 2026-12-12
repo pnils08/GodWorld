@@ -806,6 +806,18 @@ function applyBusinessDynamics_(ctx) {
       barTerm = sportsBarTerm_(sportsWeeks, barHood,
         nightlifeMedian !== null && nl !== null && nl !== undefined && Number(nl) >= nightlifeMedian);
     }
+    // engine.295 Task 3b (S3): a club takes its own franchise's game week as an event, the way a bar at the venue
+    // takes the home games — signed × min(1, venueShare) when it played (an away-only week is 0), inside the same
+    // event and drift caps. It never joins the bars list below (the economy's game-week ripple names bars only).
+    var clubTerm = 0, isClub = false;
+    if (sportsGame) {
+      var clubE = clubBooks_(id);
+      if (clubE) {
+        isClub = true;
+        var cwk = sportsWeeks[clubE.feed];
+        if (cwk && cwk.g > 0 && cwk.signed) clubTerm = cwk.signed * Math.min(1, Number(cwk.venueShare) || 0);
+      }
+    }
     var inputs = {
       chaosAtBusiness: Number(chaosBiz[id]) || 0,
       chaosInHood: hood ? chaosHoodSign_(chaosHood[hood]) : 0,
@@ -822,7 +834,7 @@ function applyBusinessDynamics_(ctx) {
       mayorApproval: mayorApproval,
       ownerDriveHigh: ownerB ? dialHigh_(ownerB.drive, 2) : 0,
       ownerExpandMult: pressureBar_(ctx, 'dialOwnerDriveExpandMult'),
-      sportsWeek: barTerm,   // engine.205 slice D
+      sportsWeek: isClub ? clubTerm : barTerm,   // engine.205 slice D; engine.295 Task 3b: a club's own game week
       taxLevy: bizTaxLevy_(biz.revenue, taxRate)   // engine.386
     };
     biz.stated = stated;   // engine.193 (b): the institution scope
@@ -839,7 +851,7 @@ function applyBusinessDynamics_(ctx) {
         ' [ev ' + r2(dp.ev) + ', vit ' + r2(dp.vit) + ', pressure ' + r2(dp.pressure) + ', shock ' + r2(dp.shock) +
         ', noise ' + r2(dp.noise) + '] + ship ' + r2(dp.ship));
     }
-    if (d.parts.sports) {
+    if (d.parts.sports && !isClub) {   // engine.295 Task 3b: the bars list stays bar-only
       barIds.push(id); barPp += d.parts.sports;
       var bhk = barHood || hood || '';
       if (!barByHood[bhk]) barByHood[bhk] = { ids: [], pp: 0 };

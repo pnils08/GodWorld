@@ -89,7 +89,7 @@ ok('an empty record sits him out', econ.sitsOutWhenEmpty === true);
     after.every(t => /revenue [+-][^,]*\(after the business tax the city took out of revenue on tax day this cycle\)/.test(t)));
   ok('and the row itself is on his record with its note', taxed.facts.some(f => /City treasury C\d+: revenue .*285 firms paid 1% of revenue/.test(f.text)));
 }
-// engine.375 — the week line: a business's Factors cell rides verbatim on its printed line; no column or a blank cell prints nothing
+// engine.375 — the the week: a business's Factors cell rides verbatim on its printed line; no column or a blank cell prints nothing
 {
   const FACTORS = 'C117: growth 2.5% → 2.0%. The neighborhood −0.31; an ordinary week −0.19. Tax day: $5,000 paid.';
   const bizText = (sl, name) => (sl.facts.find(f => f.text.startsWith(name)) || {}).text;
@@ -99,7 +99,7 @@ ok('an empty record sits him out', econ.sitsOutWhenEmpty === true);
   rowsNow[1].Factors = FACTORS; rowsNow[2].Factors = '   ';
   jsonl(path.join(beats, 'Business_Ledger.jsonl'), rowsNow);
   const w = econ.buildEconomySlice(CYCLE, { root, profiles });
-  ok('a row with Factors prints it verbatim after the move, as its week line', bizText(w, 'Shedding Co') === noCol[0] + ' — week line: ' + FACTORS);
+  ok('a row with Factors prints it verbatim after the move, as its week line', bizText(w, 'Shedding Co') === noCol[0] + ' — the week: ' + FACTORS);
   ok('a blank Factors cell prints nothing: the line is what it was without the column', bizText(w, 'Sinking Co') === noCol[1]);
   ok('a row without the column prints exactly what it printed before', noCol[0] === 'Shedding Co (Healthcare), Glenview — 7 employees, revenue $500k, growing 2.0% a year — since C116: yearly growth rate -0.5 pts, -3 employees' && !/week line/.test(noCol.join('')));
   ok('nothing else changes: every other fact is identical', JSON.stringify(w.facts.filter(f => !/^Shedding Co/.test(f.text))) === JSON.stringify(base.facts.filter(f => !/^Shedding Co/.test(f.text))));

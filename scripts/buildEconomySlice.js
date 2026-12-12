@@ -107,7 +107,7 @@ function build(cycle, { root, beats, profiles }) {
     if (x.de) moves.push((x.de > 0 ? '+' : '') + x.de + ' employees');
     if (moves.length) bits.push('since C' + prev.vs + ': ' + moves.join(', '));
     const weekLine = String(x.b.Factors == null ? '' : x.b.Factors).trim();   // engine.375: why the business moved, one cell per Cycle, verbatim; a missing column or blank cell prints nothing
-    if (weekLine) bits.push('week line: ' + weekLine);
+    if (weekLine) bits.push('the week: ' + weekLine);
     facts.push({ text: bits.join(' — '), src: 'output/beats/Business_Ledger.jsonl @C' + cycle + ' ' + x.b.BIZ_ID + (x.hasPrev ? ' vs prev/' : '') });
   }
   // The engine's own business events.

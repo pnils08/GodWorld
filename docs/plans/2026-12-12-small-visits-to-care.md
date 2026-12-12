@@ -140,6 +140,7 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 | A3 | A visit is not a stay: no Status, no Hospital_Ledger row, no sixth state | rb | Design 1–2; G8, G22 |
 | A4 | The city count lives on the census as its own System; readers already filter by System | rb | Design 8; G9–G11 |
 | A5 | The ordinary week as shown is right: about 417 treated and sent home citywide, one or two followed people most weeks, a visit never a stay. `careVisitPerResident` seeds at 0.001 | ruling 2026-12-12 | §The ordinary week; Task 4 |
+| A6 | Place: Fruitvale → Fruitvale Community Clinic (BIZ-00026); Temescal → Temescal Urgent Care (BIZ-00218); Rockridge → Dillon Clinic (BIZ-00182); Piedmont Ave → Piedmont Avenue Medical Center (BIZ-00025); the other 18 hoods → Oakland Hospital (BIZ-00015). The dentist, optometry, specialists, Estuary Pediatrics and the Temescal health center are not places of a small visit | ruling 2026-12-12 | Design 7; G17; Business_Ledger dump read 2026-12-12 |
 
 ### Needs proof
 
@@ -166,7 +167,6 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 
 ## Open questions
 
-- When someone is seen for something small, are they seen at their own neighborhood's clinic or urgent care where it has one (Fruitvale Community Clinic, Temescal Urgent Care, Dillon Clinic in Rockridge, Piedmont Avenue Medical Center) and at Oakland Hospital otherwise? — blocks Task 3's place list (no → every visit at Oakland Hospital).
 - Should a small ambulance call, like a twisted ankle at the curb, stop counting on the person's page as an illness — the mark that today makes a natural death half again as likely for a while, and three of which stop further illnesses? (Yes also takes the call out of the events the person's own wake holds as salient, G26.) — blocks Task 6.
 - Does being seen for something small leave the person a little shaken that week, the way a cold on their page does today (the household ailment line, tag `Health`, composure −2: runHouseholdEngine.js:694-695, citizenDialMap.js:128)? — blocks Task 7.
 - Are these the small things people here get seen for, in these words: [the drafted list and lines, shown]? — blocks the ECL load and Task 11.
@@ -177,3 +177,4 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 - 2026-12-12 (research-build) — Created for engine.404. Visit = page line + log row, never a stay; city count as census System `visit`; pass last in Phase 5, dial-0 exact bench arm; rate picture at 0.0005 / 0.001 / 0.002, 0.001 recommended; five world calls open.
 - 2026-12-12 (research-build) — Ruled: the ordinary week as shown is right (A5); the dial seeds at 0.001. Four world calls open: place, the small ambulance call's mark, whether a visit moves the person's week, the words.
 - 2026-12-12 (research-build) — Task 4 built on e404-visits (`cde6bf957`): hood visits in the demand, no draw; dial self-arms at 0.001; carry seeded and saved. Demand suite 42 / 0; census, accounting, talk-back, contract, chaos suites green. External plan review not yet run (no reviewer lane idle).
+- 2026-12-12 (research-build) — Ruled: the place list as shown (A6). Three world calls open: the small ambulance call's mark, whether a visit moves the person's week, the words.

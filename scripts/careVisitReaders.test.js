@@ -56,6 +56,9 @@ const log = [
   const partial = census.map(r => r.System === 'visit' && r.GeographicScope === 'city' ? Object.assign({}, r, { Completeness: 'unavailable', TotalIntakes: '' }) : r);
   check('R8 an unavailable city row prints no city line; the named line still stands',
     K.careVisitFacts(partial, log, C, { businesses: BIZ }).facts.map(f => f.text).join('|') === v.facts[1].text);
+  const blank = K.careVisitFacts(census, [Object.assign({}, log[0], { Name: '' })], C, { businesses: BIZ });
+  check('R9b a blank name reads "a resident", never the POPID',
+    blank.facts[1].text.indexOf('a resident (Fruitvale)') === 0 && !/SYN-001/.test(blank.facts.map(f => f.text).join(' ')));
   check('R9 no census, no log, no businesses: nothing, no throw',
     K.careVisitFacts(null, null, C).facts.length === 0 && K.careVisitFacts(census, log, C).facts[1].text === 'Syn One (Fruitvale) — treated and sent home: a twisted ankle');
   const hosp = K.censusTrail(census, C, 'hospital');

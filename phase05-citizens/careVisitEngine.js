@@ -47,7 +47,9 @@ function careVisitWordedKinds_(S) {
   var out = [];
   for (var i = 0; i < CARE_VISIT_KINDS.length; i++) {
     var kind = CARE_VISIT_KINDS[i];
-    var pooled = typeof eclPoolLines_ === 'function' && eclPoolLines_(S, 'careVisit.' + kind.key).length > 0;
+    // agy diff F1: a pool counts only when the urn that draws from it is there too
+    var pooled = typeof eclPoolLines_ === 'function' && typeof eclUrnPick_ === 'function' &&
+      eclPoolLines_(S, 'careVisit.' + kind.key).length > 0;
     if (pooled || (kind.line && String(kind.line).trim())) out.push(kind);
   }
   return out;
@@ -61,7 +63,9 @@ function careVisitLine_(ctx, rng, kind) {
     S.careVisitEclDraws = S.careVisitEclDraws || {};
     return eclUrnPick_(rng, S, 'careVisit', kind.key, '', S.careVisitEclDraws, [], 'hardcoded.careVisit.' + kind.key);
   }
-  return String(kind.line).trim();
+  var fallback = kind.line == null ? '' : String(kind.line).trim();
+  if (!fallback) throw new Error('careVisit: kind ' + kind.key + ' has no approved words to draw from');
+  return fallback;
 }
 
 function runCareVisitPass_(ctx) {

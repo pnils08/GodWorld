@@ -1101,7 +1101,7 @@ function careVisitFacts(censusRows, logRows, cycle, { businesses } = {}) {
     if (Number(r.Cycle) !== Number(cycle) || !r.POPID) continue;
     const v = careVisitParts(r.EventTag);
     if (!v) continue;
-    const name = String(r.Name || '').trim() || String(r.POPID).trim();
+    const name = String(r.Name || '').trim() || 'a resident';   // agy diff F2: never a POPID on the page
     const hood = String(r.Neighborhood || '').trim();
     const place = careVisitPlaceName(businesses, v.bizId);
     facts.push({

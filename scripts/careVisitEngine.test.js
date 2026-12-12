@@ -170,6 +170,14 @@ const snapshot = ctx => JSON.stringify(ctx.ledger.rows);
   const S = { contentLedger: { lines: { 'careVisit.migraine': [{ text: 'costs $5', weight: 1 }], 'careVisit.twisted_ankle': [{ text: 'ok line', weight: 1, conditions: ['x'] }] } } };
   check('D4 a pool holding only slotted or conditioned lines is not words', E.careVisitWordedKinds_(S).length === 0);
   const gen = fs.readFileSync(path.join(__dirname, '../phase05-citizens/generateCitizensEvents.js'), 'utf8');
+  const urn = global.eclUrnPick_; delete global.eclUrnPick_;
+  const noUrn = makeCtx({ rng: [0.5, 0.05, 0.0, 0.0, 0.0, 0.5] }); const l1 = logs.length;
+  const rn = E.runCareVisitPass_(noUrn);
+  global.eclUrnPick_ = urn;
+  check('D6 a pool with no urn to draw it is not words: nothing written, never the word undefined',
+    rn.drew === false && noUrn.ledger.rows.every(r => r[5] === '') && logs.slice(l1).some(l => /no kind has approved words/.test(l)));
+  let thrown = ''; try { E.careVisitLine_({ summary: { contentLedger: { lines: {} } } }, () => 0, { key: 'x', label: 'y' }); } catch (e) { thrown = e.message; }
+  check('D7 a kind with neither a pool nor a line throws by name, never prints "undefined"', /kind x has no approved words/.test(thrown));
   check('D5 the everyday-event generator never draws from the visit pools', /clk\.indexOf\('careVisit\.'\) === 0\) continue;/.test(gen));
 }
 

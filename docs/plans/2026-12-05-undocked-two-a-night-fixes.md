@@ -47,10 +47,18 @@ pointers:
 | Mon 12-07 | Osei POP-01110 (cast-3), Samson POP-00186 (cast-4), both new | Undocked_Draw tab, TC 120 | new, BRIEF/7 | same leader; week 4 pilots (Osei 10 + 990 credits, Samson 10) | saved / **lost** — travel in flight, SIGKILL at 100 s (G-EC46) | healthy 2/2 |
 | Tue 12-08 | Wilton POP-00215 (cast-5), Wu POP-00823 (cast-6), both new | runner slots cast-5/6 (draw tab, TC 120) | new, BRIEF/7 | one leader, Kimball-Ostrow (38 rows) | **lost** / saved — Task 7's stop worked on both (window stop, exit 0, no kill, shutdown 2.9 s / 2.7 s; Wilton's in-flight mine returned a tool error at the stop); Wilton's summary call returned nothing in 3 s and the client logged it as "session too short" (G-EC52); no TODO.md in his session dir | healthy 2/2 (21:47) |
 | Wed 12-09 | Rivera POP-00818 (cast-1), Diop POP-00929 (cast-2), **first returning pilots** | Undocked_Draw tab, TC 120 (6 cast, 3 alt) | returning: no `differs … regenerating` line — both briefs on disk equal tonight's draw, not rewritten (Task 2) | held before flight: Rivera 10 pts, Diop 5 (C120 week); push 1 row each (6 → 8 on TC 120); pages 2 written | saved / saved — window stop, exit 0, no kill, shutdown 2.6 s / 2.7 s; 0 hits for `Handoff attempt 1 got no note`, `No handoff generated —`, `Handoff: partial note kept`; both handoffs "saved to captain's log" in 2–3 s (Task 9 deadline not reached). Diop: one `captains_log_add` tool error (21:15:04), retried and landed; the client kept prompting "continue" after Diop said the night was over, and Diop mined on to 72/72 before the window stop | healthy 2/2 (21:47) |
+| Thu 12-10 | Osei POP-01110 (cast-3), Samson POP-00186 (cast-4), both returning | Undocked_Draw tab, TC 120 (6 cast, 3 alt) | returning: no `differs … regenerating` line, BRIEF/7 | week: Rivera 20, Osei 10 (+990 credits), Samson 10, Diop 5, Wilton 5, Wu 5; push 1 row each (8 → 10 on TC 120); pages 2 written | saved / saved — 0 hits for the three handoff lines; both notes in 2–3 s; Samson now has a TODO.md. Osei: `stopReason pilot-stopped` at 15 m 30 s of 20 (exit 0, no kill, shutdown 5.2 s) — she first said she was stopping at 12 m, read the night as 'well past its twenty minutes' and refused the client's 'continue' prompts until the 15-idle-turn stop; 349 calls, 639 turns, 18 tool errors, ~$0.38 (Samson: window stop, shutdown 3.0 s, 87 calls, ~$0.07) | healthy 2/2 (21:47) |
 
 Rotation (`pickPilot`: fewest flights this Cycle, then slot): Tue cast-5/6 (new), Wed Rivera + Diop return (first returning-pilot brief), Thu Osei + Samson (Samson with no TODO.md).
 
 Nightly read from Wed 12-09 (Task 8): grep the episode log for `Handoff attempt 1 got no note`, `No handoff generated —` and `Handoff: partial note kept` — a kept partial still makes the sidecar read `handoffSaved: true`, so the table says "partial" when that line is there. Wilton (POP-00215) returns with no TODO.md, like Samson; neither gets a hand-written one. Spend: the sidecar's costUsd counts usage events and never included the handoff call; from Wed the handoff request carries the show's tag, so tag-side spend gains that call from night 4 on.
+
+### The night's clock (built 2026-12-11, not merged)
+
+- Found Thu 12-10: the brief says "About 20 minutes" and the client's between-turn prompt carries no time. Amara Osei read the night as past its twenty minutes at 12 and stopped (row above; C119 gap log, pipeline.129 night 5).
+- Client half: branch `p129-clock` at `b0b4af3` (worktree `/root/gw-commander-p129-clock`). `nightClockLine` / `nightWindowMinutes` in `src/loop.ts`; the commander puts `The night: N of about M minutes gone.` ahead of the continue prompt when env `UNDOCKED_WINDOW_MINUTES` is set; not set = no line. `src/clock.test.ts`; client 62/62.
+- Runner half, owed: the episode runner's spawn of the client passes its window in that env (GodWorld worktree `/root/GodWorld-p129clock`, branch `p129-clock`, no commit yet). The edit was stopped by the spend guard, which flags the runner file.
+- Lands only on his word on the line a pilot sees; merge outside 20:15–21:45.
 
 ## Builder rulings
 
@@ -72,6 +80,10 @@ Nightly read from Wed 12-09 (Task 8): grep the episode log for `Handoff attempt 
 | Tasks 1–3 diff | agy | `output/antigravity/2026-12-05-review-p129-tasks1-3.md` (brief `docs/archive/for-claude-review/2026-12-05-es-brief-agy-p129-tasks1-3-diff.md`) | SHIP-WITH-FIXES. F1 (Saturday crossover candidates miss the week) verified, folded; F2 ("more points" for a newcomer) verified, folded; F4 (week Holder not backfilled) verified, folded; F3 (board lags a Sunday fire until the 20:30 recompute; the 07:30 / 12:30 Sunday wakes read the old cut) verified — builder 12-05: "Recount after the fire" → its own row, pipeline.130 (the run-cycle chain is not this row's file) |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S850) — The night's clock: client half built on client branch `p129-clock` (62/62), not merged; runner half held at the spend guard; the pilot-facing line waits on his word (§The night's clock).
+
+- 2026-12-11 (engine-sheet, S850) — Night 5 of 7 read (Thu 12-10): clean; Samson's first saved handoff. Osei ended her own night at 15 m 30 s reading the twenty minutes as past — no clock shown; ~$0.38 vs Samson's ~$0.07. Left: Fri 12-11, Sat 12-12.
 
 - 2026-12-08 (engine-sheet, S820) — Task 9 merged to client main `5764760` on the builder's word ("lets chase the captains log issue"): the captain's-log write has a deadline inside the runner's grace; agy review folded; flies Wed 12-09 20:30 with Task 8.
 

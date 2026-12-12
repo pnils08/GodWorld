@@ -427,6 +427,47 @@ function bizOwnerDials_(ctx, keyPersonnelCell) {
   return null;
 }
 
+// engine.375 (DRAFT — bench only until the cell is approved): the week's moving parts in plain words, for the
+// business's own row. Each part is shown at its share of what actually moved growth this week: the pre-volatility
+// parts scaled by drift / their sum (volatility, the weekly cap and the owner's drive folded in), the event causes
+// scaled the same way within the clamped events term; settle and the port as they land. Largest first; parts under
+// 0.005 points left out. A food or retail row adds its spot card; tax day adds the levy.
+var BIZ_WEEK_WORDS_ = [['sports', 'the game week'], ['chaos', 'chaos on the street'], ['initiative', 'a city project'],
+  ['coverage', 'the paper'], ['weather', 'the weather'], ['vit', 'the neighborhood'], ['pressure', 'success pressure'],
+  ['shock', 'a disruption'], ['noise', 'an ordinary week'], ['settle', 'settling toward its kind'], ['ship', 'the port']];
+function bizFmtPts_(x) { var r = Math.round(Math.abs(x) * 100) / 100; return (x < 0 ? '−' : '+') + r.toFixed(2); }
+function bizFmtMoney_(x) { var n = String(Math.round(Math.abs(Number(x) || 0))); return '$' + n.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function bizWeekFactors_(cycle, before, d, cfg, spot) {
+  var p = d.parts || {};
+  var raw = (p.ev || 0) + (p.vit || 0) + (p.pressure || 0) + (p.shock || 0) + (p.noise || 0);
+  var k = raw ? (Number(d.drift) || 0) / raw : 0;
+  var causes = (p.chaos || 0) + (p.initiative || 0) + (p.coverage || 0) + (p.sports || 0) + (p.weather || 0);
+  var e = causes ? (p.ev || 0) / causes * k : 0;
+  var amt = { sports: (p.sports || 0) * e, chaos: (p.chaos || 0) * e, initiative: (p.initiative || 0) * e, coverage: (p.coverage || 0) * e,
+    weather: (p.weather || 0) * e, vit: (p.vit || 0) * k, pressure: (p.pressure || 0) * k, shock: (p.shock || 0) * k, noise: (p.noise || 0) * k,
+    settle: p.settle || 0, ship: p.ship || 0 };
+  var parts = [];
+  for (var w = 0; w < BIZ_WEEK_WORDS_.length; w++) { var v = amt[BIZ_WEEK_WORDS_[w][0]]; if (Math.abs(v) >= 0.005) parts.push([BIZ_WEEK_WORDS_[w][1], v]); }
+  parts.sort(function(a, b) { return Math.abs(b[1]) - Math.abs(a[1]); });
+  var g0 = Math.round((Number(before) || 0) * 100) / 100, g1 = Math.round((Number(d.growth) || 0) * 100) / 100;
+  var out = 'C' + cycle + ': growth ' + g0.toFixed(2) + '% → ' + g1.toFixed(2) + '%';
+  if (cfg && g1 <= cfg.bizGrowthFloor) out += ' (at the floor)';
+  else if (cfg && g1 >= cfg.bizGrowthCeil) out += ' (at the ceiling)';
+  var said = parts.map(function(x) { return x[0] + ' ' + bizFmtPts_(x[1]); }).join('; ');
+  out += parts.length ? '. ' + said.charAt(0).toUpperCase() + said.slice(1) + '.' : '. Nothing moved it.';
+  if (p.tax) out += ' Tax day: ' + bizFmtMoney_(p.tax) + ' paid.';
+  if (spot) {
+    var bits = [];
+    if (spot.streak > 1) bits.push('down ' + spot.streak + ' weeks running');
+    else if (spot.streak === 1) bits.push('down this week');
+    if (spot.shed) bits.push('let ' + spot.shed + ' go');
+    if (spot.lift) bits.push('the game-week crowd came in');
+    if (spot.chaos && spot.chaos.length) bits.push(spot.chaos.map(function(c) { return String(c).replace(/_/g, ' '); }).join(', '));
+    if (bits.length) out += ' At the door: ' + bits.join('; ') + '.';
+  }
+  return out;
+}
+
 function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   var cls = bizSectorClass_(biz.sector);
   var vol = cfg['bizVol_' + cls];
@@ -439,6 +480,9 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // truck cheered up dragged every shop in it. chaosAtBusiness = the outcomes' summed
   // bizEvent; chaosInHood = the hood's fresh chaos swing, signed (chaosHoodSign_, ±1).
   var ev = 0;
+  // engine.375: each cause of the week's events is kept beside the sum (the sum itself is unchanged).
+  var evChaos = (Number(inputs.chaosAtBusiness) || 0) * scale + (Number(inputs.chaosInHood) || 0) * scale;
+  var evInit = 0, evCov = 0, evWx = 0;
   ev += (Number(inputs.chaosAtBusiness) || 0) * scale;
   ev += (Number(inputs.chaosInHood) || 0) * scale;
   // engine.250: positives are EVENTS, negatives are CONDITIONS (the engine.139 rule).
@@ -449,8 +493,8 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // Cycle it stays that way. Presence alone used to pay +scale: once the bus was
   // revived that would have pinned max-up drift on every business in an
   // initiative hood for as long as the initiative existed.
-  if (inputs.initiativeAdvanced) ev += scale;
-  if (inputs.initiativeFailing) ev -= scale * cfg.bizInitiativeStallDrag;   // builder-ruled half weight: a stall stings, one forgotten project does not close a block
+  if (inputs.initiativeAdvanced) { ev += scale; evInit += scale; }
+  if (inputs.initiativeFailing) { ev -= scale * cfg.bizInitiativeStallDrag; evInit -= scale * cfg.bizInitiativeStallDrag; }   // builder-ruled half weight: a stall stings, one forgotten project does not close a block
   // engine.193: coverage is read against its own recent weeks, not its sign. The
   // city-level score was positive ~7 of 8 weeks, so `> 0 → +0.5` paid every business
   // every week and Growth_Rate ratcheted (173 of 174 positive on live C108). Now a
@@ -458,7 +502,8 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // (±0.5 at ±bizCoverageUnit). No carried baseline yet → no term.
   var covDev = inputs.coverageDeviation;
   if (covDev !== null && covDev !== undefined && isFinite(covDev)) {
-    ev += bizClamp_(covDev / cfg.bizCoverageUnit, -1, 1) * 0.5 * scale;
+    evCov = bizClamp_(covDev / cfg.bizCoverageUnit, -1, 1) * 0.5 * scale;
+    ev += evCov;
   }
   // engine.205 slice D: a game week at the bars — the signed result as this business's hood
   // felt it (sportsBarTerm_, ±1 at full strength), an EVENT both ways: a home loss empties
@@ -470,7 +515,7 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // C107–C116 ran 1.00–1.33); a business that follows its hood loses (impact − 1) × bizWeatherPp. An
   // institution, a franchise or a City-wide row: no term (inputs.weatherImpact null).
   var wxImp = inputs.weatherImpact;
-  if (wxImp !== null && wxImp !== undefined && isFinite(Number(wxImp)) && Number(wxImp) > 1) ev -= (Number(wxImp) - 1) * cfg.bizWeatherPp * scale;
+  if (wxImp !== null && wxImp !== undefined && isFinite(Number(wxImp)) && Number(wxImp) > 1) { evWx = -(Number(wxImp) - 1) * cfg.bizWeatherPp * scale; ev -= (Number(wxImp) - 1) * cfg.bizWeatherPp * scale; }
   // engine.356: the week's news on top of the hood — capped at bizEventCap (was 2.0 in code)
   ev = bizClamp_(ev, -cfg.bizEventCap, cfg.bizEventCap);
 
@@ -541,7 +586,9 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   if (taxLevy) revenue -= taxLevy;
   var streak = growth < 0 ? (Number(prevState.streak) || 0) + 1 : 0;
   return { growth: growth, revenue: revenue, drift: drift, streak: streak, win: win, disrupted: disrupted, cls: cls, ship: shipApplied,
-    parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle, tax: taxLevy } };
+    parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle, tax: taxLevy,
+      // engine.375: the week's event causes before the bizEventCap clamp (ev is their clamped sum with sports)
+      chaos: evChaos, initiative: evInit, coverage: evCov, weather: evWx } };
 }
 
 // engine.356 — how a hood performs, one number per hood in [-1, 1]: the weighted mean of every hood
@@ -636,6 +683,7 @@ function applyBusinessDynamics_(ctx) {
   var bh = bl[0];
   var col = function(name) { for (var c = 0; c < bh.length; c++) if (String(bh[c]).trim() === name) return c; return -1; };
   var iId = col('BIZ_ID'), iSec = col('Sector'), iHood = col('Neighborhood'), iRev = col('Annual_Revenue'), iGrow = col('Growth_Rate');
+  var iFac = col('Factors');   // engine.375: absent until the first write arms it
   var iCnt = col('Employee_Count'), iNm = col('Name'), iKP = col('Key_Personnel'); // engine.178: the owner's dials
   if (iId < 0 || iSec < 0 || iHood < 0 || iRev < 0 || iGrow < 0) {
     throw new Error('applyBusinessDynamics_: Business_Ledger missing one of BIZ_ID/Sector/Neighborhood/Annual_Revenue/Growth_Rate (trimmed)');
@@ -663,7 +711,7 @@ function applyBusinessDynamics_(ctx) {
   var state = {};
   var declines = {}, closures = [];
   out.shed = 0; out.closed = 0; out.closing = 0;
-  var revCol = [], growCol = [];
+  var revCol = [], growCol = [], facCol = [];   // engine.375: facCol = the week's Factors cell per row
   // 2026-09-19 (builder ruling: "businesses having a whole loop but not felt in their
   // hoods is trick code"): per-hood business momentum. The loop moved every business's
   // growth, shed jobs and closed doors, and none of it reached the hood's street — only
@@ -728,7 +776,7 @@ function applyBusinessDynamics_(ctx) {
     var id = String(row[iId] || '').trim();
     var hood = String(row[iHood] || '').trim();
     var biz = { id: id, sector: row[iSec], hood: hood, growth: bizParseGrowth_(row[iGrow]), revenue: bizParseRevenue_(row[iRev]) };
-    if (!id) { revCol.push([row[iRev]]); growCol.push([row[iGrow]]); continue; } // untouched
+    if (!id) { revCol.push([row[iRev]]); growCol.push([row[iGrow]]); facCol.push([iFac >= 0 ? row[iFac] : '']); continue; } // untouched
     var ps = prev[id] ? { streak: prev[id][0], win: prev[id][1], closed: prev[id][2] || 0, ship: prev[id][3] || 0 } : { streak: 0, win: 0, closed: 0, ship: 0 };
     var stated = iCnt >= 0 ? (Number(row[iCnt]) || 0) : 0;
     if (!ps.closed) { openIds[id] = 1; if (iNm >= 0 && String(row[iNm] || '').trim()) idByName[String(row[iNm]).trim()] = id; }
@@ -742,6 +790,7 @@ function applyBusinessDynamics_(ctx) {
       if (windLevy) { taxTotal += windLevy; taxFirms++; }
       revCol.push([biz.revenue === null ? row[iRev] : biz.revenue - windLevy]);
       growCol.push([cfg.bizGrowthFloor]);
+      facCol.push(['C' + cycle + ': closed C' + ps.closed + ', winding down at the floor.' + (windLevy ? ' Tax day: ' + bizFmtMoney_(windLevy) + ' paid.' : '')]);
       continue;
     }
     var hs = ns[hood];
@@ -853,6 +902,7 @@ function applyBusinessDynamics_(ctx) {
       }
       revCol.push([d.revenue === null ? row[iRev] : d.revenue]);
       growCol.push([cfg.bizGrowthFloor]);
+      facCol.push([bizWeekFactors_(cycle, biz.growth, { growth: cfg.bizGrowthFloor, drift: d.drift, disrupted: d.disrupted, parts: d.parts }, cfg, null) + ' Closing.']);
       continue;
     }
     // Task 6: sustained decline sheds — (streak − D) tracked-equivalents per cycle, never past the stated count
@@ -873,6 +923,7 @@ function applyBusinessDynamics_(ctx) {
     if (d.parts.ship) out.shipMoved = (out.shipMoved || 0) + 1;
     revCol.push([d.revenue === null ? row[iRev] : d.revenue]);
     growCol.push([d.growth]);
+    facCol.push([bizWeekFactors_(cycle, biz.growth, d, cfg, (d.cls === 'food' || d.cls === 'retail') ? { streak: d.streak, shed: declines[id] || 0, lift: d.cls === 'food' && barTerm > 0, chaos: spotChaos[id] || [] } : null)]);
     // engine.386: the hood's business momentum is the week's trade, before tax — the levy is not a
     // uniform scale (it is taken after each firm's own growth), so tallying the taxed number would
     // nudge the hood's weighted growth, and with it this Cycle's civic-role thirds and the street factor.
@@ -915,6 +966,9 @@ function applyBusinessDynamics_(ctx) {
     queueRangeIntent_(ctx, 'Business_Ledger', 2, iRev + 1, revCol, 'engine.96 business dynamics drift (Annual_Revenue)', 'economy', 90);
     queueRangeIntent_(ctx, 'Business_Ledger', 2, iGrow + 1, growCol, 'engine.96 business dynamics drift (Growth_Rate)', 'economy', 90);
   }
+  // engine.375: the week's Factors cell, one per row; the first write arms the header (append-only, like Transit_Metrics.Factors)
+  if (iFac >= 0) queueRangeIntent_(ctx, 'Business_Ledger', 2, iFac + 1, facCol, 'engine.375 the week\'s moving parts (Factors)', 'economy', 90);
+  else queueRangeIntent_(ctx, 'Business_Ledger', 1, bh.length + 1, [['Factors']].concat(facCol), 'engine.375 the week\'s moving parts (Factors, header armed)', 'economy', 90);
   // engine.206: the bars the week moved, by parent hood (the key sportsBarTerm_ read), for the
   // economy's own game-week ripple to name (Phase 6, economicRippleEngine SPORTS_WEEK → the
   // ECONOMIC seed at the venue). The Phase-5 'sports' ripple slice D filed here is gone — it
@@ -1011,6 +1065,14 @@ function archiveClosedBusinesses_(ctx) {
       var rowOut = [];
       for (var c2 = 0; c2 < 9; c2++) rowOut.push(c2 < v[q2].length ? v[q2][c2] : '');
       rowOut.push('closed', cycle, 'engine.96:' + id + ':C' + cycle, meta ? meta.closedCycle : '');
+      // engine.375: a closing business keeps its last week — the archive's Factors column (armed on first use)
+      var iFacB = col('Factors');
+      if (iFacB >= 0) {
+        var aFac = -1; for (var af = 0; af < ah.length; af++) if (String(ah[af]).trim() === 'Factors') aFac = af;
+        if (aFac < 0) { aFac = Math.max(ah.length, rowOut.length); ar.getRange(1, aFac + 1).setValue('Factors'); ah[aFac] = 'Factors'; }
+        while (rowOut.length < aFac) rowOut.push('');
+        rowOut[aFac] = v[q2][iFacB];
+      }
       var target = ar.getLastRow() + 1;
       ar.getRange(target, 1, 1, rowOut.length).setValues([rowOut]);
       var back = ar.getRange(target, 1, 1, rowOut.length).getValues()[0];
@@ -1032,6 +1094,7 @@ if (typeof module !== 'undefined' && module.exports) {
     bizParseRevenue_: bizParseRevenue_,
     bizDynamicsConfig_: bizDynamicsConfig_,
     bizDriftOne_: bizDriftOne_,
+    bizWeekFactors_: bizWeekFactors_,   // engine.375
     chaosHoodSign_: chaosHoodSign_,
     bizShipOffset_: bizShipOffset_,
     bizCoverageDeviation_: bizCoverageDeviation_,

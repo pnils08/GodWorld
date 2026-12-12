@@ -613,5 +613,52 @@ console.log('M18 a housing motion on the bus eases pressure');
   const TR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8') + '\nreturn { motionHousingEase_ };')();
   assert('the read: positive number only', TR.motionHousingEase_({ A: { housing: 1.2345 } }, 'A') === 1.235 && TR.motionHousingEase_({ A: { housing: -1 } }, 'A') === 0 && TR.motionHousingEase_({ A: {} }, 'A') === 0 && TR.motionHousingEase_(null, 'A') === 0 && TR.motionHousingEase_({ A: { housing: 'x' } }, 'A') === 0);
 }
+// ═══ engine.381 A: a planner who earns up moves up ═══
+console.log('engine.381 A — a planner past the move-up bar reads moving up');
+{
+  const move = (income) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const hh = [['HH-R1', 'POP-9382', 'solo', '["POP-9382"]', 'Middleton', 'rented', Math.round(income * 0.55 / 12), 0, income, 100, '', 'active', '', '']];
+    const rows = [citizen('POP-9382', 'Elle', 'Upward', 'Middleton', income, { hh: 'HH-R1', edu: 'bachelors', birthYear: 1990 })];
+    const c = buildCtx(rows, hh, () => 0.0);
+    runBoth(c);
+    const line = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation/.test(a.row[3]));
+    return { reason: rows[0][col('MigrationReason')], tag: line[0] && line[0].row[3], text: line[0] && line[0].row[4], hood: rows[0][col('Neighborhood')] };
+  };
+  const up = move(130000);    // Middleton median 75000 x 1.5 = 112500 -> past the bar
+  const down = move(40000);   // under the bar -> the cost move, unchanged
+  assert('engine.381: a planner past the bar moves', up.hood !== 'Middleton' && !!up.tag, JSON.stringify(up));
+  assert('engine.381: ...logged opportunity, never cost or displaced', up.reason === 'opportunity', JSON.stringify(up));
+  assert('engine.381: ...with the move-up line and tag', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /moving up from Middleton|leaving Middleton for a better fit/.test(up.text || '') && !/housing costs|income fit favored/.test(up.text || ''), JSON.stringify(up));
+  assert('engine.381: a planner under the bar is unchanged (cost line, Composure-Down)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /housing costs/.test(down.text || ''), JSON.stringify(down));
+}
+// ═══ engine.381: the week's moves as one count line for the beat ═══
+console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
+{
+  const MW = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/migrationTrackingEngine.js'), 'utf8') + '\nreturn migrationWeekHook_;')();
+  const h = MW({ people: 10, richer: 7, cheaper: 3, cheaperFrom: { 'Jack London': 1, Rockridge: 2 } }, 120);
+  assert('engine.381: the line reads the count, cheaper origins largest first', h.description === 'This week 10 moved: 7 to a richer neighborhood, 3 to a cheaper one (Rockridge 2, Jack London 1)', h.description);
+  assert('engine.381: ...a COMMUNITY hook with the numbers on it', h.hookType === 'MIGRATION_WEEK' && h.domain === 'COMMUNITY' && h.movedPeople === 10 && h.movedRicher === 7 && h.movedCheaper === 3);
+  assert('engine.381: no cheaper move -> no cheaper clause', MW({ people: 4, richer: 4, cheaper: 0, cheaperFrom: {} }, 120).description === 'This week 4 moved: 4 to a richer neighborhood');
+  assert('engine.381: a move to an equal median is named, not hidden', MW({ people: 3, richer: 1, cheaper: 1, cheaperFrom: { A: 1 } }, 120).description === 'This week 3 moved: 1 to a richer neighborhood, 1 to a cheaper one (A 1), 1 to one at the same level');
+
+  rippleCalls = []; cellIntents = []; appendIntents = [];
+  const hh = [['HH-W1', 'POP-9391', 'solo', '["POP-9391"]', 'Middleton', 'rented', Math.round(40000 * 0.55 / 12), 0, 40000, 100, '', 'active', '', '']];
+  const rows = [citizen('POP-9391', 'Wes', 'Down', 'Middleton', 40000, { hh: 'HH-W1', birthYear: 1990 }),
+                citizen('POP-9392', 'Ula', 'Up', 'Lowmarket', 130000, { birthYear: 1990 })];
+  const c = buildCtx(rows, hh, () => 0.0);
+  runBoth(c);
+  const reloc = c.summary.storyHooks.filter(x => x.hookType === 'CITIZEN_RELOCATED');
+  const week = c.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK');
+  const nm = { Highgate: 150000, Lowmarket: 45000, Middleton: 75000, Fadeside: 60000 };
+  const wantRicher = reloc.filter(x => nm[x.neighborhood] > nm[x.fromNeighborhood]).length;
+  assert('engine.381: moves this week -> one MIGRATION_WEEK line', reloc.length >= 1 && week.length === 1, JSON.stringify(reloc.map(x => x.description)));
+  assert('engine.381: ...its count matches the moves it names', week[0] && week[0].movedPeople === reloc.length && week[0].movedRicher === wantRicher && week[0].movedCheaper === reloc.length - wantRicher, JSON.stringify(week[0]));
+
+  rippleCalls = []; cellIntents = []; appendIntents = [];
+  const c0 = buildCtx([citizen('POP-9393', 'Sam', 'Stay', 'Middleton', 75000, { birthYear: 1990 })], [], () => 0.99);
+  runBoth(c0);
+  assert('engine.381: nobody moved -> no line', c0.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK').length === 0);
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

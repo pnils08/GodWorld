@@ -246,6 +246,8 @@ Re-review (`output/antigravity/2026-12-08-rereview-p131-cut2-fold.md`): **SHIP**
 
 ## Changelog
 
+- 2026-12-11 (research-build S849) — Cut 7 merged to main 18:35 (`aa67cc876`, after the 18:15 write closed; main merged into p131-cut7 first). Suites: wakePerception 286/1 (the one that fails on main), citizenModel 15/0, reporterIdentity, workerWake, canvassDoors 9/0, engine381MoveMemory 7/7 pass; seatWake passed at 16:5x on the branch and is spend-guarded for a rerun. First live wakes Sat 12-12. Next: Cut 8 Mon 12-14 (outside Ines' Wed–Sun wakes).
+
 - 2026-12-11 (research-build S843) — Cut 7 readied to land: main merged into p131-cut7 (`885d95187`, clean, 561 commits behind, no other lane editing its two files); suites: wakePerception 286/1 (the same citizen-wake prompt test fails on main), citizenModel 15/0, reporterIdentity pass, workerWake 38/0, seatWake 38/0, canvassDoors 9/0. Lands tonight after the 18:15 write (outside 06:15–18:15), fast-forward on main.
 
 - 2026-12-06 (research-build) — Cut 4 built: program guard in `resolveBusinesses` no-name-hit branch, Community_Programs read live via sheetsClient fail-soft, export added; proven offline with a stubbed sheetsClient (11/11), not the live `--dry-run` the row names — that stays owed.

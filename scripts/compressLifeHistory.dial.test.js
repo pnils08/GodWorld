@@ -365,5 +365,115 @@ console.log('═══ Section I — no-pending byte-identical regression (objec
     JSON.parse(get(ctx2, 0, 'DialState')).folded === 133);
 }
 
+// ── engine.286 N31 (the wake is a turn, Task 1): the Phase 9 entrance and the Phase 5 → 9 → 5 sequence ──
+console.log('═══ Section N31 — the stated aim across Phase 5 and the Phase 9 drain');
+{
+  const MAN = require('../phase05-citizens/maneuverEngine.js');
+  const NCFG = { maneuverClimbBar: 60, maneuverRetreatDebt: 6, maneuverStandingMargin: 5, maneuverClimbOdds: 1.5, maneuverRetreatOdds: 0.5, maneuverDriveWeight: 0.7 };
+  const NH = ['POPID', 'Status', 'ClockMode', 'BirthYear', 'DebtLevel', 'HouseholdId', 'LineageId', 'DialState', 'TraitProfile', 'LifeHistory', 'LastUpdated',
+    'MaritalStatus', 'SpouseId', 'NumChildren', 'LastPromotionCycle', 'EmployerBizId'];
+  const nrow = (o) => NH.map(h => o[h] === undefined ? '' : o[h]);
+  const ndial = () => C.serializeDialState_(global.newCitizen_());
+  // A–K then L; `short` cuts the row at H (the live header's width)
+  const nri = (pop, aim, o) => { o = o || {}; const r = ['t', pop, 120, 'morning', o.event === undefined ? 'Career' : o.event, 'snip', o.applied || 'no', o.affect === undefined ? 'Hopeful' : o.affect, o.person || '', '', '']; if (aim !== undefined) r.push(aim); return o.short ? r.slice(0, 8) : r; };
+  const NRI_HEAD = ['ts', 'popId', 'cycle', 'wake', 'event', 'snippet', 'applied', 'affect'];
+  function nctx(rows, intake, cycle) {
+    const grid = [NRI_HEAD].concat(intake);
+    return { mode: {}, now: 'now', config: Object.assign({ cycleCount: cycle }, NCFG), summary: { absoluteCycle: cycle, cycleId: cycle },
+      ledger: { headers: NH, rows, dirty: false, sheet: 'Simulation_Ledger' }, persist: { updates: [] }, grid,
+      ss: { getSheetByName: (n) => n === 'Reflection_Intake' ? { getDataRange: () => ({ getValues: () => grid }) } : null } };
+  }
+  // Phase 10 stand-in: the applied=yes intents land on the grid
+  const commit = (ctx) => ctx.persist.updates.forEach(u => { if (u.tab === 'Reflection_Intake' && u.col === 7) ctx.grid[u.row - 1][6] = u.value; });
+  const aimAt = (ctx, i) => { const d = JSON.parse(ctx.ledger.rows[i][NH.indexOf('DialState')] || '{}'); return d.maneuver ? d.maneuver.aim : undefined; };
+  const adult = (o) => Object.assign({ Status: 'Active', ClockMode: 'ENGINE', BirthYear: 2000, DebtLevel: 0, DialState: ndial() }, o);
+
+  // behaviour 1 at Phase 9: with the aim code loaded, rows carrying no aim drain byte-equal to the code absent
+  {
+    const intake = [nri('POP-A'), nri('POP-A', ''), nri('POP-A', 'NONE'), nri('POP-B', 'bogus'), nri('POP-B', undefined, { short: true })];
+    const runP9 = () => { const ctx = nctx([nrow(adult({ POPID: 'POP-A', LifeHistory: '' })), nrow(adult({ POPID: 'POP-B', HouseholdId: 'HH-1' }))], intake.map(r => r.slice()), 120); C.compressLifeHistory_(ctx, { forceAll: true }); delete ctx.ss; return JSON.stringify({ rows: ctx.ledger.rows, up: ctx.persist.updates, s: ctx.summary.lifeHistoryCompression }); };
+    const absent = runP9();
+    global.maneuverStoreAimAtDrain_ = MAN.maneuverStoreAimAtDrain_; global.maneuverAimWord_ = MAN.maneuverAimWord_;
+    const present = runP9();
+    assert('N1 Phase 9: no-aim rows (blank L, NONE, off-list, A–H only) drain byte-equal with the aim code loaded or absent', absent === present);
+    assert('N1 ...and S.lifeHistoryCompression carries no aims field', JSON.parse(present).s.aims === undefined);
+    const pend = C.readPendingReflections_(nctx([], intake.map(r => r.slice()), 120));
+    assert('N1 readPendingReflections_ adds no aim field to a row without one', pend['POP-A'].concat(pend['POP-B']).every(e => !('aim' in e) && !('aimPerson' in e)));
+  }
+
+  // behaviour 5 at Phase 9: short rows, a narrow grid, an empty tab, a missing tab
+  {
+    let threw = false, outs = [];
+    try {
+      outs.push(C.readPendingReflections_({ ss: { getSheetByName: () => null } }));
+      outs.push(C.readPendingReflections_({ ss: { getSheetByName: () => ({ getDataRange: () => ({ getValues: () => [] }) }) } }));
+      outs.push(C.readPendingReflections_(nctx([], [['t', 'POP-A'], ['t'], nri('POP-A', undefined, { short: true })], 120)));
+      const c5 = nctx([nrow(adult({ POPID: 'POP-A' }))], [['t', 'POP-A'], nri('POP-A', undefined, { short: true }), nri('POP-A').slice(0, 10)], 120);
+      C.compressLifeHistory_(c5, { forceAll: true });
+      outs.push(aimAt(c5, 0) === undefined);
+    } catch (e) { threw = e.message; }
+    assert('N5 Phase 9: short rows / narrow grid / empty tab / missing tab read no aim and never throw',
+      !threw && JSON.stringify(outs[0]) === '{}' && JSON.stringify(outs[1]) === '{}' && outs[2]['POP-A'].length === 1 && !('aim' in outs[2]['POP-A'][0]) && outs[3] === true, threw || JSON.stringify(outs));
+  }
+
+  // behaviours 4 + 10: Phase 5 reads CHILD, the child comes the same fire, Phase 9 reads the same row, the next fire clears
+  {
+    const rows = [nrow(adult({ POPID: 'POP-K', HouseholdId: 'HH-1', MaritalStatus: 'married', SpouseId: 'POP-S', NumChildren: 1 }))];
+    const ctx = nctx(rows, [nri('POP-K', 'CHILD')], 120);
+    MAN.runManeuverEngine_(ctx);
+    const p5 = JSON.stringify(aimAt(ctx, 0));
+    assert('N4 Phase 5 takes CHILD with its baseline n = 1', p5 === JSON.stringify({ g: 'child', t: '', c: 120, n: 1 }), p5);
+    rows[0][NH.indexOf('NumChildren')] = 2;                   // the birth lands in Phase 5 (Generational), same fire
+    C.compressLifeHistory_(ctx, { forceAll: true });
+    assert('N10 idempotent: Phase 9 reading the same row leaves one aim with the same baseline (n stays 1, not re-captured at 2)', JSON.stringify(aimAt(ctx, 0)) === p5, JSON.stringify(aimAt(ctx, 0)));
+    assert('N10 ...the drain counts it kept', ctx.summary.lifeHistoryCompression.aims && ctx.summary.lifeHistoryCompression.aims.kept === 1, JSON.stringify(ctx.summary.lifeHistoryCompression.aims));
+    commit(ctx);
+    assert('N4 the row was marked applied', ctx.grid[1][6] === 'yes');
+    const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
+    const o = MAN.runManeuverEngine_(next);
+    assert('N4 next fire: CHILD reached, cleared', aimAt(next, 0) === undefined && o.counts.aim.reached === 1 && !('aim' in o.byPop['POP-K']), JSON.stringify(aimAt(next, 0)));
+  }
+  // behaviour 4, PARTNER: the marriage lands the same fire
+  {
+    const rows = [nrow(adult({ POPID: 'POP-P', MaritalStatus: 'single' }))];
+    const ctx = nctx(rows, [nri('POP-P', 'PARTNER', { person: 'POP-Q' })], 120);
+    MAN.runManeuverEngine_(ctx);
+    const p5 = JSON.stringify(aimAt(ctx, 0));
+    rows[0][NH.indexOf('MaritalStatus')] = 'married'; rows[0][NH.indexOf('SpouseId')] = 'POP-Q';
+    C.compressLifeHistory_(ctx, { forceAll: true }); commit(ctx);
+    assert('N4 PARTNER: Phase 9 after a same-fire marriage keeps the Phase 5 aim as taken', JSON.stringify(aimAt(ctx, 0)) === p5 && JSON.parse(p5).t === 'POP-Q');
+    const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
+    MAN.runManeuverEngine_(next);
+    assert('N4 PARTNER: next fire, married → cleared', aimAt(next, 0) === undefined);
+  }
+  // a wake landing mid-fire: Phase 5 saw nothing, Phase 9 stores the word, the next Phase 5 takes the baseline
+  {
+    const rows = [nrow(adult({ POPID: 'POP-M', HouseholdId: 'HH-1', NumChildren: 0, EmployerBizId: 'BIZ-1', LastPromotionCycle: 100 }))];
+    const ctx = nctx(rows, [], 120);
+    MAN.runManeuverEngine_(ctx);
+    ctx.grid.push(nri('POP-M', 'HOME'), nri('POP-M', 'NONE'));   // the wake lands between Phase 5 and Phase 9
+    C.compressLifeHistory_(ctx, { forceAll: true }); commit(ctx);
+    const at9 = aimAt(ctx, 0);
+    assert('N-mid Phase 9 stores a row Phase 5 did not see — kind and cycle, no baseline yet; NONE after it is no clear', at9 && at9.g === 'home' && at9.c === 120 && at9.n === undefined, JSON.stringify(at9));
+    const next = nctx(rows, [], 121); next.grid.length = 0; ctx.grid.forEach(r => next.grid.push(r));
+    const o = MAN.runManeuverEngine_(next);
+    assert('N-mid next Phase 5 takes the baseline and the aim weights the home roll', aimAt(next, 0).n === 'HH-1' && o.byPop['POP-M'].aim === 'home');
+  }
+  // Phase 9 bars: a minor, the deceased, a GAME citizen's WORK; LETGO clears at Phase 9
+  {
+    const rows = [nrow(adult({ POPID: 'POP-Y', BirthYear: 2035 })), nrow(adult({ POPID: 'POP-D', Status: 'Deceased' })), nrow(adult({ POPID: 'POP-G', ClockMode: 'GAME' })), nrow(adult({ POPID: 'POP-H', ClockMode: 'GAME' })), nrow(adult({ POPID: 'POP-L' }))];
+    const ld = JSON.parse(rows[4][NH.indexOf('DialState')]); ld.maneuver = { aim: { g: 'money', t: '', c: 110, n: '' } }; rows[4][NH.indexOf('DialState')] = JSON.stringify(ld);
+    const ctx = nctx(rows, [], 120);
+    MAN.runManeuverEngine_(ctx);
+    ctx.grid.push(nri('POP-Y', 'HOME'), nri('POP-D', 'WORK'), nri('POP-G', 'WORK'), nri('POP-H', 'PARTNER'), nri('POP-L', 'LETGO'));
+    C.compressLifeHistory_(ctx, { forceAll: true });
+    const ag = ctx.summary.lifeHistoryCompression.aims || {};
+    assert('N9 Phase 9: a minor and the deceased never carry an aim', aimAt(ctx, 0) === undefined && aimAt(ctx, 1) === undefined && ag.barred === 2, JSON.stringify(ag));
+    assert('N9 Phase 9: a GAME citizen\'s WORK is ignored; his PARTNER is stored', aimAt(ctx, 2) === undefined && ag.ignored === 1 && aimAt(ctx, 3) && aimAt(ctx, 3).g === 'partner');
+    assert('N9 Phase 9: LETGO clears a standing aim (and drops the emptied maneuver)', aimAt(ctx, 4) === undefined && JSON.parse(rows[4][NH.indexOf('DialState')]).maneuver === undefined && ag.letGo === 1);
+  }
+  delete global.maneuverStoreAimAtDrain_; delete global.maneuverAimWord_;
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

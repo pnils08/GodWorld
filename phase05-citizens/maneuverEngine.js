@@ -221,6 +221,213 @@ function maneuverLines_(ctx) {
   return out;
 }
 
+// ── engine.286 N31: the aim — what a citizen's wake says they are going after ──
+// The wake's classifier writes one closed word to Reflection_Intake col L. This
+// phase peeks the pending rows before any roll of the fire; the aim rides on
+// DialState.maneuver.aim = { g, t, c, n } (g kind, t the named person for a
+// partner, c the cycle it was taken, n what "reached" compares against — set
+// here, at Phase 5, never at the Phase 9 drain). Each roll that already exists
+// for that thing multiplies by maneuverClimbOdds for the aimed citizen. No new
+// roll, no new draw, no new number. A debt- or standing-held retreat blocks it.
+var MANEUVER_AIM_WORDS = ['PARTNER', 'CHILD', 'WORK', 'HOME', 'BUSINESS', 'MONEY', 'LETGO', 'NONE'];
+var MANEUVER_RI_TAB = 'Reflection_Intake';
+// Reflection_Intake, 1-based: B popId | E event | G applied | H affect | I bondTarget | L aim
+var MANEUVER_RI_COL = { POPID: 2, EVENT: 5, APPLIED: 7, AFFECT: 8, PERSON: 9, AIM: 12 };
+
+// A cell → the closed word, or '' (blank, off the list). Case, spaces, '_' and '-' tolerated.
+function maneuverAimWord_(v) {
+  var w = String(v === null || v === undefined ? '' : v).replace(/[\s_\-]+/g, '').toUpperCase();
+  return MANEUVER_AIM_WORDS.indexOf(w) >= 0 ? w : '';
+}
+
+// One intake row → { w, t } or null. Reads exactly the rows readPendingReflections_
+// (compressLifeHistory.js) drains and marks applied: a popId, applied ≠ yes, an event
+// or an affect. NONE is no aim (never a clear). A row shorter than col L reads no aim.
+function maneuverAimOfIntakeRow_(vrow) {
+  var c = MANEUVER_RI_COL;
+  if (!vrow || !vrow.length) return null;
+  if (!vrow[c.POPID - 1]) return null;
+  if (String(vrow[c.APPLIED - 1] || '').toLowerCase() === 'yes') return null;
+  if (!vrow[c.EVENT - 1] && !vrow[c.AFFECT - 1]) return null;
+  var w = vrow.length >= c.AIM ? maneuverAimWord_(vrow[c.AIM - 1]) : '';
+  if (!w || w === 'NONE') return null;
+  return { w: w, t: String(vrow[c.PERSON - 1] || '').trim().toUpperCase() };
+}
+
+// The grid (row 0 = header) → { popIdCell: { w, t, row } }, the newest row with a word
+// winning. Keyed on the popId cell as the drain keys it, so a row read here is one the
+// drain marks. Pure.
+function maneuverReadIntakeAims_(values) {
+  var out = {};
+  if (!values || values.length < 2) return out;
+  for (var r = 1; r < values.length; r++) {
+    var a = maneuverAimOfIntakeRow_(values[r]);
+    if (!a) continue;
+    a.row = r + 1;
+    out[values[r][MANEUVER_RI_COL.POPID - 1]] = a;
+  }
+  return out;
+}
+
+// Read-only peek at the pending intake rows. {} when the sheet or tab is absent.
+function maneuverPeekAims_(ctx) {
+  var ss = ctx && ctx.ss;
+  if (!ss || typeof ss.getSheetByName !== 'function') return {};
+  var sh = ss.getSheetByName(MANEUVER_RI_TAB);
+  if (!sh) return {};
+  var range = sh.getDataRange();
+  return maneuverReadIntakeAims_(range ? range.getValues() : null);
+}
+
+// The word → the kind it weights. HOME is a place of one's own first when there is no household.
+function maneuverAimKind_(word, hhId) {
+  switch (word) {
+    case 'PARTNER': return 'partner';
+    case 'CHILD': return 'child';
+    case 'WORK': return 'work';
+    case 'HOME': return hhId ? 'home' : 'establish';
+    case 'BUSINESS': return 'business';
+    case 'MONEY': return 'money';
+    case 'LETGO': return 'letgo';
+    default: return '';
+  }
+}
+
+// A GAME citizen carries a PARTNER or HOME aim only (R3, G23); his work is the sports layer's (G20).
+function maneuverAimEligible_(kind, isGame) {
+  if (!kind) return false;
+  if (!isGame) return true;
+  return kind === 'partner' || kind === 'home' || kind === 'establish' || kind === 'letgo';
+}
+
+// Ledger columns the aim reads.
+function maneuverAimCols_(header) {
+  var ix = function (n) { return header.indexOf(n); };
+  return { iMar: ix('MaritalStatus'), iSp: ix('SpouseId'), iKids: ix('NumChildren'), iLife: ix('LifeHistory'),
+    iPromo: ix('LastPromotionCycle'), iEmp: ix('EmployerBizId'), iHH: ix('HouseholdId') };
+}
+
+// What the row says now for one kind: { done, n }. done = the thing is already so
+// (married; the household owns; a household is formed) — such an aim is not taken.
+// n = the value a later "reached" compares against.
+function maneuverAimNow_(kind, row, cols, households) {
+  var hh = cols.iHH >= 0 ? String(row[cols.iHH] || '').trim() : '';
+  switch (kind) {
+    case 'partner': {
+      var mar = cols.iMar >= 0 ? String(row[cols.iMar] || '').toLowerCase().trim() : '';
+      return { done: mar === 'married', n: mar };
+    }
+    case 'child': {
+      // NumChildren (incremented on both parents at a birth); the [Birth] count when the column is absent
+      var k;
+      if (cols.iKids >= 0) k = Number(row[cols.iKids]) || 0;
+      else { var m = (cols.iLife >= 0 ? String(row[cols.iLife] || '') : '').match(/\[Birth\]/g); k = m ? m.length : 0; }
+      return { done: false, n: k };
+    }
+    case 'work': {
+      var promo = cols.iPromo >= 0 ? String(row[cols.iPromo] === undefined || row[cols.iPromo] === null ? '' : row[cols.iPromo]).trim() : '';
+      var emp = cols.iEmp >= 0 ? String(row[cols.iEmp] || '').trim() : '';
+      return { done: false, n: promo + '|' + emp };
+    }
+    case 'home': {
+      var h = (households && hh) ? households[hh] : null;
+      return { done: !!(h && h.owned), n: hh };
+    }
+    case 'establish': return { done: !!hh, n: hh };
+    default: return { done: false, n: '' };   // business, money: stored only (engine.311, engine.295)
+  }
+}
+
+// A baselined aim reached since it was taken: married; a new child; a promotion or a
+// new employer (a layoff's blank employer is not one); the household owns; a household formed.
+function maneuverAimReached_(aim, row, cols, households) {
+  var now = maneuverAimNow_(aim.g, row, cols, households);
+  switch (aim.g) {
+    case 'partner': case 'home': case 'establish': return now.done;
+    case 'child': return Number(now.n) > Number(aim.n);
+    case 'work': {
+      var was = String(aim.n || '').split('|'), is = String(now.n).split('|');
+      if (is[0] !== was[0]) return true;
+      return !!is[1] && is[1] !== (was[1] || '');
+    }
+    default: return false;
+  }
+}
+
+function maneuverAimTally_(counts) {
+  if (!counts.aim) counts.aim = { aimed: 0, blocked: 0, reached: 0, set: 0, letGo: 0, replaced: 0, moot: 0, ignored: 0, byKind: {}, ageMax: 0, ageSum: 0, sites: {} };
+  return counts.aim;
+}
+
+// One citizen's aim for this fire. standing = DialState.maneuver.aim (or null); peek =
+// { w, t } from the intake (or null). Order: reached first (an old aim met clears), then
+// the newest stated word (LETGO clears; the same kind keeps its baseline — so the Phase 9
+// read of the same row changes nothing; a different kind replaces), then the baseline for
+// an aim that has none. Returns { aim, changed }.
+function maneuverAimStep_(standing, peek, row, cols, hhId, households, isGame, cycle, counts) {
+  var aim = null, changed = false;
+  if (standing && typeof standing === 'object' && standing.g) {
+    aim = { g: String(standing.g), t: String(standing.t || ''), c: Number(standing.c) || 0 };
+    if (standing.n !== undefined) aim.n = standing.n;
+  }
+  if (aim && aim.n !== undefined && maneuverAimReached_(aim, row, cols, households)) {
+    maneuverAimTally_(counts).reached++; aim = null; changed = true;
+  }
+  if (peek) {
+    var kind = maneuverAimKind_(peek.w, hhId);
+    if (kind === 'letgo') {
+      if (aim) { maneuverAimTally_(counts).letGo++; aim = null; changed = true; }
+    } else if (maneuverAimEligible_(kind, isGame)) {
+      var t = kind === 'partner' ? String(peek.t || '') : '';
+      if (aim && aim.g === kind) {
+        if (aim.t !== t) { aim.t = t; changed = true; }
+      } else {
+        if (aim) maneuverAimTally_(counts).replaced++;
+        aim = { g: kind, t: t, c: cycle }; changed = true;
+        maneuverAimTally_(counts).set++;
+      }
+    } else if (kind) maneuverAimTally_(counts).ignored++;
+  }
+  if (aim && aim.n === undefined) {
+    var now = maneuverAimNow_(aim.g, row, cols, households);
+    if (now.done) { maneuverAimTally_(counts).moot++; aim = null; }
+    else aim.n = now.n;
+    changed = true;
+  }
+  return { aim: aim, changed: changed };
+}
+
+// Put the aim on (or take it off) a parsed DialState. An aim-only maneuver carries no p:
+// lib/citizenDials.js stance() and lib/wakePerception.js renderStanding read it as no posture.
+function maneuverPutAim_(dialObj, aim) {
+  if (aim) {
+    if (!dialObj.maneuver || typeof dialObj.maneuver !== 'object') dialObj.maneuver = {};
+    dialObj.maneuver.aim = aim;
+    return;
+  }
+  if (!dialObj.maneuver || typeof dialObj.maneuver !== 'object') return;
+  delete dialObj.maneuver.aim;
+  var any = false;
+  for (var k in dialObj.maneuver) { if (dialObj.maneuver.hasOwnProperty(k)) { any = true; break; } }
+  if (!any) delete dialObj.maneuver;
+}
+
+// The aim's fields on the S.maneuver.byPop entry (only when there is one — an entry
+// without an aim is unchanged). aim = the kind word engine.311 / engine.295 read.
+function maneuverAimOnEntry_(entry, aim, block, counts, cycle) {
+  if (!aim) return;
+  entry.aim = aim.g;
+  if (aim.t) entry.aimT = aim.t;
+  entry.aimBlock = block || '';
+  var tally = maneuverAimTally_(counts);
+  tally.aimed++;
+  if (block) tally.blocked++;
+  tally.byKind[aim.g] = (tally.byKind[aim.g] || 0) + 1;
+  var age = Math.max(0, Number(cycle) - (Number(aim.c) || 0));
+  tally.ageSum += age;
+  if (age > tally.ageMax) tally.ageMax = age;
+}
+
 /**
  * Phase5-Maneuver entry. Publishes S.maneuver = { byPop, counts, lines }.
  */
@@ -243,16 +450,41 @@ function runManeuverEngine_(ctx) {
   var lines = maneuverLines_(ctx);
   var ageYear = (typeof simYearOf_ === 'function') ? simYearOf_(ctx, cycle) : null;
   var stamp = maneuverStamp_(ctx, cycle);
+  var peekAims = maneuverPeekAims_(ctx); // engine.286 N31: before any roll of this fire
+  var aimCols = maneuverAimCols_(header);
 
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     var pop = String(row[iPop] || '').trim();
     if (!pop) continue;
     if (iStatus >= 0 && String(row[iStatus] || 'active').toLowerCase() === 'deceased') continue;
-    if (iClock >= 0 && String(row[iClock] || '').toUpperCase() === 'GAME') continue; // the sports layer is Paulson's
+    var isGame = iClock >= 0 && String(row[iClock] || '').toUpperCase() === 'GAME';
     if (ageYear !== null && iBirth >= 0) {
       var by = Number(row[iBirth]) || 0;
       if (by > 0 && ageYear - by < 18) continue;
+    }
+    if (isGame) {
+      // the sports layer is Paulson's: no posture, no posture line. engine.286 N31 (R3, G23):
+      // his PARTNER and HOME aims still weight the romance and home rolls — an aim-only entry.
+      var gPeek = peekAims[row[iPop]] || null;
+      var gDial = iDial >= 0 ? maneuverParseDial_(row[iDial]) : null;
+      var gStanding = (gDial && gDial.maneuver && gDial.maneuver.aim) ? gDial.maneuver.aim : null;
+      if (!gPeek && !gStanding) continue;
+      var gHH = iHH >= 0 ? String(row[iHH] || '').trim() : '';
+      var gStep = maneuverAimStep_(gStanding, gPeek, row, aimCols, gHH, households, true, cycle, result.counts);
+      if (gStep.aim) {
+        var gLinId = iLin >= 0 ? String(row[iLin] || '').trim() : '';
+        var gCause = maneuverPosture_(cfg, 0, iDebt >= 0 ? row[iDebt] : 0, (lines && gLinId) ? (lines[gLinId] || null) : null);
+        var gEntry = { aimOnly: true };
+        maneuverAimOnEntry_(gEntry, gStep.aim, gCause.posture === 'retreat' ? gCause.reason : '', result.counts, cycle);
+        result.byPop[pop] = gEntry;
+      }
+      if (gStep.changed && gDial && gDial.base) {
+        maneuverPutAim_(gDial, gStep.aim);
+        row[iDial] = JSON.stringify(gDial);
+        ctx.ledger.dirty = true;
+      }
+      continue;
     }
 
     var dials = maneuverDials_(iDial >= 0 ? row[iDial] : '', iTrait >= 0 ? row[iTrait] : '');
@@ -277,6 +509,15 @@ function runManeuverEngine_(ctx) {
     }
 
     var entry = { posture: decided.posture, goal: goal, ambition: ambition, drive: dials.drive, openness: dials.openness, reason: decided.reason };
+    // engine.286 N31: the aim — blocked by a cause-held retreat, as the push is (:141)
+    var aimStep = null;
+    var aimPeek = peekAims[row[iPop]] || null;
+    var aimStanding = (pushDial && pushDial.maneuver && pushDial.maneuver.aim) ? pushDial.maneuver.aim : null;
+    if (aimPeek || aimStanding) {
+      aimStep = maneuverAimStep_(aimStanding, aimPeek, row, aimCols, hhId, households, false, cycle, result.counts);
+      var aimHeld = decided.posture === 'retreat' && (decided.reason === 'debt' || decided.reason === 'standing');
+      maneuverAimOnEntry_(entry, aimStep.aim, aimHeld ? decided.reason : '', result.counts, cycle);
+    }
     result.byPop[pop] = entry;
     result.counts[decided.posture] += 1;
     var gk = goal + '|' + decided.posture;
@@ -294,11 +535,15 @@ function runManeuverEngine_(ctx) {
     var changed = prevPosture !== decided.posture || (prev && prevGoal !== goal);
     if (!changed) {
       // engine.180: a consumed push clears even when the posture did not move
-      if (pushMem && dialObj.maneuver) { delete dialObj.maneuver.push; row[iDial] = JSON.stringify(dialObj); ctx.ledger.dirty = true; }
+      var touched = false;
+      if (pushMem && dialObj.maneuver) { delete dialObj.maneuver.push; touched = true; }
+      if (aimStep && aimStep.changed) { maneuverPutAim_(dialObj, aimStep.aim); touched = true; } // engine.286 N31
+      if (touched) { row[iDial] = JSON.stringify(dialObj); ctx.ledger.dirty = true; }
       continue;
     }
 
     dialObj.maneuver = { p: decided.posture, g: goal, a: ambition, c: cycle }; // engine.180: push consumed (not carried)
+    if (aimStep && aimStep.aim) dialObj.maneuver.aim = aimStep.aim; // engine.286 N31: the aim rides through the rebuild (G24)
     row[iDial] = JSON.stringify(dialObj);
     ctx.ledger.dirty = true;
 
@@ -327,38 +572,133 @@ function runManeuverEngine_(ctx) {
   Logger.log('engine.157 maneuver: climb ' + result.counts.climb + ' / hold ' + result.counts.hold +
     ' / retreat ' + result.counts.retreat + ' — ' + result.counts.lines + ' line(s) written; bar ' +
     cfg.maneuverClimbBar + ', debt ' + cfg.maneuverRetreatDebt + ', margin ' + cfg.maneuverStandingMargin);
+  if (result.counts.aim) { // engine.286 N31 — only when an aim was read or stands
+    var at = result.counts.aim;
+    Logger.log('engine.286 aim: ' + at.aimed + ' aimed (' + at.blocked + ' blocked) ' + JSON.stringify(at.byKind) +
+      '; set ' + at.set + ', reached ' + at.reached + ', let go ' + at.letGo + ', replaced ' + at.replaced +
+      ', moot ' + at.moot + ', ignored ' + at.ignored + '; oldest ' + at.ageMax + ' cycles');
+  }
   return result;
 }
 
 // ── read surface for the same-cycle consumers ───────────────────────────────
 
+// A posture entry, or null. An aim-only entry (a GAME citizen's PARTNER / HOME) is no
+// posture: the casino, the movers and the field change read it as absent.
 function maneuverPostureOf_(ctx, popId) {
   var S = ctx && ctx.summary;
   if (!S || !S.maneuver || !S.maneuver.byPop) return null;
-  return S.maneuver.byPop[String(popId || '').trim()] || null;
+  var e = S.maneuver.byPop[String(popId || '').trim()] || null;
+  return (e && e.aimOnly) ? null : e;
+}
+
+function maneuverClimbOdds_(ctx) {
+  var up = Number((ctx && ctx.config || {}).maneuverClimbOdds);
+  return isNaN(up) ? 1.5 : up;
+}
+
+// engine.286 N31: does this citizen's aim weight this roll? 'applied' | 'blocked' | ''.
+// Counts per call site on S.maneuver.counts.aim.sites[site] — a count only, never an outcome.
+function maneuverAimHit_(ctx, popId, kind, site) {
+  var S = ctx && ctx.summary;
+  if (!S || !S.maneuver || !S.maneuver.byPop) return '';
+  var e = S.maneuver.byPop[String(popId || '').trim()];
+  if (!e || !e.aim || e.aim !== kind) return '';
+  var hit = e.aimBlock ? 'blocked' : 'applied';
+  if (site && S.maneuver.counts) {
+    var sites = maneuverAimTally_(S.maneuver.counts).sites;
+    var sc = sites[site] || (sites[site] = { applied: 0, blocked: 0 });
+    sc[hit]++;
+  }
+  return hit;
+}
+
+// The aimed factor for a roll that reads no posture: the climb odds when the aim is
+// this kind and not blocked, else 1 (the roll as it is today).
+function maneuverAimFactor_(ctx, popId, kind, site) {
+  return maneuverAimHit_(ctx, popId, kind, site) === 'applied' ? maneuverClimbOdds_(ctx) : 1;
+}
+
+// At climb for this kind: the posture climbs, or an unblocked aim of this kind (WORK's
+// mover pool and field change admit an aimed citizen as at climb).
+function maneuverAtClimb_(ctx, popId, kind, site) {
+  var e = maneuverPostureOf_(ctx, popId);
+  if (e && e.posture === 'climb') return true;
+  return maneuverAimHit_(ctx, popId, kind, site) === 'applied';
 }
 
 // The odds multiplier for one citizen at one roll. 1 when the phase has not
 // run (a consumer's unit harness, or a cycle before the deploy), when the
 // citizen has no posture, or when goalFilter is given and the goal differs.
+// engine.286 N31: with a goalFilter, an unblocked aim of that kind gives the climb
+// odds in place of the posture factor (never both); a blocked aim leaves today's value.
+// No goalFilter (casino, relocation) never reads the aim.
 function maneuverFactor_(ctx, popId, goalFilter) {
+  if (goalFilter && maneuverAimHit_(ctx, popId, goalFilter, 'factor.' + goalFilter) === 'applied') return maneuverClimbOdds_(ctx);
   var e = maneuverPostureOf_(ctx, popId);
   if (!e) return 1;
   if (goalFilter && e.goal !== goalFilter) return 1;
   var cfg = ctx.config || {};
-  if (e.posture === 'climb') { var up = Number(cfg.maneuverClimbOdds); return isNaN(up) ? 1.5 : up; }
+  if (e.posture === 'climb') return maneuverClimbOdds_(ctx);
   if (e.posture === 'retreat') { var dn = Number(cfg.maneuverRetreatOdds); return isNaN(dn) ? 0.5 : dn; }
   return 1;
 }
 
 // A climber open enough to change fields — the citizen's side of the
 // engine.135 E3 ruling (a field change is a story in a life, never a filler).
+// engine.286 N31: an unblocked WORK aim stands in for the climb; the openness bar stays.
 function maneuverWillingCrossField_(ctx, popId) {
   var e = maneuverPostureOf_(ctx, popId);
-  if (!e || e.posture !== 'climb') return false;
+  if (!e) return false;
+  if (e.posture !== 'climb' && maneuverAimHit_(ctx, popId, 'work', 'work.fieldChange') !== 'applied') return false;
   var bar = Number(ctx.config && ctx.config.maneuverClimbBar);
   if (isNaN(bar)) bar = 60;
   return (Number(e.openness) || 0) >= bar;
+}
+
+// ── engine.286 N31: the Phase 9 entrance (compressLifeHistory.js drain) ─────────
+// Who the row is for an aim: { bar: 'deceased' | 'minor' | '', game, hh }.
+function maneuverAimRowFacts_(ctx, header, row) {
+  var ix = function (n) { return header.indexOf(n); };
+  var iStatus = ix('Status'), iClock = ix('ClockMode'), iBirth = ix('BirthYear'), iHH = ix('HouseholdId');
+  if (iStatus >= 0 && String(row[iStatus] || 'active').toLowerCase() === 'deceased') return { bar: 'deceased' };
+  var cycle = Number(ctx && ctx.config && ctx.config.cycleCount) || Number(ctx && ctx.summary && ctx.summary.cycleId) || 0;
+  var ageYear = (typeof simYearOf_ === 'function') ? simYearOf_(ctx, cycle) : null;
+  if (ageYear !== null && iBirth >= 0) {
+    var by = Number(row[iBirth]) || 0;
+    if (by > 0 && ageYear - by < 18) return { bar: 'minor' };
+  }
+  return { bar: '', game: iClock >= 0 && String(row[iClock] || '').toUpperCase() === 'GAME',
+    hh: iHH >= 0 ? String(row[iHH] || '').trim() : '', cycle: cycle };
+}
+
+// The drain's store: the newest pending row with an aim word (pending = the rows
+// readPendingReflections_ returned for this citizen, sheet order) onto the deserialized
+// dial object c. A standing aim of the same kind is kept as it is (the Phase 5 read of the
+// same row already took it, with its baseline); LETGO clears; a different kind is stored
+// without a baseline — the next Phase 5 takes it. Returns what happened, '' for nothing.
+function maneuverStoreAimAtDrain_(ctx, header, row, c, pending) {
+  var last = null;
+  for (var p = 0; p < (pending || []).length; p++) if (pending[p] && pending[p].aim) last = pending[p];
+  if (!last || !c) return '';
+  var facts = maneuverAimRowFacts_(ctx, header, row);
+  if (facts.bar) return 'barred';
+  var kind = maneuverAimKind_(maneuverAimWord_(last.aim), facts.hh);
+  var standing = (c.maneuver && c.maneuver.aim && c.maneuver.aim.g) ? c.maneuver.aim : null;
+  if (kind === 'letgo') {
+    if (!standing) return '';
+    maneuverPutAim_(c, null);
+    return 'letGo';
+  }
+  if (!maneuverAimEligible_(kind, facts.game)) return kind ? 'ignored' : '';
+  var t = kind === 'partner' ? String(last.aimPerson || '') : '';
+  if (standing && standing.g === kind) {
+    if (String(standing.t || '') === t) return 'kept';
+    standing.t = t;
+    return 'person';
+  }
+  maneuverPutAim_(c, { g: kind, t: t, c: facts.cycle });
+  return standing ? 'replaced' : 'set';
 }
 
 if (typeof module !== 'undefined' && module.exports) {
@@ -375,6 +715,16 @@ if (typeof module !== 'undefined' && module.exports) {
     maneuverPostureOf_: maneuverPostureOf_,
     maneuverFactor_: maneuverFactor_,
     maneuverWillingCrossField_: maneuverWillingCrossField_,
-    MANEUVER_CONFIG_KEYS: MANEUVER_CONFIG_KEYS
+    MANEUVER_CONFIG_KEYS: MANEUVER_CONFIG_KEYS,
+    // engine.286 N31 — the aim
+    MANEUVER_AIM_WORDS: MANEUVER_AIM_WORDS, MANEUVER_RI_COL: MANEUVER_RI_COL,
+    maneuverAimWord_: maneuverAimWord_, maneuverAimOfIntakeRow_: maneuverAimOfIntakeRow_,
+    maneuverReadIntakeAims_: maneuverReadIntakeAims_, maneuverPeekAims_: maneuverPeekAims_,
+    maneuverAimKind_: maneuverAimKind_, maneuverAimEligible_: maneuverAimEligible_,
+    maneuverAimCols_: maneuverAimCols_, maneuverAimNow_: maneuverAimNow_, maneuverAimReached_: maneuverAimReached_,
+    maneuverAimStep_: maneuverAimStep_, maneuverPutAim_: maneuverPutAim_,
+    maneuverClimbOdds_: maneuverClimbOdds_, maneuverAimHit_: maneuverAimHit_, maneuverAimFactor_: maneuverAimFactor_,
+    maneuverAtClimb_: maneuverAtClimb_, maneuverAimRowFacts_: maneuverAimRowFacts_,
+    maneuverStoreAimAtDrain_: maneuverStoreAimAtDrain_
   };
 }

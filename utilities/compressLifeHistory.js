@@ -986,7 +986,9 @@ function compressLifeHistory_(ctx, options) {
     (dialMoves ? ', dial moves ' + (dialMovesQueued ? '' : 'NOT QUEUED ') + dialMoves.moved + ' citizens / ' + dialMoves.moveRows.length + ' rows, ' + dialMoves.crossed + ' crossed a band, ' + dialMoves.allMiddle + ' all-middle' : ', dial moves off') + // engine.349
     ', speed x' + dialTune.lineScale + ' direct ' + dialTune.directShare + // engine.349
     ', bonds nudged ' + bondsNudged + (bondTargetsMissed ? ' (missed ' + bondTargetsMissed + ')' : '') +
-    (aimDrain ? ', aims ' + JSON.stringify(aimDrain) : '')); // engine.286 N31
+    (aimDrain ? ', aims ' + JSON.stringify(aimDrain) : '') + // engine.286 N31
+    // the fire's aimed rolls by call site (counted at each roll since Phase 5) — absent when no citizen aims
+    ((S.maneuver && S.maneuver.counts && S.maneuver.counts.aim) ? ', aim sites ' + JSON.stringify(S.maneuver.counts.aim.sites) : ''));
 }
 
 // ============================================================================

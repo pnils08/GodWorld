@@ -376,6 +376,14 @@ LIFE.rooms = function (K) {
         for (z = -3.2; z > N + 2.7; z -= 1.3) { desk(CX - 0.42, z); desk(CX + 0.42, z); }
         for (z = -2.9, i = 0; z > N + 1.6; z -= 2.6, i++) { P.bookcase(W + 0.32, z, 1.5 * PI, 1.5, 0.95); if (!i) { cy(0.07, 0.04, W + 0.34, 0.99, z, 0x3a2c22); cy(0.012, 0.16, W + 0.34, 1.08, z, BRASS); ball(0.16, W + 0.34, 1.26, z, 0x3d6f9a); } }
       }
+    } else if (kind === 'nursery') {
+      // a big rug with low tables and small stools on it, blocks in a heap, cubbies under the windows and along the far wall
+      P.rug(CX, -4.4, 2.3, 3.6, hue + 200); var TOY = [0, 45, 130, 210, 300];
+      [-3.5, -5.3].forEach(function (z0, k) { cy(0.42, 0.04, CX, 0.46, z0, hsl(TOY[k + 1], 0.45, 0.4)); cy(0.05, 0.44, CX, 0.22, z0, MET); [[-0.6, 0], [0.6, 0], [0, -0.6], [0, 0.6]].forEach(function (q, j) { bx(0.26, 0.26, 0.26, CX + q[0], 0.13, z0 + q[1], hsl(TOY[(j + k) % 5], 0.5, 0.4)); }); bx(0.2, 0.02, 0.26, CX - 0.1, 0.49, z0, PAPER); cy(0.04, 0.08, CX + 0.2, 0.52, z0 + 0.1, hsl(TOY[k + 2], 0.5, 0.45)); });
+      for (i = 0; i < 9; i++) bx(0.16, 0.16, 0.16, 1.5 + (i % 3) * 0.19 + (i > 5 ? 0.1 : 0), 0.08 + Math.floor(i / 3) * 0.16, N + 0.9 + (i % 2) * 0.1, hsl(TOY[i % 5], 0.55, 0.42), i * 0.4);
+      ball(0.16, 2.3, 0.16, N + 1.2, hsl(TOY[0], 0.55, 0.45)); ball(0.12, 1.2, 0.12, N + 1.4, hsl(TOY[3], 0.55, 0.45));
+      for (x = -2.2; x < 1.0; x += 0.8) { bx(0.74, 0.9, 0.34, x, 0.45, N + 0.3, 0x6b4a30); bx(0.66, 0.36, 0.02, x, 0.66, N + 0.48, hsl(TOY[Math.round(x * 2 + 9) % 5], 0.45, 0.36)); bx(0.66, 0.36, 0.02, x, 0.24, N + 0.48, hsl(TOY[Math.round(x * 2 + 11) % 5], 0.45, 0.36)); }
+      for (z = -2.9; z > N + 1.6; z -= 2.6) P.bookcase(W + 0.32, z, 1.5 * PI, 1.5, 0.95);
     } else if (kind === 'gallery') {
       // pictures round the walls, lit; plinths down the middle with a piece on each; a bench to look from
       P.picture('N', -3.85, 1.75, N + 0.12, 1.8, 1.25, hue + 40); P.picture('N', 2.05, 1.65, N + 0.12, 1.1, 1.4, hue + 200); P.picture('N', -1.6, 0.95, N + 0.12, 0.7, 0.9, hue + 110); P.picture('N', 0.4, 0.95, N + 0.12, 0.9, 0.9, hue + 280);
@@ -478,4 +486,4 @@ LIFE.rooms = function (K) {
   };
   return P;
 };
-LIFE.rooms.TRADES = { barber: 1, laundry: 1, school: 1, music: 1, gallery: 1, climb: 1, gym: 1, garage: 1, rowing: 1, kayak: 1, print: 1 }; // the trades P.trade can furnish
+LIFE.rooms.TRADES = { barber: 1, laundry: 1, school: 1, nursery: 1, music: 1, gallery: 1, climb: 1, gym: 1, garage: 1, rowing: 1, kayak: 1, print: 1 }; // the trades P.trade can furnish

@@ -2233,7 +2233,7 @@ function enterPlace(b, part) {
     if (!SHOP && !OFFICE) {
       if (/\bbar\b|gentlemen's club/i.test(KS)) BAR = true;
       else if (/capital|corporate|management|analytics|cloud|platform|development|science|transit|utilit|legal|judicial|government|logistics|communication/i.test(KS)) OFFICE = true;
-      else TRADE = /laundr/i.test(nm) ? 'laundry' : /barber|salon|braid/i.test(nm) ? 'barber' : /school|education|tutoring|college/i.test(KS) ? (/music/i.test(KS) ? 'music' : 'school') : /gallery/i.test(KS) ? 'gallery' : /climbing/i.test(nm) ? 'climb' : /\bgym\b|athletic club/i.test(nm) ? 'gym' : /\bauto\b|\btires?\b|transmission/i.test(nm) ? 'garage' : /rowing/i.test(nm) ? 'rowing' : /kayak|paddle/i.test(nm) ? 'kayak' : /print|\bpress\b/i.test(nm) ? 'print' : '';
+      else TRADE = /laundr/i.test(nm) ? 'laundry' : /barber|salon|braid/i.test(nm) ? 'barber' : /school|education|tutoring|college/i.test(KS) ? (/music/i.test(KS) ? 'music' : /preschool|childcare|nursery/i.test(nm) ? 'nursery' : 'school') : /gallery/i.test(KS) ? 'gallery' : /climbing/i.test(nm) ? 'climb' : /\bgym\b|athletic club/i.test(nm) ? 'gym' : /\bauto\b|\btires?\b|transmission/i.test(nm) ? 'garage' : /rowing/i.test(nm) ? 'rowing' : /kayak|paddle/i.test(nm) ? 'kayak' : /\bprint/i.test(nm) ? 'print' : ''; // "Press" alone is not read: in this ledger it is also juice and ironing
       if (TRADE && !(LIFE.rooms.TRADES || {})[TRADE]) TRADE = ''; // only a trade the furniture file can furnish
     }
   }

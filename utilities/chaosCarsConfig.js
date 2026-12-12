@@ -205,7 +205,9 @@ var VEHICLE_CONFIGS = [
     name: 'ambulance', displayName: 'Ambulance',
     scopes: ['citizen', 'neighborhood'], baseFrequencyWeight: 0.9, namedCallsField: 'hospitalIntakes',
     textureOutcomes: [
-      { outcome: 'minor_injury',       weight: 0.55, severity: 'low',  lifeHistoryTag: 'Health',       role: 'victim' },
+      // engine.404 (ruled 2026-12-12): a small ambulance call is a small visit to care, not an illness —
+      // its line carries [Care-Visit] (composure -2, as [Health] did) and it counts in the hood's visits.
+      { outcome: 'minor_injury',       weight: 0.55, severity: 'low',  lifeHistoryTag: 'Care-Visit',   role: 'victim' },
       { outcome: 'medical_emergency',  weight: 0.25, severity: 'high', lifeHistoryTag: 'Critical',     role: 'victim',
         narrativeSeed: 'Lights and sirens at the curb — a medical emergency the neighbors will retell.' },
       { outcome: 'workplace_accident', weight: 0.20, severity: 'high', lifeHistoryTag: 'Hospitalized', role: 'victim',

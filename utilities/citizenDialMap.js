@@ -126,6 +126,10 @@ var DIAL_MAP = {
 
   // --- Health / Composure ---
   'Health':             { composure: -2 },
+  // engine.404 (ruled 2026-12-12): a small visit to care — treated and home the same week — takes the
+  // same small dip as a cold on the page. Its line is [Care-Visit], never [Health]: it does not raise
+  // natural-death odds or count toward the three that stop the health roll (generationalEventsEngine).
+  'Care-Visit':         { composure: -2 },
   'Critical':           { composure: -8, outabout: -1 },  // engine.201 ruling 2: health limits getting out
   'Hospitalized':       { composure: -6, outabout: -1 },
   'Setback':            { composure: -5 },

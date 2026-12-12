@@ -652,6 +652,16 @@ function writeCitizenEvent_(ctx, target, vehicle, outcome, cycle, text) {
   // engine.395 (agy diff F2): the outcome rides the tag — the life line's words now vary (Task 6), so a reader that
   // asks what happened (the safety desk's lived residents) reads chaosOutcome:<outcome>, never the text
   var eventTag = dialTag + '|chaos_cars|' + vehicle.name + '|chaosOutcome:' + outcome.outcome + chaosReactionTag;
+  // engine.404: a small ambulance call is one of the week's small visits to care. Its chaos row above is
+  // the record; this only tells the visit pass it happened (no draw, no second row). Someone already in
+  // care that Cycle is not "sent home", so the call is not counted as a visit.
+  if (vehicle.name === 'ambulance' && outcome.outcome === 'minor_injury' && CHAOS_HEALTH_STATES.indexOf(curStatusW) < 0) {
+    if (!S8.careVisitSources) S8.careVisitSources = [];
+    S8.careVisitSources.push({
+      popId: String(iPop >= 0 ? row[iPop] : target.popId), name: name,
+      hood: String(iNb >= 0 ? (row[iNb] || '') : (target.neighborhood || '')), source: 'ambulance'
+    });
+  }
   queueAppendIntent_(ctx, 'LifeHistory_Log',
     [inWorldStamp_(ctx), (iPop >= 0 ? row[iPop] : target.popId), name, eventTag, text,
       (iNb >= 0 ? (row[iNb] || '') : target.neighborhood), cycle],

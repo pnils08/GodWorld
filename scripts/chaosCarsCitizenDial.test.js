@@ -205,5 +205,50 @@ function fixedMedicalRun(failPayload) {
     run.error && run.error.message);
 }
 
+// engine.404 — a small ambulance call is a small visit to care, not an illness (ruled 2026-12-12).
+{
+  const configs = require('../utilities/chaosCarsConfig.js').VEHICLE_CONFIGS;
+  const amb = configs.find(v => v.name === 'ambulance');
+  const minor = amb.textureOutcomes.find(o => o.outcome === 'minor_injury');
+  assert('404-1 the small call carries the visit mark; the two heavy outcomes keep theirs',
+    minor.lifeHistoryTag === 'Care-Visit' &&
+    amb.textureOutcomes.find(o => o.outcome === 'medical_emergency').lifeHistoryTag === 'Critical' &&
+    amb.textureOutcomes.find(o => o.outcome === 'workplace_accident').lifeHistoryTag === 'Hospitalized');
+  assert('404-2 the visit mark moves what the illness mark moved (composure -2) and reads as the same everyday trait',
+    JSON.stringify(dialMap.nudgesForEvent_('Care-Visit', 1, '')) === JSON.stringify(dialMap.nudgesForEvent_('Health', 1, '')) &&
+    JSON.stringify(dialMap.nudgesForEvent_('Care-Visit', 1, '')) === '{"composure":-2}' &&
+    /'Care-Visit': \{ grounded: 0\.4, volatile: 0\.4 \}/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'utilities', 'compressLifeHistory.js'), 'utf8')));
+  const c = makeCtx();
+  const before = appendIntents.length;
+  let draws = 0; c.rng = () => { draws++; return 0; };
+  eng.writeCitizenEvent_(c, target, amb, minor, 100, 'iced a twisted ankle on the stoop and limped through the rest of their day');
+  const cell = c.ledger.rows[0][4];
+  assert('404-3 the page line is [Care-Visit], and never matches the two illness reads',
+    /^C100 — \[Care-Visit\] iced a twisted ankle/.test(cell) && cell.indexOf('[Health]') < 0 && !cell.match(/\[Health\]/g));
+  assert('404-4 its log row is its record: one row, the outcome on the tag',
+    appendIntents.length === before + 1 && lastEventTag() === 'Care-Visit|chaos_cars|ambulance|chaosOutcome:minor_injury', lastEventTag());
+  assert('404-5 no Status, no receipt; the chaos exposure still accrues',
+    c.ledger.rows[0][7] === 'active' && !c.summary.hospitalEvents && dialOf(c).chaosExposure.count === 1);
+  assert('404-6 the visit pass is told once: who, where, from the ambulance',
+    JSON.stringify(c.summary.careVisitSources) === JSON.stringify([{ popId: 'POP-09001', name: 'Test Citizen', hood: 'Fruitvale', source: 'ambulance' }]));
+  assert('404-7 telling it takes no draw', draws === 0);
+  for (const state of ['hospitalized', 'critical', 'recovering', 'injured', 'serious-condition']) {
+    const inCare = makeCtx(); inCare.ledger.rows[0][7] = state;
+    eng.writeCitizenEvent_(inCare, target, amb, minor, 100, 'got a cut closed at the curb');
+    assert('404-8 someone ' + state + ' that week is not counted as sent home', !inCare.summary.careVisitSources &&
+      /\[Care-Visit\]/.test(inCare.ledger.rows[0][4]) && inCare.ledger.rows[0][7] === state);
+  }
+  const heavy = makeCtx();
+  eng.writeCitizenEvent_(heavy, target, amb, amb.textureOutcomes.find(o => o.outcome === 'medical_emergency'), 100, 'collapsed');
+  const other = makeCtx();
+  eng.writeCitizenEvent_(other, target, vehicle, outcomeLow, 100, 'got a ticket');
+  assert('404-9 an emergency and another vehicle\'s outcome are never visits', !heavy.summary.careVisitSources && !other.summary.careVisitSources);
+  const wake = require('fs').readFileSync(require('path').join(__dirname, '..', 'lib', 'wakePerception.js'), 'utf8');
+  const salientLine = wake.split('\n').find(l => l.indexOf('const SALIENT_TAG = ') === 0);
+  const SALIENT = new Function('return ' + salientLine.slice('const SALIENT_TAG = '.length).replace(/;\s*$/, ''))();
+  assert('404-10 the visit mark is not held as salient in the person\'s own wake; the illness mark still is',
+    SALIENT instanceof RegExp && !SALIENT.test('Care-Visit') && SALIENT.test('Health'));
+}
+
 console.log(`\nchaosCarsCitizenDial: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

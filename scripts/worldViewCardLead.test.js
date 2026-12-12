@@ -17,7 +17,8 @@ test('a big life event leads over any ordinary line, wherever it fell in the wee
   for (const big of [['Wedding', 'married'], ['Birth', 'born'], ['Death', 'died'], ['Divorce', 'the marriage ended'],
     ['Hospitalized|chaos_cars|ambulance|chaosOutcome:workplace_accident', 'hospital'], ['Critical', 'emergency'],
     ['Transgression-Serious|chaos_cars|cop_car|chaosOutcome:arrested', 'arrested'], ['Sports-Injured', 'ice'],
-    ['Health|chaos_cars|ambulance', 'Ambulance: minor injury.'], ['Relocation-Drive-Up-M', 'moved'], ['Business-Owner', 'Became the owner'],
+    ['Health|chaos_cars|ambulance', 'Ambulance: minor injury.'], ['Care-Visit|chaos_cars|ambulance|chaosOutcome:minor_injury', 'iced a twisted ankle on the stoop'],
+    ['Relocation-Drive-Up-M', 'moved'], ['Business-Owner', 'Became the owner'],
     ['Retirement', 'retired']]) {
     assert.equal(lead(week.concat([big])), big[1], big[0]);
   }
@@ -33,6 +34,7 @@ test('two big events in one week: family first, then hospital, arrest, injury, a
 test('what does not lead: a layoff, an everyday health line, another chaos outcome, a bookkeeping line', () => {
   assert.equal(rank('Career-Layoff'), 6);
   assert.equal(rank('Health', 'slept badly for a few nights running'), 6);
+  assert.deepEqual(kindOf('Care-Visit|care_visit|kind:migraine|place:BIZ-00015', 'lay down in a dark room'), ['p', 6]);   // engine.404: a walk-in small visit
   assert.equal(rank('Setback|chaos_cars|street_sweeper|chaosOutcome:parking_ticket'), 6);
   assert.equal(rank('Promotion', 'Added to Simulation_Ledger as Tier 4. Owner door'), 9);
   assert.equal(rank('Advancement', 'Intake at Tier 1. Media usage C118'), 9);
@@ -41,7 +43,7 @@ test('what does not lead: a layoff, an everyday health line, another chaos outco
 
 test('the color says what the leading line is', () => {
   assert.equal(kind('Wedding'), 't'); assert.equal(kind('Birth'), 't');
-  for (const t of ['Divorce', 'Death', 'Hospitalized', 'Critical', 'Sports-Injured', 'Health|chaos_cars|ambulance']) assert.equal(kind(t), 'h', t);
+  for (const t of ['Divorce', 'Death', 'Hospitalized', 'Critical', 'Sports-Injured', 'Health|chaos_cars|ambulance', 'Care-Visit|chaos_cars|ambulance|chaosOutcome:minor_injury']) assert.equal(kind(t), 'h', t);
   assert.equal(kind('Relocation-Drive-Up-M'), 'v'); assert.equal(kind('Sports-Win'), 's'); assert.equal(kind('Business-Owner'), 'm');
 });
 

@@ -235,6 +235,7 @@ var TAG_TRAIT_MAP = {
   'Promotion': { driven: 0.8, grounded: 0.3 },
   'Retirement': { reflective: 0.6, grounded: 0.5 },
   'Health': { grounded: 0.4, volatile: 0.4 },
+  'Care-Visit': { grounded: 0.4, volatile: 0.4 },   // engine.404: a small visit to care reads as the everyday health line does
   'Divorce': { volatile: 0.6, reflective: 0.4 },
 
   // Named-Citizen Tags (v1.4; source generateNamedCitizensEvents.js DELETED

@@ -222,9 +222,9 @@ test('sheet_read: a sheet kept by Cycle reads newest first; from_cycle / to_cycl
 // between the residents the measuring firm follows and the rest, and nothing he is handed says "tracked".
 test('p133: the census a worker reads carries the city numbers only — no tracked / other-resident split, no method word', async () => workspace(async (root) => {
   const METHOD_WORDS = /\btracked\b|\bfollowed\b|other ?residents?\b|\bsample\b/i;
-  const row = (cy, scope, hood) => ({ Cycle: String(cy), System: 'hospital', GeographicScope: scope, Neighborhood: hood, IntakeType: 'all', TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34',
+  const row = (cy, scope, hood) => ({ Cycle: String(cy), System: 'hospital', GeographicScope: scope, Neighborhood: hood, IntakeType: 'all', PopulationBasis: scope === 'unallocated' ? 'tracked-outside-table' : 'hood-table', TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34',
     OpeningOccupancy: '68', ClosingOccupancy: '69', TrackedOccupancy: '1', OtherResidentOccupancy: '68', BedsOccupied: '68', TransfersIn: '0', TransfersOut: '0', Exits: '35' });
-  const tabs = { Care_Justice_Census: [row(116, 'city', ''), row(116, 'neighborhood', 'KONO')], Hospital_Ledger: [{ AdmissionId: 'H-C116-POP-1', POPID: 'POP-1', Name: 'A Patient', StatusNow: 'active' }] };
+  const tabs = { Care_Justice_Census: [row(116, 'city', ''), row(116, 'neighborhood', 'KONO'), row(116, 'unallocated', '')], Hospital_Ledger: [{ AdmissionId: 'H-C116-POP-1', POPID: 'POP-1', Name: 'A Patient', StatusNow: 'active' }] };
   const d = deps(root, { sheets: { getSheetAsObjects: async (tab) => tabs[tab] || [], getRawSheetData: async (tab) => { const r = tabs[tab] || []; return r.length ? [Object.keys(r[0])].concat(r.map((x) => Object.values(x))) : [[]]; } } });
   const read = await ww.sheetRead({ tab: 'Care_Justice_Census' }, d);
   assert.match(read, /^Cycle \| System \| GeographicScope \| Neighborhood \| IntakeType \| TotalIntakes \| OpeningOccupancy \| ClosingOccupancy \| BedsOccupied/);

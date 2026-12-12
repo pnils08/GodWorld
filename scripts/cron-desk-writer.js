@@ -986,7 +986,8 @@ function toolCitizenLookup(input) {
 // p133 (2026-12-11): the census's split between the residents the city's measuring firm follows by name and the rest
 // never reaches a reader — a reader is a life in the world and is handed the city's numbers only. The dump and the sheet
 // keep the columns; the reporters' and the workers' sheet_read (workerWake.sheetRead) both come through here.
-const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy'];
+// PopulationBasis goes with them: its unallocated rows read "tracked-outside-table".
+const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis'];
 function censusSplitOff(data) {
   if (!Array.isArray(data) || !data.length) return data;
   const drop = new Set(CENSUS_SPLIT_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));

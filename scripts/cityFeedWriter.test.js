@@ -52,10 +52,12 @@ t('p133: a census record read carries no tracked / other-resident split', () => 
   const fs = require('fs'), os = require('os'), path = require('path');
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-cityfeed-'));
   fs.mkdirSync(path.join(root, 'output', 'beats'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'output', 'beats', 'Care_Justice_Census.jsonl'), JSON.stringify({ Cycle: '119', System: 'hospital', GeographicScope: 'city', IntakeType: 'all',
-    TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34', OpeningOccupancy: '68', ClosingOccupancy: '69', TrackedOccupancy: '1', OtherResidentOccupancy: '68', BedsOccupied: '68', Exits: '35' }) + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'beats', 'Care_Justice_Census.jsonl'), JSON.stringify({ Cycle: '119', System: 'hospital', GeographicScope: 'city', IntakeType: 'all', PopulationBasis: 'covered-sum',
+    TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34', OpeningOccupancy: '68', ClosingOccupancy: '69', TrackedOccupancy: '1', OtherResidentOccupancy: '68', BedsOccupied: '68', Exits: '35' }) + '\n' +
+    JSON.stringify({ Cycle: '119', System: 'hospital', GeographicScope: 'unallocated', IntakeType: 'all', PopulationBasis: 'tracked-outside-table', TotalIntakes: '0', TrackedIntakes: '0', ClosingOccupancy: '0', TrackedOccupancy: '0' }) + '\n');
   const out = C.recordRead({ tab: 'Care_Justice_Census', match: 'cycle: 119' }, root);
-  assert.strictEqual(out, 'Care_Justice_Census row 2 | Cycle: 119 | System: hospital | GeographicScope: city | IntakeType: all | TotalIntakes: 36 | OpeningOccupancy: 68 | ClosingOccupancy: 69 | BedsOccupied: 68 | Exits: 35');
+  assert.strictEqual(out, 'Care_Justice_Census row 2 | Cycle: 119 | System: hospital | GeographicScope: city | IntakeType: all | TotalIntakes: 36 | OpeningOccupancy: 68 | ClosingOccupancy: 69 | BedsOccupied: 68 | Exits: 35\n' +
+    'Care_Justice_Census row 3 | Cycle: 119 | System: hospital | GeographicScope: unallocated | IntakeType: all | TotalIntakes: 0 | ClosingOccupancy: 0');
   assert.ok(!/tracked|other ?resident/i.test(out));
   fs.rmSync(root, { recursive: true, force: true });
 });

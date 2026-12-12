@@ -114,6 +114,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 (engine-sheet, S850) — Ruled at the showing: rents do not rise in the sim. Code agrees (rent set at forming, move, purchase only). The bench's raised-rent rows are arithmetic proof, not a world picture; the hook's "rents climbing" is wrong words (Task 7).
+
 - 2026-12-12 (engine-sheet, S850) — Bench read completed: credit, verdict, rent-crisis hook, moves per Cycle, run time added to RESULTS. Step 2 stops the school slide in six hoods; schools are on hold, so that goes to him first.
 
 - 2026-12-12 (engine-sheet, S850) — Step 2 benched, three arms C120–C123, 12 fires, 0 new errors: 0 in all 22 hoods as the world stands; test rows prove squeeze, cost-move carry, window close. Detail in Task 6 and RESULTS.md.

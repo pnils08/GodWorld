@@ -27,6 +27,8 @@ Restored: bench code = stage 125 (@387, pull-back byte-identical to `bench-pushe
 
 ## The test rows (arm c, not canon)
 
+**Read these as a proof of the arithmetic only.** The test rows raise a sitting household's rent, which the sim never does: `MonthlyRent` is written at forming (`estimateRent_`), at a move (`updateHouseholdLedgerMove_`) and at a purchase, nowhere else. They are not a picture of anything the world can produce. In the sim a household reaches a high rent share through its income falling or by forming / moving into a hood. The hook's words "rents climbing" state something the sim does not do (reader words, Task 7).
+
 - **Squeeze reads.** C120: Eastlake 8.33 (1 of 12), Dimond 7.69 (1 of 13), Lake Merritt 2.88 (3 of 104), Fruitvale 1.9 (2 of 105), Temescal 1.75 (1 of 57), Piedmont Ave 1.32 (1 of 76). Every other hood 0.
 - **Small hood.** Eastlake: one household of one, squeezed all four Cycles, reads 8.33 and fires `HOUSING_PRESSURE_HIGH` each Cycle ("Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay"). Crisis evidence naming housing pressure: 3 rows at C121.
 - **Cost move and window.** C120: the Ramas household (3, Lake Merritt → Jack London) and Jose Wright (Temescal → Uptown) move for cost; ring `{"120":{"Temescal":1,"Lake Merritt":3}}`. Lake Merritt 3.06 / 3.12 and Temescal 1.79 / 1.82 at C121 / C122 from the carried moves alone; both 0 at C123 (2-Cycle window closed; ring `{}`).

@@ -44,15 +44,21 @@ pointers:
 - **Order that follows:** the fall-back count is only clean once the leaving score stops counting the hood number (and the degree, E). Until then the number would be fed by the moves the old number made.
 - Draft scale used for the picture (a starting dial, World_Config): 10 x (fall-back moves out in the last 4 Cycles + people in squeezed households) / (10% of the hood's tracked residents), capped at 10. Script: scratchpad `picture403b.js` (read-only).
 
+## The shape (decided 2026-12-11, S848: money only)
+
+1. **Step 1 — the leaving score counts money only.** `assessDisplacementRisk_` (`migrationTrackingEngine.js:183-300`) keeps the rent terms (rent over half of income +4, over 30% +1, only for a renter without a year of rent saved) and drops the hood-number term (`:246-247`), the degree term (`:277-280`, engine.381 E) and the over-65 term (`:282-285`). The intent step (`updateMigrationIntent_`) is unchanged: at a max score of 5 the score-8 bar is never met, so planning = rent at half of income or more, considering = 40% or more — the household's own rent. C119 recount (engine.381 E notes): planning 22 → about 2. Changes who moves. Readers of the column to check at the build: `generateCitizensEvents.js:4159,4343` (`displacement` as an ECL condition field), `buildInitiativePackets.js:345` / `buildCivicVoicePackets.js:167` (count > 0 as at risk), `queryLedger.js:168`.
+2. **Step 2 — the hood number from real fall-backs.** The trajectory engine writes HousingPressure from the hood's own cost moves out (last 4 Cycles, read from the migration engine's moves) plus people in its households over half their income in rent with under a year saved, against 10% of its tracked residents, capped 10 — window and bar as World_Config dials. No growth term; growth stays on momentum and NEIGHBORHOOD_BOOM.
+3. Each built alone, benched over several Cycles old against new, shown to him before PROD. agy plan read first (quota back ~2026-12-12 evening).
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | done S848 (§The picture) |
-| 2 | Design shown; his word on the shape | es | not started |
+| 2 | Design shown; his word on the shape | es | done S848 — money only (§The shape) |
 | 3 | agy plan read (quota back ~2026-12-12 evening) | es | not started |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
-| 5 | The leaving score stops reading the hood number — shown alone, its own before / after | es | not started |
+| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | not started (after Task 3) |
 | 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
 | 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
@@ -91,6 +97,8 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — Shape decided: money only. Step 1 the leaving score (rent and savings; hood number, degree, age out); step 2 the hood number from real fall-backs and rent squeezes. agy plan read next, then step 1 alone.
 
 - 2026-12-11 (engine-sheet, S848) — Task 1 picture: 'to a cheaper hood' withdrawn (18 of 26 were rich households re-sorting); the 8 engine fall-backs were flagged by the growth counter, degree and age, not rent; real squeezes: 1 household. A real-data number reads ~0 everywhere today.
 

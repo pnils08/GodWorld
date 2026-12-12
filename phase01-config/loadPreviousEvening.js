@@ -295,6 +295,7 @@ function loadPreviousCycleState_(ctx) {
       seedCarriedRelocationFlow_(ctx, S);         // engine.249
       seedCarriedHospitalAdmitCarry_(ctx, S);     // engine.364
       seedCarriedArrestCarry_(ctx, S);            // engine.365
+      seedCarriedCareVisitCarry_(ctx, S);         // engine.404
       seedCarriedFranchiseWeight_(ctx, S);        // engine.209
       if (typeof seedCarriedMediaEffects_ === 'function') seedCarriedMediaEffects_(ctx, S); // G-EC59
     } else {
@@ -549,6 +550,11 @@ function seedCarriedHospitalAdmitCarry_(ctx, S) {
 /** seedCarriedArrestCarry_ (engine.365) — the arrest remainder onto S.previousArrestCarry, the same rules. */
 function seedCarriedArrestCarry_(ctx, S) {
   seedCarriedCareJusticeCarry_(ctx, S, 'PREV_ARREST_CARRY_JSON', 'previousArrestCarry', 'arrest');
+}
+
+/** seedCarriedCareVisitCarry_ (engine.404) — the small-visit remainder onto S.previousCareVisitCarry, the same rules. */
+function seedCarriedCareVisitCarry_(ctx, S) {
+  seedCarriedCareJusticeCarry_(ctx, S, 'PREV_VISIT_CARRY_JSON', 'previousCareVisitCarry', 'visit');
 }
 
 function seedCarriedCareJusticeCarry_(ctx, S, key, field, label) {

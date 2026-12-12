@@ -1000,6 +1000,27 @@ function ensureEngine254Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.404 — small visits to care: the share of a hood's residents treated and sent home in a
+// week. Seeded at the ruled ordinary week (2026-12-12): about 417 citywide. The cap 0.01 keeps a
+// mistyped cell from reading as one resident in a hundred seen every week.
+var ENGINE404_CONFIG_SEEDS = [
+  ['careVisitPerResident', 0.001, 'engine.404 share of a neighborhood\'s residents treated for something small and sent home the same week (0.001 = about 417 citywide a week). 0 = no modelled visits', 0, 0.01, false]
+];
+
+function ensureEngine404Config_(ss) {
+  if (!ss) throw new Error('engine.404 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.404 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE404_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE404_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.404 config: post-write verification failed');
+  }
+  Logger.log('engine.404 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 var ENGINE176_CONFIG_SEEDS = [
   ['dialFrictionRentBurden', 50, 'engine.176 rent as % of household income above which an unbuffered renter takes a pressure tag (Friction, then Strain) — the negative pole from a cause', 10, 90, false],
   ['dialSetbackLossPct', 5, 'engine.176 a lost casino stake at/over this % of the citizen\'s net worth logs [Setback] instead of the ordinary [Casino] loss line', 1, 50, false],

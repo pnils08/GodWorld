@@ -578,6 +578,9 @@ function compactHospitalAdmitCarry_(S) { return compactCareJusticeCarry_(S, 'hos
 /** compactArrestCarry_ (engine.365) — S.careJusticeDemand.arrestCarry, the same shape. */
 function compactArrestCarry_(S) { return compactCareJusticeCarry_(S, 'arrestCarry'); }
 
+/** compactCareVisitCarry_ (engine.404) — S.careJusticeDemand.visitCarry, the same shape. */
+function compactCareVisitCarry_(S) { return compactCareJusticeCarry_(S, 'visitCarry'); }
+
 function compactCareJusticeCarry_(S, field) {
   var src = S && S.careJusticeDemand && S.careJusticeDemand[field];
   if (!src || !src.hoods || typeof src.hoods !== 'object') return null;
@@ -709,6 +712,14 @@ function savePreviousCycleState_(ctx) {
       Logger.log('savePreviousCycleState_: Saved arrest carry (' + Object.keys(arrestCarry.hoods).length + ' hoods) for cycle ' + snapshot.cycle);
     } else {
       Logger.log('savePreviousCycleState_: no arrest carry this cycle (S.careJusticeDemand missing) — next cycle reads the newest older one');
+    }
+    // engine.404: the small-visit remainder, its own key.
+    var visitCarry = compactCareVisitCarry_(S);
+    if (visitCarry) {
+      saveCarryForwardBlob_(ctx, 'PREV_VISIT_CARRY_JSON', JSON.stringify(visitCarry), snapshot.cycle);
+      Logger.log('savePreviousCycleState_: Saved visit carry (' + Object.keys(visitCarry.hoods).length + ' hoods) for cycle ' + snapshot.cycle);
+    } else {
+      Logger.log('savePreviousCycleState_: no visit carry this cycle (S.careJusticeDemand missing) — next cycle reads the newest older one');
     }
     // engine.209: the franchise weight drifts on the week just played (results, tenure, fan
     // reach) and rides its OWN key (~2 franchises, ~120 chars). Phase 1 seeds S.franchiseWeight

@@ -429,10 +429,13 @@ console.log('engine.205 slice D — a game week at the bars');
   delete global.recordRipple_;
 }
 console.log('engine.295 Task 3b — a club takes its own game week');
-{
-  // main a601fb139 (the tip engine.295 was cut from) beside this file, on the same Business_Ledger and the same weeks
+task3b: {
+  // main a601fb139 (the tip engine.295 was cut from) beside this file, on the same Business_Ledger and the same weeks.
+  // That git object missing here (a shallow clone, a squashed branch) skips this block, visibly; every other check runs.
   const vm = require('vm'), cp = require('child_process');
-  const mainSrc = cp.execSync('git show a601fb139:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8' });
+  let mainSrc = null;
+  try { mainSrc = cp.execSync('git show a601fb139:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { mainSrc = null; }
+  if (!mainSrc) { console.log('  SKIP (git object a601fb139 not available): Task 3b — the club game week against main'); break task3b; }
   const mainRanges = [];
   const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_,
     businessTaxRateToday_: () => 0, postTreasuryRevenue_: global.postTreasuryRevenue_, sportsBarTerm_: require('../utilities/sportsWeekRecord').sportsBarTerm_,

@@ -4,7 +4,7 @@
 #   base = a fresh PROD pull (must equal stage125.sha256), pushed as is.
 #   cand = PROD + the six engine files e286-aim changes at 1d4dd1c34. PROD must equal the branch point (6f8074bcf) in each.
 set -euo pipefail
-MODE=${1:?base|cand}; DRY=${2:-}
+MODE=${1:?base|cand|stack}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
 WT=/root/gw-e286; MAINREF=6f8074bcf
 ME=phase05-citizens/maneuverEngine.js; CL=utilities/compressLifeHistory.js
@@ -18,6 +18,7 @@ MAN=$OUT/bench-pushed-$MODE.sha256
 case $MODE in
   base) COMMIT=$MAINREF; WANT=""; DESC="bench = PROD stage 125 (engine.286 N31 arm a), 2026-12-12" ;;
   cand) COMMIT=1d4dd1c34; WANT="phase04-events/generationalEventsEngine.js phase05-citizens/bondEngine.js phase05-citizens/generationalWealthEngine.js phase05-citizens/maneuverEngine.js phase05-citizens/runCareerEngine.js utilities/compressLifeHistory.js "; DESC="bench = stage 125 + engine.286 N31 the aim (6 files at $COMMIT), arms b c d" ;;
+  stack) WT=/root/gw-stack; COMMIT=becb5668f; WANT="phase04-events/generationalEventsEngine.js phase05-citizens/applyBusinessDynamics.js phase05-citizens/bondEngine.js phase05-citizens/generationalWealthEngine.js phase05-citizens/maneuverEngine.js phase05-citizens/runCareerEngine.js utilities/compressLifeHistory.js "; DESC="bench = stage 125 + engine.295 and engine.286 merged (7 files at $COMMIT), arm s" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" = base ] || FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
@@ -46,6 +47,7 @@ has() { grep -qF "$1" "$W/stage/$2"; }
 case $MODE in
   base) ! has "maneuverPeekAims_" $ME && ! has "RI_COL_AIM" $CL || { echo "base carries engine.286 N31 — stop"; exit 1; } ;;
   cand) has "maneuverPeekAims_" $ME && has "RI_COL_AIM" $CL && has "aim sites" $CL && has "A held setback" phase05-citizens/runCareerEngine.js && has "function maneuverAimRuled_" $ME && has "maneuverAimCount_" phase05-citizens/runCareerEngine.js || { echo "cand marker — stop"; exit 1; } ;;
+  stack) has "maneuverPeekAims_" $ME && has "RI_COL_AIM" $CL && has "function maneuverAimRuled_" $ME && has "atClubName" phase05-citizens/generationalWealthEngine.js && has "home.member" phase05-citizens/generationalWealthEngine.js && has "clubTerm" phase05-citizens/applyBusinessDynamics.js || { echo "stack marker — stop"; exit 1; } ;;
 esac
 echo "marker ok ($MODE)"
 echo "manifest written: $MAN ($(wc -l < "$MAN") files)"

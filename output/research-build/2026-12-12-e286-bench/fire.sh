@@ -20,6 +20,7 @@ node scripts/seedSandboxFeeds.js --sheet-id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_Q
 grep -E "^(target|sandbox|appended|Oakland|  )" $L/seed-$ARM.log | cut -c1-200
 grep -q "C$N" $L/seed-$ARM.log || { echo "seed did not target C$N — stop"; exit 1; }
 if [ "$PLANT" != no ]; then node $D/plant.js $PLANT --apply 2>&1 | grep -v "injected env" | tee $L/plant-$ARM.log | tail -1; grep -q "^READ BACK ok" $L/plant-$ARM.log || { echo "plant failed — stop"; exit 1; }; fi
+if [ -n "${CELLS:-}" ]; then node /root/GodWorld/output/research-build/2026-12-12-e295-bench/plant.js --apply 2>&1 | grep -v "injected env" | tee $L/cells-$ARM.log | tail -1; grep -q "^READ BACK ok" $L/cells-$ARM.log || { echo "cells plant failed — stop"; exit 1; }; fi
 node $D/snap.js $ARM-pre 2>&1 | grep -v "injected env"
 while [ $(( $(date +%s) - PUSHED_AT )) -lt 335 ]; do timeout 10 tail -f /dev/null; done
 echo "fire $ARM C$N start $(date) ($(( $(date +%s) - PUSHED_AT ))s since the version cut)"

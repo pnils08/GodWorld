@@ -58,7 +58,7 @@ pointers:
 | 2 | Design shown; his word on the shape | es | done S848 — money only (§The shape) |
 | 3 | agy plan read (quota back ~2026-12-12 evening) — advice, not a gate | es | brief written, not sent (quota) |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
-| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (on stage 123); migrationRelocation 107/107, 3 new asserts fail on main; four-Cycle bench running (`output/engine-sheet/2026-12-11-e403-s1/`). Built ahead of the agy read on his word |
+| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (on stage 123); migrationRelocation 107/107, 3 new asserts fail on main; first four-Cycle bench VOID 2026-12-11 20:29–20:48 (sandbox collision, DEPLOY §Current state; its `RESULTS-compare.txt` is not a result); re-run owed once the sandbox is marked free (`output/engine-sheet/2026-12-11-e403-s1/run.sh`, rebase on PROD first). Built ahead of the agy read on his word |
 | 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
 | 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
@@ -74,12 +74,14 @@ pointers:
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
-| (none yet) | | | |
+| Wiring card: `S.relocationPressureDeltas` | engine-wiring agent | in-session 2026-12-11 (not filed) | read-only — headline checked in code |
 
 ### Agreed
 
 | # | Item | Held by | Sources |
 |---|---|---|---|
+| A1 | `S.relocationPressureDeltas` never crosses a Cycle: `ctx.summary` is rebuilt each fire (`godWorldEngine2.js:628`), the trajectory engine reads it (`neighborhoodTrajectoryEngine.js:173,249`) before the migration engine writes it (`migrationTrackingEngine.js:918-922`; phase order `godWorldEngine2.js:776-777`), and no carry saves it. The arrival / departure part of today's HousingPressure has never run — the number is the growth counter alone. Step 2 replaces it | engine-wiring card · es (checked in code) | wiring card 2026-12-11; the lines named |
+| A2 | Step 2's carry copies the working sibling: `S.relocationNetFlow` → `compactRelocationFlow_` (`finalizeCycleState.js:560`, saved `:692` as PREV_RELOC_FLOW_JSON via `saveCarryForwardBlob_`, `loadPreviousEvening.js:125`) → `seedCarriedRelocationFlow_` (`loadPreviousEvening.js:518`). Per-hood ints, well under the 9 KB prop cap | engine-wiring card | the lines named |
 
 ### Needs proof
 
@@ -97,6 +99,10 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S850) — Step 1's first bench void (research-build booked the sandbox at 20:36 during it; both C120 arms HALT on an emptied bench sheet; live untouched). Row and Task 5 trued; the re-run waits on the free mark.
+
+- 2026-12-11 (engine-sheet, S848) — Wiring card on the move carry: the relocation pressure deltas never reach the next Cycle (dead since engine.93); step 2's carry copies PREV_RELOC_FLOW_JSON's path.
 
 - 2026-12-11 (engine-sheet, S848) — Step 1 built now on his word (agy read stays owed, advice not a gate): rent terms kept, hood number / degree / age terms and the Neighborhood_Map read out. Bench: PROD stage 123 vs + step 1, C120–C123 each arm.
 

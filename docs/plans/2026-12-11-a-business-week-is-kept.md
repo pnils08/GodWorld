@@ -41,14 +41,16 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | **Return the five event causes.** `bizDriftOne_` keeps chaos, initiative, coverage and weather as their own `parts` entries beside the existing `sports` (no change to any number: the sum and the clamp are as today). Suite: applyBusinessDynamics.test.js — every existing case byte-equal on growth / revenue / streak; the new parts sum to the pre-clamp `ev`. | rb | built 2026-12-11 on branch `e375` (/root/gw-e375): parts.chaos / initiative / coverage / weather; a 1,296-case grid against main's own function returns every number unchanged; the five causes, clamped, equal parts.ev; suite 143/0. Not benched (nothing reads the parts yet) |
-| 2 | **Write the week to the row.** A new Business_Ledger column (name and wording: call 1 below), self-armed append-only like Transit's `Factors` (G8), written in the same Phase-5 range intent as revenue and growth: the week's moving parts in plain words, largest first, zeros left out; for a food or retail row the spot card's facts (streak, shed, game-week lift, the chaos at it). Overwritten each Cycle; last week's stays in the weekly dump's `prev/`. Business_Archive's headers take the column so a closing row keeps its last week (G9). | rb | not started — waits on call 1 |
+| 2 | **Write the week to the row.** A new Business_Ledger column (name and wording: call 1 below), self-armed append-only like Transit's `Factors` (G8), written in the same Phase-5 range intent as revenue and growth: the week's moving parts in plain words, largest first, zeros left out; for a food or retail row the spot card's facts (streak, shed, game-week lift, the chaos at it). Overwritten each Cycle; last week's stays in the weekly dump's `prev/`. Business_Archive's headers take the column so a closing row keeps its last week (G9). | rb | **approved 2026-12-11** as benched (cells shown from the C120 draft bench). Built on `e375` (`94bbce781`): `bizWeekFactors_`, header armed by the first range write, archive copy armed on first closure (unit-proven; no closure on the bench). Final-candidate bench running |
 | 3 | **Bench.** C120 fire PROD vs candidate on live-synced state: Annual_Revenue and Growth_Rate equal row for row (the change moves no number); the new column filled on every row; a closing row archived with it; 0 new Engine_Errors. Then PROD. | rb | not started |
-| 4 | **Readers.** Which desks and wakes read the new cell is call 2 — not built in this row unless ruled in. | rb | waits on call 2 |
+| 4a | **Business desk.** Jordan's economy record (scripts/buildEconomySlice.js, read from the weekly dump — dumpBeatTabs.js:207 takes every column by header, so `Factors` arrives with the first dump after it is written) carries each business's week line where it prints the business. Shown before it lands. | rb | approved in kind 2026-12-11; not built |
+| 4b | **The owner's wake.** The owner line (lib/wakePerception.js `ownsSentence`, Cut 7) adds each owned business's week line. Same file as engine.394 Task 2 — after it lands. Shown before it lands. | rb | approved in kind 2026-12-11; not built |
+| 4c | **Food desk.** Mason's record (scripts/buildFoodSlice.js) carries the food and drink places' week lines, spot card included. Shown before it lands. | rb | approved in kind 2026-12-11; not built |
 
 ## Calls for Mike (one at a time, each with a real example from the bench)
 
-1. The cell: one column on the business's own row, rewritten weekly, in plain words — shown with real rows before it is built.
-2. Who reads it (the business desk, the owner's wake, the food desk, none yet).
+1. ~~The cell~~ — approved 2026-12-11 as shown (Romano's, Nino's, KONO Hardware, Estuary Power & Gas from the C120 draft bench).
+2. ~~Who reads it~~ — the business desk, the owner's wake, the food desk (2026-12-11); each reader is shown before it lands.
 
 ## Acceptance
 
@@ -83,6 +85,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S849) — Cell approved as benched; readers chosen: business desk, owner's wake, food desk (Tasks 4a–4c). Archive path unit-tested; final-candidate bench on `94bbce781`, then PROD.
 - 2026-12-11 (research-build S849) — Draft cell benched (`output/research-build/2026-12-11-e375-bench/RESULTS.md`): two C120 arms PASS, revenue and growth equal on all 292 rows, 292 cells filled. Archive copy not exercised (no closure). Not approved; call 1 next with real rows.
 - 2026-12-11 (research-build S849) — Task 1 built on e375; no number changes. Next: a bench that writes a draft of the cell on the bench only, so call 1 is shown real rows.
 - 2026-12-11 (research-build S849) — Plan written from the wiring card and the code; nothing approved, nothing built. Two calls for Mike.

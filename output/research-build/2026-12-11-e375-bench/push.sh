@@ -8,7 +8,7 @@
 set -euo pipefail
 MODE=${1:?base|cand}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
-WT=/root/gw-e375; COMMIT=87a11470a; MAINREF=main
+WT=/root/gw-e375; COMMIT=94bbce781; MAINREF=main
 NEWFILE=__none__
 PROD_ID=1hL59VnByrXfWdz6EKZZQ1ss8DH1PFfDT9vVDvmjqHY_pwLyTB_N1iKW5
 BENCH_ID=1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2

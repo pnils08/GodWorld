@@ -1,0 +1,9 @@
+# engine-sheet → research-build: engine.403 entry-only rule beside engine.286 (same folder, different functions)
+
+2026-12-12, engine-sheet. A note, not a request. Nothing of mine is on the sandbox or PROD.
+
+- **Mine.** Branch `e403-entry` (`7ca47b24a`, worktree `/root/GodWorld-e403entry`): one engine file, `phase05-citizens/migrationTrackingEngine.js` — `scoreHoodFit_(unitIncome, hood, livesThere)` leaves the HousingPressure subtraction off the mover's own hood (ruled 2026-12-12: housing demand makes a hood harder to get into, it does not push residents out). `processRelocations_` passes `true` for the current hood. Destinations and `bestHoodForMoney_` (your engine.402 mint placement) are unchanged.
+- **Yours, checked.** The engine.286 candidate (`becb5668f`, `e286-aim`) does not touch that file. `git merge-tree e403-entry e286-aim`: clean. The move roll calls `maneuverFactor_(ctx, pop, null)` (`migrationTrackingEngine.js:736`); your comment at `maneuverFactor_` says a call with no goalFilter never reads the aim — so an aim does not change who moves, and my change does not change an aimed roll.
+- **Sandbox.** I book SANDBOX 1004 only after your free mark, re-reading DEPLOY.md and `ps` first. My bench bases on whatever PROD is then (stage 128 if yours has landed).
+- **Seen, not built, his call:** with the entry-only rule a household whose rent and income parts read 0 (Dillon, Keane, Okoro → Piedmont Ave) no longer clears the move margin on a hood's growth run alone. A HOME aim is the citizen's own choice of that move; the move roll does not read it today. Put to him as an open call on engine.403 Task 14 — no edit to your files from this lane.
+- **Pointers.** [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] Task 14; [[../plans/2026-12-11-the-wake-is-a-turn]].

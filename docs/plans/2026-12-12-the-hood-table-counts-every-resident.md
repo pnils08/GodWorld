@@ -44,8 +44,8 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 
 1. **One tie, every Cycle, no switch branch.** At the end of `updateNeighborhoodDemographics_`'s hood loop, before the schools step and the write: k = S.worldPopulation.totalPopulation ÷ Σ(Students + Adults + Seniors). Every hood's five counts × k; the people columns settled by largest remainder so the table sums to the rounded city figure exactly; Sick ≤ people and Unemployed ≤ Adults kept. The week it ships k ≈ 9.2; every week after k ≈ 1.002 (G2). No threshold, no flag, no number to tune.
 2. **The shift check compares like with like.** The snapshot taken at the top (:58-70) is multiplied by the same k before `calculateDemographicShifts_` — a restatement of the count is not a hood growing.
-3. **The census says its basis changed.** `CARE_JUSTICE_METHOD_VERSION` cj-2 → cj-3 in the same push. The talk-back's middle ends at a version change the way it ends at a non-complete Cycle; four Cycles `warming`, then a middle of city-size beds. The in-care stock ramps through its own 2-Cycle window (G9) — computed: the first read after warming is 620 ÷ mean(345, 620, 620, 620) = 1.125, inside the 0.25 band.
-4. **Last week is not a baseline across the change.** `prevTabRows` for Neighborhood_Demographics returns no prior Cycle when the census MethodVersion at the prev dump's Cycle differs from the current dump's; civisJournal.js and discordLookups.js take the same test. One week of no "vs last cycle" figures on those lines, then normal.
+3. **The census says its basis changed, and the hospital's unnamed stock steps once.** `CARE_JUSTICE_METHOD_VERSION` cj-2 → cj-3 in the same push. In the first cj-3 Cycle the hospital window reads old-method history as no number (the first-census rule, careJusticeCensus.test.js case 1): in care = stay × this Cycle's intakes, the difference from the opening a Correction, the block balanced. Custody's window is untouched. The talk-back's middle ends at a version change the way it ends at a non-complete Cycle; four Cycles `warming`, then a middle of city-size beds (ratio ≈ 1). The reader's hospital line that one Cycle carries admissions and the close — no opening, no exits (beatSliceKit.js `censusTrail`).
+4. **Last week is not a baseline across the change.** `prevTabRows` for Neighborhood_Demographics leaves the five head-counts off the prior rows when the census MethodVersion at the prev dump's Cycle differs from the current dump's (lib/censusBasis.js); the school columns still read against last week; the neighborhood slice prints every hood's line uncompared; civisJournal.js and discordLookups.js take the same test. One week, then normal. If the change Cycle's census row is missing the test claims no change (known hole; Task 6 reads for it).
 5. **Migration.** `appliedMigration249 = migration × table ÷ city` stays; it now reads ≈ 1. The end tie absorbs the difference, so this week's migration still decides which hoods gain, and the total is the city's.
 
 ## Tasks
@@ -62,7 +62,7 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 ## Acceptance
 
 1. Table sum = World_Population.totalPopulation on every fire — bench fires A and B, then live.
-2. Base arm vs candidate on fire A: Crime_Metrics, Judicial_Ledger, City_Treasury COURT rows, the `careJusticeNamed cop_car` expectation and tax-day multipliers identical; Neighborhood_Demographics ratios (sick ÷ people, unemployed ÷ adults, age mix) per hood within rounding.
+2. Base arm vs candidate on fire A: Crime_Metrics, the census's judicial intakes and the `careJusticeNamed cop_car` expectation identical (all settled before the ambulance's named draws move the random stream — P3); COURT rows and tax-day multipliers read for size; Neighborhood_Demographics ratios (sick ÷ people, unemployed ÷ adults, age mix) per hood within rounding.
 3. No `hospital-strain` change and no demographic-shift hook attributable to the restatement on fire A, B, or the first four live fires.
 4. The health, neighborhood, schools and trends slices built offline on the bench dumps for the switch week print no "vs C<N>" count comparison across the version change; the week after they do.
 5. Suites green (Task 1–3 lists).
@@ -82,7 +82,7 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 |---|---|---|---|
 | One-city prep report | Opus agent | `output/research-build/2026-12-12-p133-one-city/REPORT.md` | read-only; F recommended; its "ambulance stays 0.048 → 0.348" are hospital-grade outcomes, not calls (G6) |
 | Wiring card | engine-wiring | in-session 2026-12-12 | read-only; every non-print reader re-opened (G4, G5, G8) |
-| Diff review | Opus agent | in-session 2026-12-12 (codex-rb not up; agy-rb on its quota screen) | pending |
+| Diff review | Opus agent | in-session 2026-12-12 (codex-rb not up; agy-rb on its quota screen) | SHIP-WITH-FIXES — 5 findings, each checked at the line by rb; 3 folded `50dfb2b21`, 2 are Q1 / Q2 |
 
 ### Agreed
 
@@ -91,12 +91,17 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 | A1 | The table counts every resident, tied weekly | ruling 2026-12-12 · rb | this plan; REPORT §4 |
 | A2 | Incidents, arrests, court money, tax multipliers and named arrests are scale-free | agent · rb | G4 |
 
+| A3 | The neighborhood slice dropped every hood's line across the change, and its test passed on nothing (review #1) | reviewer · rb | folded `50dfb2b21` |
+| A4 | The tie wrote a non-number count as 0 (review #5) | reviewer · rb | folded `50dfb2b21` — throws |
+| A5 | The in-care stock ramped over two Cycles (69 → 345 → 620), a second surge week the reader guard did not cover (review #2, part) | reviewer · rb | folded `50dfb2b21` — one step, Design 3 |
+
 ### Needs proof
 
 | # | Claim | Held by | Proof that settles it | Sources |
 |---|---|---|---|---|
 | P1 | The ramp never clears the talk-back band | rb | Task 2 suite case + fires A, B | Design 3 |
 | P2 | Named ambulance calls land near 0.78 a Cycle | rb | the `careJusticeNamed` line on fires A, B | G6 |
+| P3 | More named ambulance draws shift the random stream after Phase 4, so the base arm and the candidate differ downstream for that reason alone (review #3) | reviewer · rb | fire A: compare Phase 3 tabs and the census's judicial intakes exactly; read Phase 5+ tabs for size, not equality | chaosCarsEngine.js:1005-1018 |
 
 ### New concepts
 
@@ -104,6 +109,9 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 |---|---|---|---|---|
 | N1 | Hold the ambulance's reach on ledger citizens where it is (a second, ambulance-only exposure dial on World_Config, set from the measured table ÷ city) | REPORT §3.3 · rb | named hospital stays and deaths stay at today's rarity | held — Q1 |
 | N2 | The ±1 aging / birth / death dice at city size | rb | — | parked (trigger: a hood's age mix is asked to move) |
+| N3 | `publicSchoolYearlyCostPerChild` bills the full student count (×9.2 against a value sized to the old table); 0 on live (review #4) | reviewer · rb | the dial is set per child of the whole city when engine.396 arms it | held — engine.396's hold; noted on its plan at Task 5 |
+| N4 | The workers' census-by-Cycle tables (workerWake.js:338-361) and the weekly summary line print admissions 36 → about 310 with nothing said (review #2, rest) | reviewer · rb | — | held — Q2 |
+| N5 | A named draw is with replacement: at ten times the draws one citizen can be hit twice in a Cycle | reviewer (inferred) | — | held — Q1 |
 
 ## Open questions
 
@@ -114,3 +122,4 @@ Print-only readers (the count is the point; nothing to change): workerWake.js, s
 
 - 2026-12-12 (research-build) — Created on the one-city ruling. Readers opened from the wiring card; ambulance consequence measured from the engine's own logs (G6) and put as Q1; design: one weekly tie, census version bump, talk-back middle ends at the version change, last week no baseline across it.
 - 2026-12-12 (research-build) — Tasks 1–3 built on branch p133-one-city (worktree /root/gw-p133; Opus agent, checked at the line by rb). Design 4 changed in the build: across the method change the prior hood rows keep every column but the five head-counts (no state word on a desk's page; the school table still reads against last week). Suites green beside main; civisJournal.test.js blocked by the spend guard, not routed around. G1 note: the tracked dump in a fresh worktree is C117 (table 44,471); the C119 figures are main's working copy.
+- 2026-12-12 (research-build) — Diff review (Opus agent, adversarial) folded on the branch `50dfb2b21`: hood lines print uncompared across the change; the hospital stock steps once with a Correction instead of ramping; the tie throws on a non-number count. Acceptance 2 narrowed for the random-stream shift. Bench scripts ready (`output/research-build/2026-12-12-p133-bench/`, dry run clean against stage 126); the bench waits on the sandbox's version clearing.

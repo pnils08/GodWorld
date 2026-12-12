@@ -50,7 +50,7 @@ pointers:
 
 **What a move is, in the code's own parts.** `scoreHoodFit_` (`migrationTrackingEngine.js:546-562`) adds four parts for a household in a hood: rent near 30% of its income (0–4), the hood's run (+1.5 growth, −2 decay), minus the demand number ÷ 4, the household's income near the hood median (0–3). A move happens when the best admitted hood beats the household's own by 1.5. The household's own hood takes the same subtraction as any other.
 
-**Worked on the record (hood state from the C116 / C117 beat files):** Benji Dillon, C117, Rockridge → Piedmont Ave. At his income the rent and income parts read 0 in every hood. Rockridge: steady, number 3.5 → −0.88. Piedmont Ave: growth, number 1.5 → +1.13. Margin 2.0: 1.5 from Piedmont Ave's growth run, 0.5 from its lower number. The line said "leaving Rockridge for a better fit". On today's values the Jack London, Uptown and Downtown leavers (Almanzar, Morton, Torres, Soto, Mooney) turn on the number at 10 taking 2.5 off the hood they live in.
+**Worked on the record (hood state from the C116 / C117 beat files):** Benji Dillon, C117, Rockridge → Piedmont Ave. At his income the rent and income parts read 0 in every hood. Rockridge: steady, number 3.5 → −0.88. Piedmont Ave: growth, number 1.5 → +1.13. Margin 2.0: 1.5 from Piedmont Ave's growth run, 0.5 from its lower number — and 0.88 of the margin is Rockridge's own number counted against it; without that he stays (1.13). The line said "leaving Rockridge for a better fit". On today's values the Jack London, Uptown and Downtown leavers (Almanzar, Morton, Torres, Soto, Mooney) turn on the number at 10 taking 2.5 off the hood they live in.
 
 **Design:**
 1. `scoreHoodFit_` also returns its four parts. At a move, **why** = the part with the largest gain, destination over origin: `rent`, `growth`, `demand`, `level` (a fixed order breaks a tie). **Direction** = `up` when the destination's MedianIncome is above the origin's, else `down` — the test the engine uses today.
@@ -59,6 +59,12 @@ pointers:
 4. Eight pools. Lines: grok drafts, agy checks, he approves word for word (the ECL line route). `lifeEvent.` is already kept out of the weekly citizen draw and `source:lifeEvent` is on the loader's list.
 5. Unchanged in this task: the dial tag a move carries (engine.299), the CITIZEN_RELOCATED hook's shape (it takes the new phrase), the week's count line, who moves.
 6. Open with him: whether the demand number counts against a hood for the people already living in it, or only for people trying to get in.
+
+**Counted on week-of hood state (beat files C115–C119; household incomes are today's; 33 household moves, all 33 reproduce the 1.5 margin; the 28 people moved C112–C114 have no hood state on file):**
+- Why × direction: up — rent 7, growth 7, demand 7, level 2; down — demand 4, growth 3, rent 3.
+- 18 of the 33 clear the 1.5 margin only because the number is taken off the hood they live in (Dillon: 2.00 → 1.13 without it; Keane, Grand Lake → Piedmont Ave: 2.72 → 1.47). 12 of the 18 left a hood at 10.
+- If the number counted only against a hood being entered, `demand` could still be the largest gain only through the destination side; the pool list follows the ruling. Draft only pools the record fires.
+- Mechanics to carry into the build (advisor 2026-12-12): key the pools `lifeEvent.move.<up|down>.<why>` so the urn's own fallback lands on the plain `lifeEvent.move.<up|down>` pool (two approved pools can go live, no bare line, no coded line); one pick per household, from a seeded stream for the Cycle passed to `eclUrnPick_` (the urn keeps its no-repeat), not the run's dice.
 
 ## The shape of 2026-12-12 morning: people leaving — SHELVED the same afternoon (the number stays as built)
 

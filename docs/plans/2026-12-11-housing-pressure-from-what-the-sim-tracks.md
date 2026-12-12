@@ -50,6 +50,20 @@ pointers:
 2. **Step 2 — the hood number from real fall-backs.** The trajectory engine writes HousingPressure from the hood's own cost moves out (last 4 Cycles, read from the migration engine's moves) plus people in its households over half their income in rent with under a year saved, against 10% of its tracked residents, capped 10 — window and bar as World_Config dials. No growth term; growth stays on momentum and NEIGHBORHOOD_BOOM.
 3. Each built alone, benched over several Cycles old against new, shown to him before PROD. agy plan read first (quota back ~2026-12-12 evening).
 
+### Step 2 as built (candidate `e403-s2`, 2026-12-11 S850, not benched)
+
+- **The number.** `HousingPressure = min(10, 10 × (squeezed + fellBack) / max(1, housingPressureFullShare × tracked residents))`, then the civic.51 housing ease, 2dp. Rebuilt each Cycle; nothing carried in the cell; no growth term. `housingPressureFromHouseholds_` (pure), `neighborhoodTrajectoryEngine.js`. `S.neighborhoodTrajectory[hood]` gains `squeezed`, `fellBack`.
+- **squeezed** = living, not-traded ledger rows of the hood whose household rents, holds under `SAVINGS_BUFFER_MONTHS` (12) of rent, and pays `RENT_BURDEN_CRISIS` (0.50) of its income or more — the plain fraction. `hoodHousingCounts_` over `readHouseholdRent_` (`migrationTrackingEngine.js`): one Household_Ledger read a fire, held on `ctx._rentRead`, reused by `assessDisplacementRisk_`, dropped when that walk ends.
+- **fellBack** = people who left the hood with reason cost / displaced in the `housingPressureWindowCycles` Cycles before the one running. `processRelocations_` → `S.costMovesOut{hood: people}` → `compactCostMoves_` → `PREV_COST_MOVES_JSON` `{cycle: {hood: people}}` (saved every Cycle, last in `savePreviousCycleState_`) → `seedCarriedCostMoves_` → `S.previousCostMoves` → `costMovesInWindow_` (skips entries at or past the Cycle running). A move lands on the number from the next Cycle (Phase5-Trajectory runs before the relocations).
+- **Dials** (World_Config, self-armed by `ensureEngine403Config_`): `housingPressureWindowCycles` 4, `housingPressureFullShare` 0.1 — this plan's draft values. A missing dial stops the writer by name.
+- **Three choices the shape did not state, decided from the code:**
+  1. *Household income = the greater of the household's books and its tracked members' sum.* The rent read took the tracked members' sum first (S316, when `HouseholdIncome` was a stale estimate). The books are rewritten every Cycle before this read (`updateHouseholdIncomes_`) and count the pay of a spouse the ledger does not track (engine.57, `GENERIC_SPOUSE_SALARY`); the household engine's own stress check reads the books. Step 1 bench C120: Beverly and Robert Hayes each formed a couple household priced at 76% / 74% on one income, 42% / 41% on the books; HH-0102-F054 (Temescal) 42% → 21%. **This changes step 1's live read too** (who is considering / planning), not only the hood number.
+  2. *Savings = the greater of the `HouseholdSavings` cell and the tracked members' NetWorth.* The cell is blank in a household's forming Cycle; the fund already reads it this way (`planFundDisbursement_`). Step 1 bench C119: HH-0119-F006 (Lake Merritt, 58%) drops out.
+  3. *The hood counts half or more on the plain fraction; the leaving score and intent keep the whole-percent read they had.* Marisol Rivera (POP-01062, 49.6%) rounds to 50 and stays planning-to-leave; the hood does not count her. Changing her flag is not in this step.
+- **Removed:** the engine.93 Task 10 per-move deltas at all three ends — `S.relocationPressureDeltas` publish (`migrationTrackingEngine.js`), read + `relocation-pressure` ripple (`neighborhoodTrajectoryEngine.js`), the `relocation-pressure` seed class (`buildContractSeeds.js`).
+- **Readers at an all-zero city (read 2026-12-11, counts owed to Task 6):** `generateCrisisBuckets.js` — `hp > 0 && z ≥ 1.5`, sd floored: with most hoods at 0 any hood above 0 is one crisis channel (onset needs 2); `updateCrimeMetrics.js` QoL and `updateNeighborhoodDemographics.js` school drift — median-relative, 0 at the median; `runNeighborhoodEngine.js:701` friction tint and `generateCitizensEvents.js` rent lines — at `dialHoodPressureBar` (3); `generationalWealthEngine.js` credit factor — over 7 only; `scoreHoodFit_` — −pressure/4 on a destination (today's 10s lose a 2.5 penalty); ten-week verdict — cost move worked if under 7. No rent kicker exists: MedianRent renders from MedianIncome (engine.160). All 1,077 living tracked rows sit in one of the 22 map hoods (C119).
+- **On the step 1 bench data the new number reads 0 in all 22 hoods for four Cycles** (one squeezed household citywide under the corrected read is Rivera at 49.6%; arm b had 0 cost moves). Task 6 therefore needs planted bench rows to exercise the squeeze, the cost-move carry and the window close.
+
 ## Tasks
 
 | # | Task | Owner | Status |
@@ -57,7 +71,7 @@ pointers:
 | 1 | The picture: today's number against the draft number per hood, C112–C119, from the live record (read-only) | es | done S848 (§The picture) |
 | 2 | Design shown; his word on the shape | es | done S848 — money only (§The shape) |
 | 3 | agy plan read (quota back ~2026-12-12 evening) — advice, not a gate | es | brief written, not sent (quota) |
-| 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
+| 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | built on `e403-s2` (`e0940b32e`, `c9e8efdbc`; worktree `/root/GodWorld-e403s2`), not benched — §Step 2 as built. housingPressure403 46/46, migrationRelocation 111/111, 65 test files loading the changed files pass |
 | 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (`792f947a6`, on stage 124); migrationRelocation 107/107. **Benched 2026-12-11 21:25–22:18:** stage 124 vs + step 1, C120–C123 each arm, eight fires PASS, 0 new Engine_Errors — `output/engine-sheet/2026-12-11-e403-s1/RESULTS.md`. Planning 24/21/31/31 → 3/1/1/1; considering ~430 → 6; cost moves 2 → 0; MASS_EXODUS / FORCED_MIGRATION hooks → 0; the move-up pool equal in both arms (94 = 94 households at C120; no flagged household earned past the bar; cap never near) — who moves up differs by the roll order, 18 vs 34 households, not separable in one run. The 20:29 run was void (collision). Shown and approved 2026-12-11. **LIVE PROD stage 125 @260** (22:30; main `44d0e2661`); smoke C120 in DEPLOY_HISTORY §PROD stage 125 |
 | 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
 | 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
@@ -99,6 +113,8 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S850) — Step 2 built on `e403-s2` (not benched): the hood number counted from its households, one shared rent read, cost-move carry, two dials; three choices recorded in §Step 2 as built.
 
 - 2026-12-11 (engine-sheet, S850) — Step 1 LIVE: PROD stage 125 @260 (22:30), approved after the bench picture; merged to main `44d0e2661`. Smoke at C120. Step 2 (the hood number) starts on his word.
 

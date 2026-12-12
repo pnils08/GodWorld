@@ -26,6 +26,11 @@ global.postTreasuryRevenue_ = (ctx, cp, amt, note, allowZero) => { if (treasuryP
 const mod = require('./applyBusinessDynamics');
 const fs = require('fs'), path = require('path');
 let passed = 0, failed = 0;
+// A git object missing here (a shallow clone, a squashed branch) skips the comparisons it feeds, visibly; every other assert runs.
+function gitShowOrNull(hash, rel) {
+  try { return require('child_process').execSync('git show ' + hash + ':' + rel, { cwd: __dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
+}
+function skipNoGit(hash, what) { console.log('  SKIP (git object ' + hash + ' not available): ' + what); }
 function assert(label, cond, detail) { if (cond) { console.log(`  ok   ${label}`); passed++; } else { console.error(`  FAIL ${label}${detail ? ': ' + detail : ''}`); failed++; } }
 
 // the signed Task 3 table, as the self-arm seeds it
@@ -429,18 +434,17 @@ console.log('engine.205 slice D — a game week at the bars');
   delete global.recordRipple_;
 }
 console.log('engine.295 Task 3b — a club takes its own game week');
-task3b: {
+{
   // main a601fb139 (the tip engine.295 was cut from) beside this file, on the same Business_Ledger and the same weeks.
-  // That git object missing here (a shallow clone, a squashed branch) skips this block, visibly; every other check runs.
-  const vm = require('vm'), cp = require('child_process');
-  let mainSrc = null;
-  try { mainSrc = cp.execSync('git show a601fb139:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { mainSrc = null; }
-  if (!mainSrc) { console.log('  SKIP (git object a601fb139 not available): Task 3b — the club game week against main'); break task3b; }
+  // That git object missing here (a shallow clone, a squashed branch) skips only the comparisons against main, visibly.
+  const vm = require('vm');
+  const mainSrc = gitShowOrNull('a601fb139', 'phase05-citizens/applyBusinessDynamics.js');
   const mainRanges = [];
-  const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_,
+  const box = mainSrc && { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_,
     businessTaxRateToday_: () => 0, postTreasuryRevenue_: global.postTreasuryRevenue_, sportsBarTerm_: require('../utilities/sportsWeekRecord').sportsBarTerm_,
     queueEnsureTabIntent_: () => {}, queueRangeIntent_: (ctx, tab, r, c, values) => mainRanges.push({ tab, r, c, values }), module: { exports: {} } };
-  vm.createContext(box); vm.runInContext(mainSrc, box);
+  if (box) { vm.createContext(box); vm.runInContext(mainSrc, box); }
+  const vsMain = (what, label, fn) => { if (!box) { skipNoGit('a601fb139', what); return; } const r = fn(); assert(label, r[0], r[1]); };
   global.sportsBarTerm_ = require('../utilities/sportsWeekRecord').sportsBarTerm_;
   const DBL = [BL_H,
     ['BIZ-B1', 'Harbor Grill', 'Restaurant & Dining', 'Jack London', 12, 40000, 2000000, 6, ''],        // a bar at the venue
@@ -456,33 +460,35 @@ task3b: {
     const S = { neighborhoodState: NS, sportsWeek: weeks };
     const nctx = ctxWith({ bl: DBL.map(r => r.slice()), S: JSON.parse(JSON.stringify(S)) });
     const mctx = ctxWith({ bl: DBL.map(r => r.slice()), S: JSON.parse(JSON.stringify(S)) });
-    const nOut = mod.applyBusinessDynamics_(nctx), mOut = box.applyBusinessDynamics_(mctx);
+    const nOut = mod.applyBusinessDynamics_(nctx), mOut = box ? box.applyBusinessDynamics_(mctx) : null;
     const cols = (rs) => ({ rg: rs[0].values, fac: rs[rs.length - 1].values.slice(1) });   // [rev, growth] per row; the Factors column under its armed header
-    return { n: cols(ranges), m: cols(mainRanges), nBars: nctx.summary.sportsWeekBars, mBars: mctx.summary.sportsWeekBars, nOut, mOut };
+    return { n: cols(ranges), m: box ? cols(mainRanges) : null, nBars: nctx.summary.sportsWeekBars, mBars: mctx.summary.sportsWeekBars, nOut, mOut };
   };
   const OAKS = 2, AS = 3;
   const rowsEqual = (r, skip) => r.n.rg.every((v, i) => skip.includes(i) || JSON.stringify(v) === JSON.stringify(r.m.rg[i])) &&
     r.n.fac.every((v, i) => skip.includes(i) || JSON.stringify(v) === JSON.stringify(r.m.fac[i]));
   // the Oaks at home (2 of 3 games home), a winning week; the A's idle
   const home = both({ Oaks: wk({ g: 3, h: 2, signed: 0.4, reach: 0.5, venueShare: 2 / 3 }), "A's": wk({ g: 0 }) });
-  assert('a club on a home-game week: its growth moves by its own week and the Factors cell says "the game week"',
-    home.n.rg[OAKS][1] !== home.m.rg[OAKS][1] && /[Tt]he game week \+\d\.\d\d/.test(home.n.fac[OAKS][0]) && !/[Tt]he game week/.test(home.m.fac[OAKS][0]), home.n.fac[OAKS][0] + ' | ' + home.m.fac[OAKS][0]);
+  assert('a club on a home-game week: the Factors cell says "the game week" and the growth moved up', /[Tt]he game week \+\d\.\d\d/.test(home.n.fac[OAKS][0]) && /growth 10\.80% → 11\.\d\d%/.test(home.n.fac[OAKS][0]), home.n.fac[OAKS][0]);
+  vsMain('the home-week club row against main', '… where main\'s row did not move by a game week', () => [home.n.rg[OAKS][1] !== home.m.rg[OAKS][1] && !/[Tt]he game week/.test(home.m.fac[OAKS][0]), home.n.fac[OAKS][0] + ' | ' + home.m.fac[OAKS][0]]);
   {
     const quiet = mod.bizDriftOne_(CFG, { id: 'BIZ-00074', sector: 'Sports', hood: 'Baylight District', growth: 10.8, revenue: 62949536, stated: 250 }, { streak: 0, win: 0, ship: 0 },
       { sportsWeek: 0.4 * Math.min(1, 2 / 3), coverageDeviation: null, mayorApproval: null }, 110);
     assert('… parts.sports = signed × min(1, venueShare) × bizSportsWeekPp × bizEventShockScale (0.4 × 2/3 × 2 = 0.5333)', Math.abs(quiet.parts.sports - 0.4 * (2 / 3) * 2) < 1e-9, String(quiet.parts.sports));
   }
-  assert('… the club is absent from S.sportsWeekBars (the bars list stays bar-only)', home.nBars && !home.nBars.ids.includes('BIZ-00074') && !home.nBars.ids.includes('BIZ-00005') &&
-    JSON.stringify(home.nBars) === JSON.stringify(home.mBars) && home.nOut.sportsBars === home.mOut.sportsBars, JSON.stringify([home.nBars, home.mBars]));
-  assert('… every bar and every other row (the idle A\'s, Gridiron, the grounds) byte-equal to main', rowsEqual(home, [OAKS]), JSON.stringify([home.n, home.m]));
+  assert('… the club is absent from S.sportsWeekBars (the bars list stays bar-only)', home.nBars && !home.nBars.ids.includes('BIZ-00074') && !home.nBars.ids.includes('BIZ-00005'), JSON.stringify(home.nBars));
+  vsMain('the bars list against main', '… S.sportsWeekBars and the bar count equal to main', () => [JSON.stringify(home.nBars) === JSON.stringify(home.mBars) && home.nOut.sportsBars === home.mOut.sportsBars, JSON.stringify([home.nBars, home.mBars])]);
+  vsMain('the home week\'s other rows against main', '… every bar and every other row (the idle A\'s, Gridiron, the grounds) byte-equal to main', () => [rowsEqual(home, [OAKS]), JSON.stringify([home.n, home.m])]);
   const away = both({ Oaks: wk({ g: 2, h: 0, signed: 0.3, reach: 1, venueShare: 0 }) });
-  assert('an away-only week → the club\'s term is 0: every row equal to main', rowsEqual(away, []) && JSON.stringify(away.nBars) === JSON.stringify(away.mBars), JSON.stringify([away.n.fac[OAKS], away.m.fac[OAKS]]));
+  assert('an away-only week → no game-week term on the club row', !/[Tt]he game week/.test(away.n.fac[OAKS][0]), away.n.fac[OAKS][0]);
+  vsMain('the away week against main', 'an away-only week → the club\'s term is 0: every row equal to main', () => [rowsEqual(away, []) && JSON.stringify(away.nBars) === JSON.stringify(away.mBars), JSON.stringify([away.n.fac[OAKS], away.m.fac[OAKS]])]);
   const other = both({ "A's": wk({ g: 3, h: 3, signed: -0.5, reach: 0.5, venueShare: 1 }), Oaks: wk({ g: 0, signed: 0.9 }) });
-  assert('the A\'s at home: the A\'s row takes it (a loss: "the game week −"), the idle Oaks equal to main, bars equal to main',
-    /[Tt]he game week −\d\.\d\d/.test(other.n.fac[AS][0]) && rowsEqual(other, [AS]) && JSON.stringify(other.nBars) === JSON.stringify(other.mBars), JSON.stringify([other.n.fac[AS], other.n.fac[OAKS]]));
+  assert('the A\'s at home: the A\'s row takes it (a loss: "the game week −"); the idle Oaks takes none', /[Tt]he game week −\d\.\d\d/.test(other.n.fac[AS][0]) && !/[Tt]he game week/.test(other.n.fac[OAKS][0]), JSON.stringify([other.n.fac[AS], other.n.fac[OAKS]]));
+  vsMain('the A\'s home week against main', '… the idle Oaks and every other row equal to main, bars equal to main', () => [rowsEqual(other, [AS]) && JSON.stringify(other.nBars) === JSON.stringify(other.mBars), JSON.stringify([other.n.fac[AS], other.n.fac[OAKS]])]);
   const none = both({ Oaks: wk({ g: 0, signed: 0.7 }), "A's": wk({ g: 0 }) });
   const nothing = both(undefined);
-  assert('a week with no game anywhere (or no week object) → every row equal to main', rowsEqual(none, []) && rowsEqual(nothing, []) && none.nBars === undefined && nothing.nBars === undefined);
+  assert('a week with no game anywhere (or no week object) → no game-week term on any row, no bars list', none.n.fac.concat(nothing.n.fac).every(f => !/[Tt]he game week/.test(f[0])) && none.nBars === undefined && nothing.nBars === undefined);
+  vsMain('the no-game weeks against main', 'a week with no game anywhere (or no week object) → every row equal to main', () => [rowsEqual(none, []) && rowsEqual(nothing, [])]);
   assert('the club key is CLUB_BOOKS_\'s feed key, the keys S.sportsWeek carries (Oaks, A\'s)', global.clubBooks_('BIZ-00074').feed === 'Oaks' && global.clubBooks_('BIZ-00005').feed === "A's" && global.clubBooks_('BIZ-G1') === null);
 }
 console.log('engine.193 (b): institutions settle toward their class normal');
@@ -642,11 +648,14 @@ console.log('engine.375 — the Factors cell (draft)');
 console.log('engine.375 — the week\'s event causes kept, nothing moved');
 {
   // the pre-engine.375 bizDriftOne_ (main 7370e3476 = PROD stage 123) beside this one, on a grid of inputs: every number equal; the causes sum to the pre-clamp events
-  const vm = require('vm'), cp = require('child_process');
-  const mainSrc = cp.execSync('git show 7370e3476:phase05-citizens/applyBusinessDynamics.js', { cwd: __dirname, encoding: 'utf8' });
-  const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_, module: { exports: {} } };
-  vm.createContext(box); vm.runInContext(mainSrc, box);
-  const old = box.bizDriftOne_;
+  const vm = require('vm');
+  const mainSrc = gitShowOrNull('7370e3476', 'phase05-citizens/applyBusinessDynamics.js');
+  let old = null;
+  if (mainSrc) {
+    const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_, module: { exports: {} } };
+    vm.createContext(box); vm.runInContext(mainSrc, box);
+    old = box.bizDriftOne_;
+  }
   let n = 0, same = 0, sums = 0, bad = '';
   const S = [-1, 0, 1], cov = [null, -0.3, 0.05, 0.4], wx = [null, 1, 1.25], sw = [0, -1, 0.6];
   for (const ca of S) for (const ch of S) for (const ia of [false, true]) for (const fl of [false, true]) for (const cd of cov) for (const w of wx) for (const sp of sw) {
@@ -654,14 +663,18 @@ console.log('engine.375 — the week\'s event causes kept, nothing moved');
     const inp = { chaosAtBusiness: ca, chaosInHood: ch, initiativeAdvanced: ia, initiativeFailing: fl, coverageDeviation: cd, weatherImpact: w, sportsWeek: sp,
       vitality: 6, vitalityMedian: 6, mayorApproval: 60, hoodScore: 0.2, classMiddle: 2, taxLevy: n % 5 ? 0 : 900 };
     const ps = { streak: n % 4, win: n % 3, ship: 0 };
-    const a = old(CFG, biz, ps, inp, 110 + (n % 3)), b = mod.bizDriftOne_(CFG, biz, ps, inp, 110 + (n % 3));
-    const strip = (x) => { const q = Object.assign({}, x.parts); delete q.chaos; delete q.initiative; delete q.coverage; delete q.weather; return Object.assign({}, x, { parts: q }); };
-    if (JSON.stringify(strip(a)) === JSON.stringify(strip(b))) same++; else if (!bad) bad = JSON.stringify([a, b]).slice(0, 300);
+    const b = mod.bizDriftOne_(CFG, biz, ps, inp, 110 + (n % 3));
+    if (old) {
+      const a = old(CFG, biz, ps, inp, 110 + (n % 3));
+      const strip = (x) => { const q = Object.assign({}, x.parts); delete q.chaos; delete q.initiative; delete q.coverage; delete q.weather; return Object.assign({}, x, { parts: q }); };
+      if (JSON.stringify(strip(a)) === JSON.stringify(strip(b))) same++; else if (!bad) bad = JSON.stringify([a, b]).slice(0, 300);
+    }
     const raw = b.parts.chaos + b.parts.initiative + b.parts.coverage + b.parts.sports + b.parts.weather;
     const cap = CFG.bizEventCap; if (Math.abs(Math.max(-cap, Math.min(cap, raw)) - b.parts.ev) < 1e-9) sums++;
     n++;
   }
-  assert('every number main returns is returned unchanged (' + n + ' cases)', same === n, bad);
+  if (old) assert('every number main returns is returned unchanged (' + n + ' cases)', same === n, bad);
+  else skipNoGit('7370e3476', 'the pre-engine.375 bizDriftOne_ grid (' + n + ' cases)');
   assert('chaos + initiative + coverage + game week + weather, clamped, = the events part (' + n + ' cases)', sums === n);
   const q = mod.bizDriftOne_(CFG, { id: 'BIZ-Q', sector: 'Retail', hood: 'Temescal', growth: 1, revenue: 1000 }, { streak: 0, win: 0 },
     { chaosAtBusiness: -1, chaosInHood: 0, initiativeFailing: true, coverageDeviation: 0.05, weatherImpact: 1.2, vitality: 6, vitalityMedian: 6, mayorApproval: 60 }, 110);

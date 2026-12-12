@@ -858,6 +858,9 @@ function processRelocations_(ctx, cycle) {
     // and stays appended. No pool on the tab → the bare move.
     var moveDir = upward ? 'up' : 'down';
     var moveWhy = moveWhy_(currentFit.parts, best.parts);
+    // The growth lines describe the hood moved TO as on a good run. A gain that came from leaving a decaying hood for a
+    // steady one is not that: it draws the plain pool of its direction.
+    if (moveWhy === 'growth' && !(best.parts.growth > 0)) moveWhy = '';
     // A move made on the leave flag (the household's own rent past half its income — reason cost or displaced) is
     // not a move of choice: it draws the plain pool of its direction only, which says up or down and no reason.
     var moveWords = moveLine_(ctx, cycle, moveDir, reason === MIGRATION_REASONS.OPPORTUNITY ? moveWhy : '', unit.hood, bestName);

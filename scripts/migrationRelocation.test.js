@@ -776,6 +776,20 @@ console.log('engine.403 Task 13 — move lines from the line library');
       const txt = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4])[0] || '';
       assert('a leave-flag move (rent at 60% of income): reason cost, the plain line of its direction, no why line', !!hk && hk.reason === 'cost' && txt === 'moved from Middleton to ' + hk.neighborhood + ' — PLAIN ' + hk.moveDirection, JSON.stringify([hk && hk.reason, txt]));
     }
+    // a gain that came from leaving a decaying hood for a steady one is not "a hood on a good run": the plain pool
+    {
+      rippleCalls = []; cellIntents = []; appendIntents = [];
+      // Highgate stays the city's growth hood (so Middleton stays steady) but far out of this household's reach
+      const nm = nmValues().map(r => r[1] === 'Highgate' ? r.slice(0, 11).concat([900000, 27000]) : r);
+      const sl = [citizen('POP-9414', 'Dee', 'Kay', 'Fadeside', 120000, { edu: 'masters' })];
+      const ctx = buildCtx(sl, [], () => 0.0, nm);
+      const all = {}; ['up', 'down'].forEach(d => { all['lifeEvent.move.' + d] = L('PLAIN ' + d); ['rent', 'growth', 'level'].forEach(w => { all['lifeEvent.move.' + d + '.' + w] = L('WHY ' + d + ' ' + w); }); });
+      ctx.summary.contentLedger = { lines: all };
+      runBoth(ctx);
+      const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
+      const txt = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4])[0] || '';
+      assert('decay → steady, the run gained most: no growth line, the plain line of its direction', !!hk && hk.neighborhood === 'Middleton' && hk.moveWhy === '' && txt === 'moved from Fadeside to Middleton — PLAIN up' && ctx.summary.neighborhoodTrajectory.Middleton.trajectory === 'steady' && ctx.summary.neighborhoodTrajectory.Fadeside.trajectory === 'decay', JSON.stringify([hk && [hk.neighborhood, hk.moveWhy, hk.moveDirection], txt, ctx.summary.neighborhoodTrajectory && ctx.summary.neighborhoodTrajectory.Middleton]));
+    }
   } finally { delete global.eclPoolLines_; delete global.eclUrnPick_; }
   assert('without the urn in scope (a harness): the bare move', bare.texts[0] === 'moved from Lowmarket to Highgate', bare.texts[0]);
   assert('no coded move phrase is left in the engine file', !/moving up from|for a better fit|income fit favored|between household income and housing costs/.test(MTsrc.replace(/\/\/.*$/gm, '')));

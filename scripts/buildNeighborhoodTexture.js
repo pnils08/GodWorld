@@ -212,7 +212,7 @@ function assembleHoodSources(hood, slicer, worldEvents, venues, cityEventsByHood
   const s = slicer.slice(hood);
   if (s && s.state) {
     if (s.state.housingPressure && s.state.housingPressure !== 'none') {
-      grounding.push(`housing pressure: ${s.state.housingPressure}`);
+      grounding.push(`housing demand: ${s.state.housingPressure}`);
     }
     const band = incomeBand(s.state.medianIncome);
     if (band) grounding.push(`economic texture: ${band}`);

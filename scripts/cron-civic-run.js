@@ -376,7 +376,7 @@ function ailmentPerception(p) {
   if (/Sentiment/i.test(sig)) feels.push('the mood is slipping');
   if (/RetailVitality/i.test(sig)) feels.push('storefronts are quieter');
   if (/CrimeIndex/i.test(sig)) feels.push('crime is being felt more');
-  if (/HousingPressure/i.test(sig)) feels.push('housing pressure is building');
+  if (/HousingPressure/i.test(sig)) feels.push('housing demand is building');
   switch (p.type) {
     case 'math-imbalance':
       return where + ' since the last reading: ' + (feels.length ? feels.join(', ') : 'several quality-of-life signals moved') + '.';

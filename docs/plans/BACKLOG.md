@@ -507,6 +507,7 @@ Five research rows had no owning doc (pointer was inline text or an external wat
 - **research.8** — Hermes Agent (NousResearch) reference architecture monitoring. Was `needs-info`, owner research-build. Original pointer cell: external-watch
 - **research.10** — Arc engine grafts + Patterns A/B/D in idea-park (chaos-cars sibling, deferred). Was `blocked`, owner research-build / engine-sheet. Original pointer cell: inline-park (S190 grilling artifacts)
 - **Faith houses with tradition names** (no row; builder 2026-11-29: "it's something to get around to eventually, it's not really a fun game to have all these silly modern man made churches"; same day: "faith is the same for everyone, creating man made to apply it or generating their own diety or way to apply faith is a hate mechanism"). 4 of 16 `Faith_Organizations` rows at C117 carry a masjid / church / temple / synagogue name. Trigger: his word. Names are his.
+- **engine.264** — The maker's hand: a builder intake tab the sim never sees (ruled 2026-09-29, [[2026-09-26-future-build-ideas]] §Builder rulings). Was `needs-info`, owner research-build. Cancelled for now on the builder's word 2026-12-11; returns only on his word.
 
 
 ### Parked from ROLLOUT 2026-10-07 (engine-sheet, builder: rollout holds current work and waits only)
@@ -587,3 +588,4 @@ Tracking for future adoption, not building. Dropped on the move: the Drive OAuth
 - **Article name index** — promoted to a plan 2026-10-19 (builder: master Bay Tribune index + assignment-time pre-check): ROLLOUT pipeline.84, [[2026-10-19-bay-tribune-master-index]]. Entry kept as a pointer.
 - 2026-09-29 — Added §Parked ideas and external watches (research.3/5/7/8/10 moved from ROLLOUT_PLAN, which had no owning doc for them).
 - 2026-10-28 — engine.303 (compression out of the Cycle) parked from ROLLOUT on the builder's ruling: work for when fires near the time limit (engine-sheet).
+- 2026-12-11 — engine.264 (the maker's hand) parked from ROLLOUT on the builder's word: cancelled for now (research-build).

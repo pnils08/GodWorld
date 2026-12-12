@@ -74,12 +74,14 @@ pointers:
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
-| (none yet) | | | |
+| Wiring card: `S.relocationPressureDeltas` | engine-wiring agent | in-session 2026-12-11 (not filed) | read-only — headline checked in code |
 
 ### Agreed
 
 | # | Item | Held by | Sources |
 |---|---|---|---|
+| A1 | `S.relocationPressureDeltas` never crosses a Cycle: `ctx.summary` is rebuilt each fire (`godWorldEngine2.js:628`), the trajectory engine reads it (`neighborhoodTrajectoryEngine.js:173,249`) before the migration engine writes it (`migrationTrackingEngine.js:918-922`; phase order `godWorldEngine2.js:776-777`), and no carry saves it. The arrival / departure part of today's HousingPressure has never run — the number is the growth counter alone. Step 2 replaces it | engine-wiring card · es (checked in code) | wiring card 2026-12-11; the lines named |
+| A2 | Step 2's carry copies the working sibling: `S.relocationNetFlow` → `compactRelocationFlow_` (`finalizeCycleState.js:560`, saved `:692` as PREV_RELOC_FLOW_JSON via `saveCarryForwardBlob_`, `loadPreviousEvening.js:125`) → `seedCarriedRelocationFlow_` (`loadPreviousEvening.js:518`). Per-hood ints, well under the 9 KB prop cap | engine-wiring card | the lines named |
 
 ### Needs proof
 
@@ -97,6 +99,8 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S848) — Wiring card on the move carry: the relocation pressure deltas never reach the next Cycle (dead since engine.93); step 2's carry copies PREV_RELOC_FLOW_JSON's path.
 
 - 2026-12-11 (engine-sheet, S848) — Step 1 built now on his word (agy read stays owed, advice not a gate): rent terms kept, hood number / degree / age terms and the Neighborhood_Map read out. Bench: PROD stage 123 vs + step 1, C120–C123 each arm.
 

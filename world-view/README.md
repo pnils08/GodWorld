@@ -168,6 +168,46 @@ Builder, on Grand Lake: "I see some signs stuck half in the buildings on grand l
 - These numbers are drawing choices off the cycle path. They are not a hood table for the engine and nothing in `phase*/` may read them.
 - Links: `#west-oakland` opens on a place; `#west-oakland-at-40` opens 40% of the way down its street.
 
+## A street's own look (2026-12-12)
+
+Asked 2026-12-12: the neighborhoods more unlike each other, the buildings better to look at. Before: all 22 streets shared one pavement, kerb, road, lamp post and flat roof line and differed by wall kind, colour and height; seven read as the same tan two-storey row (Dimond, Laurel, East Oakland, Piedmont Ave, Grand Lake, Temescal, Eastlake), three as the same grey blocks (Adams Point, San Antonio, Brooklyn), and the blocks by Fruitvale station were office glass.
+
+- **Switch:** `LOOK=1 node world-view/build.js`. Off by default: not seen on a phone and not approved. With it off the page's data is the page before, value for value (compared 12-12, C119).
+- **Two sources, as §Neighborhood character and STREET_CHARACTER already work:**
+  - `hoods.js` `look` — one entry a neighborhood, read off phrases of its canon paragraph (`why`). `build.js` refuses to build and `worldViewCheck.js` (`look`) fails if a phrase is not in INSTITUTIONS.md.
+  - `build.js` `STREET_FURN` — what stands on the pavement, by the sheet's own label for the street (`Neighborhood_Map.EmployerCharacter`, 17 labels), never by neighborhood. Carried to the page as `lay.furn`.
+- **Drawn by `life-look.js`** (`LIFE.look(kit)`, after the lots, lamps and traffic, before the people): the pavement's own paving and tone, old track or patches in the road, a head on each lamp post, the line along each roof (cornice, stepped parapet, tiled eave, coping), what stands on roofs (water tanks, plant, terraces, panels, masts, tower crowns), what stands proud of a front under the wall's own windows (iron, concrete and glass balconies, fire escapes, bay windows, shutters), a house's front garden (lawn, path, picket, hedge, tall hedge, low wall), a planted kerb strip, pavement furniture at the kerb and at a business's front (tables where food or drink is sold), a hoarding across an unbuilt lot on a street the sheet calls construction, paper lanterns over Chinatown, a stone rail along Lake Merritt's water.
+- **In `build.js`** (LOOK only): a building takes one of its street's wall colours (`look.tones`); the blocks within 38 m of a station are new housing (`flats`: a panelled wall with wide windows, glass balconies), as is a street whose look says so (Brooklyn).
+- **Kept:** every draw is from a stream of its own (`<street>|look…`, `<street>|tones`), so lots, businesses, homes, people and traffic fall where they did. Nothing is lettered; a flag, a banner and a sign board are plain colour. People keep off what stands on the pavement (`kit.solids`). A lot under scaffolding, a works and a firm of the boom keep the front they had.
+- **Weight:** a frame takes the same time with it as without (headless, 960x600: West Oakland 39 ms against 46, Chinatown 33 against 37, San Antonio 20 against 26, Glenview 20 against 21); up to 7 draws a street. The page grows by the module, about 30 KB.
+
+| Street | Wears | Read off |
+|---|---|---|
+| West Oakland | brick paving, old track in the road, corniced lofts, water tanks | "warehouses and rail yards that became the first campuses" |
+| Brooklyn | pale new-build flats, glass balconies, roof terraces and panels, mast lamps | "The newest mid-rise housing in the city after Baylight" |
+| Downtown | stone paving, tower crowns, mast lamps | "towers, headquarters, City Hall, the courts" |
+| Chinatown | reds, ochres and greens, tiled eaves, iron balconies, lanterns over the road | "Family businesses that predate every campus in West Oakland", "culturally anchored" |
+| Jack London | brick paving, corniced brick, tanks, fire escapes | "Warehouse district turned nightlife and waterfront-office corridor" |
+| Fruitvale | painted fronts, tiled eaves, shutters; new housing by the station | "Retains the multigenerational core underneath the new arrivals", "new housing above the platform" |
+| San Antonio | concrete walk-ups with solid balconies, dishes and plant on the roofs | "Where the people who service the boom actually live" |
+| Dimond | faded colours, stepped shop tops, shutters | "the district still living down a past era" |
+| Glenview | house colours, picket fences, a planted kerb | "intact, small, unremarkable" |
+| Ivy Hill | tall hedges in front of every house | "the smallest and quietest of the D4 villages" (its `q`: "Residential to the point of invisibility") |
+| East Oakland | mixed fronts, plant on roofs, hoardings across unbuilt lots | "Twenty years of boom reached here last and is arriving fast" |
+| Piedmont Ave | cream and sage fronts, cornices, bay windows, globe lamps | "boutique and medical corridor serving the lake-ring money" |
+| Temescal | worn paving, a patched road, plain tops — nothing added | "the area the boom left behind" |
+| Rockridge | stone paving, clipped hedges, a planted kerb, globe lamps | "earned money rather than inherited, doctors and directors" |
+| Adams Point | mixed cool fronts, iron balconies, roof terraces | "dense lake-ring spillover immediately north of the lake" |
+| Grand Lake | warm pastels, stepped tops, shutters | "the lake ring's public face" |
+| Eastlake | plain coping on the block side, low garden walls on the house side | "the boundary is visible walking it" |
+| Laurel | house colours, picket fences | "the family belt that stayed reachable" |
+| KONO | corniced brick, tanks, fire escapes | "Cultural-event density" |
+| Lake Merritt | cream stone fronts, deep cornices, bay windows, globe lamps, a stone rail on the water | "old Oakland's elite address", "Inherited money rather than made money" |
+| Uptown | corniced brick in plum, tanks, terraces, fire escapes | "central arts, dining, and nightlife district" |
+| Baylight District | glass balconies on the towers, crowns, terraces, mast lamps | "state-of-the-art living built around the game", "3,200 residential units" |
+
+- **Open:** the look is not approved. Not seen on a real phone. Lanterns in Chinatown and the plain flags Downtown are drawing choices off the phrases, flagged for a yes or no. Rooms inside a building are not touched by this.
+
 ## Building fronts (2026-11-14)
 
 - Walls: `wallPair()` in `template.html` paints one tile per wall kind and share of lit windows (brick courses, render with string courses, cast concrete panels, a glass curtain wall, boarded houses), with windows set back into the wall: head, sill, frame, bars, glass with a little sky in it, and rooms behind the lit ones (curtains, blinds, a lamp; office floors behind glass). A building repeats the tile by whole bays across and whole floors up from the pavement (`walled()`; the counts are left on the lot as `p.B`, `p.F`).

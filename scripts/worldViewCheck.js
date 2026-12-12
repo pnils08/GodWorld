@@ -337,6 +337,18 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const landmark = sources.style?.LANDMARKS?.[key];
       if (landmark && !sources.canon?.includes(landmark)) fail('canon', h.name, `landmark absent from canon: ${landmark}`);
     }
+    // The street's own dress (hoods.js look; drawn only on a page built with LOOK=1): every entry names at least one
+    // phrase of the canon file, and each is in it. New-build walls and pavement furniture are on a page only when the
+    // look is on.
+    if (st?.look) {
+      const why = Array.isArray(st.look.why) ? st.look.why : [];
+      if (!why.length) fail('look', h.name, 'a look with no canon phrase');
+      for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('look', h.name, `look phrase absent from canon: ${w}`);
+    }
+    if (!build.data?.look) {
+      if (h.lay?.furn) fail('look', h.name, 'pavement furniture on a page built without the look');
+      for (const p of h.lay?.parcels || []) if (p.wall === 'flats') fail('look', p.id, 'a new-build wall on a page built without the look');
+    }
     const biz = arr(h.biz, `${h.name}.biz`);
     for (const b of biz) {
       if (!b || !b.id) { fail('business', h.name, 'missing business id'); continue; }

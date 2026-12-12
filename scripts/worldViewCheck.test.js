@@ -185,6 +185,14 @@ test('canon is checked independently of canonProblems and catches changed screen
   rejects('canon', f => { f.build.canonProblems.push('SYNTHETIC missing landmark'); });
   rejects('canon', f => { f.sources.style[f.hood.name].set = ['synthetic']; f.sources.style.LANDMARKS.synthetic = 'SYNTHETIC absent landmark'; });
 });
+test('a street look hangs off canon phrases, and its lots and furniture stay off a page built without it', () => {
+  const withLook = f => { f.sources.style[f.hood.name].look = { why: ['SYNTHETIC canon phrase'], pave: 'slab' }; f.build.data.style[f.hood.name] = f.sources.style[f.hood.name]; };
+  { const f = fixture(); withLook(f); assert.deepEqual(check(f).filter(x => x.startsWith('look ')), []); }
+  rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = []; });
+  rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
+  rejects('look', f => { f.hood.lay.furn = { kerb: ['bench'], shop: [] }; });
+  rejects('look', f => { f.hood.lay.parcels[1].wall = 'flats'; });
+});
 test('sex and role resolve to the actual snapshot rather than arbitrary prefix guesses', () => {
   rejects('sex', f => { f.person.g = 'm'; });
   rejects('sex', f => { f.sources.ledger[0].Gender = 'fictional'; });

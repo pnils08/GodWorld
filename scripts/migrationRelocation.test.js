@@ -780,5 +780,16 @@ console.log('engine.403 Task 13 — move lines from the line library');
   assert('without the urn in scope (a harness): the bare move', bare.texts[0] === 'moved from Lowmarket to Highgate', bare.texts[0]);
   assert('no coded move phrase is left in the engine file', !/moving up from|for a better fit|income fit favored|between household income and housing costs/.test(MTsrc.replace(/\/\/.*$/gm, '')));
 }
+// ═══ engine.403: the hood line a desk gets at 8 or above says demand, as ruled word for word 2026-12-12 ═══
+console.log('engine.403 — the high-number hood line says housing demand');
+{
+  const TRsrc = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8');
+  const TR = new Function(TRsrc + '\nreturn { emitTrajectoryHooks_ };')();
+  const hooksAt = (p) => { const c = { summary: {} }; TR.emitTrajectoryHooks_(c, 120, 'Downtown', 'steady', 'steady', 5, p); return c.summary.storyHooks || []; };
+  const hi = hooksAt(10);
+  assert('a hood at 10: one hook, HOUSING_DEMAND_HIGH, the ruled words', hi.length === 1 && hi[0].hookType === 'HOUSING_DEMAND_HIGH' && hi[0].description === 'Downtown housing demand at 10/10: one of the most wanted neighborhoods in the city, hard to get into' && hi[0].severity === 7 && hi[0].domain === 'COMMUNITY' && hi[0].housingPressure === 10, JSON.stringify(hi));
+  assert('the bar is unchanged: 8 fires, 7.5 does not', hooksAt(8).length === 1 && hooksAt(7.5).length === 0);
+  assert('no "rents climbing", "stretching to stay" or "housing pressure at" left in the file', !/rents climbing|stretching to stay|housing pressure at|HOUSING_PRESSURE_HIGH/.test(TRsrc));
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

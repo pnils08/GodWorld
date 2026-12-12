@@ -41,7 +41,7 @@
  * - NEIGHBORHOOD_RISING   (severity 5): trajectory flips to growth
  * - NEIGHBORHOOD_COOLING  (severity 6): trajectory flips to decay
  * - NEIGHBORHOOD_BOOM     (severity 7): growth sustained, momentum >= 8
- * - HOUSING_PRESSURE_HIGH (severity 7): pressure >= 8
+ * - HOUSING_DEMAND_HIGH  (severity 7): HousingPressure >= 8 — the cell is housing demand (engine.403, ruled 2026-12-12)
  *
  * ============================================================================
  */
@@ -453,10 +453,11 @@ function emitTrajectoryHooks_(ctx, cycle, neighborhood, prevTrajectory, trajecto
 
   if (pressure >= 8) {
     push({
-      hookType: 'HOUSING_PRESSURE_HIGH',
+      hookType: 'HOUSING_DEMAND_HIGH',
       domain: 'COMMUNITY',
       severity: 7,
-      description: neighborhood + ' housing pressure at ' + pressure + '/10: rents climbing, households stretching to stay',
+      // engine.403 (ruled 2026-12-12): the number is how wanted the hood is. Rents do not rise and no one is stretched out.
+      description: neighborhood + ' housing demand at ' + pressure + '/10: one of the most wanted neighborhoods in the city, hard to get into',
       cycleGenerated: cycle,
       neighborhood: neighborhood,
       housingPressure: pressure

@@ -178,6 +178,12 @@ pointers:
 
 ## Changelog
 
+- 2026-12-12 16:23 (engine-sheet, S852) — **LIVE: PROD stage 129 @264** = stage 128 + 3 files at `bf0bfc9c7` (entry-only rule, the hood line in the ruled words, the two rent lines out); landed on main `57976f174` with the coupling map and stub map. Bench: nine fires PASS, 0 new errors — household moves C120–C123 35 on live code, 13 under the rule; West Oakland loses 14, then none; moves into a hood at 8.5 or above 5, then 6 (`output/engine-sheet/2026-12-12-e403-entry/RESULTS.md`). C120 read: the moves are few, no wave out of a hood at 8 or above, HOUSING_DEMAND_HIGH in the ruled words, 0 rent lines, 0 new errors; engine.381's read that week carries two changes (step 1 and this). Seen on the bench in both arms, not built: Marisol Rivera (POP-01062) carries the leave flag four Cycles and never moves. Open: move lines (e403-lines, rebase on stage 129); remaining readers — slice labels 'housing pressure', the drafter's `displacement` field and its two stub lines, Friction tag, crisis 'Housing Squeeze', schools, QoL, credit, ten-week verdict, the housing motion's words.
+
+- 2026-12-12 (engine-sheet, S852) — Readers' words, second: ruled — the two citizen rent lines at dialHoodPressureBar come out (34–40 a week live; 74 over C118–C119). Built on `e403-words` (`bf0bfc9c7`); `testNeighborhoodLoop` C2g asserts none fires; its C2g3 / C8f fail on main the same way (gap log). Bench: arm c = stage 128 + entry-only + both wordings, one C120 fire (`run-words.sh`) after the two-arm run.
+
+- 2026-12-12 (engine-sheet, S852) — Readers' words, first: the hood line at 8 or above ruled word for word — 'X housing demand at N/10: one of the most wanted neighborhoods in the city, hard to get into', type HOUSING_DEMAND_HIGH. Built on `e403-words` (`9fd33efd5`, on e403-entry; worktree `/root/GodWorld-e403words`); one file, no reader keys on the type name. Bench: one fire with e403-entry after the two-arm run.
+
 - 2026-12-12 (engine-sheet, S852) — Task 13 built on e403-lines: a move's words from lifeEvent.move pools by direction and why, coded phrases out, the run's dice untouched. Line brief written for six pools; grok is not signed in.
 
 - 2026-12-12 (engine-sheet, S852) — Ruled: the entry-only rule stays as built; the move for a hood's good run returns through the citizen's aim (engine.286, research-build). With no own-hood term `demand` cannot be a move's largest gain: the whys are rent, growth, level.

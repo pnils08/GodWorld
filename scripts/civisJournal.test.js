@@ -50,6 +50,20 @@ assert.doesNotMatch(prompt.user.split('YOUR PRIOR JOURNAL ENTRIES')[0], /\b(?:cy
 fs.writeFileSync(path.join(prev, 'meta.json'), JSON.stringify({ cycle: 997 }));
 assert.throws(() => journal.loadFrame(999, root), /previous beat dump cycle mismatch/);
 fs.writeFileSync(path.join(prev, 'meta.json'), JSON.stringify({ cycle: 998 }));
+// pipeline.133: across a census method change (cj-2 last week, cj-3 this week) last week's hood counts are
+// another basis — no demographic movement; the crime movement (another tab) still reads. Same method both
+// weeks reads exactly as with no census on disk.
+{
+  const censusFile = path.join(beats, 'Care_Justice_Census.jsonl');
+  const cityRow = (cycle, method) => JSON.stringify({ Cycle: String(cycle), System: 'hospital', GeographicScope: 'city', Neighborhood: '', IntakeType: 'all', MethodVersion: method, Completeness: 'complete', BedsOccupied: '6' });
+  fs.writeFileSync(censusFile, cityRow(998, 'cj-2') + '\n' + cityRow(999, 'cj-3') + '\n');
+  assert.deepEqual(journal.loadFrame(999, root).deltas, ['Test District: recorded incidents fell']);
+  fs.writeFileSync(censusFile, cityRow(998, 'cj-3') + '\n' + cityRow(999, 'cj-3') + '\n');
+  assert.deepEqual(journal.loadFrame(999, root).deltas, frame.deltas);
+  fs.writeFileSync(censusFile, cityRow(998, 'cj-2') + '\n' + cityRow(999, 'cj-2') + '\n');
+  assert.deepEqual(journal.loadFrame(999, root).deltas, frame.deltas);
+  fs.unlinkSync(censusFile);
+}
 for (const name of ['IDENTITY.md', 'LENS.md', 'RULES.md']) {
   assert.ok(prompt.system.includes('TEST-ONLY ' + name + ' voice context'));
 }

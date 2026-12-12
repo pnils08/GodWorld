@@ -220,8 +220,9 @@ function emitHeader(cycle, rileyCurr, calendar, sportsRows) {
  * same censusTrail the health slices use, so the summary and the desks' packets
  * carry one number per fact. Before this it counted open Hospital_Ledger rows —
  * tracked patients only — and printed "0 in care" over a census of 75 (C111).
- * No load %: the census counts the 22-hood table, and hospitalBaseCapacity (100)
- * is the tracked scale (2026-09-30 ruling: never read city-scale occupancy
+ * No load %: the census counts every resident of the 22 hoods (method cj-3,
+ * pipeline.133 — the hood table sums to the city), and hospitalBaseCapacity (100)
+ * is a tracked-scale number (2026-09-30 ruling: never read city-scale occupancy
  * against a tracked-scale capacity). Null when the cycle has no city row.
  */
 function hospitalCensusFor(censusRows, cycle) {

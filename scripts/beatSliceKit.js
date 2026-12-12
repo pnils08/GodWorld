@@ -204,11 +204,16 @@ function isMediaStaff(profiles, popid) {
   return !!(r && /^y/i.test(String(r['MED (y/n)'] || '').trim()));
 }
 
-/** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw. */
+/** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw.
+ *  pipeline.133: Neighborhood_Demographics across a census method change (cj-2 → cj-3, the table restated to
+ *  every resident) is BASIS_CHANGED — no prior Cycle, so no week-over-week figure (lib/censusBasis.js). */
 function prevTabRows(root, tab) {
   const dir = path.join(root, 'output', 'beats', 'prev');
   const meta = loadJson(path.join(dir, 'meta.json'));
   if (!meta) return { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
+  if (tab === 'Neighborhood_Demographics' && require('../lib/censusBasis').demographicsBasisChange(path.join(root, 'output', 'beats')).changed) {
+    return { state: 'BASIS_CHANGED', vs: null, rows: [] };
+  }
   try {
     const rows = fs.readFileSync(path.join(dir, tab + '.jsonl'), 'utf8').split('\n')
       .filter(Boolean).map(line => JSON.parse(line));

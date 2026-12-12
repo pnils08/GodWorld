@@ -463,7 +463,7 @@ Object.assign(FILLS, {
   }),
   'EMS-DIR': made('hospital intakes ambulance illness injury', async (k) => {
     await k.census('Hospital intakes', 'hospital', null, { care: true });
-    await k.whole('Tracked residents in the hospital ledger', 'Hospital_Ledger');
+    await k.whole('Residents on the hospital ledger', 'Hospital_Ledger');   // p133: no "tracked" in what a worker is handed
     await k.whole('Residents waiting on a cause', 'Health_Cause_Queue');
     await k.chaos('Ambulance events, every Cycle on the sheet', ['ambulance']);
     await k.demographics('Residents sick, by neighborhood', ['Sick', 'Students', 'Adults', 'Seniors']);
@@ -474,7 +474,7 @@ Object.assign(FILLS, {
   'MED-EXAM': made('deaths cause of death', async (k) => {
     await k.deaths('Residents on the archive as deceased');
     // the two below as the sheet holds them, old rows included (builder 2026-11-16: "As the sheet holds them")
-    await k.whole('Tracked residents in the hospital ledger', 'Hospital_Ledger');
+    await k.whole('Residents on the hospital ledger', 'Hospital_Ledger');
     await k.whole('Residents waiting on a cause', 'Health_Cause_Queue');
     // the chaos cars and events in his scope are his records too (builder 2026-11-16: "as the data is the job the events
     // are also in their scope"; on him: "Ambulance calls + health events")

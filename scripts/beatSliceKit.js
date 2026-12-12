@@ -255,7 +255,7 @@ function employerLine(b) {
  *  Active row whose id resolves on Business_Ledger — SELF_EMPLOYED / UNTRACKED / blank / unresolved / Retired get nothing
  *  (design, not a gap). The pay is always the employer's average (avgPayText), never the person's. Bumping KIT_VERSION
  *  rebuilds every cached slice. */
-const KIT_VERSION = 'KIT-2';   // KIT-1 Cut 2 work cards; KIT-2 Cut 5 the week
+const KIT_VERSION = 'KIT-3';   // KIT-1 Cut 2 work cards; KIT-2 Cut 5 the week; KIT-3 p133 the census lines carry the city's numbers and names only
 function bizIndex(rows) {
   return new Map((rows || []).filter(b => b && b.BIZ_ID).map(b => [String(b.BIZ_ID).trim(), b]));
 }
@@ -946,8 +946,11 @@ function courtCases(judicialRows, treasuryRows, cycle, profiles, src) {
  * summed on top of them, and `city` is never added to the hoods. A row whose
  * Completeness is not `complete` keeps its numbers off the facts and says so.
  * `demandByHood` (hoodKey → number) is the demand side (incidents — Crime_Metrics
- * IncidentCount — or sick residents); `namesByHood` (hoodKey → [names]) is the tracked people on the
- * ledger for that system, so every hood line ends in names or "none tracked".
+ * IncidentCount — or sick residents); `namesByHood` (hoodKey → [names]) is the people the ledger holds in
+ * that system at the close (custody: StatusNow pending/held; care: admitted by and not discharged at the Cycle).
+ * p133 (2026-12-11): the reader is handed the city's numbers and these people by name — never the census's
+ * tracked / other-resident split (TrackedIntakes, TrackedOccupancy, OtherResident*), which stays on the read
+ * object for the code and never reaches a line.
  */
 function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = {}) {
   const mine = (censusRows || []).filter(r => Number(r.Cycle) === Number(cycle) && String(r.System || '') === system);
@@ -996,16 +999,17 @@ const TRAIL_WORDS = {
 // exits (Exits), each labelled; the citywide line the same, plus one line of intakes by kind off the typed rows.
 function trailLine(t, system) {
   const w = TRAIL_WORDS[system];
-  if (!t.complete) return t.hood + ': census ' + t.completeness + ' this cycle — numbers withheld' + (t.names.length ? '; on the ledger: ' + t.names.join(', ') : '');
+  if (!t.complete) return t.hood + ': census ' + t.completeness + ' this cycle — numbers withheld' + (t.names.length ? '; ' + w.occ + ': ' + t.names.join(', ') : '');
   const bits = [];
   if (t.demand != null) bits.push(fmtInt(t.demand) + ' ' + (Number(t.demand) === 1 ? w.demandOne : w.demand));
-  bits.push(fmtInt(t.intakes) + ' ' + w.intake + ((t.intakes || 0) === 1 ? '' : 's') + (t.tracked ? ' (' + t.tracked + ' tracked)' : ''));
+  bits.push(fmtInt(t.intakes) + ' ' + w.intake + ((t.intakes || 0) === 1 ? '' : 's'));
   if (t.exits != null) bits.push(fmtInt(t.exits) + ' ' + w.exit);
-  bits.push(fmtInt(t.closing) + ' ' + w.occ + ' at the close' + (t.otherOcc != null && t.trackedOcc != null ? ' (' + t.trackedOcc + ' tracked, ' + t.otherOcc + ' other residents)' : ''));
+  bits.push(fmtInt(t.closing) + ' ' + w.occ + ' at the close');
   if (w.beds && t.beds != null) bits.push(t.beds + ' ' + w.beds + ' occupied');
-  // Names come off the ledger; a tracked count with no name is a sports-clock citizen (the sports desks') or a lost write.
+  // p133: the people the ledger holds there at the close, by name, under the line's own occupancy word. No name, nothing
+  // more: a census count of ledger people with no name here (a sports-clock citizen, or a lost write) is not the reader's.
   return t.hood + ': ' + (t.opening != null ? fmtInt(t.opening) + ' ' + w.occ + ' at the open; ' : '') + bits.join(' → ') +
-    '; tracked: ' + (t.names.length ? t.names.join(', ') : (t.trackedOcc > 0 ? 'tracked residents not named on this beat' : 'none tracked'));
+    (t.names.length ? '; ' + w.occ + ': ' + t.names.join(', ') : '');
 }
 /** The intakes by kind at one scope, from the typed rows — only when the system records more than one kind. */
 function kindLine(t, system) {
@@ -1026,7 +1030,7 @@ function censusFacts(trail, system, src, maxHoods = 4) {
     facts.push({
       text: c.complete
         ? 'Citywide ' + (system === 'judicial' ? 'custody' : 'hospital') + ' this cycle: ' + fmtInt(c.intakes) + ' ' + w.intake + ((c.intakes || 0) === 1 ? '' : 's') +
-          (c.tracked != null ? ' (' + c.tracked + ' tracked, ' + c.other + ' other residents)' : '') + '; ' +
+          '; ' +
           (c.opening != null ? fmtInt(c.opening) + ' ' + w.occ + ' at the open, ' + fmtInt(c.closing) + ' at the close' : fmtInt(c.closing) + ' ' + w.occ + ' at the close') +
           (w.beds && c.beds != null ? ', ' + c.beds + ' ' + w.beds + ' occupied' : '') + (c.exits ? '; ' + c.exits + ' ' + w.exit : '')
         : 'Citywide ' + (system === 'judicial' ? 'custody' : 'hospital') + ' census is ' + c.completeness + ' this cycle — the city number is withheld',
@@ -1039,7 +1043,7 @@ function censusFacts(trail, system, src, maxHoods = 4) {
   return facts;
 }
 
-/** Tracked names per hood off the two ledgers, for the census trail. */
+/** The names per hood off the two ledgers, for the census trail (custody: StatusNow pending/held; care: in care at the Cycle). */
 function custodyNamesByHood(judicialRows, profiles) {
   const m = new Map();
   for (const c of judicialRows || []) {

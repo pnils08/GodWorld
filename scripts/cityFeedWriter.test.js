@@ -47,4 +47,16 @@ t('two seats share only with different write models', () => { assert.deepStrictE
 t('a free seat gets no entry', () => { assert.deepStrictEqual(C.seatsFor('a', 'p-slayer', pk), ['a']); for (const s of C.FREE_SEATS) assert.deepStrictEqual(C.seatsFor(s, 'a', pk), []); });
 t('the hook and seed decks are not readable', () => { assert.ok(!C.RECORD_TABS.includes('Story_Hook_Deck')); assert.ok(!C.RECORD_TABS.includes('Story_Seed_Deck')); assert.ok(/No such record/.test(C.recordRead({ tab: 'Story_Seed_Deck', match: 'x' }))); });
 t('the row shape matches the header', () => { const row = C.toRow('faith', 117, 1, { rows: [1], event: 'E.', history: [], questions: ['Q?'], names: ['Temple Beth Or'] }, facts, ['elliot-graye']); assert.deepStrictEqual(Object.keys(row), C.HEADER); assert.strictEqual(row.StoryAngle, 'Q?'); });
+// p133: the census read hands the city's numbers only — the tracked / other-resident columns never reach the writer.
+t('p133: a census record read carries no tracked / other-resident split', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-cityfeed-'));
+  fs.mkdirSync(path.join(root, 'output', 'beats'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'output', 'beats', 'Care_Justice_Census.jsonl'), JSON.stringify({ Cycle: '119', System: 'hospital', GeographicScope: 'city', IntakeType: 'all',
+    TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34', OpeningOccupancy: '68', ClosingOccupancy: '69', TrackedOccupancy: '1', OtherResidentOccupancy: '68', BedsOccupied: '68', Exits: '35' }) + '\n');
+  const out = C.recordRead({ tab: 'Care_Justice_Census', match: 'cycle: 119' }, root);
+  assert.strictEqual(out, 'Care_Justice_Census row 2 | Cycle: 119 | System: hospital | GeographicScope: city | IntakeType: all | TotalIntakes: 36 | OpeningOccupancy: 68 | ClosingOccupancy: 69 | BedsOccupied: 68 | Exits: 35');
+  assert.ok(!/tracked|other ?resident/i.test(out));
+  fs.rmSync(root, { recursive: true, force: true });
+});
 console.log('cityFeedWriter.test.js — ' + n + ' passed');

@@ -44,6 +44,22 @@ pointers:
 - **Order that follows:** the fall-back count is only clean once the leaving score stops counting the hood number (and the degree, E). Until then the number would be fed by the moves the old number made.
 - Draft scale used for the picture (a starting dial, World_Config): 10 x (fall-back moves out in the last 4 Cycles + people in squeezed households) / (10% of the hood's tracked residents), capped at 10. Script: scratchpad `picture403b.js` (read-only).
 
+## Move lines from the line library (Task 13 — direction given 2026-12-12; design by engine-sheet, not built)
+
+**Direction:** the coded move phrases come out; a move's line is drawn from Event_Content_Ledger by weight, chosen by what the move was. Housing demand keeps an effect on moving. A move to a lower-priced hood is not ruled out.
+
+**What a move is, in the code's own parts.** `scoreHoodFit_` (`migrationTrackingEngine.js:546-562`) adds four parts for a household in a hood: rent near 30% of its income (0–4), the hood's run (+1.5 growth, −2 decay), minus the demand number ÷ 4, the household's income near the hood median (0–3). A move happens when the best admitted hood beats the household's own by 1.5. The household's own hood takes the same subtraction as any other.
+
+**Worked on the record (hood state from the C116 / C117 beat files):** Benji Dillon, C117, Rockridge → Piedmont Ave. At his income the rent and income parts read 0 in every hood. Rockridge: steady, number 3.5 → −0.88. Piedmont Ave: growth, number 1.5 → +1.13. Margin 2.0: 1.5 from Piedmont Ave's growth run, 0.5 from its lower number. The line said "leaving Rockridge for a better fit". On today's values the Jack London, Uptown and Downtown leavers (Almanzar, Morton, Torres, Soto, Mooney) turn on the number at 10 taking 2.5 off the hood they live in.
+
+**Design:**
+1. `scoreHoodFit_` also returns its four parts. At a move, **why** = the part with the largest gain, destination over origin: `rent`, `growth`, `demand`, `level` (a fixed order breaks a tie). **Direction** = `up` when the destination's MedianIncome is above the origin's, else `down` — the test the engine uses today.
+2. The line = one pick from the pool `lifeEvent.move.<why>.<up|down>` on Event_Content_Ledger, by row weight, placeholders `{from}` `{to}`. The pick is seeded from POPID and Cycle (the engine.295 loss-row pattern), not the run's dice — who moves and where is byte-equal to before; only the words change. The owner's receipt ("sold the house in … ") stays appended; it is a fact.
+3. No coded phrase remains. An empty pool writes the bare fact ("moved from A to B") and one counted log line. The rows go on the live tab before the PROD push.
+4. Eight pools. Lines: grok drafts, agy checks, he approves word for word (the ECL line route). `lifeEvent.` is already kept out of the weekly citizen draw and `source:lifeEvent` is on the loader's list.
+5. Unchanged in this task: the dial tag a move carries (engine.299), the CITIZEN_RELOCATED hook's shape (it takes the new phrase), the week's count line, who moves.
+6. Open with him: whether the demand number counts against a hood for the people already living in it, or only for people trying to get in.
+
 ## The shape of 2026-12-12 morning: people leaving — SHELVED the same afternoon (the number stays as built)
 
 **Ruled:** housing pressure is how many people are leaving a hood. People wanting in is housing demand, a different thing. Hardship is the rarest event. Rents do not rise. Step 2 below (the rent-strain count) is not taken.
@@ -151,9 +167,11 @@ pointers:
 
 ## Open questions
 
-- Task 13: a household that out-earns its hood and moves to a lower-priced one — is that a move that happens.
+- Task 13: does the demand number count against a hood for the people already living in it, or only for people trying to get in.
 
 ## Changelog
+
+- 2026-12-12 (engine-sheet, S852) — Direction: coded move phrases out, a move's line drawn by weight from Event_Content_Ledger by what the move was; demand keeps an effect on moving. Design written (§Move lines from the line library): why from the destination score's own parts, eight pools, seeded pick. Dillon's C117 move worked from the beat files: growth run 1.5 of the 2.0 margin, lower number 0.5.
 
 - 2026-12-12 (engine-sheet, S852) — Ruled: the number stays as built and is housing demand; move lines must match the move and say up or down. Leaver count shelved (Tasks 9, 11). Move check on the live record added as Task 13.
 

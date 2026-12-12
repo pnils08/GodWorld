@@ -1166,6 +1166,78 @@ function businessProfit_(rev, empCount, avgSalary) {
   return Math.round(r - payroll);
 }
 
+// engine.295 Task 1 — THE CLUB BOOKS. A club's Avg_Salary is athlete pay (the pay floor already
+// skips sports sectors, :823-828), so Employee_Count × Avg_Salary reads the Oaks at a $3.9B payroll.
+// A club = a MINT_GAME_TEAMS_ BIZ_ID (processAdvancementIntake.js); it pays the people it pays, each
+// once, one source each: (1) ledger rows employed there whose Status is not deceased / retired /
+// inactive / traded, at their Income — the ledger wins for anyone with a ledger row; (2) roster rows
+// whose POPID is blank or names no ledger row, Salary not `traded`, at the roster Salary
+// (parseRosterSalary_; blank = SPORTS_BASE_SALARY, what the mint would pay them, engine.402);
+// (3) the rest of Employee_Count at the club's staff field median (jobPayTable_ by sectorCategory_,
+// the sports branch = the staff who run the building, engine.307). Read only where profit is read
+// for an owner (applyOwnerDraw_); Avg_Salary on the sheet is not rewritten.
+// The club's roster tab and its S.sportsWeek feed key (applySportsSeason.js deriveSportsWeekFromFeed_).
+var CLUB_BOOKS_ = {
+  'BIZ-00074': { roster: 'Oaks_Roster', feed: 'Oaks' },
+  'BIZ-00005': { roster: 'As_Roster', feed: "A's" }
+};
+var CLUB_PAYROLL_SKIP_STATUS_ = { deceased: true, retired: true, inactive: true, traded: true };
+
+// The club's books entry, or null for every other business. Only the two club ids reach
+// MINT_GAME_TEAMS_; a club on that list with no entry here is a code fault and throws.
+function clubBooks_(bizId) {
+  var id = String(bizId == null ? '' : bizId).trim();
+  if (!CLUB_BOOKS_.hasOwnProperty(id)) {
+    for (var t = 0; t < MINT_GAME_TEAMS_.length; t++) {
+      if (MINT_GAME_TEAMS_[t][1] === id) throw new Error('clubBooks_: ' + id + ' is on MINT_GAME_TEAMS_ with no CLUB_BOOKS_ entry');
+    }
+    return null;
+  }
+  for (var m = 0; m < MINT_GAME_TEAMS_.length; m++) if (MINT_GAME_TEAMS_[m][1] === id) return CLUB_BOOKS_[id];
+  throw new Error('clubBooks_: ' + id + ' is in CLUB_BOOKS_ but not on MINT_GAME_TEAMS_');
+}
+
+// A club's yearly payroll from its people (pure). ledger = { headers, rows } (Simulation_Ledger);
+// rosterRows = the club's roster tab values, header row first. null for a non-club id. Throws when a
+// column the rule reads is missing or the staff field has no catalog band.
+function clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows) {
+  var club = clubBooks_(bizId);
+  if (!club) return null;
+  var id = String(bizId).trim();
+  var h = (ledger && ledger.headers) || [], rows = (ledger && ledger.rows) || [];
+  var iPop = h.indexOf('POPID'), iEmp = h.indexOf('EmployerBizId'), iInc = h.indexOf('Income'), iSt = h.indexOf('Status');
+  if (iPop < 0 || iEmp < 0 || iInc < 0 || iSt < 0) throw new Error('clubPayroll_: Simulation_Ledger needs POPID, EmployerBizId, Income and Status');
+  if (!rosterRows || !rosterRows.length) throw new Error('clubPayroll_: ' + club.roster + ' has no header row');
+  var money = function(v) { return Number(String(v == null ? '' : v).replace(/[$,\s]/g, '')) || 0; };
+  var onLedger = {}, people = 0, pay = 0;
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    if (!row) continue;
+    var pop = String(row[iPop] || '').trim();
+    if (pop) onLedger[pop] = true;
+    if (String(row[iEmp] || '').trim() !== id) continue;
+    if (CLUB_PAYROLL_SKIP_STATUS_[String(row[iSt] || '').trim().toLowerCase()]) continue;
+    people++; pay += money(row[iInc]);
+  }
+  var hd = rosterRows[0].map(function(x) { return String(x || '').trim(); });
+  var rPop = hd.indexOf('POPID'), rF = hd.indexOf('First'), rL = hd.indexOf('Last'), rS = hd.indexOf('Salary');
+  if (rPop < 0 || rF < 0 || rL < 0 || rS < 0) throw new Error('clubPayroll_: ' + club.roster + ' needs POPID, First, Last and Salary');
+  for (var q = 1; q < rosterRows.length; q++) {
+    var rr = rosterRows[q];
+    if (!rr) continue;
+    var rp = String(rr[rPop] || '').trim();
+    if (!rp && !String(rr[rF] || '').trim() && !String(rr[rL] || '').trim()) continue; // an empty row
+    if (rp && onLedger[rp]) continue;                                                     // the ledger pays them
+    if (String(rr[rS] == null ? '' : rr[rS]).trim().toLowerCase() === 'traded') continue;
+    people++; pay += parseRosterSalary_(rr[rS]) || SPORTS_BASE_SALARY;
+  }
+  var cat = sectorCategory_(sector, true);
+  var band = cat ? jobPayTable_().byCat[cat] : null;
+  if (!band || !(Number(band.med) > 0)) throw new Error('clubPayroll_: no catalog band for ' + id + ' sector "' + sector + '"');
+  var rest = Math.max(0, (Number(employeeCount) || 0) - people);
+  return Math.round(pay + rest * band.med);
+}
+
 function applyOwnerDraw_(ctx, cycle) {
   var drawShare = null;   // engine.360: read from World_Config at the first business with a profit
   var out = { businesses: 0, owners: 0, paid: 0, gains: 0, unresolved: 0 };

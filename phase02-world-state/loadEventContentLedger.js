@@ -69,7 +69,10 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:undocked': 1,
   // engine.391: scandal.* pools, drawn only by the scandal roll (citizenScandal.js, the shared ECL urn); the
   // Phase-5 generator skips the prefix (generateCitizensEvents.js), so no citizen without a fact draws one.
-  'source:scandal': 1
+  'source:scandal': 1,
+  // engine.404: careVisit.* pools, drawn only by the small-visit pass (careVisitEngine.js careVisitLine_); the
+  // Phase-5 generator skips the prefix (generateCitizensEvents.js), so the lines reach only a person seen that week.
+  'source:careVisit': 1
 };
 
 // Conditions micro-DSL (S289 resolver table — vocab locked to code enums).

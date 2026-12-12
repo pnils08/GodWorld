@@ -20,12 +20,16 @@ const seq = values => { let i = 0; const f = () => values[i++ % values.length]; 
     C.careVisitKindByKey_('migraine').label === 'a migraine' &&
     C.careVisitKindByKey_('twisted_ankle').label === 'a twisted ankle' &&
     C.careVisitKindByKey_('allergic_reaction').label === 'an allergic reaction');
+  check('K2b the ten approved kinds, in their approved words, no gates',
+    JSON.stringify(C.CARE_VISIT_KINDS.map(k => k.label)) === JSON.stringify(['a migraine', 'a twisted ankle', 'an allergic reaction', 'a cold',
+      'a sprained wrist', 'an earache', 'a minor burn', 'a stomach bug', 'a sore throat', 'a splinter']) &&
+    C.CARE_VISIT_KINDS.every(k => !k.seasons && k.minAge == null && k.maxAge == null));
   check('K3 no kind or label names a stay, a bed or a care state',
     !C.CARE_VISIT_KINDS.some(k => /admit|stay|bed|hospitali|critical|serious|recover|injured/i.test(k.key + ' ' + k.label)));
-  const r = seq([0, 0.34, 0.99, 1]);
+  const r = seq([0, 0.15, 0.99, 1]);
   const picks = [0, 1, 2, 3].map(() => C.careVisitKindFor_(r, null, 'winter', { age: 40 }).key);
   check('K4 uniform pick, one draw each; a draw of exactly 1 stays inside the list',
-    picks.join(',') === 'migraine,twisted_ankle,allergic_reaction,allergic_reaction' && r.calls() === 4, picks.join(','));
+    picks.join(',') === 'migraine,twisted_ankle,splinter,splinter' && r.calls() === 4, picks.join(','));
   const gated = [
     { key: 'summer_only', label: 'x', seasons: ['summer'] },
     { key: 'grown', label: 'y', minAge: 18 },

@@ -14,10 +14,19 @@
  *   hospital. A listed business that has left Business_Ledger falls to the hospital, flagged.
  */
 
+// The ten kinds approved 2026-12-12 ("Approve all"): five from the rulings, five drafted by agy. All fit
+// everyone, any season — no gates.
 var CARE_VISIT_KINDS = [
   { key: 'migraine', label: 'a migraine' },
   { key: 'twisted_ankle', label: 'a twisted ankle' },
-  { key: 'allergic_reaction', label: 'an allergic reaction' }
+  { key: 'allergic_reaction', label: 'an allergic reaction' },
+  { key: 'cold', label: 'a cold' },
+  { key: 'sprained_wrist', label: 'a sprained wrist' },
+  { key: 'earache', label: 'an earache' },
+  { key: 'minor_burn', label: 'a minor burn' },
+  { key: 'stomach_bug', label: 'a stomach bug' },
+  { key: 'sore_throat', label: 'a sore throat' },
+  { key: 'splinter', label: 'a splinter' }
 ];
 
 var CARE_VISIT_HOSPITAL_ID = 'BIZ-00015';

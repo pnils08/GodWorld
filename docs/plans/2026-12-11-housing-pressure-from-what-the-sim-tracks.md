@@ -58,7 +58,7 @@ pointers:
 | 2 | Design shown; his word on the shape | es | done S848 — money only (§The shape) |
 | 3 | agy plan read (quota back ~2026-12-12 evening) — advice, not a gate | es | brief written, not sent (quota) |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | not started |
-| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (on stage 123); migrationRelocation 107/107, 3 new asserts fail on main; first four-Cycle bench VOID 2026-12-11 20:29–20:48 (sandbox collision, DEPLOY §Current state; its `RESULTS-compare.txt` is not a result); re-run owed once the sandbox is marked free (`output/engine-sheet/2026-12-11-e403-s1/run.sh`, rebase on PROD first). Built ahead of the agy read on his word |
+| 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (`792f947a6`, on stage 124); migrationRelocation 107/107. **Benched 2026-12-11 21:25–22:18:** stage 124 vs + step 1, C120–C123 each arm, eight fires PASS, 0 new Engine_Errors — `output/engine-sheet/2026-12-11-e403-s1/RESULTS.md`. Planning 24/21/31/31 → 3/1/1/1; considering ~430 → 6; cost moves 2 → 0; MASS_EXODUS / FORCED_MIGRATION hooks → 0; move-ups untouched (different households by the dice). The 20:29 run was void (collision). Next: shown to him; PROD on his word |
 | 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
 | 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
@@ -99,6 +99,8 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S850) — Step 1 benched on stage 124, C120–C123 each arm, eight fires PASS: planning 24–31 → 1–3, cost moves 2 → 0, exodus hooks → 0; move-ups untouched. Sandbox free. Shown to him next.
 
 - 2026-12-11 (engine-sheet, S850) — Step 1's first bench void (research-build booked the sandbox at 20:36 during it; both C120 arms HALT on an emptied bench sheet; live untouched). Row and Task 5 trued; the re-run waits on the free mark.
 

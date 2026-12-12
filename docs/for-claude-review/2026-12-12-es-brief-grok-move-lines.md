@@ -18,8 +18,8 @@ Up = the neighborhood moved to has a higher typical income than the one left. Do
 
 | Pool key | Lines | What happened |
 |---|---|---|
-| `lifeEvent.move.up` | 8 | Moved up. No reason given — the line says only that it was a step up |
-| `lifeEvent.move.down` | 8 | Moved to a lower-priced neighborhood, by choice. No reason given |
+| `lifeEvent.move.up` | 8 | Moved up. Direction only: no reason, and nothing about whether it was wanted — this pool also serves moves the household did not pick for itself |
+| `lifeEvent.move.down` | 8 | Moved to a lower-priced neighborhood. Direction only: no reason, no "by choice", no regret — same note as above |
 | `lifeEvent.move.up.rent` | 6 | Moved up because the household's income had outgrown the old place: the rent in `{to}` sits right against what they earn now |
 | `lifeEvent.move.up.growth` | 6 | Moved up to a neighborhood on a good run — busy shops, events that draw people, a good mood on the street, calmer than where they were |
 | `lifeEvent.move.up.level` | 6 | Moved up to a neighborhood where households earn about what this one earns |
@@ -28,7 +28,7 @@ Up = the neighborhood moved to has a higher typical income than the one left. Do
 ## Rules
 
 - This Oakland is prosperity-era and self-contained (read `CLAUDE.md` §What GodWorld is). The city has been in a boom for sixteen years. No real-world Oakland people, politics, businesses or reputations; no real street names.
-- **A move is a household positioning itself. Never hardship:** nothing about being pushed out, priced out, displaced, squeezed, forced, evicted, struggling or falling behind — in the down pools as much as the up pools. A step down is a choice that suited them.
+- **Never hardship:** nothing about being pushed out, priced out, displaced, squeezed, forced, evicted, struggling or falling behind — in the down pools as much as the up pools. In the four pools that carry a reason, the move is the household positioning itself; a step down there is a choice that suited them. The two plain pools say the direction and stop.
 - **Rents do not rise in this world.** No line says or implies a rent went up, a landlord raised anything, or a lease got dearer. A household's rent changes only when it moves.
 - No engine words: no "score", "fit score", "pressure", "demand", "tier", "median", "index", "trajectory", "dial", and no numbers.
 - What happened and how it sat with them — nothing that sets what happens next.

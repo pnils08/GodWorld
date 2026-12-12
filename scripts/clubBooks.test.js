@@ -155,7 +155,15 @@ console.log('Task 2 — the draw reads true books');
     'Civis Systems returned $491357 to the line this week', 'Anchor Build returned $1294612 to the line this week', 'Foothill Builders returned $853293 to the line this week',
     'Kelley Mercantile returned $2081 to the line this week', 'Dillon Clinic returned $7710 to the line this week', 'Keane Mercantile returned $2061 to the line this week',
     'Varek Systems returned $35731 to the line this week']), m.ctx.intents.map(i => i.row[4]));
-  // Task 2 alone (5b2703dca) equalled main on every row; with Task 3 on top only Varek moves — by his Oaks term on true books
+  // Task 2 alone (5b2703dca, the commit before the loss rule) equals main on every row, log row and counter
+  {
+    const W2 = load(cp.execSync('git show 5b2703dca:phase05-citizens/generationalWealthEngine.js', { cwd: ROOT, encoding: 'utf8' }));
+    const t2 = runDraw(W2);
+    check('Task 2 alone (5b2703dca): every ledger row, LifeHistory_Log row and counter equal to main on the C119 fixture',
+      sameRows(t2.ctx, m.ctx).length === 0 && JSON.stringify(t2.ctx.intents) === JSON.stringify(m.ctx.intents) && JSON.stringify(t2.out) === JSON.stringify(m.out) && t2.ctx.errors.length === 0,
+      [sameRows(t2.ctx, m.ctx), t2.out, m.out]);
+  }
+  // with Task 3 on top only Varek moves — by his Oaks term on true books
   const bad = sameRows(n.ctx, m.ctx, ['POP-00789']);
   check('every other ledger row (Income, NetWorth, DebtLevel, LifeHistory, LastUpdated …) equal to main on the fixture', bad.length === 0, bad);
   const vN = byPop(n.ctx, 'POP-00789'), vM = byPop(m.ctx, 'POP-00789');

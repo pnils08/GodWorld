@@ -26,7 +26,7 @@ const { loadHealthEntries } = require('./buildCivicDomainSlice');
 const SEAT = {
   slug: 'lila-mezran', name: 'Dr. Lila Mezran', popid: 'POP-00154', desk: 'civic',
   kind: 'beat-health', domain: 'health', artifact: 'health', builder: 'buildHealthSlice.js',
-  version: 'HEALTH-SLICE-8', nameRe: /lila\s*mezran/i,
+  version: 'HEALTH-SLICE-9', nameRe: /lila\s*mezran/i,
   tabs: ['Neighborhood_Demographics', 'Hospital_Ledger', 'Health_Cause_Queue', 'Care_Justice_Census'],   // Business_Ledger + Employment_Roster read fail-soft (pipeline.131 Cut 3)
   approach: '',
   roomIsYours: '',
@@ -210,6 +210,19 @@ function build(cycle, { root, beats, profiles }) {
       text: K.employerLine(b) + (staff.length && staff.length <= CLINIC_STAFF ? '; on the roster: ' + staff.join('; ') : ''),
       src: 'output/beats/Business_Ledger.jsonl ' + b.BIZ_ID + ' + Employment_Roster.jsonl @C' + cycle
     });
+  }
+
+  // engine.404: small visits to care — the city's count of people treated and sent home the same week (the census's
+  // visit rows) and each followed resident seen, with what for and where (the log's walk-in rows). Fail-soft: a dump
+  // without the log costs only the named lines. The people seen ride as sources, after the hospital record's count.
+  const visits = K.careVisitFacts(beats.Care_Justice_Census, beats.LifeHistory_Log || K.loadBeatTabsSoft(root, cycle, 'LifeHistory_Log'), cycle,
+    { businesses: work.Business_Ledger });
+  for (const f of visits.facts) facts.push(f);
+  for (const v of visits.seen) {
+    if (K.isMediaStaff(profiles, v.popid) || String(v.popid).toUpperCase() === SEAT.popid) continue;
+    if (people.some(p => String(p.popid || '').toUpperCase() === v.popid.toUpperCase())) continue;
+    people.push(K.personFromProfile(profiles, v.popid, 'treated and sent home this cycle', v.hood) ||
+      K.person(v.popid, v.name, null, v.hood, 'treated and sent home this cycle'));
   }
 
   // pipeline.131 Cut 3 (S9): the chaos table's ambulance and injury rows through the kit's one parser (a Hospitalized

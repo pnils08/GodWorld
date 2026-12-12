@@ -59,8 +59,15 @@ const LIFE_TAGS = [
 // The maneuver rule writes its stance as a short phrase ("playing to climb — the house first"). On the page
 // that reads like something the person said; the packet says what it is — a mood, and the step it points at.
 const MANEUVER_GOAL = { 'a place of their own first': ['a place of their own', 'a place of their own'], 'the house first': ['buying a house', 'buying a house'], 'the money next': ['more money', 'more money'] };
-function plainLife(tag, text) {
+function plainLife(tag, text, businesses) {
   const t = String(text || '').trim();
+  // engine.404: a small visit to care rides the thread as the person's own words, with where they were seen —
+  // home the same week, never a hospital stay.
+  const visit = K.careVisitParts(tag);
+  if (visit) {
+    const place = K.careVisitPlaceName(businesses, visit.bizId);
+    return t + ' — ' + (place ? 'seen at ' + place + ', ' : '') + 'home the same week';
+  }
   if (!/^Maneuver-/i.test(cleanTag(tag))) return t;
   let m = /^playing to climb — (.+)$/.exec(t);
   if (m && MANEUVER_GOAL[m[1]]) return 'feeling bold, ' + MANEUVER_GOAL[m[1]][0] + ' the next step';
@@ -267,7 +274,7 @@ function threadFor(pop, { name, skipTexts, includeStay, dropOwn, beats, logByPop
   }
   const kept = fresh.filter(signal).concat(fresh.filter(r => !signal(r))).slice(0, THREAD_MAX.log)
     .sort((a, b) => Number(a.Cycle) - Number(b.Cycle));
-  for (const r of kept) out.push({ text: who + 'in their life, C' + r.Cycle + ': ' + plainLife(r.EventTag, r.EventText), src: 'output/beats/LifeHistory_Log.jsonl @C' + r.Cycle });
+  for (const r of kept) out.push({ text: who + 'in their life, C' + r.Cycle + ': ' + plainLife(r.EventTag, r.EventText, beats && beats.Business_Ledger), src: 'output/beats/LifeHistory_Log.jsonl @C' + r.Cycle });
   const before = Object.entries(covered).filter(([id, v]) => id !== ownId && v && String(v.popid || '').toUpperCase() === P);
   if (before.length) out.push({ text: who + 'Lives already wrote this person: ' + before.map(([, v]) => kindWord(v.kind) + ' (C' + (v.eventCycle != null ? v.eventCycle : v.cycle) + ')').join(', '), src: 'output/cron-compare/lives_covered.json' });
   const seen = (tribune.get(P) || []).slice().sort((a, b) => Number(b.cycle || 0) - Number(a.cycle || 0)).slice(0, THREAD_MAX.tribune);
@@ -278,6 +285,8 @@ function threadFor(pop, { name, skipTexts, includeStay, dropOwn, beats, logByPop
 function build(cycle, { root, beats, profiles }) {
   const events = (beats.Lived_Events || []).filter(e => e && e.id && e.kind);
   const log = (beats.LifeHistory_Log || []).filter(r => r && r.POPID);
+  // engine.404: a small visit's place is named off the business ledger — read on its own, fail-soft
+  if (!beats.Business_Ledger) beats.Business_Ledger = K.loadBeatTabsSoft(root, cycle, 'Business_Ledger');
   const logByPop = new Map();
   for (const r of log) {
     const k = String(r.POPID).toUpperCase();
@@ -479,7 +488,7 @@ function build(cycle, { root, beats, profiles }) {
   for (const m of moments) {
     const all = [m.pop].concat(m.family);
     for (const pop of all) addPerson(pop, m.tag.toLowerCase() + ' this Cycle: ' + m.text, m.hood);
-    passage({ text: all.map(pop => nameOf(pop)).join(' and ') + ' — ' + plainLife(m.tag, m.text) + (m.hood ? ', ' + m.hood : '') + ' (C' + cycle + ' — what happened in their life, not words they said)', src: logSrc, id: m.id, kind: 'moment', popid: m.pop },
+    passage({ text: all.map(pop => nameOf(pop)).join(' and ') + ' — ' + plainLife(m.tag, m.text, beats.Business_Ledger) + (m.hood ? ', ' + m.hood : '') + ' (C' + cycle + ' — what happened in their life, not words they said)', src: logSrc, id: m.id, kind: 'moment', popid: m.pop },
       { name: nameOf(m.pop), skipTexts: [m.text], includeStay: false, dropOwn: false });
     for (const pop of m.family) {
       for (const t of threadFor(pop, { beats, logByPop, covered, tribune, ownId: m.id, name: nameOf(pop), skipTexts: [m.text], includeStay: false, dropOwn: false })) facts.push({ ...t, kind: 'thread', popid: pop });

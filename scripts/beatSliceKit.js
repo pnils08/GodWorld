@@ -1059,6 +1059,60 @@ function censusFacts(trail, system, src, maxHoods = 4) {
   return facts;
 }
 
+/**
+ * engine.404 — small visits to care, in a desk's words. A visit is treated and sent home the same week: never
+ * "admitted", never a "stay", and never the census's tracked / other-resident split.
+ * careVisitParts: a LifeHistory_Log EventTag `Care-Visit|care_visit|kind:<key>|place:<BIZ>` → its kind and place, else null
+ * (the ambulance's small call carries Care-Visit|chaos_cars|… and is the chaos table's line, not this one).
+ */
+const CARE_VISIT_CONFIG = require('../utilities/careVisitConfig.js');
+function careVisitParts(eventTag) {
+  const parts = String(eventTag || '').split('|').map(x => x.trim());
+  if (parts[0] !== 'Care-Visit' || parts[1] !== 'care_visit') return null;
+  const of = pre => { const hit = parts.find(x => x.indexOf(pre) === 0); return hit ? hit.slice(pre.length) : ''; };
+  const kind = CARE_VISIT_CONFIG.careVisitKindByKey_(of('kind:'));
+  return { kindKey: of('kind:'), kindLabel: kind ? kind.label : null, bizId: of('place:') || null };
+}
+/** The place a visit was seen at, by name off Business_Ledger rows; null when the row is not there. */
+function careVisitPlaceName(businesses, bizId) {
+  const b = (businesses || []).find(x => String(x.BIZ_ID || '').trim() === String(bizId || '').trim());
+  return b && String(b.Name || '').trim() ? String(b.Name).trim() : null;
+}
+/**
+ * The health desk's visit lines for one Cycle: the city's count with each hood's (the census `visit` rows — written
+ * only when the city row is complete), then one line per followed resident seen (the log's walk-in rows).
+ * Returns { facts, seen: [{ popid, name, hood }] }.
+ */
+function careVisitFacts(censusRows, logRows, cycle, { businesses } = {}) {
+  const facts = [], seen = [];
+  const mine = (censusRows || []).filter(r => Number(r.Cycle) === Number(cycle) && String(r.System || '') === 'visit' &&
+    String(r.IntakeType || '') === 'all' && String(r.Completeness || '') === 'complete');
+  const city = mine.find(r => String(r.GeographicScope || '') === 'city');
+  if (city && num(city.TotalIntakes) != null) {
+    const hoods = mine.filter(r => String(r.GeographicScope || '') === 'neighborhood' && (num(r.TotalIntakes) || 0) > 0)
+      .sort((a, b) => num(b.TotalIntakes) - num(a.TotalIntakes) || String(a.Neighborhood).localeCompare(String(b.Neighborhood)));
+    facts.push({
+      text: 'Treated and sent home the same week, citywide this cycle: ' + fmtInt(num(city.TotalIntakes)) +
+        (hoods.length ? ' — ' + hoods.map(h => String(h.Neighborhood).trim() + ' ' + fmtInt(num(h.TotalIntakes))).join(', ') : ''),
+      src: 'output/beats/Care_Justice_Census.jsonl visit @C' + cycle
+    });
+  }
+  for (const r of logRows || []) {
+    if (Number(r.Cycle) !== Number(cycle) || !r.POPID) continue;
+    const v = careVisitParts(r.EventTag);
+    if (!v) continue;
+    const name = String(r.Name || '').trim() || String(r.POPID).trim();
+    const hood = String(r.Neighborhood || '').trim();
+    const place = careVisitPlaceName(businesses, v.bizId);
+    facts.push({
+      text: name + (hood ? ' (' + hood + ')' : '') + ' — treated and sent home' + (v.kindLabel ? ': ' + v.kindLabel : '') + (place ? ', seen at ' + place : ''),
+      src: 'output/beats/LifeHistory_Log.jsonl ' + String(r.POPID).trim() + ' @C' + cycle
+    });
+    seen.push({ popid: String(r.POPID).trim(), name, hood: hood || null });
+  }
+  return { facts, seen };
+}
+
 /** The names per hood off the two ledgers, for the census trail (custody: StatusNow pending/held; care: in care at the Cycle). */
 function custodyNamesByHood(judicialRows, profiles) {
   const m = new Map();
@@ -1234,5 +1288,6 @@ module.exports = {
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10
   sportsSubject, money, TREASURY_SOURCES, treasuryWeek, businessTaxNote, optionalTabRows, courtCases, censusTrail, censusFacts,
-  custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE
+  custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE,
+  careVisitParts, careVisitPlaceName, careVisitFacts, loadBeatTabsSoft // engine.404
 };

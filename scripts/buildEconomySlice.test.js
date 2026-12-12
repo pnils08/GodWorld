@@ -89,7 +89,7 @@ ok('an empty record sits him out', econ.sitsOutWhenEmpty === true);
     after.every(t => /revenue [+-][^,]*\(after the business tax the city took out of revenue on tax day this cycle\)/.test(t)));
   ok('and the row itself is on his record with its note', taxed.facts.some(f => /City treasury C\d+: revenue .*285 firms paid 1% of revenue/.test(f.text)));
 }
-// engine.375 — the the week: a business's Factors cell rides verbatim on its printed line; no column or a blank cell prints nothing
+// engine.375 — the week line: a business's Factors cell rides verbatim on its printed line; no column or a blank cell prints nothing
 {
   const FACTORS = 'C117: growth 2.5% → 2.0%. The neighborhood −0.31; an ordinary week −0.19. Tax day: $5,000 paid.';
   const bizText = (sl, name) => (sl.facts.find(f => f.text.startsWith(name)) || {}).text;

@@ -763,6 +763,19 @@ console.log('engine.403 Task 13 — move lines from the line library');
     assert('three moves, a pool of three: three different lines (no repeat while one is unused)', many1.texts.length === 3 && new Set(many1.texts).size === 3, JSON.stringify(many1.texts));
     const again = run({ 'lifeEvent.move.up': L('one', 'two', 'three'), 'lifeEvent.move.down': L('d') }, 60);
     assert('the same Cycle draws the same lines on a second run', JSON.stringify(again.texts) === JSON.stringify(many1.texts));
+    // a move made on the leave flag draws the plain pool of its direction, never a why pool
+    {
+      rippleCalls = []; cellIntents = []; appendIntents = [];
+      const hh = [['HH-F1', 'POP-9413', 'solo', '["POP-9413"]', 'Middleton', 'rented', Math.round(40000 * 0.6 / 12), 0, 40000, 100, '', 'active', '', '']];
+      const sl = [citizen('POP-9413', 'Flag', 'Lane', 'Middleton', 40000, { hh: 'HH-F1', edu: 'hs-diploma' })];
+      const ctx = buildCtx(sl, hh, () => 0.0);
+      const all = {}; ['up', 'down'].forEach(d => { all['lifeEvent.move.' + d] = L('PLAIN ' + d); ['rent', 'growth', 'level'].forEach(w => { all['lifeEvent.move.' + d + '.' + w] = L('WHY ' + d + ' ' + w); }); });
+      ctx.summary.contentLedger = { lines: all };
+      runBoth(ctx);
+      const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
+      const txt = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4])[0] || '';
+      assert('a leave-flag move (rent at 60% of income): reason cost, the plain line of its direction, no why line', !!hk && hk.reason === 'cost' && txt === 'moved from Middleton to ' + hk.neighborhood + ' — PLAIN ' + hk.moveDirection, JSON.stringify([hk && hk.reason, txt]));
+    }
   } finally { delete global.eclPoolLines_; delete global.eclUrnPick_; }
   assert('without the urn in scope (a harness): the bare move', bare.texts[0] === 'moved from Lowmarket to Highgate', bare.texts[0]);
   assert('no coded move phrase is left in the engine file', !/moving up from|for a better fit|income fit favored|between household income and housing costs/.test(MTsrc.replace(/\/\/.*$/gm, '')));

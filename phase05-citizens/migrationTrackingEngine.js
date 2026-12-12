@@ -609,13 +609,14 @@ function moveLine_(ctx, cycle, dir, why, fromHood, toHood) {
   if (!S.moveLines) S.moveLines = { drawn: 0, bare: 0, byPool: {} };
   var has = function(key) { return typeof eclPoolLines_ === 'function' && eclPoolLines_(S, key).length > 0; };
   var base = 'lifeEvent.move';
-  if (typeof eclUrnPick_ !== 'function' || (!has(base + '.' + dir + '.' + why) && !has(base + '.' + dir))) {
+  var hasWhy = !!why && has(base + '.' + dir + '.' + why);   // why '' = the plain pool only
+  if (typeof eclUrnPick_ !== 'function' || (!hasWhy && !has(base + '.' + dir))) {
     S.moveLines.bare++;
     return '';
   }
   if (!ctx._moveLineRng || ctx._moveLineCycle !== cycle) { ctx._moveLineRng = moveLineStream_(cycle); ctx._moveLineDraws = {}; ctx._moveLineCycle = cycle; }
-  var text = eclUrnPick_(ctx._moveLineRng, S, base, dir, why, ctx._moveLineDraws, [], 'hardcoded.move.' + dir, false);
-  var pool = has(base + '.' + dir + '.' + why) ? dir + '.' + why : dir;
+  var text = eclUrnPick_(ctx._moveLineRng, S, base, dir, hasWhy ? why : '', ctx._moveLineDraws, [], 'hardcoded.move.' + dir, false);
+  var pool = hasWhy ? dir + '.' + why : dir;
   S.moveLines.drawn++;
   S.moveLines.byPool[pool] = (S.moveLines.byPool[pool] || 0) + 1;
   return String(text).replace(/\{from\}/g, fromHood).replace(/\{to\}/g, toHood);
@@ -857,7 +858,9 @@ function processRelocations_(ctx, cycle) {
     // and stays appended. No pool on the tab → the bare move.
     var moveDir = upward ? 'up' : 'down';
     var moveWhy = moveWhy_(currentFit.parts, best.parts);
-    var moveWords = moveLine_(ctx, cycle, moveDir, moveWhy, unit.hood, bestName);
+    // A move made on the leave flag (the household's own rent past half its income — reason cost or displaced) is
+    // not a move of choice: it draws the plain pool of its direction only, which says up or down and no reason.
+    var moveWords = moveLine_(ctx, cycle, moveDir, reason === MIGRATION_REASONS.OPPORTUNITY ? moveWhy : '', unit.hood, bestName);
     phrase = moveWords + (ownerReceipt ? (moveWords ? ' — ' : '') + ownerReceipt.phrase : '');
 
     // ── Execute: mutate every member row in ctx.ledger (Phase 10 commits) ──

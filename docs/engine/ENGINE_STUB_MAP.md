@@ -927,10 +927,12 @@
 
 ### updateNeighborhoodDemographics.js
 - **updateNeighborhoodDemographics_(ctx)**
-  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
+  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodDemographics, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
   Writes: S.demographicShifts, S.demographicShiftsCount, S.neighborhoodDemographics
   Config: ctx.config.cycleCount, ctx.config.employmentFallbackRate, ctx.config.illnessFallbackRate
   RNG: ctx.rng / safeRand_(ctx)
+
+- **tieHoodTableToCity_(demographics, previous, cityPopulation)**
 
 - **relocationTransfer249_(prevFlow, appliedMigration, shareWeights)**
 
@@ -4338,6 +4340,8 @@
 
 - **careJusticeWhole_(v)**
 
+- **careJusticeMethodVersion_(row)**
+
 - **careJusticeHospitalStrain_(input)**
 
 ### chaosCarsConfig.js
@@ -5253,4 +5257,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1923
+**Functions mapped:** 1925

@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 181 · **Functions mapped:** 1923 · **S.* fields:** 406 · **Sheets:** 65
+**Files scanned:** 181 · **Functions mapped:** 1925 · **S.* fields:** 406 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -279,7 +279,7 @@
 | `S.neighborhoodAdjacency` | `phase01-config/canonNeighborhoodLoader.js::loadCanonNeighborhoods_` | `phase01-config/canonNeighborhoodLoader.js::getAdjacentHoods_`, `phase03-population/updateCrimeMetrics.js::buildCrimeAdjacencyGraph_`, `phase05-citizens/bondEngine.js::bondProximity_`, `phase06-analysis/economicRippleEngine.js::createRipple_` | 1 | 4 |
 | `S.neighborhoodAssignments` | `phase05-citizens/runNeighborhoodEngine.js::runNeighborhoodEngine_` | _(none)_ | 1 | 0 |
 | `S.neighborhoodCharacterBase` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_` | `phase08-v3-chicago/v3NeighborhoodWriter.js::hoodOwnFactors_` | 1 | 1 |
-| `S.neighborhoodDemographics` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase04-events/careJusticeService.js::runCareJusticeDemand_`, `phase04-events/generationalEventsEngine.js::checkHealthEvent_`, `phase06-analysis/prioritizeEvents.js::prioritizeEvents_`, `phase07-evening-media/applyStorySeeds.js::applyStorySeeds_`, `phase07-evening-media/storyHook.js::storyHookEngine_` | 2 | 6 |
+| `S.neighborhoodDemographics` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_`, `phase04-events/careJusticeService.js::runCareJusticeDemand_`, `phase04-events/generationalEventsEngine.js::checkHealthEvent_`, `phase06-analysis/prioritizeEvents.js::prioritizeEvents_`, `phase07-evening-media/applyStorySeeds.js::applyStorySeeds_`, …(+1 more) | 2 | 7 |
 | `S.neighborhoodDriftEvents` | `phase05-citizens/runNeighborhoodEngine.js::runNeighborhoodEngine_` | _(none)_ | 1 | 0 |
 | `S.neighborhoodDynamics` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyCityDynamics.js::getNeighborhoodDynamics_`, `phase02-world-state/updateTransitMetrics.js::transitCorridorBase_`, `phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_`, `phase04-events/buildCityEvents.js::buildCityEvents_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, …(+8 more) | 1 | 14 |
 | `S.neighborhoodEconomies` | `phase01-config/loadPreviousEvening.js::seedCarriedNeighborhoodEconomies_`, `phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_`, `phase06-analysis/economicRippleEngine.js::calculateNeighborhoodEconomies_`, `phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_` | `phase01-config/loadPreviousEvening.js::seedCarriedNeighborhoodEconomies_`, `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase04-events/buildCityEvents.js::buildCityEvents_`, `phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_`, `phase06-analysis/economicRippleEngine.js::generateEconomicSummary_`, `phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_`, …(+5 more) | 4 | 11 |

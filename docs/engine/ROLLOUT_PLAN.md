@@ -79,6 +79,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags ruled 12-09, dials.json), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 | engine.381 | Moves without drama: A + week count LIVE @257, C on main. Read C120 Sun 2026-12-13: 0 new errors, count = the moves; few planners under engine.403 @260 | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 | engine.295 | Club books + owner's loss LIVE stage 126 @261 with the two Oaks cells. Read C120 Sun 2026-12-13 (tax day). Then loss lines (Task 6) | live-observing | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
+| pipeline.133 | One city: the hood table counts every resident. LIVE stage 127 @262. Read C120 Sun 2026-12-13; then how the desks cover it, 4 weeks | live-observing | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -93,7 +94,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: Tasks 1-4, 6 built, reviewed, benched 12-12 (no-aim = PROD). Next: the debt-household case shown, PROD, then Task 7 | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing demand: the hood number stays as built (12-12); step 1 LIVE @260 (read C120). Next: readers' words one at a time; move lines say up or down | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
-| pipeline.133 | One city (ruled 12-12): the hood table counts every resident, tied to the city weekly. Built, benched 12-12 (PASS). Next: hoods shown, PROD, 4-week read | in-progress | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
 
 ## 4. Queue — ruled, not started (ready)
 

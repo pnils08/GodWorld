@@ -2,7 +2,7 @@
   "generated": "2026-12-12",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1923,
+  "functionsMapped": 1925,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2072,6 +2072,7 @@
       ],
       "readers": [
         "phase02-world-state/applyCityDynamics.js::applyCityDynamics_",
+        "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
         "phase04-events/generationalEventsEngine.js::checkHealthEvent_",
         "phase06-analysis/prioritizeEvents.js::prioritizeEvents_",

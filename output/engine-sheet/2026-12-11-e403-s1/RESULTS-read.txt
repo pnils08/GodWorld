@@ -1,0 +1,44 @@
+
+== C120
+ a planning 24 by housing {"owned":3,"rented":13,"no household row":8}; considering 410
+ b planning 3; considering 6
+    b planner: POP-00772 Beverly Hayes | West Oakland | risk 5 | income 58000 | rented rent 3691
+    b planner: POP-00787 Robert Hayes | West Oakland | risk 5 | income 59600 | rented rent 3691
+    b planner: POP-01062 Marisol Rivera | Rockridge | risk 1 | income 97792 | rented rent 4040
+ a moved 14 people in 9 households, reasons {"opportunity":14}
+ b moved 12 people in 11 households, reasons {"opportunity":12}
+    b's movers, as they stood in arm a before this fire: {"a:none/owned":2,"a:considering/rented":3,"a:considering/owned":1,"a:none/rented":6}
+    b's movers also moved in arm a this Cycle: 5
+
+== C121
+ a planning 21 by housing {"owned":3,"rented":10,"no household row":8}; considering 411
+ b planning 1; considering 6
+    b planner: POP-01062 Marisol Rivera | Rockridge | risk 1 | income 97792 | rented rent 4040
+ a moved 3 people in 3 households, reasons {"cost":1,"opportunity":2}
+    a cost move: POP-01051 Thomas Reeves -> KONO; in b: Fruitvale, intent 'staying', risk 0, income 89600
+ b moved 20 people in 14 households, reasons {"opportunity":20}
+    b's movers, as they stood in arm a before this fire: {"a:none/owned":8,"a:considering/owned":5,"a:none/rented":4,"a:considering/rented":3}
+    b's movers also moved in arm a this Cycle: 0
+
+== C122
+ a planning 31 by housing {"rented":14,"owned":6,"no household row":11}; considering 451
+ b planning 1; considering 6
+    b planner: POP-01062 Marisol Rivera | Rockridge | risk 1 | income 97792 | rented rent 4040
+ a moved 6 people in 4 households, reasons {"opportunity":5,"cost":1}
+    a cost move: POP-00576 Beth Hayes -> Chinatown; in b: West Oakland, intent 'staying', risk 0, income 64707
+ b moved 5 people in 4 households, reasons {"opportunity":5}
+    b's movers, as they stood in arm a before this fire: {"a:none/no household row":2,"a:none/rented":2,"a:none/owned":1}
+    b's movers also moved in arm a this Cycle: 1
+
+== C123
+ a planning 31 by housing {"rented":14,"owned":6,"no household row":11}; considering 448
+ b planning 1; considering 6
+    b planner: POP-01062 Marisol Rivera | Rockridge | risk 1 | income 97792 | rented rent 4040
+ a moved 7 people in 5 households, reasons {"opportunity":7}
+ b moved 6 people in 5 households, reasons {"opportunity":6}
+    b's movers, as they stood in arm a before this fire: {"a:considering/owned":2,"a:none/rented":3,"a:none/owned":1}
+    b's movers also moved in arm a this Cycle: 1
+
+TOTAL a: 30 person-moves, 21 household-moves, not-opportunity 2, people who moved more than once: 0 
+
+TOTAL b: 43 person-moves, 34 household-moves, not-opportunity 0, people who moved more than once: 2 POP-00555x2 POP-01027x2

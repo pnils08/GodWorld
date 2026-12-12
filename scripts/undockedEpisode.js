@@ -209,6 +209,13 @@ function lockHeld(lockPath, tag) {
   return false;
 }
 
+// pipeline.129 (the night's clock): the client is told the window this runner cuts at, so its between-turn prompt
+// can say how many of the brief's "about N minutes" are gone (commander src/loop.ts nightClockLine). The pilot was
+// shown no clock: Amara Osei (Thu 2026-12-10) read the night as past its twenty minutes at 12 and stopped.
+function clientEnv(base, minutes, key) {
+  return { ...base, OPENROUTER_API_KEY: key, UNDOCKED_WINDOW_MINUTES: String(minutes) };
+}
+
 function createCompletionTracker(idleTurns) {
   const limit = idleTurns || IDLE_TURNS;
   let done = false, idle = 0, calls = 0;
@@ -263,7 +270,7 @@ async function main() {
   const startedAt = new Date();
   const child = spawn('/root/.bun/bin/bun', ['run', 'src/commander.ts',
     '--model', a.model, '--session', a.session, '--benchmark', mission],
-    { cwd: a.commander, env: { ...process.env, OPENROUTER_API_KEY: loadKey('OPENROUTER_KEY_' + require('../lib/orKey').classOf('W9')) || loadKey() } });
+    { cwd: a.commander, env: clientEnv(process.env, a.minutes, loadKey('OPENROUTER_KEY_' + require('../lib/orKey').classOf('W9')) || loadKey()) });
 
   const out = fs.createWriteStream(logPath);
   child.stdout.pipe(out);
@@ -352,7 +359,7 @@ async function main() {
   console.log('[episode] sidecar: ' + path.relative(ROOT, sidePath));
 }
 
-module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, GRACE_MS, priceNight, loadPrices };
+module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, GRACE_MS, priceNight, loadPrices, clientEnv };
 
 if (require.main === module) {
   main().catch(e => { console.error('[episode] FATAL: ' + (e && e.message || e)); process.exit(1); });

@@ -981,6 +981,17 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S851 Archive Pass (2026-12-11, research-build) — post-S850 closures sweep
+
+4 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 3 pipeline.* + 1 engine.*.
+
+- **pipeline.71** [research-build] — Hood vs its own canon: closed by the builder 12-11. Hoods read true on their own (Temescal: behind, winning its health fight); nothing to build **State at archive:** wontfix. Pointer: [[../plans/2026-10-20-hood-character-standing]]
+- **pipeline.88** [research-build] — Daily-seat stems keyed by day: not built (12-11). The spent-plan guard refused 6 stale plans 11-16 to 12-06; day keys would file nothing either **State at archive:** wontfix. Pointer: [[../plans/2026-10-11-media-extension]] §Status log pipeline.87
+- **pipeline.73** [research-build] — Tamsin + Ines: both minted and writing unattended (Task 3); citizens' lives in the slices is pipeline.131 (Task 2). Closed 12-11 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-10-11-media-extension]]
+- **engine.328** [research-build] — Ledger OriginGame column: job killed (builder 12-11). The column stays; the row's reading of it was wrong. Nothing built **State at archive:** wontfix. Pointer: `docs/SIMULATION_LEDGER.md`
+
+This pass: 4 rows — pipeline.71 + pipeline.88 + pipeline.73 + engine.328. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S842 Archive Pass (2026-12-11, engine-sheet) — post-S841 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 civic.*.

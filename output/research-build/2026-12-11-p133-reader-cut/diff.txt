@@ -1,0 +1,140 @@
+--- before-safety.md	2026-12-11 21:59:59.118812526 -0600
++++ after-safety.md	2026-12-11 22:09:13.500817019 -0600
+@@ -38,29 +38,29 @@
+ - Oakland Fire Department (Public Safety, City-wide) — 452 employees, the employer's average pay $79,948 a year, growing 8.0% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00023 @C119]_
+ - Oakland Police Department (Public Safety, City-wide) — 701 employees, the employer's average pay $78,682 a year, growing 8.9% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00024 @C119]_
+ - Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 employees, the employer's average pay $74,000 a year, growing 6.0% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00095 @C119]_
+-- Citywide custody this cycle: 30 arrests (0 tracked, 30 other residents); 57 in custody at the open, 59 at the close; 28 left custody  _[output/beats/Care_Justice_Census.jsonl judicial @C119 city]_
+-- San Antonio: 3 in custody at the open; 7 incidents → 2 arrests → 1 left custody → 4 in custody at the close (0 tracked, 4 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 San Antonio]_
+-- Temescal: 4 in custody at the open; 10 incidents → 2 arrests → 2 left custody → 4 in custody at the close (0 tracked, 4 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Temescal]_
+-- West Oakland: 4 in custody at the open; 8 incidents → 2 arrests → 2 left custody → 4 in custody at the close (0 tracked, 4 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 West Oakland]_
+-- Adams Point: 2 in custody at the open; 9 incidents → 2 arrests → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Adams Point]_
+-- Chinatown: 2 in custody at the open; 6 incidents → 2 arrests → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Chinatown]_
+-- Dimond: 2 in custody at the open; 6 incidents → 2 arrests → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Dimond]_
+-- East Oakland: 3 in custody at the open; 9 incidents → 2 arrests → 2 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 East Oakland]_
+-- Laurel: 2 in custody at the open; 7 incidents → 2 arrests → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Laurel]_
+-- Brooklyn: 3 in custody at the open; 6 incidents → 1 arrest → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Brooklyn]_
+-- Downtown: 4 in custody at the open; 8 incidents → 1 arrest → 2 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Downtown]_
+-- Grand Lake: 4 in custody at the open; 6 incidents → 1 arrest → 2 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Grand Lake]_
+-- Jack London: 3 in custody at the open; 9 incidents → 1 arrest → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Jack London]_
+-- Piedmont Ave: 3 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Piedmont Ave]_
+-- Rockridge: 3 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 3 in custody at the close (0 tracked, 3 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Rockridge]_
+-- Eastlake: 2 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 2 in custody at the close (0 tracked, 2 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Eastlake]_
+-- Fruitvale: 3 in custody at the open; 6 incidents → 1 arrest → 2 left custody → 2 in custody at the close (0 tracked, 2 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Fruitvale]_
+-- Glenview: 2 in custody at the open; 7 incidents → 1 arrest → 1 left custody → 2 in custody at the close (0 tracked, 2 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Glenview]_
+-- Ivy Hill: 2 in custody at the open; 6 incidents → 1 arrest → 1 left custody → 2 in custody at the close (0 tracked, 2 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Ivy Hill]_
+-- KONO: 2 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 2 in custody at the close (0 tracked, 2 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 KONO]_
+-- Uptown: 2 in custody at the open; 3 incidents → 1 arrest → 1 left custody → 2 in custody at the close (0 tracked, 2 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Uptown]_
+-- Baylight District: 1 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Baylight District]_
+-- Lake Merritt: 1 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Lake Merritt]_
++- Citywide custody this cycle: 30 arrests; 57 in custody at the open, 59 at the close; 28 left custody  _[output/beats/Care_Justice_Census.jsonl judicial @C119 city]_
++- San Antonio: 3 in custody at the open; 7 incidents → 2 arrests → 1 left custody → 4 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 San Antonio]_
++- Temescal: 4 in custody at the open; 10 incidents → 2 arrests → 2 left custody → 4 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Temescal]_
++- West Oakland: 4 in custody at the open; 8 incidents → 2 arrests → 2 left custody → 4 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 West Oakland]_
++- Adams Point: 2 in custody at the open; 9 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Adams Point]_
++- Chinatown: 2 in custody at the open; 6 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Chinatown]_
++- Dimond: 2 in custody at the open; 6 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Dimond]_
++- East Oakland: 3 in custody at the open; 9 incidents → 2 arrests → 2 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 East Oakland]_
++- Laurel: 2 in custody at the open; 7 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Laurel]_
++- Brooklyn: 3 in custody at the open; 6 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Brooklyn]_
++- Downtown: 4 in custody at the open; 8 incidents → 1 arrest → 2 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Downtown]_
++- Grand Lake: 4 in custody at the open; 6 incidents → 1 arrest → 2 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Grand Lake]_
++- Jack London: 3 in custody at the open; 9 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Jack London]_
++- Piedmont Ave: 3 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Piedmont Ave]_
++- Rockridge: 3 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Rockridge]_
++- Eastlake: 2 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Eastlake]_
++- Fruitvale: 3 in custody at the open; 6 incidents → 1 arrest → 2 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Fruitvale]_
++- Glenview: 2 in custody at the open; 7 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Glenview]_
++- Ivy Hill: 2 in custody at the open; 6 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Ivy Hill]_
++- KONO: 2 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 KONO]_
++- Uptown: 2 in custody at the open; 3 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Uptown]_
++- Baylight District: 1 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 1 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Baylight District]_
++- Lake Merritt: 1 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 1 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Lake Merritt]_
+ - Chaos car this cycle: oari van — welfare check → Fruitvale (moved the neighborhood's sentiment by +0.08)  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars oari_van)]_
+ - Chaos car this cycle: cop car — ticket → East Oakland (moved the neighborhood's crime index by -0.13)  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars cop_car)]_
+ - Chaos car this cycle: cop car — arrested → West Oakland (moved the neighborhood's crime index by -0.15) — An arrest on the block — the booking, and the morning after for everyone who watched.  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars cop_car)]_
+--- before-health.md	2026-12-11 21:59:59.409824848 -0600
++++ after-health.md	2026-12-11 22:09:13.756828200 -0600
+@@ -13,31 +13,31 @@
+ - Harry Hayward (KONO) — in hospital care, injured, admitted C119 after injured playing for the Oaks  _[output/beats/Hospital_Ledger.jsonl POP-01223]_
+ - The city illness rate stands at 3.8%, with 36 hospital admissions this cycle and 69 in care at the close.  _[output/world_summary_c119.md "## City State"]_
+ - Jaren Lanning slept badly for a few nights running (Uptown).  _[output/world_summary_c119.md "## Who Lived It ### Health"]_
+-- Citywide hospital this cycle: 36 admissions (2 tracked, 34 other residents); 68 in care at the open, 69 at the close, 68 beds occupied; 35 left care  _[output/beats/Care_Justice_Census.jsonl hospital @C119 city]_
++- Citywide hospital this cycle: 36 admissions; 68 in care at the open, 69 at the close, 68 beds occupied; 35 left care  _[output/beats/Care_Justice_Census.jsonl hospital @C119 city]_
+ - Admissions by kind this cycle, citywide: 2 injury, 34 illness, 0 heat, 0 mental health crisis, 0 substance treatment, 0 unclassified — together the 36 admissions above  _[output/beats/Care_Justice_Census.jsonl hospital @C119 city (typed IntakeType rows)]_
+-- Chinatown: 6 in care at the open; 127 sick residents → 2 admissions → 3 left care → 5 in care at the close (0 tracked, 5 other residents) → 5 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Chinatown]_
+-- East Oakland: 4 in care at the open; 112 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 East Oakland]_
+-- Fruitvale: 4 in care at the open; 105 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Fruitvale]_
+-- Grand Lake: 4 in care at the open; 96 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Grand Lake]_
+-- Ivy Hill: 4 in care at the open; 109 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Ivy Hill]_
+-- Laurel: 4 in care at the open; 101 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Laurel]_
+-- Piedmont Ave: 4 in care at the open; 89 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Piedmont Ave]_
+-- Rockridge: 4 in care at the open; 94 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Rockridge]_
+-- San Antonio: 4 in care at the open; 101 sick residents → 2 admissions → 2 left care → 4 in care at the close (0 tracked, 4 other residents) → 4 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 San Antonio]_
+-- Brooklyn: 2 in care at the open; 63 sick residents → 2 admissions → 1 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Brooklyn]_
+-- Downtown: 2 in care at the open; 69 sick residents → 2 admissions → 1 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Downtown]_
+-- Jack London: 2 in care at the open; 63 sick residents → 2 admissions → 1 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Jack London]_
+-- Adams Point: 4 in care at the open; 79 sick residents → 1 admission → 2 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Adams Point]_
+-- Dimond: 4 in care at the open; 86 sick residents → 1 admission → 2 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Dimond]_
+-- Eastlake: 4 in care at the open; 84 sick residents → 1 admission → 2 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Eastlake]_
+-- Glenview: 4 in care at the open; 82 sick residents → 1 admission → 2 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Glenview]_
+-- Temescal: 4 in care at the open; 73 sick residents → 1 admission → 2 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Temescal]_
+-- West Oakland: 4 in care at the open; 82 sick residents → 1 admission → 2 left care → 3 in care at the close (0 tracked, 3 other residents) → 3 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 West Oakland]_
+-- KONO: 0 in care at the open; 16 sick residents → 3 admissions (2 tracked) → 1 left care → 2 in care at the close (1 tracked, 1 other residents) → 1 beds occupied; tracked: Harry Hayward  _[output/beats/Care_Justice_Census.jsonl hospital @C119 KONO]_
+-- Baylight District: 0 in care at the open; 12 sick residents → 1 admission → 0 left care → 1 in care at the close (0 tracked, 1 other residents) → 1 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Baylight District]_
+-- Lake Merritt: 0 in care at the open; 17 sick residents → 1 admission → 0 left care → 1 in care at the close (0 tracked, 1 other residents) → 1 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Lake Merritt]_
+-- Uptown: 0 in care at the open; 20 sick residents → 1 admission → 0 left care → 1 in care at the close (0 tracked, 1 other residents) → 1 beds occupied; tracked: none tracked  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Uptown]_
+-- Oakland Hospital (Healthcare, City-wide) — 2,399 employees, the employer's average pay $98,000 a year, growing 5.5% a year (Business_Ledger); 79 of its workers are on the tracked roster (Employment_Roster)  _[output/beats/Business_Ledger.jsonl BIZ-00015 + Employment_Roster.jsonl @C119]_
++- Chinatown: 6 in care at the open; 127 sick residents → 2 admissions → 3 left care → 5 in care at the close → 5 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Chinatown]_
++- East Oakland: 4 in care at the open; 112 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 East Oakland]_
++- Fruitvale: 4 in care at the open; 105 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Fruitvale]_
++- Grand Lake: 4 in care at the open; 96 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Grand Lake]_
++- Ivy Hill: 4 in care at the open; 109 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Ivy Hill]_
++- Laurel: 4 in care at the open; 101 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Laurel]_
++- Piedmont Ave: 4 in care at the open; 89 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Piedmont Ave]_
++- Rockridge: 4 in care at the open; 94 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Rockridge]_
++- San Antonio: 4 in care at the open; 101 sick residents → 2 admissions → 2 left care → 4 in care at the close → 4 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 San Antonio]_
++- Brooklyn: 2 in care at the open; 63 sick residents → 2 admissions → 1 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Brooklyn]_
++- Downtown: 2 in care at the open; 69 sick residents → 2 admissions → 1 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Downtown]_
++- Jack London: 2 in care at the open; 63 sick residents → 2 admissions → 1 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Jack London]_
++- Adams Point: 4 in care at the open; 79 sick residents → 1 admission → 2 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Adams Point]_
++- Dimond: 4 in care at the open; 86 sick residents → 1 admission → 2 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Dimond]_
++- Eastlake: 4 in care at the open; 84 sick residents → 1 admission → 2 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Eastlake]_
++- Glenview: 4 in care at the open; 82 sick residents → 1 admission → 2 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Glenview]_
++- Temescal: 4 in care at the open; 73 sick residents → 1 admission → 2 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Temescal]_
++- West Oakland: 4 in care at the open; 82 sick residents → 1 admission → 2 left care → 3 in care at the close → 3 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 West Oakland]_
++- KONO: 0 in care at the open; 16 sick residents → 3 admissions → 1 left care → 2 in care at the close → 1 beds occupied; in care: Harry Hayward  _[output/beats/Care_Justice_Census.jsonl hospital @C119 KONO]_
++- Baylight District: 0 in care at the open; 12 sick residents → 1 admission → 0 left care → 1 in care at the close → 1 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Baylight District]_
++- Lake Merritt: 0 in care at the open; 17 sick residents → 1 admission → 0 left care → 1 in care at the close → 1 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Lake Merritt]_
++- Uptown: 0 in care at the open; 20 sick residents → 1 admission → 0 left care → 1 in care at the close → 1 beds occupied  _[output/beats/Care_Justice_Census.jsonl hospital @C119 Uptown]_
++- Oakland Hospital (Healthcare, City-wide) — 2,399 employees, the employer's average pay $98,000 a year, growing 5.5% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00015 + Employment_Roster.jsonl @C119]_
+ - Piedmont Avenue Medical Center (Healthcare, Piedmont Ave) — 2,601 employees, the employer's average pay $102,000 a year, growing 7.3% a year (Business_Ledger); on the roster: Tina Kozlov (Dental Hygienist); Jia Pena (Dental Hygienist)  _[output/beats/Business_Ledger.jsonl BIZ-00025 + Employment_Roster.jsonl @C119]_
+ - Fruitvale Community Clinic (Healthcare, Fruitvale) — 38 employees, the employer's average pay $85,000 a year, growing 10.6% a year (Business_Ledger); on the roster: Augusta Davis (Community Health Worker)  _[output/beats/Business_Ledger.jsonl BIZ-00026 + Employment_Roster.jsonl @C119]_
+ - Temescal Community Health Center (Healthcare, Temescal) — 14 employees, the employer's average pay $88,000 a year, growing -0.6% a year (Business_Ledger); on the roster: Clearence Leighton (Physical Therapist); Bobby Chen-Ramirez (Health Center Project Director)  _[output/beats/Business_Ledger.jsonl BIZ-00097 + Employment_Roster.jsonl @C119]_
+--- before-worker-census.md	2026-12-11 22:00:01.760924406 -0600
++++ after-worker-census.md	2026-12-11 22:09:15.741914894 -0600
+@@ -184,7 +184,7 @@
+ Baylight District | 1 | 1 | 1
+ East Oakland | 2 | 4 | 4
+ 
+-### Tracked residents in the hospital ledger
++### Residents on the hospital ledger
+ AdmissionId | POPID | Name | Neighborhood | Cause | AdmitCycle | StatusNow | LastTransitionCycle | DischargeCycle | Outcome | CyclesInCare | IntakeType | SourceSystem | SourceEventId | TransferFromId | PriorStatus
+ H-C105-POP-00194 | POP-00194 | Yu Zen | Rockridge | a workplace accident | 105 | active | 109 | 109 | recovered | 4 |  |  |  |  | 
+ H-C105-POP-00528 | POP-00528 | Deacon Seymour | Lake Merritt | a workplace accident | 105 | active | 107 | 107 | recovered | 2 |  |  |  |  | 
+@@ -266,10 +266,10 @@
+ East Oakland | 2 | 3
+ 
+ ## sheet_read Care_Justice_Census (C119 city all rows, after privateRowsOff)
+-Cycle | System | GeographicScope | Neighborhood | IntakeType | PopulationBasis | CoveredPopulation | MethodVersion | Completeness | TotalIntakes | TrackedIntakes | OtherResidentIntakes | OccupancyMeasure | OpeningOccupancy | ClosingOccupancy | TrackedOccupancy | OtherResidentOccupancy | BedsOccupied | TransfersIn | TransfersOut | Exits | Corrections
+-119 | hospital | city |  | all | covered-sum | 44781 | cj-2 | complete | 36 | 2 | 34 | in-care | 68 | 69 | 1 | 68 | 68 | 0 | 0 | 35 | 0
+-119 | judicial | city |  | all | covered-sum | 44781 | cj-2 | complete | 30 | 0 | 30 | in-custody | 57 | 59 | 0 | 59 |  | 0 | 0 | 28 | 0
++Cycle | System | GeographicScope | Neighborhood | IntakeType | CoveredPopulation | MethodVersion | Completeness | TotalIntakes | OccupancyMeasure | OpeningOccupancy | ClosingOccupancy | BedsOccupied | TransfersIn | TransfersOut | Exits | Corrections
++119 | hospital | city |  | all | 44781 | cj-2 | complete | 36 | in-care | 68 | 69 | 68 | 0 | 0 | 35 | 0
++119 | judicial | city |  | all | 44781 | cj-2 | complete | 30 | in-custody | 57 | 59 |  | 0 | 0 | 28 | 0
+ 
+ ## city feed record_read Care_Justice_Census match "119, city, all"
+-Care_Justice_Census row 2113 | Cycle: 119 | System: hospital | GeographicScope: city | IntakeType: all | PopulationBasis: covered-sum | CoveredPopulation: 44781 | MethodVersion: cj-2 | Completeness: complete | TotalIntakes: 36 | TrackedIntakes: 2 | OtherResidentIntakes: 34 | OccupancyMeasure: in-care | OpeningOccupancy: 68 | ClosingOccupancy: 69 | TrackedOccupancy: 1 | OtherResidentOccupancy: 68 | BedsOccupied: 68 | TransfersIn: 0 | TransfersOut: 0 | Exits: 35 | Corrections: 0
+-Care_Justice_Census row 2161 | Cycle: 119 | System: judicial | GeographicScope: city | IntakeType: all | PopulationBasis: covered-sum | CoveredPopulation: 44781 | MethodVersion: cj-2 | Completeness: complete | TotalIntakes: 30 | TrackedIntakes: 0 | OtherResidentIntakes: 30 | OccupancyMeasure: in-custody | OpeningOccupancy: 57 | ClosingOccupancy: 59 | TrackedOccupancy: 0 | OtherResidentOccupancy: 59 | TransfersIn: 0 | TransfersOut: 0 | Exits: 28 | Corrections: 0
++Care_Justice_Census row 2113 | Cycle: 119 | System: hospital | GeographicScope: city | IntakeType: all | CoveredPopulation: 44781 | MethodVersion: cj-2 | Completeness: complete | TotalIntakes: 36 | OccupancyMeasure: in-care | OpeningOccupancy: 68 | ClosingOccupancy: 69 | BedsOccupied: 68 | TransfersIn: 0 | TransfersOut: 0 | Exits: 35 | Corrections: 0
++Care_Justice_Census row 2161 | Cycle: 119 | System: judicial | GeographicScope: city | IntakeType: all | CoveredPopulation: 44781 | MethodVersion: cj-2 | Completeness: complete | TotalIntakes: 30 | OccupancyMeasure: in-custody | OpeningOccupancy: 57 | ClosingOccupancy: 59 | TransfersIn: 0 | TransfersOut: 0 | Exits: 28 | Corrections: 0

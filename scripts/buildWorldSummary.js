@@ -228,14 +228,14 @@ function hospitalCensusFor(censusRows, cycle) {
   const city = censusTrail(censusRows, cycle, 'hospital').city;
   if (!city) return null;
   if (!city.complete) return { complete: false, completeness: city.completeness };
-  return { complete: true, admissions: city.intakes, inCare: city.closing, tracked: city.trackedOcc, beds: city.beds };
+  // p133: the city's numbers only — the census's tracked count is not carried into the summary.
+  return { complete: true, admissions: city.intakes, inCare: city.closing, beds: city.beds };
 }
 
-/** The census in the care trail's words: "37 admissions, 75 in care at the close (0 tracked), 75 beds occupied". */
+/** The census in the care trail's words: "37 admissions, 75 in care at the close, 75 beds occupied". */
 function hospitalCensusText(h) {
   if (!h.complete) return `census ${h.completeness} this cycle — numbers withheld`;
   return `${h.admissions} admission${h.admissions === 1 ? '' : 's'}, ${h.inCare} in care at the close` +
-    (h.tracked != null ? ` (${h.tracked} tracked)` : '') +
     (h.beds != null ? `, ${h.beds} beds occupied` : '');
 }
 

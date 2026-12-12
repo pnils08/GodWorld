@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-12T05:58:05.152Z",
+ "target": "1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA",
+ "note": "bench-only, non-canon, wiped by the final sync",
+ "households": [
+  {
+   "householdId": "HH-0116-F009",
+   "hood": "Eastlake",
+   "income": 96000,
+   "rentWas": 1811,
+   "rentPlanted": 4800,
+   "range": "Household_Ledger!G940"
+  },
+  {
+   "householdId": "HH-0115-F014",
+   "hood": "Dimond",
+   "income": 96000,
+   "rentWas": 1594,
+   "rentPlanted": 4800,
+   "range": "Household_Ledger!G931"
+  },
+  {
+   "householdId": "HH-0114-F015",
+   "hood": "Temescal",
+   "income": 100100,
+   "rentWas": 1710,
+   "rentPlanted": 5005,
+   "range": "Household_Ledger!G916"
+  },
+  {
+   "householdId": "HH-0107-F023",
+   "hood": "Piedmont Ave",
+   "income": 98000,
+   "rentWas": 3750,
+   "rentPlanted": 4900,
+   "range": "Household_Ledger!G736"
+  },
+  {
+   "householdId": "HH-0101-K002",
+   "hood": "Lake Merritt",
+   "income": 120700,
+   "rentWas": 4634,
+   "rentPlanted": 6035,
+   "range": "Household_Ledger!G537"
+  },
+  {
+   "householdId": "HH-0101-K001",
+   "hood": "Fruitvale",
+   "income": 117936,
+   "rentWas": 2450,
+   "rentPlanted": 5897,
+   "range": "Household_Ledger!G536"
+  }
+ ],
+ "dial": {
+  "key": "housingPressureWindowCycles",
+  "row": 366,
+  "was": null,
+  "now": 2
+ }
+}

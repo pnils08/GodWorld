@@ -1,0 +1,250 @@
+######## C120
+
+=== arm a120
+planning-to-leave rows: before fire 22, after 3
+DisplacementRisk spread after: {"0":1067,"1":10,"5":2}
+moved at C120: 9 rows, reasons {"opportunity":9}
+   [Relocation-Drive-Up-M] POP-00033 moved from Laurel to Piedmont Ave — moving up from Laurel
+   [Relocation-Composure-Up-M] POP-00120 moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00325 moved from Fruitvale to West Oakland — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00746 moved from Fruitvale to West Oakland — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00527 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00749 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-01027 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-01094 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-01097 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":8,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 9 moved: 8 to a richer neighborhood, 1 to a cheaper one (Rockridge 1)
+premise lines reaching the deck/seeds/events this fire: hooks 5, seeds 5, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b120
+planning-to-leave rows: before fire 22, after 1
+DisplacementRisk spread after: {"0":1073,"1":6}
+moved at C120: 5 rows, reasons {"opportunity":5}
+   [Relocation-Composure-Up-M] POP-00019 moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00025 moved from Laurel to Downtown — moving up from Laurel
+   [Relocation-Composure-Up-M] POP-00115 moved from Lake Merritt to Piedmont Ave — leaving Lake Merritt for a better fit — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00116 moved from Chinatown to Downtown — moving up from Chinatown
+   [Relocation-Composure-Up-M] POP-00120 moved from Rockridge to Downtown — leaving Rockridge for a better fit — sold up and bought in Downtown
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":5,"MIGRATION_WEEK":1}
+   MIGRATION_WEEK: This week 5 moved: 2 to a richer neighborhood, 3 to a cheaper one (Rockridge 2, Lake Merritt 1)
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm c120
+planning-to-leave rows: before fire 22, after 6
+DisplacementRisk spread after: {"0":1068,"1":2,"5":9}
+moved at C120: 11 rows, reasons {"opportunity":7,"cost":4}
+   [Relocation-Composure-Up-M] POP-00019 moved from Rockridge to West Oakland — leaving Rockridge for a better fit — sold up and bought in West Oakland
+   [Relocation-Drive-Up-M] POP-00025 moved from Laurel to Downtown — moving up from Laurel
+   [Relocation-Composure-Up-M] POP-00115 moved from Lake Merritt to West Oakland — leaving Lake Merritt for a better fit — sold up and bought in West Oakland
+   [Relocation-Drive-Up-M] POP-00116 moved from Chinatown to Downtown — moving up from Chinatown
+   [Relocation-Composure-Up-M] POP-00120 moved from Rockridge to Downtown — leaving Rockridge for a better fit — sold up and bought in Downtown
+   [Relocation-Composure-Up-M] POP-00514 moved from Lake Merritt to West Oakland — leaving Lake Merritt for a better fit — sold up and bought in West Oakland
+   [Relocation-Composure-Up-M] POP-00943 moved from Lake Merritt to West Oakland — leaving Lake Merritt for a better fit — sold up and bought in West Oakland
+   [Relocation-Composure-Down-M] POP-00963 moved from Temescal to Uptown — moving for a better fit between household income and housing costs
+   [Relocation-Composure-Down-M] POP-00999 moved from Lake Merritt to Jack London — moving for a better fit between household income and housing costs
+   [Relocation-Composure-Down-M] POP-01044 moved from Lake Merritt to Jack London — moving for a better fit between household income and housing costs
+   [Relocation-Composure-Down-M] POP-01045 moved from Lake Merritt to Jack London — moving for a better fit between household income and housing costs
+hooks C120 by type (housing / migration): {"RENT_BURDEN_CRISIS":6,"NEIGHBORHOOD_BOOM":8,"NEIGHBORHOOD_RISING":2,"HOUSING_PRESSURE_HIGH":1,"CITIZEN_RELOCATED":8,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 11 moved: 3 to a richer neighborhood, 8 to a cheaper one (Lake Merritt 6, Rockridge 2)
+premise lines reaching the deck/seeds/events this fire: hooks 1, seeds 1, world events 0, life lines 0
+Engine_Errors 10 → 12
+   NEW ["2026-12-12T06:01:41.776Z",120,"Phase10-Checkpoint","engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-1797055296712, 192 s elapsed, save 3 s, 151 chunk(s), 6018441 chars; resume trigger 76278309155483
+   NEW ["2026-12-12T06:04:51.217Z",120,"Phase11-CheckpointResumed","engine.95: Cycle 120 resumed from gen c120-1797055296712 — 133 logical phases, resume 103 s","Error: engine.95: Cycle 120 resumed from gen c120-1797055296712 —
+
+ledger a120 vs c120, columns that differ (rows): {"LifeHistory":1069,"NetWorth":945,"DialState":1060,"TraitProfile":192,"Neighborhood":21,"MigrationReason":13,"MigrationDestination":19,"MigratedCycle":18,"MemoryRegisters":24,"DebtLevel":56,"HouseholdId":16,"SMPageId":4,"StatusStartCycle":6,"HealthCause":6,"LineageId":3,"WealthLevel":4,"Status":4,"RoleType":3,"Income":5,"CareerStage":2,"EmployerBizId":3,"Famous":1,"FormerEmployerBizId":1,"EducationLevel":3,"DisplacementRisk":15,"MigrationIntent":13,"SchoolQuality":2,"NumChildren":1,"ChildrenIds":1,"First":2,"Last":2,"UNI (y/n)":2,"MED (y/n)":2,"CIV (y/n)":2,"ClockMode":2,"BirthYear":2,"OrginCity":1,"UsageCount":1,"MaritalStatus":1,"ParentIds":1,"SavingsRate":2,"YearsInCareer":2,"Gender":1,"SkillTags":1}
+######## C121
+
+=== arm a121
+planning-to-leave rows: before fire 3, after 1
+DisplacementRisk spread after: {"0":1067,"1":13}
+moved at C121: 8 rows, reasons {"opportunity":8}
+   [Relocation-Drive-Up-M] POP-00004 moved from Fruitvale to Piedmont Ave — moving up from Fruitvale — sold the house in Fruitvale to rent up
+   [Relocation-Drive-Up-M] POP-01029 moved from Fruitvale to Piedmont Ave — moving up from Fruitvale — sold the house in Fruitvale to rent up
+   [Relocation-Drive-Up-M] POP-00133 moved from West Oakland to Lake Merritt — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00146 moved from West Oakland to Lake Merritt — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-01099 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01110 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+hooks C121 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":6,"CITIZEN_RELOCATED":5,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Grand Lake housing pressure at 8.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 8 moved: 8 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 6, seeds 6, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b121
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1073,"1":6}
+moved at C121: 12 rows, reasons {"opportunity":12}
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00851 moved from Chinatown to Rockridge — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-00918 moved from Chinatown to Rockridge — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-00933 moved from Chinatown to Rockridge — moving up from Chinatown
+   [Relocation-Composure-Up-M] POP-01106 moved from Lake Merritt to Downtown — leaving Lake Merritt for a better fit
+   [Relocation-Drive-Up-M] POP-01109 moved from Fruitvale to Downtown — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-01130 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01131 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01132 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01133 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01134 moved from Chinatown to Downtown — moving up from Chinatown
+hooks C121 by type (housing / migration): {"NEIGHBORHOOD_BOOM":7,"NEIGHBORHOOD_RISING":1,"CITIZEN_RELOCATED":7,"MIGRATION_WEEK":1}
+   MIGRATION_WEEK: This week 12 moved: 11 to a richer neighborhood, 1 to a cheaper one (Lake Merritt 1)
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm c121
+planning-to-leave rows: before fire 6, after 3
+DisplacementRisk spread after: {"0":1076,"1":2,"5":2}
+moved at C121: 8 rows, reasons {"opportunity":8}
+   [Relocation-Composure-Up-M] POP-00050 moved from Baylight District to Downtown — leaving Baylight District for a better fit
+   [Relocation-Drive-Up-M] POP-00325 moved from Fruitvale to West Oakland — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00746 moved from Fruitvale to West Oakland — moving up from Fruitvale
+   [Relocation-Composure-Up-M] POP-00528 moved from Lake Merritt to Downtown — leaving Lake Merritt for a better fit
+   [Relocation-Composure-Up-M] POP-01039 moved from Lake Merritt to Downtown — leaving Lake Merritt for a better fit
+   [Relocation-Drive-Up-M] POP-00597 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00645 moved from Adams Point to West Oakland — moving up from Adams Point
+   [Relocation-Drive-Up-M] POP-00798 moved from Adams Point to West Oakland — moving up from Adams Point
+hooks C121 by type (housing / migration): {"RENT_BURDEN_CRISIS":4,"NEIGHBORHOOD_BOOM":7,"NEIGHBORHOOD_COOLING":1,"NEIGHBORHOOD_RISING":1,"HOUSING_PRESSURE_HIGH":1,"CITIZEN_RELOCATED":5,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 8 moved: 5 to a richer neighborhood, 3 to a cheaper one (Lake Merritt 2, Baylight District 1)
+premise lines reaching the deck/seeds/events this fire: hooks 2, seeds 2, world events 1, life lines 0
+Engine_Errors 12 → 12
+
+ledger a121 vs c121, columns that differ (rows): {"LifeHistory":1075,"NetWorth":960,"DialState":1075,"TraitProfile":852,"Neighborhood":34,"MigrationReason":21,"MigrationDestination":31,"MigratedCycle":32,"MemoryRegisters":40,"DebtLevel":112,"WealthLevel":10,"HouseholdId":33,"DisplacementRisk":12,"Income":42,"SMPageId":5,"StatusStartCycle":5,"HealthCause":5,"LineageId":4,"MaritalStatus":3,"Status":3,"CareerMobility":3,"LastPromotionCycle":3,"SchoolQuality":42,"RoleType":5,"CareerStage":4,"EmployerBizId":5,"Famous":2,"FormerEmployerBizId":2,"EducationLevel":6,"MigrationIntent":12,"NumChildren":2,"ChildrenIds":2,"First":3,"Last":3,"UNI (y/n)":2,"MED (y/n)":2,"CIV (y/n)":2,"ClockMode":2,"BirthYear":3,"OrginCity":2,"UsageCount":2,"ParentIds":2,"SavingsRate":3,"YearsInCareer":3,"Gender":2,"SkillTags":2}
+######## C122
+
+=== arm a122
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1072,"1":9}
+moved at C122: 5 rows, reasons {"opportunity":5}
+   [Relocation-Drive-Up-M] POP-00007 moved from West Oakland to Rockridge — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00058 moved from West Oakland to Rockridge — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00345 moved from West Oakland to Rockridge — moving up from West Oakland — sold up and bought in Rockridge
+   [Relocation-Drive-Up-M] POP-00672 moved from West Oakland to Rockridge — moving up from West Oakland — sold up and bought in Rockridge
+   [Relocation-Drive-Up-M] POP-00815 moved from KONO to Baylight District — moving up from KONO — sold the house in KONO to rent up
+hooks C122 by type (housing / migration): {"NEIGHBORHOOD_BOOM":7,"HOUSING_PRESSURE_HIGH":6,"NEIGHBORHOOD_COOLING":3,"NEIGHBORHOOD_RISING":1,"CITIZEN_RELOCATED":4,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Grand Lake housing pressure at 8/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 5 moved: 5 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 6, seeds 6, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b122
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1078,"1":6}
+moved at C122: 7 rows, reasons {"opportunity":7}
+   [Relocation-Drive-Up-M] POP-00037 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00201 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-01034 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00182 moved from Uptown to Rockridge — moving up from Uptown
+   [Relocation-Drive-Up-M] POP-00449 moved from Uptown to Rockridge — moving up from Uptown
+   [Relocation-Drive-Up-M] POP-00498 moved from Temescal to Jack London — moving up from Temescal
+   [Relocation-Drive-Up-M] POP-00597 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+hooks C122 by type (housing / migration): {"NEIGHBORHOOD_BOOM":6,"CITIZEN_RELOCATED":4,"MIGRATION_WEEK":1}
+   MIGRATION_WEEK: This week 7 moved: 7 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm c122
+planning-to-leave rows: before fire 3, after 3
+DisplacementRisk spread after: {"0":1077,"1":2,"5":2}
+moved at C122: 13 rows, reasons {"opportunity":13}
+   [Relocation-Drive-Up-M] POP-00004 moved from Fruitvale to West Oakland — moving up from Fruitvale — sold the house in Fruitvale to rent up
+   [Relocation-Drive-Up-M] POP-01029 moved from Fruitvale to West Oakland — moving up from Fruitvale — sold the house in Fruitvale to rent up
+   [Relocation-Composure-Up-M] POP-00037 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit
+   [Relocation-Composure-Up-M] POP-00201 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit
+   [Relocation-Composure-Up-M] POP-01034 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit
+   [Relocation-Drive-Up-M] POP-00117 moved from Chinatown to Downtown — moving up from Chinatown — sold up and bought in Downtown
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00498 moved from Temescal to Jack London — moving up from Temescal
+   [Relocation-Composure-Up-M] POP-01023 moved from Piedmont Ave to Downtown — leaving Piedmont Ave for a better fit
+   [Relocation-Composure-Up-M] POP-01028 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit
+   [Relocation-Composure-Up-M] POP-01093 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit — sold up and bought in West Oakland
+   [Relocation-Drive-Up-M] POP-01249 moved from Grand Lake to West Oakland — moving up from Grand Lake
+hooks C122 by type (housing / migration): {"RENT_BURDEN_CRISIS":2,"NEIGHBORHOOD_BOOM":5,"HOUSING_PRESSURE_HIGH":1,"CITIZEN_RELOCATED":9,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 13 moved: 7 to a richer neighborhood, 6 to a cheaper one (Piedmont Ave 6)
+premise lines reaching the deck/seeds/events this fire: hooks 2, seeds 1, world events 0, life lines 0
+Engine_Errors 12 → 12
+
+ledger a122 vs c122, columns that differ (rows): {"LifeHistory":1075,"NetWorth":960,"DialState":1075,"TraitProfile":948,"DebtLevel":160,"Neighborhood":47,"MigrationDestination":43,"MigratedCycle":46,"MemoryRegisters":56,"MigrationReason":23,"WealthLevel":17,"HouseholdId":43,"Income":58,"SMPageId":6,"StatusStartCycle":6,"HealthCause":6,"LineageId":5,"MaritalStatus":4,"Status":4,"CareerMobility":5,"LastPromotionCycle":5,"SchoolQuality":43,"RoleType":7,"CareerStage":6,"EmployerBizId":6,"Famous":3,"FormerEmployerBizId":3,"NumChildren":3,"ChildrenIds":3,"EducationLevel":9,"MigrationIntent":13,"DisplacementRisk":8,"First":4,"Last":4,"UNI (y/n)":2,"MED (y/n)":2,"CIV (y/n)":2,"ClockMode":2,"BirthYear":4,"OrginCity":3,"UsageCount":3,"ParentIds":3,"SavingsRate":4,"YearsInCareer":4,"Gender":2,"SkillTags":3}
+######## C123
+
+=== arm a123
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1071,"1":11}
+moved at C123: 6 rows, reasons {"opportunity":6}
+   [Relocation-Drive-Up-M] POP-00023 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold the house in West Oakland to rent up
+   [Relocation-Drive-Up-M] POP-01030 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold the house in West Oakland to rent up
+   [Relocation-Drive-Up-M] POP-00025 moved from Laurel to Lake Merritt — moving up from Laurel
+   [Relocation-Drive-Up-M] POP-00640 moved from Temescal to Downtown — moving up from Temescal
+   [Relocation-Drive-Up-M] POP-00645 moved from Adams Point to West Oakland — moving up from Adams Point
+   [Relocation-Drive-Up-M] POP-00798 moved from Adams Point to West Oakland — moving up from Adams Point
+hooks C123 by type (housing / migration): {"NEIGHBORHOOD_BOOM":5,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_COOLING":1,"CITIZEN_RELOCATED":4,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 6 moved: 6 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 5, seeds 5, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b123
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1081,"1":6}
+moved at C123: 10 rows, reasons {"opportunity":10}
+   [Relocation-Composure-Up-M] POP-00003 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit — sold up and bought in West Oakland
+   [Relocation-Drive-Up-M] POP-00004 moved from Fruitvale to West Oakland — moving up from Fruitvale — sold the house in Fruitvale to rent up
+   [Relocation-Drive-Up-M] POP-01029 moved from Fruitvale to West Oakland — moving up from Fruitvale — sold the house in Fruitvale to rent up
+   [Relocation-Composure-Up-M] POP-00019 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit — sold up and bought in West Oakland
+   [Relocation-Composure-Up-M] POP-00031 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit
+   [Relocation-Composure-Up-M] POP-01032 moved from Piedmont Ave to West Oakland — leaving Piedmont Ave for a better fit
+   [Relocation-Drive-Up-M] POP-00051 moved from Chinatown to Downtown — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-00119 moved from East Oakland to Downtown — moving up from East Oakland — sold up and bought in Downtown
+   [Relocation-Drive-Up-M] POP-00598 moved from Fruitvale to West Oakland — moving up from Fruitvale
+   [Relocation-Composure-Up-M] POP-01095 moved from Rockridge to West Oakland — leaving Rockridge for a better fit
+hooks C123 by type (housing / migration): {"RENT_BURDEN_CRISIS":1,"NEIGHBORHOOD_BOOM":6,"NEIGHBORHOOD_COOLING":1,"CITIZEN_RELOCATED":8,"MIGRATION_WEEK":1}
+   MIGRATION_WEEK: This week 10 moved: 5 to a richer neighborhood, 5 to a cheaper one (Piedmont Ave 4, Rockridge 1)
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm c123
+planning-to-leave rows: before fire 3, after 3
+DisplacementRisk spread after: {"0":1077,"1":2,"5":2}
+moved at C123: 8 rows, reasons {"opportunity":8}
+   [Relocation-Composure-Up-M] POP-00079 moved from Lake Merritt to Fruitvale — leaving Lake Merritt for a better fit
+   [Relocation-Drive-Up-M] POP-00118 moved from Chinatown to Downtown — moving up from Chinatown
+   [Relocation-Composure-Up-M] POP-00195 moved from Lake Merritt to West Oakland — leaving Lake Merritt for a better fit
+   [Relocation-Drive-Up-M] POP-01130 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01131 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01132 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Drive-Up-M] POP-01133 moved from San Antonio to Rockridge — moving up from San Antonio
+   [Relocation-Composure-Up-M] POP-01263 moved from Lake Merritt to Downtown — leaving Lake Merritt for a better fit
+hooks C123 by type (housing / migration): {"RENT_BURDEN_CRISIS":2,"NEIGHBORHOOD_BOOM":6,"NEIGHBORHOOD_RISING":3,"HOUSING_PRESSURE_HIGH":1,"NEIGHBORHOOD_COOLING":1,"CITIZEN_RELOCATED":5,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 8 moved: 5 to a richer neighborhood, 3 to a cheaper one (Lake Merritt 3)
+premise lines reaching the deck/seeds/events this fire: hooks 2, seeds 1, world events 0, life lines 0
+Engine_Errors 12 → 12
+
+ledger a123 vs c123, columns that differ (rows): {"LifeHistory":1078,"NetWorth":963,"DialState":1078,"TraitProfile":992,"Neighborhood":57,"MigrationDestination":52,"MigratedCycle":57,"MemoryRegisters":69,"HouseholdId":56,"DisplacementRisk":10,"DebtLevel":196,"MigrationReason":31,"WealthLevel":20,"Income":75,"SMPageId":7,"StatusStartCycle":7,"HealthCause":7,"LineageId":6,"MaritalStatus":11,"Status":5,"CareerMobility":6,"LastPromotionCycle":6,"MigrationIntent":18,"SchoolQuality":44,"RoleType":10,"CareerStage":9,"EmployerBizId":9,"Famous":4,"FormerEmployerBizId":4,"SpouseId":6,"NumChildren":6,"ChildrenIds":4,"EducationLevel":13,"First":6,"Last":6,"UNI (y/n)":4,"MED (y/n)":4,"CIV (y/n)":4,"ClockMode":2,"BirthYear":6,"OrginCity":4,"UsageCount":4,"ParentIds":4,"SavingsRate":6,"YearsInCareer":6,"Gender":2,"SkillTags":4}

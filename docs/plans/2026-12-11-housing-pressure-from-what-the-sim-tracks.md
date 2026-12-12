@@ -73,7 +73,7 @@ pointers:
 | 3 | agy plan read (quota back ~2026-12-12 evening) — advice, not a gate | es | brief written, not sent (quota) |
 | 4 | Build the writer (`neighborhoodTrajectoryEngine.js`); dials on World_Config | es | built on `e403-s2` (`e0940b32e`, `c9e8efdbc`; worktree `/root/GodWorld-e403s2`), not benched — §Step 2 as built. housingPressure403 46/46, migrationRelocation 111/111, 65 test files loading the changed files pass |
 | 5 | Step 1: the leaving score counts money only (hood number, degree, age out) — built alone, benched, its own before / after to him | es | built on `e403-s1` (`792f947a6`, on stage 124); migrationRelocation 107/107. **Benched 2026-12-11 21:25–22:18:** stage 124 vs + step 1, C120–C123 each arm, eight fires PASS, 0 new Engine_Errors — `output/engine-sheet/2026-12-11-e403-s1/RESULTS.md`. Planning 24/21/31/31 → 3/1/1/1; considering ~430 → 6; cost moves 2 → 0; MASS_EXODUS / FORCED_MIGRATION hooks → 0; the move-up pool equal in both arms (94 = 94 households at C120; no flagged household earned past the bar; cap never near) — who moves up differs by the roll order, 18 vs 34 households, not separable in one run. The 20:29 run was void (collision). Shown and approved 2026-12-11. **LIVE PROD stage 125 @260** (22:30; main `44d0e2661`); smoke C120 in DEPLOY_HISTORY §PROD stage 125 |
-| 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | not started |
+| 6 | Multi-Cycle bench, old against new: who plans, who moves, where; every engine reader's output | es | **benched 2026-12-11 23:03 – 12-12 00:22**, C120–C123, three arms (stage 125 / + step 2 / + step 2 with bench-only test rows), 12 fires, 0 new Engine_Errors — `output/engine-sheet/2026-12-11-e403-s2/RESULTS.md`. New number 0 in all 22 hoods as the world stands; HOUSING_PRESSURE_HIGH 5–6 → 0; hood Friction tags 17–34 → 0–1; rent lines 35–39 → 0; school quality in the six growth hoods stops falling (G-EC62); move-ups into the seven high hoods 5 → 17 of ~30 people; Hayes pair and two Okonkwo off the leaving flag. Test rows: squeeze reads, a cost move carries and the window closes; one squeezed person in a 12-resident hood reads 8.33 and fires the hook. Not shown to him yet |
 | 7 | Each reader's words (hook, slices, packets, cards, brief, journal, dashboard), one at a time to him | es | not started |
 | B | engine.381 B — the HOUSING_PRESSURE_HIGH line (branch `e381-two`); its words follow what the number becomes | es | held |
 | D | engine.381 D — MASS_EXODUS / FORCED_MIGRATION lines (branch `e381-flagline`); they count the flag the number feeds | es | held |
@@ -113,6 +113,8 @@ pointers:
 - None for him until Task 1's picture.
 
 ## Changelog
+
+- 2026-12-12 (engine-sheet, S850) — Step 2 benched, three arms C120–C123, 12 fires, 0 new errors: 0 in all 22 hoods as the world stands; test rows prove squeeze, cost-move carry, window close. Detail in Task 6 and RESULTS.md.
 
 - 2026-12-11 (engine-sheet, S850) — Step 2 built on `e403-s2` (not benched): the hood number counted from its households, one shared rent read, cost-move carry, two dials; three choices recorded in §Step 2 as built.
 

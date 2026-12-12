@@ -1,0 +1,141 @@
+== 1. HousingPressure per hood after each fire (C120 C121 C122 C123); "pre" = the live C119 cell
+hood               res  pre | arm a                   | arm b                   | arm c                   
+West Oakland       137  8.5 |   9.5    10    10    10 |     0     0     0     0 |     0     0     0     0 
+Fruitvale          105   10 |    10    10    10   9.5 |     0     0     0     0 |   1.9     0     0     0 
+Lake Merritt       103    0 |     0     0     0     0 |     0     0     0     0 |  2.88  3.06  3.12     0 
+Downtown            87   10 |    10    10    10    10 |     0     0     0     0 |     0     0     0     0 
+Rockridge           86  3.5 |     3   2.5     3   2.5 |     0     0     0     0 |     0     0     0     0 
+Uptown              83   10 |    10    10    10    10 |     0     0     0     0 |     0     0     0     0 
+Piedmont Ave        76    2 |     3     4     5     6 |     0     0     0     0 |  1.32  1.32  1.33  1.45 
+Jack London         70   10 |    10    10    10    10 |     0     0     0     0 |     0     0     0     0 
+Chinatown           66    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+Temescal            57    0 |     0     0     0     0 |     0     0     0     0 |  1.75  1.79  1.82     0 
+Laurel              55    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+KONO                25    3 |     4     5     6   5.5 |     0     0     0     0 |     0     0     0     0 
+East Oakland        16    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+Adams Point         13    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+Grand Lake          13  6.5 |   7.5   8.5     8   7.5 |     0     0     0     0 |     0     0     0     0 
+Dimond              13    0 |     0     0     0     0 |     0     0     0     0 |  7.69     0     0     0 
+Brooklyn            12    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+Eastlake            12    0 |     0     0     0     0 |     0     0     0     0 |  8.33  8.33  8.33  8.33 
+Glenview            12    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+Ivy Hill            12    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+San Antonio         12    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+Baylight District   12    0 |     0     0     0     0 |     0     0     0     0 |     0     0     0     0 
+
+== 2. Who plans to leave / is considering, by name, after each fire
+C120: arm a planning 3, considering 6 | arm b planning 1, considering 4 | arm c planning 6, considering 0
+   a planning: Beverly Hayes POP-00772 (West Oakland, score 5); Robert Hayes POP-00787 (West Oakland, score 5); Marisol Rivera POP-01062 (Rockridge, score 1)
+   a considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Matilda Okonkwo POP-00881 (Temescal, score 1); Idalia Okonkwo POP-00906 (Lake Merritt, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   b planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   b considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   c planning: Akua Pinckney POP-00820 (Piedmont Ave, score 5); Isaac Renteria POP-01042 (Fruitvale, score 5); Mei Renteria POP-01043 (Fruitvale, score 5); Marisol Rivera POP-01062 (Rockridge, score 1); Kira Liu POP-01237 (Dimond, score 5); Theo Rahimi POP-01247 (Eastlake, score 5)
+   c considering: 
+C121: arm a planning 1, considering 5 | arm b planning 1, considering 4 | arm c planning 3, considering 0
+   a planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   a considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Matilda Okonkwo POP-00881 (Temescal, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   b planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   b considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   c planning: Akua Pinckney POP-00820 (Piedmont Ave, score 5); Marisol Rivera POP-01062 (Rockridge, score 1); Theo Rahimi POP-01247 (Eastlake, score 5)
+   c considering: 
+C122: arm a planning 1, considering 5 | arm b planning 1, considering 4 | arm c planning 3, considering 0
+   a planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   a considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Matilda Okonkwo POP-00881 (Temescal, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   b planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   b considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   c planning: Akua Pinckney POP-00820 (Piedmont Ave, score 5); Marisol Rivera POP-01062 (Rockridge, score 1); Theo Rahimi POP-01247 (Eastlake, score 5)
+   c considering: 
+C123: arm a planning 1, considering 6 | arm b planning 1, considering 4 | arm c planning 3, considering 0
+   a planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   a considering: Malot Bielo POP-00293 (Lake Merritt, score 1); Akua Pinckney POP-00820 (Piedmont Ave, score 1); Matilda Okonkwo POP-00881 (Temescal, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   b planning: Marisol Rivera POP-01062 (Rockridge, score 1)
+   b considering: Akua Pinckney POP-00820 (Piedmont Ave, score 1); Yuna Ramas POP-00999 (Lake Merritt, score 1); Tobias Ramas POP-01044 (Lake Merritt, score 1); Vanessa Ramas POP-01045 (Lake Merritt, score 1)
+   c planning: Akua Pinckney POP-00820 (Piedmont Ave, score 5); Marisol Rivera POP-01062 (Rockridge, score 1); Theo Rahimi POP-01247 (Eastlake, score 5)
+   c considering: 
+
+== 3. Who moved and where
+arm a: 28 people moved (21 households), reasons {"opportunity":28}; into the seven hoods that read 7-10 today: 5; destinations {"Piedmont Ave":11,"Lake Merritt":7,"West Oakland":4,"Rockridge":4,"Baylight District":1,"Downtown":1}
+arm b: 34 people moved (23 households), reasons {"opportunity":34}; into the seven hoods that read 7-10 today: 17; destinations {"Rockridge":13,"Downtown":8,"West Oakland":8,"Piedmont Ave":2,"Lake Merritt":2,"Jack London":1}
+arm c: 40 people moved (27 households), reasons {"opportunity":36,"cost":4}; into the seven hoods that read 7-10 today: 33; destinations {"West Oakland":17,"Downtown":10,"Rockridge":5,"Jack London":4,"Lake Merritt":2,"Uptown":1,"Fruitvale":1}
+   C120 Jose Wright POP-00963 Temescal -> Uptown (cost)
+   C120 Yuna Ramas POP-00999 Lake Merritt -> Jack London (cost)
+   C120 Tobias Ramas POP-01044 Lake Merritt -> Jack London (cost)
+   C120 Vanessa Ramas POP-01045 Lake Merritt -> Jack London (cost)
+
+== 4. What the readers did, per fire (readers see last Cycle's cell: the change shows from C121)
+C120
+   arm a: HOUSING_PRESSURE_HIGH 5, NEIGHBORHOOD_BOOM 8, exodus/forced 0, MIGRATION_WEEK 1 | Friction 29, Strain 34 | rent-notes lines 31 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 10
+   arm b: HOUSING_PRESSURE_HIGH 0, NEIGHBORHOOD_BOOM 8, exodus/forced 0, MIGRATION_WEEK 1 | Friction 32, Strain 35 | rent-notes lines 33 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 0
+   arm c: HOUSING_PRESSURE_HIGH 1, NEIGHBORHOOD_BOOM 8, exodus/forced 0, MIGRATION_WEEK 1 | Friction 41, Strain 35 | rent-notes lines 33 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 2
+C121
+   arm a: HOUSING_PRESSURE_HIGH 6, NEIGHBORHOOD_BOOM 8, exodus/forced 0, MIGRATION_WEEK 1 | Friction 17, Strain 33 | rent-notes lines 39 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 12
+   arm b: HOUSING_PRESSURE_HIGH 0, NEIGHBORHOOD_BOOM 7, exodus/forced 0, MIGRATION_WEEK 1 | Friction 1, Strain 34 | rent-notes lines 0 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 0
+   arm c: HOUSING_PRESSURE_HIGH 1, NEIGHBORHOOD_BOOM 7, exodus/forced 0, MIGRATION_WEEK 1 | Friction 3, Strain 35 | rent-notes lines 1 | crisis evidence naming housing pressure 3 | rows saying housing pressure / rents climbing 5
+C122
+   arm a: HOUSING_PRESSURE_HIGH 6, NEIGHBORHOOD_BOOM 7, exodus/forced 0, MIGRATION_WEEK 1 | Friction 27, Strain 32 | rent-notes lines 36 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 12
+   arm b: HOUSING_PRESSURE_HIGH 0, NEIGHBORHOOD_BOOM 6, exodus/forced 0, MIGRATION_WEEK 1 | Friction 0, Strain 28 | rent-notes lines 0 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 0
+   arm c: HOUSING_PRESSURE_HIGH 1, NEIGHBORHOOD_BOOM 5, exodus/forced 0, MIGRATION_WEEK 1 | Friction 3, Strain 35 | rent-notes lines 3 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 2
+C123
+   arm a: HOUSING_PRESSURE_HIGH 5, NEIGHBORHOOD_BOOM 5, exodus/forced 0, MIGRATION_WEEK 1 | Friction 34, Strain 37 | rent-notes lines 35 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 10
+   arm b: HOUSING_PRESSURE_HIGH 0, NEIGHBORHOOD_BOOM 6, exodus/forced 0, MIGRATION_WEEK 1 | Friction 1, Strain 32 | rent-notes lines 0 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 0
+   arm c: HOUSING_PRESSURE_HIGH 1, NEIGHBORHOOD_BOOM 6, exodus/forced 0, MIGRATION_WEEK 1 | Friction 5, Strain 40 | rent-notes lines 4 | crisis evidence naming housing pressure 0 | rows saying housing pressure / rents climbing 2
+
+== 5. Dials, the carried ring, errors
+arm a C120: dials (no housingPressure dials); ring (no PREV_COST_MOVES_JSON row); Engine_Errors rows this Cycle 0
+arm a C121: dials (no housingPressure dials); ring (no PREV_COST_MOVES_JSON row); Engine_Errors rows this Cycle 0
+arm a C122: dials (no housingPressure dials); ring (no PREV_COST_MOVES_JSON row); Engine_Errors rows this Cycle 0
+arm a C123: dials (no housingPressure dials); ring (no PREV_COST_MOVES_JSON row); Engine_Errors rows this Cycle 0
+arm b C120: dials housingPressureWindowCycles=4, housingPressureFullShare=0.1; ring C120 {}; Engine_Errors rows this Cycle 0
+arm b C121: dials housingPressureWindowCycles=4, housingPressureFullShare=0.1; ring C120 {} | C121 {}; Engine_Errors rows this Cycle 0
+arm b C122: dials housingPressureWindowCycles=4, housingPressureFullShare=0.1; ring C120 {} | C121 {} | C122 {}; Engine_Errors rows this Cycle 0
+arm b C123: dials housingPressureWindowCycles=4, housingPressureFullShare=0.1; ring C123 {} | C121 {} | C122 {}; Engine_Errors rows this Cycle 0
+arm c C120: dials housingPressureWindowCycles=2, housingPressureFullShare=0.1; ring C120 {"120":{"Temescal":1,"Lake Merritt":3}}; Engine_Errors rows this Cycle 2 — {"Timestamp":"2026-12-12T06:01:41.776Z","Cycle":120,"Phase":"Phase10-Checkpoint","Error":"engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-17 || {"Timestamp":"2026-12-12T06:04:51.217Z","Cycle":120,"Phase":"Phase11-CheckpointResumed","Error":"engine.95: Cycle 120 resumed from gen c120-1797055296712 — 133 
+arm c C121: dials housingPressureWindowCycles=2, housingPressureFullShare=0.1; ring C120 {"120":{"Temescal":1,"Lake Merritt":3}} | C121 {"120":{"Temescal":1,"Lake Merritt":3}}; Engine_Errors rows this Cycle 0
+arm c C122: dials housingPressureWindowCycles=2, housingPressureFullShare=0.1; ring C120 {"120":{"Temescal":1,"Lake Merritt":3}} | C121 {"120":{"Temescal":1,"Lake Merritt":3}} | C122 {}; Engine_Errors rows this Cycle 0
+arm c C123: dials housingPressureWindowCycles=2, housingPressureFullShare=0.1; ring C123 {} | C121 {"120":{"Temescal":1,"Lake Merritt":3}} | C122 {}; Engine_Errors rows this Cycle 0
+
+== 6. Arm c: the bench-only test rows (non-canon) — dial {"key":"housingPressureWindowCycles","row":366,"was":null,"now":2}
+HH-0116-F009 Eastlake (1811 -> 4800, income 96000)
+   C120: rent 4800 (60%), planning-to-leave, lives Eastlake; Eastlake reads 8.33
+   C121: rent 4800 (60%), planning-to-leave, lives Eastlake; Eastlake reads 8.33
+   C122: rent 4800 (60%), planning-to-leave, lives Eastlake; Eastlake reads 8.33
+   C123: rent 4800 (60%), planning-to-leave, lives Eastlake; Eastlake reads 8.33
+HH-0115-F014 Dimond (1594 -> 4800, income 96000)
+   C120: rent 4800 (60%), planning-to-leave, lives Dimond; Dimond reads 7.69
+   C121: rent 4800 (60%), , lives Dimond; Dimond reads 0
+   C122: rent 4800 (60%), , lives Dimond; Dimond reads 0
+   C123: rent 4800 (60%), , lives Dimond; Dimond reads 0
+HH-0114-F015 Temescal (1710 -> 5005, income 100100)
+   C120: rent 2478 (30%), staying, lives Uptown MOVED (cost); Temescal reads 1.75
+   C121: rent 2478 (30%), staying, lives Uptown; Temescal reads 1.79
+   C122: rent 2478 (30%), staying, lives Uptown; Temescal reads 1.82
+   C123: rent 2478 (30%), staying, lives Uptown; Temescal reads 0
+HH-0107-F023 Piedmont Ave (3750 -> 4900, income 98000)
+   C120: rent 4900 (60%), planning-to-leave, lives Piedmont Ave; Piedmont Ave reads 1.32
+   C121: rent 4900 (60%), planning-to-leave, lives Piedmont Ave; Piedmont Ave reads 1.32
+   C122: rent 4900 (60%), planning-to-leave, lives Piedmont Ave; Piedmont Ave reads 1.33
+   C123: rent 4900 (60%), planning-to-leave, lives Piedmont Ave; Piedmont Ave reads 1.45
+HH-0101-K002 Lake Merritt (4634 -> 6035, income 120700)
+   C120: rent 3040 (30%), staying/staying/staying, lives Jack London MOVED (cost); Lake Merritt reads 2.88
+   C121: rent 3040 (30%), staying/staying/staying, lives Jack London; Lake Merritt reads 3.06
+   C122: rent 3040 (30%), staying/staying/staying, lives Jack London; Lake Merritt reads 3.12
+   C123: rent 3040 (30%), staying/staying/staying, lives Jack London; Lake Merritt reads 0
+HH-0101-K001 Fruitvale (2450 -> 5897, income 117936)
+   C120: rent 5897 (60%), planning-to-leave/planning-to-leave, lives Fruitvale; Fruitvale reads 1.9
+   C121: rent 5897 (60%), , lives Fruitvale; Fruitvale reads 0
+   C122: rent 5897 (60%), , lives Fruitvale; Fruitvale reads 0
+   C123: rent 5897 (60%), , lives Fruitvale; Fruitvale reads 0
+   C120 hook: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   C121 hook: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   C122 hook: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+   C123 hook: Eastlake housing pressure at 8.33/10: rents climbing, households stretching to stay
+col SchoolQualityIndex
+Downtown       C119 7.04 | old code C123 6.73 | new C123 7.14
+West Oakland   C119 7.73 | old code C123 7.37 | new C123 7.75
+Fruitvale      C119 7.02 | old code C123 6.67 | new C123 6.96
+Jack London    C119 7.14 | old code C123 6.82 | new C123 7.23
+Uptown         C119 6.85 | old code C123 6.51 | new C123 6.82
+Grand Lake     C119 6.91 | old code C123 6.57 | new C123 6.85
+Rockridge      C119 8.29 | old code C123 8.21 | new C123 8.38
+Lake Merritt   C119 8.11 | old code C123 8.23 | new C123 8.23
+Temescal       C119 6.16 | old code C123 6.08 | new C123 6.08

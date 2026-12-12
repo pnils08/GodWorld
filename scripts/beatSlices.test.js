@@ -726,12 +726,19 @@ try {
       ok('across the change: no week-over-week head-count on the health, neighborhood, trends or schools slice', !texts(across).some(t => COUNT_WOW.test(t)),
         texts(across).filter(t => COUNT_WOW.test(t)).join(' | ').slice(0, 600));
       ok('across the change: no code word for the change reaches a desk', !JSON.stringify(across).includes('BASIS_CHANGED'));
-      ok('across the change: no hood reads as moved on the neighborhood slice', !across.neighborhood.facts.some(f => / this cycle: .* — moved vs /.test(f.text)));
+      ok('across the change: every hood prints its own line on the neighborhood slice, none as moved', ['Rockridge', 'Chinatown', 'Fruitvale', 'Downtown'].every(h =>
+        across.neighborhood.facts.some(f => f.text.startsWith(h + ' this cycle: ') && !/moved vs/.test(f.text))),
+        across.neighborhood.facts.map(f => f.text).join(' | ').slice(0, 400));
       ok('across the change: the school table still reads against last week', across.schools.facts.some(f => /\(was [\d.]+ at C102\)/.test(f.text)), across.schools.facts.map(f => f.text).join(' | ').slice(0, 300));
+      const cityHosp = b => (b.health.facts.find(f => /^Citywide hospital this cycle: /.test(f.text)) || {}).text || '';
+      ok('across the change: the citywide hospital line carries admissions and the close — no opening, no exits', /^Citywide hospital this cycle: \d/.test(cityHosp(across)) &&
+        !/at the open|left care/.test(cityHosp(across)) && /at the close/.test(cityHosp(across)) &&
+        !across.health.facts.some(f => /in care at the open/.test(f.text)), cityHosp(across));
       ok('across the change: the sick table still rides, with no "vs" figure', across.health.facts.some(f => /^Sick residents by neighborhood: Chinatown 125, Fruitvale 110, Rockridge 60/.test(f.text) && !/vs C/.test(f.text)));
 
       stage('cj-3', 'cj-3');
       const same = buildAll();
+      ok('same method both weeks: the citywide hospital line opens with who was already there', /at the open/.test(cityHosp(same)), cityHosp(same));
       ok('same method both weeks: the comparisons print', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK' &&
         same.neighborhood.facts.some(f => /^Downtown this cycle: .* — moved vs C102: /.test(f.text)) && same.schools.facts.some(f => /vs C102/.test(f.text)) &&
         same.trends.facts.some(f => /^Movement vs C102/.test(f.text)));

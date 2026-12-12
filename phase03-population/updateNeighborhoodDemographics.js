@@ -408,7 +408,15 @@ function tieHoodTableToCity_(demographics, previous, cityPopulation) {
   for (var h in demographics) {
     if (!demographics.hasOwnProperty(h)) continue;
     hoods.push(h);
-    for (var c0 = 0; c0 < COLS.length; c0++) tableBefore += Number(demographics[h][COLS[c0]]) || 0;
+    // A count that is not a finite number >= 0 is an upstream defect — said out loud, never written as 0.
+    var FIVE0 = ['students', 'adults', 'seniors', 'unemployed', 'sick'];
+    for (var q = 0; q < FIVE0.length; q++) {
+      var v0 = demographics[h][FIVE0[q]];
+      if (typeof v0 !== 'number' || !isFinite(v0) || v0 < 0) {
+        throw new Error('tieHoodTableToCity_: ' + h + ' ' + FIVE0[q] + ' is "' + v0 + '" — not a count (pipeline.133)');
+      }
+    }
+    for (var c0 = 0; c0 < COLS.length; c0++) tableBefore += demographics[h][COLS[c0]];
   }
   if (!(tableBefore > 0)) {
     throw new Error('tieHoodTableToCity_: the hood table holds no people (' + hoods.length + ' hoods) — cannot tie it to the city (pipeline.133)');
@@ -421,7 +429,7 @@ function tieHoodTableToCity_(demographics, previous, cityPopulation) {
   var floorSum = 0;
   for (var i = 0; i < hoods.length; i++) {
     for (var c = 0; c < COLS.length; c++) {
-      var exact = (Number(demographics[hoods[i]][COLS[c]]) || 0) * k;
+      var exact = demographics[hoods[i]][COLS[c]] * k;
       var fl = Math.floor(exact);
       cells.push({ hood: hoods[i], col: COLS[c], value: fl, frac: exact - fl, order: cells.length });
       floorSum += fl;
@@ -443,8 +451,8 @@ function tieHoodTableToCity_(demographics, previous, cityPopulation) {
   for (var m = 0; m < hoods.length; m++) {
     var d = demographics[hoods[m]];
     var people = d.students + d.adults + d.seniors;
-    d.sick = Math.min(people, Math.max(0, Math.round((Number(d.sick) || 0) * k)));
-    d.unemployed = Math.min(d.adults, Math.max(0, Math.round((Number(d.unemployed) || 0) * k)));
+    d.sick = Math.min(people, Math.round(d.sick * k));
+    d.unemployed = Math.min(d.adults, Math.round(d.unemployed * k));
   }
 
   // The shift check's snapshot, same k.
@@ -452,7 +460,8 @@ function tieHoodTableToCity_(demographics, previous, cityPopulation) {
   for (var p in previous) {
     if (!previous.hasOwnProperty(p) || !previous[p]) continue;
     for (var f = 0; f < FIVE.length; f++) {
-      previous[p][FIVE[f]] = Math.round((Number(previous[p][FIVE[f]]) || 0) * k);
+      var pv = previous[p][FIVE[f]];
+      if (typeof pv === 'number' && isFinite(pv)) previous[p][FIVE[f]] = Math.round(pv * k);
     }
   }
 

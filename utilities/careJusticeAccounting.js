@@ -724,7 +724,13 @@ function planCareJusticeCensus_(args) {
       for (var back = stay - 1; back >= 1; back--) {
         var past = numbered[os][cycle - back];
         var pastRow = past && past[cellKey];
-        history.push(pastRow && !careJusticeIsBlank_(pastRow.OtherResidentIntakes) ? Number(pastRow.OtherResidentIntakes) : null);
+        // pipeline.133: a hospital Cycle counted on another census method (cj-2: the old hood table's sick) carries no
+        // number on this one — null, so the window estimates it at this Cycle's intakes and the stock is city-size
+        // from the first cj-3 Cycle; the difference from the opening lands in Corrections. Arrests do not come off
+        // the hood table, so the judicial window reads its history as before.
+        var otherMethod = os === 'hospital' && pastRow && !careJusticeIsBlank_(pastRow.MethodVersion) &&
+          String(pastRow.MethodVersion).replace(/^\s+|\s+$/g, '') !== CARE_JUSTICE_METHOD_VERSION;
+        history.push(pastRow && !otherMethod && !careJusticeIsBlank_(pastRow.OtherResidentIntakes) ? Number(pastRow.OtherResidentIntakes) : null);
       }
       var win = careJusticeOtherWindow_(opening[cellKey] ? opening[cellKey].other : 0, cellData.other, history);
       handled[cellKey] = true;

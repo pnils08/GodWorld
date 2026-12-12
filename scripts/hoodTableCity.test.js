@@ -186,6 +186,12 @@ const small = () => ({ X: { students: 1, adults: 2, seniors: 1, sick: 0, unemplo
 [0, -5, NaN, undefined, null, '', 'many', Infinity].forEach(v => {
   assert('F city ' + String(v) + ' throws', throws(() => tie(small(), {}, v), /not a positive number/));
 });
+for (const bad of [NaN, undefined, '12', -1, Infinity]) {
+  for (const col of ['students', 'sick', 'unemployed']) {
+    const t = small(); t[Object.keys(t)[0]][col] = bad;
+    assert('F a hood ' + col + ' of ' + String(bad) + ' throws — never written as 0', throws(() => tie(t, {}, 1000), /not a count/));
+  }
+}
 assert('F an empty table throws', throws(() => tie({}, {}, 1000), /holds no people/));
 assert('F a table of zeros throws', throws(() => tie({ X: { students: 0, adults: 0, seniors: 0, sick: 0, unemployed: 0 } }, {}, 1000), /holds no people/));
 

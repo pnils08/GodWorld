@@ -972,6 +972,15 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
     if (!kindsOf.has(k)) kindsOf.set(k, []);
     kindsOf.get(k).push({ kind, intakes: num(r.TotalIntakes) });
   }
+  // pipeline.133: the first Cycle on a new census method (cj-2 → cj-3) restates the hospital's stock — its opening is
+  // last Cycle's on the old method and its exits are not people leaving, so neither is handed on; the line reads
+  // admissions and the close. One Cycle; the judicial counts do not come off the hood table and are not touched.
+  const methodOf = (c) => {
+    const row = (censusRows || []).find(r => Number(r.Cycle) === Number(c) && String(r.System || '') === system &&
+      String(r.GeographicScope || '') === 'city' && String(r.IntakeType || '') === 'all');
+    return row && String(row.MethodVersion || '').trim() ? String(row.MethodVersion).trim() : null;
+  };
+  const restated = system === 'hospital' && methodOf(cycle) != null && methodOf(Number(cycle) - 1) != null && methodOf(cycle) !== methodOf(Number(cycle) - 1);
   const read = r => {
     const complete = String(r.Completeness || '') === 'complete';
     const key = hoodKey(r.Neighborhood);
@@ -979,9 +988,9 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
       scope: r.GeographicScope, hood: String(r.Neighborhood || '').trim() || null, complete, completeness: String(r.Completeness || '') || 'unrecorded',
       demand: demandByHood && demandByHood.has(key) ? demandByHood.get(key) : null,
       intakes: complete ? num(r.TotalIntakes) : null, tracked: complete ? num(r.TrackedIntakes) : null, other: complete ? num(r.OtherResidentIntakes) : null,
-      opening: complete ? num(r.OpeningOccupancy) : null,
+      opening: complete && !restated ? num(r.OpeningOccupancy) : null,
       closing: complete ? num(r.ClosingOccupancy) : null, trackedOcc: complete ? num(r.TrackedOccupancy) : null, otherOcc: complete ? num(r.OtherResidentOccupancy) : null,
-      beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete ? num(r.Exits) : null,
+      beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete && !restated ? num(r.Exits) : null,
       kinds: complete ? (kindsOf.get(String(r.GeographicScope || '') + '|' + key) || []) : [],
       names: (namesByHood && namesByHood.get(key)) || []
     };

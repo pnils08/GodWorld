@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** engine.394 → Task 2 lands Sat 12-12 evening once Cut 7's live wakes read clean (merge main into e394-task2 first). engine.375 → 4b owner's wake after Task 2, shown first. pipeline.131 → Cut 8 Mon 12-14. pipeline.114 → Jax Wed 12-16. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.403 → rebuild the hood number to count people leaving: true the plan, show the ordinary-week picture, build on a new branch; readers one at a time after. Old agy brief not sent. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.
+**NEXT[engine-sheet]:** engine.403 → the number stays as built = housing demand (12-12): each reader's words before/after to him, one at a time; move lines say up or down (plan Task 13, the 19 put to him). No writer rebuild. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

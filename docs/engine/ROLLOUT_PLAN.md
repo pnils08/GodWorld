@@ -102,7 +102,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); stance lines not approved; 2 built, lands after Cut 7 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
+| engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); 2 approved, lands Sat 2026-12-12 evening; stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: why it grew or shrank, on its own row. Plan written 12-11; two calls for Mike first | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.403 | Housing pressure from what the sim tracks: rebuilt from real moves down and rent squeezes; engine.381 B, D, E held here. Next: the picture, his word | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 

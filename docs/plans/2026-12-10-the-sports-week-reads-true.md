@@ -90,6 +90,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-11 (research-build S849) — Task 2 approved to land, shown with the C119 and C120 feed rows (A's-only line vs each club its own sentence). Lands Sat 2026-12-12 evening after Cut 7's first live wakes read clean; main merged into e394-task2 first.
 - 2026-12-11 (research-build S849) — Task 4 LIVE stage 123 @258 after a two-arm bench; main fast-forwarded.
 
 - 2026-12-11 (research-build S849) — Task 2 built on e394-task2, stacked on Cut 7; lands after it.

@@ -139,6 +139,7 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 | A2 | Followed citizens take the city's odds; no hold | ruling 2026-12-12 | hood-table plan A6, N1 |
 | A3 | A visit is not a stay: no Status, no Hospital_Ledger row, no sixth state | rb | Design 1–2; G8, G22 |
 | A4 | The city count lives on the census as its own System; readers already filter by System | rb | Design 8; G9–G11 |
+| A5 | The ordinary week as shown is right: about 417 treated and sent home citywide, one or two followed people most weeks, a visit never a stay. `careVisitPerResident` seeds at 0.001 | ruling 2026-12-12 | §The ordinary week; Task 4 |
 
 ### Needs proof
 
@@ -165,7 +166,6 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 
 ## Open questions
 
-- Is the ordinary week in the picture right — about 417 people across the city treated and sent home, and most weeks one or two of them people the paper follows? — shown now from the computed table above; blocks the seeded value in Task 4 and Task 11.
 - When someone is seen for something small, are they seen at their own neighborhood's clinic or urgent care where it has one (Fruitvale Community Clinic, Temescal Urgent Care, Dillon Clinic in Rockridge, Piedmont Avenue Medical Center) and at Oakland Hospital otherwise? — blocks Task 3's place list (no → every visit at Oakland Hospital).
 - Should a small ambulance call, like a twisted ankle at the curb, stop counting on the person's page as an illness — the mark that today makes a natural death half again as likely for a while, and three of which stop further illnesses? (Yes also takes the call out of the events the person's own wake holds as salient, G26.) — blocks Task 6.
 - Does being seen for something small leave the person a little shaken that week, the way a cold on their page does today (the household ailment line, tag `Health`, composure −2: runHouseholdEngine.js:694-695, citizenDialMap.js:128)? — blocks Task 7.
@@ -175,3 +175,4 @@ Why 0.001: a followed person most weeks without one every week (0.0005 is mostly
 
 - 2026-12-12 (research-build) — Advisor pass: design held. G6 / G16 re-anchored on main; G25 (write path, entries — P2 settled), G26 (Q3 takes the call out of the wake's salient list), G27 (no block-size reader) added. Q1 goes to the owner alone, as the desk's two lines.
 - 2026-12-12 (research-build) — Created for engine.404. Visit = page line + log row, never a stay; city count as census System `visit`; pass last in Phase 5, dial-0 exact bench arm; rate picture at 0.0005 / 0.001 / 0.002, 0.001 recommended; five world calls open.
+- 2026-12-12 (research-build) — Ruled: the ordinary week as shown is right (A5); the dial seeds at 0.001. Four world calls open: place, the small ambulance call's mark, whether a visit moves the person's week, the words.

@@ -2223,6 +2223,20 @@ function enterPlace(b, part) {
   if (STAGE) { BAR = false; FOOD = true; } if (FAITH || CLINIC) { BAR = false; FOOD = false; }
   var SHOP = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && /retail|shop|store|boutique|grocer|market|pharmacy|antique|merchant|cycle|clothing|record|book|vintage|florist|hardware|cleaners|menswear/i.test(nm);
   var OFFICE = COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !SHOP && /research|architect|construction|systems|software|tech|law|consult|engineer|office|studio|public safety|crisis|authority|agency|media|financ|bank|insurance|real estate/i.test(KS);
+  // a trade's own room (a street's own look; off without the switch): only a room that would otherwise be the general
+  // one changes, and only on the row's own words. The sector first: a sector that says bar is a bar, one that names
+  // desk work is an office. Where the sector says no more than "Services", the name: a laundry, a barber, a press.
+  // A name that tells nothing (a mover, a tailor's neighbour) keeps the general room. "Moltbook" is not a bookshop.
+  var TRADE = '';
+  if (LOOK_ON && COUNTER && !BAR && !FOOD && !FAITH && !CLINIC && !STAGE) {
+    if (SHOP && /book/i.test(nm) && !/\bbooks?\b/i.test(nm) && !/retail|shop|store/i.test(KS)) SHOP = false;
+    if (!SHOP && !OFFICE) {
+      if (/\bbar\b|gentlemen's club/i.test(KS)) BAR = true;
+      else if (/capital|corporate|management|analytics|cloud|platform|development|science|transit|utilit|legal|judicial|government|logistics|communication/i.test(KS)) OFFICE = true;
+      else TRADE = /laundr/i.test(nm) ? 'laundry' : /barber|salon|braid/i.test(nm) ? 'barber' : /school|education|tutoring|college/i.test(KS) ? (/music/i.test(KS) ? 'music' : 'school') : /gallery/i.test(KS) ? 'gallery' : /climbing/i.test(nm) ? 'climb' : /\bgym\b|athletic club/i.test(nm) ? 'gym' : /\bauto\b|\btires?\b|transmission/i.test(nm) ? 'garage' : /rowing/i.test(nm) ? 'rowing' : /kayak|paddle/i.test(nm) ? 'kayak' : /print|\bpress\b/i.test(nm) ? 'print' : '';
+      if (TRADE && !(LIFE.rooms.TRADES || {})[TRADE]) TRADE = ''; // only a trade the furniture file can furnish
+    }
+  }
   var dancers = [], seated = [], stools = [], sofa = [], shoppers = [], flock = [], waiting = [], visitors = [];
   if (BAR && w === 2) units = units.filter(function (u) { if (dancers.length < 9 && u.every(function (o) { return o.fun; })) { dancers.push(u); return false; } return true; });
   if (FOOD) { units.forEach(function (u) { if (u.length === 2 || stools.length >= 5) seated.push(u); else stools.push(u[0]); }); units = []; }
@@ -2239,7 +2253,7 @@ function enterPlace(b, part) {
   // the pitch is the sport's: a diamond for baseball (and wherever someone's line has them raking the infield),
   // yard lines and posts for football, lanes otherwise. Nobody plays on it without a line that says so.
   var DIAMOND = FIELD && (/baseball|softball/i.test(nm) || rakers.length > 0), GRID = FIELD && !DIAMOND && /football/i.test(nm), COURT = FIELD && !DIAMOND && !GRID && /hoop|basketball/i.test(nm);
-  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
+  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' || TRADE ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
   if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
   LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE;
@@ -2252,7 +2266,8 @@ function enterPlace(b, part) {
   if (SHOP) LEN = Math.max(LEN, 10, 4.8 + Math.ceil(shoppers.length / 4) * 1.6); if (FAITH) LEN = Math.max(LEN, 7.6 + Math.max(3, Math.ceil(flockN / 4)) * 1.5); var nWait = 0; waiting.forEach(function (u) { nWait += u.length; }); var WCAP = Math.max(6, Math.ceil(nWait / 2)); // waiting chairs: a row down the window side and a row facing it, as long as the wait
   if (CLINIC) LEN = Math.max(LEN, 11.5, 6.6 + WCAP * 0.95); if (STAGE) LEN += 3.2;
   if (FIELD) LEN = Math.max(LEN + 3, 6 + fence.length * 1.9, 12);
-  function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
+  if (TRADE) ST = [[1, 2.1], [-1, 2.4], [-1, 3.9]]; // a trade's own things stand down the middle: the window side stands a step wider of them
+  function spot(i) { return i === 2 ? (TRADE ? [1, 0.9] : [-1, 0.7]) : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle (in a trade's room, on the counter side of what stands there)
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
     var r = { d: d, o: o, s: s, x: s * lane, z0: z, amp: 0, sc: (IN_SIZE[d.ab] || 1) * (0.95 + rr() * 0.12) * (d.g === 'f' ? 0.96 : 1), z: z, long: d.g === 'f' && rr() < 0.75, post: !!post, kc: '#000000' }; // kc black: no week light indoors
@@ -2367,6 +2382,7 @@ function enterPlace(b, part) {
   else if (CLINIC) { F.bx(0.3, 0.02, 0.22, 3.25, 1.0, -2.5, 0xd9d2c0); F.cy(0.05, 0.12, 3.3, 1.05, -3.0, 0x7fb2c9); F.bx(0.5, 1.5, 0.8, 4.82, 1.75, -3.2, 0x9ea3a8); F.bx(0.5, 1.5, 0.8, 4.82, 1.75, -4.1, 0x8d9199); }
   stools.forEach(function (o, j) { F.cy(0.04, 0.1, 3.18, 1.04, -2.3 - j * 1.05, 0xe9e4d6); });
   var food = /bar|pub|brew|loung|night|tap|club|caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|tea/i.test(b.s || '');
+  if (TRADE) food = TRADE === 'barber'; // a trade's shelves hold its own stock; a barber's, bottles
   var shelfTex = canvasTex(512, 256, function (g, cw, ch) {
     g.fillStyle = 'hsl(' + hue + ',28%,9%)'; g.fillRect(0, 0, cw, ch);
     for (var sh = 0; sh < 3; sh++) {
@@ -2515,7 +2531,8 @@ function enterPlace(b, part) {
   if (BAR) { F.tvWall(-HWID + 0.13, 2.75, -2.9, 1.3, 'W', 130); if (POOL) { F.pool(-3.0, -LEN + 2.4); F.rug(-3.0, -LEN + 2.4, 3.2, 4.2, 355); F.bx(0.9, 0.05, 0.06, -4.98, 1.5, -LEN + 2.4, 0x3a2416, PI / 2); for (var cu = 0; cu < 3; cu++) F.bx(0.025, 1.3, 0.025, -5.0, 0.95, -LEN + 2.1 + cu * 0.3, 0xb08a58); }
     for (var ct = 0; ct < TR; ct++) { var cz2 = -3.3 - ct * STEP; F.tall(-0.6, cz2, 0x6b4a30); F.stool(-0.6, cz2 - 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.stool(-0.6, cz2 + 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.cy(0.03, 0.08, -0.5, 1.06, cz2 + 0.1, 0x9aa3aa); } // a row of tall tables down the middle, a stool either side
     for (var bt = 0; bt < Math.min(3, Math.floor((LEN - DANCE - 6) / 3.2)); bt++) F.picture('W', -HWID + 0.12, 1.15, -5.5 - bt * 2.6, 0.6, 0.45, hue + bt * 80); }
-  if (COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH) { // any other trade: a place to wait under the windows, a rug, pictures, green
+  if (TRADE) F.trade(TRADE, HWID, LEN, hue, seatC);
+  else if (COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH) { // any other trade: a place to wait under the windows, a rug, pictures, green
     for (var wc = 0; wc < Math.min(5, Math.floor((LEN - 3.4) / 0.8)); wc++) F.chair(-4.6, -2.0 - wc * 0.8, 1.5 * PI, 0x3a2c22, seatC);
     F.rug(-2.0, -LEN + 1.9, 4.6, 3.2, 355); F.corner(-2.6, -LEN + 0.75, F.hsl(hue + 150, 0.25, 0.3)); F.floorLamp(-4.5, -LEN + 0.7); F.plant(1.6, -LEN + 0.7, true); F.picture('N', 2.6, 2.0, -LEN + 0.12, 1.1, 0.8, hue);
   }
@@ -2556,7 +2573,7 @@ function enterPlace(b, part) {
   if (world) world.root.visible = false;
   setLight(RP, true); // the room's light: the part its lines are timed in, else the street's
   if (SOUND && SOUND.indoors) SOUND.indoors(true); // the street, heard through the wall (work list I13)
-  inside = { b: b, kind: FIELD ? 'field' : b.club ? 'club' : b.kind !== 'biz' ? b.kind : STAGE ? 'stage' : BAR ? 'bar' : FOOD ? 'food' : FAITH ? 'faith' : CLINIC ? 'clinic' : SHOP ? 'shop' : OFFICE ? 'office' : 'general', w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
+  inside = { b: b, kind: FIELD ? 'field' : b.club ? 'club' : b.kind !== 'biz' ? b.kind : STAGE ? 'stage' : BAR ? 'bar' : FOOD ? 'food' : FAITH ? 'faith' : CLINIC ? 'clinic' : SHOP ? 'shop' : OFFICE ? 'office' : TRADE || 'general', w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
   insidePanel(who, behind);

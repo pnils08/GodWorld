@@ -166,7 +166,8 @@ console.log('Task 6 — decline sheds; Task 7 — closure winds down, then archi
   // Phase 11 mover — mock sheets with deleteRow / getLastRow / getRange
   function sheetMock(values) {
     return { _v: values, getDataRange: () => ({ getValues: () => values.map(r => r.slice()) }), getLastRow: () => values.length,
-      getRange: (r, c, nr, nc) => ({ setValues: (vals) => { for (let i = 0; i < vals.length; i++) { values[r - 1 + i] = values[r - 1 + i] || []; for (let j = 0; j < vals[i].length; j++) values[r - 1 + i][c - 1 + j] = vals[i][j]; } }, getValues: () => Array.from({ length: nr || 1 }, (_, i) => Array.from({ length: nc || 1 }, (_, j) => (values[r - 1 + i] || [])[c - 1 + j])) }),
+      getRange: (r, c, nr, nc) => ({ setValues: (vals) => { for (let i = 0; i < vals.length; i++) { values[r - 1 + i] = values[r - 1 + i] || []; for (let j = 0; j < vals[i].length; j++) values[r - 1 + i][c - 1 + j] = vals[i][j]; } }, getValues: () => Array.from({ length: nr || 1 }, (_, i) => Array.from({ length: nc || 1 }, (_, j) => (values[r - 1 + i] || [])[c - 1 + j])),
+        setValue: (x) => { values[r - 1] = values[r - 1] || []; values[r - 1][c - 1] = x; } }),
       deleteRow: (r) => { values.splice(r - 1, 1); } };
   }
   const mkCtx = (blRows, arRows, ledgerRows, closures) => ({ config: { cycleCount: 112 }, summary: { cycleId: 112, businessClosures: closures }, ledger: { headers: ['POPID', 'Status', 'EmployerBizId'], rows: ledgerRows },
@@ -175,6 +176,19 @@ console.log('Task 6 — decline sheds; Task 7 — closure winds down, then archi
   let c1 = mkCtx(BLX(), [mod.BIZ_ARCHIVE_HEADERS.slice()], [['POP-1', 'Active', 'BIZ-00001']], [{ id: 'BIZ-00200', name: 'Corner Shop', closedCycle: 110 }]);
   let res = mod.archiveClosedBusinesses_(c1);
   assert('mover: stated 0 + no tracked worker → copied with exit metadata, read back, source row removed; neighbours intact', res.archived === 1 && c1._bl.length === 3 && c1._bl.map(r => r[0]).join() === 'BIZ_ID,BIZ-00001,BIZ-00300' && c1._ar.length === 2 && c1._ar[1][0] === 'BIZ-00200' && c1._ar[1][9] === 'closed' && c1._ar[1][10] === 112 && c1._ar[1][12] === 110, JSON.stringify([res, c1._ar]));
+  // engine.375: a closing business keeps its last week — the archive arms a Factors column and carries the cell
+  const blF = BLX(); blF[0].push('Factors'); blF.slice(1).forEach((r, i) => r[9] = 'C112: week ' + i);
+  const arF = [mod.BIZ_ARCHIVE_HEADERS.slice()];
+  const cF = mkCtx(blF, arF, [], [{ id: 'BIZ-00200', name: 'Corner Shop', closedCycle: 110 }]);
+  res = mod.archiveClosedBusinesses_(cF);
+  const fA = arF[0].indexOf('Factors');
+  assert('engine.375 mover: the archive arms Factors after its own columns and the closing row carries its last week', res.archived === 1 && fA === mod.BIZ_ARCHIVE_HEADERS.length && arF[1][fA] === 'C112: week 1' && arF[1][0] === 'BIZ-00200' && arF[1][9] === 'closed', JSON.stringify(arF));
+  const arF2 = arF.map(r => r.slice()); const blF2 = BLX(); blF2[3][4] = 0; blF2[0].push('Factors'); blF2.slice(1).forEach((r, i) => r[9] = 'C113: week ' + i);
+  res = mod.archiveClosedBusinesses_(mkCtx(blF2, arF2, [], [{ id: 'BIZ-00300', closedCycle: 111 }]));
+  assert('engine.375 mover: an armed archive column is reused, not added again', arF2[0].filter(h => h === 'Factors').length === 1 && arF2[arF2.length - 1][fA] === 'C113: week 2');
+  const arN = [mod.BIZ_ARCHIVE_HEADERS.slice()];
+  res = mod.archiveClosedBusinesses_(mkCtx(BLX(), arN, [], [{ id: 'BIZ-00200', closedCycle: 110 }]));
+  assert('engine.375 mover: no Factors on the ledger → the archive is as before', arN[0].indexOf('Factors') < 0 && arN[1].length === mod.BIZ_ARCHIVE_HEADERS.length);
   let c2 = mkCtx(BLX(), [mod.BIZ_ARCHIVE_HEADERS.slice()], [['POP-1', 'Active', 'BIZ-00200']], [{ id: 'BIZ-00200', closedCycle: 110 }]);
   res = mod.archiveClosedBusinesses_(c2);
   assert('mover: a tracked worker still on the books → waits, nothing moved', res.waiting === 1 && res.archived === 0 && c2._bl.length === 4 && c2._ar.length === 1);

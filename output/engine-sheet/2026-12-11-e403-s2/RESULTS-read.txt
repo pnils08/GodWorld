@@ -139,3 +139,34 @@ Grand Lake     C119 6.91 | old code C123 6.57 | new C123 6.85
 Rockridge      C119 8.29 | old code C123 8.21 | new C123 8.38
 Lake Merritt   C119 8.11 | old code C123 8.23 | new C123 8.23
 Temescal       C119 6.16 | old code C123 6.08 | new C123 6.08
+
+== 8. Credit factor term from the pressure cell (max(0, pressure − 7) × 0.03), per hood, as read at each fire (last Cycle's cell)
+  arm a C120: Downtown +0.09, West Oakland +0.05, Fruitvale +0.09, Jack London +0.09, Uptown +0.09
+  arm a C121: Downtown +0.09, West Oakland +0.08, Fruitvale +0.09, Jack London +0.09, Grand Lake +0.02, Uptown +0.09
+  arm a C122: Downtown +0.09, West Oakland +0.09, Fruitvale +0.09, Jack London +0.09, Grand Lake +0.05, Uptown +0.09
+  arm a C123: Downtown +0.09, West Oakland +0.09, Fruitvale +0.09, Jack London +0.09, Grand Lake +0.03, Uptown +0.09
+  arm b C120: Downtown +0.09, West Oakland +0.05, Fruitvale +0.09, Jack London +0.09, Uptown +0.09
+  arm b C121: none
+  arm b C122: none
+  arm b C123: none
+
+== 9. Ten-week verdict lines written per fire (LifeHistory: "ten weeks in")
+  arm a: C120 worked 21 / same problems 1 [POP-00024 opportunity West Oakland; POP-00058 opportunity West Oakland; POP-00143 opportunity West Oakland; POP-00165 cost East Oakland; POP-00461 opportunity West Oakland; POP-00466 opportunity West Oakland; POP-00515 cost Chinatown; POP-00591 opportunity West Oakland; POP-00699 opportunity West Oakland; POP-00711 cost Fruitvale; POP-00799 opportunity Chinatown; POP-00829 opportunity West Oakland; POP-00848 opportunity Grand Lake; POP-00877 opportunity West Oakland; POP-00892 opportunity West Oakland; POP-00996 opportunity West Oakland; POP-01031 opportunity West Oakland; POP-01041 opportunity West Oakland; POP-01079 opportunity West Oakland; POP-01096 opportunity West Oakland; POP-01107 opportunity West Oakland; POP-01134 opportunity Chinatown] | C121 worked 14 / same problems 0 [POP-00007 opportunity West Oakland; POP-00027 opportunity West O
+  arm b: C120 worked 22 / same problems 1 [POP-00024 opportunity West Oakland; POP-00058 opportunity West Oakland; POP-00143 opportunity West Oakland; POP-00165 cost East Oakland; POP-00461 opportunity West Oakland; POP-00466 opportunity West Oakland; POP-00515 cost Chinatown; POP-00591 opportunity West Oakland; POP-00699 opportunity West Oakland; POP-00711 cost Fruitvale; POP-00799 opportunity Chinatown; POP-00829 opportunity West Oakland; POP-00848 opportunity Grand Lake; POP-00877 opportunity West Oakland; POP-00892 opportunity West Oakland; POP-00996 opportunity West Oakland; POP-01031 opportunity West Oakland; POP-01041 opportunity West Oakland; POP-01079 opportunity West Oakland; POP-01096 opportunity West Oakland; POP-01097 opportunity West Oakland; POP-01107 opportunity West Oakland; POP-01134 opportunity Chinatown] | C121 worked 15 / same problems 0 [POP-00007 opportunity West O
+  arm c: C120 worked 22 / same problems 1 [POP-00024 opportunity West Oakland; POP-00058 opportunity West Oakland; POP-00143 opportunity West Oakland; POP-00165 cost East Oakland; POP-00461 opportunity West Oakland; POP-00466 opportunity West Oakland; POP-00515 cost Chinatown; POP-00591 opportunity West Oakland; POP-00699 opportunity West Oakland; POP-00711 cost Fruitvale; POP-00799 opportunity Chinatown; POP-00829 opportunity West Oakland; POP-00848 opportunity Grand Lake; POP-00877 opportunity West Oakland; POP-00892 opportunity West Oakland; POP-00996 opportunity West Oakland; POP-01031 opportunity West Oakland; POP-01041 opportunity West Oakland; POP-01079 opportunity West Oakland; POP-01096 opportunity West Oakland; POP-01097 opportunity West Oakland; POP-01107 opportunity West Oakland; POP-01134 opportunity Chinatown] | C121 worked 15 / same problems 0 [POP-00007 opportunity West O
+
+== 10. The household engine's own rent-crisis rows per fire (RENT_BURDEN_CRISIS hooks, HOUSEHOLD_DISSOLVED hooks, households dissolved)
+  arm a: C120 crisis 0, dissolved-hook 0, rows dissolved 6 | C121 crisis 0, dissolved-hook 0, rows dissolved 9 | C122 crisis 0, dissolved-hook 0, rows dissolved 1 | C123 crisis 0, dissolved-hook 0, rows dissolved 2
+  arm b: C120 crisis 0, dissolved-hook 0, rows dissolved 6 | C121 crisis 0, dissolved-hook 0, rows dissolved 9 | C122 crisis 0, dissolved-hook 0, rows dissolved 1 | C123 crisis 1, dissolved-hook 0, rows dissolved 1
+  arm c: C120 crisis 6, dissolved-hook 0, rows dissolved 6 | C121 crisis 4, dissolved-hook 2, rows dissolved 11 | C122 crisis 2, dissolved-hook 0, rows dissolved 1 | C123 crisis 2, dissolved-hook 0, rows dissolved 5
+
+== 11. Moves per Cycle: households that moved in both a and b, and where each went
+  C120: a 9 people, b 5, in both 1 — POP-00120 a: Rockridge -> Piedmont Ave / b: Rockridge -> Downtown
+  C121: a 8 people, b 12, in both 2 — POP-00264 a: Fruitvale -> Lake Merritt / b: Fruitvale -> Lake Merritt; POP-00317 a: Fruitvale -> Lake Merritt / b: Fruitvale -> Lake Merritt
+  C122: a 5 people, b 7, in both 0
+  C123: a 6 people, b 10, in both 0
+
+== 12. Run time per fire (ms)
+  arm a: C120 216258 (done), C121 195881 (done), C122 220214 (done), C123 216649 (done)
+  arm b: C120 228554 (done), C121 195323 (done), C122 248698 (done), C123 234026 (done)
+  arm c: C120 198872 (checkpointed), C121 213128 (done), C122 224818 (done), C123 206594 (done)

@@ -1,0 +1,19 @@
+# agy brief — diff review, engine.404 small visits to care (research-build, 2026-12-12)
+
+**Read-only. Do not edit any file. Do not run any cron, wake or sandbox script, and nothing under `output/research-build/2026-12-12-e404-lines/` (it writes a sheet). Write to `output/antigravity/2026-12-12-review-e404-diff.md`.**
+
+Branch `e404-visits`, worktree `/root/gw-e404`. Review `git -C /root/gw-e404 diff main...HEAD` (27 code and test files). Plan: `/root/GodWorld/docs/plans/2026-12-12-small-visits-to-care.md` — read Design, Tasks, Acceptance, P1.
+
+Ruled and not to be argued (owner, 2026-12-12): a visit is treated and home the same week, never a stay; the rate 0.001 a resident; the place list (four hoods have their own clinic, the rest go to Oakland Hospital); a small ambulance call stops carrying the illness mark `[Health]` and carries `[Care-Visit]`; a visit takes composure −2, like a cold; the ten kinds and 50 lines as approved.
+
+## Attack these
+
+1. **Not a stay, anywhere.** `phase05-citizens/careVisitEngine.js` must never write Status, HealthCause, StatusStartCycle, a hospital receipt, `S.hospitalEvents`, a story hook, a Chaos_Cars row or chaos exposure. Find any path from a visit into Hospital_Ledger, the census's hospital rows, beds / in-care, the talk-back (`careJusticeHospitalStrain_`), Lived_Events (`lib/wakePerception.js` `livedEventsFrom`), or a reader that would print "admitted" / "stay".
+2. **The draw stream.** The pass runs last in Phase 5 (`godWorldEngine2.js`, both entries). Dial 0 must take no draw. Count the draws per hood and per named person. Is there any draw before `Phase5-CareVisits` that this branch adds or removes? The small ambulance call's tag change (`utilities/chaosCarsConfig.js`) is not behind the dial: say exactly what it changes for `checkDeath_` (`[Health]` ×1.5) and `checkHealthEvent_` (three `[Health]` stop) in `phase04-events/generationalEventsEngine.js`, and what else reads the `Health` tag on a chaos row (grep `'Health'`, `Health|chaos_cars` across phase*, utilities, lib, scripts, world-view).
+3. **The census block.** `utilities/careJusticeAccounting.js` `careJusticeVisitRows_` + `planCareJusticeCensus_`; `phase10-persistence/buildCyclePacket.js` block 9 → 11 rows a scope. A census Cycle written by the old code (216 rows) re-run by the new; a gap block; the rows' validation; `unavailable` never zero; MethodVersion stays `cj-3`. Can a fault in the visit rows ever cost the hospital and judicial rows? Can any reader that reads the census tail (`phase03-population/applyDemographicDrift.js` `readHospitalCensusTail_`, `scripts/beatSliceKit.js` `censusTrail`, `lib/censusBasis.js`, `lib/discordLookups.js`, `scripts/workerWake.js`, `scripts/cityFeedWriter.js`, `scripts/cron-desk-writer.js`) mistake a `visit` row for a hospital one?
+4. **Carry and dial.** `PREV_VISIT_CARRY_JSON` seeded in Phase 1 and saved in Phase 9; `ensureEngine404Config_` runs before LoadConfig; a missing key throws. The dry-run / replay entry (`runCyclePhases_`) seeds nothing — what happens there?
+5. **Words.** `source:careVisit` whitelisted in `phase02-world-state/loadEventContentLedger.js`; the generator skips `careVisit.`; a kind with no approved line is never drawn. Can an empty or half-loaded pool put a blank or a key on a page?
+6. **Readers.** `scripts/beatSliceKit.js` `careVisitFacts` / `careVisitParts`, `scripts/buildHealthSlice.js`, `scripts/buildLivesSlice.js` `plainLife`, `lib/discordLookups.js`, `world-view/build.js` `kindOf`. Any engine word, POPID, BIZ id or tracked / other split on a desk's line? Any reader still keyed on the old `Health` chaos tag that now goes quiet?
+7. Anything the diff gets wrong at the line, and any test that proves less than its label.
+
+Verdict SHIP / SHIP-WITH-FIXES / HOLD; file:line + a breaking input per finding; mark anything unverified.

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** engine.404 → built on e404-visits (/root/gw-e404); send agy the line brief tonight, review the branch diff, bench when SANDBOX 1004 frees, then show Mike the words. engine.394 → Task 2 (merge main into e394-task2 first). engine.375 → 4b after, shown first. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.403 → entry-only + two wordings LIVE @264; read C120. e403-lines (rebase on stage 129) waits on approved lines (agy drafts ~17:00 12-12) — never PROD with empty pools. Then remaining readers' words, one at a time. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.
+**NEXT[engine-sheet]:** engine.403 → live @264; read C120. Move lines: agy's draft in, pool 1 of 6 shown; his word per line → rows on live ECL → bench e403-lines on stage 129 → PROD. Then the remaining 'pressure' words. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

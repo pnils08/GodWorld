@@ -1,0 +1,28 @@
+move rows d 5, e 5
+same person, same tag, same from → to in both: 5; only d 0; only e 0
+
+  Collete Allen [Relocation-Drive-Up-M] lifeEvent.move.up.growth
+    before: moved from Laurel to Downtown — moving up from Laurel
+    after:  moved from Laurel to Downtown — moved up to a wealthier neighborhood where local events and gatherings draw people out
+
+  Robert Hayes [Relocation-Composure-Down-M] lifeEvent.move.down
+    before: moved from West Oakland to East Oakland — moving for a better fit between household income and housing costs
+    after:  moved from West Oakland to East Oakland — moved to a less expensive part of the city
+
+  Devin Castellanos [Relocation-Drive-Up-M] lifeEvent.move.up.growth
+    before: moved from Dimond to Downtown — moving up from Dimond
+    after:  moved from Dimond to Downtown — stepped up into a pricier neighborhood on a good run, with busy storefronts along the avenue
+
+  Naomi Fairweather [Relocation-Composure-Up-M] lifeEvent.move.down
+    before: moved from Adams Point to KONO — leaving Adams Point for a better fit
+    after:  moved from Adams Point to KONO — landed in a lower-cost stretch of town
+
+  Kofi Boateng [Relocation-Composure-Up-M] lifeEvent.move.down
+    before: moved from Eastlake to KONO — leaving Eastlake for a better fit
+    after:  moved from Eastlake to KONO — shifted to a neighborhood of more modest homes
+
+pools drawn: {"lifeEvent.move.up.growth":2,"lifeEvent.move.down":3}
+CITIZEN_RELOCATED hooks d 5, e 5
+  Collete Allen moved from Laurel to Downtown — moved up to a wealthier neighborhood where local events and gatherings draw people out | Culture Desk | Maria Keen
+  Robert Hayes moved from West Oakland to East Oakland — moved to a less expensive part of the city | Culture Desk | Angela Reyes
+  Devin Castellanos moved from Dimond to Downtown — stepped up into a pricier neighborhood on a good run, with busy storefronts along the avenue | Culture Desk | Noah Tan

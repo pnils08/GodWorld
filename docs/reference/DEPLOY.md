@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-12 19:55, research-build):** engine.404 rebased — one combined arm g = PROD stage 130 (@265) + the 15 engine.404 files at `79d96441e` (13 changed, 2 new; disjoint from engine.403's file), dial 0.001 + the 50 lines, C120 from a fresh live sync (`output/research-build/2026-12-12-e404-bench/run-g130.sh`). The pushed tree is the stage 131 candidate. Ends with the bench at stage 130, resynced and cleared; this line is replaced then. A PROD push while this runs moves the base — re-read this file first.
+
 **Bench (2026-12-12 19:03 – 19:37, research-build, engine.404 — done, SANDBOX 1004 FREE):** a = PROD stage 129, b = + 15 files at `b994ebeea` dial 0, c = cand dial 0.001 + 50 lines on the bench ECL, d = cand C121 on c's state — all PASS, 0 new Engine_Errors (`output/research-build/2026-12-12-e404-bench/RESULTS.md`). Bench code restored to **stage 129**, data resynced to live C119, fire record cleared. Not on PROD yet.
 
 **Current (2026-12-12 19:38, engine-sheet):** PROD = **stage 130 @265** (stage 129 + engine.403 Task 13, 1 file at `90abdd1ba`: `phase05-citizens/migrationTrackingEngine.js`; manifest `output/engine-sheet/2026-12-12-e403-lines/stage130.sha256` = the bench's arm e tree; landed on main by fast-forward `f1c87a3bc`; DEPLOY_HISTORY §PROD stage 130). **A push based on stage 129 now has a stale base — rebase on `stage130.sha256`** (engine.404's 15 files do not include this file; its bench base was stage 129). 38 `lifeEvent.move.*` rows on the live Event_Content_Ledger since 19:26. First live fire C120 Sun 2026-12-13. Pushed after research-build's engine.404 bench ended (19:37) and restored the bench to stage 129.

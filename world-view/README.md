@@ -116,7 +116,7 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 |---|---|---|---|
 | The night as a fourth part of the day | `NIGHTPART=0` turns it off | **ON by default (yes 12-13, from its still).** A pass opens on last night | §The night, a fourth part of the day |
 | Who was seen | — | read, not built: the sighting row carries the seen person only in its sentence; needs an engine change (keep the id on the sighting and tag the line) | §Who was seen |
-| Follow the money down the street | `MONEY=1` | built | §Follow the money down the street |
+| Follow the money down the street | `MONEY=0` turns it off | **ON by default (yes 12-13, from its still)** | §Follow the money down the street |
 | A seat's week on the holder's own page | `SEATWEEK=1` | built | §A seat's week |
 | Two people, one moment | `PAIR=1` | built: the played-catch pairs (C119 14, bench C120 21), evening; which shared moments are on the pavement is a tag rule that waits on a ruling | §Two people, one moment |
 | The slip on the wall | `SLIPS=1` | built | §The slip on the wall |
@@ -153,7 +153,9 @@ From the Ideas list ("Go inside a bar on game night and the open slips of the pe
 - **Open:** the words (below) and the look are the owner's. On these two weeks the board stands in one room, for a slip on the show.
 - **New words on the page:** "Open slips on the board (N)"; "Slips still open on the casino ledger, of the people in the room. The board is drawn: a slip is pinned for each, nothing on it is written."
 
-## Follow the money down the street (2026-12-13; `MONEY=1`, off by default)
+## Follow the money down the street (2026-12-13; on by default since the yes of 12-13, `MONEY=0` builds without it)
+
+**12-13: approved from its still — on by default.** Proof at the change: `MONEY=0` byte-identical to the default page before, on C119 and C120; default page check PASS. Below, "`MONEY=1`" / "the switch" is as written before this.
 
 From the Ideas list ("An initiative's street could show what the city spent on it this week and what is left"). Built behind its switch; not on until the owner's yes.
 

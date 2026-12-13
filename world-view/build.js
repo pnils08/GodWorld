@@ -1197,13 +1197,13 @@ if (SLIPS) {
   data.slips = sl;
   console.log('slips: ' + Object.keys(sl).length + ' people a line puts in a bar hold an open slip' + (Object.keys(sl).length ? ' — ' + Object.keys(sl).map(id => nameOnRecord(id) + ' (' + sl[id].length + ')').join(', ') : ''));
 }
-// Follow the money down the street (2026-12-13; MONEY=1, off by default — absent without it). For an initiative with a
+// Follow the money down the street (2026-12-13; on by default since the yes of 12-13, MONEY=0 leaves it out). For an initiative with a
 // notice: this cycle's City_Treasury rows whose Counterparty is its InitiativeID, as city hall words them (offices.money
 // rows: amount, counterparty, note), and what is left in its budget — BudgetRemaining of BudgetTotal, the tracker's own
 // figures (applyInitiativeImplementationEffects.js / householdFormationEngine.js draw it down; BudgetTotal stays the
 // program's size) — only when the treasury put money in it (an APPROPRIATION or PREFUNDED row for that id, the engine's
 // own test, readTreasuryLedger_). A program's weekly spend from its own budget writes no treasury row and is not shown.
-const MONEY = process.env.MONEY === '1';
+const MONEY = process.env.MONEY !== '0'; // on by default (yes 2026-12-13, from its still); MONEY=0 builds the page without it
 if (MONEY) {
   let tab = []; try { tab = rd('City_Treasury'); } catch (e) { /* said above */ }
   const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(ws(r.Entry)) && ws(r.Counterparty)).map(r => ws(r.Counterparty)));

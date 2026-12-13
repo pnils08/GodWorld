@@ -101,7 +101,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.400 | Crime record true-up (builder 12-10): own crime, kinds, fines by severity, short weeks; dead helpers out. Plan agy-reviewed, rulings in; build after engine.399 | ready | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
+| engine.400 | Crime record true-up (builder 12-10): own crime, kinds, fines by severity, short weeks; dead helpers out. Reviews folded; Q3 (fine levels) open; then build | ready | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 

@@ -2,6 +2,6 @@
 
 **PIN:** S854 | Day 252 | Canon C119 | PROD @269 (stage 134; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
-**NEXT[research-build]:** engine.400 → agy re-review of the fold (brief sent 12-12), then build on a branch cut from main (docs/plans/2026-12-12-crime-record-true-up.md). pipeline.131 → Cut 8 Mon 12-14. pipeline.114 → Jax Wed 12-16. Then engine.398, faith .350/.378. Hold: IA worker.
+**NEXT[research-build]:** engine.400 → Q3 (fine levels) open with Mike, then the conduct lines' kinds line by line, then build from main (reviews folded). pipeline.131 → Cut 8 Mon 12-14. pipeline.114 → Jax Wed 12-16. Then engine.398, faith .350/.378. Hold: IA worker.
 
 **NEXT[engine-sheet]:** engine.403 → live @268; read C120. Next, one at a time: the crime Friction pool's two rent lines, then the number as a cost in credit, schools, QoL. Two-arm benches drift while live is edited — read by counts. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

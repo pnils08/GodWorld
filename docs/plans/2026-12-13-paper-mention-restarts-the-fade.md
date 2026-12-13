@@ -49,9 +49,9 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 |---|------|-------|--------|
 | 1 | Wiring card for `decayCulturalFame_` and the Phase-5 media pass at both entry points; confirm Phase 5 runs before the Phase-7 fade on each | es | done (two cards, 2026-12-13) |
 | 2 | Build on a worktree branch: `S.paperLastCycleByPop` (processAdvancementIntake.js), the fade's clock (culturalLedger.js); tests failing first; coupling map line | es (Opus agent) | done on branch e405-paper-fade (not benched, not on PROD) |
-| 3 | agy diff review (the one external review), verified and folded | es / agy | not started |
-| 4 | Bench SANDBOX 1004 (a = PROD, b = candidate): the pass rule written before the fire; read every row whose fade differs between the arms, and the three never-sighted rows | es | not started |
-| 5 | PROD push, records; §2 read at the first live fire on it | es | not started |
+| 3 | agy diff review (the one external review), verified and folded | es / agy | done 2026-12-13 |
+| 4 | Bench SANDBOX 1004 (a = PROD, b = candidate): the pass rule written before the fire; read every row whose fade differs between the arms, and the three never-sighted rows | es | done 2026-12-13 |
+| 5 | PROD push, records; §2 read at the first live fire on it | es | done 2026-12-13 (PROD stage 145 @280; §2 read open) |
 
 ## Acceptance
 
@@ -82,3 +82,4 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 - 2026-12-13 (engine-sheet) — advisor read folded: narrow rule (a naming moves a clock, never starts one); map-absent = skip the fade + Engine_Errors; acceptance 2 by rule; live fade table added; one external review (the diff).
 - 2026-12-13 (engine-sheet) — Task 2 built on e405-paper-fade: Phase 5 writes S.paperLastCycleByPop (absent when the pass cannot run, incl. no Cycle / POPID column); the fade reads it on the credit row; the fade's catch now logs to Engine_Errors. scripts/paperMentionFade.test.js 26/26.
 - 2026-12-13 (engine-sheet) — agy diff review (PASS, 1 FIX, 4 NOTE) folded: map absent without First / Last; a naming dated after the run Cycle ignored, not capped.
+- 2026-12-13 (engine-sheet) — bench PASS (exactly the 12 predicted rows keep the point at C120; POP-00599 fades at C121 once archived, by design); PROD stage 145 @280; landed on main.

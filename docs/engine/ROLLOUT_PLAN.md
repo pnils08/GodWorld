@@ -22,6 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.254 | Census timing: growth was the tail read filling its 10-block cap (C118 3.7 s, C119 5.2 s, bench C120 4.3 s); no build. Read C120 Sun 2026-12-13: flat → close | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| engine.405 | A paper mention restarts the fame fade clock: LIVE @280. Read C120 Sun 2026-12-13: no Phase7-FameFade error; the 12 named rows keep their point | live-observing | engine-sheet | [[../plans/2026-12-13-paper-mention-restarts-the-fade]] |
 | infrastructure.19 (seen tag) | Who was seen LIVE @278. Read C121 (the fire after the first on it): sighting lines carry `seen:<POPID>`, name = ledger name. No sighting line = re-date | live-observing | engine-sheet | [[../reference/DEPLOY]] §Current · `output/engine-sheet/2026-12-13-i19-seen/read.js` |
 | infrastructure.21 | Model map by class; Mags on the credit. First Pulse on the credit read 12-12: whole, 1,122 words, end_turn. Task 2 after Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | One life: Status Retired LIVE @239; faith titles and age-65 'retired' stamps settled 12-08. Read C120 Sun 2026-12-13 | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
@@ -99,7 +100,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing demand: entry-only, move lines, labels; off crisis signs, Friction, debt, schools, QoL. All LIVE @274. Read C120 Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
-| engine.405 | A paper mention restarts the fame fade clock (ruled 12-13). Built + agy PASS folded on `e405-paper-fade`; next: bench, then PROD | in-progress | engine-sheet | [[../plans/2026-12-13-paper-mention-restarts-the-fade]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 LIVE, suite on main 349/0. Left: media-seen line to PROD after the live C120, then close | in-progress | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | pipeline.134 | Storyline loop slim: live part kept, 97 legacy rows removed (saved). Next: dead engine types on the next bench; dashboard panel waits | in-progress | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 

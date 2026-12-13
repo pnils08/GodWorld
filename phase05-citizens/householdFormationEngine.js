@@ -733,6 +733,9 @@ function reconcileHouseholds_(ctx, cycle) {
       lMembers = li('Members'), lHood = li('Neighborhood'), lStatus = li('Status'),
       lDissolved = li('DissolvedCycle'), lUpdated = li('LastUpdated');
   if (lHH < 0 || lMembers < 0) return out;
+  // infrastructure.22: a head moved to an adult member is written unguarded; a missing column made row[-1] = ...
+  // a silent loss. Refused by name before any ledger row is repaired.
+  if (lHead < 0) throw new Error('reconcileHouseholds_: Household_Ledger missing HeadOfHousehold');
 
   var seenHH = {};
   var changed = false;

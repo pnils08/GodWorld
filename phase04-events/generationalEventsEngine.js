@@ -257,6 +257,12 @@ function runGenerationalEngine_(ctx) {
   var iIncomeRet = idx("Income"), iEmpRet = idx("EmployerBizId"), iFormerEmp = idx("FormerEmployerBizId");
   var iRoleRet = idx("RoleType"), iStageRet = idx("CareerStage");
   var iSpouseG = idx("SpouseId");   // engine.339 — a spouse on the ledger is a parent too; both inside the window
+  // infrastructure.22: Status, LifeHistory and LastUpdated are written unguarded below (and in applyMilestone_);
+  // a missing column made row[-1] = ... a silent loss. Refused by name before any row moves.
+  var mustCols22 = { Status: iStatus, LifeHistory: iLife, LastUpdated: iLastU };
+  var absent22 = [];
+  for (var mk22 in mustCols22) if (mustCols22.hasOwnProperty(mk22) && mustCols22[mk22] < 0) absent22.push(mk22);
+  if (absent22.length) throw new Error('runGenerationalEngine_: Simulation_Ledger missing ' + absent22.join(', '));
 
   // LifeHistory_Log handle removed S204 B2 — appends route through queueAppendIntent_.
   var cycle = (ctx.summary && ctx.summary.cycleId) || (ctx.config && ctx.config.cycleCount) || 0;

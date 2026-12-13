@@ -538,6 +538,13 @@ function runCivicInitiativeEngine_(ctx) {
       return;  // Abort to prevent silent failures
     }
   }
+  // infrastructure.22: the veto / signing / override paths write these five unguarded; a missing column made
+  // row[-1] = ... a silent loss of the mayor's action. Refused by name before any row moves.
+  var vetoCols22 = { MayoralAction: iMayoralAction, MayoralActionCycle: iMayoralActionCycle, VetoReason: iVetoReason,
+                     OverrideVoteCycle: iOverrideVoteCycle, OverrideOutcome: iOverrideOutcome };
+  var vetoAbsent22 = [];
+  for (var vk22 in vetoCols22) if (vetoCols22.hasOwnProperty(vk22) && vetoCols22[vk22] < 0) vetoAbsent22.push(vk22);
+  if (vetoAbsent22.length) throw new Error('runCivicInitiativeEngine_: Initiative_Tracker missing ' + vetoAbsent22.join(', '));
 
   var updated = false;
 
@@ -2739,6 +2746,17 @@ function manualRunVote(initiativeId) {
   var iNotes = idx('Notes');
   var iLastUpdated = idx('LastUpdated');
   var iAffectedNeighborhoods = idx('AffectedNeighborhoods');
+  // infrastructure.22: the result is written to these four unguarded; a missing column made row[-1] = ... a silent
+  // loss. Refused by name, this tool's own way (logged, returned as an error), before any row moves.
+  var manualAbsent22 = [];
+  if (iStatus < 0) manualAbsent22.push('Status');
+  if (iOutcome < 0) manualAbsent22.push('Outcome');
+  if (iConsequences < 0) manualAbsent22.push('Consequences');
+  if (iLastUpdated < 0) manualAbsent22.push('LastUpdated');
+  if (manualAbsent22.length) {
+    Logger.log('manualRunVote: Initiative_Tracker missing ' + manualAbsent22.join(', '));
+    return { error: 'Initiative_Tracker missing ' + manualAbsent22.join(', ') };
+  }
 
   // Find the initiative
   var targetRow = -1;

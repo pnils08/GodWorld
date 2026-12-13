@@ -80,6 +80,11 @@ function runConductEngine_(ctx) {
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState');
   var iEmpW380 = idx('EmployerBizId'), iRoleW380 = idx('RoleType'); // engine.380: whose job a coworker line fits
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runConductEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   var S = ctx.summary;
   var econMood = S.economicMood || 50;

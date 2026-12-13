@@ -2021,6 +2021,8 @@ function updateNamedCitizens_(ctx) {
   var iClock = idx('ClockMode');
   var iStatus = idx('Status');
   var iLast = idx('LastUpdated');
+  // infrastructure.22: a missing column made row[-1] = ... a silent loss; refuse by name instead.
+  if (iLast < 0) throw new Error('updateNamedCitizens_: Simulation_Ledger missing LastUpdated');
 
   var updated = 0;
   for (var i = 0; i < rows.length; i++) {

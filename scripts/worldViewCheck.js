@@ -439,7 +439,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
   // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
-  for (const [sw, key] of [['TECH', 'tech']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
+  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
   if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {})) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
     const why = Array.isArray(te?.why) ? te.why : [];
     if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');
@@ -936,9 +936,17 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         const usd = n => '$' + Math.round(n).toLocaleString('en-US'), lnm = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
         const openOf = id => (sources.casino || []).filter(r => String(r.POPID || '').trim() === id && String(r.Status || '').trim() === 'open' && Number(r.Stake) > 0)
           .map(r => 'Has ' + usd(Number(r.Stake)) + ' on ' + (typeof words === 'function' ? words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, lnm) : '?') + ', placed week ' + String(r.CyclePlaced).trim() + '.');
-        const inBar = new Set(), clubs = build.data?.club || {};
+        // a club's room is no bar, worked out from the rows (build.js CLUB_WORDS / CLUB_GROUND): a business named for a club
+        // with an active-players card folder or Active game-clock staff, and a ground whose Sector names that club
+        let cardTeams = null; try { cardTeams = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'truesource_cards.json'), 'utf8')).teams || null; } catch (_) { cardTeams = null; }
+        const CLUBW = [[/athletics/i, 'as'], [/\boaks\b/i, 'oaks']], clubs = new Set();
+        const isClub = (bid, B) => { const t = CLUBW.find(w => w[0].test(String(B.Name || ''))); if (!t) return false; const fo = (cardTeams && cardTeams[t[1]] && cardTeams[t[1]].folders) || {};
+          return Object.keys(fo).some(n => /^players-active$/i.test(n) && fo[n].some(c => c.text)) || [...ledger].some(([lid, L]) => L.EmployerBizId === bid && nameOf(L) && String(L.Status || '').trim() === 'Active' && String(L.ClockMode || '').trim() === 'GAME'); };
+        for (const [bid, B] of businesses) if (isClub(bid, B)) clubs.add(bid);
+        for (const [bid, B] of businesses) { const m = String(B.Sector || '').match(/^\s*(A['’]?s|Oaks)\s+(?:stadium|ballpark|arena)\b/i); if (m && !clubs.has(bid) && [...clubs].some(k => CLUBW[/^a/i.test(m[1]) ? 0 : 1][0].test(String(businesses.get(k).Name || '')))) clubs.add(bid); }
+        const inBar = new Set();
         for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
-          const src = b && businesses.get(b.id); if (!src || clubs[b.id] || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
+          const src = b && businesses.get(b.id); if (!src || clubs.has(b.id) || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
           for (const f of placed.get(b.id) || []) inBar.add(f.id);
         }
         const pageBets = new Map(); for (const h of hoods) for (const p of h?.people || []) if (p?.id) pageBets.set(p.id, Array.isArray(p.bets) ? p.bets : []);

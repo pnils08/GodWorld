@@ -687,7 +687,14 @@ test('the slip on the wall: only people a row puts in a bar, only their open sli
   failsWith(/^slips "POP-90001": the board holds/, f => { bar(f, { settled: true }); f.build.data.slips = { 'POP-90001': [line, lostLine] }; done(f); }); // a settled slip on the board
   failsWith(/^slips "POP-90001": the board holds/, f => { bar(f); f.build.data.slips = { 'POP-90001': [line.replace('mishap', 'fall')] }; done(f); }); // a changed word
   failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f, { sector: 'SYNTHETIC venue sector' }); done(f); }); // a room that is no bar
-  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f); f.build.data.club = { 'BIZ-SYNTHETIC-2': { same: 'BIZ-X' } }; done(f); }); // a club's room
+  // a club's room (a business named for a club, with Active game-clock staff), worked out from the rows, not the page's own list
+  const clubRoom = f => { bar(f); f.sources.businesses[1].Name = f.hood.biz[1].n = 'SYNTHETIC Athletics Tavern'; Object.assign(f.sources.ledger[1], { EmployerBizId: 'BIZ-SYNTHETIC-2', Status: 'Active', ClockMode: 'GAME' }); };
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { clubRoom(f); done(f); });
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { clubRoom(f); f.build.data.club = {}; done(f); }); // left off the page's club list: still a club's room
+  failsWith(/^slips "POP-90001": inside a bar with 1 open slip\(s\), none on the board/, f => { bar(f); f.build.data.club = { 'BIZ-SYNTHETIC-2': { lockers: [], staff: [], other: [] } }; f.build.data.slips = {}; done(f); }); // a bar the page calls a club: its slips still owed
+  { const f = fixture(); bar(f); f.build.SLIPS = true; assert.deepEqual(check(done(f)).filter(x => /^(slips|switch) /.test(x)), []); }
+  failsWith(/^switch "SLIPS": built with SLIPS=1 and the page carries no data\.slips/, f => { bar(f); f.build.SLIPS = true; delete f.build.data.slips; done(f); });
+  failsWith(/^switch "SLIPS": built without SLIPS and the page carries data\.slips/, f => { bar(f); f.build.SLIPS = false; done(f); });
   failsWith(/^slips "POP-90002": on the board, and no row/, f => { bar(f); f.build.data.slips['POP-90002'] = [line]; done(f); }); // someone no line puts there
   failsWith(/^slips "POP-90001": not as their own page words it/, f => { bar(f); f.person.bets = [line + ' ']; done(f); });
   failsWith(/^slips "data.slips": expected an object/, f => { bar(f); f.build.data.slips = [line]; done(f); });

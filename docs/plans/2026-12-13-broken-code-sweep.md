@@ -73,7 +73,7 @@ pointers:
 
 **Found, filed, not changed:**
 - Simulation_Ledger.LastUpdated mixes the wall clock (`ctx.now`: conduct, relationships, neighborhood, promotions, civic initiatives, intake — ~13 writers) with the in-world stamp (chaos cars, the visit pass, the victim pass). The sim's rule is its own clock; readers are display only (queryLedger, wd-cards volatile). A many-file engine tidy, not a sweep fix — a row if the owner wants it.
-- The card colours a `Media-*-Down-*` line pleasant: an earlier `^Media` branch puts all media lines at ['p', 9] (quiet colour that never leads). Reads as deliberate; left.
+- ~~The card colours a `Media-*-Down-*` line pleasant~~ — fixed on the owner's word ("Run agent out the ordering slip"): no commit or comment showed intent (both family branches date from f85207713, the first build); a graded -Down- line in the Work… and Media… families now takes 'h' at the family's own rank (4 / 9), as PostCareer and QoL do — 113 rows in the C118–C119 log (Media 108, Education 3, Work 1, Community 1). worldViewCardLead 7/7.
 - A citizen's own Transgression lines colour as ordinary on the card — the owner's call (morning list).
 
 ## Acceptance
@@ -92,3 +92,4 @@ pointers:
 - 2026-12-13 (research-build) — Full run on main: 357 pass, 4 fail, 38 skipped (paid-client reach). Five agents dispatched, one cluster each, own worktrees.
 - 2026-12-13 (research-build) — All five clusters verified and landed; runner now defers to the guard (13 suites had run past it; audit: no paid call possible); second run 348/0, 51 guard-skipped. Open: conduct's wall-clock LastUpdated, the Media -Down- colour, the Transgression colour (owner).
 - 2026-12-13 (research-build) — Wider scans: syntax 0, one broken require fixed, collisions 0, coupling map cleaned, logs and errors clean of code faults; LastUpdated mixed clocks filed.
+- 2026-12-13 (research-build) — Card colour ordering slip fixed on the owner's word (113 graded -Down- rows now hard at their family's rank).

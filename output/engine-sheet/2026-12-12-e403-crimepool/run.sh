@@ -1,5 +1,5 @@
 #!/bin/bash
-# engine.403 crime-pool bench: m = stage 133 + 1 file (utilities/citizenDialMap.js, branch e403-crimepool), one C120 fire from a fresh live sync.
+# engine.403 crime-pool bench: m = stage 134 + 1 file (utilities/citizenDialMap.js, branch e403-crimepool), one C120 fire from a fresh live sync.
 # Candidate arm only: no hood clears the crime bar, so the pool is not drawn either way; the read is PASS, 0 new errors, 0 retired lines. Then restore base.
 set -uo pipefail
 D=/root/GodWorld/output/engine-sheet/2026-12-12-e403-crimepool; L=$D/logs

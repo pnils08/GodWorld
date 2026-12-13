@@ -3787,7 +3787,7 @@
 - **processArticleIntake_(ss, cycle, cal)**
   Sheets: Media_Intake
 
-- **processCitizenUsageIntake_(ss, cycle, cal, ctx)**
+- **processCitizenUsageIntake_(ss, cycle, cal)**
   Sheets: Citizen_Usage_Intake
 
 - **usageIntakeColumns_(header)**
@@ -3811,11 +3811,6 @@
 
 - **logCulturalMention_(ss, cycle, journalist, entityName, cal)**
   Sheets: Cultural_Ledger
-
-- **citizenLedgerMatches_(ledgerData, firstName, lastName)**
-
-- **writeMediaSeenLines_(ctx, ss, seen, cycle)**
-  Sheets: LifeHistory_Log, Simulation_Ledger
 
 - **upgradeMediaIntakeSheets()**
 
@@ -5392,4 +5387,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 184
-**Functions mapped:** 1976
+**Functions mapped:** 1974

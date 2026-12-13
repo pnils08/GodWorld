@@ -145,7 +145,7 @@ function processAllIntakeSheets_(ctx, ss, cycle, cal) {
   };
 
   results.articles = processArticleIntake_(ss, cycle, cal);
-  results.citizenUsage = processCitizenUsageIntake_(ss, cycle, cal, ctx);
+  results.citizenUsage = processCitizenUsageIntake_(ss, cycle, cal);
   results.citizenRouting = routeCitizenUsageToIntake_(ctx, ss, cycle, cal);
 
   // v2.7 (S184 — Row 15): citizenFameTracker retired. Tier system + UsageCount
@@ -278,7 +278,7 @@ function processArticleIntake_(ss, cycle, cal) {
 // 3. CITIZEN USAGE LOG
 // ════════════════════════════════════════════════════════════════════════════
 
-function processCitizenUsageIntake_(ss, cycle, cal, ctx) {
+function processCitizenUsageIntake_(ss, cycle, cal) {
 
   var intakeSheet = ss.getSheetByName('Citizen_Usage_Intake');
   if (!intakeSheet) return 0;
@@ -313,7 +313,6 @@ function processCitizenUsageIntake_(ss, cycle, cal, ctx) {
   var now = 'C' + cycle; // S290 in-world, not wall-clock (engine.44)
 
   var rows = [];
-  var seen = [];   // infrastructure.22: the profiled / featured usages, for the citizen's own line below
   for (var j = 0; j < usages.length; j++) {
     var u = usages[j];
     rows.push([
@@ -335,8 +334,8 @@ function processCitizenUsageIntake_(ss, cycle, cal, ctx) {
     // infrastructure.22 (owner 2026-12-13): a profiled / featured usage no longer queues an
     // Advancement_Intake1 row (flagCitizenForTierReview_ wrote [full name, …, 'pending', note] into
     // First / Middle / Last / RoleType / Tier / ClockMode / CIV / MED — held as incomplete, or minted
-    // as a second person). The citizen gets one line on their own record instead (writeMediaSeenLines_).
-    if (MEDIA_SEEN_LINES_.hasOwnProperty(u.usageType)) seen.push(u);
+    // as a second person). This copy keeps its UsageType, so the row reaches the one door next
+    // Cycle: Phase 5 processMediaUsage_ writes the citizen's own line from Citizen_Media_Usage.
   }
 
   // engine.312 R2.1(a): this copy carries no print check (arbitrary intake
@@ -358,17 +357,6 @@ function processCitizenUsageIntake_(ss, cycle, cal, ctx) {
 
   var startRow = usageSheet.getLastRow() + 1;
   usageSheet.getRange(startRow, 1, rows.length, srcIdx + 1).setValues(rows);
-  // infrastructure.22: the lines go after the usage rows land and before the processed mark, so a
-  // kill repeats them (the cell check skips a line already there), never drops them. A failure here
-  // is logged and never holds the mark — an unmarked batch re-lands its usage rows next run.
-  if (seen.length) {
-    try {
-      writeMediaSeenLines_(ctx, ss, seen, cycle);
-    } catch (seenErr) {
-      Logger.log('writeMediaSeenLines_ ERROR: ' + seenErr.message);
-      if (ctx && typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase11-MediaSeenLines', seenErr);
-    }
-  }
   // engine.285 (4/6): marked processed AFTER the usage rows land (was before — a kill in
   // between lost them); a kill now can repeat a usage, never drop one.
   markRowRuns_(intakeSheet, usageIdx, col.Status + 1, 'processed');
@@ -753,138 +741,6 @@ function logCulturalMention_(ss, cycle, journalist, entityName, cal) {
     cal.season, cal.holiday, cal.holidayPriority,
     cal.isFirstFriday, cal.isCreationDay, cal.sportsSeason, cal.month
   ]);
-}
-
-
-// ════════════════════════════════════════════════════════════════════════════
-// infrastructure.22 — A CITIZEN KNOWS THEY WERE IN THE PAPER
-// ════════════════════════════════════════════════════════════════════════════
-// Owner 2026-12-13 (the two lines approved word for word): a followed citizen the media room
-// records as profiled or featured gets one line on their own record. No tier change, no intake
-// row, no new citizen; the Citizen_Media_Usage row and the paper's fame (paperFameDelta_) are
-// untouched. Replaces flagCitizenForTierReview_ (its Advancement_Intake1 row is gone).
-//
-// Tag: the media family's graded form, sociability up one step (citizenDialMap gradedNudges_ →
-// { sociability: +1 }) — being in the paper is being seen, the same small step the sports 'named'
-// pool takes for a name in the papers (Sports-Sociability-Up-S, applyGameNightMoments.js). The bare
-// [Media] key is sociability +4 (engine.349), and a {} kind may not be written (engine.299). On the
-// card (world-view kindOf) the Media family is an ordinary line at rank 9: it leads nothing.
-//
-// Write path: this runs at Phase 11, after Phase10-ExecuteIntents has landed the ledger range and
-// cleared the queue — a ctx.ledger change or a queued intent here is never committed. So the write
-// is direct (phase11 class, SHEETS_MANIFEST §9), off the COMMITTED sheet like archiveCitizenExits_:
-// the row is found on the sheet at write time and the line appended to the cell as read there,
-// never ctx.ledger's copy (if the Phase-10 range did not land, the sheet is last week's and
-// ctx.ledger's row would push unlanded cells). Nothing later in the fire rewrites
-// Simulation_Ledger (the end-of-fire cache flush carries World_Config / World_Population only).
-var MEDIA_SEEN_LINES_ = {
-  profiled: 'read their own profile in the Bay Tribune',
-  featured: 'saw themselves featured in the Bay Tribune'
-};
-var MEDIA_SEEN_TAG_ = 'Media-Sociability-Up-S';
-
-/**
- * Every Simulation_Ledger row whose First / Last match, by the matcher citizenExistsInLedger_
- * uses (normalizeCitizenName_). citizenExistsInLedger_ stops at the first hit, so it cannot
- * tell one person from two; this returns them all. [] when the header lacks First / Last.
- */
-function citizenLedgerMatches_(ledgerData, firstName, lastName) {
-  var hits = [];
-  if (!ledgerData || ledgerData.length < 2) return hits;
-  var headers = ledgerData[0];
-  var firstCol = headers.indexOf('First');
-  var lastCol = headers.indexOf('Last');
-  if (firstCol < 0 || lastCol < 0) return hits;
-  var normFirst = normalizeCitizenName_(firstName);
-  var normLast = normalizeCitizenName_(lastName);
-  if (!normFirst || !normLast) return hits;
-  for (var r = 1; r < ledgerData.length; r++) {
-    if (normalizeCitizenName_(ledgerData[r][firstCol]) === normFirst &&
-        normalizeCitizenName_(ledgerData[r][lastCol]) === normLast) hits.push(r);
-  }
-  return hits;
-}
-
-/**
- * One line per profiled / featured usage on the citizen's own LifeHistory cell, and one
- * LifeHistory_Log row. The name splits as routeCitizenUsageToIntake_ splits it (one leading
- * honorific off a three-token name); no match, two or more matches, or a name without a first
- * and a last writes nothing and logs one line — never a guessed person. A deceased citizen
- * cannot read the paper: nothing written, one line logged. A line already in the cell (a re-run
- * after a kill) is not written twice.
- * @param {Object|null} ctx - engine ctx (in-world stamp), or null on the operator menu path
- * @param {Array<{citizenName:string, usageType:string}>} seen
- * @return {{written:number, unmatched:number, ambiguous:number, deceased:number, already:number}}
- */
-function writeMediaSeenLines_(ctx, ss, seen, cycle) {
-  var out = { written: 0, unmatched: 0, ambiguous: 0, deceased: 0, already: 0 };
-  if (!seen || !seen.length) return out;
-
-  var sl = requireTab_(ss, 'Simulation_Ledger');
-  var logSheet = requireTab_(ss, 'LifeHistory_Log');
-  var data = sl.getDataRange().getValues();
-  var header = data[0] || [];
-  var iPop = header.indexOf('POPID'), iFirst = header.indexOf('First'), iLast = header.indexOf('Last');
-  var iLife = header.indexOf('LifeHistory'), iStatus = header.indexOf('Status'), iHood = header.indexOf('Neighborhood');
-  if (iPop < 0 || iLife < 0 || iFirst < 0 || iLast < 0) {
-    throw new Error('infrastructure.22: Simulation_Ledger has no POPID / First / Last / LifeHistory column — no media line written');
-  }
-  var stamp = (ctx && typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);
-
-  for (var s = 0; s < seen.length; s++) {
-    var name = String(seen[s].citizenName || '').trim();
-    var usageType = seen[s].usageType;
-    var words = MEDIA_SEEN_LINES_[usageType];
-    if (!words) continue;
-
-    var parts = splitName_(name);
-    if (name.split(/\s+/).length >= 3 && typeof splitUsageName_ === 'function') {
-      var stripped = splitUsageName_(name);
-      if (stripped) parts = stripped;
-    }
-    var hits = citizenLedgerMatches_(data, parts.first, parts.last);
-    if (hits.length !== 1) {
-      if (hits.length === 0) out.unmatched++; else out.ambiguous++;
-      Logger.log('writeMediaSeenLines_: "' + name + '" (' + usageType + ') ' +
-        (hits.length === 0 ? 'matches no one on Simulation_Ledger' : 'matches ' + hits.length + ' people on Simulation_Ledger') +
-        ' — no line written');
-      continue;
-    }
-    var r = hits[0];
-    var row = data[r];
-    if (iStatus >= 0 && String(row[iStatus] || '').trim().toLowerCase() === 'deceased') {
-      out.deceased++;
-      Logger.log('writeMediaSeenLines_: ' + row[iPop] + ' "' + name + '" (' + usageType + ') is deceased — no line written');
-      continue;
-    }
-
-    var line = stamp + ' — [' + MEDIA_SEEN_TAG_ + '] ' + words;
-    var cell = String(row[iLife] == null ? '' : row[iLife]);
-    if (cell.split('\n').indexOf(line) >= 0) { out.already++; continue; }
-
-    // LifeHistory_Log first, then the cell: a kill between them repeats the log row on the
-    // re-run, never drops the line (engine.285). All nine columns filled from the row itself —
-    // a direct append never passes the executor's stamp / Name / Neighborhood fill (engine.361).
-    logSheet.appendRow([
-      stamp,                                                                  // A Timestamp
-      row[iPop],                                                              // B POPID
-      (String(row[iFirst] || '').trim() + ' ' + String(row[iLast] || '').trim()).trim(), // C Name
-      MEDIA_SEEN_TAG_ + '|media_room|' + usageType,                           // D EventTag
-      words,                                                                  // E EventText
-      iHood >= 0 ? String(row[iHood] || '').trim() : '',                      // F Neighborhood
-      cycle,                                                                  // G Cycle
-      '',                                                                     // H PlaceId
-      ''                                                                      // I WithPopId
-    ]);
-    var next = (cell ? cell + '\n' : '') + line;
-    sl.getRange(r + 1, iLife + 1).setValue(next);   // Phase-11 direct write (§9: phase11), one cell
-    row[iLife] = next;   // a second usage for the same citizen in this batch reads the cell as written
-    out.written++;
-  }
-
-  Logger.log('writeMediaSeenLines_: ' + out.written + ' written, ' + out.unmatched + ' unmatched, ' +
-    out.ambiguous + ' ambiguous, ' + out.deceased + ' deceased, ' + out.already + ' already on the record');
-  return out;
 }
 
 

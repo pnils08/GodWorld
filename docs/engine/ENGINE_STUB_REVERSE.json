@@ -2,7 +2,7 @@
   "generated": "2026-12-13",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 184,
-  "functionsMapped": 1976,
+  "functionsMapped": 1974,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -5257,7 +5257,6 @@
         "phase07-evening-media/buildContractSeeds.js::contractSeedCycleEvents_",
         "phase07-evening-media/citizenScandal.js::rollCitizenScandals_",
         "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_",
-        "phase07-evening-media/mediaRoomIntake.js::writeMediaSeenLines_",
         "phase07-evening-media/parseMediaRoomMarkdown.js::parseContinuityNotes_",
         "phase10-persistence/persistenceExecutor.js::executeSheetIntents_",
         "utilities/archiveLifeHistory.js::maintainLifeHistoryLog_",
@@ -5291,7 +5290,6 @@
         "phase05-citizens/processAdvancementIntake.js::runAdvancementIntakeManual",
         "phase07-evening-media/mediaRoomIntake.js::processRawCitizenUsageLog_",
         "phase07-evening-media/mediaRoomIntake.js::routeCitizenUsageToIntake_",
-        "phase07-evening-media/mediaRoomIntake.js::writeMediaSeenLines_",
         "phase10-persistence/cycleExportAutomation.js::exportSimulationLedger",
         "utilities/archiveCitizenExits.js::archiveCitizenExits_",
         "utilities/ensureNeighborhoodDemographics.js::seedNeighborhoodDemographicsFromLedger_",

@@ -384,6 +384,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Extensive demographic derivations via `deriveCitizenProfile_` (education, gender, debt, net worth, career stage). Family matches run structural pairing logic (surname adoption, age band checks, household joining).
 - **Cross-sheet:** Reads `World_Config`, `Citizen_Media_Usage`, `Generic_Citizens`, `Simulation_Ledger` (via `ctx.ledger`), `Advancement_Intake1`. Writes to `Citizen_Media_Usage`, `Generic_Citizens`, `LifeHistory_Log`, and pushes inline mutations to `ctx.ledger.rows`.
 - **Full-read catches:** "Mike-pinned" S320/S324 constraints (e.g., family drips share the `DRIP_CAP_PER_CYCLE` limit with emergence). Uses `DEMOGRAPHIC_VOICE_ROLES` as a 15-category fallback for empty intake roles. Manual run path handles direct writes instead of Phase 10 intents.
+- **infrastructure.22 (2026-12-13):** `processMediaUsage_` writes the media-seen line: a Citizen_Media_Usage row with UsageType `featured` / `profiled` (any Source), unprocessed, with one unique ledger name match (`ledgerIndex`, the count's own resolution) and Status not deceased → `[Media-Sociability-Up-S]` line on the citizen's `ctx.ledger` LifeHistory cell + one `queueAppendIntent_` LifeHistory_Log row (manual runner: direct), committed at Phase 10 with the row's `Processed` cell intent. Reads `inWorldStamp_(ctx)`. No change to UsageCount, Tier or `paperFameDelta_`.
 
 ### `checkForPromotions.js` (checkForPromotions_, Phase 5) — FULL-READ
 - **Gate:** Requires `Generic_Citizens`, `LifeHistory_Log`, and `ctx.ledger`. Implements a strict missing-column guard for required ledger columns (POPID, First, Last, Tier, Status). GC row must be `Active` with `EmergenceCount >= 3`.
@@ -802,7 +803,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Manages schema upgrades across these sheets.
 - **Cross-sheet:** **High integration with GAS**. Massively reads and writes to various ledger sheets based on parsing raw text logs from media operations.
 - **Full-read catches:** None.
-- **infrastructure.22 (2026-12-13):** a profiled / featured Citizen_Usage_Intake row no longer appends to `Advancement_Intake1` (`flagCitizenForTierReview_` removed). `writeMediaSeenLines_` (called from `processCitizenUsageIntake_`, which now takes `ctx` from `processAllIntakeSheets_`) reads the committed `Simulation_Ledger` at Phase 11, resolves the name (exactly one match: `citizenLedgerMatches_` over `normalizeCitizenName_`, `splitUsageName_` for a three-token name), skips a deceased row, and writes one `[Media-Sociability-Up-S]` line to that row's LifeHistory cell + one LifeHistory_Log row. Reads `inWorldStamp_(ctx)` (`S.cycleRef`).
+- **infrastructure.22 (2026-12-13):** a profiled / featured Citizen_Usage_Intake row no longer appends to `Advancement_Intake1` (`flagCitizenForTierReview_` removed); its Citizen_Media_Usage copy (UsageType kept, Source `media-room`) reaches Phase 5 `processMediaUsage_` (processAdvancementIntake.js), which writes the citizen's line.
 
 ### `buildEveningFood.js` / `buildEveningMedia.js` / `buildNightLife.js` (Phase 7) — FULL-READ
 - **Gate:** `ctx.summary`

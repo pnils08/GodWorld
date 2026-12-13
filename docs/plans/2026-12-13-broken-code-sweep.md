@@ -43,9 +43,25 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Full run on main (runner), triage list | rb | done 2026-12-13 — 357 pass, 4 fail (lib/mags.searchDisk, lib/wakePerception, scripts/testNeighborhoodLoop, scripts/wakeHealthPerception), 38 skipped because their code reaches a paid client (maraM1 among them: unverified, not run) |
-| 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | 5 dispatched 2026-12-13: wakePerception pair (K1), neighborhood loop (K2), mags search leak, the five untracked-file tests (K4), card tag classes (K5) |
+| 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | done 2026-12-13 — all five back, verified at the line, landed (below) |
 | 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | not started |
 | 4 | Re-run the full suite on main; close | rb | not started |
+
+## Results (2026-12-13)
+
+| Item | Verdict | Landed |
+|---|---|---|
+| K1 wakePerception pair | TEST — pipeline.111 (c4260bb48) moved the prompt builder to lib/citizenWakePrompt.js; pipeline.131 Cut 7 (d2a237dc9) added a nextChapter require and `__dirname` use the vm sandbox did not stub. Asserts read the same strings where they live now | `13a62d3a6` — 300/0, 37/0 |
+| K2 neighborhood loop | TEST ×2 — engine.356 A2 (30920d7bd) removed the 12% " near <place>" tail on purpose (C2g3 now pins its absence); the same commit moved the seeded stream so one fixture Cycle missed composure 95 (C8f: 8 Cycles, asserts unchanged) | `86dbcf74c` — 69/0 |
+| mags search leak | TEST + ENV — no leak: the test's path parser kept a trailing colon (lib/mags.js:757 prints "— path: …"); its replay pinned the live corpus. Fixture city in a temp dir; live corpus kept as an invariant (644 paths, all canon); two mutation probes fail it | `86dbcf74c` lineage — main run: 644 paths all canon |
+| K4 untracked files | narrowed — the repo's convention is full /root/GodWorld paths (the live system runs only there); a relative-require change to lib/wakePerception.js broke the vm stubs other suites key by full path and was put back. Kept: notebooklmSourceInventory compares to the checkout root; undockedMintAccount reads a fixture commander dir (UNDOCKED_COMMANDER_DIR). Held: loreWriter / personaProvider fixes (the spend guard refuses both suites, so they cannot be run) | kept parts landed; suites pass on main |
+| K5 card tag classes | CODE — Setback, Career-Layoff, RoutineRetrenched, Casino-Loss-S/M/L → ['h', 6]; Stumble → ['h', 3]. Health / Care-Visit left (ruled everyday); a citizen's own Transgression colour → owner (morning list) | `b4a486ccc` — 6/6 |
+
+**Runner and the guard.** The first run used a check that knew one paid provider; it ran 13 suites the guard refuses (other providers). A read-only audit traced all 13: none could reach a paid endpoint (11 never reach a request path; citizenVoice.generate and loreWriter.openrouter run under a replaced global fetch). The runner now asks the guard itself before each suite (`72e8e27fb`).
+
+**Second full run on main:** 348 pass, 0 fail, 51 skipped (guard-refused; not run).
+
+**Found, open:** runConductEngine writes `LastUpdated = ctx.now` (wall clock) where the chaos cars and the visit pass write the in-world stamp (chaosCarsEngine.js:546 "S271 in-world, not wall-clock"); the card colours a `Media-*-Down-*` line pleasant (an earlier `^Media` branch catches it before the `-Down-` rule); a citizen's own Transgression lines colour as ordinary (owner's call).
 
 ## Acceptance
 
@@ -61,3 +77,4 @@ pointers:
 
 - 2026-12-13 (research-build) — Opened on the builder's word; runner written (skips paid-client code); first full run on main.
 - 2026-12-13 (research-build) — Full run on main: 357 pass, 4 fail, 38 skipped (paid-client reach). Five agents dispatched, one cluster each, own worktrees.
+- 2026-12-13 (research-build) — All five clusters verified and landed; runner now defers to the guard (13 suites had run past it; audit: no paid call possible); second run 348/0, 51 guard-skipped. Open: conduct's wall-clock LastUpdated, the Media -Down- colour, the Transgression colour (owner).

@@ -107,6 +107,10 @@ assert('text pool deterministic', M.pressureText_('rent', 7) === M.pressureText_
 {
   const drawn = new Set(); for (let seed = 0; seed < 400; seed++) drawn.add(M.pressureText_('hood', seed));
   assert('engine.403 the hood pool draws no rent line', [...drawn].every(t => !/\brent\b/i.test(t)) && drawn.size >= 1, JSON.stringify([...drawn]));
+  const APPROVED = ["noticed the corner had a different crowd after dark", "left the porch light on past midnight when the street grew quiet", "took the busier avenue home rather than cutting down the side lane", "traded a quiet word with a neighbor by the mailboxes about keeping an eye out lately", "brought the folding chairs in off the stoop before turning in for the night", "stepped to the front window when unfamiliar voices carried down the block late", "double-checked the back door latch before going to bed", "finished the late-day errand early while the shopfronts were still bright and busy", "skipped the usual evening stroll and stayed in with the radio on", "saw the patio tables outside the café clear out earlier than usual", "walked a visiting friend all the way to the transit stop instead of waving from the steps"];
+  assert('engine.403 the hood pool is the kept line and the ten approved 2026-12-12, word for word, each drawn', drawn.size === 11 && APPROVED.every(t => drawn.has(t)), JSON.stringify([...drawn].filter(t => APPROVED.indexOf(t) < 0)));
+  assert('engine.403 every hood line is read back as cause hood and folds outabout -1', APPROVED.every(t => M.pressureCauseOfText_(t) === 'hood' && M.nudgesForEvent_('Friction', 1, t).outabout === -1));
+  assert('engine.403 no hood line names rent, housing, money or a crime against the resident', APPROVED.every(t => !/\b(rent|lease|landlord|price|robbed|burgl\w*|mugged|stolen|attacked)\b/i.test(t)));
   const retired = M.PRESSURE_TEXT_RETIRED.hood;
   assert('engine.403 the two retired rent lines are never drawn', retired.length === 2 && retired.every(t => !drawn.has(t)));
   assert('engine.403 a retired line already on a life is still cause hood: Friction folds outabout -1 as before',

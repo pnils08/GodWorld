@@ -3084,7 +3084,11 @@ function startVisit(d) {
   // this week against last (CHANGED): what this week's row and last week's say changed for them, before and after as the
   // rows have them; the other person of a tie opens their page when they are on a street
   if (d.chg) { section(body, 'Since last week'); var cu = mk('ul'); d.chg.forEach(function (c) { var li = mk('li'), dot = mk('i'), at = c.n ? c.x.indexOf(c.n) : -1, ent = c.id && BYID[c.id]; dot.style.background = KIND.p; li.appendChild(dot); var sp = mk('span'); if (at < 0 || !ent) sp.textContent = c.x; else { sp.appendChild(document.createTextNode(c.x.slice(0, at))); var cb = mk('button', c.n, 'link'); cb.type = 'button'; cb.addEventListener('click', function () { go(ent.h, 0, ent.d); }); sp.appendChild(cb); sp.appendChild(document.createTextNode(c.x.slice(at + c.n.length))); } li.appendChild(sp); cu.appendChild(li); }); body.appendChild(cu); }
-/*CHANGED>*/
+/*CHANGED>*//*SEEN{*/
+  // who was seen (SEEN): sighting lines of this cycle whose row names this person by id (seen:), one line a place, the
+  // business by its ledger name or the street, and who saw them, each a way to their week when they are on a street
+  if (DATA.seen && DATA.seen[d.id]) { section(body, 'Seen last night'); var seu = mk('ul'); DATA.seen[d.id].forEach(function (s) { var li = mk('li'), dot = mk('i'), sp = mk('span', (s.at ? 'At ' + s.at : 'On the street in ' + s.st) + ' \u2014 by '); dot.style.background = KIND.p; li.appendChild(dot); s.by.forEach(function (b, bi) { if (bi) sp.appendChild(document.createTextNode(', ')); var ent = BYID[b.id]; if (ent) { var sb = mk('button', b.n, 'link'); sb.type = 'button'; sb.addEventListener('click', function () { go(ent.h, 0, ent.d); }); sp.appendChild(sb); } else sp.appendChild(document.createTextNode(b.n)); }); sp.appendChild(document.createTextNode('.')); li.appendChild(sp); seu.appendChild(li); }); body.appendChild(seu); }
+/*}SEEN*/
   if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
   if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
   if (d.paper) { section(body, 'In the paper'); var au = mk('ul'); d.paper.forEach(function (a) { var li = mk('li'); li.appendChild(mk('span', 'Week ' + a.c + '  ', 'quiet')); li.appendChild(mk('span', '\u201C' + a.t + '\u201D')); if (a.by) li.appendChild(mk('span', '  ' + a.by, 'quiet')); au.appendChild(li); }); body.appendChild(au); }

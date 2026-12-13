@@ -22,6 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.254 | Census timing: growth was the tail read filling its 10-block cap (C118 3.7 s, C119 5.2 s, bench C120 4.3 s); no build. Read C120 Sun 2026-12-13: flat → close | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| infrastructure.19 (seen tag) | Who was seen LIVE @278. Read C121 (the fire after the first on it): sighting lines carry `seen:<POPID>`, name = ledger name. No sighting line = re-date | live-observing | engine-sheet | [[../reference/DEPLOY]] §Current · `output/engine-sheet/2026-12-13-i19-seen/read.js` |
 | infrastructure.21 | Model map by class; Mags on the credit. First Pulse on the credit read 12-12: whole, 1,122 words, end_turn. Task 2 after Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | One life: Status Retired LIVE @239; faith titles and age-65 'retired' stamps settled 12-08. Read C120 Sun 2026-12-13 | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.395 | Chaos reaches the right desk (builder 12-10): LIVE @251 + 179 lines on live ECL. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
@@ -98,15 +99,17 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing demand: entry-only, move lines, labels; off crisis signs, Friction, debt, schools, QoL. All LIVE @274. Read C120 Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| engine.405 | A paper mention restarts the fame fade clock (ruled 12-13). Plan written; next: advisor + agy plan review, then the build on a branch | in-progress | engine-sheet | [[../plans/2026-12-13-paper-mention-restarts-the-fade]] |
+| infrastructure.22 | Broken code sweep: stages 141–142 LIVE, suite on main 349/0. Left: media-seen line to PROD after the live C120, then close | in-progress | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
+| pipeline.134 | Storyline loop slim: live part kept, 97 legacy rows removed (saved). Next: dead engine types on the next bench; dashboard panel waits | in-progress | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.22 | Broken code sweep (builder 12-13 "use as many agents as needed"): every failing suite triaged and fixed; bugs found fixed or filed. After engine.398 | ready | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
-| infrastructure.19 | Oakland week flight. Seven ideas on by default (each a yes 12-13, README §Next up). Next: C120 read at the publish; who-was-seen needs an engine tag | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |

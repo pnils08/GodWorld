@@ -1220,13 +1220,41 @@ if (MONEY) {
   data.money = mo;
   console.log('money: ' + Object.keys(mo).map(id => id + (mo[id].rows ? ' ' + mo[id].rows.length + ' treasury row(s)' : '') + (mo[id].left != null ? ' left ' + mo[id].left + ' of ' + mo[id].of : '')).join('; '));
 }
+// Who was seen (2026-12-13; on by default, SEEN=0 builds without it). A night line of this cycle tagged evening:sawFamous is the
+// sighter's (POPID); the seen citizen is the row's seen:<POPID> tag (the engine writes it only when that citizen is on
+// the ledger under the name in the sentence; phase05-citizens/generateCitizensEvents.js). Only the tag decides who: a
+// row with no seen: tag gives nothing, and nobody is read out of the sentence by name. On the seen person's own page
+// (when they are on a street): where — the business the row names by id (biz:, else PlaceId, else place:) by its
+// Business_Ledger name, else the street its nh: tag names — and by whom, the sighters in the log's order, each name as
+// the night lines take it (the row's Name, else the name on record). Sightings at one place are one line. A seen: id
+// with no name on record (not on the ledger, not gone this cycle), or the sighter's own id, gives nothing.
+const SEEN = process.env.SEEN !== '0'; // on by default (yes 2026-12-13, from its still, worded as shown); SEEN=0 builds the page without it
+if (SEEN) {
+  const onStreet = new Set(); hoods.forEach(h => h.people.forEach(p => onStreet.add(p.id)));
+  const se = {}, at = new Map(); let rowsN = 0, offN = 0;
+  lifeAll.forEach(r => {
+    const tags = String(r.EventTag || '').split('|').map(t => t.trim()); if (tags.indexOf('evening:sawFamous') < 0) return;
+    const tag = pre => (tags.find(t => t.indexOf(pre) === 0) || '').slice(pre.length).trim();
+    const sid = tag('seen:'), by = String(r.POPID || '').trim();
+    if (!/^POP-\d+$/.test(sid) || !by || by === sid || !nameOnRecord(sid)) return;
+    const n = String(r.Name || '').trim() || nameOnRecord(by); if (!n) return;
+    const bid = tag('biz:') || String(r.PlaceId || '').trim() || tag('place:'), b = bizById.get(bid), st = tag('nh:');
+    const k = b ? 'b:' + bid : st ? 's:' + st : ''; if (!k) return;
+    rowsN++; if (!onStreet.has(sid)) { offN++; return; }
+    if (!se[sid]) { se[sid] = []; at.set(sid, new Map()); }
+    let e = at.get(sid).get(k); if (!e) { e = b ? { at: String(b.Name || '').trim(), by: [] } : { st, by: [] }; at.get(sid).set(k, e); se[sid].push(e); }
+    if (!e.by.some(x => x.id === by)) e.by.push({ id: by, n });
+  });
+  data.seen = se;
+  console.log('seen: ' + rowsN + ' sighting row(s) tagged with who was seen; ' + Object.keys(se).length + ' person(s) on a street carry them' + (Object.keys(se).length ? ' — ' + Object.keys(se).map(id => nameOnRecord(id) + ' (' + se[id].map(e => (e.at || e.st) + ': ' + e.by.length).join(', ') + ')').join('; ') : '') + (offN ? '; ' + offN + ' row(s) name someone on no street, not shown' : ''));
+}
 
 // A switch's page code sits in template.html between /*NAME{*/ and /*}NAME*/: with the switch off the block goes,
 // markers and all, and the page is the page before byte for byte; on, only the markers go.
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { gate, SEATWEEK, CHANGED, PAIR, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
-Object.assign(module.exports, { TECH, TECH_ONLY_YES, SLIPS, MONEY, NIGHTPART }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
+Object.assign(module.exports, { TECH, TECH_ONLY_YES, SLIPS, MONEY, NIGHTPART, SEEN }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
 if (require.main === module) {
 const tpl = gate(fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8'), 'TECH', TECH); // (TECH's one line in the template: kept only with the switch)
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
@@ -1254,16 +1282,21 @@ const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__
 // A switch's page code sits in template.html between /*<NAME*/ and /*NAME>*/; with the switch off the block goes, markers
 // and all, and the page is the page without it byte for byte.
 const blocks = (t, on) => Object.keys(on).reduce((x, k) => x.replace(new RegExp('/\\*<' + k + '\\*/([\\s\\S]*?)/\\*' + k + '>\\*/', 'g'), (m, body) => (on[k] ? body : '')), t);
-const tplOn = blocks(gate(gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY), 'PAIR', PAIR), { SEATWEEK, CHANGED });
+const tplOn = blocks(gate(gate(gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY), 'PAIR', PAIR), 'SEEN', SEEN), { SEATWEEK, CHANGED });
 // The night part's code sits in the template and life-people.js between /*N3{ and }N3*/: kept (unwrapped) with
 // NIGHTPART=1, cut out whole otherwise, so the page without it is the page before it, byte for byte.
 const N3 = /\/\*N3\{([\s\S]*?)\}N3\*\//g;
 const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + gate(lifeSrc, 'PAIR', PAIR)).replace(N3, (m, code) => (NIGHTPART ? code : '')).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 if (/N3\{|\}N3/.test(out.replace(dataText, ''))) { console.error('world-view: a night-part marker is left on the page'); process.exit(1); }
+if (/\/\*\}?SEEN\{?\*\//.test(out.replace(dataText, ''))) { console.error('world-view: a who-was-seen marker is left on the page'); process.exit(1); }
 if (/\/\*\}?PAIR\{?\*\//.test(out.replace(dataText, ''))) { console.error('world-view: a two-people marker is left on the page'); process.exit(1); } // (the life files are gated on their own: they go in after the template's gates)
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
-// written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
-fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);
+// written beside the page and renamed over it: a write cut off part-way leaves last week's page whole.
+// A dest that is not a regular file (/dev/null, a pipe) is written straight through: renaming over
+// /dev/null replaced the device with a plain file on 2026-12-13 and git's repack read junk from it.
+const destStat = (() => { try { return fs.statSync(dest); } catch (e) { return null; } })();
+if (destStat && !destStat.isFile()) fs.writeFileSync(dest, out);
+else { fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest); }
 console.log('hoods', hoods.length, 'people shown', hoods.reduce((s, h) => s + h.people.length, 0), 'of', hoods.reduce((s, h) => s + h.total, 0),
   'lines', hoods.reduce((s, h) => s + h.lines, 0), 'parcels', hoods.reduce((s, h) => s + h.lay.parcels.length, 0), 'bytes', out.length);
 const everyone = hoods.reduce((a, h) => a.concat(h.people), []);

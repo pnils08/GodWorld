@@ -1220,7 +1220,7 @@ if (MONEY) {
   data.money = mo;
   console.log('money: ' + Object.keys(mo).map(id => id + (mo[id].rows ? ' ' + mo[id].rows.length + ' treasury row(s)' : '') + (mo[id].left != null ? ' left ' + mo[id].left + ' of ' + mo[id].of : '')).join('; '));
 }
-// Who was seen (2026-12-13; SEEN=1, off until a yes). A night line of this cycle tagged evening:sawFamous is the
+// Who was seen (2026-12-13; on by default, SEEN=0 builds without it). A night line of this cycle tagged evening:sawFamous is the
 // sighter's (POPID); the seen citizen is the row's seen:<POPID> tag (the engine writes it only when that citizen is on
 // the ledger under the name in the sentence; phase05-citizens/generateCitizensEvents.js). Only the tag decides who: a
 // row with no seen: tag gives nothing, and nobody is read out of the sentence by name. On the seen person's own page
@@ -1228,7 +1228,7 @@ if (MONEY) {
 // Business_Ledger name, else the street its nh: tag names — and by whom, the sighters in the log's order, each name as
 // the night lines take it (the row's Name, else the name on record). Sightings at one place are one line. A seen: id
 // with no name on record (not on the ledger, not gone this cycle), or the sighter's own id, gives nothing.
-const SEEN = process.env.SEEN === '1'; // off until a yes; SEEN=1 builds the page with it
+const SEEN = process.env.SEEN !== '0'; // on by default (yes 2026-12-13, from its still, worded as shown); SEEN=0 builds the page without it
 if (SEEN) {
   const onStreet = new Set(); hoods.forEach(h => h.people.forEach(p => onStreet.add(p.id)));
   const se = {}, at = new Map(); let rowsN = 0, offN = 0;

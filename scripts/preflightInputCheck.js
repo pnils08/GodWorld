@@ -412,8 +412,32 @@ async function main() {
     for (const r of ledgerQ) { const k = norm(r.First) + ' ' + norm(r.Last); nameCount.set(k, (nameCount.get(k) || 0) + 1); }
     const simYear = 2040 + (Math.ceil(target / 52) - 1); // simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js:331)
     const queued = advQ.filter(r => String(r.First || '').trim() || String(r.Last || '').trim());
-    const held = [], ambiguous = [], buildNotes = []; let mints = 0, updates = 0;
+    const held = [], ambiguous = [], buildNotes = [], paidPlaced = []; let mints = 0, updates = 0;
     const seenNew = new Set();
+    // engine.402 (processAdvancementIntake.js readRosterSalaries_ / rosterSalaryFor_): a GAME row for a new citizen with
+    // no Neighborhood is placed by its roster pay at the mint — one roster row by First + Last, POPID blank, Salary > 0.
+    // Read only when such a row is queued. The hood pick itself (placeBySalary_) runs on the fire's hood state and is
+    // not replayed here: the door still holds the row when no hood's rent fits the pay.
+    let rosterBook = null;
+    const rosterPayFor = async (k) => {
+      if (!rosterBook) {
+        rosterBook = new Map();
+        for (const tab of ['As_Roster', 'Oaks_Roster']) {
+          const rows = await loadSheet(tab);
+          if (rows.__error) continue;                                    // the door: a missing tab or column is no salary
+          for (const rr of rows) {
+            if (String(rr.POPID || '').trim()) continue;
+            const rk = norm(rr.First) + ' ' + norm(rr.Last);
+            if (!norm(rr.First) || !norm(rr.Last)) continue;
+            const v = rr.Salary; const n = typeof v === 'number' ? v : Number(String(v == null ? '' : v).replace(/[$,\s]/g, ''));
+            if (!rosterBook.has(rk)) rosterBook.set(rk, []);
+            rosterBook.get(rk).push(isFinite(n) && n > 0 ? n : 0);
+          }
+        }
+      }
+      const h = rosterBook.get(k);
+      return (h && h.length === 1 && h[0] > 0) ? h[0] : 0;
+    };
     for (const r of queued) {
       const name = `${String(r.First || '').trim()} ${String(r.Last || '').trim()}`.trim();
       const k = norm(r.First) + ' ' + norm(r.Last);
@@ -443,7 +467,11 @@ async function main() {
       // the hold rule (:1068-1071): BirthYear > 1900, a Neighborhood, and a RoleType unless a minor
       const by = Number(r.BirthYear); const needs = [];
       if (!(by > 1900)) needs.push('BirthYear');
-      if (!String(r.Neighborhood || '').trim()) needs.push('Neighborhood');
+      if (!String(r.Neighborhood || '').trim()) {
+        const pay = String(r.ClockMode || '').trim().toUpperCase() === 'GAME' ? await rosterPayFor(k) : 0;
+        if (pay > 0) paidPlaced.push(`${name} — no Neighborhood on the row; the door places him by roster pay ($${pay.toLocaleString('en-US')}) at the mint`);
+        else needs.push('Neighborhood');
+      }
       if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
       if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
     }
@@ -453,6 +481,7 @@ async function main() {
       for (const x of refusals) lines.push(`      - ${x}`);
       notReady = true;
     }
+    for (const pp of paidPlaced) lines.push(`      INFO ${pp}`);
     if (held.length) {
       // A citizen who will not mint fails pre-flight; a step never passes over a failure (builder 2026-12-06).
       lines.push(`[ ] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (NOT READY):`);

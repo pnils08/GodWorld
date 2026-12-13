@@ -108,6 +108,8 @@ Remaining work, in order. Each is checked the same way as today's: a check rule 
 
 **Picked 12-13: all seven ideas below, worked through in turn, Opus agents helping.** Each is built behind its own switch (off; the page byte-identical without it), shown with stills and its exact words, and turned on by a yes — as the street look was.
 
+**Added 12-13 (the next idea after the seven): hood variety.** The streets more unlike each other again; West Oakland as the instance — more of 2042's new tech buildings, tech gadgets on the street. Built as the street look was: behind a switch (`TECH=1`), read off the street's canon phrase and the sheet's own label, shown in before / after stills for a yes.
+
 Ideas, not built and not approved — each needs the builder's pick. All read rows the engine already writes; none invents anything.
 
 - **The night as a fourth part of the day.** 127 night lines a week say what someone did last night: 29 stayed in and watched a named show, 23 went out, 20 felt the crowd. Lit windows for the ones who stayed in, the named place busy for the ones who went out.

@@ -446,5 +446,16 @@ console.log('9. wiring and the line library');
   check('9n Crime-Hurt is a DIAL_MAP key (composure -6, outabout -1)', JSON.stringify(D.DIAL_MAP['Crime-Hurt']) === '{"composure":-6,"outabout":-1}');
 }
 
+console.log('readers: the Lives desk and the citizen wake know a violent victim\'s line');
+{
+  const lives = require('./buildLivesSlice');
+  check('R1 Lives ranks Crime-Hurt as it ranks Setback (0), Friction stays 1', lives.lifeRank('Crime-Hurt') === 0 && lives.lifeRank('Setback') === 0 && lives.lifeRank('Friction') === 1);
+  const wp = require('../lib/wakePerception');
+  const tail = wp.lifeTailOf(['Y3C16 — [Daily] walked to the corner', 'Y3C16 — [Daily] made coffee', 'Y3C16 — [Daily] read the paper',
+    'Y3C16 — [Crime-Hurt] took a stray elbow outside a late show, had a cut lip checked, and still felt shaken at breakfast',
+    'Y3C16 — [Daily] watered the plants', 'Y3C16 — [Daily] called a friend', 'Y3C16 — [Daily] cooked dinner'], []);
+  check('R2 the wake keeps a Crime-Hurt line as salient (it survives six newer everyday lines)', /\[Crime-Hurt\]/.test(Array.isArray(tail) ? tail.join('\n') : String(tail)), JSON.stringify(tail));
+}
+
 console.log('\nengine398CrimeVictims: ' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

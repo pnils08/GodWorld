@@ -192,7 +192,7 @@
     });
 
     // ---------- what stands on the pavement ----------
-    var rk = rng(hash(H.name + '|tech-kerb')), KX = ROAD + 0.62;
+    var rk = rng(hash(H.name + '|tech-kerb')), KX = ROAD + 0.58; // (every kerb piece drawn inside ROAD + 0.8, where people's walking lanes start: a kiosk's base, the widest, reaches ROAD + 0.78)
     if (has('sensor')) lamps.forEach(function (l, i) { // a sensor pod on every other lamp post, facing the road
       if (i % 2) return; var x = l[0], z = l[1], s = x < 0 ? -1 : 1, y = yAt(z) + 3.3;
       bx(x - s * 0.1, y, z, 0.16, 0.3, 0.2, [220, 0.05, 0.3]); sp(x - s * 0.2, y - 0.12, z, 0.08, [220, 0.05, 0.12]); litb(x - s * 0.19, y + 0.08, z, 0.035, GREEN);
@@ -220,8 +220,8 @@
     if (has('charger')) (k.carSpots || []).forEach(function (c) { var s = c[0]; if (water === s) return; if (clearAt(s, s * KX, c[1], 0.4)) { KIT.charger(s, c[1]); placed.charger = (placed.charger || 0) + 1; } });
     if (has('locker')) LAY.parcels.forEach(function (p) { // a parcel locker at the door of new-build housing with no business in it
       if (p.k !== 'b' || p.wall !== 'flats' || p.b != null || p.w < 6) return;
-      var s = p.s, z = p.z - p.w / 2 + 1.4, x = s * (WALK - 0.32);
-      if (signs.some(function (q) { return q[0] === s && Math.abs(q[1] - z) < 2.5; }) || !clearAt(s, x, z, 1.1)) return;
+      var s = p.s, x = s * (WALK - 0.32), ok = function (z) { return !(p.eDoorZ != null && Math.abs(p.eDoorZ - z) < 1.7) && !signs.some(function (q) { return q[0] === s && Math.abs(q[1] - z) < 2.5; }) && clearAt(s, x, z, 1.1); };
+      var z = [p.z - p.w / 2 + 1.4, p.z + p.w / 2 - 1.4].filter(ok)[0]; if (z == null) return; // at one end of the front, never across its street door (template.html plainFront, p.eDoorZ)
       var y = y1(z); bx(x, y + 1.0, z, 0.5, 2.0, 1.9, [210, 0.05, 0.7]);
       for (var r2 = 0; r2 < 5; r2++) for (var c2 = 0; c2 < 3; c2++) bx(x - s * 0.26, y + 0.25 + r2 * 0.37, z - 0.6 + c2 * 0.6, 0.02, 0.33, 0.56, [210, 0.05, r2 === 2 && c2 === 1 ? 0.3 : 0.6]);
       litb(x - s * 0.27, y + 1.0, z, 0.03, GREEN); solid(x, z, 0.5, 'locker'); placed.locker = (placed.locker || 0) + 1;
@@ -235,7 +235,7 @@
         if (water === s) return;
         var bl = [];
         (k.solids || []).forEach(function (q) { if ((q[0] < 0 ? -1 : 1) === s && Math.abs(Math.abs(q[0]) - RX) < q[2] + 0.5) bl.push([q[1] - q[2] - 0.55, q[1] + q[2] + 0.55]); });
-        crossings.forEach(function (c) { bl.push([c - 4.6, c + 4.6]); });
+        crossings.forEach(function (c) { bl.push([c - 4.6, c + 4.6]); }); (k.pave || []).forEach(function (q) { if (q[0] === s) bl.push([q[1] - 0.5, q[2] + 0.5]); }); // (and the market's stalls, as clearAt keeps off them)
         places.forEach(function (p) { if (p.z == null) return; if (p.type === 'rail' || p.type === 'station') bl.push([p.z - 13, p.z + 13]); else if (p.half > 0 && (p.s === 0 || p.s === s)) bl.push([p.z - p.half - 1.5, p.z + p.half + 1.5]); });
         bl.sort(function (a, b) { return b[1] - a[1]; });
         var cur = 2;

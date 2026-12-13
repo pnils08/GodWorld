@@ -207,12 +207,37 @@ test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is
     f.hood.lay.tech = { why: ['SYNTHETIC canon phrase'], exp, furn: TECH_GADGETS[exp].slice(), boom: 0.9, pavilions: 1, blocks: [{ s: 1, z: -20, w: 20, h: 26, d: 18, x: 56 }] };
   };
   { const f = fixture(); withTech(f); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
-  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the entry is still read against canon, the page has none of it
+  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the page has none of it
+  // the switch off: an entry whose phrase canon lacks (or with none) never fails the page — an idea left off never stops the publish
+  { const f = fixture(); entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; assert.deepEqual(check(f), []); }
+  { const f = fixture(); entry(f); f.sources.style.TECH[f.hood.name].why = []; assert.deepEqual(check(f), []); }
   rejects('tech', f => { withTech(f); delete f.build.data.tech; });                                      // on the page without the switch
-  rejects('tech', f => { entry(f); f.build.data.tech = 1; });                                           // the switch on and no street wears it
-  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch off
-  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = []; });
+  { const f = fixture(); entry(f); f.build.data.tech = 1; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // the switch on in a week no street is eligible (its label has no pieces): nothing to wear, nothing fails
+  rejects('tech', f => { withTech(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch on
+  rejects('tech', f => { withTech(f); f.sources.style.TECH[f.hood.name].why = []; });
+  // two streets the rule gives it, one left bare (each fails for that reason alone)
+  failsWith(/^tech "SYNTHETIC Second": an entry, the sheet's label and a BoomIndex above 0, and the street does not wear it/, f => {
+    withTech(f); const h2 = structuredClone(f.hood); h2.name = 'SYNTHETIC Second'; h2.people = []; h2.biz = []; delete h2.lay.tech; h2.lay.parcels = [{ id: 'synthetic-s01' }]; h2.lay.places = [];
+    f.build.data.hoods.push(h2); f.sources.style[h2.name] = f.sources.style[f.hood.name]; f.build.data.style[h2.name] = f.sources.style[h2.name];
+    f.sources.style.TECH[h2.name] = { why: ['SYNTHETIC canon phrase'], fins: true }; f.sources.nmap.push({ Neighborhood: h2.name, Cycle: '115', BoomExposure: 'anchor', BoomIndex: '1' });
+    f.second = structuredClone(f.build); });
+  { const f = fixture(); withTech(f); f.sources.nmap[0].BoomExposure = 'transit'; delete f.hood.lay.tech; assert.deepEqual(check(f).filter(x => x.startsWith('tech ') && !/no street wears it/.test(x)), []); } // a label TECH_GADGETS lacks: bare is right
+  failsWith(/^tech .*boom 0\.5 is not the sheet's BoomIndex 0\.9/, f => { withTech(f); f.hood.lay.tech.boom = 0.5; });  // not the row's BoomIndex
+  { const f = fixture(); withTech(f); f.sources.nmap[0].BoomIndex = '1.4'; f.hood.lay.tech.boom = 1; assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // held to 1, as the build holds it
+  failsWith(/^tech .*hoods\.js TECH gives pavilions and the page has none/, f => { withTech(f); delete f.hood.lay.tech.pavilions; }); // a dress the entry gives, left off
+  failsWith(/^tech .*hoods\.js TECH gives blocks and the page has none/, f => { withTech(f); delete f.hood.lay.tech.blocks; });
+  { const f = fixture(); withTech(f); f.hood.lay.tech.blocks = []; assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // none of the blocks built: the list is there, empty
+  failsWith(/^tech .*stands on the street's own ground or on the water side/, f => { withTech(f); f.hood.lay.water = 1; });  // a block on the water side
+  // the switch as built against the page: on with no data.tech, off with it
+  failsWith(/^switch "TECH": built with TECH=1 and the page carries no data\.tech/, f => { withTech(f); f.build.TECH = true; delete f.build.data.tech; delete f.hood.lay.tech; f.second = structuredClone(f.build); });
+  failsWith(/^switch "TECH": built without TECH and the page carries data\.tech/, f => { withTech(f); f.build.TECH = false; f.second = structuredClone(f.build); });
+  { const f = fixture(); withTech(f); f.build.TECH = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => /^(tech|switch) /.test(x)), []); }
   rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name]; });                      // a street with no canon entry
+  // built by default (no TECH=1): only a street whose entry carries `yes` wears it, and that one must
+  rejects('tech', f => { withTech(f); f.build.TECH_ONLY_YES = true; });                                  // dressed, and its entry has no yes
+  { const f = fixture(); withTech(f); f.build.TECH_ONLY_YES = true; f.sources.style.TECH[f.hood.name].yes = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
+  rejects('tech', f => { withTech(f); f.build.TECH_ONLY_YES = true; f.sources.style.TECH[f.hood.name].yes = true; delete f.hood.lay.tech; }); // approved, and left bare
+  { const f = fixture(); entry(f); f.build.data.tech = 1; f.build.TECH_ONLY_YES = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // not approved, bare: right
   rejects('tech', f => { withTech(f); f.hood.lay.tech.why = ['SYNTHETIC phrase not in the file']; });
   rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomExposure = 'anchor'; });                      // read off another label than the sheet's
   rejects('tech', f => { withTech(f); f.hood.lay.tech.furn.push('pillar'); });                            // a piece the label does not give
@@ -667,7 +692,14 @@ test('the slip on the wall: only people a row puts in a bar, only their open sli
   failsWith(/^slips "POP-90001": the board holds/, f => { bar(f, { settled: true }); f.build.data.slips = { 'POP-90001': [line, lostLine] }; done(f); }); // a settled slip on the board
   failsWith(/^slips "POP-90001": the board holds/, f => { bar(f); f.build.data.slips = { 'POP-90001': [line.replace('mishap', 'fall')] }; done(f); }); // a changed word
   failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f, { sector: 'SYNTHETIC venue sector' }); done(f); }); // a room that is no bar
-  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f); f.build.data.club = { 'BIZ-SYNTHETIC-2': { same: 'BIZ-X' } }; done(f); }); // a club's room
+  // a club's room (a business named for a club, with Active game-clock staff), worked out from the rows, not the page's own list
+  const clubRoom = f => { bar(f); f.sources.businesses[1].Name = f.hood.biz[1].n = 'SYNTHETIC Athletics Tavern'; Object.assign(f.sources.ledger[1], { EmployerBizId: 'BIZ-SYNTHETIC-2', Status: 'Active', ClockMode: 'GAME' }); };
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { clubRoom(f); done(f); });
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { clubRoom(f); f.build.data.club = {}; done(f); }); // left off the page's club list: still a club's room
+  failsWith(/^slips "POP-90001": inside a bar with 1 open slip\(s\), none on the board/, f => { bar(f); f.build.data.club = { 'BIZ-SYNTHETIC-2': { lockers: [], staff: [], other: [] } }; f.build.data.slips = {}; done(f); }); // a bar the page calls a club: its slips still owed
+  { const f = fixture(); bar(f); f.build.SLIPS = true; assert.deepEqual(check(done(f)).filter(x => /^(slips|switch) /.test(x)), []); }
+  failsWith(/^switch "SLIPS": built with SLIPS=1 and the page carries no data\.slips/, f => { bar(f); f.build.SLIPS = true; delete f.build.data.slips; done(f); });
+  failsWith(/^switch "SLIPS": built without SLIPS and the page carries data\.slips/, f => { bar(f); f.build.SLIPS = false; done(f); });
   failsWith(/^slips "POP-90002": on the board, and no row/, f => { bar(f); f.build.data.slips['POP-90002'] = [line]; done(f); }); // someone no line puts there
   failsWith(/^slips "POP-90001": not as their own page words it/, f => { bar(f); f.person.bets = [line + ' ']; done(f); });
   failsWith(/^slips "data.slips": expected an object/, f => { bar(f); f.build.data.slips = [line]; done(f); });
@@ -705,6 +737,18 @@ test('follow the money: the treasury rows that name the initiative, and what is 
   failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { treasury: [ap, { Cycle: '115', Entry: 'RENEWAL', Amount: '-5', Counterparty: 'INIT-SYN', BalanceAfter: '95', Note: 'SYNTHETIC renewal' }] })); // a second row of the week left off
   failsWith(/^imoney "INIT-SYN": the rows give it money to show, the page shows none/, f => { mk(f); f.build.data.money = {}; f.second = structuredClone(f.build); });
   failsWith(/^imoney "INIT-NONE": no initiative notice on the page has this id/, f => { mk(f); f.build.data.money['INIT-NONE'] = { left: 1, of: 1 }; f.second = structuredClone(f.build); });
+  // what is left only inside its budget: below 0 or above the total, no figure (the week's row still shown)
+  for (const bad of ['-500', '3000000']) {
+    const mkBad = (f, money) => { mk(f, { money }); f.sources.initiatives[0].BudgetRemaining = bad; return f; };
+    assert.deepEqual(check(mkBad(fixture(), { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }] })), []);
+    failsWith(/^imoney "INIT-SYN": the page holds/, f => mkBad(f, { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }], left: Number(bad), of: 2500000 }));
+  }
+  // the notices it hangs on come from the tracker, not the page: an initiative with no notice on the page is still owed its money
+  failsWith(/^imoney "INIT-SYN": the rows give it money to show, the page shows none/, f => { mk(f); f.hood.notes = []; f.build.data.money = {}; f.second = structuredClone(f.build); });
+  // the switch as built against the page
+  { const f = mk(fixture()); f.build.MONEY = true; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^switch "MONEY": built with MONEY=1 and the page carries no data\.money/, f => { mk(f, { noMoney: true }); f.build.MONEY = true; f.second = structuredClone(f.build); });
+  failsWith(/^switch "MONEY": built without MONEY and the page carries data\.money/, f => { mk(f); f.build.MONEY = false; f.second = structuredClone(f.build); });
 });
 test('follow the money: with the switch off the page carries none of its code', () => {
   const { gate } = require('../world-view/build.js');
@@ -796,6 +840,10 @@ test('the night part (NIGHTPART): each person\'s night lines as written, where t
   failsWith(/^nightpart .*no night line/, f => { f.build.data.nightPart = 1; f.person.nt = { l: ['SYNTHETIC invented night'] }; f.second = structuredClone(f.build); });
   // on, and a person with night lines carries none
   failsWith(/^nightpart /, f => { nights(f); delete f.person.nt; f.second = structuredClone(f.build); });
+  // the switch as built against the page: on and data.nightPart lost (with every nt) fails; off and carrying it fails
+  { const f = fixture(); nights(f); f.build.NIGHTPART = true; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^switch "NIGHTPART": built with NIGHTPART=1 and the page carries no data\.nightPart/, f => { nights(f); f.build.NIGHTPART = true; delete f.build.data.nightPart; delete f.person.nt; f.second = structuredClone(f.build); });
+  failsWith(/^switch "NIGHTPART": built without NIGHTPART and the page carries data\.nightPart/, f => { nights(f); f.build.NIGHTPART = false; f.second = structuredClone(f.build); });
 });
 
 test('two people, one moment (PAIR): a shared moment on the pavement stood together on both records, one pair a person a part, nothing with the switch off', () => {
@@ -823,6 +871,10 @@ test('two people, one moment (PAIR): a shared moment on the pavement stood toget
     f.second = structuredClone(f.build);
   };
   const ok = fixture(); pairs(ok); assert.deepEqual(check(ok), []);
+  // the switch as built against the page: on with no data.pair, off with it
+  failsWith(/^switch "PAIR": built with PAIR=1 and the page carries no data\.pair/, f => { pairs(f, { off: true }); f.build.PAIR = true; f.person.day.forEach(m => delete m.pv); f.hood.people.forEach(q => (q.day || []).forEach(m => delete m.pv)); f.second = structuredClone(f.build); });
+  failsWith(/^switch "PAIR": built without PAIR and the page carries data\.pair/, f => { pairs(f); f.build.PAIR = false; f.second = structuredClone(f.build); });
+  { const f = fixture(); pairs(f); f.build.PAIR = true; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
   // one pair a person a part: Citizen One's first moment in the log stands; the later one with Citizen Three does not
   const three = fixture(); pairs(three, { third: true }); assert.deepEqual(check(three), []);
   const failsPair = mutate => { const f = fixture(); mutate(f); const out = check(f).filter(x => x.startsWith('pair ')); assert.ok(out.length, 'expected a pair failure'); };
@@ -836,4 +888,12 @@ test('two people, one moment (PAIR): a shared moment on the pavement stood toget
   failsPair(f => pairs(f, { tagsA: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M'), tagsB: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M') })); // took them to the game
   failsPair(f => pairs(f, { tagsB: TAGS.replace('shared:both', 'shared:one') }));                                                                   // one-sided: no moment the two share
   failsPair(f => pairs(f, { tagsB: TAGS.replace('when:afternoon', 'when:evening') }));                                                             // not the same part
+});
+test('two people, one moment: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  for (const file of ['world-view/template.html', 'world-view/life-people.js']) {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8'), off = gate(src, 'PAIR', false), on = gate(src, 'PAIR', true);
+    assert.ok(src.includes('/*PAIR{*/') && !/PAIR\{|\}PAIR/.test(on), file + ': markers left with the switch on');
+    assert.ok(!/PAIR\{|\}PAIR|kit\.pairs|people-pair|pairFace/.test(off), file + ': pair code outside its switch blocks');
+  }
 });

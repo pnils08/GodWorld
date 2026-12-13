@@ -615,10 +615,13 @@ hoods.forEach(h => {
 // Each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws it): on since 2026-12-12, when
 // the pictures of all 22 streets got a yes. LOOK=0 builds the page without it, lot for lot the page before.
 const LOOK = process.env.LOOK !== '0';
-// Hood variety (2026-12-13): TECH=1 builds the page with it (off by default; it rides on the look, so LOOK=0 leaves it
-// off too). Its building dress is hoods.js TECH, by canon phrase; its pavement pieces are TECH_FURN, by the sheet's label.
-const TECH = process.env.TECH === '1' && LOOK;
-Object.keys(STYLE.TECH || {}).forEach(n => {
+// Hood variety (2026-12-13): it rides on the look, so LOOK=0 leaves it off too. Its building dress is hoods.js TECH, by canon phrase; its pavement pieces are TECH_FURN, by the sheet's label.
+// A street wears it by default once its entry carries `yes` (shown and approved, street by street); TECH=1 dresses every
+// entry (a look-test of the ones not yet approved), TECH=0 none.
+const TECH_ONLY_YES = process.env.TECH !== '1';
+const techOn = n => LOOK && process.env.TECH !== '0' && !!(STYLE.TECH && STYLE.TECH[n]) && (!TECH_ONLY_YES || !!STYLE.TECH[n].yes);
+const TECH = Object.keys(STYLE.TECH || {}).some(techOn);
+if (TECH) Object.keys(STYLE.TECH || {}).filter(techOn).forEach(n => { // (read only with the switch: an idea left off never stops the build)
   const t = STYLE.TECH[n];
   if (!hoods.some(h => h.name === n)) missing.push('tech entry for a neighborhood not on the page: ' + n);
   if (!(t.why || []).length) missing.push(n + ': tech with no canon phrase (why)');
@@ -878,7 +881,7 @@ function layout(H) {
   const furn = LOOK ? STREET_FURN[String(nm.EmployerCharacter || '').trim()] || { kerb: ['bench', 'bin'], shop: [] } : undefined;
   // Hood variety (TECH): the street's canon entry (hoods.js TECH) and its sheet label (TECH_FURN by BoomExposure), both.
   let tech;
-  const TS = TECH && STYLE.TECH && STYLE.TECH[H.name], expT = TS ? String((nmap.find(x => x.Neighborhood === H.name) || {}).BoomExposure || '').trim() : '';
+  const TS = techOn(H.name) && STYLE.TECH[H.name], expT = TS ? String((nmap.find(x => x.Neighborhood === H.name) || {}).BoomExposure || '').trim() : '';
   const TF = TS && TECH_FURN[expT], boomT = Math.max(0, Math.min(1, Number(nm.BoomIndex) || 0));
   if (TS && TF && boomT > 0) {
     tech = { why: TS.why.slice(), exp: expT, furn: TF.slice(), boom: boomT };
@@ -1153,7 +1156,7 @@ const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(
 const data = {
   cycle: +CYCLE,
   rooms: ROOMS ? 1 : undefined, // a trade's own room (absent with ROOMS=0)
-  tech: TECH ? 1 : undefined, // hood variety (life-tech.js; hoods.js TECH, TECH_FURN): absent unless built with TECH=1
+  tech: TECH ? 1 : undefined, // hood variety (life-tech.js; hoods.js TECH, TECH_FURN): absent when no street wears it
   look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   nightPart: NIGHTPART ? 1 : undefined, // the night as a fourth part of the day (NIGHTPART=1; absent otherwise, the page then byte for byte the page before it)
   pair: PAIR ? 1 : undefined, // two people, one moment (PAIR=1; absent otherwise, the page then byte for byte the page before it)
@@ -1211,7 +1214,7 @@ if (MONEY) {
     const rows = treasuryRows.filter(t => ws(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPop(t.Note) }));
     const o = {}; if (rows.length) o.rows = rows;
     const left = ws(r.BudgetRemaining), of = ws(r.BudgetTotal);
-    if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+    if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0 && Number(left) >= 0 && Number(left) <= Number(of)) { o.left = Number(left); o.of = Number(of); } // (only a figure inside its budget: none below 0, none above the total)
     if (o.rows || o.left != null) mo[id] = o;
   });
   data.money = mo;
@@ -1223,8 +1226,9 @@ if (MONEY) {
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { gate, SEATWEEK, CHANGED, PAIR, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
+Object.assign(module.exports, { TECH, TECH_ONLY_YES, SLIPS, MONEY, NIGHTPART }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
 if (require.main === module) {
-const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+const tpl = gate(fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8'), 'TECH', TECH); // (TECH's one line in the template: kept only with the switch)
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
 if (!tpl.includes('/*__PLACES__*/')) { console.error('template has no places marker'); process.exit(1); }
 const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js'].concat(TECH ? ['life-tech.js'] : [], ['sound.js']);

@@ -297,14 +297,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const wsp = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), noPopM = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
       const tab = sources.treasury || [], now = tab.filter(r => String(r.Cycle) === String(build.CYCLE));
       const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(wsp(r.Entry)) && wsp(r.Counterparty)).map(r => wsp(r.Counterparty)));
-      const noted = new Set(); for (const h of build.data.hoods || []) for (const nt of h?.notes || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id); for (const nt of build.data.notesElsewhere || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id);
+      // the initiatives with a notice, from the tracker (the notices rule's own filter: a Name and a Status, not failed; it proves each is on the page)
+      const noted = new Set(); for (const r of sources.initiatives || []) { const st = wsp(r.Status).toLowerCase(); if (wsp(r.Name) && st && st !== 'failed' && wsp(r.InitiativeID)) noted.add(wsp(r.InitiativeID)); }
       const want = {};
       for (const r of sources.initiatives || []) {
         const id = wsp(r.InitiativeID); if (!id || !noted.has(id)) continue;
         const rows = now.filter(t => wsp(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPopM(t.Note) }));
         const o = {}; if (rows.length) o.rows = rows;
         const left = wsp(r.BudgetRemaining), of = wsp(r.BudgetTotal);
-        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0 && Number(left) >= 0 && Number(left) <= Number(of)) { o.left = Number(left); o.of = Number(of); }
         if (o.rows || o.left != null) want[id] = o;
       }
       for (const [id, got] of Object.entries(imoney)) {
@@ -438,12 +439,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     byReflection.get(row.POPID).push(row);
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
-  for (const [n, te] of Object.entries(sources.style?.TECH || {})) { // every hood-variety entry hangs off phrases of the canon file, switch on or off
+  // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
+  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money'], ['NIGHTPART', 'nightPart'], ['PAIR', 'pair']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
+  // a street counts for hood variety when its entry is there and, on a page built by default (build.TECH_ONLY_YES), carries `yes`
+  const techCounts = te => !!te && (!build.TECH_ONLY_YES || !!te.yes);
+  if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {}).filter(e => techCounts(e[1]))) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
     const why = Array.isArray(te?.why) ? te.why : [];
     if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');
     for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', n, `tech phrase absent from canon: ${w}`);
   }
-  if (build.data?.tech && !arr(build.data?.hoods, 'data.hoods').some(h => h.lay?.tech)) fail('tech', 'page', 'built with hood variety and no street wears it');
   if (typeof sources.canon !== 'string' || !sources.canon.trim()) fail('canon', 'INSTITUTIONS.md', 'missing canon text');
   const hoods = arr(build.data?.hoods, 'data.hoods');
   if (!hoods.length) fail('shape', 'data.hoods', 'no neighborhoods rendered');
@@ -478,9 +482,12 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // 0. A page built without the switch carries none of it.
     const tk = h.lay?.tech;
     if (tk && !build.data?.tech) fail('tech', h.name, 'hood variety on a page built without it');
+    const te = sources.style?.TECH?.[h.name], row = te || tk ? arr(sources.nmap || [], 'Neighborhood_Map').find(r => r.Neighborhood === h.name && String(r.Cycle) === String(build.CYCLE)) : null;
+    // with the switch, every street the rule gives it wears it (build.js layout: an entry, a label TECH_GADGETS has, a BoomIndex above 0)
+    if (!tk && build.data?.tech && techCounts(te) && row && TECH_GADGETS[String(row.BoomExposure ?? '').trim()] && Number(row.BoomIndex) > 0) fail('tech', h.name, 'an entry, the sheet\'s label and a BoomIndex above 0, and the street does not wear it');
     if (tk) {
-      const te = sources.style?.TECH?.[h.name], row = arr(sources.nmap || [], 'Neighborhood_Map').find(r => r.Neighborhood === h.name && String(r.Cycle) === String(build.CYCLE));
       if (!te) fail('tech', h.name, 'hood variety on a street with no canon entry for it');
+      else if (!techCounts(te)) fail('tech', h.name, 'hood variety on a street whose entry has no yes, on a page built by default');
       const why = Array.isArray(tk.why) ? tk.why : [];
       if (!why.length) fail('tech', h.name, 'hood variety with no canon phrase');
       for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', h.name, `tech phrase absent from canon: ${w}`);
@@ -491,8 +498,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         if (tk.exp !== exp) fail('tech', h.name, `read as BoomExposure "${tk.exp}", the sheet has "${exp}"`);
         if (!TECH_GADGETS[exp] || !equal(tk.furn, TECH_GADGETS[exp])) fail('tech', h.name, `pavement pieces ${JSON.stringify(tk.furn)} are not the ones for BoomExposure "${exp}"`);
         if (!(Number(row.BoomIndex) > 0)) fail('tech', h.name, `hood variety with BoomIndex "${row.BoomIndex ?? ''}"`);
+        else if (tk.boom !== Math.min(1, Number(row.BoomIndex))) fail('tech', h.name, `boom ${tk.boom} is not the sheet's BoomIndex ${row.BoomIndex} (held to 1 at most)`);
       }
       for (const k of TECH_DRESS) if ((k === 'blocks' ? tk.blocks?.length : tk[k]) && !te?.[k]) fail('tech', h.name, `${k} drawn and hoods.js TECH does not give them`);
+      // and every dress the entry gives is on the page (the new blocks a list, which may be empty: the share BoomIndex builds, clear of the rail and big places)
+      for (const k of TECH_DRESS) if (te?.[k] && !(k === 'blocks' ? Array.isArray(tk.blocks) : tk[k] === 1)) fail('tech', h.name, `hoods.js TECH gives ${k} and the page has none`);
       for (const q of tk.blocks || []) if (!(q.x >= 16) || q.s === h.lay.water || ![-1, 1].includes(q.s)) fail('tech', h.name, `a new block at ${q.s}/${q.z} stands on the street's own ground or on the water side`);
       reports.push(`TECH ${h.name}: ${exp}, ${why.length} canon phrase(s) — ${(tk.blocks || []).length} new blocks; ${TECH_DRESS.filter(k => k !== 'blocks' && tk[k]).join(', ') || 'no dress'}; ${tk.furn.join(', ')}`);
     }
@@ -965,9 +975,17 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         const usd = n => '$' + Math.round(n).toLocaleString('en-US'), lnm = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
         const openOf = id => (sources.casino || []).filter(r => String(r.POPID || '').trim() === id && String(r.Status || '').trim() === 'open' && Number(r.Stake) > 0)
           .map(r => 'Has ' + usd(Number(r.Stake)) + ' on ' + (typeof words === 'function' ? words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, lnm) : '?') + ', placed week ' + String(r.CyclePlaced).trim() + '.');
-        const inBar = new Set(), clubs = build.data?.club || {};
+        // a club's room is no bar, worked out from the rows (build.js CLUB_WORDS / CLUB_GROUND): a business named for a club
+        // with an active-players card folder or Active game-clock staff, and a ground whose Sector names that club
+        let cardTeams = null; try { cardTeams = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'truesource_cards.json'), 'utf8')).teams || null; } catch (_) { cardTeams = null; }
+        const CLUBW = [[/athletics/i, 'as'], [/\boaks\b/i, 'oaks']], clubs = new Set();
+        const isClub = (bid, B) => { const t = CLUBW.find(w => w[0].test(String(B.Name || ''))); if (!t) return false; const fo = (cardTeams && cardTeams[t[1]] && cardTeams[t[1]].folders) || {};
+          return Object.keys(fo).some(n => /^players-active$/i.test(n) && fo[n].some(c => c.text)) || [...ledger].some(([lid, L]) => L.EmployerBizId === bid && nameOf(L) && String(L.Status || '').trim() === 'Active' && String(L.ClockMode || '').trim() === 'GAME'); };
+        for (const [bid, B] of businesses) if (isClub(bid, B)) clubs.add(bid);
+        for (const [bid, B] of businesses) { const m = String(B.Sector || '').match(/^\s*(A['’]?s|Oaks)\s+(?:stadium|ballpark|arena)\b/i); if (m && !clubs.has(bid) && [...clubs].some(k => CLUBW[/^a/i.test(m[1]) ? 0 : 1][0].test(String(businesses.get(k).Name || '')))) clubs.add(bid); }
+        const inBar = new Set();
         for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
-          const src = b && businesses.get(b.id); if (!src || clubs[b.id] || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
+          const src = b && businesses.get(b.id); if (!src || clubs.has(b.id) || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
           for (const f of placed.get(b.id) || []) inBar.add(f.id);
         }
         const pageBets = new Map(); for (const h of hoods) for (const p of h?.people || []) if (p?.id) pageBets.set(p.id, Array.isArray(p.bets) ? p.bets : []);

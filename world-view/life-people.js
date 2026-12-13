@@ -38,7 +38,8 @@ LIFE.people = function (k, list) {
   var R = seeded ? rng(hash(k.H.name + '|people')) : k.r;      // looks: fixed for the place
   var R2 = seeded ? rng(hash(k.H.name + '|people-walk')) : k.r; // choices made as time runs
   var temp = k.temp != null && !isNaN(k.temp) ? k.temp : 60, wet = k.WX === 'rain';/*N3{
-  var RN = seeded ? rng(hash(k.H.name + '|people-night')) : k.r; // the night part's own draws}N3*/
+  var RN = seeded ? rng(hash(k.H.name + '|people-night')) : k.r; // the night part's own draws
+  var RW = R2; R2 = function () { return PART === 3 ? RN() : RW(); }; // every walking draw at night from the night's stream: the three parts draw as they would without it}N3*/
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function smooth(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
   function wrap(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
@@ -316,11 +317,14 @@ LIFE.people = function (k, list) {
     if (p.post || p.keep) u.keep = true;
     (p.spots || []).forEach(function (sp) { if (sp.kind === 'moment' && sp.w >= 0) u.has[sp.w] = 1; }); // a place on this street in a part of the day (last night's place is an evening one) has them out then
     if (p.spots) { p.routeAll = p.route || null; p.routeBy = [0, 1, 2].map(function (w) { var rt = p.spots.filter(function (sp) { return sp.kind === 'moment' && sp.w === w; }); return rt.length ? rt : null; }); }/*N3{
-    // the night (part 3, NIGHTPART): out only on their own night line — at a place on this street it names (p.d.nt.b; the
-    // household with them, as in the other parts); the place is their walk then (p.nightSpot, set by the page when it is
-    // on their side or over a crossing). Someone the page asks to keep (a chaos car's citizen, the person being read
+    // the night (part 3, NIGHTPART): out only on their own night line — at a place on this street it names (p.d.nt.b); the
+    // place is their walk then (p.nightSpot, set by the page when it is on their side or over a crossing). A household walks
+    // as one, so it is out only when each of them is: the first of them has a walk to their place, and every other one's own
+    // line names that same place (outIn). Someone the page asks to keep (a chaos car's citizen, the person being read
     // about) stays; whoever the ledger posts does not, unless their own line has them out.
-    if (p.d && p.d.nt && p.d.nt.b != null) u.has[3] = 1;
+    if (p.nightSpot && p.nightSpot.s !== p.s && !canCross(p)) p.nightSpot = null; // a place over the road is a walk only for someone who crosses (on their own, not posted): otherwise no walk, and they are in
+    var nb3 = p.d && p.d.nt && p.d.nt.b != null ? p.d.nt.b : null;
+    if (p === b) u.at3 = nb3 != null && p.nightSpot ? nb3 : null; else (u.fb3 || (u.fb3 = [])).push(nb3);
     if (p.keep) u.keep3 = true;
     // (a night place's spot that falls on a table, planter, lamp post or bin is moved along the front to the nearest clear stretch)
     var ns = p.nightSpot, okz = function (z) { return !SOL.some(function (o) { return o.s === ns.s && Math.abs(o.z - z) < o.solid + 0.5 && Math.abs(Math.abs(o.x) - (HI - 0.1)) < o.solid + 0.36; }); };
@@ -328,7 +332,7 @@ LIFE.people = function (k, list) {
     if (p.nightSpot) { if (!p.routeBy) p.routeBy = [null, null, null]; p.routeBy[3] = [p.nightSpot]; }
     }N3*/
   });
-  function outIn(p, w) { /*N3{if (w === 3) { var u3 = UNIT[p.i]; return !!u3 && (!!u3.keep3 || !!u3.has[3]); } }N3*/var u = UNIT[p.i]; return w < 0 || !u || u.keep || !u.timed || !!u.has[w]; }
+  function outIn(p, w) { /*N3{if (w === 3) { var u3 = UNIT[p.i]; return !!u3 && (!!u3.keep3 || (u3.at3 != null && (u3.fb3 || []).every(function (x) { return x === u3.at3; }))); } }N3*/var u = UNIT[p.i]; return w < 0 || !u || u.keep || !u.timed || !!u.has[w]; }
   function goOff(p) { if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('went in for the part of day'); if (p.link) endTalk(p.link, 15); p.shun = null; p.brisk = 1; p.errand = null; p.at = null; p.xing = null; p.off = true; p.offT = simT; p.parked = false; }
   function comeOn(p) { if (p.parked) p.z = p.zKeep; p.off = false; p.parked = false; p.onT = simT; p.errand = null; p.st = 0; p.v = 0; p.tz = p.z; p.until = simT + 1 + R2() * 4; }
   function fadeOf(p) { var b = p.lead || p; return b.off ? Math.max(0, 1 - (simT - b.offT)) : b.onT != null ? Math.min(1, simT - b.onT) : 1; }

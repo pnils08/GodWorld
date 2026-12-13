@@ -30,7 +30,7 @@ const sandbox = {
   nextPopIdLocked_: require('../utilities/popIdAllocator').nextPopIdLocked_,
 };
 const src = ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'phase02-world-state/loadNeighborhoodState.js',
-  'phase05-citizens/generationalWealthEngine.js', 'phase05-citizens/migrationTrackingEngine.js', 'phase05-citizens/processAdvancementIntake.js'].map(R).join('\n');
+  'phase05-citizens/generationalWealthEngine.js', 'phase05-citizens/migrationTrackingEngine.js', 'utilities/archiveCitizenExits.js', 'phase05-citizens/processAdvancementIntake.js'].map(R).join('\n');
 const E = new Function(...Object.keys(sandbox), src + '\nreturn { processAdvancementRows_, readRosterSalaries_, rosterSalaryFor_, parseRosterSalary_, placeBySalary_, bestHoodForMoney_, scoreHoodFit_, hoodAdmits_, deriveWealthLevel_, deriveNetWorth_, RELOCATION, SPORTS_BASE_SALARY };')(...Object.values(sandbox));
 
 let pass = 0, fail = 0;
@@ -199,6 +199,46 @@ for (const inc of [50000, 80000, 120000, 200000, 600000, 5e6]) for (const wl of 
   n4++; const h = E.bestHoodForMoney_(hoods, names, inc, wl, BANDS, skip); if ((h ? h.name + ':' + h.score : 'none') === oldPick(inc, wl, skip)) agree++;
 }
 check('4.3 the helper = the old inline loop on 108 cases', agree === n4, agree + '/' + n4);
+
+console.log('\n5. engine.379 — a press note for a citizen who has left the city lands on his record:');
+{
+  const ARCH_H = ['POPID', 'First', 'Last', 'Tier', 'UsageCount', 'ArchiveReason', 'ExitCycle', 'ReturnEligible'];
+  const MESA = { First: 'Carmen', Last: 'Mesa', ClockMode: 'game', UNI: 'y', IntakeStatus: 'waiting — needs BirthYear, Neighborhood, RoleType (C119)' };
+  const n1 = 'Media usage C117 (mentioned): a Bay Tribune sports desk piece, C116', n2 = 'Media usage C117 (quoted): a Bay Tribune sports desk piece, C116';
+  const withArchive = (rows, arch) => { const w = world(rows); w.sheets.Citizen_Archive = mkSheet([ARCH_H].concat(arch)); return w; };
+  const logFor = (w, pop) => w.sheets.LifeHistory_Log.rows.filter(r => r[1] === pop);
+  const queued = (w) => w.sheets.Advancement_Intake1.rows.slice(1).filter(r => String(r[0] || '').trim()).length;
+  {
+    const w = withArchive([advRow(Object.assign({}, MESA, { Notes: n1 })), advRow(Object.assign({}, MESA, { Notes: n2 })), advRow(LEO)],
+      [['POP-00081', 'Carmen', 'Mesa', 3, 7, 'traded-away', 117, 'TRUE']]);
+    run(w);
+    const lines = logFor(w, 'POP-00081');
+    check('5.1 two lines under his POPID, the notes\' own words', lines.length === 2 && lines[0][4] === n1 && lines[1][4] === n2 && lines[0][3] === 'Advancement' && lines[0][6] === CYCLE, JSON.stringify(lines));
+    check('5.2 no Carmen Mesa is minted', !byName(w, 'Carmen', 'Mesa'));
+    check('5.3 both rows leave the queue, the mint beside them still happens', queued(w) === 0 && !!byName(w, 'Leo', 'Valdez'), 'queued ' + queued(w));
+    check('5.4 the archive row is not written (count stays 7)', w.sheets.Citizen_Archive.rows[1][4] === 7);
+  }
+  {
+    const w = withArchive([advRow(Object.assign({}, MESA, { Notes: n1 }))], []);
+    run(w);
+    check('5.5 a press note for a name that is not archived still waits', queued(w) === 1 && /waiting — needs BirthYear, Neighborhood, RoleType \(C120\)/.test(status(w, 0)) && w.sheets.LifeHistory_Log.rows.length === 1, status(w, 0));
+  }
+  {
+    const w = withArchive([advRow(Object.assign({}, MESA, { Notes: 'signed back with the club' }))], [['POP-00081', 'Carmen', 'Mesa', 3, 7, 'traded-away', 117, 'TRUE']]);
+    run(w);
+    check('5.6 an authored row for an archived name (not a press note) keeps its hold', queued(w) === 1 && /waiting/.test(status(w, 0)) && logFor(w, 'POP-00081').length === 0, status(w, 0));
+  }
+  {
+    const w = withArchive([advRow(Object.assign({}, MESA, { Notes: n1 }))], [['POP-00081', 'Carmen', 'Mesa', 3, 7, 'traded-away', 117, 'TRUE'], ['POP-09999', 'Carmen', 'Mesa', 4, 0, 'deceased', 90, 'FALSE']]);
+    run(w);
+    check('5.7 two archived citizens share the name → the row waits, nothing logged', queued(w) === 1 && /waiting/.test(status(w, 0)) && w.sheets.LifeHistory_Log.rows.length === 1, status(w, 0));
+  }
+  {
+    const w = withArchive([advRow(Object.assign({}, MESA, { Notes: n1, HouseholdKey: 'HK1' }))], [['POP-00081', 'Carmen', 'Mesa', 3, 7, 'traded-away', 117, 'TRUE']]);
+    run(w);
+    check('5.8 a linked row is not treated as a press note', logFor(w, 'POP-00081').length === 0);
+  }
+}
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

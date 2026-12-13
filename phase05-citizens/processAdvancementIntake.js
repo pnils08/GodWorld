@@ -917,6 +917,21 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   // duplicates); salary pools loaded once for role-change income re-derive.
   var advNameIndex = buildNameIndex_(ledgerRows, lFirst, lLast, null, 0);
   var advSalaryPools = (typeof buildIntakeSalaryPools_ === 'function') ? buildIntakeSalaryPools_(ctx) : null;
+  // engine.379: citizens who have left the city, by name (Citizen_Archive, newest exit per POPID), read once on first need.
+  var advArchiveNames;
+  function advArchivedByName_(key) {
+    if (advArchiveNames === undefined) {
+      advArchiveNames = {};
+      var byPop = (typeof citizenArchiveLatestByPop_ === 'function') ? citizenArchiveLatestByPop_(ctx, ledgerHeaders) : {};
+      for (var ap in byPop) {
+        var aRow = byPop[ap].row;
+        var aKey = normalizeCitizenName_(lFirst >= 0 ? aRow[lFirst] : '') + ' ' + normalizeCitizenName_(lLast >= 0 ? aRow[lLast] : '');
+        if (aKey.trim()) (advArchiveNames[aKey] = advArchiveNames[aKey] || []).push({ pop: ap, reason: byPop[ap].reason, exitCycle: byPop[ap].exitCycle });
+      }
+    }
+    var hits = advArchiveNames[key] || [];
+    return hits.length === 1 ? hits[0] : null; // two archived people sharing the name: not decided here, the row keeps its hold
+  }
   var householdMints = {}; // engine.109: HouseholdKey -> { head, members[] } minted this pass
   var ownerMints = []; // engine.96 Task 12: rows queued with OwnerOfBizId minted this pass
 
@@ -1162,6 +1177,26 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
         if (!placeByPay) holdNeeds.push('Neighborhood');
       }
       if (!rawRole && !(holdBY > 1900 && simYearOf_(ctx, cycle) - holdBY < 18)) holdNeeds.push('RoleType');
+      // engine.379 (G-EC41, builder 2026-12-13: "land them on his archived record"): a press note (mediaRoomIntake.js
+      // writes Notes 'Media usage C<n> …' on its existing-citizen route) with no BirthYear, no Neighborhood and no family /
+      // household / owner link, for a name no longer on the ledger and held by one archived citizen, is a note about
+      // someone who left the city between the routing and this read. Carmen Mesa: named C116, routed at the C117 fire,
+      // traded away C117, held C118–C119. The note lands where an on-ledger citizen's lands — one LifeHistory_Log line
+      // under his POPID, the note's own words — and the row clears. No count moves: UsageCount was ticked by the usage
+      // pass while he was here. Nothing is minted. Any other row (an authored return) keeps the hold.
+      if (holdNeeds.length && !(holdBY > 1900) && holdNeeds.indexOf('Neighborhood') >= 0 &&
+          /^Media usage C\d/.test(String(notes).trim()) &&
+          !matchPop && !matchName && !householdKey && !ownerBiz && logSheet) {
+        var advGone = advArchivedByName_(advKey);
+        if (advGone) {
+          logSheet.appendRow([now, advGone.pop, (first + ' ' + last).trim(), 'Advancement', String(notes).trim(), '', cycle]);
+          Logger.log('processAdvancementRows_: ' + first + ' ' + last + ' has left the city (' + advGone.pop + ', ' +
+            (advGone.reason || 'archived') + ' C' + advGone.exitCycle + ') — press note logged to his record, row cleared, not minted');
+          results.archivedNoted = (results.archivedNoted || 0) + 1;
+          rowsToClear.push(i + 1);
+          continue;
+        }
+      }
       if (holdNeeds.length) {
         var holdText = 'waiting — needs ' + holdNeeds.join(', ') + ' (C' + cycle + ')';
         if (String(row[iIntakeStat] || '').trim() !== holdText) {

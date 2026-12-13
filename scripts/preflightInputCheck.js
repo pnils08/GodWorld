@@ -418,6 +418,7 @@ async function main() {
     // no Neighborhood is placed by its roster pay at the mint — one roster row by First + Last, POPID blank, Salary > 0.
     // Read only when such a row is queued. The hood pick itself (placeBySalary_) runs on the fire's hood state and is
     // not replayed here: the door still holds the row when no hood's rent fits the pay.
+    let archiveNames = null; const archivedNoted = [];
     let rosterBook = null;
     const rosterPayFor = async (k) => {
       if (!rosterBook) {
@@ -473,6 +474,24 @@ async function main() {
         else needs.push('Neighborhood');
       }
       if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
+      // engine.379 (the door, same file): a press note ('Media usage C…') with no BirthYear, no Neighborhood and no link,
+      // for a name off the ledger and held by exactly one archived citizen, is logged to that citizen's record and cleared.
+      if (needs.length && !(by > 1900) && needs.includes('Neighborhood') && !carried && /^Media usage C\d/.test(String(r.Notes || '').trim())) {
+        if (archiveNames === null) {
+          archiveNames = new Map();
+          const arch = await loadSheet('Citizen_Archive');
+          if (arch.__error) { lines.push(`[!] Mint queue: READ FAILED — Citizen_Archive: ${arch.__error}`); readFailed.push('Citizen_Archive'); }
+          else {
+            const latest = new Map();                                   // citizenArchiveLatestByPop_: newest exit per POPID
+            for (const ar of arch) { const pop = String(ar.POPID || '').trim().toUpperCase(); if (!pop) continue;
+              const ex = Number(ar.ExitCycle) || 0; if (latest.has(pop) && latest.get(pop).ex > ex) continue; latest.set(pop, { ex, ar }); }
+            for (const [pop, v] of latest) { const ak = norm(v.ar.First) + ' ' + norm(v.ar.Last); if (!ak.trim()) continue;
+              if (!archiveNames.has(ak)) archiveNames.set(ak, []); archiveNames.get(ak).push(pop); }
+          }
+        }
+        const gone = archiveNames.get(k) || [];
+        if (gone.length === 1) { archivedNoted.push(`${name} (${gone[0]}, left the city) — "${String(r.Notes).trim().slice(0, 80)}"`); continue; }
+      }
       if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
     }
     lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${ambiguous.length} ambiguous, ${collided} family/owner row(s) colliding with a citizen (skipped, cleared)`);
@@ -482,6 +501,7 @@ async function main() {
       notReady = true;
     }
     for (const pp of paidPlaced) lines.push(`      INFO ${pp}`);
+    for (const an of archivedNoted) lines.push(`      INFO press note logged to an archived citizen's record, row cleared: ${an}`);
     if (held.length) {
       // A citizen who will not mint fails pre-flight; a step never passes over a failure (builder 2026-12-06).
       lines.push(`[ ] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (NOT READY):`);

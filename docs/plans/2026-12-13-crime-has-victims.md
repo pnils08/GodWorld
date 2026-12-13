@@ -38,11 +38,18 @@ pointers:
 
 ## Design (engineering calls; the owner's calls are under Open questions)
 
-1. **One victim pass, after the week is whole.** Last in Phase 5 (after conduct, so a followed citizen's own crime is in the count), in both entry points. Per hood and per kind: Binomial(that kind's incidents this week, trackedShare × careJusticeExposureDial) on its own seeded stream (salt `crime-victim:C<cycle>:<hood>:<kind>`) — no draw from the shared dice, so nothing else in the week moves. The victim is one of the hood's followed residents, same eligibility as the police car, and not the citizen who committed a crime this week.
-2. **A victim adds nothing to the counts** — the crime is already one of the week's incidents.
-3. **What it writes** follows the kind (Q2): a life line from its own line pool (Event_Content_Ledger, `crime.victim.<kind>`), a dial tag, and the kind's consequence through the existing primitives — no new money or hospital system.
-4. **Tags** reuse DIAL_MAP keys where one fits; a new key only if Q2 needs one, registered per the Care-Visit recipe (GT G45).
-5. **Readers** see a victim the way they see any life event: LifeHistory and LifeHistory_Log, a SAFETY story hook for the kinds Q2 marks as news.
+1. **One victim pass, after the week is whole.** In Phase 5 after conduct (a followed citizen's own crime is in the count) and **immediately before Phase5-CareVisits** (so a violent victim's clinic visit is counted, Design 6), in both entry points. Per hood and per kind: Binomial(that kind's incidents this week — `S.crimeMetrics.byNeighborhood[h].kinds[k]`, trackedShare × careJusticeExposureDial) on its own seeded stream (`ctx.rngFor('crime-victim:C<cycle>:<hood>:<kind>')`); the resident pick and the line pick (`eclUrnPick_` takes the rng it is handed — runCivicRoleEngine.js:263, :283) use the same stream. No draw from `ctx.rng`, so nothing else in the week moves.
+2. **Who can be a victim** — the police car's eligibility (careJusticeResidentIndex_: not deceased / inactive / traded / pending / detained), and also: not in a health state (`CARE_VISIT_CARE_STATES`; someone in hospital is not on the station stairs), age 18 or over (the approved lines are adult lines — a bank, a car, a shed; the police car's ticket and arrest gate minors the same way), not the citizen who committed a crime this week (`S.conductEvents` with a crimeKind). A draw that lands on no eligible resident in the hood is dropped and logged.
+3. **Lines fit the person.** The three lines that assume a job carry a mark: property 1 ("came out of work") and violent 4 ("closing up work") need someone who works (`worksAtAll_`); disorder 5 ("waited inside with coworkers") needs a workplace with coworkers (`workLineFits_`). A citizen they do not fit draws from the rest of the pool (the `workLinePool_` rule: filter, never add a draw).
+4. **A victim adds nothing to the counts** — the crime is already one of the week's incidents.
+5. **What each kind writes (Q2):**
+   - property: the life line, tag `Setback`; the money at the ticket scale (`cityFine_(Income, 'ticket')`) out through `cityChargeNetWorth_` and the approved money line (`replacing what was taken cost $N` / `… — borrowed to cover it`). No money and no money line when the amount is 0 (no income) or the citizen runs on the GAME clock (the ticket's own rule). No treasury row.
+   - violent: the life line, a new DIAL_MAP key `Crime-Hurt` = composure −6, outabout −1 (the ladder's step above Setback, the same size as a hospital stay without the stay's name); a SAFETY story hook `CITIZEN_CRIME_VICTIM` (severity 5); no Status, no receipt, no Hospital_Ledger row.
+   - disorder: the life line, tag `Friction`; nothing else.
+   Every victim also gets one LifeHistory_Log row, EventTag `<tag>|crime_victim|<kind>` (the provenance form the chaos rows use).
+6. **The clinic visit is counted.** Every violent line names a clinic, urgent care, a nurse or medics; the violent victim is pushed to `S.careVisitSources` (source `crime-victim`), the door the ambulance's small calls use, so the visit pass counts them among the week's treated-and-sent-home visits and writes no second line.
+7. **Tags.** `Crime-Hurt` registered per the Care-Visit recipe (DIAL_MAP, compressLifeHistory, the readers that list tags, TAG_REGISTRY). Setback and Friction are existing keys.
+8. **The lines** load to the Event_Content_Ledger as three pools `crime.victim.property / violent / disorder` (the approved 24, word for word); a kind with no pool draws no victim (care-visit precedent).
 
 ## Open questions (one at a time, a picture each)
 
@@ -133,3 +140,4 @@ pointers:
 - 2026-12-13 (research-build) — Q1 ruled ("Looks right"); Q2 shown.
 - 2026-12-13 (research-build) — Q2 ruled ("Approved": property at the ticket scale, violent treated and sent home with no hospital stay, disorder a rough night). Lines to agy.
 - 2026-12-13 (research-build) — Q3 ruled: the 24 lines and the money line approved word for word. engine.400 live (stage 138); base is main.
+- 2026-12-13 (research-build) — Advisor folded before the external review: eligibility (adult, not in care, not this week's offender), work-fitting lines, no $0 money line and no GAME-clock money, the violent victim's clinic visit counted through S.careVisitSources, the line pick on the pass's own stream, Crime-Hurt sized from the ladder.

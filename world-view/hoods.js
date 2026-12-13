@@ -88,7 +88,7 @@ module.exports = {
 // it is built only with TECH=1 (a look-test); TECH=0 builds none.
 module.exports.TECH = {
   'West Oakland': { why: ['warehouses and rail yards that became the first campuses', 'Twenty years on it is built-out and expensive'], blocks: true, pavilions: true, bridge: true, yes: true }, // yes 2026-12-13, from its still: on the page by default
-  'Baylight District': { why: ["Oakland's flagship new-build neighborhood", 'state-of-the-art living built around the game'], fins: true },
+  'Baylight District': { why: ["Oakland's flagship new-build neighborhood", 'state-of-the-art living built around the game'], fins: true, yes: true }, // yes 2026-12-13, from its dusk still
   'Brooklyn': { why: ['The newest mid-rise housing in the city after Baylight', 'Where people move when they want the new stock without the crowd'], gardens: true }
 };
 

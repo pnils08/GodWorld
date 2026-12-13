@@ -47,8 +47,15 @@ global.safeRand_ = () => rngImpl;
 
 // engine.164: only the calendar's two sim-year functions ride into this sandbox (the whole file would shadow the stubs above)
 const simYearSrc_ = () => { const s = fs.readFileSync(path.resolve(__dirname, '../phase01-config/advanceSimulationCalendar.js'), 'utf8'); return s.match(/function simYearFromCycle_[\s\S]*?\n}\n/)[0] + s.match(/function simYearOf_[\s\S]*?\n}\n/)[0]; };
-const src = simYearSrc_() + fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runConductEngine.js'), 'utf8');
-const runConductEngine_ = new Function(src + '\nreturn runConductEngine_;')();
+const src = simYearSrc_() + fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runConductEngine.js'), 'utf8') +
+  // engine.400: a crime joins the hood's week and may open a case — the crime tab's row builder, the one
+  // counting function and the court's receipt door ride in the same scope
+  ['../utilities/ensureCrimeMetrics.js', '../phase03-population/updateCrimeMetrics.js', '../phase05-citizens/judicialLifecycle.js']
+    .map(f => '\n' + fs.readFileSync(path.resolve(__dirname, f), 'utf8')).join('');
+const X = new Function(src + '\nreturn { runConductEngine_: runConductEngine_, crimeMetricsRowData_: crimeMetricsRowData_, CRIME_METRICS_HEADERS: CRIME_METRICS_HEADERS,' +
+  ' JUDICIAL_CASE_FIELDS_: JUDICIAL_CASE_FIELDS_, CONDUCT_LINE_KIND_: CONDUCT_LINE_KIND_, crimeAddCitizenIncident_: crimeAddCitizenIncident_ };')();
+const runConductEngine_ = X.runConductEngine_;
+const emptyCourt = () => ({ getData: name => name === 'Judicial_Ledger' ? { exists: true, values: [X.JUDICIAL_CASE_FIELDS_.slice()] } : null });
 
 let passed = 0, failed = 0;
 function assert(label, cond, detail) {
@@ -83,6 +90,7 @@ function makeCtx(rows, opts) {
         ? { cityWide: { avgPropertyCrime: opts.crimePressure, avgViolentCrime: opts.crimePressure } }
         : undefined
     },
+    cache: emptyCourt(), // engine.400: the open-case read (a missing cache is a throw — section 400)
     ledger: { headers: HEADERS.slice(), rows, dirty: false }
   };
 }
@@ -355,6 +363,170 @@ console.log('═══ engine.380 — whose job a moral test assumes (R1, R2a, R
     [biz, unt, blank, hof].every(x => x.work > 0 && x.place > 0), JSON.stringify({ biz, unt, blank, hof }));
   assert('380.2 self-employed: no coworker or employer\'s-accounts line, the workplace lines stay (R1, R9)', self.total > 0 && self.work === 0 && self.place > 0, JSON.stringify(self));
   assert('380.3 retired, in care, or no job: neither kind (R9, agy F3)', [ret, inCare, none].every(x => x.total > 0 && x.work === 0 && x.place === 0), JSON.stringify({ ret, inCare, none }));
+}
+
+console.log('═══ engine.400 — a citizen\'s own crime is in the hood\'s week');
+{
+  const H4 = HEADERS.concat(['Status', 'StatusStartCycle']);
+  const CH = X.CRIME_METRICS_HEADERS, ci = n => CH.indexOf(n);
+  const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h | 0; };
+  // one hood's fixed week, as Phase 3 and Phase 4 leave it
+  function week(o) {
+    o = o || {};
+    const m = { propertyCrimeIndex: 40, violentCrimeIndex: 30, responseTimeAvg: 8, clearanceRate: o.rate === undefined ? 0.5 : o.rate,
+      incidentCount: 6, trueIncidentCount: 6, reportedIncidentCount: 4, reportingRate: 0.62, reportingMultiplier: 1,
+      propertyLevel: 40, violentLevel: 30, qolLevel: 40, kinds: { property: 3, violent: 1, disorder: 2 }, kindCarry: '0.1,-0.2,0.1',
+      reportedKinds: { property: 2, violent: 1, disorder: 1 }, reportedKindCarry: '0,0,0', reportedClearance: 0.25 };
+    return {
+      crimeMetrics: { byNeighborhood: { [o.hood || 'Temescal']: m },
+        cityWide: { avgPropertyCrime: 40, avgViolentCrime: 40, totalIncidents: 6, totalReportedIncidents: 4 },
+        categoryCityWide: { totalTrueIncidents: 6, totalReportedIncidents: 4 },
+        context: { city: { trueIncidentCount: 6, reportedIncidentCount: 4, reportingGap: 0, incidentTrend: 1.04, enforcementCapacity: 1.2 } } },
+      crimeMetricsRowCells: { [o.hood || 'Temescal']: X.crimeMetricsRowData_(o.hood || 'Temescal', m, 100) },
+      careJusticeDemand: { cycle: 100, arrestCarry: { hoods: { Temescal: 0.4 } },
+        hoods: { [o.hood || 'Temescal']: { charges: 6, judicialIntakes: 1, reportedIncidents: 4, reportedClearance: 0.25, oariDiversions: 0, arrestCarryOut: 0.4 } },
+        city: { charges: 6, judicialIntakes: 1, reportedIncidents: 4, reportedClearance: 0.25, oariDiversions: 0 } }
+    };
+  }
+  // run single-citizen Cycles until one commits a line the caller wants; return that ctx
+  function find(want, o) {
+    o = o || {};
+    for (let i = 0; i < 4000; i++) {
+      rngImpl = mulberry32(i + 7);
+      const row = makeRow('POP-C' + i, dialState({ integrity: 10 })).concat([o.status === undefined ? 'Active' : o.status, '']);
+      const ctx = { now: new Date(0), config: {}, summary: Object.assign({ absoluteCycle: 100, economicMood: 50 }, o.noWeek ? {} : week(o)),
+        cache: o.noCache ? undefined : (o.cache || emptyCourt()), rngFor: salt => mulberry32(hash(salt)),
+        ledger: { headers: H4.slice(), rows: [row], dirty: false } };
+      if (o.pre) o.pre(ctx, row);
+      let err = null; try { runConductEngine_(ctx); } catch (e) { err = e; }
+      const ev = (ctx.summary.conductEvents || [])[0];
+      if (err && o.wantThrow) return { err, ctx };
+      if (err) throw err;
+      if (ev && ev.tag.indexOf('Transgression-') === 0 && want(ev, ctx)) return { ctx, ev, row: ctx.ledger.rows[0] };
+    }
+    return null;
+  }
+  const snap = ctx => { const S = ctx.summary, m = S.crimeMetrics.byNeighborhood.Temescal, c = S.crimeMetricsRowCells.Temescal, d = S.careJusticeDemand;
+    return { inc: m.incidentCount, tru: m.trueIncidentCount, rep: m.reportedIncidentCount, kinds: Object.assign({}, m.kinds), rk: Object.assign({}, m.reportedKinds),
+      cellInc: c[ci('IncidentCount')], cellRep: c[ci('ReportedIncidents')], cellClr: c[ci('ReportedClearance')],
+      cellKinds: [c[ci('PropertyIncidents')], c[ci('ViolentIncidents')], c[ci('DisorderIncidents')]], cellRk: [c[ci('ReportedProperty')], c[ci('ReportedViolent')], c[ci('ReportedDisorder')]],
+      cellCarry: c[ci('KindCarry')], cw: S.crimeMetrics.cityWide.totalIncidents, cwRep: S.crimeMetrics.cityWide.totalReportedIncidents,
+      catTrue: S.crimeMetrics.categoryCityWide.totalTrueIncidents, catRep: S.crimeMetrics.categoryCityWide.totalReportedIncidents,
+      ctxTrue: S.crimeMetrics.context.city.trueIncidentCount, ctxRep: S.crimeMetrics.context.city.reportedIncidentCount, gap: S.crimeMetrics.context.city.reportingGap,
+      trend: S.crimeMetrics.context.city.incidentTrend, hCharges: d.hoods.Temescal.charges, hJud: d.hoods.Temescal.judicialIntakes, hRep: d.hoods.Temescal.reportedIncidents,
+      hClr: d.hoods.Temescal.reportedClearance, cCharges: d.city.charges, cJud: d.city.judicialIntakes, cRep: d.city.reportedIncidents, cClr: d.city.reportedClearance,
+      carry: d.arrestCarry.hoods.Temescal, carryOut: d.hoods.Temescal.arrestCarryOut, events: (S.judicialEvents || []).slice() }; };
+  const j = x => JSON.stringify(x);
+
+  assert('400.0 all 18 Transgression lines carry a mark: 4 not a crime, 12 property, 1 violent, 1 disorder',
+    (() => { const v = Object.values(X.CONDUCT_LINE_KIND_); return v.length === 18 && v.filter(k => k === null).length === 4 && v.filter(k => k === 'property').length === 12 &&
+      v.filter(k => k === 'violent').length === 1 && v.filter(k => k === 'disorder').length === 1; })());
+
+  // a cleared property crime
+  let f = find(ev => ev.crimeKind === 'property', { rate: 1 });
+  let s = f && snap(f.ctx);
+  assert('400.1 cleared: the full count, its kind and the reported pair each +1, in the metrics and on the queued row',
+    f && f.ev.cleared && s.inc === 7 && s.tru === 7 && s.kinds.property === 4 && s.rep === 5 && s.rk.property === 3 &&
+    s.cellInc === 7 && s.cellRep === 5 && j(s.cellKinds) === '[4,1,2]' && j(s.cellRk) === '[3,1,1]', j(s));
+  assert('400.2 cleared: city totals, the reader context and Phase 4\'s demand move with it (charges, arrests, reported)',
+    f && s.cw === 7 && s.cwRep === 5 && s.catTrue === 7 && s.catRep === 5 && s.ctxTrue === 7 && s.ctxRep === 5 &&
+    s.hCharges === 7 && s.hJud === 2 && s.hRep === 5 && s.cCharges === 7 && s.cJud === 2 && s.cRep === 5, j(s));
+  assert('400.3 cleared: reader clearance is arrests ÷ reported — hood, row cell and city 2 ÷ 5 = 0.4',
+    f && s.hClr === 0.4 && s.cellClr === 0.4 && s.cClr === 0.4 && f.ctx.summary.crimeMetrics.byNeighborhood.Temescal.reportedClearance === 0.4, j(s));
+  assert('400.4 cleared: one arrest receipt with the POPID, the line as the cause, source conduct; Status detained from this Cycle',
+    f && s.events.length === 1 && s.events[0].kind === 'intake' && s.events[0].entryType === 'arrest' && s.events[0].sourceSystem === 'conduct' &&
+    s.events[0].popId === f.row[0] && s.events[0].chargeCause === f.ev.event && s.events[0].sourceEventId === 'conduct:C100:' + f.row[0] &&
+    s.events[0].priorStatus === 'Active' && s.events[0].neighborhood === 'Temescal' &&
+    f.row[H4.indexOf('Status')] === 'detained' && f.row[H4.indexOf('StatusStartCycle')] === 100, j(s.events));
+  assert('400.5 the court\'s unnamed count is unchanged: cleared 2 less the 1 tracked arrest is the 1 it was', f && s.hJud - 1 === 1);
+  assert('400.6 not moved: the arrest carry, the kind carry, the context\'s trend', f && s.carry === 0.4 && s.carryOut === 0.4 && s.cellCarry === '0.1,-0.2,0.1' && s.trend === 1.04, j(s));
+  // gravity follows the tag
+  const g = { 'Transgression-Petty': 'minor', 'Transgression-Serious': 'serious', 'Transgression-Grave': 'grave' };
+  assert('400.7 the charge\'s gravity is the test\'s severity (petty → minor, serious, grave)', Object.keys(g).every(tag => {
+    const r = find(ev => ev.tag === tag && ev.cleared, { rate: 1 }); return r && r.ctx.summary.judicialEvents[0].chargeGravity === g[tag]; }));
+  f = find(ev => ev.crimeKind === 'violent', { rate: 1 }); s = f && snap(f.ctx);
+  assert('400.8 the one violent line counts as violent', f && f.ev.event === 'got into a confrontation that left someone hurt' && s.kinds.violent === 2 && j(s.cellKinds) === '[3,2,2]', f && j(s));
+  f = find(ev => ev.crimeKind === 'disorder', { rate: 1 }); s = f && snap(f.ctx);
+  assert('400.9 the expired-pass line counts as disorder', f && /expired pass/.test(f.ev.event) && s.kinds.disorder === 3 && s.rk.disorder === 2, f && j(s));
+
+  // not cleared
+  f = find(ev => ev.crimeKind === 'property', { rate: 0 }); s = f && snap(f.ctx);
+  assert('400.10 not cleared: counted (7, property 4), no receipt, Status untouched, arrests unchanged',
+    f && !f.ev.cleared && s.inc === 7 && s.kinds.property === 4 && s.cellInc === 7 && s.hCharges === 7 && s.cCharges === 7 && s.hJud === 1 && s.cJud === 1 &&
+    s.events.length === 0 && f.row[H4.indexOf('Status')] === 'Active', f && j(s));
+  assert('400.11 not cleared: reported is re-derived from the new full count and never lowered (7 × 0.62 = 4.34 → 4, stays 4; clearance 1 ÷ 4)',
+    f && s.rep === 4 && s.cellRep === 4 && s.cwRep === 4 && s.hRep === 4 && s.hClr === 0.25 && s.cellClr === 0.25 && j(s.rk) === '{"property":2,"violent":1,"disorder":1}', f && j(s));
+  // a second crime cannot erase the first one's arrest (agy re-review 2)
+  {
+    const S = week({ rate: 1 }), c2 = { summary: Object.assign({ absoluteCycle: 100 }, S) };
+    X.crimeAddCitizenIncident_(c2, 'Temescal', 'property', true);
+    X.crimeAddCitizenIncident_(c2, 'Temescal', 'violent', false);
+    const m = c2.summary.crimeMetrics.byNeighborhood.Temescal;
+    assert('400.12 a cleared crime then an uncleared one: reported stays 5 (8 × 0.62 = 4.96 → 5), never back to the model\'s number',
+      m.incidentCount === 8 && m.reportedIncidentCount === 5 && c2.summary.careJusticeDemand.hoods.Temescal.judicialIntakes === 2 &&
+      c2.summary.careJusticeDemand.hoods.Temescal.reportedClearance === 0.4, j(m));
+    const r3 = X.crimeAddCitizenIncident_(c2, 'Temescal', 'disorder', false);
+    assert('400.13 an uncleared crime that tips the reported count adds one, to its own kind (9 × 0.62 = 5.58 → 6)',
+      r3.reportedAdded === 1 && m.reportedIncidentCount === 6 && m.reportedKinds.disorder === 2 && c2.summary.crimeMetricsRowCells.Temescal[ci('ReportedDisorder')] === 2, j(m));
+    let threw = false; try { X.crimeAddCitizenIncident_(c2, 'Temescal', 'arson', false); } catch (e) { threw = true; }
+    assert('400.14 an unknown kind throws', threw);
+  }
+  // not a crime
+  f = find(ev => ev.crimeKind === '' && X.CONDUCT_LINE_KIND_[ev.event] === null, { rate: 1 }); s = f && snap(f.ctx);
+  assert('400.15 a line marked not a crime lands on the record and moves nothing: no incident, no case',
+    f && /\[Transgression-Petty\]/.test(f.row[H4.indexOf('LifeHistory')]) && s.inc === 6 && s.cellInc === 6 && s.hCharges === 6 && s.events.length === 0 && f.row[H4.indexOf('Status')] === 'Active', f && j(s));
+  // who cannot be charged: counted, no draw
+  for (const st of ['detained', 'hospitalized', 'recovering', 'Inactive', 'Traded', 'pending']) {
+    f = find(ev => ev.crimeKind !== '', { rate: 1, status: st }); s = f && snap(f.ctx);
+    assert('400.16 a citizen whose Status is ' + st + ': counted, no charge, Status left as it was',
+      f && !f.ev.cleared && s.inc === 7 && s.hJud === 1 && s.events.length === 0 && f.row[H4.indexOf('Status')] === st, f ? j(s) : 'no draw found');
+  }
+  f = find(ev => ev.crimeKind !== '', { rate: 1, pre: (ctx, row) => { ctx.summary.judicialEvents = [{ system: 'judicial', kind: 'intake', entryType: 'arrest', popId: row[0], sourceEventId: 'patrol:x:' + row[0], cycle: 100 }]; } });
+  s = f && snap(f.ctx);
+  assert('400.17 a citizen the patrol car arrested this Cycle: counted, no second receipt', f && !f.ev.cleared && s.inc === 7 && s.hJud === 1 && s.events.length === 1, f && j(s.events));
+  {
+    let openPop = null;
+    const cache = { getData: () => ({ exists: true, values: [X.JUDICIAL_CASE_FIELDS_.slice(), X.JUDICIAL_CASE_FIELDS_.map(n => n === 'CaseId' ? 'J-C98-X' : n === 'POPID' ? openPop : n === 'StatusNow' ? 'investigating' : '')] }) };
+    f = find(ev => ev.crimeKind !== '', { rate: 1, cache, pre: (ctx, row) => { openPop = row[0]; } }); s = f && snap(f.ctx);
+    assert('400.18 a citizen with an open case (an investigation, Status Active): counted, no charge', f && !f.ev.cleared && s.inc === 7 && s.events.length === 0 && f.row[H4.indexOf('Status')] === 'Active', f && j(s));
+  }
+  // a hood off the table, a week not all there
+  f = find(ev => X.CONDUCT_LINE_KIND_[ev.event], { rate: 1, hood: 'Elsewhere' });
+  assert('400.19 a hood not on the crime table: the line lands, nothing is counted, no case, no throw',
+    f && f.ev.crimeKind === '' && f.ctx.summary.crimeMetrics.byNeighborhood.Elsewhere.incidentCount === 6 && !(f.ctx.summary.judicialEvents || []).length);
+  f = find(ev => X.CONDUCT_LINE_KIND_[ev.event], { rate: 1, pre: ctx => { delete ctx.summary.careJusticeDemand; } });
+  assert('400.20 no Phase 4 demand this fire: nothing moves at all — not the count, not a case',
+    f && f.ev.crimeKind === '' && f.ctx.summary.crimeMetrics.byNeighborhood.Temescal.incidentCount === 6 && f.ctx.summary.crimeMetricsRowCells.Temescal[ci('IncidentCount')] === 6 &&
+    !(f.ctx.summary.judicialEvents || []).length && f.row[H4.indexOf('Status')] === 'Active');
+  const nc = find(() => false, { noCache: true, wantThrow: true });
+  assert('400.21 a missing Judicial_Ledger cache is a throw, not a silent no-charge', nc && nc.err && /Judicial_Ledger cache missing/.test(nc.err.message), nc && nc.err && nc.err.message);
+  // the shared dice: the crime step takes no draw from them
+  {
+    const seq = withWeek => { const out = []; for (let i = 0; i < 300; i++) { rngImpl = mulberry32(i + 7);
+      const row = makeRow('POP-C' + i, dialState({ integrity: 10 })).concat(['Active', '']);
+      const ctx = { now: new Date(0), config: {}, summary: Object.assign({ absoluteCycle: 100, economicMood: 50 }, withWeek ? week({ rate: 0.5 }) : {}),
+        cache: emptyCourt(), rngFor: salt => mulberry32(hash(salt)), ledger: { headers: H4.slice(), rows: [row], dirty: false } };
+      runConductEngine_(ctx); const ev = (ctx.summary.conductEvents || [])[0]; out.push(ev ? ev.tag + '|' + ev.event : '-'); out.push(rngImpl()); } return out; };
+    // the week fixture changes the citywide counterweight input, so compare with the same cityWide and no hood on the table
+    const a = seq(true);
+    const b = (() => { const out = []; for (let i = 0; i < 300; i++) { rngImpl = mulberry32(i + 7);
+      const row = makeRow('POP-C' + i, dialState({ integrity: 10 })).concat(['Active', '']);
+      const ctx = { now: new Date(0), config: {}, summary: { absoluteCycle: 100, economicMood: 50, crimeMetrics: { cityWide: { avgPropertyCrime: 40, avgViolentCrime: 40 } } },
+        cache: emptyCourt(), rngFor: salt => mulberry32(hash(salt)), ledger: { headers: H4.slice(), rows: [row], dirty: false } };
+      runConductEngine_(ctx); const ev = (ctx.summary.conductEvents || [])[0]; out.push(ev ? ev.tag + '|' + ev.event : '-'); out.push(rngImpl()); } return out; })();
+    assert('400.22 300 Cycles: the same tests, lines and next shared draw with and without the crime step', j(a) === j(b));
+  }
+  // the draw is the hood's clearance rate
+  {
+    let n = 0, cl = 0;
+    for (let i = 0; i < 30000; i++) { rngImpl = mulberry32(i + 7);
+      const row = makeRow('POP-C' + i, dialState({ integrity: 10 })).concat(['Active', '']);
+      const ctx = { now: new Date(0), config: {}, summary: Object.assign({ absoluteCycle: 100, economicMood: 50 }, week({ rate: 0.3 })),
+        cache: emptyCourt(), rngFor: salt => mulberry32(hash(salt)), ledger: { headers: H4.slice(), rows: [row], dirty: false } };
+      runConductEngine_(ctx); const ev = (ctx.summary.conductEvents || [])[0];
+      if (ev && ev.crimeKind) { n++; if (ev.cleared) cl++; } }
+    assert('400.23 at a 0.30 clearance rate about three in ten citizen crimes are cleared (' + cl + ' of ' + n + ')', n >= 100 && Math.abs(cl / n - 0.3) < 0.1, cl + '/' + n);
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

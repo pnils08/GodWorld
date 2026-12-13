@@ -812,9 +812,10 @@ function schoolDriftConfig_(ctx) {
     pull: num('schoolDriftPull', 0.02),
     gradStep: num('schoolGradStep', 0.5),
     fundingPct: num('schoolFundingInitiativePct', 2),
-    // engine.396 Task 2a: the three weights the drift carried in code, the funding floor and the fully-funded
+    // engine.396 Task 2a: the weights the drift carried in code, the funding floor and the fully-funded
     // mark. Seeded by ensureEngine396Config_ at today's values; a missing cell throws by name (ADR-0015).
-    pressureWeight: schoolMoneyDial_(ctx, 'schoolPressureWeight', 0, 5),
+    // engine.403 (ruled 2026-12-12): the housing number is demand and never moves a hood's schools — the
+    // schoolPressureWeight dial and its cause are gone.
     fundingWeight: schoolMoneyDial_(ctx, 'schoolFundingWeight', 0, 20),
     initiativeWeight: schoolMoneyDial_(ctx, 'schoolInitiativeWeight', 0, 100),
     fundingFloor: schoolMoneyDial_(ctx, 'schoolFundingFloor', 1, 10),
@@ -929,13 +930,11 @@ function driftNeighborhoodEducation_(ctx, demographics) {
   for (var h in demographics) if (demographics.hasOwnProperty(h) && demographics[h].education) hoods.push(h);
   if (!hoods.length) { S.schoolDrift = {}; return { drifted: 0, hoods: 0 }; }
 
-  function pressureOf(h) { var st = nState[h]; return st ? (Number(st.housingPressure) || 0) : 0; }
   function crimeOf(h) {
     var cm = crimeBy[h];
     if (cm && (cm.propertyLevel !== undefined || cm.violentLevel !== undefined)) return ((Number(cm.propertyLevel) || 0) + (Number(cm.violentLevel) || 0)) / 2;
     var st = nState[h]; return st ? (Number(st.crimeIndex) || 0) : 0;
   }
-  var medPressure = schoolDriftMedian_(hoods.map(pressureOf));
   var medCrime = schoolDriftMedian_(hoods.map(crimeOf));
   var medFunding = schoolDriftMedian_(hoods.map(function(hh) { return demographics[hh].education.funding; }));
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -953,16 +952,13 @@ function driftNeighborhoodEducation_(ctx, demographics) {
     var crimeRel = medCrime > 0 ? crimeOf(hood) / medCrime : 1;
     var initiative = Number((initEff[hood] || {}).schoolQuality) || 0;
     var causes = {
-      // the weight divides as 1/weight so the seed 0.2 is the same arithmetic as the "/ 5" this line carried
-      // (1 / 0.2 === 5 exactly); weight 0 divides by Infinity = no pressure term
-      pressure: -(pressureOf(hood) - medPressure) / (1 / cfg.pressureWeight),
       crime: -(crimeRel - 1),
       funding: (fundRel - 1) * cfg.fundingWeight,
       initiative: (initiative + (Number(standing[hood]) || 0)) * cfg.initiativeWeight
     };
     // engine.396 ("Hold it, with a floor"): the level money pulls toward never reads under the floor
     var fundingLevel = Math.max(cfg.fundingFloor, 7.5 + 5 * (fundRel - 1));
-    var sum = causes.pressure + causes.crime + causes.funding + causes.initiative;
+    var sum = causes.crime + causes.funding + causes.initiative;
     var q = clamp(e.quality + clamp(cfg.step * sum, -cfg.step, cfg.step) + cfg.pull * (fundingLevel - e.quality), 1, 10);
     var t = clamp(e.teacher + clamp(cfg.step * (causes.funding + 0.5 * causes.initiative), -cfg.step, cfg.step) + cfg.pull * (fundingLevel - e.teacher), 1, 10);
     var gTarget = 50 + 5 * q;
@@ -975,6 +971,6 @@ function driftNeighborhoodEducation_(ctx, demographics) {
     if (e.quality !== prev.quality || e.gradRate !== prev.gradRate || e.funding !== prev.funding) drifted++;
   }
   S.schoolDrift = out;
-  Logger.log('driftNeighborhoodEducation_ engine.192: ' + drifted + '/' + hoods.length + ' hoods moved (medians pressure ' + medPressure + ' crime ' + r2(medCrime) + ' funding ' + medFunding + ')');
+  Logger.log('driftNeighborhoodEducation_ engine.192: ' + drifted + '/' + hoods.length + ' hoods moved (medians crime ' + r2(medCrime) + ' funding ' + medFunding + ')');
   return { drifted: drifted, hoods: hoods.length };
 }

@@ -374,14 +374,15 @@ function processBankRate_(ctx, cycle) {
 }
 
 // Neighborhood credit as a COST factor: <1 in a rising hood (cheap paydown),
-// >1 in a pressured one (costly paydown, deeper crisis digs). Reads the
+// >1 in a falling one (costly paydown, deeper crisis digs). Reads the
 // Phase-2 S.neighborhoodState load — one-cycle lag by design, zero new reads.
+// engine.403 (ruled 2026-12-12): the hood's HousingPressure is housing demand and never counts
+// against the people who live there — it used to add 3% per point over 7. Momentum alone moves it.
 function creditFactorFor_(nbState, hood) {
   var st = nbState[String(hood || '').trim()];
   if (!st) return 1.0;
   var mom = (typeof st.trajectoryMomentum === 'number') ? st.trajectoryMomentum : 5;
-  var press = (typeof st.housingPressure === 'number') ? st.housingPressure : 5;
-  var f = 1 - (mom - 5) * 0.04 + Math.max(0, press - 7) * 0.03;
+  var f = 1 - (mom - 5) * 0.04;
   return Math.max(0.75, Math.min(1.25, f));
 }
 

@@ -61,4 +61,17 @@ t('p133: a census record read carries no tracked / other-resident split', () => 
   assert.ok(!/tracked|other ?resident/i.test(out));
   fs.rmSync(root, { recursive: true, force: true });
 });
+// engine.399 (builder 2026-12-12, "A,"): once the tab has the reported pair, record_read drops the engine's three columns;
+// before, the row reads as it always has
+t('engine.399: a Crime_Metrics record read drops IncidentCount, ClearanceRate, ReportingRate once ReportedIncidents exists, and not before', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-cityfeed-crime-'));
+  fs.mkdirSync(path.join(root, 'output', 'beats'), { recursive: true });
+  const f = path.join(root, 'output', 'beats', 'Crime_Metrics.jsonl');
+  fs.writeFileSync(f, JSON.stringify({ Neighborhood: 'Temescal', ClearanceRate: '0.19', IncidentCount: '10', LastUpdated: '120', ReportedIncidents: '6', ReportingRate: '0.62', ReportedClearance: '0.33' }) + '\n');
+  assert.strictEqual(C.recordRead({ tab: 'Crime_Metrics', match: 'Temescal' }, root), 'Crime_Metrics row 2 | Neighborhood: Temescal | LastUpdated: 120 | ReportedIncidents: 6 | ReportedClearance: 0.33');
+  fs.writeFileSync(f, JSON.stringify({ Neighborhood: 'Temescal', ClearanceRate: '0.19', IncidentCount: '10', LastUpdated: '119' }) + '\n');
+  assert.strictEqual(C.recordRead({ tab: 'Crime_Metrics', match: 'Temescal' }, root), 'Crime_Metrics row 2 | Neighborhood: Temescal | ClearanceRate: 0.19 | IncidentCount: 10 | LastUpdated: 119');
+  fs.rmSync(root, { recursive: true, force: true });
+});
 console.log('cityFeedWriter.test.js — ' + n + ' passed');

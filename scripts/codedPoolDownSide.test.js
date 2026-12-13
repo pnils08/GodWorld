@@ -192,7 +192,8 @@ console.log('═══ engine.350 — the writer');
 
 {
   // the cause decides the dial (agy 2026-11-18: the runs above carry no qolParts, so only the mood lines were drawn).
-  // A hood low on work and housing: "heard another neighbor was between jobs" is drive down, never the word "neighbor".
+  // A hood low on work (engine.403: no housing part any more — a stale one in the parts is never a line):
+  // "heard another neighbor was between jobs" is drive down, never the word "neighbor".
   const lines = [];
   for (let seed = 1; seed <= 1500; seed++) {
     const ctx = ctxFor(seed, { qol: 0.2 });
@@ -200,9 +201,9 @@ console.log('═══ engine.350 — the writer');
     GEN.generateCitizensEvents_(ctx);
     String(ctx.ledger.rows[0][5] || '').split('\n').filter(Boolean).forEach((l) => { const m = /^C101 — \[([^\]]+)\] (.*)$/.exec(l); if (m) lines.push({ tag: m[1], text: m[2] }); });
   }
-  const jobs = findLine(lines, 'heard another neighbor was between jobs'), rent = findLine(lines, 'watched a neighbor pack up for somewhere cheaper');
+  const jobs = findLine(lines, 'heard another neighbor was between jobs'), rent = findLine(lines, 'watched a neighbor pack up for somewhere cheaper').concat(findLine(lines, 'heard the rent talk on the block turn anxious'));
   assert('"heard another neighbor was between jobs" is drive down, one step', jobs.length > 0 && jobs.every((l) => l.tag === 'QoL-Drive-Down-S' && JSON.stringify(M.nudgesForEvent_(l.tag, 1, l.text)) === '{"drive":-1}'), JSON.stringify(jobs.slice(0, 2)));
-  assert('"watched a neighbor pack up for somewhere cheaper" is composure down, one step', rent.length > 0 && rent.every((l) => l.tag === 'QoL-Composure-Down-S' && JSON.stringify(M.nudgesForEvent_(l.tag, 1, l.text)) === '{"composure":-1}'), JSON.stringify(rent.slice(0, 2)));
+  assert('engine.403 no quality-of-life housing line is drawn, even with a housing part handed in', rent.length === 0, JSON.stringify(rent.slice(0, 2)));
   assert('no bare [QoL] line with the causes in', lines.filter((l) => l.tag === 'QoL').length === 0);
 }
 {

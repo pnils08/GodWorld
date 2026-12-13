@@ -232,7 +232,8 @@ function buildEveningFamous_(ctx) {
         // engine.68 (S325, Mike doctrine: fame is its own attention — another
         // level of event promotion). The city SEES its own famous: any SL
         // citizen at the cultural fame bar (FameScore >= 25 via UniverseLinks,
-        // lagged cached read) joins the sighting pool alongside the athletes.
+        // lagged cached read) joins the sighting pool alongside the athletes —
+        // while Status is active, or retired for a player (athlete / sports-figure).
         if (typeof culturalStatusByPop_ === 'function') {
           var _iPop68 = slH.indexOf('POPID');
           var famousByPop = culturalStatusByPop_(ctx);
@@ -242,7 +243,12 @@ function buildEveningFamous_(ctx) {
             var cs68 = fPop68 && famousByPop[fPop68];
             if (!cs68) continue;
             var fStat68 = (fr68[_iStatus] || '').toString().trim().toLowerCase();
-            if (fStat68 !== 'active') continue;
+            // Owner ruling 2026-12-13: a retired player keeps his fame — seen out on any week while his fame row
+            // holds the bar, fading only as that fame fades (decayCulturalFame_). Players only: a fame row in
+            // athlete / sports-figure admits Status retired; every other category stays active-only.
+            var fCat68 = String(cs68.category || '').trim().toLowerCase();
+            var fPlayer68 = fCat68 === 'athlete' || fCat68 === 'sports-figure';
+            if (fStat68 !== 'active' && !(fStat68 === 'retired' && fPlayer68)) continue;
             var fName68 = ((fr68[_iFirst] || '') + ' ' + (fr68[_iLast] || '')).toString().trim();
             if (!fName68 || fName68.indexOf(' ') < 0) continue;
             REAL_PLAYERS.push({

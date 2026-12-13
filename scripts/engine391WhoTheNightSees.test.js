@@ -69,13 +69,14 @@ const LROWS = [['POP-90001', 'Dan', 'Horn', 1, 'GAME', 'Active', 'MLB', 'Downtow
   ['POP-90010', 'Pilot', 'Leader', 4, 'ENGINE', 'Active', '', 'Uptown', '', ''],
   ['POP-90011', 'Pilot', 'Trailer', 4, 'ENGINE', 'Active', '', 'Uptown', '', ''],
   ['POP-90012', 'Pilot', 'Idle', 4, 'ENGINE', 'Active', '', 'Uptown', '', '']];
+let FAME_EXTRA = {};   // per-test fame rows at the bar (engine.68 pool), merged into the stub; reset after each use
 const noPop = x => { const o = Object.assign({}, x); delete o.pop; return o; };
 function night(seed, cfg, over, src) {
   const files = ['utilities/sportsWeekRecord.js', 'utilities/utilityFunctions.js', 'phase07-evening-media/buildEveningFood.js', 'phase07-evening-media/buildEveningFamous.js'];
   const sb = box(files, src);
   const registered = [];
   Object.assign(sb, { decayCulturalFame_: () => {}, registerCulturalEntity_: (c, n) => registered.push(n),
-    culturalStatusByPop_: () => ({ 'POP-90003': { fameScore: 60, category: 'artist' } }),
+    culturalStatusByPop_: () => Object.assign({ 'POP-90003': { fameScore: 60, category: 'artist' } }, FAME_EXTRA),
     getCoreSimNeighborhoods_: () => ['Temescal', 'Downtown'], hoodNamesWithScene_: () => ['Temescal'], recordRipple_: () => true });
   let k = 0;
   const r = lcg(seed);
@@ -379,6 +380,135 @@ console.log('who was seen: a pilot and an A\'s legend keep their id on the sight
       leg.length > 0 && leg.every(x => x.pop === 'POP-90020' && x.role === "A's legend"), JSON.stringify(leg.slice(0, 2)));
   } finally { LROWS.pop(); }
   check('the ledger fixture is as it was', LROWS.length === 5);
+}
+
+// ── G-EC66: the night's legends pool asks for a living legend (active or retired) ────────────────────────────────
+// The file's own rule (culturalSightingBuckets_): a citizen is out on the town only while living on the ledger, active
+// or retired. A legend by the ledger's word (engine.296) in any other Status is never seen. ClockMode ENGINE keeps an
+// Active legend out of the players' pool, so each case reads the legends pool alone. Championship week (band top).
+console.log('G-EC66: a legend is seen only while active or retired');
+{
+  const SEEDS3 = []; for (let i = 1; i <= 60; i++) SEEDS3.push(i / 61);
+  const CHAMP = { sportsSeason: 'championship', sportsCity: { band: 'top' } };
+  const legendSeen = (status, role, src) => {
+    LROWS.push(['POP-90030', 'Rollo', 'Vance', 1, 'ENGINE', status, 'MLB', 'Downtown', '', role]);
+    try {
+      return [].concat.apply([], SEEDS3.map(s => night(s, NEUTRAL, CHAMP, src).S.famousSightings)).filter(x => x.name === 'Rollo Vance');
+    } finally { LROWS.pop(); }
+  };
+  const LEG = "Left Fielder, Oakland A's Legend";
+  // Every non-living value the engine writes on Simulation_Ledger, the trade Status ('Traded', archive reason
+  // 'traded-away'), the intake mint's 'Family', blank, and odd case.
+  ['deceased', 'Deceased', 'DECEASED', 'Traded', 'traded', 'traded-away', 'hospitalized', 'critical', 'serious-condition',
+    'injured', 'recovering', 'detained', 'inactive', 'pending', 'Family', ''].forEach(st => {
+    const seen = legendSeen(st, LEG);
+    check('a legend by role with Status "' + st + '" is never seen (' + seen.length + ' sightings over ' + SEEDS3.length + ' championship nights)', seen.length === 0);
+  });
+  ['Active', 'active', 'ACTIVE', ' Active ', 'Retired', 'retired', 'RETIRED'].forEach(st => {
+    const seen = legendSeen(st, LEG);
+    check('a legend by role with Status "' + st + '" is still seen, as an A\'s legend (' + seen.length + ' sightings)',
+      seen.length > 0 && seen.every(x => x.role === "A's legend" && x.pop === 'POP-90030'));
+  });
+  const ret = legendSeen('Retired', 'Pitcher');
+  check('a retired MLB citizen with no "legend" in RoleType is still seen (' + ret.length + ' sightings)', ret.length > 0 && ret.every(x => x.role === "A's legend"));
+  const act = legendSeen('Active', 'Pitcher');
+  check('an active MLB citizen with no "legend" in RoleType is no legend (0 sightings)', act.length === 0, act.length);
+  // Draw identity: with only living legends on the ledger, the championship night equals the pre-fix tree, seed for seed.
+  const PRE = 'f672681bb';
+  const preSrc = f => /buildEveningFamous\.js$/.test(f) ? cp.execSync('git show ' + PRE + ':' + f, { cwd: ROOT, maxBuffer: 1 << 26 }).toString() : read(f);
+  LROWS.push(['POP-90031', 'Ned', 'Ober', 1, 'ENGINE', 'Retired', 'MLB', 'Downtown', '', 'Pitcher'],
+    ['POP-90032', 'Ari', 'Lund', 1, 'ENGINE', 'Active', 'MLB', 'Downtown', '', LEG],
+    ['POP-90033', 'Cass', 'Pell', 1, 'GAME', 'Active', 'MLB', 'Downtown', '', LEG]);
+  try {
+    const drift = SEEDS3.filter(s => {
+      const a = night(s, NEUTRAL, CHAMP), b = night(s, NEUTRAL, CHAMP, preSrc);
+      return JSON.stringify(a.S.famousSightings) !== JSON.stringify(b.S.famousSightings) || a.draws !== b.draws;
+    });
+    const legs = [].concat.apply([], SEEDS3.map(s => night(s, NEUTRAL, CHAMP).S.famousSightings)).filter(x => x.role === "A's legend").length;
+    check('living legends only: a championship night\'s sightings and rng draw count equal ' + PRE + '\'s, seed for seed (' + legs + ' legend sightings)',
+      drift.length === 0 && legs > 0, JSON.stringify(drift));
+  } finally { LROWS.splice(5); }
+  check('the ledger fixture is as it was (G-EC66)', LROWS.length === 5);
+}
+
+// ── engine.68 pool: a retired player at the fame bar is still seen (owner ruling 2026-12-13) ───────────────────────
+// A retired citizen whose fame row's category is athlete / sports-figure stays in the everyday pool while the fame
+// holds; every other category stays active-only. The fame rows come through the harness's culturalStatusByPop_ stub.
+console.log('engine.68 pool: a retired player at the fame bar is still seen');
+{
+  const SEEDS4 = []; for (let i = 1; i <= 60; i++) SEEDS4.push(i / 61);
+  const OFF = {};
+  const CHAMP = { sportsSeason: 'championship', sportsCity: { band: 'top' } };
+  const seenOf = (rows, fame, over, src, nm) => {
+    LROWS.push.apply(LROWS, rows); FAME_EXTRA = fame;
+    try {
+      return [].concat.apply([], SEEDS4.map(s => night(s, NEUTRAL, over, src).S.famousSightings)).filter(x => x.name === nm);
+    } finally { LROWS.splice(5); FAME_EXTRA = {}; }
+  };
+  const row = st => ['POP-90040', 'Hal', 'Brandt', 3, 'ENGINE', st, '', 'Uptown', '', 'Shortstop'];
+  const at = cat => ({ 'POP-90040': { fameScore: 40, category: cat } });
+  ['athlete', 'sports-figure', ' Athlete ', 'SPORTS-FIGURE'].forEach(cat => {
+    const seen = seenOf([row('Retired')], at(cat), OFF, undefined, 'Hal Brandt');
+    check('a retired citizen with a "' + cat + '" fame row at the bar is seen on an ordinary week, with his id (' + seen.length + ' sightings)',
+      seen.length > 0 && seen.every(x => x.pop === 'POP-90040'));
+  });
+  // agy review 2026-12-13 #4: the Status cell as it can be spelled, and a sports-figure on a championship week.
+  ['retired', 'RETIRED', ' Retired '].forEach(st => {
+    const seen = seenOf([row(st)], at('athlete'), OFF, undefined, 'Hal Brandt');
+    check('an athlete at the bar with Status "' + st + '" is seen, with his id (' + seen.length + ' sightings)',
+      seen.length > 0 && seen.every(x => x.pop === 'POP-90040'));
+  });
+  const champFig = seenOf([row('Retired')], at('sports-figure'), CHAMP, undefined, 'Hal Brandt');
+  check('a retired sports-figure at the bar is seen on a championship week, with his id (' + champFig.length + ' sightings)',
+    champFig.length > 0 && champFig.every(x => x.pop === 'POP-90040'));
+  ['artist', 'journalist', 'musician', 'local figure', ''].forEach(cat => {
+    const seen = seenOf([row('Retired')], at(cat), OFF, undefined, 'Hal Brandt');
+    check('a retired citizen with a "' + cat + '" fame row is not added by this path (' + seen.length + ' sightings)', seen.length === 0);
+  });
+  const below = seenOf([row('Retired')], {}, OFF, undefined, 'Hal Brandt');
+  check('a retired athlete below the bar (not in the fame map) is not seen on an ordinary week', below.length === 0, below.length);
+  ['deceased', 'Traded', 'hospitalized', 'detained', '', 'inactive', 'pending', 'recovering', 'injured', 'critical', 'serious-condition'].forEach(st => {
+    const seen = seenOf([row(st)], at('athlete'), OFF, undefined, 'Hal Brandt');
+    check('an athlete at the bar with Status "' + st + '" is not seen (' + seen.length + ' sightings)', seen.length === 0);
+  });
+  const act = seenOf([row('Active')], at('athlete'), OFF, undefined, 'Hal Brandt');
+  check('an active athlete at the bar is still seen (' + act.length + ' sightings)', act.length > 0 && act.every(x => x.pop === 'POP-90040'));
+  // No retired athlete at the bar: the night equals 355d76301's, seed for seed, ordinary and championship week.
+  const PRE = '355d76301';
+  const preSrc = f => /buildEveningFamous\.js$/.test(f) ? cp.execSync('git show ' + PRE + ':' + f, { cwd: ROOT, maxBuffer: 1 << 26 }).toString() : read(f);
+  const FIX = [['POP-90041', 'Ivo', 'Krane', 2, 'ENGINE', 'Active', '', 'Uptown', '', 'Forward'],
+    ['POP-90042', 'Lena', 'Moss', 3, 'ENGINE', 'Retired', '', 'Uptown', '', 'Painter'],
+    ['POP-90043', 'Otto', 'Reyes', 3, 'ENGINE', 'Retired', 'MLB', 'Uptown', '', 'Catcher'],
+    ['POP-90044', 'Pia', 'Sato', 3, 'ENGINE', 'deceased', '', 'Uptown', '', 'Sprinter']];
+  const FFAME = { 'POP-90041': { fameScore: 50, category: 'athlete' }, 'POP-90042': { fameScore: 50, category: 'artist' },
+    'POP-90044': { fameScore: 50, category: 'athlete' } };   // POP-90043 retired MLB, below the bar (a legend on big weeks only)
+  [['ordinary', OFF], ['championship', CHAMP]].forEach(([label, over]) => {
+    LROWS.push.apply(LROWS, FIX); FAME_EXTRA = FFAME;
+    try {
+      const drift = SEEDS4.filter(s => {
+        const a = night(s, NEUTRAL, over), b = night(s, NEUTRAL, over, preSrc);
+        return JSON.stringify(a.S.famousSightings) !== JSON.stringify(b.S.famousSightings) || a.draws !== b.draws;
+      });
+      check('no retired athlete at the bar: a ' + label + ' week\'s sightings and rng draw count equal ' + PRE + '\'s, seed for seed', drift.length === 0, JSON.stringify(drift));
+    } finally { LROWS.splice(5); FAME_EXTRA = {}; }
+  });
+  // A retired MLB player at the bar is also an A's legend: on a championship week the name de-dup keeps the first
+  // entry, the fame-pool one (athletePool is concatenated before SPORTS_LEGENDS), so the sighting carries his fame
+  // category and the night equals his night as an active famous citizen (who is no legend), seed for seed.
+  const mlb = st => ['POP-90045', 'Rex', 'Ulman', 3, 'ENGINE', st, 'MLB', 'Uptown', '', 'Pitcher'];
+  const F45 = { 'POP-90045': { fameScore: 40, category: 'athlete' } };
+  const pair = SEEDS4.map(s => {
+    LROWS.push(mlb('Retired')); FAME_EXTRA = F45;
+    let r; try { r = night(s, NEUTRAL, CHAMP); } finally { LROWS.splice(5); }
+    LROWS.push(mlb('Active'));
+    let a; try { a = night(s, NEUTRAL, CHAMP); } finally { LROWS.splice(5); FAME_EXTRA = {}; }
+    return { s, r, a };
+  });
+  const rex = [].concat.apply([], pair.map(p => p.r.S.famousSightings)).filter(x => x.name === 'Rex Ulman');
+  const pdrift = pair.filter(p => JSON.stringify(p.r.S.famousSightings) !== JSON.stringify(p.a.S.famousSightings) || p.r.draws !== p.a.draws).map(p => p.s);
+  check('a retired MLB player at the bar on a championship week: seen as "athlete", not "A\'s legend" (' + rex.length + ' sightings), the night equal to his night as an active famous citizen',
+    rex.length > 0 && rex.every(x => x.role === 'athlete' && x.pop === 'POP-90045') && pdrift.length === 0, JSON.stringify(pdrift));
+  check('the ledger fixture and the fame stub are as they were (engine.68 pool)', LROWS.length === 5 && Object.keys(FAME_EXTRA).length === 0);
 }
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

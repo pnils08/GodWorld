@@ -1039,6 +1039,30 @@ if (SLIPS) {
   data.slips = sl;
   console.log('slips: ' + Object.keys(sl).length + ' people a line puts in a bar hold an open slip' + (Object.keys(sl).length ? ' — ' + Object.keys(sl).map(id => nameOnRecord(id) + ' (' + sl[id].length + ')').join(', ') : ''));
 }
+// Follow the money down the street (2026-12-13; MONEY=1, off by default — absent without it). For an initiative with a
+// notice: this cycle's City_Treasury rows whose Counterparty is its InitiativeID, as city hall words them (offices.money
+// rows: amount, counterparty, note), and what is left in its budget — BudgetRemaining of BudgetTotal, the tracker's own
+// figures (applyInitiativeImplementationEffects.js / householdFormationEngine.js draw it down; BudgetTotal stays the
+// program's size) — only when the treasury put money in it (an APPROPRIATION or PREFUNDED row for that id, the engine's
+// own test, readTreasuryLedger_). A program's weekly spend from its own budget writes no treasury row and is not shown.
+const MONEY = process.env.MONEY === '1';
+if (MONEY) {
+  let tab = []; try { tab = rd('City_Treasury'); } catch (e) { /* said above */ }
+  const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(ws(r.Entry)) && ws(r.Counterparty)).map(r => ws(r.Counterparty)));
+  const noted = new Set(); hoods.forEach(h => h.notes.forEach(nt => { if (nt.k === 'i' && nt.id) noted.add(nt.id); })); notesElsewhere.forEach(nt => { if (nt.k === 'i' && nt.id) noted.add(nt.id); });
+  const mo = {};
+  initRows.forEach(r => {
+    const id = ws(r.InitiativeID); if (!id || !noted.has(id)) return;
+    const rows = treasuryRows.filter(t => ws(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPop(t.Note) }));
+    const o = {}; if (rows.length) o.rows = rows;
+    const left = ws(r.BudgetRemaining), of = ws(r.BudgetTotal);
+    if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+    if (o.rows || o.left != null) mo[id] = o;
+  });
+  data.money = mo;
+  console.log('money: ' + Object.keys(mo).map(id => id + (mo[id].rows ? ' ' + mo[id].rows.length + ' treasury row(s)' : '') + (mo[id].left != null ? ' left ' + mo[id].left + ' of ' + mo[id].of : '')).join('; '));
+}
+
 // A switch's page code sits in template.html between /*NAME{*/ and /*}NAME*/: with the switch off the block goes,
 // markers and all, and the page is the page before byte for byte; on, only the markers go.
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
@@ -1068,7 +1092,7 @@ const packData = d => {
 };
 const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
 const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__dirname, 'room-kind.js'), 'utf8') + '\n'; // always on the page: every room is read through it
-const tplOn = gate(tpl, 'SLIPS', SLIPS);
+const tplOn = gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY);
 const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole

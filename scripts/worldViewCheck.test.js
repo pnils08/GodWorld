@@ -656,3 +656,36 @@ test('the slip on the wall: with the switch off the page carries none of its cod
   assert.ok(!/SLIPS\{|\}SLIPS|DATA\.slips|slipsList|k: 'slips'|'slips'/.test(off), 'slips code outside its switch blocks');
   assert.ok(!/\/\*SLIPS\{\*\/|\/\*\}SLIPS\*\//.test(on), 'markers left on the page');
 });
+
+// Follow the money down the street (MONEY=1): an initiative's notice carries this cycle's treasury rows that name it and,
+// where the treasury funded it, what is left of its budget, the tracker row's own figures.
+test('follow the money: the treasury rows that name the initiative, and what is left only where the treasury funded it', () => {
+  const init = { InitiativeID: 'INIT-SYN', Name: 'SYNTHETIC Initiative', Status: 'passed', ImplementationPhase: 'underway', Stage: 'Standing', Budget: '1000', AffectedNeighborhoods: '', BizID: '', BudgetTotal: '2500000', BudgetRemaining: '1900000.5' };
+  const ap = { Cycle: '115', Entry: 'APPROPRIATION', Amount: '-2500000', Counterparty: 'INIT-SYN', BalanceAfter: '100', Note: 'funded in full' };
+  const mk = (f, opts = {}) => {
+    const r = Object.assign({}, init, { AffectedNeighborhoods: f.hood.name }); f.sources.initiatives = [r];
+    f.hood.notes = [{ k: 'i', id: 'INIT-SYN', n: 'SYNTHETIC Initiative', st: 'passed', x: 'passed · underway · stage: standing', ph: 'underway', stage: 'Standing', bud: 1000, hoods: f.hood.name }];
+    f.sources.treasury = opts.treasury || [ap];
+    f.build.data.money = { 'INIT-SYN': opts.money || { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }], left: 1900000.5, of: 2500000 } };
+    if (opts.noMoney) delete f.build.data.money;
+    f.second = structuredClone(f.build); return f;
+  };
+  assert.deepEqual(check(mk(fixture())), []);
+  assert.deepEqual(check(mk(fixture(), { noMoney: true })), []); // switch off: nothing on the page, nothing checked
+  { const prior = Object.assign({}, ap, { Cycle: '113' }); // funded in an earlier week: what is left, no row this week
+    assert.deepEqual(check(mk(fixture(), { treasury: [prior], money: { left: 1900000.5, of: 2500000 } })), []); }
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { money: { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in part' }], left: 1900000.5, of: 2500000 } })); // a changed note
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { money: { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }], left: 2500000, of: 2500000 } })); // not the tracker's figure
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { money: { left: 1900000.5, of: 2500000 } })); // the week's row left off
+  failsWith(/^imoney "INIT-SYN": no treasury row of this cycle names it and the treasury never funded it/, f => mk(f, { treasury: [], money: { left: 1900000.5, of: 2500000 } })); // left shown, never funded
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { treasury: [ap, { Cycle: '115', Entry: 'RENEWAL', Amount: '-5', Counterparty: 'INIT-SYN', BalanceAfter: '95', Note: 'SYNTHETIC renewal' }] })); // a second row of the week left off
+  failsWith(/^imoney "INIT-SYN": the rows give it money to show, the page shows none/, f => { mk(f); f.build.data.money = {}; f.second = structuredClone(f.build); });
+  failsWith(/^imoney "INIT-NONE": no initiative notice on the page has this id/, f => { mk(f); f.build.data.money['INIT-NONE'] = { left: 1, of: 1 }; f.second = structuredClone(f.build); });
+});
+test('follow the money: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  const tpl = fs.readFileSync(path.join(ROOT, 'world-view/template.html'), 'utf8');
+  const off = gate(tpl, 'MONEY', false), on = gate(tpl, 'MONEY', true);
+  assert.ok(tpl.includes('/*MONEY{*/') && on.includes('DATA.money') && on.includes('Left in its budget'));
+  assert.ok(!/MONEY\{|\}MONEY|DATA\.money|Left in its budget|imo\b/.test(off), 'money code outside its switch blocks');
+});

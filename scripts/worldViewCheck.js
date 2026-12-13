@@ -278,6 +278,36 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
     }
   }
+  // MONEY (follow the money down the street, 2026-12-13; build.js data.money, only with MONEY=1): for an initiative with a
+  // notice, the City_Treasury rows of this cycle whose Counterparty is its InitiativeID, in the tab's order, amount and
+  // note as city hall has them; and what is left (BudgetRemaining of BudgetTotal, the tracker row's own numbers) only
+  // where the tab carries an APPROPRIATION or PREFUNDED row for that id. Every initiative with a notice and such a row
+  // or such funding is there; nothing else is.
+  const imoney = build.data?.money;
+  if (imoney !== undefined) {
+    if (!imoney || typeof imoney !== 'object' || Array.isArray(imoney)) fail('imoney', 'data.money', 'expected an object');
+    else {
+      const wsp = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), noPopM = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+      const tab = sources.treasury || [], now = tab.filter(r => String(r.Cycle) === String(build.CYCLE));
+      const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(wsp(r.Entry)) && wsp(r.Counterparty)).map(r => wsp(r.Counterparty)));
+      const noted = new Set(); for (const h of build.data.hoods || []) for (const nt of h?.notes || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id); for (const nt of build.data.notesElsewhere || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id);
+      const want = {};
+      for (const r of sources.initiatives || []) {
+        const id = wsp(r.InitiativeID); if (!id || !noted.has(id)) continue;
+        const rows = now.filter(t => wsp(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPopM(t.Note) }));
+        const o = {}; if (rows.length) o.rows = rows;
+        const left = wsp(r.BudgetRemaining), of = wsp(r.BudgetTotal);
+        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+        if (o.rows || o.left != null) want[id] = o;
+      }
+      for (const [id, got] of Object.entries(imoney)) {
+        if (!want[id]) { fail('imoney', id, noted.has(id) ? 'no treasury row of this cycle names it and the treasury never funded it' : 'no initiative notice on the page has this id'); continue; }
+        if (!equal(got, want[id])) fail('imoney', id, `the page holds ${JSON.stringify(got).slice(0, 140)}, the rows give ${JSON.stringify(want[id]).slice(0, 140)}`);
+      }
+      for (const id of Object.keys(want)) if (!imoney[id]) fail('imoney', id, 'the rows give it money to show, the page shows none');
+      reports.push(`MONEY ${Object.keys(imoney).length} initiative notice(s) carry city money: ${Object.keys(imoney).map(id => id + (imoney[id].rows ? ' ' + imoney[id].rows.length + ' row(s)' : '') + (imoney[id].left != null ? ' left' : '')).join(', ')}`);
+    }
+  }
   // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
   // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
   // needs a boom above 0), and never on a lot somebody on record lives or trades in unless it is a firm of the boom's.

@@ -2812,8 +2812,11 @@ function startNote(a, one) {
     section(body, 'Where it stands'); ul = mk('ul');
     add(nt.st.charAt(0).toUpperCase() + nt.st.slice(1) + (nt.vote ? ' (vote in week ' + nt.vote + ')' : ''), '#6fd3ff');
     if (nt.ph) add('Phase: ' + words_(nt.ph), '#6fd3ff'); if (nt.stage) add('Stage: ' + nt.stage.toLowerCase(), '#6fd3ff'); if (nt.dom) add('Domain: ' + nt.dom.toLowerCase(), '#6fd3ff'); if (nt.bud) add('Budget ' + money(nt.bud), '#6fd3ff'); if (nt.hoods) add('Affects ' + nt.hoods, '#6fd3ff');
-    body.appendChild(ul);
-    if (nt.b != null) { var ip = mk('p', null, 'pmeta'), ib = mk('button', 'Open ' + W.H.biz[nt.b].n, 'link'); ib.type = 'button'; ib.addEventListener('click', function () { startBiz(nt.b); }); ip.appendChild(ib); body.appendChild(ip); }
+/*MONEY{*/    var imo = DATA.money && DATA.money[nt.id]; // follow the money (build.js data.money; MONEY=1): what is left of its budget, the tracker's own figures, where the treasury funded it
+    if (imo && imo.left != null) add('Left in its budget: ' + money(imo.left) + ' of ' + money(imo.of), '#6fd3ff');
+/*}MONEY*/    body.appendChild(ul);
+/*MONEY{*/    if (imo && imo.rows) { section(body, 'City money this week'); var imu = mk('ul'); imo.rows.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', (m.amt < 0 ? 'Out ' : 'In ') + money(Math.abs(m.amt)) + '  ', 'quiet')); li.appendChild(mk('span', nt.n + ': ' + m.note)); imu.appendChild(li); }); body.appendChild(imu); } // each row as city hall words it
+/*}MONEY*/    if (nt.b != null) { var ip = mk('p', null, 'pmeta'), ib = mk('button', 'Open ' + W.H.biz[nt.b].n, 'link'); ib.type = 'button'; ib.addEventListener('click', function () { startBiz(nt.b); }); ip.appendChild(ib); body.appendChild(ip); }
   } else {
     lines.push([words_(nt.type), nt.season ? words_(nt.season) : '', W.H.name + (nt.b != null && a.at ? ', at ' + W.H.biz[nt.b].n : '')].filter(Boolean).join(' \u00B7 '));
     if (nt.lands && nt.lands !== W.H.name) lines.push('The sports feed files this one to ' + nt.lands + '.');

@@ -207,9 +207,17 @@ console.log('4. the lines fit the person');
     return seen;
   };
   const retiree = drawsFor(() => person('SYN-R', 'Fruitvale', { status: 'Retired', role: 'Retired Baker', emp: '' }), 150);
-  check('4b a retiree never draws the three work lines (450 draws)', WORK.every(t => !retiree[t]), WORK.filter(t => retiree[t]));
+  check('4b a retiree with no employer on the row never draws the three work lines (450 draws)', WORK.every(t => !retiree[t]), WORK.filter(t => retiree[t]));
   check('4c ...and draws each of the other 21', Object.keys(ALL).every(k => ALL[k].filter(t => WORK.indexOf(t) < 0).every(t => retiree[t] > 0)),
     Object.keys(retiree).length);
+  // a Retired row that still names an employer (25 of 39 Retired rows carry a BIZ id on the 2026-12-13 snapshot): the two
+  // lifestate=working lines never reach them; the coworkers line's only term is employerclass=biz|untracked, so it can —
+  // the same rule as the coded coworker lines (utilities/workLines.js workLineFits_, engine.369 ruling 9)
+  const retireeBiz = drawsFor(() => person('SYN-RB', 'Fruitvale', { status: 'Retired', role: 'Retired Baker', emp: 'BIZ-00007' }), 150);
+  check('4b2 a retiree still holding an employer id never draws the two lifestate=working lines; the coworkers line follows workLineFits_',
+    !retireeBiz[WORK[0]] && !retireeBiz[WORK[1]] && (retireeBiz[WORK[2]] > 0) === sb.workLineFits_('BIZ-00007', 'Retired Baker', 'Retired', 53),
+    WORK.map(t => retireeBiz[t] || 0));
+  console.log('       (retiree with an employer id, the three work lines drawn: ' + WORK.map(t => retireeBiz[t] || 0).join(' / ') + ')');
   const worker = drawsFor(() => person('SYN-W', 'Fruitvale', { emp: 'BIZ-00007' }), 150);
   check('4d someone working at a business draws the work lines too', WORK.every(t => worker[t] > 0), WORK.map(t => worker[t]));
   const selfEmp = drawsFor(() => person('SYN-S', 'Fruitvale', { emp: 'SELF_EMPLOYED' }), 150);

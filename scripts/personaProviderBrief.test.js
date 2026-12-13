@@ -4,8 +4,14 @@
  * (lib/mags.js loadNewsroomWeek). Reads the live local snapshot files, so assertions are
  * structural, not value-pinned.
  *
+ * The talk buffer is written to a scratch folder (PERSONA_LOG_ROOT), so a checkout without logs/ passes.
  * Run: node scripts/personaProviderBrief.test.js
  */
+
+// Self-contained: the talk buffer lives in a scratch folder this test makes and removes, not <repo>/logs (not in git).
+const scratchLogs = require('fs').mkdtempSync(require('path').join(require('os').tmpdir(), 'persona-brief-logs-'));
+process.env.PERSONA_LOG_ROOT = scratchLogs;
+process.on('exit', function () { require('fs').rmSync(scratchLogs, { recursive: true, force: true }); });
 
 require('../lib/env');
 const pp = require('../lib/personaProvider');
@@ -59,7 +65,7 @@ assert(!/\b20(2[0-9]|3[0-9])-\d\d-\d\d\b/.test(week), 'newsroom block carries no
 // talk recorder — who counts as Paulson, and what the buffer keeps
 const fs = require('fs'), path = require('path');
 assert(pp.isPaulsonSpeaker_('Mike') && pp.isPaulsonSpeaker_('mike P') && !pp.isPaulsonSpeaker_('Michael') && !pp.isPaulsonSpeaker_('Dana'), 'only a speaker named Mike is read as Paulson');
-const tid = 'POP-TEST-0000', tfile = path.join(__dirname, '..', 'logs', 'discord-voice-buffer-' + tid + '.json');
+const tid = 'POP-TEST-0000', tfile = path.join(scratchLogs, 'discord-voice-buffer-' + tid + '.json');
 try { fs.unlinkSync(tfile); } catch (e) {}
 const tb = pp.makeTalkBuffer_(tid, 'Test Voice', {});
 tb.persist('Mike', 'first line from Mike', 'reply one');

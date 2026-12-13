@@ -26,7 +26,9 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const BUN = '/root/.bun/bin/bun';
-const COMMANDER = path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'commander');
+// UNDOCKED_COMMANDER_DIR points the sessions lookup at another folder (the test uses a fixture); unset, it is the live commander dir.
+const COMMANDER = process.env.UNDOCKED_COMMANDER_DIR ? path.resolve(process.env.UNDOCKED_COMMANDER_DIR)
+  : path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'commander');
 const MINT_TS = path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'mint-pilot.ts');
 
 function sessionNameFor(popid) {

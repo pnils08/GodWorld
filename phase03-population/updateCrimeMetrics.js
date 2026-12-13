@@ -752,11 +752,13 @@ function calculateCityWideFromMap_(metricsMap) {
       avgViolentCrime: 50,
       avgResponseTime: 8,
       avgClearanceRate: 0.35,
-      totalIncidents: 0
+      totalIncidents: 0,
+      totalReportedIncidents: 0
     };
   }
 
   var sumProperty = 0, sumViolent = 0, sumResponse = 0, sumClearance = 0, totalIncidents = 0;
+  var totalReported = 0;   // engine.399: what readers are shown
 
   for (var i = 0; i < neighborhoods.length; i++) {
     var m = metricsMap[neighborhoods[i]];
@@ -765,6 +767,7 @@ function calculateCityWideFromMap_(metricsMap) {
     sumResponse += m.responseTimeAvg;
     sumClearance += m.clearanceRate;
     totalIncidents += m.incidentCount;
+    totalReported += Number(m.reportedIncidentCount) || 0;
   }
 
   var n = neighborhoods.length;
@@ -773,7 +776,8 @@ function calculateCityWideFromMap_(metricsMap) {
     avgViolentCrime: Math.round(sumViolent / n),
     avgResponseTime: Math.round((sumResponse / n) * 10) / 10,
     avgClearanceRate: Math.round((sumClearance / n) * 100) / 100,
-    totalIncidents: totalIncidents
+    totalIncidents: totalIncidents,
+    totalReportedIncidents: totalReported
   };
 }
 

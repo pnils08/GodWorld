@@ -518,9 +518,13 @@ function buildCyclePacket_(ctx) {
     lines.push('--- CRIME SNAPSHOT ---');
     lines.push('PropertyCrime: ' + round2(crimeCity.avgPropertyCrime || 0));
     lines.push('ViolentCrime: ' + round2(crimeCity.avgViolentCrime || 0));
-    lines.push('Incidents: ' + round2(crimeCity.totalIncidents || 0));
+    // engine.399 (builder 2026-12-12, "A," then "B"): the newsroom is shown the incidents called in and
+    // the city's arrests ÷ those incidents (careJusticeDemand_), never the full count or the engine's rate
+    var cjCity = (S.careJusticeDemand && S.careJusticeDemand.city) || {};
+    lines.push('Incidents: ' + round2(crimeCity.totalReportedIncidents || 0));
     lines.push('ResponseTime: ' + round2(crimeCity.avgResponseTime || 0) + 'min');
-    lines.push('ClearanceRate: ' + round2(crimeCity.avgClearanceRate || 0));
+    lines.push('ClearanceRate: ' + (cjCity.reportedClearance === '' || cjCity.reportedClearance == null
+      ? '(no incidents reported)' : round2(cjCity.reportedClearance)));
 
     var hotspots2 = crime.hotspots || [];
     if (hotspots2.length > 0) {

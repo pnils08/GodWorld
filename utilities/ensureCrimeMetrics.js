@@ -38,8 +38,22 @@ var CRIME_METRICS_HEADERS = [
   //   PressureRatio the hood's mean(property, violent) index ÷ the city median (1 = the city's middle)
   'Trend',
   'Hotspot',
-  'PressureRatio'
+  'PressureRatio',
+  // engine.399 (builder 2026-12-12, "A," then "B"): what a reader is shown. Every crime reader sees the
+  // reported pair, never IncidentCount / ClearanceRate (the engine's own, still read back each Cycle)
+  // or ReportingRate (reported ÷ rate gives the full count back). Self-arming N–P.
+  //   ReportedIncidents  the incidents called in this Cycle (true × the citywide reporting signal)
+  //   ReportingRate      that signal's rate — the engine's record, dropped from every reader path
+  //   ReportedClearance  arrests ÷ ReportedIncidents, written from Phase 4 (careJusticeDemand_), where
+  //                      the arrests are made; blank when nothing was reported
+  'ReportedIncidents',
+  'ReportingRate',
+  'ReportedClearance'
 ];
+
+// engine.399: the engine's columns no reader is handed (scripts/beatSliceKit.js CRIME_ENGINE_COLS is
+// the readers' copy of this list; scripts/beatSlices.test.js pins the two equal).
+var CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate'];
 
 var CRIME_METRICS_SHEET_NAME = 'Crime_Metrics';
 
@@ -232,7 +246,12 @@ function crimeMetricsRowData_(neighborhood, m, cycle) {
     lv(m.qolLevel),
     m.trend || '',
     (m.hotspotScore === null || m.hotspotScore === undefined) ? '' : m.hotspotScore,
-    lv(m.pressureRatio)
+    lv(m.pressureRatio),
+    // engine.399: '' when a caller passes no reported fields (seedCrimeMetricsFromProfiles_); the
+    // reader clearance is filled into this same array by Phase 4 before Phase 10 writes it
+    (m.reportedIncidentCount === null || m.reportedIncidentCount === undefined || !isFinite(Number(m.reportedIncidentCount))) ? '' : Number(m.reportedIncidentCount),
+    lv(m.reportingRate),
+    (m.reportedClearance === null || m.reportedClearance === undefined) ? '' : m.reportedClearance
   ];
 }
 
@@ -380,6 +399,12 @@ function batchUpdateCrimeMetrics_(ctx, metricsMap) {
     var m = metricsMap[neighborhood];
 
     var rowData = crimeMetricsRowData_(neighborhood, m, cycle); // engine.212: carries the level columns
+    // engine.399: the queued intent holds this array by reference (writeIntents.js createWriteIntent_),
+    // so Phase 4 fills ReportedClearance into it — for an update and an appended hood alike
+    if (ctx.summary) {
+      ctx.summary.crimeMetricsRowCells = ctx.summary.crimeMetricsRowCells || {};
+      ctx.summary.crimeMetricsRowCells[neighborhood] = rowData;
+    }
 
     if (existingMap[neighborhood]) {
       updates.push({ row: existingMap[neighborhood], data: rowData });

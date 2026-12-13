@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-13 12:07, research-build):** infrastructure.22 media-seen candidate — a = PROD stage 142 (@277), b = + 2 files at `ca9ea7160` (processAdvancementIntake.js: a featured / profiled media row not in a hard light writes the approved line on the citizen; mediaRoomIntake.js: the malformed tier-review intake row removed); one C120 fire each from a fresh live sync (5 unprocessed C119 featured rows), then back to stage 142, resynced, cleared (`output/research-build/2026-12-13-i22c-bench/run.sh`).
+
 **Bench (2026-12-13 09:26 – ~09:55, research-build, infrastructure.22 swallowed-error candidate — done, SANDBOX 1004 FREE):** a = PROD stage 141, b = + 12 files at `92c206134`; one C120 fire each. a checkpointed at the commit boundary and resumed (engine.95; a timing event of the base arm); b PASS, 0 new Engine_Errors — none of the newly logged catches fired. Every outcome tab identical (LifeHistory, census, crime, ledgers, treasury, households, world events, media, map, seeds, Simulation_Ledger). Bench code restored to stage 141, data resynced (`output/research-build/2026-12-13-i22b-bench/`).
 
 **Bench (2026-12-13 04:49 – ~05:15, research-build, infrastructure.22 sweep candidate — done, SANDBOX 1004 FREE):** a = PROD stage 140, b = + 22 files at `e3c698c84`; one C120 fire each, both PASS, 0 new Engine_Errors. Simulation_Ledger differs only in LastUpdated (1,077 cells; b: 1,078 in-world, 0 blank; no deceased row re-stamped); every other outcome tab identical. **Not yet on PROD.** Bench code restored to stage 140, data resynced (`output/research-build/2026-12-13-i22-bench/`).

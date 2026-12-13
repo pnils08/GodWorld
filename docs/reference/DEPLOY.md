@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-13 09:26, research-build):** infrastructure.22 swallowed-error candidate — a = PROD stage 141 (@276), b = + 12 files at `92c206134` (engine failures logged to Engine_Errors; named throws on present tabs; a corrupt children / members list kept); one C120 fire each from a fresh live sync, then back to stage 141, resynced, cleared (`output/research-build/2026-12-13-i22b-bench/run.sh`).
+
 **Bench (2026-12-13 04:49 – ~05:15, research-build, infrastructure.22 sweep candidate — done, SANDBOX 1004 FREE):** a = PROD stage 140, b = + 22 files at `e3c698c84`; one C120 fire each, both PASS, 0 new Engine_Errors. Simulation_Ledger differs only in LastUpdated (1,077 cells; b: 1,078 in-world, 0 blank; no deceased row re-stamped); every other outcome tab identical. **Not yet on PROD.** Bench code restored to stage 140, data resynced (`output/research-build/2026-12-13-i22-bench/`).
 
 **Current (2026-12-13 06:23, research-build):** PROD = **stage 141 @276** (stage 140 + infrastructure.22, 22 files at `e3c698c84` — Simulation_Ledger.LastUpdated stamped in-world by every engine writer; 14 functions refuse a missing column by name instead of losing the write; the intake's LastUpdated lookup fixed; the weekly updater skips 'deceased' in any case; manifest `output/research-build/2026-12-13-i22-bench/stage141.sha256` = the bench's arm b tree, pull-back byte-identical; landed on main by fast-forward; DEPLOY_HISTORY §PROD stage 141). **A push based on stage 140 is stale: rebase on stage 141.**

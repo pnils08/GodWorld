@@ -85,8 +85,9 @@ var CONDUCT_CHARGE_GRAVITY_ = { 'Transgression-Petty': 'minor', 'Transgression-S
  * the one writer) and may be cleared — one draw at the hood's clearance rate on its own seeded stream
  * (salt conduct-clearance:C<cycle>:<popId>; the shared ctx.rng takes no extra draw). Cleared → an arrest
  * receipt through admitJudicialReceipt_ and Status detained, as the patrol car does. No draw — the
- * incident still counts — for a citizen already in custody or a health state, arrested this Cycle, or
- * with an open case (an investigation leaves Status Active).
+ * incident still counts — for a citizen the patrol car would not take (deceased / inactive / traded /
+ * pending / detained), in a health state, arrested this Cycle, or with an open case (an investigation
+ * leaves Status Active).
  * @return {Object|null} { kind, cleared } or null when the line is not a crime / nothing was counted
  */
 function conductCountCrime_(ctx, row, cols, eventTag, pick, neighborhood, cycle, courtRead) {
@@ -113,8 +114,10 @@ function conductCountCrime_(ctx, row, cols, eventTag, pick, neighborhood, cycle,
   for (var e = 0; e < events.length; e++) {
     if (events[e] && events[e].kind === 'intake' && String(events[e].popId) === popId) { arrestedNow = true; break; }
   }
-  var canCharge = statusLc !== 'detained' && !judicialHealthStatus_(statusLc) && !arrestedNow &&
-    !openCases.hasOwnProperty(popId);
+  // the patrol car's own exclusions (chaosCarsEngine.js: deceased / inactive / traded / pending / detained), a health state,
+  // an arrest already this Cycle, an open case (agy diff F1)
+  var canCharge = ['detained', 'deceased', 'inactive', 'traded', 'pending'].indexOf(statusLc) < 0 && !judicialHealthStatus_(statusLc) &&
+    !arrestedNow && !openCases.hasOwnProperty(popId);
   var cleared = false;
   if (canCharge) {
     var rate = Number(hoodMetrics.clearanceRate);

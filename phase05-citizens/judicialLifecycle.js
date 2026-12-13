@@ -515,10 +515,20 @@ function judicialSettleFine_(ctx, row, c, cycle, cols, cfg, statusBefore) {
 var COURT_KIND_FINE_LEVEL_ = { disorder: 'minor', property: 'serious', violent: 'grave' };
 var COURT_KINDS_ = ['property', 'violent', 'disorder'];
 
+function courtKindSharesOk_(shares) {
+  var sum = 0;
+  for (var i = 0; i < COURT_KINDS_.length; i++) {
+    var v = shares[COURT_KINDS_[i]];
+    if (typeof v !== 'number' || !isFinite(v) || v < 0) return false;
+    sum += v;
+  }
+  return Math.abs(sum - 1) < 1e-6;
+}
+
 function cityCourtRevenue_(ctx, cfg, trackedIntakesByHood) {
   var S = ctx.summary || {};
   var demand = S.careJusticeDemand, hoodState = S.neighborhoodState || {};
-  var out = { amount: 0, cases: 0, unavailable: '', skipped: [], byKind: { property: 0, violent: 0, disorder: 0 }, kinded: 0 };
+  var out = { amount: 0, cases: 0, unavailable: '', skipped: [], badShares: [], byKind: { property: 0, violent: 0, disorder: 0 }, kinded: 0 };
   // No hood table this fire is not the same as no charges: say so, post nothing.
   if (!demand || !demand.hoods) { out.unavailable = 'S.careJusticeDemand missing'; return out; }
   var cyc = Number(S.absoluteCycle || S.cycleId);
@@ -534,6 +544,8 @@ function cityCourtRevenue_(ctx, cfg, trackedIntakesByHood) {
     var median = hoodState[h] ? Number(hoodState[h].medianIncome) || 0 : 0;
     if (!(median > 0)) { out.skipped.push(h); continue; }
     var shares = demand.hoods[h].kindShares;
+    // shares that are not three finite numbers summing to 1 are named and priced as no shares (minor), never at $0 (agy diff F4)
+    if (shares && !courtKindSharesOk_(shares)) { out.badShares.push(h); shares = null; }
     if (shares) {
       for (var k = 0; k < COURT_KINDS_.length; k++) {
         var kind = COURT_KINDS_[k], share = Number(shares[kind]) || 0;
@@ -557,6 +569,7 @@ function cityCourtRevenue_(ctx, cfg, trackedIntakesByHood) {
 function cityCourtNote_(court) {
   var note = court.cases + ' cleared charges, fined at the hood rate';
   if (court.skipped.length) note += '; no fine taken in ' + court.skipped.join(', ') + ' (no median income on the map)';
+  if (court.badShares && court.badShares.length) note += '; priced at the minor fine for want of kind shares: ' + court.badShares.join(', ');
   return note;
 }
 

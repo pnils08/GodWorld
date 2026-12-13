@@ -253,13 +253,15 @@ function getCrimeMetrics_(ss) {
 function crimeMetricsRowData_(neighborhood, m, cycle) {
   var lv = function(v) { return (v === null || v === undefined || !isFinite(Number(v))) ? '' : Math.round(Number(v) * 100) / 100; };
   var kc = function(o, k) { return (o && isFinite(Number(o[k]))) ? Number(o[k]) : ''; };
+  // a reading is a number, or a numeric string that is not blank — '' / '   ' / null are a missing reading (agy diff F5)
+  var reading = function(v) { return (typeof v === 'number' && isFinite(v)) ? v : ((typeof v === 'string' && v.trim() !== '' && isFinite(Number(v))) ? Number(v) : ''); };
   return [
     neighborhood,
     m.propertyCrimeIndex || 0,
     m.violentCrimeIndex || 0,
     // engine.400: a missing reading is written blank, never an invented 8 minutes / 35%
-    (m.responseTimeAvg === null || m.responseTimeAvg === undefined || !isFinite(Number(m.responseTimeAvg))) ? '' : m.responseTimeAvg,
-    (m.clearanceRate === null || m.clearanceRate === undefined || !isFinite(Number(m.clearanceRate))) ? '' : m.clearanceRate,
+    reading(m.responseTimeAvg),
+    reading(m.clearanceRate),
     m.incidentCount || 0,
     cycle,
     lv(m.propertyLevel),

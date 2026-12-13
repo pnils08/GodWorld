@@ -534,9 +534,13 @@ function crimeKindSplit_(count, shares, carryCell, caps) {
     if (best < 0) throw new Error('crimeKindSplit_: ' + n + ' incidents do not fit the caps ' + cap.join(','));
     given[best] += 1;
   }
-  var kinds = {}, out = [];
-  for (var j = 0; j < 3; j++) { kinds[CRIME_KINDS[j]] = given[j]; out.push(Math.round((target[j] - given[j]) * 1000) / 1000); }
-  return { kinds: kinds, carry: out.join(',') };
+  var kinds = {};
+  for (var j = 0; j < 3; j++) kinds[CRIME_KINDS[j]] = given[j];
+  // the carries are written to 3 decimals; the third is minus the other two, so the written three sum to 0
+  // exactly and rounding does not walk the sum away from 0 over the years (agy diff F2)
+  var r3 = function(x) { var v = Math.round(x * 1000) / 1000; return v === 0 ? 0 : v; };
+  var c0 = r3(target[0] - given[0]), c1 = r3(target[1] - given[1]), c2 = r3(-(c0 + c1));
+  return { kinds: kinds, carry: [c0, c1, c2].join(',') };
 }
 
 /**
@@ -611,7 +615,7 @@ function crimeAddCitizenIncident_(ctx, hood, kind, cleared) {
   // Phase 4's demand
   dh.charges = Number(dh.charges || 0) + 1;
   demand.city.charges = Number(demand.city.charges || 0) + 1;
-  if (dh.reportedIncidents !== null && dh.reportedIncidents !== undefined) dh.reportedIncidents = reportedNow;
+  dh.reportedIncidents = reportedNow;
   demand.city.reportedIncidents = Number(demand.city.reportedIncidents || 0) + added;
   if (cleared) {
     dh.judicialIntakes = Number(dh.judicialIntakes || 0) + 1;

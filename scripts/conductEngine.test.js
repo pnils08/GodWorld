@@ -476,7 +476,7 @@ console.log('═══ engine.400 — a citizen\'s own crime is in the hood\'s w
   assert('400.15 a line marked not a crime lands on the record and moves nothing: no incident, no case',
     f && /\[Transgression-Petty\]/.test(f.row[H4.indexOf('LifeHistory')]) && s.inc === 6 && s.cellInc === 6 && s.hCharges === 6 && s.events.length === 0 && f.row[H4.indexOf('Status')] === 'Active', f && j(s));
   // who cannot be charged: counted, no draw
-  for (const st of ['detained', 'hospitalized', 'recovering']) {
+  for (const st of ['detained', 'hospitalized', 'recovering', 'Inactive', 'Traded', 'pending']) {
     f = find(ev => ev.crimeKind !== '', { rate: 1, status: st }); s = f && snap(f.ctx);
     assert('400.16 a citizen whose Status is ' + st + ': counted, no charge, Status left as it was',
       f && !f.ev.cleared && s.inc === 7 && s.hJud === 1 && s.events.length === 0 && f.row[H4.indexOf('Status')] === st, f ? j(s) : 'no draw found');

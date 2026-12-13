@@ -51,6 +51,11 @@ console.log('2. a small hood over 40 Cycles (agy 3b: 1 or 2 a week never rounds 
   }
   check('2a every Cycle sums to its count', exact);
   check('2b the carries sum to 0 every Cycle', carries);
+  {
+    let c = '', w = 0, ok = true; const s2 = sb.crimeKindShares_(47.49, 25.05, 47.82);
+    for (let i = 0; i < 20000; i++) { const r = sb.crimeKindSplit_(i % 15, s2, c, null); c = r.carry; const p = c.split(',').map(Number); w = Math.max(w, Math.abs(p[0] + p[1] + p[2])); if (Math.abs(p[0]) > 2) ok = false; }
+    check('2b2 20,000 Cycles: the written carries sum to 0 to the thousandth every Cycle, none runs away (agy diff F2)', w < 1e-9 && ok, w);
+  }
   check('2c violent gets its share over the run (60 incidents × 0.208 ≈ 12)', Math.abs(tot.violent - n * sh.violent) <= 1, tot);
   check('2d property and disorder too', Math.abs(tot.property - n * sh.property) <= 1 && Math.abs(tot.disorder - n * sh.disorder) <= 1, tot);
 }
@@ -83,6 +88,7 @@ console.log('4. the row');
   const bare = sb.crimeMetricsRowData_('X', { propertyCrimeIndex: 40 }, 120);
   check('4d a caller with no kinds writes blanks', bare.slice(16).every(v => v === ''));
   check('4e a missing response time / clearance is blank, never 8 / 0.35', bare[H.indexOf('ResponseTimeAvg')] === '' && bare[H.indexOf('ClearanceRate')] === '');
+  check('4e2 a whitespace reading is blank too (agy diff F5)', sb.crimeMetricsRowData_('X', { responseTimeAvg: '   ', clearanceRate: '  ' }, 120).slice(3, 5).join('|') === '|');
   check('4f a real reading is kept', sb.crimeMetricsRowData_('X', { responseTimeAvg: 9.7, clearanceRate: 0.19 }, 120).slice(3, 5).join() === '9.7,0.19');
   check('4g the engine column list drops the full-count kinds and both carries, keeps the reported kinds for readers',
     ['PropertyIncidents', 'ViolentIncidents', 'DisorderIncidents', 'KindCarry', 'ReportedKindCarry'].every(c => sb.CRIME_ENGINE_COLS.includes(c)) &&
@@ -110,6 +116,8 @@ console.log('5. the court: fines by kind');
   const note = sb.cityCourtNote_(c);
   check('5f the note keeps "<N> cleared" at its first character and names the hood', /^2 cleared charges, fined at the hood rate; no fine taken in B /.test(note), note);
   check('5g a week with nothing skipped reads as it always has', sb.cityCourtNote_({ cases: 30, skipped: [], kinded: 30, byKind: {} }) === '30 cleared charges, fined at the hood rate');
+  c = sb.cityCourtRevenue_(mk({ A: { judicialIntakes: 4, kindShares: {} }, B: { judicialIntakes: 4, kindShares: { property: 'bad', violent: 0.5, disorder: 0.5 } } }, { A: { medianIncome: 80000 }, B: { medianIncome: 80000 } }), cfg, {});
+  check('5g2 shares that are not three numbers summing to 1: priced at the minor fine and named, never $0 (agy diff F4)', c.amount === 32000 && c.badShares.join() === 'A,B' && /minor fine for want of kind shares: A, B$/.test(sb.cityCourtNote_(c)), c);
   check('5h no demand is still unavailable', sb.cityCourtRevenue_({ summary: {} }, cfg, {}).unavailable !== '');
 }
 

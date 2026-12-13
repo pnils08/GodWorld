@@ -1184,13 +1184,13 @@ const data = {
   map: cityMap
 };
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
-// The slip on the wall (2026-12-13; SLIPS=1, off by default — absent without it, the page byte for byte the page before).
+// The slip on the wall (2026-12-13; on by default since the yes of 12-13, SLIPS=0 leaves it out).
 // Someone a line of the week puts inside a bar (the room room-kind.js gives a business on a street: BAR, not a club's
 // room) who holds a slip still open on Casino_Ledger (Status open, whatever week it was placed): their open slips, each
 // line as their own page words it (betsOf). Which of them are in the room in the part shown is the page's (insideWho).
 // No game-night gate: no row puts anyone in a bar during a game (the feed carries no day or part; every open slip
 // rides on a game still to come — EventId next-<club> / c<next>:…).
-const SLIPS = process.env.SLIPS === '1';
+const SLIPS = process.env.SLIPS !== '0'; // on by default (yes 2026-12-13, from its still); SLIPS=0 builds the page without it
 if (SLIPS) {
   const sl = {};
   hoods.forEach(h => h.biz.forEach(b => { if (club[b.id] || !b.inn || !ROOM_KIND(b.n, b.s, ROOMS, ROOM_TRADES).BAR) return; b.inn.forEach(m => { if (openSlipsOf.has(m.id)) sl[m.id] = openSlipsOf.get(m.id); }); }));

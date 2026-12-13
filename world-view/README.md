@@ -119,7 +119,7 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 | Follow the money down the street | `MONEY=0` turns it off | **ON by default (yes 12-13, from its still)** | §Follow the money down the street |
 | A seat's week on the holder's own page | `SEATWEEK=0` turns it off | **ON by default (yes 12-13, from its still)** | §A seat's week |
 | Two people, one moment | `PAIR=1` | built: the played-catch pairs (C119 14, bench C120 21), evening; which shared moments are on the pavement is a tag rule that waits on a ruling | §Two people, one moment |
-| The slip on the wall | `SLIPS=1` | built | §The slip on the wall |
+| The slip on the wall | `SLIPS=0` turns it off | **ON by default (yes 12-13, from its still)** | §The slip on the wall |
 | This week against last | `CHANGED=1` | built: home street, rented / owned, a tie's status | §This week against last |
 | Hood variety | per street (`yes` on its hoods.js TECH entry) | **West Oakland, Baylight District and Brooklyn ON by default (each a yes 12-13, from its still).** `TECH=1` is the look-test for a street added later without a yes; `TECH=0` builds none; a proposal table for eight more | §Hood variety |
 
@@ -139,7 +139,9 @@ Found by building the page on a bench C120 week before the live fire (kit: `outp
 - **Review (agy 12-13, `output/antigravity/2026-12-13-review-wv-gone-diff.md`, HOLD; each finding read against the code):** folded — build and check now test an archive row with one rule, stated in both (`isGoneRow`: a whole cycle number, a whole citizen id; "120.0" or a blank is not read by either); someone gone whose lines name no street, or who is past a street's cap, is listed as recorded but not shown by their archive row (before: dropped by the build, failed by the check); two rows with one id leaving in one cycle fail `source`; a chaos car's citizen, a "Last night" line with no name on the row and a ticketed citizen in "City money" take the name on record (before: the raw id, or blank); the figure in a room is the figure on the street; a household whose `Members` still lists someone gone (the fire does not take them out — bench C120: all eight traded players' households still active with them as the only member and head) no longer fails the one still living there, who is not said to live with them. Tests added for each. Left as they are: the "With <name>" of a companion who is gone stays off (build and check agree; the line itself shows); the UNDOCKED pilot's role is blank if the pilot is gone (the show's own name for them is used); a bet that names a gone pilot reads the engine's own fallback words; the archive snapshot's stamp is held as hard as the ledger snapshot's.
 - **Seen and left:** a traded player's only C120 lines are the engine's media-usage note ("Intake at Tier 4. Media usage C119 (mentioned): …"), shown as written.
 
-## The slip on the wall (2026-12-13; `SLIPS=1`, off by default)
+## The slip on the wall (2026-12-13; on by default since the yes of 12-13, `SLIPS=0` builds without it)
+
+**12-13: approved from its still — on by default.** Proof at the change: `SLIPS=0` byte-identical to the default page before, on C119 and C120; default page check PASS. Below, "`SLIPS=1`" / "the switch" is as written before this.
 
 From the Ideas list ("Go inside a bar on game night and the open slips of the people in the room are on a board"). Built behind its switch; not on until the owner's yes.
 

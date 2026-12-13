@@ -109,6 +109,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 |---|---|---|---|
 | grok crime-system review | grok | [[../research/2026-12-09-grok-crime-system]] | read-only; finding 3 is this row |
 | agy plan review | agy | `output/antigravity/2026-12-12-review-e399-plan.md` | HOLD — F1–F6 checked at the line, all held, folded |
+| agy diff review | agy | `output/antigravity/2026-12-12-review-e399-diff.md` | SHIP-WITH-FIXES — F1–F4 held, folded `021f84483`; test gaps G1 (chief / DA packs) and G2 (record_read) closed by new tests; G3 (flight fixture) and G4 (executor run) left to the A/B and the bench |
 
 ### Agreed
 
@@ -149,3 +150,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — Advisor fold: checkpoint saves only after every producer (godWorldEngine2.js checkpointGate_ after Phase10-CommitLedger), so the Phase 4 fill rides the queued array into any resume; readers reworked to switch on the column and land with the engine (`fc63e8441`); voice workspaces' crime input has no writer (left); engine-sheet noted on the flight.
 - 2026-12-12 (research-build) — Q5 ruled "Your words approved" (milder storm seed, on e399). Builder OK'd the one-hour spend unlock for the guarded offline A/B (no model call).
 - 2026-12-12 (research-build) — Task 4 done under the builder's unlock (no model call): guarded A/B and suites green; two reader bugs caught and fixed. agy diff review next; bench after C120.
+- 2026-12-12 (research-build) — agy diff review SHIP-WITH-FIXES folded (`021f84483`): export blank, failed-write blanks never 0, blank clauses dropped, comment trued; chief / DA and record_read tests added. Next: Task 5 bench after C120, slot agreed with engine-sheet.

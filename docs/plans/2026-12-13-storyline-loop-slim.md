@@ -49,11 +49,11 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | ~~Stop writing the signal file~~ | rb | dropped — it is the week's audit record (G6) |
-| 2 | Save then remove the 97 legacy rows (G7): export every live Storyline_Ledger row to `output/research-build/2026-12-13-storyline-slim/ledger-before.json` (committed), write the tab back with the 32 engine-id rows in their order, read back byte for byte. Dry run first. Proof the registry cannot change: buildStorylineRegistry reads ledger rows only by an engine id — the stage regex `^([A-Z]+-\d+):(.+)$` (:975) and `ledgerById.get(e.id)` for registry ids (:1001) — which no `hood-citizen-kind` slug matches; then the first Sunday chain after the cut ships the same registry ids, status and coverage as the week before would predict. Not during the Sunday chain or Sat 16:00. **Many-row sheet write: waits on Mike's go.** | rb | not started |
-| 3 | Remove the lib/mags.js activeStorylines block (G8). lib/ is not pushed to Apps Script (.claspignore `lib/**`): Node proof — loadCitizenKnowledge output identical before/after on today's files; suites pass; the Mags bot picks it up on its next pm2 restart. | rb | not started |
-| 4 | Remove the dead storyline-* type entries and byline branches (G9). Engine substrate: rides the next research-build engine candidate's bench (outcome tabs identical, 0 new Engine_Errors), after the media-seen PROD push; never its own PROD. | rb | not started |
+| 2 | Save then remove the 97 legacy rows (G7): export every live Storyline_Ledger row to `output/research-build/2026-12-13-storyline-slim/ledger-before.json` (committed), write the 32 engine-id rows back at rows 2–33 in their order and **clear A34:L to the old last row** (`updateRange` does not clear trailing cells, lib/sheets.js:262-272 — agy F3), read back byte for byte, then confirm the next append would land at row 34. Dry run first. Proof the registry cannot change: buildStorylineRegistry reads ledger rows only by an engine id — the stage regex `^([A-Z]+-\d+):(.+)$` (:975) and `ledgerById.get(e.id)` for registry ids (:1001) — which no `hood-citizen-kind` slug matches; then the first Sunday chain after the cut ships the same registry ids, status and coverage as the week before would predict. Not during the Sunday chain or Sat 16:00. **Many-row sheet write: waits on Mike's go.** | rb | not started |
+| 3 | ~~Remove the lib/mags.js activeStorylines block~~ | rb | dropped — `loadCitizenKnowledge` has no caller anywhere (only exported, lib/mags.js:901; repo grep 2026-12-13), so the block never runs; the uncalled function is outside this row |
+| 4 | Remove the dead storyline-* type entries and byline branches (G9), and `setupStorylineValidation_` (mediaRoomIntake.js:648, 0 callers); the bylineEngine self-tests that pin the storyline formats (utilities/bylineEngine.js:552-557, agy F1) go with them, citing this plan. Engine substrate: rides the next research-build engine candidate's bench (outcome tabs identical, 0 new Engine_Errors), after the media-seen PROD push; never its own PROD. | rb | not started |
 | 5 | Note to engine-sheet: engine.270's uncovered line and its coverage read are kept; the tab loses only legacy rows. | rb | not started |
-| 6 | Dashboard panel asks for `open` (G11): dashboard/src/App.jsx:174 `status=active` → `status=open`; proof: /api/storylines?status=open returns the open engine-id rows after Task 2. Code-only, one word. | rb | not started |
+| 6 | Dashboard storylines panel (G11) | rb | held — dead three ways (agy F2): the served bundle `dashboard/dist/assets/index-CQS8UYeJ.js` bakes `status=active`; IntelTab.jsx:63 shows the first 15 rows in tab order (today: 15 legacy slugs); StorylineCard (IntelTab.jsx:130-150) reads priority / type / cycleAdded, which server.js:2319-2333 never sends. Repair (fields + rebuild, after Task 2) or retire: Mike's call |
 
 Kept as is: G2–G6, G12 (the live part and its weekly record), the dashboard and queryLedger readers, the desk SKILL.md files, G10.
 
@@ -61,15 +61,31 @@ Kept as is: G2–G6, G12 (the live part and its weekly record), the dashboard an
 
 1. Task 2: the tab holds the 32 engine-id rows, `ledger-before.json` holds all 129; the next Sunday chain's registry carries every open stage, ENDED entry and coverage the 32 rows imply (read from the shipped desk signal).
 2. The next Saturday run after Task 2: Storyline_Ledger upserted, no error in `logs/saturday-run.log`.
-3. Mags's knowledge block unchanged (Task 3 before/after).
-4. Task 4: bench outcome tabs identical.
+3. Task 4: bench outcome tabs identical; `node utilities/bylineEngine.js` self-tests pass without the storyline cases.
 
 ## Reviews reconciled
 
 | Review | Lane | File | Result |
 |---|---|---|---|
+| Plan review | agy | `output/antigravity/2026-12-13-review-p134-plan.md` | SHIP-WITH-FIXES; F1–F3 confirmed at the line and folded; clean checks confirmed |
+
+### Agreed
+
+- F1 — bylineEngine self-tests pin storyline formats (bylineEngine.js:552-557): Task 4 removes them with the code.
+- F2 — the dashboard panel is dead three ways (dist bundle, row order, card fields): Task 6 held for Mike.
+- F3 — `updateRange` leaves trailing rows (lib/sheets.js:262-272): Task 2 clears A34:L.
+- Clean: the ledger is load-bearing (buildWorldSummary.js:885-1007); removing legacy rows changes no registry or Saturday output; the signal file has no code reader; `loadCitizenKnowledge` has no caller; `setupStorylineValidation_` has no caller (→ Task 4).
+
+### Needs proof
+
+- Live row counts (agy was read-only): Task 2's dry run re-reads the tab.
+
+### New concepts
+
+- held — buildDeskFolders.js:402, buildArchiveContext.js:171 read `activeStorylines` from summaries; legacy manual scripts the desk SKILL.md files still name; not touched (other pipelines' files).
 
 ## Changelog
 
 - 2026-12-13 (research-build) — Plan written from a map of the loop and the C110–C119 shipped registries; the ledger is load-bearing for the ENDED entries and the uncovered line, so it stays, slimmed. Sent to agy.
 - 2026-12-13 (research-build) — Wiring card on the tab: no engine phase touches it; readers buildWorldSummary, dashboard, post-cycle-review, queryLedger. Signal file kept (the week's audit record); dashboard panel's `active` filter matches no row (Task 6).
+- 2026-12-13 (research-build) — agy SHIP-WITH-FIXES; F1–F3 and the clean checks verified at the line. Task 2 clears the tail; Task 3 dropped (function uncalled); Task 4 takes the self-tests and setupStorylineValidation_; Task 6 held for Mike.

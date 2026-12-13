@@ -303,12 +303,16 @@ function tieWords(t) {
 // where each household lives: DATA.hoods[].homes (a parcel of the street, or a unit of one, chosen by the page's layout)
 var HOMES = {}; DATA.hoods.forEach(function (H, hi) { var bl = {}; ((H.block || {}).parcels || []).forEach(function (q) { bl[q.id] = 1; }); (H.homes || []).forEach(function (hm, k) { HOMES[hm.hh] = { h: hi, k: k, blk: !!bl[hm.lot] }; }); });
 var DAY_WORD = ['Morning', 'Afternoon', 'Evening']; // the engine's three parts of the day (a line's when: tag)
-// the engine's bond:called mark on a line: the tie between the two called for this moment (work list N4)
+/*N3{// The night as a fourth part of the day (NIGHTPART=1, build.js): index 3, never a renumbering of the three. Its lines
+// are about the evening before (source:prevEvening: "last night" in the engine's own words), so it opens the pass:
+// last night, then the week's morning, afternoon and evening.
+DAY_WORD[3] = 'Last night'; var DAY_KEYS = [3, 0, 1, 2];
+}N3*/// the engine's bond:called mark on a line: the tie between the two called for this moment (work list N4)
 function calledNote(m) { return m && m.bc ? (m.wk ? m.wk + ' · ' : '') + 'the bond called for it' : ''; }
 function tieName(id) { return BYID[id] ? BYID[id].d.n : (DATA.offStreet || {})[id] || id; }
 // what a card says while two people who know each other are stopped together, or passing each other on bad terms
 function withLine(p) {
-  var m = p.meet; if (!m) return !p.at ? '' : p.at.kind === 'moment' ? DAY_WORD[p.at.w] + ' this week: ' + p.at.x + (p.at.bc ? ' (' + calledNote(p.at) + ')' : '') : p.at.kind === 'with' ? 'With ' + p.at.who + '.' : p.at.kind === 'home' ? 'At their own door.' : 'Outside ' + p.at.n + ', where they work.';
+  var m = p.meet; if (!m) return !p.at ? '' : p.at.kind === 'moment' ? /*N3{p.at.w === 3 ? 'Last night: ' + p.at.x : }N3*/DAY_WORD[p.at.w] + ' this week: ' + p.at.x + (p.at.bc ? ' (' + calledNote(p.at) + ')' : '') : p.at.kind === 'with' ? 'With ' + p.at.who + '.' : p.at.kind === 'home' ? 'At their own door.' : 'Outside ' + p.at.n + ', where they work.';
   return (m.bad ? 'Passing ' : 'With ') + m.q.d.n + ', ' + tieWords(m.t) + '.' + (!m.bad && m.t.talk ? ' They talked in week ' + m.t.talk.c + '.' : '');
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
@@ -696,8 +700,28 @@ var skyMat = new THREE.ShaderMaterial({
 // undersides, loose strokes), wrapped on the dome with the glow down the street. A real painting can replace
 // the canvas later: same dome, same mapping (the far end of the street is at 3/4 across, the horizon halfway down).
 var SKIES = {};
-function paintSky(warm, cool, wx, part) {
-  if (part === 0 || part === 1) return paintDaySky(warm, cool, wx, part);
+/*N3{// the night's sky (part 3): dark overhead, no sundown glow, the street's own warm colour faint along the horizon (the
+// city's light under the haze), a few dark cloud banks; drawn on a stream of its own
+var NIGHT_SKIES = {};
+function paintNightSky(warm, cool, wx) {
+  var key = warm + '|' + cool + '|' + wx; if (NIGHT_SKIES[key]) return NIGHT_SKIES[key];
+  var W = 1024, H = 512, r = rng(hash('night-sky' + key)), dull = wx === 'clear' ? 1 : 0.4, hz = H * 0.5, coolH = cool * 360;
+  function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + a + ')'; }
+  var tex = canvasTex(W, H, function (g) {
+    var gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, hsl(coolH, 0.5 * dull, 0.025, 1)); gr.addColorStop(0.32, hsl(coolH, 0.45 * dull, 0.05, 1));
+    gr.addColorStop(0.46, hsl(coolH, 0.3 * dull, 0.08, 1)); gr.addColorStop(0.5, hsl(warm, 0.35 * dull, 0.12, 1));
+    gr.addColorStop(0.56, hsl(warm, 0.25 * dull, 0.06, 1)); gr.addColorStop(1, hsl(warm, 0.2 * dull, 0.03, 1));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    function mark(x, y, rx, ry, fill) { [0, -W, W].forEach(function (dx) { if (x + dx + rx < 0 || x + dx - rx > W) return; g.beginPath(); g.ellipse(x + dx, y, rx, ry, 0, 0, 6.2832); g.fillStyle = fill; g.fill(); }); }
+    var cover = wx === 'clear' ? 60 : wx === 'fog' ? 90 : 300;
+    for (var i = 0; i < cover; i++) mark(r() * W, hz - 8 - Math.pow(r(), wx === 'clear' ? 1.8 : 0.8) * H * 0.3, 40 + r() * 160, 3 + r() * 14, hsl(coolH + (r() - 0.5) * 30, 0.3 * dull, 0.02 + r() * 0.03, 0.2 + r() * 0.3));
+  });
+  NIGHT_SKIES[key] = tex; return tex;
+}
+}N3*/function paintSky(warm, cool, wx, part) {
+  if (part === 0 || part === 1) return paintDaySky(warm, cool, wx, part);/*N3{
+  if (part === 3) return paintNightSky(warm, cool, wx);}N3*/
   var key = warm + '|' + cool + '|' + wx; if (SKIES[key]) return SKIES[key];
   var W = 1024, H = 512, r = rng(hash('sky' + key)), dull = wx === 'clear' ? 1 : 0.4, sunX = 0.75 * W, hz = H * 0.5;
   function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + a + ')'; }
@@ -830,7 +854,16 @@ var LIGHT_ON = !!(DATA.light || (DBG && DBG.light)), bloomPass = composer ? comp
 var LT = { warm: 22, cool: 0.65, fog: 0.0115, part: 2, cur: null, from: null, to: null, k: 1, mats: [], seen: 0 };
 function lightFor(part) {
   var warm = LT.warm, cool = LT.cool, clear = WX === 'clear', dull = clear ? 1 : 0.35, C = function (h, s, l) { return new THREE.Color().setHSL(((h % 1) + 1) % 1, s, l); };
-  var dens = LT.fog * 0.8 * (WX === 'fog' ? 2.4 : WX === 'rain' ? 1.5 : WX === 'overcast' ? 1.2 : 1);
+  var dens = LT.fog * 0.8 * (WX === 'fog' ? 2.4 : WX === 'rain' ? 1.5 : WX === 'overcast' ? 1.2 : 1);/*N3{
+  // the night (part 3): the dusk's own street hue gone dark, the moon's cold light low and weak, stars out, lamps
+  // and neon brighter than at dusk, the general lit windows dimmer than at dusk (late), so a household's window
+  // lit for the night it stayed in shows
+  if (part === 3 && LIGHT_ON) return { part: 3,
+    top: C(cool, 0.5 * dull, 0.035), low: C(cool, 0.35 * dull, 0.07), glw: C(warm / 360, 0.5 * dull, clear ? 0.12 : 0.07),
+    fog: C(cool, 0.25 * dull, WX === 'fog' ? 0.1 : 0.06), dens: dens,
+    hemi: C(cool, 0.35, 0.5), ground: new THREE.Color(0x2b2722), hemiI: clear ? 0.7 : 0.6, sun: C(0.6, 0.25, 0.78), sunI: clear ? 0.3 : 0.1,
+    dir: new THREE.Vector3(0.3, 0.7, -0.6).normalize(), bloom: clear ? 0.75 : 0.9, win: 0.55, glow: 1.15, stars: 1, day: 0, wlow: C(cool, 0.3 * dull, 0.06), wdeep: C(0.6, 0.4, 0.03) };
+  }N3*/
   if (part === 2 || !LIGHT_ON) return { part: 2,
     top: C(cool, 0.55 * dull, clear ? 0.09 : 0.11), low: C(warm / 360, 0.5 * dull, 0.2), glw: C(warm / 360, (warm > 180 ? 0.6 : 0.95) * dull, (warm > 180 ? 0.42 : 0.56) * (clear ? 1 : 0.5)),
     fog: C(warm / 360, 0.38 * dull, WX === 'fog' ? 0.22 : 0.17), dens: dens,
@@ -896,7 +929,8 @@ var dayPart = 0;
 function streetPart() { return world && world.setPart ? Math.max(0, world.part) : dayPart; }
 var ROOM_SKY = [['#6fa3dc', '#bcd6ee', '#f3dcc0', '#ffd7a6'], ['#3f84d6', '#86b6e8', '#c6def4', '#deedf8'], ['#27305c', '#8a5a7a', '#e79a62', '#e79a62']]; // a window's sky by part: top, middle, low, horizon
 var FIELD_SKY = [['#5f97d6', '#a9cdee', '#f3dcc0', '#ffd9a8'], ['#2f77cf', '#6fa8e4', '#bcd9f2', '#e3f0fa'], ['#1b2350', '#7a4f7c', '#e9945c', '#f2c27a']];
-function streetLight(warm, cool, fog) { LT.warm = warm; LT.cool = cool; LT.fog = fog || 0.0115; LT.fresh = true; LT.cur = null; setLight(2, true); }
+/*N3{ROOM_SKY[3] = ['#070b1c', '#121a36', '#2a2c48', '#3a3348']; FIELD_SKY[3] = ['#060a1a', '#101732', '#232846', '#36304a']; // (a room or field opened off a street at night)
+}N3*/function streetLight(warm, cool, fog) { LT.warm = warm; LT.cool = cool; LT.fog = fog || 0.0115; LT.fresh = true; LT.cur = null; setLight(2, true); }
 var rain = null;
 if (WX === 'rain') {
   var RN = 700, rp = new Float32Array(RN * 6), rr0 = rng(3);
@@ -930,7 +964,30 @@ function dispose(obj) {
 // Ambient life, one file each, inlined by build.js: LIFE.traffic, LIFE.nature, LIFE.water, LIFE.street; SOUND.
 var LIFE = {}, SOUND = null;
 /*__LIFE__*/
-function build(idx, onBlk) {
+/*N3{// Lit windows at night (build.js nt): the home of each person whose night line is a night in, when that home is
+// drawn on this scene (the main street, or the residential block). A house: two panes beside its door. A flat: its
+// own floor (the unit's number, no higher than the floors the building is drawn with) and its own bay (the unit's
+// letter, the width cut as build.js layout() cuts it). Shown in the night part only. Nothing random.
+function litWindows(H0, idx, H, LAY, yAt, root) {
+  var g = new THREE.Group(), lit = {}, n = 0;
+  (H0.people || []).forEach(function (d) { if (d.nt && d.nt.in != null && d.hh && HOMES[d.hh] && HOMES[d.hh].h === idx && !!HOMES[d.hh].blk === !!H.isBlock) lit[d.hh] = 1; });
+  var pane = new THREE.MeshBasicMaterial({ color: 0xffc274 }), halo = new THREE.MeshBasicMaterial({ map: TEX_GLOW, color: 0xff9f45, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+  function put(x, y, z, s, w, h) {
+    var a = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pane); a.position.set(x, y, z); a.rotation.y = -s * Math.PI / 2; g.add(a);
+    var b = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.6, h * 2.6), halo); b.position.set(x - s * 0.05, y, z); b.rotation.y = -s * Math.PI / 2; g.add(b); n++;
+  }
+  LAY.parcels.forEach(function (q) {
+    (q.hm || []).forEach(function (k) {
+      var hm = H0.homes[k]; if (!hm || !lit[hm.hh]) return; var y0 = yAt(q.z), s = q.s;
+      if (q.k === 'h') { var hw = q.w - 2.5, x = s * (WALK + 2.5 - 0.04), wy = y0 + Math.min(q.h * 0.42, 1.5); put(x, wy, q.z - hw * 0.05, s, 0.9, 0.8); put(x, wy, q.z - hw * 0.3, s, 0.9, 0.8); return; }
+      var F = q.F || Math.max(1, Math.round(q.h / 3.3)), fl = Math.min(F, Math.max(1, parseInt(hm.unit, 10) || 1)), per = Math.max(1, Math.round(q.w / 6.5));
+      var li = Math.min(per - 1, Math.max(0, (String(hm.unit || 'a').replace(/^[0-9]+/, '') || 'a').charCodeAt(0) - 97)), gh = q.h / F, bw = q.w / per;
+      put(s * (WALK - 0.04), y0 + (fl - 1) * gh + gh * 0.55, q.z - q.w / 2 + (li + 0.5) * bw, s, Math.min(1.8, bw * 0.45), gh * 0.42);
+    });
+  });
+  g.visible = !!H.isBlock && dayPart === 3; g.userData.n = n; root.add(g); return g;
+}
+}N3*/function build(idx, onBlk) {
   var H0 = DATA.hoods[idx], H = (onBlk && blockHood(H0)) || H0, next = DATA.hoods[(idx + 1) % DATA.hoods.length], LAY = H.lay;
   var ST = Object.assign({}, DEF, (DATA.style || {})[H.name] || {});
   // the block keeps the neighborhood's walls, sky and hill; it has none of the main street's scenery, water, neon or traffic
@@ -1415,7 +1472,7 @@ function build(idx, onBlk) {
   // working at, when it is. Someone tied to nobody here is put on the side their door (else their work) is on,
   // changing places with someone who has no such pull; whoever ends up across the road from a spot does not go to
   // it (nobody here crosses the road). life-people.js walks them there now and then.
-  var lotById = {}; LAY.parcels.forEach(function (q) { lotById[q.id] = q; });
+  var lotById = {}; LAY.parcels.forEach(function (q) { lotById[q.id] = q; });/*N3{ var nightAt = {};}N3*/
   people.forEach(function (o) {
     var d = o.d, sp = []; if (o.lead || o.post) return;
     if (d.hh && HOMES[d.hh] && DATA.hoods[HOMES[d.hh].h] === H0) { var hl = lotById[H.homes[HOMES[d.hh].k].lot]; if (hl) sp.push({ kind: 'home', s: hl.s, z: hl.z + (hl.k === 'h' ? (hl.w - 2.5) * 0.25 : 0), far: hl.res ? 1 : 0 }); }
@@ -1434,7 +1491,14 @@ function build(idx, onBlk) {
     // last night's place (build.js ln), when it is on this street: where they walk in the evening part of the day
     if (d.ln) { var nb = -1; H.biz.forEach(function (bz, bi) { if (bz.id === d.ln) nb = bi; }); var nl = nb >= 0 && LAY.parcels.filter(function (q) { return q.b === nb; })[0], nx = nb >= 0 && (H.biz[nb].night || []).filter(function (r) { return r.id === d.id; })[0];
       if (nl && !sp.some(function (q) { return q.kind === 'moment' && q.w === 2 && q.s === nl.s && q.z === nl.z + 1.6; })) sp.push({ kind: 'moment', s: nl.s, z: nl.z + 1.6, n: H.biz[nb].n, w: 2, x: nx ? nx.x : '', wi: '', ord: 99 }); }
-    if (sp.length) o.want = sp;
+    if (sp.length) o.want = sp;/*N3{
+    // the night (build.js nt): the place on this street their night line names, where they are in the night part
+    // (several at one place stand along its front, a long pace apart, either side of the first: nightAt counts them)
+    if (d.nt && d.nt.b != null) { var ntl = LAY.parcels.filter(function (q) { return q.b === d.nt.b; })[0], ntp = LAY.places.filter(function (q) { return q.b === d.nt.b && q.half > 0; })[0];
+      var ntk = nightAt[d.nt.b] = (nightAt[d.nt.b] || 0) + 1, ntoff = (ntk % 2 ? -1 : 1) * Math.floor(ntk / 2) * 1.7;
+      if (ntl) o.nightWant = { kind: 'moment', s: ntl.s, z: ntl.z + 1.6 + ntoff, n: H.biz[d.nt.b].n, w: 3, x: d.nt.l[d.nt.at], wi: '', ord: 99 };
+      else if (ntp && ntp.s) o.nightWant = { kind: 'moment', s: ntp.s, z: ntp.z + ntp.half - 3 + ntoff, n: H.biz[d.nt.b].n, w: 3, x: d.nt.l[d.nt.at], wi: '', ord: 99 }; }
+    }N3*/
   });
   singles.forEach(function (o) {
     var w0 = o.want && o.want.filter(function (sp) { return !sp.meet; })[0]; if (!w0 || w0.s === o.s) return;
@@ -1447,7 +1511,10 @@ function build(idx, onBlk) {
     o.spots = ok;
     // their day, in order: the places of it on their side of the road, morning first (life-people.js walks these one after the other)
     var rt = ok.filter(function (sp) { return sp.kind === 'moment'; }); if (rt.length) o.route = rt;
-  });
+  });/*N3{
+  people.forEach(function (o) { var nw = o.nightWant; if (nw && (nw.s === o.s || (crossings.length > 0 && !o.lead))) o.nightSpot = nw; }); // (a night place across the road is reached over a crossing)
+  var nightWin = litWindows(H0, idx, H, LAY, yAt, root);
+  }N3*/
   kit.ties = tiesHere;
   kit.people = people; // (the traffic file finds a citizen here when a chaos car has come for them)
   // a chaos car's own citizen is on the pavement whatever the part of the day (the car comes for them)
@@ -1469,7 +1536,7 @@ function build(idx, onBlk) {
 
   scene.add(root);
   var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
-  return { lake: kit._water, setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { /*N3{nightWin: nightWin, }N3*/lake: kit._water, setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1721,9 +1788,16 @@ function go(idx, startAt, who, toBlk) {
 // Who is out in a part, and where they walk, is life-people.js (k.setPart) reading each person's own timed lines.
 // The light follows the part (setLight) when the light switch is on; off, the street is still its one dusk.
 var dayHold = DBG && DBG.part != null ? DBG.part : null; // (look-test: WV_DEBUG.part holds the street at a part from the start)
-function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; dayPart = w; world.setPart(w); world.people.forEach(function (p) { p.seen = false; }); setLight(w, LT.fresh); LT.fresh = false; paintDay(); }
+function setDay(w) { if (!world || !world.setPart || world.part === w) return; world.part = w; dayPart = w; world.setPart(w);/*N3{ if (world.nightWin) world.nightWin.visible = w === 3;}N3*/ world.people.forEach(function (p) { p.seen = false; }); setLight(w, LT.fresh); LT.fresh = false; paintDay(); }
 function paintDay() {
-  var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';
+  var el = $('dayBar'); if (!el || !world || !world.setPart) return; el.textContent = '';/*N3{
+  DAY_KEYS.forEach(function (w, k) { // last night first, then the week's three
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nums day'; b.textContent = DAY_WORD[w]; b.setAttribute('aria-pressed', w === world.part ? 'true' : 'false');
+    b.addEventListener('click', function () { if (dayHold === w) dayHold = null; else { dayHold = w; setDay(w); } paintDay(); });
+    if (k) el.appendChild(document.createTextNode(' \u00B7 ')); el.appendChild(b);
+  });
+  el.appendChild(document.createTextNode(' \u2014 ' + world.outNow() + ' out' + (dayHold != null ? ', held (tap it again to let the day run)' : '')));
+  return;}N3*/
   DAY_WORD.forEach(function (word, w) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'nums day'; b.textContent = word; b.setAttribute('aria-pressed', w === world.part ? 'true' : 'false');
     b.addEventListener('click', function () { if (dayHold === w) dayHold = null; else { dayHold = w; setDay(w); } paintDay(); });
@@ -1733,7 +1807,7 @@ function paintDay() {
 }
 function step(dt) {
   var W = world; W.t += dt;
-  if (W.setPart) { var dayNow = dayHold != null ? dayHold : Math.max(0, Math.min(2, Math.floor((10 - W.z) / (10 - W.gz) * 3))); if (dayNow !== W.part) setDay(dayNow); }
+  if (W.setPart) { var dayNow = dayHold != null ? dayHold : Math.max(0, Math.min(2, Math.floor((10 - W.z) / (10 - W.gz) * 3)));/*N3{ if (dayHold == null) dayNow = DAY_KEYS[Math.max(0, Math.min(3, Math.floor((10 - W.z) / (10 - W.gz) * 4)))];}N3*/ if (dayNow !== W.part) setDay(dayNow); }
   var t = W.t, i; liftView();
   W.diskMat.uniforms.t.value = t;
   W.gateName.material.opacity = Math.max(0, Math.min(1, (W.z - W.gz - 16) / 14));
@@ -2514,7 +2588,34 @@ function enterPlace(b, part) {
   if (BAR) { F.tvWall(-HWID + 0.13, 2.75, -2.9, 1.3, 'W', 130); if (POOL) { F.pool(-3.0, -LEN + 2.4); F.rug(-3.0, -LEN + 2.4, 3.2, 4.2, 355); F.bx(0.9, 0.05, 0.06, -4.98, 1.5, -LEN + 2.4, 0x3a2416, PI / 2); for (var cu = 0; cu < 3; cu++) F.bx(0.025, 1.3, 0.025, -5.0, 0.95, -LEN + 2.1 + cu * 0.3, 0xb08a58); }
     for (var ct = 0; ct < TR; ct++) { var cz2 = -3.3 - ct * STEP; F.tall(-0.6, cz2, 0x6b4a30); F.stool(-0.6, cz2 - 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.stool(-0.6, cz2 + 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.cy(0.03, 0.08, -0.5, 1.06, cz2 + 0.1, 0x9aa3aa); } // a row of tall tables down the middle, a stool either side
     for (var bt = 0; bt < Math.min(3, Math.floor((LEN - DANCE - 6) / 3.2)); bt++) F.picture('W', -HWID + 0.12, 1.15, -5.5 - bt * 2.6, 0.6, 0.45, hue + bt * 80); }
-  if (TRADE) F.trade(TRADE, HWID, LEN, hue, seatC);
+/*SLIPS{*/  // the slip on the wall (build.js data.slips; SLIPS=1): in a bar, a cork board with one slip pinned
+  // for each slip still open of the people a line puts in the room in this part, on the far wall beside the name.
+  // Unlettered: the words are in the panel.
+  // Its own seeded stream, so nothing else in the room moves.
+  var slipsHere = [], slipsN = 0;
+  if (BAR && DATA.slips) who.guests.concat(who.staff).forEach(function (o) { var L = DATA.slips[o.id]; if (L && L.length) { slipsHere.push({ o: o, x: L }); slipsN += L.length; } });
+  if (slipsN) {
+    var sr = rng(hash(b.id + '|slips')), SBW = 1.7, SBH = 1.06, SBX = 2.8, SBY = 1.72, SN = Math.min(slipsN, 12);
+    var sbM = new THREE.MeshBasicMaterial({ map: canvasTex(384, 244, function (g2, cw, ch) {
+      g2.fillStyle = '#7a5c3a'; g2.fillRect(0, 0, cw, ch);
+      for (var cg = 0; cg < 900; cg++) { g2.fillStyle = sr() < 0.5 ? 'rgba(60,40,22,.35)' : 'rgba(150,115,75,.3)'; g2.fillRect(sr() * cw, sr() * ch, 2, 2); } // the cork's grain
+      var cols = SN > 8 ? 4 : SN > 3 ? 3 : SN, rowsN = Math.ceil(SN / cols), sw = Math.min(78, (cw - 24) / cols - 14), sh = Math.min(96, (ch - 24) / rowsN - 12);
+      for (var si = 0; si < SN; si++) {
+        var cx2 = 12 + (cw - 24) * ((si % cols) + 0.5) / cols, cy2 = 12 + (ch - 24) * (Math.floor(si / cols) + 0.5) / rowsN;
+        g2.save(); g2.translate(cx2 + (sr() - 0.5) * 8, cy2 + (sr() - 0.5) * 6); g2.rotate((sr() - 0.5) * 0.22);
+        g2.fillStyle = 'rgba(0,0,0,.28)'; g2.fillRect(-sw / 2 + 3, -sh / 2 + 4, sw, sh); // its shadow
+        g2.fillStyle = sr() < 0.5 ? '#ece6d4' : '#e6dcc0'; g2.fillRect(-sw / 2, -sh / 2, sw, sh);
+        g2.fillStyle = '#b8402f'; g2.fillRect(-sw / 2, -sh / 2, sw, 7); // the slip's printed band
+        g2.fillStyle = 'rgba(40,36,44,.55)'; for (var rl = 0; rl < 5; rl++) g2.fillRect(-sw / 2 + 7, -sh / 2 + 18 + rl * (sh - 30) / 5, (sw - 14) * (rl === 4 ? 0.45 : 0.6 + sr() * 0.4), 3); // ruled, not written
+        g2.fillStyle = '#c8302a'; g2.beginPath(); g2.arc(0, -sh / 2 + 14, 4, 0, 6.3); g2.fill(); // the pin
+        g2.restore();
+      }
+    }), color: 0xcccccc }); sbM.userData.own = true;
+    var sboard = new THREE.Mesh(new THREE.PlaneGeometry(SBW, SBH), sbM); sboard.position.set(SBX, Y + SBY, -LEN + 0.13); root.add(sboard);
+    var sfM = new THREE.MeshBasicMaterial({ color: 0x3a2c22 }); sfM.userData.own = true; var sframe = new THREE.Mesh(new THREE.PlaneGeometry(SBW + 0.1, SBH + 0.1), sfM); sframe.position.set(SBX, Y + SBY, -LEN + 0.11); root.add(sframe); // its frame (a plane: no footprint in the room's walkways)
+    spots.push({ k: 'slips', x: SBX, y: Y + SBY, z: -LEN + 0.15 });
+  }
+/*}SLIPS*/  if (TRADE) F.trade(TRADE, HWID, LEN, hue, seatC);
   else if (COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH) { // any other trade: a place to wait under the windows, a rug, pictures, green
     for (var wc = 0; wc < Math.min(5, Math.floor((LEN - 3.4) / 0.8)); wc++) F.chair(-4.6, -2.0 - wc * 0.8, 1.5 * PI, 0x3a2c22, seatC);
     F.rug(-2.0, -LEN + 1.9, 4.6, 3.2, 355); F.corner(-2.6, -LEN + 0.75, F.hsl(hue + 150, 0.25, 0.3)); F.floorLamp(-4.5, -LEN + 0.7); F.plant(1.6, -LEN + 0.7, true); F.picture('N', 2.6, 2.0, -LEN + 0.12, 1.1, 0.8, hue);
@@ -2579,7 +2680,15 @@ function insidePanel(who, behind) {
     here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works && b.hostWord) bx.appendChild(mk('span', ' · ' + b.hostWord, 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); if (l.bc) bx.appendChild(mk('div', calledNote(l), 'pmeta')); }); ul.appendChild(li); });
     body.appendChild(ul);
   } else section(body, 'No line of week ' + DATA.cycle + ' names this place');
-  if (b.hostTitle && who.rest.length) {
+/*SLIPS{*/  if (I.kind === 'bar' && DATA.slips) { // the slip on the wall: the open slips of the people in the room, each line as their own page words it
+    var sh2 = here.filter(function (o) { return (DATA.slips[o.id] || []).length; }), sn2 = 0; sh2.forEach(function (o) { sn2 += DATA.slips[o.id].length; });
+    if (sn2) {
+      section(body, 'Open slips on the board (' + sn2 + ')'); var slu = mk('ul'); slu.id = 'slipsList';
+      sh2.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); DATA.slips[o.id].forEach(function (x) { bx.appendChild(mk('div', x, 'said')); }); slu.appendChild(li); });
+      body.appendChild(slu); body.appendChild(mk('p', 'Slips still open on the casino ledger, of the people in the room. The board is drawn: a slip is pinned for each, nothing on it is written.', 'pmeta'));
+    }
+  }
+/*}SLIPS*/  if (b.hostTitle && who.rest.length) {
     section(body, b.kind === 'home' ? 'Also live here' : 'Also work here');
     var sl = mk('ul'); who.rest.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
     body.appendChild(mk('p', 'No line of theirs names this place ' + (I.w >= 0 ? PART_HERE[I.w].toLowerCase() : 'this week') + ', so they are not in the room.', 'pmeta'));
@@ -2627,7 +2736,7 @@ function clubRoster() {
 function insidePick(px, py) { // a tap on a locker or on the board
   var I = inside, w = window.innerWidth, h = window.innerHeight, best = null, bd = 1e9;
   (I.spots || []).forEach(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); if (IV.z > 1) return; var dx = (IV.x * 0.5 + 0.5) * w - px, dy = (-IV.y * 0.5 + 0.5) * h - py, d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; best = sp; } });
-  if (best && bd < 70) { if (best.k === 'board') clubRoster(); else clubLocker(best.i); }
+  if (best && bd < 70) { /*SLIPS{*/if (best.k === 'slips') { var sle = $('slipsList'); if (sle) sle.scrollIntoView({ block: 'start' }); return; } /*}SLIPS*/if (best.k === 'board') clubRoster(); else clubLocker(best.i); }
 }
 function insideStep(dt) {
   var I = inside, w = window.innerWidth, h = window.innerHeight, wide = w > 720, i;
@@ -2777,8 +2886,11 @@ function startNote(a, one) {
     section(body, 'Where it stands'); ul = mk('ul');
     add(nt.st.charAt(0).toUpperCase() + nt.st.slice(1) + (nt.vote ? ' (vote in week ' + nt.vote + ')' : ''), '#6fd3ff');
     if (nt.ph) add('Phase: ' + words_(nt.ph), '#6fd3ff'); if (nt.stage) add('Stage: ' + nt.stage.toLowerCase(), '#6fd3ff'); if (nt.dom) add('Domain: ' + nt.dom.toLowerCase(), '#6fd3ff'); if (nt.bud) add('Budget ' + money(nt.bud), '#6fd3ff'); if (nt.hoods) add('Affects ' + nt.hoods, '#6fd3ff');
-    body.appendChild(ul);
-    if (nt.b != null) { var ip = mk('p', null, 'pmeta'), ib = mk('button', 'Open ' + W.H.biz[nt.b].n, 'link'); ib.type = 'button'; ib.addEventListener('click', function () { startBiz(nt.b); }); ip.appendChild(ib); body.appendChild(ip); }
+/*MONEY{*/    var imo = DATA.money && DATA.money[nt.id]; // follow the money (build.js data.money; MONEY=1): what is left of its budget, the tracker's own figures, where the treasury funded it
+    if (imo && imo.left != null) add('Left in its budget: ' + money(imo.left) + ' of ' + money(imo.of), '#6fd3ff');
+/*}MONEY*/    body.appendChild(ul);
+/*MONEY{*/    if (imo && imo.rows) { section(body, 'City money this week'); var imu = mk('ul'); imo.rows.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', (m.amt < 0 ? 'Out ' : 'In ') + money(Math.abs(m.amt)) + '  ', 'quiet')); li.appendChild(mk('span', nt.n + ': ' + m.note)); imu.appendChild(li); }); body.appendChild(imu); } // each row as city hall words it
+/*}MONEY*/    if (nt.b != null) { var ip = mk('p', null, 'pmeta'), ib = mk('button', 'Open ' + W.H.biz[nt.b].n, 'link'); ib.type = 'button'; ib.addEventListener('click', function () { startBiz(nt.b); }); ip.appendChild(ib); body.appendChild(ip); }
   } else {
     lines.push([words_(nt.type), nt.season ? words_(nt.season) : '', W.H.name + (nt.b != null && a.at ? ', at ' + W.H.biz[nt.b].n : '')].filter(Boolean).join(' \u00B7 '));
     if (nt.lands && nt.lands !== W.H.name) lines.push('The sports feed files this one to ' + nt.lands + '.');
@@ -2956,7 +3068,16 @@ function startVisit(d) {
   section(body, 'This week (' + DATA.cycle + ')'); var ul = mk('ul');
   d.all.forEach(function (a) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND[a[0]] || KIND.p; li.appendChild(dot); li.appendChild(mk('span', a[1])); ul.appendChild(li); }); body.appendChild(ul);
   // their day, in the order the engine timed it; each line whole
-  if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
+  /*N3{if (d.nt) { section(body, 'Last night'); var nl0 = mk('ul'); d.nt.l.forEach(function (x) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', x)); nl0.appendChild(li); }); body.appendChild(nl0); }
+  }N3*/if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }/*<SEATWEEK*/
+  // a seat's week (SEATWEEK): what their seat worked this week, as city hall lists it, and the streets the initiative
+  // names, each a way to that street
+  if (d.sw) { section(body, 'Worked this week'); var sw = mk('ul', null, 'ties'); d.sw.forEach(function (m) { var li = mk('li'), top = mk('div'), at = mk('div', null, 'pmeta'); top.appendChild(mk('span', m.t + '  ', 'quiet')); top.appendChild(mk('span', m.i)); li.appendChild(top); m.s.forEach(function (sn, si) { if (si) at.appendChild(document.createTextNode(', ')); var hk = -1; DATA.hoods.forEach(function (hh, k) { if (hh.name === sn) hk = k; }); if (hk < 0) { at.appendChild(mk('span', sn)); return; } var sb = mk('button', sn, 'link'); sb.type = 'button'; sb.addEventListener('click', function () { go(hk, 0); }); at.appendChild(sb); }); if (m.s.length) li.appendChild(at); sw.appendChild(li); }); body.appendChild(sw); }
+/*SEATWEEK>*//*<CHANGED*/
+  // this week against last (CHANGED): what this week's row and last week's say changed for them, before and after as the
+  // rows have them; the other person of a tie opens their page when they are on a street
+  if (d.chg) { section(body, 'Since last week'); var cu = mk('ul'); d.chg.forEach(function (c) { var li = mk('li'), dot = mk('i'), at = c.n ? c.x.indexOf(c.n) : -1, ent = c.id && BYID[c.id]; dot.style.background = KIND.p; li.appendChild(dot); var sp = mk('span'); if (at < 0 || !ent) sp.textContent = c.x; else { sp.appendChild(document.createTextNode(c.x.slice(0, at))); var cb = mk('button', c.n, 'link'); cb.type = 'button'; cb.addEventListener('click', function () { go(ent.h, 0, ent.d); }); sp.appendChild(cb); sp.appendChild(document.createTextNode(c.x.slice(at + c.n.length))); } li.appendChild(sp); cu.appendChild(li); }); body.appendChild(cu); }
+/*CHANGED>*/
   if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
   if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
   if (d.paper) { section(body, 'In the paper'); var au = mk('ul'); d.paper.forEach(function (a) { var li = mk('li'); li.appendChild(mk('span', 'Week ' + a.c + '  ', 'quiet')); li.appendChild(mk('span', '\u201C' + a.t + '\u201D')); if (a.by) li.appendChild(mk('span', '  ' + a.by, 'quiet')); au.appendChild(li); }); body.appendChild(au); }

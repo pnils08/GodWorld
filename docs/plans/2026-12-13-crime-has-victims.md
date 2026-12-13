@@ -113,9 +113,9 @@ pointers:
 | 2 | Q1, Q2 with the owner | rb · owner | done 2026-12-13 — Q1 "Looks right", Q2 "Approved" |
 | 3 | Lines: agy drafts, owner approves word for word | rb · agy · owner | done 2026-12-13 — 24 lines + money line approved |
 | 4 | agy plan review, fold | rb · agy | done 2026-12-13 — HOLD, six findings held and folded |
-| 5 | Build on a branch from main (after engine.400 is live); node suites; agy diff review | rb | not started |
-| 6 | Sandbox: base vs candidate — the rest of the week identical (own stream); a planted arm with the dial raised on the bench so victims of each kind appear | rb | not started |
-| 7 | PROD; read the next live Cycles | rb | not started |
+| 5 | Build on a branch from main (after engine.400 is live); node suites; agy diff review | rb | done 2026-12-13 — Opus build on e398, rb review (readers: Lives, wake, safety desk added), agy SHIP |
+| 6 | Sandbox: base vs candidate — the rest of the week identical (own stream); a planted arm with the dial raised on the bench so victims of each kind appear | rb | done 2026-12-13 — PASS ×3; b = a; c: 14 victims, every check held (the one FAIL was the readout's own NetWorth check, which ignored the week's other money; both property victims verified by hand) |
+| 7 | PROD; read the next live Cycles | rb | LIVE stage 140 @275 (03:41) + 24 lines on the live ECL; read C120 |
 
 ## Acceptance
 
@@ -133,6 +133,7 @@ pointers:
 
 | Review | Lane | File | Result |
 |---|---|---|---|
+| agy diff review | agy | `output/antigravity/2026-12-13-review-e398-diff.md` | SHIP — no blocking finding; notes: scopes cover only the terms the 24 rows use (fails closed); the safety desk did not list victims → added (`f6c178f71`) |
 | agy plan review | agy | `output/antigravity/2026-12-13-review-e398-plan.md` | HOLD — F1–F6 opened at the line, all held, folded (Design 1, 2, 3, 5, 6, 7, 8, Acceptance 1): generator skip + source whitelist; "nothing moves" true only with no victim; conductEvents gain popId; own urn over conditioned rows (F4's regex finding superseded by ECL Conditions); visit pass keeps the source; the card classes crime_victim rows. Non-blocking folded: null money guard, one victim a person a week, unknown age eligible |
 
 ## Changelog
@@ -144,3 +145,4 @@ pointers:
 - 2026-12-13 (research-build) — Advisor folded before the external review: eligibility (adult, not in care, not this week's offender), work-fitting lines, no $0 money line and no GAME-clock money, the violent victim's clinic visit counted through S.careVisitSources, the line pick on the pass's own stream, Crime-Hurt sized from the ladder.
 - 2026-12-13 (research-build) — Owner: "ECL may be better for it?" — line fit moved from code marks to ECL Conditions on the rows; the library's condition checker lifted to a shared utility. Who / when / money / the clinic count stay in the pass (the ECL generator draws at its own rate and moves no money).
 - 2026-12-13 (research-build) — agy plan review HOLD folded (F1–F6 and three edges). Build next on branch e398.
+- 2026-12-13 (research-build) — agy diff SHIP; bench PASS ×3; PROD stage 140 @275; main ff `d6d972f0d`; 24 lines on the live ECL. Read C120.

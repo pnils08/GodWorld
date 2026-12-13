@@ -17,7 +17,7 @@ pointers:
 
 # The Reported Crime Count Plan
 
-**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"**
+**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"**
 
 Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no change to the arrest base; the 2026-09-29 rarity stands). A cron is a life in the world; never hand it Civis's method (2026-12-10, memory untracked-crime-is-the-city-not-a-gap).
 
@@ -40,7 +40,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Builder's call on what the clearance rate means to a reader under A (Open questions Q1) | rb · builder | in progress |
+| 1 | Builder's call on what the clearance rate means to a reader under A (Q1) | rb · builder | done — "B" 2026-12-12 |
 | 2 | Engine: ReportedIncidentCount + ReportingRate appended to CRIME_METRICS_HEADERS and crimeMetricsRowData_; ensure appends the headers; IncidentCount unchanged | rb | not started |
 | 3 | Readers (G5) show the reported count where they show incidents; prior-week deltas read the prior row's reported count, absent → no delta | rb | not started |
 | 4 | Offline A/B on the C119 dump with planted reported counts; suites | rb | not started |
@@ -55,7 +55,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 
 ## Open questions
 
-- Q1 (asked 2026-12-12): arrests come from the full count, so a reader who multiplies the reported count by the clearance rate gets fewer arrests than the week shows (C119: 84 × 0.22 ≈ 18 against 30). Leave the rate as it is, or show readers arrests over reported?
+- ~~Q1~~ **Ruled 2026-12-12: "B"** (readers see arrests ÷ reported). Was: arrests come from the full count, so a reader who multiplies the reported count by the clearance rate gets fewer arrests than the week shows (C119: 84 × 0.22 ≈ 18 against 30). Leave the rate as it is, or show readers arrests over reported?
 
 ## Reviews reconciled
 
@@ -66,3 +66,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 ## Changelog
 
 - 2026-12-12 (research-build) — Created; builder chose A (readers see the reported count only). Q1 on the clearance rate put to him.
+- 2026-12-12 (research-build) — Q1 ruled "B": the clearance rate a reader sees is arrests divided by the reported count. Design next: hood-level series C110–C119, every raw path to the row.

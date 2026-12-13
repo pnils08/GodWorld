@@ -2,7 +2,7 @@
   "generated": "2026-12-12",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 181,
-  "functionsMapped": 1952,
+  "functionsMapped": 1955,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -3959,6 +3959,14 @@
         "phase05-citizens/migrationTrackingEngine.js::buildRelocationHoodState_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_",
         "phase07-evening-media/buildEveningFamous.js::nightWorldCount_"
+      ]
+    },
+    "moveLines": {
+      "writers": [
+        "phase05-citizens/migrationTrackingEngine.js::moveLine_"
+      ],
+      "readers": [
+        "phase05-citizens/migrationTrackingEngine.js::moveLine_"
       ]
     },
     "relocationPressureDeltas": {

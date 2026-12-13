@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 181 · **Functions mapped:** 1952 · **S.* fields:** 406 · **Sheets:** 65
+**Files scanned:** 181 · **Functions mapped:** 1955 · **S.* fields:** 407 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -275,6 +275,7 @@
 | `S.migrationEconomicLink` | `phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_` | `phase06-analysis/applyMigrationDrift.js::renderMigrationBrief_` | 1 | 1 |
 | `S.minorsSkippedTexture` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | _(none)_ | 1 | 0 |
 | `S.month` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_` | `phase04-events/generationalEventsEngine.js::runGenerationalEngine_`, `phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_`, `phase07-evening-media/mediaFeedbackEngine.js::runMediaFeedbackEngine_`, `phase07-evening-media/mediaRoomIntake.js::getCurrentCalendarContext_`, `phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_` | 1 | 5 |
+| `S.moveLines` | `phase05-citizens/migrationTrackingEngine.js::moveLine_` | `phase05-citizens/migrationTrackingEngine.js::moveLine_` | 1 | 1 |
 | `S.namedSpotlights` | `phase05-citizens/applyNamedCitizenSpotlight.js::applyNamedCitizenSpotlights_`, `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | `phase06-analysis/computeRecurringCitizens.js::computeRecurringCitizens_`, `phase07-evening-media/applyStorySeeds.js::applyStorySeeds_`, `phase07-evening-media/mediaFeedbackEngine.js::analyzeCelebrityCoverage_`, `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_`, `phase09-digest/applyCompressionDigestSummary.js::applyCompressedDigestSummary_`, `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | 2 | 6 |
 | `S.neighborhoodAdjacency` | `phase01-config/canonNeighborhoodLoader.js::loadCanonNeighborhoods_` | `phase01-config/canonNeighborhoodLoader.js::getAdjacentHoods_`, `phase03-population/updateCrimeMetrics.js::buildCrimeAdjacencyGraph_`, `phase05-citizens/bondEngine.js::bondProximity_`, `phase06-analysis/economicRippleEngine.js::createRipple_` | 1 | 4 |
 | `S.neighborhoodAssignments` | `phase05-citizens/runNeighborhoodEngine.js::runNeighborhoodEngine_` | _(none)_ | 1 | 0 |

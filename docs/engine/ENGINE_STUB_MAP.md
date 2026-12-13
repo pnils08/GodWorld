@@ -2697,6 +2697,14 @@
 
 - **scoreHoodFit_(unitIncome, hood, livesThere)**
 
+- **moveWhy_(fromParts, toParts)**
+
+- **moveLineStream_(cycle)**
+
+- **moveLine_(ctx, cycle, dir, why, fromHood, toHood)**
+  Reads: S.moveLines
+  Writes: S.moveLines
+
 - **bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood)**
 
 - **relocationCap_(ctx, unitCount)**
@@ -5318,4 +5326,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1952
+**Functions mapped:** 1955

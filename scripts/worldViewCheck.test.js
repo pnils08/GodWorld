@@ -645,31 +645,36 @@ test('a seat\'s week (SEATWEEK): the holder\'s page carries their seat\'s worked
 test('this week against last (CHANGED): each line is two rows\' before and after, none the engine already says, and only with the switch on', () => {
   const changed = f => {
     housed(f); f.build.CHANGED = true;   // their home this week: the fixture's household, active, rented, on this street
-    f.sources.roster = [{ BIZ_ID: 'BIZ-SYNTHETIC-1', POP_ID: 'POP-90001' }];
     f.sources.bonds = [{ BondId: 'B-1', CitizenA: 'POP-90001', CitizenB: 'POP-90002', Status: 'dormant', BondType: 'friendship' }];
     f.sources.prev = { meta: { cycle: 114 },
       households: [{ HouseholdId: 'HH-SYNTHETIC', Members: '["POP-90001","POP-90002"]', HouseholdType: 'single', HousingType: 'owned', Neighborhood: 'SYNTHETIC Old Street', Status: 'active' }],
-      roster: [{ BIZ_ID: 'BIZ-SYNTHETIC-OLD', POP_ID: 'POP-90001' }],
-      bonds: [{ BondId: 'B-1', CitizenA: 'POP-90001', CitizenB: 'POP-90002', Status: 'active', BondType: 'professional' }],
-      businesses: [{ BIZ_ID: 'BIZ-SYNTHETIC-OLD', Name: 'SYNTHETIC Old Work' }] };
+      roster: [], bonds: [{ BondId: 'B-1', CitizenA: 'POP-90001', CitizenB: 'POP-90002', Status: 'active', BondType: 'professional' }], businesses: [] };
     f.person.chg = [{ x: 'Home street: SYNTHETIC Old Street last week, ' + f.hood.name + ' this week.' }, { x: 'Home: owned last week, rented this week.' },
-      { x: 'Work: SYNTHETIC Old Work last week, SYNTHETIC Business this week.' }, { x: 'Tie with SYNTHETIC Citizen Two: active last week, dormant this week.', id: 'POP-90002', n: 'SYNTHETIC Citizen Two' }];
+      { x: 'Tie with SYNTHETIC Citizen Two: active last week, dormant this week.', id: 'POP-90002', n: 'SYNTHETIC Citizen Two' }];
     return f;
   };
   assert.deepEqual(check(changed(fixture())), []);
   rejects('changed', f => { changed(f); f.person.chg.pop(); });                                                  // a change two rows prove, left off
   rejects('changed', f => { changed(f); f.person.chg[1].x = 'Home: rented last week, owned this week.'; });     // before and after swapped
   rejects('changed', f => { changed(f); f.person.chg.push({ x: 'Household: single last week, couple this week.' }); }); // a type the reconcile re-derives: not said
+  rejects('changed', f => { changed(f); f.person.chg.push({ x: 'Work: SYNTHETIC Old Work last week, SYNTHETIC Business this week.' }); }); // work: never said
   rejects('changed', f => { changed(f); f.sources.prev.meta.cycle = 113; });                                     // prev/ is not the week before
   rejects('changed', f => { changed(f); f.sources.bonds[0].CitizenB = 'POP-90003'; });                         // not the same pair: no tie line
-  rejects('changed', f => { changed(f); f.sources.ledger[0].EmployerBizId = 'BIZ-SYNTHETIC-2'; });             // the roster is not the ledger's employer
   rejects('changed', f => { changed(f); f.build.CHANGED = false; });                                             // switch off: the page carries none of it
   // the engine already says it in a line this week: not said again
   const said = (tag, keep, extra) => { const f = changed(fixture()); f.sources.life.push(Object.assign({ POPID: 'POP-90001', Name: f.person.n, Neighborhood: f.hood.name, Cycle: '115', EventTag: tag, EventText: 'SYNTHETIC said line' }, extra || {}));
     f.person.all.push(['p', 'SYNTHETIC said line']); f.person.chg = f.person.chg.filter((c, i) => keep.includes(i)); return f; };
-  assert.deepEqual(check(said('Relocation-Drive-Up-M', [2, 3])), []);
-  assert.deepEqual(check(said('Career-Hired|source:career', [0, 1, 3])), []);
-  assert.deepEqual(check(said('ConnectionWithdrawn', [0, 1, 2], { WithPopId: 'POP-90002' })), []);
-  rejects('changed', f => { Object.assign(f, said('ConnectionWithdrawn', [0, 1, 2], { WithPopId: 'POP-90009' })); }); // names someone else: the tie is still to be said
+  assert.deepEqual(check(said('Relocation-Drive-Up-M', [2])), []);
+  assert.deepEqual(check(said('Home', [2])), []);                                                                // a purchase line, were it on the log
+  assert.deepEqual(check(said('ConnectionWithdrawn', [0, 1], { WithPopId: 'POP-90002' })), []);
+  rejects('changed', f => { Object.assign(f, said('ConnectionWithdrawn', [0, 1], { WithPopId: 'POP-90009' })); }); // names someone else: the tie is still to be said
+  rejects('changed', f => { Object.assign(f, said('LifeEvent-Home-Up-S', [2])); });                              // saving for a down payment does not say the purchase
+  // someone who left the ledger this week: no line on their page, and a tie to them is not said (their exit is)
+  const leaving = f => { changed(f); f.sources.archiveMeta = { cycle: 115 };
+    f.sources.archive = [{ POPID: 'POP-90002', First: 'SYNTHETIC', Last: 'Citizen Two', ExitCycle: '115', ArchiveReason: 'deceased' }];
+    f.sources.ledger = f.sources.ledger.filter(r => r.POPID !== 'POP-90002'); return f; };
+  const g = leaving(fixture()); g.person.chg = g.person.chg.slice(0, 2);
+  const gf = check(g); assert.ok(!gf.some(x => x.startsWith('changed ')), JSON.stringify(gf.filter(x => x.startsWith('changed '))));
+  rejects('changed', f => { leaving(f); });                                                                       // the tie to someone gone, said
   const off = changed(fixture()); off.build.CHANGED = false; delete off.person.chg; assert.deepEqual(check(off), []);
 });

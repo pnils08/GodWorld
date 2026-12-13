@@ -303,11 +303,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (build.SEATWEEK) reports.push('seat week: ' + n + ' holder(s) on a street with their seat\'s work this week (' + want.size + ' holder(s) worked)');
   }
   // This week against last (CHANGED): a person's `chg` is, in order, what two rows say changed — their one active
-  // household's street (when it is the ledger's home this week) and HousingType, their one roster row's business (the
-  // ledger's EmployerBizId this week), each bond row of the same BondId and pair whose Status moved — "<field>: <last
-  // week> last week, <this week> this week." as the rows write them; none when a line of theirs this week already says
-  // it (a move, wedding, divorce, birth or death; a hire, layoff, field change, retirement, ownership, trade;
-  // ConnectionWithdrawn / ConnectionMaintained naming the other by id), and none at all when prev/ is not the week before.
+  // household's street (when it is the ledger's home this week) and HousingType, each bond row of the same BondId and
+  // pair whose Status moved — "<field>: <last week> last week, <this week> this week." as the rows write them; none when
+  // a line of theirs this week already says it (a move, wedding, divorce, birth or death, a home bought or sold;
+  // ConnectionWithdrawn / ConnectionMaintained naming the other by id); none for or about someone who left the ledger
+  // this week; none at all when prev/ is not the week before. Nobody carries a work line.
   {
     const t = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), cyc = String(build.data.cycle), P = sources.prev, want = new Map();
     const fresh = P && Number(P.meta && P.meta.cycle) === Number(cyc) - 1;
@@ -320,18 +320,14 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const was = (a, b) => a + ' last week, ' + b + ' this week.';
       const homeOf = rows => { const m = new Map(); for (const h of (rows || [])) { if (t(h.Status).toLowerCase() !== 'active') continue; let mem = []; try { mem = JSON.parse(h.Members || '[]'); } catch (e) { mem = []; } for (const id of (Array.isArray(mem) ? mem : [])) m.set(id, m.has(id) ? null : h); } return m; };
       const hPrev = homeOf(P.households);
-      homeOf(sources.households).forEach((b, id) => { const a = hPrev.get(id), L = ledger.get(id); if (!a || !b || !L) return; const x = [];
+      homeOf(sources.households).forEach((b, id) => { const a = hPrev.get(id), L = ledger.get(id); if (!a || !b || !L || gone.has(id)) return; const x = [];
         if (t(a.Neighborhood) && t(b.Neighborhood) && t(a.Neighborhood) !== t(b.Neighborhood) && t(b.Neighborhood) === t(L.Neighborhood)) x.push('Home street: ' + was(t(a.Neighborhood), t(b.Neighborhood)));
         if (t(a.HousingType) && t(b.HousingType) && t(a.HousingType) !== t(b.HousingType)) x.push('Home: ' + was(t(a.HousingType), t(b.HousingType)));
-        if (x.length && !said(id, /^(Relocation|Sports-Moved|Wedding|Divorce|Birth|Death)/)) x.forEach(s => add(id, { x: s })); });
-      const rosterOf = rows => { const m = new Map(); for (const r of (rows || [])) { const id = t(r.POP_ID); if (id) m.set(id, m.has(id) ? null : t(r.BIZ_ID)); } return m; };
-      const rPrev = rosterOf(P.roster), bizPrev = new Map((P.businesses || []).map(x => [x.BIZ_ID, x]));
-      rosterOf(sources.roster).forEach((b, id) => { const a = rPrev.get(id), L = ledger.get(id); if (!a || !b || a === b || !L || t(L.EmployerBizId) !== b) return;
-        const an = t((bizPrev.get(a) || businesses.get(a) || {}).Name), bn = t((businesses.get(b) || {}).Name); if (!an || !bn) return;
-        if (!said(id, /^(Career-(Hired|Layoff|FieldChange)|Retirement|Business-Owner|Sports-Moved)/)) add(id, { x: 'Work: ' + was(an, bn) }); });
+        if (x.length && !said(id, /^(Relocation|Sports-Moved|Wedding|Divorce|Birth|Death)|^(Home|LifeEvent-Home-(Up|Down)-L)$/)) x.forEach(s => add(id, { x: s })); });
       const bPrev = new Map((P.bonds || []).map(r => [t(r.BondId), r])), nm = id => nameOf(ledger.get(id) || gone.get(id) || {});
       for (const r of (sources.bonds || [])) { const o = bPrev.get(t(r.BondId)); if (!o || t(o.CitizenA) !== t(r.CitizenA) || t(o.CitizenB) !== t(r.CitizenB)) continue;
         const a = t(o.Status).toLowerCase(), b = t(r.Status).toLowerCase(), A = t(r.CitizenA), B = t(r.CitizenB); if (!a || !b || a === b || !/^POP-\d+$/.test(A) || !/^POP-\d+$/.test(B) || A === B) continue;
+        if (gone.has(A) || gone.has(B)) continue;   // someone who left the ledger this week: their exit is what is said
         const tag = b === 'dormant' ? 'ConnectionWithdrawn' : b === 'active' ? 'ConnectionMaintained' : '';
         for (const [me, other] of [[A, B], [B, A]]) { const n = nm(other); if (!n) continue; if (tag && (heads.get(me) || []).some(x => x.h === tag && x.wi === other)) continue; add(me, { x: 'Tie with ' + n + ': ' + was(a, b), id: other, n }); } }
     }

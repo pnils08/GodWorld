@@ -527,6 +527,17 @@ console.log('═══ engine.400 — a citizen\'s own crime is in the hood\'s w
       if (ev && ev.crimeKind) { n++; if (ev.cleared) cl++; } }
     assert('400.23 at a 0.30 clearance rate about three in ten citizen crimes are cleared (' + cl + ' of ' + n + ')', n >= 100 && Math.abs(cl / n - 0.3) < 0.1, cl + '/' + n);
   }
+  // engine.398 (agy F3): every event carries the citizen's POPID, so the victim pass leaves this week's offender out by id
+  {
+    let evs = 0, bad = 0, crimes = 0;
+    for (let i = 0; i < 3000; i++) { rngImpl = mulberry32(i + 398);
+      const row = makeRow('POP-V' + i, dialState({ integrity: 10 })).concat(['Active', '']);
+      const ctx = { now: new Date(0), config: {}, summary: Object.assign({ absoluteCycle: 100, economicMood: 50 }, week({ rate: 0.3 })),
+        cache: emptyCourt(), rngFor: salt => mulberry32(hash(salt)), ledger: { headers: H4.slice(), rows: [row], dirty: false } };
+      runConductEngine_(ctx);
+      for (const ev of (ctx.summary.conductEvents || [])) { evs++; if (ev.popId !== 'POP-V' + i) bad++; if (ev.crimeKind) crimes++; } }
+    assert('398.1 every conduct event carries its citizen\'s POPID (' + evs + ' events, ' + crimes + ' crimes)', evs > 0 && crimes > 0 && bad === 0, bad);
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

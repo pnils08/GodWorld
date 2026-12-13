@@ -281,6 +281,36 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
     }
   }
+  // MONEY (follow the money down the street, 2026-12-13; build.js data.money, only with MONEY=1): for an initiative with a
+  // notice, the City_Treasury rows of this cycle whose Counterparty is its InitiativeID, in the tab's order, amount and
+  // note as city hall has them; and what is left (BudgetRemaining of BudgetTotal, the tracker row's own numbers) only
+  // where the tab carries an APPROPRIATION or PREFUNDED row for that id. Every initiative with a notice and such a row
+  // or such funding is there; nothing else is.
+  const imoney = build.data?.money;
+  if (imoney !== undefined) {
+    if (!imoney || typeof imoney !== 'object' || Array.isArray(imoney)) fail('imoney', 'data.money', 'expected an object');
+    else {
+      const wsp = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), noPopM = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+      const tab = sources.treasury || [], now = tab.filter(r => String(r.Cycle) === String(build.CYCLE));
+      const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(wsp(r.Entry)) && wsp(r.Counterparty)).map(r => wsp(r.Counterparty)));
+      const noted = new Set(); for (const h of build.data.hoods || []) for (const nt of h?.notes || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id); for (const nt of build.data.notesElsewhere || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id);
+      const want = {};
+      for (const r of sources.initiatives || []) {
+        const id = wsp(r.InitiativeID); if (!id || !noted.has(id)) continue;
+        const rows = now.filter(t => wsp(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPopM(t.Note) }));
+        const o = {}; if (rows.length) o.rows = rows;
+        const left = wsp(r.BudgetRemaining), of = wsp(r.BudgetTotal);
+        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+        if (o.rows || o.left != null) want[id] = o;
+      }
+      for (const [id, got] of Object.entries(imoney)) {
+        if (!want[id]) { fail('imoney', id, noted.has(id) ? 'no treasury row of this cycle names it and the treasury never funded it' : 'no initiative notice on the page has this id'); continue; }
+        if (!equal(got, want[id])) fail('imoney', id, `the page holds ${JSON.stringify(got).slice(0, 140)}, the rows give ${JSON.stringify(want[id]).slice(0, 140)}`);
+      }
+      for (const id of Object.keys(want)) if (!imoney[id]) fail('imoney', id, 'the rows give it money to show, the page shows none');
+      reports.push(`MONEY ${Object.keys(imoney).length} initiative notice(s) carry city money: ${Object.keys(imoney).map(id => id + (imoney[id].rows ? ' ' + imoney[id].rows.length + ' row(s)' : '') + (imoney[id].left != null ? ' left' : '')).join(', ')}`);
+    }
+  }
   // A seat's week (SEATWEEK): a person's `sw` is each pair "Worked this week" is made of whose seat row carries their POPID
   // — the seat (District N / Mayor), the initiative's Name, and the streets its AffectedNeighborhoods names, in the
   // tracker's order; nobody else carries one. With the switch off nobody carries one at all.
@@ -828,6 +858,39 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // rows that name a place the page has no room for (a business or program on no street, a household not on a parcel)
     const roomIds = new Set(hoods.flatMap(h => spots(h).map(b => b?.id))); let lost = 0; for (const [k, rows] of placed) if (!roomIds.has(k)) lost += rows.length;
     if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the place, in ${inB} businesses, homes and programs; ${lost} more name a place with no room on the page`);
+    // SLIPS (the slip on the wall, 2026-12-13; build.js data.slips, only with SLIPS=1): the people a row of this cycle puts
+    // inside a bar on a street (the room room-kind.js gives the ledger row — BAR, not a club's room) who hold a slip
+    // still open on Casino_Ledger: each carries exactly their open slips, every one, in the tab's order, each line the
+    // engine's words for the slip (casinoBetWords_) as their own page words it; nobody else is on the board. A settled slip
+    // is never on it. Absent from a page built without the switch.
+    const slips = build.data?.slips;
+    if (slips !== undefined) {
+      if (!slips || typeof slips !== 'object' || Array.isArray(slips)) fail('slips', 'data.slips', 'expected an object');
+      else {
+        let words = null; try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { words = null; }
+        if (typeof words !== 'function') fail('slips', 'casinoBetWords_', 'the engine\'s bet words could not be read');
+        const usd = n => '$' + Math.round(n).toLocaleString('en-US'), lnm = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
+        const openOf = id => (sources.casino || []).filter(r => String(r.POPID || '').trim() === id && String(r.Status || '').trim() === 'open' && Number(r.Stake) > 0)
+          .map(r => 'Has ' + usd(Number(r.Stake)) + ' on ' + (typeof words === 'function' ? words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, lnm) : '?') + ', placed week ' + String(r.CyclePlaced).trim() + '.');
+        const inBar = new Set(), clubs = build.data?.club || {};
+        for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
+          const src = b && businesses.get(b.id); if (!src || clubs[b.id] || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
+          for (const f of placed.get(b.id) || []) inBar.add(f.id);
+        }
+        const pageBets = new Map(); for (const h of hoods) for (const p of h?.people || []) if (p?.id) pageBets.set(p.id, Array.isArray(p.bets) ? p.bets : []);
+        let sN = 0;
+        for (const [id, got] of Object.entries(slips)) {
+          if (!inBar.has(id)) { fail('slips', id, 'on the board, and no row of this cycle puts them inside a bar on a street'); continue; }
+          const want = openOf(id);
+          if (!Array.isArray(got) || !equal(got, want)) { fail('slips', id, `the board holds ${JSON.stringify(got).slice(0, 120)}, their open slips are ${JSON.stringify(want).slice(0, 120)}`); continue; }
+          if (!want.length) fail('slips', id, 'on the board with no open slip');
+          if (pageBets.has(id)) for (const x of got) if (!pageBets.get(id).includes(x)) fail('slips', id, `not as their own page words it: ${x.slice(0, 80)}`);
+          sN += got.length;
+        }
+        for (const id of inBar) if (!slips[id] && openOf(id).length) fail('slips', id, `inside a bar with ${openOf(id).length} open slip(s), none on the board`);
+        reports.push(`SLIPS ${Object.keys(slips).length} people a row puts in a bar hold ${sN} open slip(s)`);
+      }
+    }
   }
   // notices: every notice on a street is a row of this cycle (a Faith_Ledger row of that neighborhood, or a sports
   // feed row whose HomeNeighborhood it is), word for word; a faith notice at a building is at the business of the

@@ -51,7 +51,8 @@ const KIND_ORDER = { death: 0, hospital: 1, birth: 2, retirement: 3, promotion: 
 // the ambient tags that read as colour on the live log (Education, Career, Faith, Health, Recovering) never
 // lead a passage; they ride the thread. CareerState is a key=value persistence marker, never prose.
 const LIFE_TAGS = [
-  [/^(Wedding|Marriage|Graduation|Stabilized|Setback|Career-FieldChange|Career-Hired|LifeEvent-Promotion|Relocation|PostCareer|Business-Gain)(?=$|-)/i, 0],
+  // engine.398: Crime-Hurt (a followed citizen hurt in one of the week's crimes, treated and sent home) leads as a Setback does
+  [/^(Wedding|Marriage|Graduation|Stabilized|Setback|Crime-Hurt|Career-FieldChange|Career-Hired|LifeEvent-Promotion|Relocation|PostCareer|Business-Gain)(?=$|-)/i, 0],
   [/^(Strain|Friction|Stumble)(?=$|-)/i, 1],
   [/^(Relationship|Reputation|Community|Cultural|Rivalry|Alliance|Public|BoundaryKept|BoundaryCompromised|CivicRole|Civic|QoL|Household)(?=$|-)/i, 2],
   [/^(Work)(?=$|-)/i, 3]

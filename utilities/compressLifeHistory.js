@@ -236,6 +236,7 @@ var TAG_TRAIT_MAP = {
   'Retirement': { reflective: 0.6, grounded: 0.5 },
   'Health': { grounded: 0.4, volatile: 0.4 },
   'Care-Visit': { grounded: 0.4, volatile: 0.4 },   // engine.404: a small visit to care reads as the everyday health line does
+  'Crime-Hurt': { grounded: 0.4, volatile: 0.4 },   // engine.398: hurt in a crime, seen at a clinic, home the same week — as Care-Visit (v1.x map; the v2.0 fold reads DIAL_MAP)
   'Divorce': { volatile: 0.6, reflective: 0.4 },
 
   // Named-Citizen Tags (v1.4; source generateNamedCitizensEvents.js DELETED

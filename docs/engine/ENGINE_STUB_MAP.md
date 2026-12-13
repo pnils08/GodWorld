@@ -325,6 +325,7 @@
 - **runCyclePhases_(ctx)**
   Reads: S.citizenEvents, S.cityEvents, S.compressedLine, S.contractSeeds, S.cycleSummary, S.domainPresence, S.eveningSports, S.mediaEffects, S.nightlife, S.nightlifeVolume, S.rippleEvents, S.storyHooks, S.storylineHealth, S.undockedFeedEntries
   Writes: S.transitStorySignals, S.validationReport
+  RNG: ctx.rng / safeRand_(ctx)
 
 ### initSimulationLedger.js
 - **initSimulationLedger_(ctx)**
@@ -890,6 +891,15 @@
 - **crimeResidentFactor_(neighborhood, residents, advanced)**
 
 - **crimeCityMeanResidents_(demographics, neighborhoods)**
+
+- **crimeKindShares_(levelProperty, levelViolent, levelQoL)**
+
+- **crimeKindCarryParse_(cell)**
+
+- **crimeKindSplit_(count, shares, carryCell, caps)**
+
+- **crimeAddCitizenIncident_(ctx, hood, kind, cleared)**
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.crimeMetricsRowCells, S.cycleId
 
 - **calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context, events, advanced, rng)**
 
@@ -2094,6 +2104,25 @@
 
 - **getCivicStallDials_(ctx)**
 
+### crimeVictimEngine.js
+- **crimeVictimPoolLines_(S, kind)**
+  Reads: S.contentLedger
+
+- **crimeVictimScopes_(row, cols, simYear, hood)**
+
+- **crimeVictimLine_(rng, S, kind, lines, scopes)**
+  Reads: S.crimeVictimDraws
+  Writes: S.crimeVictimDraws
+
+- **crimeVictimMoney_(ctx, row, cols)**
+
+- **runCrimeVictimPass_(ctx)**
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.careVisitSources, S.conductEvents, S.crimeMetrics, S.crimeVictimDraws, S.crimeVictimResult, S.crimeVictims, S.cycle, S.cycleId, S.storyHooks
+  Writes: S.careVisitSources, S.crimeVictimResult, S.crimeVictims, S.storyHooks
+  Config: ctx.config.cycleCount
+  Sheets: LifeHistory_Log
+  RNG: ctx.rng / safeRand_(ctx)
+
 ### educationCareerEngine.js
 - **canonicalEducationWrite_(v)**
 
@@ -2215,6 +2244,10 @@
 - **folkMemoryScopes_(memory, pop, hood, cycle, dialCell, bonds)**
 
 - **clubStreakScopes_(weeks, seasonByTeam)**
+
+- **contentDialTermShare_(t, av)**
+
+- **evalContentConditions_(terms, scopes)**
 
 - **generateCitizensEvents_(ctx)**
   Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
@@ -2577,8 +2610,12 @@
 - **judicialSettleFine_(ctx, row, c, cycle, cols, cfg, statusBefore)**
   Sheets: LifeHistory_Log
 
+- **courtKindSharesOk_(shares)**
+
 - **cityCourtRevenue_(ctx, cfg, trackedIntakesByHood)**
   Reads: S.absoluteCycle, S.careJusticeDemand, S.cycleId, S.neighborhoodState
+
+- **cityCourtNote_(court)**
 
 - **judicialSetStatus_(ctx, row, status, cycle, iStatus, iStart)**
 
@@ -3053,6 +3090,11 @@
   RNG: ctx.rng / safeRand_(ctx)
 
 ### runConductEngine.js
+- **conductCountCrime_(ctx, row, cols, eventTag, pick, neighborhood, cycle, courtRead)**
+  Reads: S.crimeMetrics, S.judicialEvents
+  Writes: S.judicialEvents
+  RNG: ctx.rng / safeRand_(ctx)
+
 - **runConductEngine_(ctx)**
   Reads: S.absoluteCycle, S.conductEvents, S.crimeMetrics, S.cycleId, S.economicMood, S.eventsGenerated, S.neighborhoodState, S.storyHooks
   Writes: S.conductEvents, S.eventsGenerated, S.storyHooks
@@ -4805,26 +4847,12 @@
 
 - **crimeMetricsRowData_(neighborhood, m, cycle)**
 
-- **getCrimeMetricsForNeighborhood_(ss, neighborhood)**
-
-- **getCityWideCrimeStats_(ss)**
-
-- **updateCrimeMetrics_(ctx, neighborhood, metrics)**
-  Reads: S.absoluteCycle
-  Sheets: Crime_Metrics
-
 - **batchUpdateCrimeMetrics_(ctx, metricsMap)**
   Reads: S.absoluteCycle, S.crimeMetricsRowCells
   Writes: S.crimeMetricsRowCells
   Sheets: Crime_Metrics
 
-- **seedCrimeMetricsFromProfiles_(ctx, demographicsOpt)**
-
 - **calculateCrimeShifts_(prevMetrics, currMetrics)**
-
-- **getHighCrimeNeighborhoods_(ss, crimeType, threshold)**
-
-- **getCrimeProfile_(neighborhood)**
 
 ### ensureCultureLedger.js
 - **ensureCulturalLedger_(ctx)**
@@ -5361,5 +5389,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 183
-**Functions mapped:** 1967
+**Files scanned:** 184
+**Functions mapped:** 1975

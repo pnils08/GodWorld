@@ -130,7 +130,8 @@ function build(cycle, { root, beats, profiles }) {
   let lived = 0;
   // engine.395 (agy diff F2): a chaos car's life line now comes from the line library, its words vary — a police / OARI
   // hit or a named mail theft is read off its EventTag (`|chaos_cars|<vehicle>|chaosOutcome:<outcome>`), not the text
-  const SAFETY_CHAOS_TAG = /\|chaos_cars\|(?:cop_car|oari_van)\b|\|chaosOutcome:mail_theft_reported\b/;
+  // engine.398: a followed citizen who was the victim of one of the week's crimes (`<tag>|crime_victim|<kind>`) is the desk's too
+  const SAFETY_CHAOS_TAG = /\|chaos_cars\|(?:cop_car|oari_van)\b|\|chaosOutcome:mail_theft_reported\b|\|crime_victim\|/;
   for (const r of (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) &&
     (SAFETY_LINE.test(String(r.EventText || '')) || SAFETY_CHAOS_TAG.test(String(r.EventTag || ''))))) {
     if (lived >= 12) break;

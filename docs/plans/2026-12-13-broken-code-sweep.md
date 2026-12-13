@@ -61,7 +61,29 @@ pointers:
 
 **Second full run on main:** 348 pass, 0 fail, 51 skipped (guard-refused; not run).
 
-**Found, open:** runConductEngine writes `LastUpdated = ctx.now` (wall clock) where the chaos cars and the visit pass write the in-world stamp (chaosCarsEngine.js:546 "S271 in-world, not wall-clock"); the card colours a `Media-*-Down-*` line pleasant (an earlier `^Media` branch catches it before the `-Down-` rule); a citizen's own Transgression lines colour as ordinary (owner's call).
+**Wider scans (no failing test behind them), 2026-12-13:**
+- Syntax: `node --check` over 1,113 code files — 0 errors.
+- Missing local requires: 15 hits, 14 are usage notes in comments or strings inside tests; 1 real — `scripts/canon_check.js` loaded `./lib/sheets` from scripts/ (broken since 1f2e40594); fixed `3d1462757`.
+- Apps Script duplicate top-level functions (auditFunctionCollisions): 0 of 1,940.
+- Coupling map: six sections named retired files; removed with their retiring commits (`2e60dbf6a`); couplingCheck 0 / 0 / 0.
+- Cron logs (last week, rotated): operational only — Sheets read quota, a provider error, an old billing cap; no code fault.
+- Engine_Errors (live, synced): old handled rows (C108–C116); nothing new in tonight's fires.
+- deadBranchScan: 63 never-fire gates, nearly all sentiment thresholds below the city's live range (−0.18..0.40) — sim tuning, not code; 13 always-true are divide guards. Not touched.
+- engine_audit_c119: stuck initiatives, hood decay, a coverage gap — the city's own ailments (initiatives are the repair mechanism); not code.
+
+**Found, filed, not changed:**
+- Simulation_Ledger.LastUpdated mixes the wall clock (`ctx.now`: conduct, relationships, neighborhood, promotions, civic initiatives, intake — ~13 writers) with the in-world stamp (chaos cars, the visit pass, the victim pass). The sim's rule is its own clock; readers are display only (queryLedger, wd-cards volatile). A many-file engine tidy, not a sweep fix — a row if the owner wants it.
+- ~~The card colours a `Media-*-Down-*` line pleasant~~ — fixed on the owner's word ("Run agent out the ordering slip"): no commit or comment showed intent (both family branches date from f85207713, the first build); a graded -Down- line in the Work… and Media… families now takes 'h' at the family's own rank (4 / 9), as PostCareer and QoL do — 113 rows in the C118–C119 log (Media 108, Education 3, Work 1, Community 1). worldViewCardLead 7/7.
+- A citizen's own Transgression lines colour as ordinary on the card — the owner's call (morning list).
+- World_Config reads with no row and no seed (agent scan of phase01–10 + utilities vs the 12-13 live snapshot and all 33 seed lists): 17 keys, 0 that throw. Nine are the migration → economy feedback (`applyMigrationDrift.js:524-655`: on by default, max delta 3 / 2, scale 2 / 2, brief counts) — running every Cycle on coded values; already inventoried in engine.368's plan §2.6 (engine-sheet's row, no cut approved), so not touched here. Four are object-valued `manual*Inputs` / `cityCapacity` with no writer anywhere (never set); `rngSeed` / `rngState` / `sportsState_Oakland` are harness or override hooks, not dials. 45 seeded keys are absent from the snapshot and append at the next real fire (engine.369/387/391/396/404).
+- Header-order scan (agent; every constant header list and literal row writer vs the 93 snapshot tabs): no positional mis-write in a normal fire today (~38 lists MATCH, ~10 are prefixes, ~20 write by name). Found:
+  - `scripts/seedHouseholds.js` (the C84 one-time seed) would delete and rebuild Household_Ledger with an outgrown 14-column header — 977 live households wiped if re-run; `scripts/canon3_backfill_t9.js --apply` appends by an S232 list (C MaidenName / P SpouseId moved). Both now refuse (`76d3ab2b8`).
+  - `mediaRoomIntake.js:765` `flagCitizenForTierReview_` (Phase 11, reachable on a profiled / featured usage) appends `[full name, …, 'pending', note]` to Advancement_Intake1, whose live layout is First / Middle / Last / RoleType / Tier / ClockMode / CIV / MED / UNI / Notes — the full name lands in First, 'pending' in CIV, the note in MED; the intake would hold it as incomplete or mint a duplicate named person. What a media profile should do to a citizen's standing is the owner's call — not changed (0 such rows live today).
+  - `mediaRoomIntake.js:732` `logCulturalMention_` writes 7 calendar cells past Media_Ledger's last header (Y); 4 rows from C90 carry them; harmless, left.
+  - Dead code with stale layouts: `householdFormationEngine.js:934` `formNewHouseholds_` (disabled, no caller), `ensureNeighborhoodDemographics.js:211` `updateSingleNeighborhoodDemographics_` (no caller; would blank the education columns), `undockedShowContract.js:12` `FEED_HEADERS` (export only). Left.
+  - Old shifted rows from positional writers before engine.318 (5ed4ceba2): Citizen_Usage_Intake rows 853–877, Citizen_Media_Usage rows 526–560 (C90), Media_Ledger 4 rows. Engine output stands (Rule 4); not touched.
+  - Reflection_Intake columns I–K (BondTarget, Tension, Resolves) carry data with no header; writers and readers agree by position (documented).
+- `runDryRunCycle` / `replayCycle` (godWorldEngine2.js ~:2204, :2309) run the phases without the `ensure*Config_` seeding that `runWorldCycleLocked_` does; a dry run or replay on a sheet still missing seeded keys hits by-name throws (caught per phase). Seeding there would make a dry run write the sheet — left; noted.
 
 ## Acceptance
 
@@ -78,3 +100,7 @@ pointers:
 - 2026-12-13 (research-build) — Opened on the builder's word; runner written (skips paid-client code); first full run on main.
 - 2026-12-13 (research-build) — Full run on main: 357 pass, 4 fail, 38 skipped (paid-client reach). Five agents dispatched, one cluster each, own worktrees.
 - 2026-12-13 (research-build) — All five clusters verified and landed; runner now defers to the guard (13 suites had run past it; audit: no paid call possible); second run 348/0, 51 guard-skipped. Open: conduct's wall-clock LastUpdated, the Media -Down- colour, the Transgression colour (owner).
+- 2026-12-13 (research-build) — Wider scans: syntax 0, one broken require fixed, collisions 0, coupling map cleaned, logs and errors clean of code faults; LastUpdated mixed clocks filed.
+- 2026-12-13 (research-build) — Card colour ordering slip fixed on the owner's word (113 graded -Down- rows now hard at their family's rank).
+- 2026-12-13 (research-build) — Config-fallback scan: 17 keys with no row (9 migration feedback → engine.368's existing inventory, not touched), dry-run seeding gap noted.
+- 2026-12-13 (research-build) — Header-order scan: no live mis-write; two dangerous one-off scripts now refuse; the media tier-review flag's wrong layout goes to the owner.

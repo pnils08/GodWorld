@@ -33,6 +33,9 @@ function kindOf(tag, text) {
   // engine.404: a small ambulance call's line now carries Care-Visit (it was Health); it leads the card as it did.
   // A walk-in small visit (Care-Visit|care_visit|…) is an everyday line and leads nothing, like a cold.
   if (t === 'Sports-Injured' || ((t === 'Health' || t === 'Care-Visit') && /\|chaos_cars\|/.test(g))) return ['h', -5];
+  // engine.398: a victim of one of the week's crimes is a hard line — hurt (violent) leads as a small ambulance call does;
+  // robbed (property) or a rough night (disorder) at Friction's place
+  if (/\|crime_victim\|/.test(g)) return /\|crime_victim\|violent(\||$)/.test(g) ? ['h', -5] : ['h', 3];
   if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', -4];
   // a retiree's everyday line (PostCareer-<dial>-Up|Down-<size>, the retirement pools) is an ordinary day, not the
   // turning point; the retirement itself and the post-career events (PostCareer-Travel …) are
@@ -50,8 +53,10 @@ function kindOf(tag, text) {
   // (Casino-Loss-S|M|L), a venture closed (RoutineRetrenched) — take the hard color and lead nothing: rank 6, the rank a
   // layoff and a ticket already had ("A layoff does not lead"; scripts/worldViewCardLead.test.js pins Setback at 6).
   if (t === 'Setback' || t === 'Career-Layoff' || t === 'RoutineRetrenched' || /^Casino-Loss-[SML]$/.test(t)) return ['h', 6];
-  if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
-  if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
+  // infrastructure.22: these two families keep their rank, but a graded -Down- line in them (Media-Composure-Down-S,
+  // Work-Drive-Down-S) lowered the citizen's dial: it takes the hard color at the family's own rank, as PostCareer and QoL do.
+  if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return /-Down-[A-Z]$/.test(t) ? ['h', 4] : ['p', 4];
+  if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return /-Down-[A-Z]$/.test(t) ? ['h', 9] : ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];
   if (/-Down-/.test(t)) return ['h', 6];
   return ['p', 6];
@@ -168,7 +173,7 @@ const openStay = new Map();
 // and the row's own stake, payout and status. A payout includes the stake (engine.262), so what was won is
 // payout less stake. Open sports slips are counted per club for the game notice (data.bets).
 const nameOfEarly = id => { const L = ledgerEarly.get(id); return L ? (L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim()) : ''; };
-const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
+const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() }, openSlipsOf = new Map(); // openSlipsOf: the open slips' lines alone, by the row's Status (the slip on the wall, SLIPS=1)
 { let slips = [], words = null;
   try { slips = rd('Casino_Ledger'); } catch (e) { console.warn('world-view: no Casino_Ledger in the dump; no bets shown'); }
   try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { console.warn('world-view: the engine\'s bet words not read (' + e.message + '); no bets shown'); }
@@ -182,6 +187,7 @@ const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
       : /^void/.test(st) ? 'Their ' + $(stake) + ' on ' + on + ' came back, week ' + cs + '.' : '';
     if (!x) { console.warn('world-view: a slip with status "' + st + '" is not shown (' + r.WagerId + ')'); return; }
     if (!betsOf.has(id)) betsOf.set(id, []); betsOf.get(id).push(x);
+    if (st === 'open') { if (!openSlipsOf.has(id)) openSlipsOf.set(id, []); openSlipsOf.get(id).push(x); }
     if (st === 'open' && String(r.MarketId || '').indexOf('sports:') === 0) openOn[String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as'].add(id);
   }); }
 // Last night at a place (builder 2026-12-10: "Last night at a place"): a night line (source:prevEvening) whose tag
@@ -1077,9 +1083,48 @@ const data = {
   map: cityMap
 };
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
+// The slip on the wall (2026-12-13; SLIPS=1, off by default — absent without it, the page byte for byte the page before).
+// Someone a line of the week puts inside a bar (the room room-kind.js gives a business on a street: BAR, not a club's
+// room) who holds a slip still open on Casino_Ledger (Status open, whatever week it was placed): their open slips, each
+// line as their own page words it (betsOf). Which of them are in the room in the part shown is the page's (insideWho).
+// No game-night gate: no row puts anyone in a bar during a game (the feed carries no day or part; every open slip
+// rides on a game still to come — EventId next-<club> / c<next>:…).
+const SLIPS = process.env.SLIPS === '1';
+if (SLIPS) {
+  const sl = {};
+  hoods.forEach(h => h.biz.forEach(b => { if (club[b.id] || !b.inn || !ROOM_KIND(b.n, b.s, ROOMS, ROOM_TRADES).BAR) return; b.inn.forEach(m => { if (openSlipsOf.has(m.id)) sl[m.id] = openSlipsOf.get(m.id); }); }));
+  data.slips = sl;
+  console.log('slips: ' + Object.keys(sl).length + ' people a line puts in a bar hold an open slip' + (Object.keys(sl).length ? ' — ' + Object.keys(sl).map(id => nameOnRecord(id) + ' (' + sl[id].length + ')').join(', ') : ''));
+}
+// Follow the money down the street (2026-12-13; MONEY=1, off by default — absent without it). For an initiative with a
+// notice: this cycle's City_Treasury rows whose Counterparty is its InitiativeID, as city hall words them (offices.money
+// rows: amount, counterparty, note), and what is left in its budget — BudgetRemaining of BudgetTotal, the tracker's own
+// figures (applyInitiativeImplementationEffects.js / householdFormationEngine.js draw it down; BudgetTotal stays the
+// program's size) — only when the treasury put money in it (an APPROPRIATION or PREFUNDED row for that id, the engine's
+// own test, readTreasuryLedger_). A program's weekly spend from its own budget writes no treasury row and is not shown.
+const MONEY = process.env.MONEY === '1';
+if (MONEY) {
+  let tab = []; try { tab = rd('City_Treasury'); } catch (e) { /* said above */ }
+  const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(ws(r.Entry)) && ws(r.Counterparty)).map(r => ws(r.Counterparty)));
+  const noted = new Set(); hoods.forEach(h => h.notes.forEach(nt => { if (nt.k === 'i' && nt.id) noted.add(nt.id); })); notesElsewhere.forEach(nt => { if (nt.k === 'i' && nt.id) noted.add(nt.id); });
+  const mo = {};
+  initRows.forEach(r => {
+    const id = ws(r.InitiativeID); if (!id || !noted.has(id)) return;
+    const rows = treasuryRows.filter(t => ws(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPop(t.Note) }));
+    const o = {}; if (rows.length) o.rows = rows;
+    const left = ws(r.BudgetRemaining), of = ws(r.BudgetTotal);
+    if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+    if (o.rows || o.left != null) mo[id] = o;
+  });
+  data.money = mo;
+  console.log('money: ' + Object.keys(mo).map(id => id + (mo[id].rows ? ' ' + mo[id].rows.length + ' treasury row(s)' : '') + (mo[id].left != null ? ' left ' + mo[id].left + ' of ' + mo[id].of : '')).join('; '));
+}
 
+// A switch's page code sits in template.html between /*NAME{*/ and /*}NAME*/: with the switch off the block goes,
+// markers and all, and the page is the page before byte for byte; on, only the markers go.
+const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
@@ -1107,7 +1152,8 @@ const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__
 // A switch's page code sits in template.html between /*<NAME*/ and /*NAME>*/; with the switch off the block goes, markers
 // and all, and the page is the page without it byte for byte.
 const blocks = (t, on) => Object.keys(on).reduce((x, k) => x.replace(new RegExp('/\\*<' + k + '\\*/([\\s\\S]*?)/\\*' + k + '>\\*/', 'g'), (m, body) => (on[k] ? body : '')), t);
-const out = blocks(tpl, { SEATWEEK, CHANGED }).replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+const tplOn = blocks(gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY), { SEATWEEK, CHANGED });
+const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

@@ -148,6 +148,7 @@ All are pre-cap multipliers; `null` bands (no DialState) → base rates unchange
 - **Gate:** all prior mode/tier/age/flag eligibility remains unchanged: ENGINE Tier-3/4, non-UNI/MED/CIV (source L196–207). Known birth years must be age ≥18; an unknown/blank birth year retains the existing behavior and is not age-filtered (L200–201). The scan skips only rows whose `Status` is exactly `Deceased` (L187–190); `Retired` and blank statuses remain eligible for the existing gate path.
 - **Layer 1:** moral-test chance scaled by composure dial + econ mood + **neighborhood crime counterweight** `crimeSpikeFor_` (0.6×hood crimeIndex from prev-cycle Neighborhood_Map + 0.4×citywide Crime_Metrics; a spike *lowers* test rate and commit odds).
 - **Layer 2:** `crimeReach` (a share 0..1) is the odds that a test is a crime test rather than an ordinary temptation. One roll, cut in four: commit below `crimeReach × L` (`L` = 0.35 + 0.20 × how far integrity sits under 50 on the signed scale — 0.55 at 30, 0.75 at 10; ×0.6 under a crime spike), `Resisted` (+5) below `crimeReach`, `BoundaryCompromised` (−1) below `crimeReach + (1 − crimeReach) × slipP`, `BoundaryKept` (+1) above — slip odds read at the integrity number (`CONDUCT_SLIP_P_`: 0.35 at 30 and under, 0.25 at 50, 0.15 at 70, 0.05 at 90). `crimeReach` 1 is the old crime ladder whole, 0 the old ordinary temptation whole; no integrity at which a test not failed jumps from +1 to +5. Severity tables (`CONDUCT_GRAVE_P_`, `CONDUCT_SERIOUS_P_`) are read the same way (source `utilities/compressLifeHistory.js` `getCitizenDialBands_`, `phase05-citizens/runConductEngine.js`). Text is pooled (per outcome), not column-keyed.
+- **Events carry `popId` (engine.398):** each `S.conductEvents` entry names its citizen's POPID, so the victim pass leaves this week's offender out by id.
 - **Crime count (engine.400, 2026-12-12):** a committed `Transgression-*` whose line is a crime (`CONDUCT_LINE_KIND_`: 12 property, 1 violent, 1 disorder, 4 not a crime — the 18 lines' marks) calls `crimeAddCitizenIncident_` (`updateCrimeMetrics.js`), the one writer of a citizen incident: it moves the hood's metrics and kind, the queued Crime_Metrics row (`S.crimeMetricsRowCells`), `cityWide` / `categoryCityWide` / `context.city`, Phase 4's `S.careJusticeDemand` (hood + city charges, reported, and arrests when cleared) and the reader clearance. Clearance: one draw at the hood's `clearanceRate` on `ctx.rngFor('conduct-clearance:C<cycle>:<popId>')` (no draw from `ctx.rng`); cleared → `admitJudicialReceipt_` (`sourceSystem: 'conduct'`) + Status `detained` / StatusStartCycle, before Phase5-Judicial opens the case. No draw for the patrol car's exclusions (deceased / inactive / traded / pending / detained), a health state, an arrest this Cycle, or an open Judicial_Ledger case (`judicialCaseData_`, read once on the first crime; needs `ctx.cache`).
 
 ### `runRelationshipEngine.js` — VERIFIED
@@ -213,11 +214,17 @@ The external-misfortune counterpart to conduct's internal agency — both write 
   - **engine.387 (2026-12-09):** `sportsSeason` = `playedClubPhase_(S)` (:164; the Maker override keeps `S.sportsSeason`), so the sports pools open only in a week a club played, at the phase of its game rows (:558-566; championship count floor 5 :697). `QUIET_HOLIDAY_EVENTS` (:44) gives the six quiet holidays lists of their own; `holidayHasOwnEvents_` (:518) keeps the season / clear-weather / perfect-weather pools out only for a holiday with a non-empty list; a quiet holiday on a First Friday draws its first event from its own list (:741-746). Carried tags: `eveningCarryEventTags_` (`finalizeCycleState.js:391`) orders source, pool, rest before the slice of 3.
 
 ### `careVisitEngine.js` (`runCareVisitPass_`, Phase 5, last) — engine.404, PROD stage 131 (2026-12-12)
-- Reads `S.careJusticeDemand` (Phase 4: per hood `careVisits` = whole part of residents × World_Config `careVisitPerResident` + carried fraction, `PREV_VISIT_CARRY_JSON`; no draw) and `S.careVisitSources` (Phase 4 chaos: a named `ambulance`/`minor_injury` on someone not in care, no draw).
+- Reads `S.careJusticeDemand` (Phase 4: per hood `careVisits` = whole part of residents × World_Config `careVisitPerResident` + carried fraction, `PREV_VISIT_CARRY_JSON`; no draw) and `S.careVisitSources` (Phase 4 chaos: a named `ambulance`/`minor_injury` on someone not in care, no draw; engine.398: a violent crime's victim, source `crime-victim`, from `Phase5-CrimeVictims`). Each entry keeps its own source (none = `ambulance`); `S.careVisitResult.ambulance` counts the ambulance only, `bySource` every source; the log line names a non-ambulance source after the ambulance count.
 - Draws per hood Binomial(visits, trackedShare × `careJusticeExposureDial`), then target, kind (`utilities/careVisitConfig.js`), line (ECL `careVisit.<kind>`, `source:careVisit`). No draw when the city has no modelled visit or no kind has words.
 - Writes the cell line `[Care-Visit] <words>` (DIAL_MAP composure −2) and one LifeHistory_Log row `Care-Visit|care_visit|kind:<k>|place:<BIZ>` with PlaceId; sets `S.careVisits`, `S.careVisitResult`. Never Status, a receipt, Hospital_Ledger, a hook, a ripple or chaos exposure.
 - Phase 10 census (`careJusticeVisitRows_`): System `visit`, type `treated-and-released`, 2 rows a scope, never thrown (`unavailable` on a missing result). Readers: health slice (`K.careVisitFacts`), Lives `plainLife`, Discord hood lookup, world-view card.
 - The small ambulance call's tag moved `Health` → `Care-Visit` (chaosCarsConfig): no ×1.5 natural-death odds, no count toward the three that stop `checkHealthEvent_`; not salient in the wake after its owed window.
+
+### `crimeVictimEngine.js` (`runCrimeVictimPass_`, Phase 5, immediately before CareVisits) — engine.398 (branch e398; not on PROD)
+- Reads `S.careJusticeDemand.hoods[h].trackedShare` + `exposureDial` (Phase 4), `S.crimeMetrics.byNeighborhood[h].kinds` (Phase 3 split, plus `Phase5-Conduct`'s own crimes through `crimeAddCitizenIncident_`), `S.conductEvents` (`popId` + non-empty `crimeKind` = this week's offender, left out), `careJusticeResidentIndex_`, `CARE_VISIT_CARE_STATES`, and the ECL pools `crime.victim.<property|violent|disorder>` (`source:crimeVictim`; the generator skips the prefix).
+- Draws per hood (sorted) × kind Binomial(the kind's incidents, trackedShare × dial) on `ctx.rngFor('crime-victim:C<cycle>:<hood>:<kind>')`; the resident pick (adults, not in care, one victim event a person a Cycle) and the line pick use the same stream. No `ctx.rng` draw. A row's Conditions are checked with `evalContentConditions_` (top level in `generateCitizensEvents.js` since engine.398, shared); the pass keeps its own per-Cycle urn per pool (`S.crimeVictimDraws`) over the rows the citizen fits.
+- Writes the cell line (`[Setback]` property, `[Crime-Hurt]` violent — DIAL_MAP composure −6 outabout −1, `[Friction]` disorder), LastUpdated, one LifeHistory_Log row `<tag>|crime_victim|<kind>`; property money at the ticket scale (`cityFine_` 'ticket' → `cityChargeNetWorth_`, `[Money] replacing what was taken cost $N[ — borrowed to cover it]`; none at 0 / GAME clock / unreadable NetWorth; no treasury row); violent → `S.storyHooks` `CITIZEN_CRIME_VICTIM` (SAFETY, severity 5, the conduct hook's shape) and `S.careVisitSources` (source `crime-victim`). Sets `S.crimeVictims`, `S.crimeVictimResult` (per kind and per hood: incidents, drawn, named; dropped; unworded). Adds nothing to the crime counts; never Status, a receipt or Hospital_Ledger.
+- Downstream: the visit pass counts the violent victim's clinic visit and skips a later walk-in pick on them; `buildContractSeeds` reads the queued LifeHistory_Log rows; `world-view/build.js` `kindOf` classes `|crime_victim|` rows (violent ['h', −5], else ['h', 3]).
 
 ### `bondEngine.js` (Phase 5) — FULL-READ, the bond consumer + relationship↔bonds loop
 - **Inputs:** `ensureBondEngineData_` populates `cycleActiveCitizens` (from `citizenEvents`/`storySeeds`/`eventArcs`/`worldEvents`, name-resolved) + `citizenLookup` (Citizen_Directory, else SL fallback via ctx.ledger). Needs ≥2 active citizens. Bonds live in `ctx.summary.relationshipBonds` (master state, loaded by `bondPersistence` Phase5-LoadBonds).
@@ -398,13 +405,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Modifiers include Domain Weight (Civic/Health = 6), Severity (Critical = 8), Arc Involvement (Peak = 5), and Calendar Boosts. Threshold adjusts downwards (easier to spotlight) during major holidays or high chaos.
 - **Cross-sheet:** Purely memory-based. Reads from `ctx.summary.engineEvents` and `ctx.namedCitizenMap`. Writes results exclusively to `ctx.summary.namedSpotlights`.
 - **Full-read catches:** Cycle-level signals (like chaos, sentiment, economic boom) are restricted to apply ONCE per citizen per cycle to prevent score inflation. Selects the most frequent neighborhood for a citizen, rather than the first-seen.
-
-### `applyChaosDecay.js` (applyChaosDecay_, Phase 5) — FULL-READ
-- **Gate:** Requires `Chaos_Cars` and `Business_Ledger`. Only processes events with `TargetScope` = 'business', `PrimaryMetric` = 'Annual_Revenue', and cycles elapsed between 1 and 60.
-- **Layer 1:** Accumulates an incremental revert step for business `Annual_Revenue` residuals, pushing the value back toward baseline after a chaos event.
-- **Layer 2:** Reuses `chaosResidualAfter_` from `utilities/chaosCarsDecay.js`. Excludes `Employee_Count` which is treated as a permanent churn metric (decay rate 0).
-- **Cross-sheet:** Reads `Chaos_Cars` and `Business_Ledger`. Writes to `Business_Ledger` via `queueCellIntent_`.
-- **Full-read catches:** Explicit caveat in comments notes a Phase 6 hardening flag: incremental persistent sheet updates are NOT idempotent and will double-apply on cycle re-runs. 
 
 ### `seedRelationBondsv1.js` (seedRelationshipBonds_, Phase 5) — FULL-READ
 - **Gate:** `ctx.ledger` must be initialized. Will only seed if the total number of bonds on the `Relationship_Bonds` sheet is under 500 and there are >= 10 active citizens.
@@ -803,13 +803,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** **High integration with GAS**. Massively reads and writes to various ledger sheets based on parsing raw text logs from media operations.
 - **Full-read catches:** None.
 
-### `storylineWeavingEngine.js` (storylineWeavingEngine_, Phase 7) — FULL-READ
-- **Gate:** `ctx.summary`
-- **Layer 1:** Weaves disparate story seeds and assigns roles (protagonist/antagonist).
-- **Layer 2:** N/A.
-- **Cross-sheet:** Manipulates data within `ctx.summary` to link narrative arcs.
-- **Full-read catches:** None.
-
 ### `buildEveningFood.js` / `buildEveningMedia.js` / `buildNightLife.js` (Phase 7) — FULL-READ
 - **Gate:** `ctx.summary`
 - **Layer 1:** Generates daily world-aware content based on contexts.
@@ -827,13 +820,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **engine.387 (2026-12-09):** `storyHook.js` sports hooks read `playedClubPhase_(S)` (:94).
 
 ## Phase 08: V3 Chicago Satellite
-### `chicagoSatellite.js` (chicagoSatellite_, Phase 8) — FULL-READ
-- **Gate:** `ctx.summary`
-- **Layer 1:** Calculates simulation deltas for the separate Chicago context.
-- **Layer 2:** N/A.
-- **Cross-sheet:** Maintains separate state linked via common calendar events.
-- **Full-read catches:** None.
-
 ### `v3NeighborhoodWriter.js` (v3NeighborhoodWriter_, Phase 8) — FULL-READ
 - **Gate:** Simulation deltas.
 - **Layer 1:** Specific sheet writes for neighborhood map data.
@@ -876,13 +862,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** Writes domain presence data mapping to `Domain_Tracker`.
 - **Full-read catches:** None.
 
-### `v3ChicagoWriter.js` (v3ChicagoWriter_, Phase 8) — FULL-READ
-- **Gate:** Generates external/satellite environment context representing 'Chicago' (outside GodWorld influence) like global sentiment and weather analogs.
-- **Layer 1:** N/A.
-- **Layer 2:** N/A.
-- **Cross-sheet:** Writes to `Chicago_Feed` sheet.
-- **Full-read catches:** None.
-
 ### `v3StoryHookWriter.js` (v3StoryHookWriter_, Phase 8) — FULL-READ
 - **Gate:** Formats and persists cycle story hooks with rich metadata (Journalist, Angle, Voice) attached.
 - **Layer 1:** N/A.
@@ -919,20 +898,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** Uses Apps Script `PropertiesService` to serialize state for next-cycle read (`PREV_EVENING_JSON`, `PREV_CYCLE_STATE_JSON`), persisting things like `weatherFrontTracking`, `crisisArcs`, and `economicRipples`.
 - **Full-read catches:** No full sheet reads; operates purely in memory on `ctx.summary`.
 - **engine.387 (2026-12-09):** snapshot (`PREV_EVENING_JSON`) adds `clubNight` (`eveningClubNight_` :409, from `S.sportsWeek[club].g` / `.gamePhase`; both clubs unplayed under the Maker override) and `nightClubPhase` (`playedClubPhase_(S)`, :504-505); `eveningCarryPlaces_` (:371) carries `gameWeek` on a spot or restaurant the game week moved; carried city-event tags go through `eveningCarryEventTags_` (:391). `generateCitizensEvents.js` reads them next Cycle.
-
-### `continuityNotesParser.js` (continuityNotesParser_, Phase 11) — FULL-READ
-- **Gate:** Manual trigger (`parseContinuityNotes()`). Only executes if the `Raw_Continuity_Paste` sheet exists.
-- **Layer 1:** Classifies raw strings into `NoteType` logic variants: `introduced`, `question`, `resolved`, `callback`, `seasonal`, `builton`.
-- **Layer 2:** Identifies citizens affected by continuity notes using primitive capital-word regex logic.
-- **Cross-sheet:** Reads `Raw_Continuity_Paste` and appends structured rows to `Continuity_Intake`.
-- **Full-read catches:** Extracts the entire dataset of `Raw_Continuity_Paste` (`getDataRange().getValues()`).
-
-### `healthCauseIntake.js` (healthCauseIntake_, Phase 11) — FULL-READ
-- **Gate:** Exports cases for citizens with specific statuses (`hospitalized`, `critical`, `serious-condition`, `injured`). Later processes markdown-based assignments from the Media Room.
-- **Layer 1:** N/A.
-- **Layer 2:** Appends or updates the `HealthCause` column in `Simulation_Ledger`.
-- **Cross-sheet:** Scans `Simulation_Ledger` and writes/updates `Health_Cause_Queue`. Also reads `Health_Cause_Intake` sheet if no direct markdown is provided. 
-- **Full-read catches:** Requires full reads of `Simulation_Ledger`, `Health_Cause_Queue`, and `Health_Cause_Intake` via `getDataRange()`.
 
 ## Core Libraries & Utilities (lib/)
 ### `canonBlocklist.js` (canonBlocklist_, lib) — FULL-READ
@@ -1133,3 +1098,12 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 4. **Phase B valence (engine.38) held:** ordinary-bad tags exist in `DIAL_MAP` but the pools that emit them are not yet active, so the objective negative pole is thin.
 
 These sit **on top of a substrate that genuinely couples** — events move dials, dials shape essence and bias events, and career transitions ripple into the economy. The engine is wired; the residual is depth and reach.
+
+## Retired files (sections removed)
+
+- `applyChaosDecay.js` — file retired (0848f7d3c engine.193); its section removed 2026-12-13 (infrastructure.22).
+- `storylineWeavingEngine.js` — file retired (9edfd478e engine.266); its section removed 2026-12-13 (infrastructure.22).
+- `chicagoSatellite.js` — file retired (d54b57ac5); its section removed 2026-12-13 (infrastructure.22).
+- `v3ChicagoWriter.js` — file retired (d54b57ac5); its section removed 2026-12-13 (infrastructure.22).
+- `continuityNotesParser.js` — file retired (f46f66c47 infrastructure.6); its section removed 2026-12-13 (infrastructure.22).
+- `healthCauseIntake.js` — file retired (1240a80a2); its section removed 2026-12-13 (infrastructure.22).

@@ -46,7 +46,7 @@ pointers:
 
 ## Open questions (one at a time, a picture each)
 
-- **Q1 — how often.** The same size as the named police calls (V3): about one followed victim every three weeks citywide at today's crime, rising and falling with each hood's incidents. Yes / no.
+- ~~Q1~~ **Ruled 2026-12-13: "Looks right"** — the named police-call size (V3): per hood and kind, Binomial(incidents, trackedShare × careJusticeExposureDial); C119 ≈ 0.36 a week citywide, ~19 a year (property ~7, violent ~4, disorder ~8).
 - **Q2 — what each kind does to a life.** Property, violent, disorder — shown as one picture after Q1.
 - **Q3 — the lines.** agy drafts each pool, rb checks, the owner approves word for word (as the ECL lines were).
 
@@ -55,7 +55,7 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Ground truth | rb | done 2026-12-13 — Opus agent map, load-bearing rows re-read |
-| 2 | Q1, Q2 with the owner | rb · owner | open |
+| 2 | Q1, Q2 with the owner | rb · owner | Q1 ruled 12-13; Q2 open |
 | 3 | Lines: agy drafts, owner approves word for word | rb · agy · owner | not started |
 | 4 | agy plan review, fold | rb · agy | not started |
 | 5 | Build on a branch from main (after engine.400 is live); node suites; agy diff review | rb | not started |
@@ -82,3 +82,4 @@ pointers:
 ## Changelog
 
 - 2026-12-13 (research-build) — Drafted from the Opus ground-truth map (G1–G66) while the engine.400 bench ran; Q1 to the owner.
+- 2026-12-13 (research-build) — Q1 ruled ("Looks right"); Q2 shown.

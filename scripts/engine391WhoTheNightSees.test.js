@@ -35,6 +35,8 @@ function box(files, src, extra) {
   files.forEach(f => vm.runInContext(src ? src(f) : read(f), sb, { filename: f }));
   return sb;
 }
+// infrastructure.22: recordMediaLedger_ opens Media_Ledger through requireTab_ (utilities/utilityFunctions.js) — same contract
+const REQUIRE_TAB = (ss, name) => { const s = ss.getSheetByName(name); if (!s) throw new Error('tab "' + name + '" is missing'); return s; };
 const NEUTRAL = { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' };
 const WORLD = { famousCountBase: 1.5, famousCountHotStreak: 1, famousCountHoliday: 1, famousCountFirstFriday: 1,
   famousCountChampionship: 2, famousCountBoomHood: 0.1, famousCountChaos: 0.5, famousCountWeather: 0.5, famousCountMin: 1, famousCountMax: 5 };
@@ -284,7 +286,7 @@ console.log('5b. engine.392 — unsighted moves through the flush and the media 
     ['t', 'CUL-3', 'Row Three', 'musician', 'musician', 'Arts', 'Active', 'POP-70003', 90, 104, 25, 16, 'viral', '', 12, 'Iconic'],     // r2: Marin Tao's shape
     ['t', 'CUL-4', 'Row Four', 'artist', 'artist', 'Arts', 'Active', 'POP-70004', 90, 110, 3, 30, 'rising', '', 2, 'Regional']];     // r3: unmoved
   const sb = box(['utilities/writeIntents.js', 'phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js',
-    'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js', 'phase10-persistence/recordMediaLedger.js'], null, { inWorldStamp_: () => 'Y3C16' });
+    'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js', 'phase10-persistence/recordMediaLedger.js'], null, { inWorldStamp_: () => 'Y3C16', requireTab_: REQUIRE_TAB });
   const ctx = { config: { cycleCount: 120 }, summary: { mediaIntake: { names: ['Row Three', 'Row Four'], journalist: 'Desk' } },
     ledger: { headers: ['POPID', 'First', 'Last'], rows: [['POP-70003', 'Row', 'Three'], ['POP-70004', 'Row', 'Four']] },
     ss: { getSheetByName: n => n === 'Media_Ledger' ? {} : n === 'Cultural_Ledger' ? { getDataRange: () => ({ getValues: () => data.map(r => r.slice()) }) } : null } };
@@ -312,7 +314,7 @@ console.log('6. media ledger, config seeds, wiring');
   const CH = ['Name', 'FameCategory', 'CulturalDomain', 'FameScore', 'TrendTrajectory', 'MediaSpread', 'CityTier', 'Neighborhood', 'UniverseLinks', 'RoleType'];
   const cul = [CH, ['Muralist Synthia Arden', 'artist', 'Arts', 40, 'stable', 1, 'Local', 'Temescal', 'POP-90003', 'Muralist']];
   const sb = box(['utilities/writeIntents.js', 'phase07-evening-media/culturalLedger.js', 'phase10-persistence/recordMediaLedger.js'],
-    null, { inWorldStamp_: () => 'Y3C16' });
+    null, { inWorldStamp_: () => 'Y3C16', requireTab_: REQUIRE_TAB });
   const ctx = { config: { cycleCount: 120 }, summary: { mediaIntake: { names: ['Synthia Arden'], journalist: 'Desk' } },
     ledger: { headers: ['POPID', 'First', 'Last'], rows: [['POP-90003', 'Synthia', 'Arden']] },
     ss: { getSheetByName: n => n === 'Media_Ledger' ? {} : n === 'Cultural_Ledger' ? { getDataRange: () => ({ getValues: () => cul }) } : null },

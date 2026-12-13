@@ -257,6 +257,12 @@ function runGenerationalEngine_(ctx) {
   var iIncomeRet = idx("Income"), iEmpRet = idx("EmployerBizId"), iFormerEmp = idx("FormerEmployerBizId");
   var iRoleRet = idx("RoleType"), iStageRet = idx("CareerStage");
   var iSpouseG = idx("SpouseId");   // engine.339 — a spouse on the ledger is a parent too; both inside the window
+  // infrastructure.22: Status, LifeHistory and LastUpdated are written unguarded below (and in applyMilestone_);
+  // a missing column made row[-1] = ... a silent loss. Refused by name before any row moves.
+  var mustCols22 = { Status: iStatus, LifeHistory: iLife, LastUpdated: iLastU };
+  var absent22 = [];
+  for (var mk22 in mustCols22) if (mustCols22.hasOwnProperty(mk22) && mustCols22[mk22] < 0) absent22.push(mk22);
+  if (absent22.length) throw new Error('runGenerationalEngine_: Simulation_Ledger missing ' + absent22.join(', '));
 
   // LifeHistory_Log handle removed S204 B2 — appends route through queueAppendIntent_.
   var cycle = (ctx.summary && ctx.summary.cycleId) || (ctx.config && ctx.config.cycleCount) || 0;
@@ -1286,7 +1292,16 @@ function createChildRow_(ctx, parentRowIdx, cycle) {
   var addChild = function(pRow) {
     if (iChildren < 0 || !pRow) return;
     var list = [];
-    try { list = JSON.parse(pRow[iChildren] || "[]"); } catch (e) {}
+    // infrastructure.22: a ChildrenIds cell that will not parse was overwritten with this child alone — every earlier
+    // child dropped off the parent. Now the cell is left as it was and the missed link is logged (the child is still
+    // born and still carries ParentIds). A blank cell still starts the list.
+    try { list = JSON.parse(pRow[iChildren] || "[]"); } catch (e) {
+      var kidsUnread = new Error('ChildrenIds on ' + pRow[iPop] + ' does not parse (' + e.message + ') — ' + childId +
+        ' not added to it; the cell left as it was');
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Generational', kidsUnread);
+      else Logger.log(kidsUnread.message);
+      return;
+    }
     if (!Array.isArray(list)) list = [];
     list.push(childId);
     pRow[iChildren] = JSON.stringify(list);
@@ -1315,10 +1330,20 @@ function createChildRow_(ctx, parentRowIdx, cycle) {
         for (var hr = 1; hr < hv.length; hr++) {
           if (hv[hr][cId] !== hhId) continue;
           var mem = [];
-          try { mem = JSON.parse(hv[hr][cMem] || "[]"); } catch (e) {}
-          if (!Array.isArray(mem)) mem = [];
-          mem.push(childId);
-          hSheet.getRange(hr + 1, cMem + 1).setValue(JSON.stringify(mem));
+          // infrastructure.22: a Members cell that will not parse was overwritten with this child alone. Now that one
+          // write is skipped (the cell left as it was) and logged; the HouseholdType write below runs as before.
+          var memUnread = null;
+          try { mem = JSON.parse(hv[hr][cMem] || "[]"); } catch (e) { memUnread = e; }
+          if (memUnread) {
+            var memErr = new Error('Household_Ledger Members on ' + hhId + ' does not parse (' + memUnread.message + ') — ' +
+              childId + ' not added to it; the cell left as it was');
+            if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Generational', memErr);
+            else Logger.log(memErr.message);
+          } else {
+            if (!Array.isArray(mem)) mem = [];
+            mem.push(childId);
+            hSheet.getRange(hr + 1, cMem + 1).setValue(JSON.stringify(mem));
+          }
           if (cType >= 0) hSheet.getRange(hr + 1, cType + 1).setValue("family");
           break;
         }
@@ -1907,7 +1932,7 @@ function applyMilestone_(ctx, row, iLife, iLastU, milestone, name, popId, neighb
   var line = stamp + " — [" + milestone.tag + "] " + milestone.description;
 
   row[iLife] = existing ? existing + "\n" + line : line;
-  row[iLastU] = ctx.now;
+  row[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
 
   // S204 B2: queue baseline 7-col log entry. Holiday + season extras dropped
   // (cols H, I deliberately unnamed on LifeHistory_Log per Mike directive);

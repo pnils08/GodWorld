@@ -29,8 +29,9 @@
  */
 
 function recordWorldEvents25_(ctx) {
-  var sheet = ctx.ss.getSheetByName('WorldEvents_Ledger');
-  if (!sheet) return;
+  // infrastructure.22: a missing tab was a silent return (the Cycle's events never recorded, no row saying so).
+  // The tab exists live, so this never throws today; if it goes, safePhaseCall_ logs it by name.
+  var sheet = requireTab_(ctx.ss, 'WorldEvents_Ledger');
 
   var events = ctx.summary.worldEvents || [];
   if (events.length === 0) return;

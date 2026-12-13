@@ -864,6 +864,42 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }));
     if (on) reports.push(`NIGHT ${n} people's night lines matched to their own rows (${at} at a place on their street, ${home} stayed in)`);
   }
+  // Two people, one moment (PAIR=1): with the switch off no day line carries `pv`. On, `pv` marks, on both records, the
+  // line of a moment the engine wrote on both (shared:both, each row's WithPopId the other, the same when:), naming no
+  // place (PlaceId, place:<id>), on the pavement by its tags (act:game, no at:<kind>, no dial:fandom), both people shown
+  // on one street; one pair a person a part, pairs taken in the log's order (the first of the two rows). Every such
+  // line carries it and no other does.
+  {
+    const on = build.data.pair === 1, cyc = String(build.data.cycle), PARTS = ['morning', 'afternoon', 'evening'], WORDS = /^(employer|their-home|congregation)$/;
+    const want = new Map(); let pairs = 0, dropped = 0;
+    if (on) {
+      const where = new Map(); build.data.hoods.forEach(h => (h.people || []).forEach(p => where.set(p.id, h.name)));
+      const cand = [];
+      (sources.life || []).forEach((r, ix) => {
+        const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
+        if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || /^(CareerState|Question(\||$))/.test(r.EventTag || '') || t.indexOf('shared:both') < 0) return;
+        const w = PARTS.indexOf(tag('when:')), wi = String(r.WithPopId || '').trim() || tag('contactPopId:'), pl = String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '';
+        if (w < 0 || !wi || pl || t.indexOf('act:game') < 0 || t.some(y => y.indexOf('at:') === 0) || t.some(y => y.indexOf('dial:fandom') === 0)) return;
+        if (!where.has(r.POPID) || where.get(r.POPID) !== where.get(wi)) return;
+        cand.push({ id: r.POPID, wi, w, x: r.EventText, ix });
+      });
+      const found = [];
+      cand.forEach(c => { if (c.id >= c.wi) return; const m = cand.find(d => d.id === c.wi && d.wi === c.id && d.w === c.w); if (m) found.push({ c, m, ix: Math.min(c.ix, m.ix) }); });
+      const busy = new Set();
+      found.sort((a, b) => a.ix - b.ix).forEach(f => { const ka = f.c.id + '|' + f.c.w, kb = f.m.id + '|' + f.m.w; if (busy.has(ka) || busy.has(kb)) { dropped++; return; } busy.add(ka); busy.add(kb); pairs++;
+        [f.c, f.m].forEach(l => want.set(l.id + '|' + l.w, l)); });
+    }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => (p.day || []).forEach(m => {
+      if (m.pv === undefined) return;
+      if (!on) { fail('pair', `${h.name}/${p.id}`, 'a line stood as two people together with the switch off'); return; }
+      const l = want.get(p.id + '|' + m.w);
+      if (!l || l.x !== m.x || l.wi !== m.wi || m.pv !== 1) { fail('pair', `${h.name}/${p.id}`, `not a moment the two share on the pavement in this part: ${String(m.x).slice(0, 60)}`); return; }
+      want.delete(p.id + '|' + m.w); n++;
+    })));
+    want.forEach((l, k) => fail('pair', k, `a moment the two share on the pavement is not stood together: ${String(l.x).slice(0, 60)}`));
+    if (on) reports.push(`PAIR ${pairs} pair(s) on the pavement (${n} lines) matched to their rows; ${dropped} left out, one of the two already in a pair that part`);
+  }
   // the day (engine.356 cut C): every entry of a person's day is one of their own timed rows of this Cycle, word
   // for word, in the row's own part; morning before afternoon before evening; the business it points at is the
   // one the row names (PlaceId, else its first place:<id> tag) and stands on this street; the household and the

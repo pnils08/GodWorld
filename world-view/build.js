@@ -83,7 +83,15 @@ function momentOf(r) {
   // bc: the engine's bond:called — the tie itself called for this moment (engine.356); wk: its with:<kind>
   return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
-function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
+// Two people, one moment (PAIR=1; off until the builder's yes). A moment the engine wrote on both records
+// (shared:both, each row naming the other by WithPopId) that names no place and whose tags put it on the pavement:
+// act:game with no at:<kind> (at:school, at:field ... is a place of that kind, not the street) and not a fandom line
+// (dial:fandom: the engine's "took ... to the game", at a game). The pair is worked out per street in the hood loop
+// (pairsFor). ps = the line is such a moment; ix = its place in the log (the engine's order).
+const PAIR = process.env.PAIR === '1';
+const pairIx = PAIR ? new Map(lifeAll.map((r, i) => [r, i])) : null;
+const onPavement = r => { const t = String(r.EventTag || '').split('|'); return t.indexOf('act:game') >= 0 && !t.some(x => x.indexOf('at:') === 0) && !t.some(x => x.indexOf('dial:fandom') === 0); };
+function dayOf(r) { const m = momentOf(r); if (m.w < 0) return null; if (PAIR && m.sh && m.wi && !m.pl && onPavement(r)) { m.ps = 1; m.ix = pairIx.get(r); } return m; }
 const ledgerEarly = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
 // Someone who left the ledger in this cycle's fire (died, traded away): the engine moved their row to Citizen_Archive
 // with ExitCycle = this cycle, and the ledger snapshot (dumped after the fire) no longer has them — while this
@@ -483,6 +491,18 @@ const hoods = Object.keys(byHood).map(name => {
     if (o.at == null) { const k = L.findIndex(r => NIGHT_IN.test(r.ev)); if (k >= 0) o.in = k; }
     return o;
   };
+  // two people, one moment (PAIR): a moment on the pavement (ps) on both records of two people shown on this street,
+  // each line naming the other, in the same part. One pair a person a part: pairs taken in the log's order (the first
+  // of the two rows), a pair dropped when either already has one in that part. pv = the line the pair stands for.
+  const pairLines = new Set();
+  if (PAIR) {
+    const here = new Map(shown.map(p => [p.id, p])), cand = [];
+    shown.forEach(p => p.all.forEach(a => { const d = a[3]; if (!d || !d.ps || !here.has(d.wi) || d.wi === p.id) return;
+      const m = here.get(d.wi).all.map(b => b[3]).find(e => e && e.ps && e.wi === p.id && e.w === d.w);
+      if (m && p.id < d.wi) cand.push({ a: p.id, b: d.wi, w: d.w, da: d, db: m, ix: Math.min(d.ix, m.ix) }); }));
+    const busy = new Set();
+    cand.sort((x, y) => x.ix - y.ix).forEach(c => { if (busy.has(c.a + '|' + c.w) || busy.has(c.b + '|' + c.w)) return; busy.add(c.a + '|' + c.w); busy.add(c.b + '|' + c.w); pairLines.add(c.da); pairLines.add(c.db); });
+  }
   const dayFor = p => {
     const rows = p.all.filter(a => a[3]).map((a, i) => ({ a, i })).sort((x, y) => x.a[3].w - y.a[3].w || x.i - y.i);
     return rows.map(({ a }) => {
@@ -491,6 +511,7 @@ const hoods = Object.keys(byHood).map(name => {
       else if (dd.pl) o.el = 1; // names a place that is not on this street (another street's business, a program): not a moment with no place
       if (dd.wi) { o.wi = dd.wi; const wn = nameOf(dd.wi); if (wn) o.wn = wn; }
       if (dd.bc) { o.bc = 1; if (dd.wk) o.wk = dd.wk; }
+      if (pairLines.has(dd)) o.pv = 1;
       return o;
     });
   };
@@ -1132,6 +1153,7 @@ const data = {
   tech: TECH ? 1 : undefined, // hood variety (life-tech.js; hoods.js TECH, TECH_FURN): absent unless built with TECH=1
   look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   nightPart: NIGHTPART ? 1 : undefined, // the night as a fourth part of the day (NIGHTPART=1; absent otherwise, the page then byte for byte the page before it)
+  pair: PAIR ? 1 : undefined, // two people, one moment (PAIR=1; absent otherwise, the page then byte for byte the page before it)
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
@@ -1197,7 +1219,7 @@ if (MONEY) {
 // markers and all, and the page is the page before byte for byte; on, only the markers go.
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
+module.exports = { gate, SEATWEEK, CHANGED, PAIR, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
 Object.assign(module.exports, { TECH, SLIPS, MONEY, NIGHTPART }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
 if (require.main === module) {
 const tpl = gate(fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8'), 'TECH', TECH); // (TECH's one line in the template: kept only with the switch)
@@ -1226,12 +1248,13 @@ const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__
 // A switch's page code sits in template.html between /*<NAME*/ and /*NAME>*/; with the switch off the block goes, markers
 // and all, and the page is the page without it byte for byte.
 const blocks = (t, on) => Object.keys(on).reduce((x, k) => x.replace(new RegExp('/\\*<' + k + '\\*/([\\s\\S]*?)/\\*' + k + '>\\*/', 'g'), (m, body) => (on[k] ? body : '')), t);
-const tplOn = blocks(gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY), { SEATWEEK, CHANGED });
+const tplOn = blocks(gate(gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY), 'PAIR', PAIR), { SEATWEEK, CHANGED });
 // The night part's code sits in the template and life-people.js between /*N3{ and }N3*/: kept (unwrapped) with
 // NIGHTPART=1, cut out whole otherwise, so the page without it is the page before it, byte for byte.
 const N3 = /\/\*N3\{([\s\S]*?)\}N3\*\//g;
-const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace(N3, (m, code) => (NIGHTPART ? code : '')).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + gate(lifeSrc, 'PAIR', PAIR)).replace(N3, (m, code) => (NIGHTPART ? code : '')).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 if (/N3\{|\}N3/.test(out.replace(dataText, ''))) { console.error('world-view: a night-part marker is left on the page'); process.exit(1); }
+if (/\/\*\}?PAIR\{?\*\//.test(out.replace(dataText, ''))) { console.error('world-view: a two-people marker is left on the page'); process.exit(1); } // (the life files are gated on their own: they go in after the template's gates)
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

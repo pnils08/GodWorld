@@ -776,7 +776,8 @@ check('6b headcount reconcile firing: zero-income victim draws nothing, positive
     const run = custody([a, b], { cases: [], biz: [['BIZ-999999', 'SYNTHETIC TEST EMPLOYER', 'Construction', 100000, 1, '', '']] });
     assert.strictEqual(run.get(0, 'EmployerBizId'), '', 'lowest earner fired');
     assert(/\[Career-Layoff\] Lost their job when SYNTHETIC TEST EMPLOYER cut 1 position$/.test(run.get(0, 'LifeHistory')));
-    assert.strictEqual(run.get(0, 'LastUpdated'), 'synthetic');
+    assert.strictEqual(run.get(0, 'LastUpdated'), sb.inWorldStamp_(run.ctx), 'the in-world stamp, not ctx.now (infrastructure.22)');
+    assert.notStrictEqual(run.get(0, 'LastUpdated'), run.ctx.now);
     assert.strictEqual(run.get(1, 'EmployerBizId'), 'BIZ-999999');
     assert.strictEqual(run.ctx.summary.careerSignals.headcountWriteBack.fired, 1);
     assert.strictEqual(run.ctx.summary.careerSignals.businessDeltas['BIZ-999999'].lost, 1);

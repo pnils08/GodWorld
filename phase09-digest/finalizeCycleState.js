@@ -548,6 +548,9 @@ function saveEveningSnapshot_(ctx) {
     Logger.log('saveEveningSnapshot_: Saved ' + json.length + ' bytes for cycle ' + snapshot.cycle);
   } catch (e) {
     Logger.log('saveEveningSnapshot_: Failed - ' + e.message);
+    // infrastructure.22: the failure was Logger-only — the next Cycle opened on no evening with no row saying why.
+    // Still not rethrown: the Cycle's later phases run as before.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase10-EveningSnapshot', e);
   }
 }
 
@@ -740,6 +743,9 @@ function savePreviousCycleState_(ctx) {
     }
   } catch (e) {
     Logger.log('savePreviousCycleState_: Failed - ' + e.message);
+    // infrastructure.22: the failure was Logger-only — a partial save left the next Cycle's memory short with no
+    // row saying why. Still not rethrown: the Cycle's later phases run as before.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase10-CycleState', e);
   }
 }
 

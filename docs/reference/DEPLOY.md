@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-13 00:02, research-build):** engine.400 crime record true-up — a = PROD stage 137 (@272), b = + 8 files at `e6c392628` (branch e400), c = b + a bench-only plant (Tier 3/4 ENGINE citizens at integrity 5, carried clearance 0.7); one C120 fire each from a fresh live sync, then back to stage 137, resynced, cleared (`output/research-build/2026-12-12-e400-bench/run.sh`).
+
 **Current (2026-12-12 23:55, engine-sheet):** PROD = **stage 137 @272** (stage 136 + engine.403, 1 file at `c9bb6f43b`: `phase05-citizens/generationalWealthEngine.js` — the housing number out of `creditFactorFor_`; manifest `output/engine-sheet/2026-12-12-e403-credit/stage137.sha256` = the bench's arm o tree; landed on main by fast-forward `7ddc7ebb6`; DEPLOY_HISTORY §PROD stage 137). **A push based on stage 136 now has a stale base — rebase on `stage137.sha256`.** First live fire C120 Sun 2026-12-13.
 
 **Bench (2026-12-12 23:41 – 23:54, engine-sheet, engine.403 debt cost — done, SANDBOX 1004 FREE):** one arm, o = PROD stage 136 + 1 file at `c9bb6f43b`, one C120 fire: PASS, 0 new Engine_Errors. Bench code restored to **stage 136** (`bench-pushed-base.sha256`; one behind PROD), data resynced to live C119, guard 0, fire record cleared.

@@ -20,3 +20,11 @@
 - Stage 130 = stage 129 + `phase05-citizens/migrationTrackingEngine.js` at `90abdd1ba` (move words drawn from `lifeEvent.move.*`; his go 19:2x; benched 18:37–19:01, same movers, only words differ). Not in your 15 files.
 - I push it when your `run.sh` has ended and restored the bench — not before. After it your PROD base is `output/engine-sheet/2026-12-12-e403-lines/stage130.sha256`.
 - 38 rows went on the live Event_Content_Ledger at 19:26 (tab 1,496 → 1,534, all `lifeEvent.move.*`, `auth:e403-move`). Your arms synced before that; your 50 lines append after them.
+
+## 2026-12-13 00:0x — schools: the hold is lifted (what reached me) and an engine.403 cut inside engine.396's files
+
+- **What Mike said to engine-sheet (verbatim, his own session):** asked whether his yes on the school item lifts the 12-11 schools hold ("Nothing about schools should be touched"): "He's life the schools hold all together" — read here as *he's lifted the schools hold altogether*. This is what reached me; confirm with him in your session before you resume engine.396.
+- **His ruling, engine.403 (his own words to me: "Yea"):** the housing number stops affecting school quality. Crime, funding and programs still move it.
+- **The cut (engine-sheet, branch e403-school, being built now):** `phase03-population/updateNeighborhoodDemographics.js` — the `pressure` cause in `driftNeighborhoodEducation_` and `pressureOf` / `medPressure` out; `cfg.pressureWeight` read out. `phase01-config/engine94SheetContract.js` — the `schoolPressureWeight` seed row out of `ENGINE396_CONFIG_SEEDS` (not on the live World_Config yet; it would seed on C120). Tests that set `schoolPressureWeight` follow.
+- **Your open branches touch both files:** `e396-billline` (6 ahead) and `e396-nopay` (1 ahead). Expect a small conflict at the seed list and the causes block when you merge main.
+

@@ -381,5 +381,54 @@ console.log('who was seen: a pilot and an A\'s legend keep their id on the sight
   check('the ledger fixture is as it was', LROWS.length === 5);
 }
 
+// ── G-EC66: the night's legends pool asks for a living legend (active or retired) ────────────────────────────────
+// The file's own rule (culturalSightingBuckets_): a citizen is out on the town only while living on the ledger, active
+// or retired. A legend by the ledger's word (engine.296) in any other Status is never seen. ClockMode ENGINE keeps an
+// Active legend out of the players' pool, so each case reads the legends pool alone. Championship week (band top).
+console.log('G-EC66: a legend is seen only while active or retired');
+{
+  const SEEDS3 = []; for (let i = 1; i <= 60; i++) SEEDS3.push(i / 61);
+  const CHAMP = { sportsSeason: 'championship', sportsCity: { band: 'top' } };
+  const legendSeen = (status, role, src) => {
+    LROWS.push(['POP-90030', 'Rollo', 'Vance', 1, 'ENGINE', status, 'MLB', 'Downtown', '', role]);
+    try {
+      return [].concat.apply([], SEEDS3.map(s => night(s, NEUTRAL, CHAMP, src).S.famousSightings)).filter(x => x.name === 'Rollo Vance');
+    } finally { LROWS.pop(); }
+  };
+  const LEG = "Left Fielder, Oakland A's Legend";
+  // Every non-living value the engine writes on Simulation_Ledger, the trade Status ('Traded', archive reason
+  // 'traded-away'), the intake mint's 'Family', blank, and odd case.
+  ['deceased', 'Deceased', 'DECEASED', 'Traded', 'traded', 'traded-away', 'hospitalized', 'critical', 'serious-condition',
+    'injured', 'recovering', 'detained', 'inactive', 'pending', 'Family', ''].forEach(st => {
+    const seen = legendSeen(st, LEG);
+    check('a legend by role with Status "' + st + '" is never seen (' + seen.length + ' sightings over ' + SEEDS3.length + ' championship nights)', seen.length === 0);
+  });
+  ['Active', 'active', 'ACTIVE', ' Active ', 'Retired', 'retired', 'RETIRED'].forEach(st => {
+    const seen = legendSeen(st, LEG);
+    check('a legend by role with Status "' + st + '" is still seen, as an A\'s legend (' + seen.length + ' sightings)',
+      seen.length > 0 && seen.every(x => x.role === "A's legend" && x.pop === 'POP-90030'));
+  });
+  const ret = legendSeen('Retired', 'Pitcher');
+  check('a retired MLB citizen with no "legend" in RoleType is still seen (' + ret.length + ' sightings)', ret.length > 0 && ret.every(x => x.role === "A's legend"));
+  const act = legendSeen('Active', 'Pitcher');
+  check('an active MLB citizen with no "legend" in RoleType is no legend (0 sightings)', act.length === 0, act.length);
+  // Draw identity: with only living legends on the ledger, the championship night equals the pre-fix tree, seed for seed.
+  const PRE = 'f672681bb';
+  const preSrc = f => /buildEveningFamous\.js$/.test(f) ? cp.execSync('git show ' + PRE + ':' + f, { cwd: ROOT, maxBuffer: 1 << 26 }).toString() : read(f);
+  LROWS.push(['POP-90031', 'Ned', 'Ober', 1, 'ENGINE', 'Retired', 'MLB', 'Downtown', '', 'Pitcher'],
+    ['POP-90032', 'Ari', 'Lund', 1, 'ENGINE', 'Active', 'MLB', 'Downtown', '', LEG],
+    ['POP-90033', 'Cass', 'Pell', 1, 'GAME', 'Active', 'MLB', 'Downtown', '', LEG]);
+  try {
+    const drift = SEEDS3.filter(s => {
+      const a = night(s, NEUTRAL, CHAMP), b = night(s, NEUTRAL, CHAMP, preSrc);
+      return JSON.stringify(a.S.famousSightings) !== JSON.stringify(b.S.famousSightings) || a.draws !== b.draws;
+    });
+    const legs = [].concat.apply([], SEEDS3.map(s => night(s, NEUTRAL, CHAMP).S.famousSightings)).filter(x => x.role === "A's legend").length;
+    check('living legends only: a championship night\'s sightings and rng draw count equal ' + PRE + '\'s, seed for seed (' + legs + ' legend sightings)',
+      drift.length === 0 && legs > 0, JSON.stringify(drift));
+  } finally { LROWS.splice(5); }
+  check('the ledger fixture is as it was (G-EC66)', LROWS.length === 5);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

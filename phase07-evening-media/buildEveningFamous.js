@@ -151,8 +151,8 @@ function buildEveningFamous_(ctx) {
   var BUSINESS = buckets.BUSINESS, ARTISTS = buckets.ARTISTS, CULTURAL_LEADERS = buckets.CULTURAL_LEADERS;
 
   // engine.296 (builder 2026-10-16): no hardcoded famous names. SPORTS_LEGENDS is the ledger's
-  // retired MLB-origin citizens, filled in the ledger read below; no literal fallback — an empty pool
-  // is an empty pool, and a traded player leaves it by leaving the ledger.
+  // living MLB-origin legends (retired, or active with a RoleType naming a legend — G-EC66), filled in
+  // the ledger read below; no literal fallback — an empty pool is an empty pool.
   var SPORTS_LEGENDS = [];
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -186,8 +186,11 @@ function buildEveningFamous_(ctx) {
 
           // engine.296: an MLB-origin citizen is an A's legend when the ledger says so — retired, or a
           // RoleType that names it (Darrin Davis: "Left Fielder, Oakland A's Legend", still playing).
+          // G-EC66: the file's rule (culturalSightingBuckets_) — out on the town only while living on the
+          // ledger, active or retired. A legend-by-role in any other Status (deceased, Traded, hospitalized,
+          // critical, detained, blank, ...) stays out: those rows sit in ctx.ledger until Phase 11 or longer.
           var pRole = (_iRole >= 0) ? (pr[_iRole] || "").toString() : "";
-          if (pOrig.indexOf("MLB") >= 0 && (pStat === "retired" || /\blegend\b/i.test(pRole))) {
+          if (pOrig.indexOf("MLB") >= 0 && (pStat === "retired" || (pStat === "active" && /\blegend\b/i.test(pRole)))) {
             var lFirst = (pr[_iFirst] || "").toString();
             var lLast = (pr[_iLast] || "").toString();
             var lName = (lFirst + " " + lLast).trim();
@@ -630,7 +633,7 @@ function buildEveningFamous_(ctx) {
  * - Linked homeNeighborhood comes from ctx.ledger; unlinked from the cultural row.
  * - One cached bucket read per ctx; empty categories have no literal fallback.
  * - ATHLETES is populated but not concatenated: athletePool stays REAL_PLAYERS.
- * - SPORTS_LEGENDS (dynamic from Simulation_Ledger: OriginGame MLB and Status Retired or a RoleType naming a legend) - engine.296
+ * - SPORTS_LEGENDS (dynamic from Simulation_Ledger: OriginGame MLB and Status Retired, or Status Active with a RoleType naming a legend) - engine.296, G-EC66
  *
  * REAL PLAYER INTEGRATION (v2.5):
  * - Reads Simulation_Ledger for ClockMode=GAME, Status=active, OriginGame=MLB

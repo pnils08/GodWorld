@@ -399,13 +399,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** Purely memory-based. Reads from `ctx.summary.engineEvents` and `ctx.namedCitizenMap`. Writes results exclusively to `ctx.summary.namedSpotlights`.
 - **Full-read catches:** Cycle-level signals (like chaos, sentiment, economic boom) are restricted to apply ONCE per citizen per cycle to prevent score inflation. Selects the most frequent neighborhood for a citizen, rather than the first-seen.
 
-### `applyChaosDecay.js` (applyChaosDecay_, Phase 5) — FULL-READ
-- **Gate:** Requires `Chaos_Cars` and `Business_Ledger`. Only processes events with `TargetScope` = 'business', `PrimaryMetric` = 'Annual_Revenue', and cycles elapsed between 1 and 60.
-- **Layer 1:** Accumulates an incremental revert step for business `Annual_Revenue` residuals, pushing the value back toward baseline after a chaos event.
-- **Layer 2:** Reuses `chaosResidualAfter_` from `utilities/chaosCarsDecay.js`. Excludes `Employee_Count` which is treated as a permanent churn metric (decay rate 0).
-- **Cross-sheet:** Reads `Chaos_Cars` and `Business_Ledger`. Writes to `Business_Ledger` via `queueCellIntent_`.
-- **Full-read catches:** Explicit caveat in comments notes a Phase 6 hardening flag: incremental persistent sheet updates are NOT idempotent and will double-apply on cycle re-runs. 
-
 ### `seedRelationBondsv1.js` (seedRelationshipBonds_, Phase 5) — FULL-READ
 - **Gate:** `ctx.ledger` must be initialized. Will only seed if the total number of bonds on the `Relationship_Bonds` sheet is under 500 and there are >= 10 active citizens.
 - **Layer 1:** Seeds family bonds (via matching Household IDs), neighborhood bonds (20% chance inside same hood), occupation bonds (15% chance), and cross-neighborhood random chaos bonds (5% of population).
@@ -803,13 +796,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** **High integration with GAS**. Massively reads and writes to various ledger sheets based on parsing raw text logs from media operations.
 - **Full-read catches:** None.
 
-### `storylineWeavingEngine.js` (storylineWeavingEngine_, Phase 7) — FULL-READ
-- **Gate:** `ctx.summary`
-- **Layer 1:** Weaves disparate story seeds and assigns roles (protagonist/antagonist).
-- **Layer 2:** N/A.
-- **Cross-sheet:** Manipulates data within `ctx.summary` to link narrative arcs.
-- **Full-read catches:** None.
-
 ### `buildEveningFood.js` / `buildEveningMedia.js` / `buildNightLife.js` (Phase 7) — FULL-READ
 - **Gate:** `ctx.summary`
 - **Layer 1:** Generates daily world-aware content based on contexts.
@@ -827,13 +813,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **engine.387 (2026-12-09):** `storyHook.js` sports hooks read `playedClubPhase_(S)` (:94).
 
 ## Phase 08: V3 Chicago Satellite
-### `chicagoSatellite.js` (chicagoSatellite_, Phase 8) — FULL-READ
-- **Gate:** `ctx.summary`
-- **Layer 1:** Calculates simulation deltas for the separate Chicago context.
-- **Layer 2:** N/A.
-- **Cross-sheet:** Maintains separate state linked via common calendar events.
-- **Full-read catches:** None.
-
 ### `v3NeighborhoodWriter.js` (v3NeighborhoodWriter_, Phase 8) — FULL-READ
 - **Gate:** Simulation deltas.
 - **Layer 1:** Specific sheet writes for neighborhood map data.
@@ -876,13 +855,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** Writes domain presence data mapping to `Domain_Tracker`.
 - **Full-read catches:** None.
 
-### `v3ChicagoWriter.js` (v3ChicagoWriter_, Phase 8) — FULL-READ
-- **Gate:** Generates external/satellite environment context representing 'Chicago' (outside GodWorld influence) like global sentiment and weather analogs.
-- **Layer 1:** N/A.
-- **Layer 2:** N/A.
-- **Cross-sheet:** Writes to `Chicago_Feed` sheet.
-- **Full-read catches:** None.
-
 ### `v3StoryHookWriter.js` (v3StoryHookWriter_, Phase 8) — FULL-READ
 - **Gate:** Formats and persists cycle story hooks with rich metadata (Journalist, Angle, Voice) attached.
 - **Layer 1:** N/A.
@@ -919,20 +891,6 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** Uses Apps Script `PropertiesService` to serialize state for next-cycle read (`PREV_EVENING_JSON`, `PREV_CYCLE_STATE_JSON`), persisting things like `weatherFrontTracking`, `crisisArcs`, and `economicRipples`.
 - **Full-read catches:** No full sheet reads; operates purely in memory on `ctx.summary`.
 - **engine.387 (2026-12-09):** snapshot (`PREV_EVENING_JSON`) adds `clubNight` (`eveningClubNight_` :409, from `S.sportsWeek[club].g` / `.gamePhase`; both clubs unplayed under the Maker override) and `nightClubPhase` (`playedClubPhase_(S)`, :504-505); `eveningCarryPlaces_` (:371) carries `gameWeek` on a spot or restaurant the game week moved; carried city-event tags go through `eveningCarryEventTags_` (:391). `generateCitizensEvents.js` reads them next Cycle.
-
-### `continuityNotesParser.js` (continuityNotesParser_, Phase 11) — FULL-READ
-- **Gate:** Manual trigger (`parseContinuityNotes()`). Only executes if the `Raw_Continuity_Paste` sheet exists.
-- **Layer 1:** Classifies raw strings into `NoteType` logic variants: `introduced`, `question`, `resolved`, `callback`, `seasonal`, `builton`.
-- **Layer 2:** Identifies citizens affected by continuity notes using primitive capital-word regex logic.
-- **Cross-sheet:** Reads `Raw_Continuity_Paste` and appends structured rows to `Continuity_Intake`.
-- **Full-read catches:** Extracts the entire dataset of `Raw_Continuity_Paste` (`getDataRange().getValues()`).
-
-### `healthCauseIntake.js` (healthCauseIntake_, Phase 11) — FULL-READ
-- **Gate:** Exports cases for citizens with specific statuses (`hospitalized`, `critical`, `serious-condition`, `injured`). Later processes markdown-based assignments from the Media Room.
-- **Layer 1:** N/A.
-- **Layer 2:** Appends or updates the `HealthCause` column in `Simulation_Ledger`.
-- **Cross-sheet:** Scans `Simulation_Ledger` and writes/updates `Health_Cause_Queue`. Also reads `Health_Cause_Intake` sheet if no direct markdown is provided. 
-- **Full-read catches:** Requires full reads of `Simulation_Ledger`, `Health_Cause_Queue`, and `Health_Cause_Intake` via `getDataRange()`.
 
 ## Core Libraries & Utilities (lib/)
 ### `canonBlocklist.js` (canonBlocklist_, lib) — FULL-READ
@@ -1133,3 +1091,12 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 4. **Phase B valence (engine.38) held:** ordinary-bad tags exist in `DIAL_MAP` but the pools that emit them are not yet active, so the objective negative pole is thin.
 
 These sit **on top of a substrate that genuinely couples** — events move dials, dials shape essence and bias events, and career transitions ripple into the economy. The engine is wired; the residual is depth and reach.
+
+## Retired files (sections removed)
+
+- `applyChaosDecay.js` — file retired (0848f7d3c engine.193); its section removed 2026-12-13 (infrastructure.22).
+- `storylineWeavingEngine.js` — file retired (9edfd478e engine.266); its section removed 2026-12-13 (infrastructure.22).
+- `chicagoSatellite.js` — file retired (d54b57ac5); its section removed 2026-12-13 (infrastructure.22).
+- `v3ChicagoWriter.js` — file retired (d54b57ac5); its section removed 2026-12-13 (infrastructure.22).
+- `continuityNotesParser.js` — file retired (f46f66c47 infrastructure.6); its section removed 2026-12-13 (infrastructure.22).
+- `healthCauseIntake.js` — file retired (1240a80a2); its section removed 2026-12-13 (infrastructure.22).

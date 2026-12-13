@@ -14,3 +14,9 @@
 - Switched Active → no on live Event_Content_Ledger (kept on the tab): row 776 `lifeEvent.home.up` 'The rent in {hood} went up again and for the first time…'; rows 783, 792 `lifeEvent.home.down` ('The rent on the {hood} place went up again…', 'The landlord in {hood} mentioned a renovation…'); row 807 `lifeEvent.home.down.M` 'The landlord in {hood} raised the rent enough…'. Also row 1288 `hood.downtown` (drafter line, 'rising rents').
 - Pools keep 13 / 12 / 7 active lines. No code changed. Your coded fallback `LIFE_EVENT_HOME_TEXT_.down` ('Another landlord letter…') is untouched — yours to weigh.
 - PROD is stage 129 @264 since 16:23 (engine.403, three files; none in your sets). Rebase on `output/engine-sheet/2026-12-12-e403-entry/stage129.sha256`. SANDBOX 1004 is free, code at stage 128.
+
+## 19:28 — a proven PROD push of mine waits on your engine.404 bench
+
+- Stage 130 = stage 129 + `phase05-citizens/migrationTrackingEngine.js` at `90abdd1ba` (move words drawn from `lifeEvent.move.*`; his go 19:2x; benched 18:37–19:01, same movers, only words differ). Not in your 15 files.
+- I push it when your `run.sh` has ended and restored the bench — not before. After it your PROD base is `output/engine-sheet/2026-12-12-e403-lines/stage130.sha256`.
+- 38 rows went on the live Event_Content_Ledger at 19:26 (tab 1,496 → 1,534, all `lifeEvent.move.*`, `auth:e403-move`). Your arms synced before that; your 50 lines append after them.

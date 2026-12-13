@@ -620,3 +620,39 @@ test('someone the fire took off the ledger this cycle is proven by their Citizen
   const back = withGone(fixture()); back.sources.ledger.push({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', Neighborhood: back.hood.name, BirthYear: 2000, Gender: 'male', RoleType: 'SYNTHETIC gone role' });
   assert.ok(check(back).some(s => s.startsWith('gone ')));
 });
+
+// The slip on the wall (SLIPS=1): the open slips of the people a row puts inside a bar, each as their own page words it.
+test('the slip on the wall: only people a row puts in a bar, only their open slips, as their page words them', () => {
+  const at = { POPID: 'POP-90001', Name: 'SYNTHETIC Citizen One', Neighborhood: 'SYNTHETIC District', Cycle: '115', EventTag: 'Personal-Composure-Up-S|place:BIZ-SYNTHETIC-2', EventText: 'SYNTHETIC quiet minute at the bar.', PlaceId: 'BIZ-SYNTHETIC-2' };
+  const slip = { WagerId: 'w9', POPID: 'POP-90001', CyclePlaced: '115', CycleSettled: '', MarketFamily: 'undocked', MarketId: 'mishap', EventId: 'c116:POP-90002', Side: 'yes', Stake: '40', Payout: '0', Status: 'open' };
+  const line = 'Has $40 on SYNTHETIC Citizen Two to have a mishap on UNDOCKED, placed week 115.';
+  const lost = { WagerId: 'w8', POPID: 'POP-90001', CyclePlaced: '114', CycleSettled: '115', MarketFamily: 'undocked', MarketId: 'mishap', EventId: 'c115:POP-90002', Side: 'no', Stake: '30', Payout: '0', Status: 'settled-loss' };
+  const lostLine = 'Lost $30 on SYNTHETIC Citizen Two not to have a mishap on UNDOCKED, week 115.';
+  const bar = (f, opts = {}) => {
+    const sec = opts.sector || 'Tavern'; f.sources.businesses[1].Sector = sec; f.hood.biz[1].s = sec;
+    f.sources.life.push(at); f.person.all.push(['p', at.EventText]);
+    f.hood.biz[1].inn = [{ id: 'POP-90001', n: 'SYNTHETIC Citizen One', w: -1, x: at.EventText }];
+    f.sources.casino = [slip].concat(opts.settled ? [lost] : []); f.person.bets = [line].concat(opts.settled ? [lostLine] : []);
+    f.build.data.slips = { 'POP-90001': [line] };
+  };
+  const done = f => { f.second = structuredClone(f.build); return f; };
+  { const f = fixture(); bar(f); assert.deepEqual(check(done(f)), []); }
+  { const f = fixture(); bar(f, { settled: true }); assert.deepEqual(check(done(f)), []); } // a settled slip is on their page, not on the board
+  { const f = fixture(); bar(f); delete f.build.data.slips; assert.deepEqual(check(done(f)), []); } // switch off: nothing on the page, nothing checked
+  failsWith(/^slips "POP-90001": inside a bar with 1 open slip\(s\), none on the board/, f => { bar(f); f.build.data.slips = {}; done(f); });
+  failsWith(/^slips "POP-90001": the board holds/, f => { bar(f, { settled: true }); f.build.data.slips = { 'POP-90001': [line, lostLine] }; done(f); }); // a settled slip on the board
+  failsWith(/^slips "POP-90001": the board holds/, f => { bar(f); f.build.data.slips = { 'POP-90001': [line.replace('mishap', 'fall')] }; done(f); }); // a changed word
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f, { sector: 'SYNTHETIC venue sector' }); done(f); }); // a room that is no bar
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f); f.build.data.club = { 'BIZ-SYNTHETIC-2': { same: 'BIZ-X' } }; done(f); }); // a club's room
+  failsWith(/^slips "POP-90002": on the board, and no row/, f => { bar(f); f.build.data.slips['POP-90002'] = [line]; done(f); }); // someone no line puts there
+  failsWith(/^slips "POP-90001": not as their own page words it/, f => { bar(f); f.person.bets = [line + ' ']; done(f); });
+  failsWith(/^slips "data.slips": expected an object/, f => { bar(f); f.build.data.slips = [line]; done(f); });
+});
+test('the slip on the wall: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  const tpl = fs.readFileSync(path.join(ROOT, 'world-view/template.html'), 'utf8');
+  const off = gate(tpl, 'SLIPS', false), on = gate(tpl, 'SLIPS', true);
+  assert.ok(tpl.includes('/*SLIPS{*/') && on.includes('DATA.slips') && on.includes("k: 'slips'"));
+  assert.ok(!/SLIPS\{|\}SLIPS|DATA\.slips|slipsList|k: 'slips'|'slips'/.test(off), 'slips code outside its switch blocks');
+  assert.ok(!/\/\*SLIPS\{\*\/|\/\*\}SLIPS\*\//.test(on), 'markers left on the page');
+});

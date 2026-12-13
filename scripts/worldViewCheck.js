@@ -766,6 +766,39 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // rows that name a place the page has no room for (a business or program on no street, a household not on a parcel)
     const roomIds = new Set(hoods.flatMap(h => spots(h).map(b => b?.id))); let lost = 0; for (const [k, rows] of placed) if (!roomIds.has(k)) lost += rows.length;
     if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the place, in ${inB} businesses, homes and programs; ${lost} more name a place with no room on the page`);
+    // SLIPS (the slip on the wall, 2026-12-13; build.js data.slips, only with SLIPS=1): the people a row of this cycle puts
+    // inside a bar on a street (the room room-kind.js gives the ledger row — BAR, not a club's room) who hold a slip
+    // still open on Casino_Ledger: each carries exactly their open slips, every one, in the tab's order, each line the
+    // engine's words for the slip (casinoBetWords_) as their own page words it; nobody else is on the board. A settled slip
+    // is never on it. Absent from a page built without the switch.
+    const slips = build.data?.slips;
+    if (slips !== undefined) {
+      if (!slips || typeof slips !== 'object' || Array.isArray(slips)) fail('slips', 'data.slips', 'expected an object');
+      else {
+        let words = null; try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { words = null; }
+        if (typeof words !== 'function') fail('slips', 'casinoBetWords_', 'the engine\'s bet words could not be read');
+        const usd = n => '$' + Math.round(n).toLocaleString('en-US'), lnm = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
+        const openOf = id => (sources.casino || []).filter(r => String(r.POPID || '').trim() === id && String(r.Status || '').trim() === 'open' && Number(r.Stake) > 0)
+          .map(r => 'Has ' + usd(Number(r.Stake)) + ' on ' + (typeof words === 'function' ? words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, lnm) : '?') + ', placed week ' + String(r.CyclePlaced).trim() + '.');
+        const inBar = new Set(), clubs = build.data?.club || {};
+        for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
+          const src = b && businesses.get(b.id); if (!src || clubs[b.id] || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
+          for (const f of placed.get(b.id) || []) inBar.add(f.id);
+        }
+        const pageBets = new Map(); for (const h of hoods) for (const p of h?.people || []) if (p?.id) pageBets.set(p.id, Array.isArray(p.bets) ? p.bets : []);
+        let sN = 0;
+        for (const [id, got] of Object.entries(slips)) {
+          if (!inBar.has(id)) { fail('slips', id, 'on the board, and no row of this cycle puts them inside a bar on a street'); continue; }
+          const want = openOf(id);
+          if (!Array.isArray(got) || !equal(got, want)) { fail('slips', id, `the board holds ${JSON.stringify(got).slice(0, 120)}, their open slips are ${JSON.stringify(want).slice(0, 120)}`); continue; }
+          if (!want.length) fail('slips', id, 'on the board with no open slip');
+          if (pageBets.has(id)) for (const x of got) if (!pageBets.get(id).includes(x)) fail('slips', id, `not as their own page words it: ${x.slice(0, 80)}`);
+          sN += got.length;
+        }
+        for (const id of inBar) if (!slips[id] && openOf(id).length) fail('slips', id, `inside a bar with ${openOf(id).length} open slip(s), none on the board`);
+        reports.push(`SLIPS ${Object.keys(slips).length} people a row puts in a bar hold ${sN} open slip(s)`);
+      }
+    }
   }
   // notices: every notice on a street is a row of this cycle (a Faith_Ledger row of that neighborhood, or a sports
   // feed row whose HomeNeighborhood it is), word for word; a faith notice at a building is at the business of the

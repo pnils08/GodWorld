@@ -168,7 +168,7 @@ const openStay = new Map();
 // and the row's own stake, payout and status. A payout includes the stake (engine.262), so what was won is
 // payout less stake. Open sports slips are counted per club for the game notice (data.bets).
 const nameOfEarly = id => { const L = ledgerEarly.get(id); return L ? (L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim()) : ''; };
-const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
+const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() }, openSlipsOf = new Map(); // openSlipsOf: the open slips' lines alone, by the row's Status (the slip on the wall, SLIPS=1)
 { let slips = [], words = null;
   try { slips = rd('Casino_Ledger'); } catch (e) { console.warn('world-view: no Casino_Ledger in the dump; no bets shown'); }
   try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { console.warn('world-view: the engine\'s bet words not read (' + e.message + '); no bets shown'); }
@@ -182,6 +182,7 @@ const betsOf = new Map(), openOn = { oaks: new Set(), as: new Set() };
       : /^void/.test(st) ? 'Their ' + $(stake) + ' on ' + on + ' came back, week ' + cs + '.' : '';
     if (!x) { console.warn('world-view: a slip with status "' + st + '" is not shown (' + r.WagerId + ')'); return; }
     if (!betsOf.has(id)) betsOf.set(id, []); betsOf.get(id).push(x);
+    if (st === 'open') { if (!openSlipsOf.has(id)) openSlipsOf.set(id, []); openSlipsOf.get(id).push(x); }
     if (st === 'open' && String(r.MarketId || '').indexOf('sports:') === 0) openOn[String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as'].add(id);
   }); }
 // Last night at a place (builder 2026-12-10: "Last night at a place"): a night line (source:prevEvening) whose tag
@@ -1025,9 +1026,24 @@ const data = {
   map: cityMap
 };
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
-
+// The slip on the wall (2026-12-13; SLIPS=1, off by default — absent without it, the page byte for byte the page before).
+// Someone a line of the week puts inside a bar (the room room-kind.js gives a business on a street: BAR, not a club's
+// room) who holds a slip still open on Casino_Ledger (Status open, whatever week it was placed): their open slips, each
+// line as their own page words it (betsOf). Which of them are in the room in the part shown is the page's (insideWho).
+// No game-night gate: no row puts anyone in a bar during a game (the feed carries no day or part; every open slip
+// rides on a game still to come — EventId next-<club> / c<next>:…).
+const SLIPS = process.env.SLIPS === '1';
+if (SLIPS) {
+  const sl = {};
+  hoods.forEach(h => h.biz.forEach(b => { if (club[b.id] || !b.inn || !ROOM_KIND(b.n, b.s, ROOMS, ROOM_TRADES).BAR) return; b.inn.forEach(m => { if (openSlipsOf.has(m.id)) sl[m.id] = openSlipsOf.get(m.id); }); }));
+  data.slips = sl;
+  console.log('slips: ' + Object.keys(sl).length + ' people a line puts in a bar hold an open slip' + (Object.keys(sl).length ? ' — ' + Object.keys(sl).map(id => nameOnRecord(id) + ' (' + sl[id].length + ')').join(', ') : ''));
+}
+// A switch's page code sits in template.html between /*NAME{*/ and /*}NAME*/: with the switch off the block goes,
+// markers and all, and the page is the page before byte for byte; on, only the markers go.
+const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { gate, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
@@ -1052,7 +1068,8 @@ const packData = d => {
 };
 const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
 const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__dirname, 'room-kind.js'), 'utf8') + '\n'; // always on the page: every room is read through it
-const out = tpl.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+const tplOn = gate(tpl, 'SLIPS', SLIPS);
+const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

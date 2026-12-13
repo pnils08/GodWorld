@@ -21,7 +21,7 @@ pointers:
 
 **Goal:** a followed citizen can be the victim of one of the week's crimes in their own neighborhood — more often where and when there is more crime — and it lands on their life by the crime's kind.
 
-**Rows:** engine.398 · **Owner:** research-build · **Base:** main after engine.400 is on PROD (the kinds).
+**Rows:** engine.398 · **Owner:** research-build · **Base:** main (engine.400 is on PROD, stage 138).
 
 ## Ground truth (rb re-read the load-bearing rows; full map in the ground-truth file)
 
@@ -51,7 +51,52 @@ pointers:
   - property: something stolen; money out at the ticket scale (`cityFine_(Income, 'ticket')` = min(Income × fineRateTicket, fineCapTicket); followed incomes p10 $58k / median $94.5k / p90 $166k → $290 / $473 / $500) via `cityChargeNetWorth_` (savings, else borrowed); tag Setback (composure −5, the ticket's); no hook. No treasury row (a thief is not the city).
   - violent: hurt, treated and sent home the same week — **no hospital stay, no Status change** (so no lifecycle death path, V6); a bigger composure knock (a new DIAL_MAP key, Design 4); a SAFETY story hook.
   - disorder: a rough night on the block; tag Friction (composure −2, the warning's); no money, no hook.
-- **Q3 — the lines.** agy drafts each pool, rb checks, the owner approves word for word (as the ECL lines were).
+- ~~Q3~~ **Ruled 2026-12-13: "Approve"** — the 24 lines below word for word (agy draft `output/antigravity/2026-12-13-draft-e398-victim-lines.md`), and the money line `[Money] replacing what was taken cost $N` / `… — borrowed to cover it`. rb's flag shown with them: violent 2, 5, 6, 8 go past "a cut lip at most" (hip, ribs, ankle brace, jaw), all home the same day.
+
+## The approved lines (2026-12-13, word for word)
+
+#### crime.victim.property
+
+| # | Text |
+|---|---|
+| 1 | came out of work to a cut lock on the rack and walked home carrying their bike helmet |
+| 2 | had their phone lifted near the train doors and borrowed a clerk's line at the station to call home |
+| 3 | watched a neighbor's porch recording of their package being taken and locked the side gate twice before bed |
+| 4 | came back to a broken car window and an empty trunk, then called a glass shop from the curb |
+| 5 | turned back to their patio table to find their coat stolen and shivered all the way through the ride home |
+| 6 | had a satchel snatched off their shoulder near the crosswalk and stood under a streetlight giving an officer the details |
+| 7 | found the shed door open and their lawn gear gone, then spent the afternoon fitting a heavier bolt |
+| 8 | felt a tug at their coat on the bus stairs and called their bank from the stop to freeze their cards |
+
+#### crime.victim.violent
+
+| # | Text |
+|---|---|
+| 1 | got shoved against a storefront in a scuffle and spent the evening icing a sore wrist after a clinic check |
+| 2 | got knocked down on the station stairs in a confrontation and rested a bruised hip at home after urgent care |
+| 3 | took a stray elbow outside a late show, had a cut lip checked, and still felt shaken at breakfast |
+| 4 | got pushed into a supply counter closing up work and took an ice pack home after the nurse cleared them |
+| 5 | took a hard shove near their front gate, got their bruised ribs checked at a clinic, and went straight home |
+| 6 | twisted an ankle pulling back from a lunge at the corner and came home from urgent care in a brace |
+| 7 | got slammed against a bus rail in an altercation, had a sore shoulder wrapped, and asked a friend for a ride |
+| 8 | stumbled against a parked fender in a late-night tussle, had medics check a bruised jaw, and went home shaken |
+
+#### crime.victim.disorder
+
+| # | Text |
+|---|---|
+| 1 | stood inside behind the chain while someone shouted on the landing and waited an hour after it cleared to sleep |
+| 2 | listened to a loud fight break out below their window and made tea long after the voices finally moved on |
+| 3 | heard glass shatter two doors down at midnight and stepped out at dawn to sweep stray shards off the sidewalk |
+| 4 | sat up while a restless crowd lingered on the corner for hours and only closed the blinds once the street emptied |
+| 5 | locked the work door early when a shouting match hit the curb and waited inside with coworkers until it cleared |
+| 6 | crossed to the far side of the bus shelter when a rowdy group blocked the bench and caught the next ride |
+| 7 | waited inside the cafe while a loud argument flared on the sidewalk and walked home by a quieter street |
+| 8 | heard someone pound on the lobby door before dawn and sat at the kitchen table with the radio low until light |
+
+#### money line
+
+`[Money] replacing what was taken cost $N` · `[Money] replacing what was taken cost $N — borrowed to cover it`
 
 ## Tasks
 
@@ -59,7 +104,7 @@ pointers:
 |---|------|-------|--------|
 | 1 | Ground truth | rb | done 2026-12-13 — Opus agent map, load-bearing rows re-read |
 | 2 | Q1, Q2 with the owner | rb · owner | done 2026-12-13 — Q1 "Looks right", Q2 "Approved" |
-| 3 | Lines: agy drafts, owner approves word for word | rb · agy · owner | not started |
+| 3 | Lines: agy drafts, owner approves word for word | rb · agy · owner | done 2026-12-13 — 24 lines + money line approved |
 | 4 | agy plan review, fold | rb · agy | not started |
 | 5 | Build on a branch from main (after engine.400 is live); node suites; agy diff review | rb | not started |
 | 6 | Sandbox: base vs candidate — the rest of the week identical (own stream); a planted arm with the dial raised on the bench so victims of each kind appear | rb | not started |
@@ -87,3 +132,4 @@ pointers:
 - 2026-12-13 (research-build) — Drafted from the Opus ground-truth map (G1–G66) while the engine.400 bench ran; Q1 to the owner.
 - 2026-12-13 (research-build) — Q1 ruled ("Looks right"); Q2 shown.
 - 2026-12-13 (research-build) — Q2 ruled ("Approved": property at the ticket scale, violent treated and sent home with no hospital stay, disorder a rough night). Lines to agy.
+- 2026-12-13 (research-build) — Q3 ruled: the 24 lines and the money line approved word for word. engine.400 live (stage 138); base is main.

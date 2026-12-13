@@ -116,8 +116,11 @@
     // ---------- new blocks, in brick and timber, among and behind the converted works ----------
     var pads = [];
     if (TK.blocks && TK.blocks.length) {
-      var rs = rng(hash(H.name + '|tech-shade')), boxes = [];
+      var rs = rng(hash(H.name + '|tech-shade')), boxes = [], bc = k.beacons || [], cranes = 0, drawn = [];
       TK.blocks.forEach(function (q) {
+        var x0 = q.s * (WALK + q.x), x1 = q.s * (WALK + q.x + q.d);
+        for (var bi2 = 0; bi2 + 2 < bc.length; bi2 += 3) if (bc[bi2 + 1] > 30 && Math.abs(bc[bi2 + 2] - q.z) < q.w / 2 + 3 && bc[bi2] > Math.min(x0, x1) - 3 && bc[bi2] < Math.max(x0, x1) + 3) { cranes++; return; } // (a crane stands there: no block through it)
+        drawn.push(q);
         var X = q.s * (WALK + q.x + q.d / 2), y0 = yAt(q.z), sh = 0.78 + rs() * 0.3;
         boxes.push({ x: X, y: y0 + q.h / 2 - 1.5, z: q.z, dx: q.d, h: q.h + 3, dz: q.w, c: sh });
         var top = y0 + q.h, fx = q.s * (WALK + q.x), pd = q.d * 0.55, pw = q.w * 0.7, pcx = fx + q.s * (pd / 2 + 1.2);
@@ -138,7 +141,7 @@
       var bmesh = new T.Mesh(blockGeo(T, boxes), bm); bmesh.receiveShadow = true; k.root.add(bmesh);
       // a covered bridge between two blocks of the far line, a floor below the lower roof: timber fins over its glass
       if (TK.bridge) {
-        var far = TK.blocks.filter(function (q) { return q.x >= 40; }), made = 0;
+        var far = drawn.filter(function (q) { return q.x >= 40; }), made = 0;
         for (var bi = 0; bi + 1 < far.length && made < 2; bi++) {
           var A = far[bi], B = far[bi + 1]; if (A.s !== B.s) continue;
           var za = A.z - A.w / 2, zb = B.z + B.w / 2, gap = za - zb; if (gap < 4 || gap > 24) continue;
@@ -225,7 +228,7 @@
     });
 
     // ---------- robots: each goes up and down its own clear stretch of the kerb and rests at its dock ----------
-    var bots = [], RX = ROAD + 0.32; // (its lane: on the kerb's inside edge, clear of where anyone walks, ROAD + 0.8 and out)
+    var bots = [], RX = ROAD + 0.26, BW = 0.34; // (its lane: on the kerb's inside edge, clear of where anyone walks, ROAD + 0.8 and out; BW its width)
     if (has('robot')) {
       var rr = rng(hash(H.name + '|tech-robots')), segs = [];
       [-1, 1].forEach(function (s) {
@@ -281,7 +284,7 @@
     if (botBody) { botBody.castShadow = true; bots.forEach(function (b, i) { [[220, 0.06, 0.16], b.hue, [220, 0.06, 0.3], IRON, [18, 0.9, 0.55]].forEach(function (c, j) { botBody.setColorAt(i * 5 + j, C.setHSL(c[0] / 360, c[1], c[2])); }); botLit.setColorAt(i * 2, C.setHSL(185 / 360, 0.7, 0.62)); botLit.setColorAt(i * 2 + 1, C.setHSL(0, 0.85, 0.55)); }); }
     if (drBody) drones.forEach(function (d, i) { [[220, 0.05, 0.22], [220, 0.05, 0.16], [220, 0.05, 0.16], [32, 0.45, 0.5]].forEach(function (c, j) { drBody.setColorAt(i * 4 + j, C.setHSL(c[0] / 360, c[1], c[2])); }); for (var j = 0; j < 4; j++) drRotor.setColorAt(i * 4 + j, C.setHSL(0, 0, 0.75)); drLit.setColorAt(i * 2, C.setHSL(0, 0.9, 0.55)); drLit.setColorAt(i * 2 + 1, C.setHSL(130 / 360, 0.9, 0.55)); });
     function put(im, n, x, y, z, sx, sy, sz, yaw) { M.compose(P.set(x, y, z), Q.setFromEuler(E.set(0, yaw || 0, 0)), S.set(sx, sy, sz)); im.setMatrixAt(n, M); }
-    var people = k.people || [], DBG = window.WV_DEBUG ? (window.__wvTech = { robots: bots.length, drones: drones.length, pads: pads.length, blocks: (TK.blocks || []).length, placed: placed, minP: 99, minS: 99, stops: 0 }) : null;
+    var people = k.people || [], DBG = window.WV_DEBUG ? (window.__wvTech = { robots: bots.length, drones: drones.length, pads: pads.length, blocks: (TK.blocks || []).length, blocksUnderCranes: typeof cranes === 'number' ? cranes : 0, placed: placed, minGap: 99, minP: 99, minS: 99, stops: 0 }) : null;
     if (DBG) DBG.bots = bots;
     function blocked(b, x) { // someone on the pavement within reach ahead of it, or close by: it stops for them
       for (var j = 0; j < people.length; j++) { var o = people[j]; if (o.x == null || o.z == null) continue; var dz = o.z - b.z, dx = Math.abs(o.x - x); if (dx < 0.95 && (Math.abs(dz) < 0.9 || (dz * b.dir > 0 && Math.abs(dz) < 1.8))) return true; }
@@ -301,15 +304,15 @@
             if ((tgt - b.z) * b.dir <= 0) { b.z = tgt; b.dir = -b.dir; b.wait = b.dir > 0 ? 6 + b.r() * 10 : 1.5 + b.r() * 3; } // at its dock it charges a while; at the far end it hands over and turns
           }
           var y = yAt(b.z) + PV0, yaw = b.dir > 0 ? 0 : Math.PI, bob = b.v > 0.05 ? Math.sin(t * 18 + i) * 0.006 : 0;
-          put(botBody, i * 5, x, y + 0.1, b.z, 0.38, 0.12, 0.62, yaw);            // wheels and skirt
-          put(botBody, i * 5 + 1, x, y + 0.34 + bob, b.z, 0.37, 0.36, 0.6, yaw);  // body
-          put(botBody, i * 5 + 2, x, y + 0.545 + bob, b.z, 0.35, 0.05, 0.56, yaw); // lid
-          put(botBody, i * 5 + 3, x + b.s * 0.11, y + 0.95 + bob, b.z - 0.22 * (b.dir > 0 ? -1 : 1), 0.015, 0.8, 0.015, 0); // whip
-          put(botBody, i * 5 + 4, x + b.s * 0.11, y + 1.28 + bob, b.z - 0.22 * (b.dir > 0 ? -1 : 1) + 0.09 * (b.dir > 0 ? 1 : -1), 0.01, 0.12, 0.18, 0); // its flag
-          put(botLit, i * 2, x, y + 0.42 + bob, b.z, 0.38, 0.04, 0.61, yaw);     // a lit band round it
+          put(botBody, i * 5, x, y + 0.1, b.z, BW, 0.12, 0.62, yaw);            // wheels and skirt
+          put(botBody, i * 5 + 1, x, y + 0.34 + bob, b.z, BW - 0.01, 0.36, 0.6, yaw);  // body
+          put(botBody, i * 5 + 2, x, y + 0.545 + bob, b.z, BW - 0.03, 0.05, 0.56, yaw); // lid
+          put(botBody, i * 5 + 3, x + b.s * 0.09, y + 0.95 + bob, b.z - 0.22 * (b.dir > 0 ? -1 : 1), 0.015, 0.8, 0.015, 0); // whip
+          put(botBody, i * 5 + 4, x + b.s * 0.09, y + 1.28 + bob, b.z - 0.22 * (b.dir > 0 ? -1 : 1) + 0.09 * (b.dir > 0 ? 1 : -1), 0.01, 0.12, 0.18, 0); // its flag
+          put(botLit, i * 2, x, y + 0.42 + bob, b.z, BW + 0.01, 0.04, 0.61, yaw);     // a lit band round it
           put(botLit, i * 2 + 1, x, y + 0.42 + bob, b.z - 0.31 * (b.dir > 0 ? -1 : 1), b.wait > 0 ? 0 : 0.2, 0.05, 0.02, 0); // its tail light, moving
           if (DBG) {
-            for (var j = 0; j < people.length; j++) { var o = people[j]; if (o.x == null) continue; var dd = Math.hypot(o.x - x, o.z - b.z); if (dd < DBG.minP) { DBG.minP = dd; DBG.minPAt = [H.name, Math.round(o.x * 100) / 100, Math.round(o.z * 10) / 10, Math.round(b.z * 10) / 10]; } }
+            for (var j = 0; j < people.length; j++) { var o = people[j]; if (o.x == null) continue; if (Math.abs(o.z - b.z) < 0.6) { var gp = Math.abs(o.x - x) - BW / 2 - 0.23; if (gp < DBG.minGap) DBG.minGap = gp; } var dd = Math.hypot(o.x - x, o.z - b.z); if (dd < DBG.minP) { DBG.minP = dd; DBG.minPAt = [H.name, Math.round(o.x * 100) / 100, Math.round(o.z * 10) / 10, Math.round(b.z * 10) / 10]; } }
             (k.solids || []).forEach(function (q) { if (q[3] === 'dock') return; var dd = Math.hypot(q[0] - x, q[1] - b.z) - q[2]; if (dd < DBG.minS) { DBG.minS = dd; DBG.minSAt = q[3]; } });
           }
         });

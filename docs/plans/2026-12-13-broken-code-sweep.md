@@ -44,7 +44,7 @@ pointers:
 |---|------|-------|--------|
 | 1 | Full run on main (runner), triage list | rb | done 2026-12-13 — 357 pass, 4 fail (lib/mags.searchDisk, lib/wakePerception, scripts/testNeighborhoodLoop, scripts/wakeHealthPerception), 38 skipped because their code reaches a paid client (maraM1 among them: unverified, not run) |
 | 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | done 2026-12-13 — all five back, verified at the line, landed (below) |
-| 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | first candidate LIVE 2026-12-13 06:23 — stage 141 @276 (22 files at `e3c698c84`, bench PASS ×2); second candidate (swallowed errors) building |
+| 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | first candidate LIVE 06:23 — stage 141 @276 (22 files at `e3c698c84`); second candidate LIVE 09:56 — stage 142 @277 (12 files at `92c206134`; bench: outcome tabs identical, 0 new Engine_Errors) |
 | 4 | Re-run the full suite on main; close | rb | not started |
 
 ## Results (2026-12-13)
@@ -112,3 +112,4 @@ pointers:
 - 2026-12-13 (research-build) — Dropped-write guards and the LastUpdated in-world change combined into one engine candidate with two small fixes; on the sandbox.
 - 2026-12-13 (research-build) — Swallowed-error audit: 25 findings; second engine candidate (no-behaviour-change fixes) building.
 - 2026-12-13 (research-build) — First engine candidate bench PASS (LastUpdated the only changed column, 1,078 in-world) and LIVE stage 141 @276.
+- 2026-12-13 (research-build) — Second engine candidate (swallowed-error pass) bench PASS and LIVE stage 142 @277.

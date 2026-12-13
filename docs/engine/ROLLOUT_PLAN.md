@@ -81,6 +81,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.295 | Club books + owner's loss LIVE stage 126 @261 with the two Oaks cells. Read C120 Sun 2026-12-13 (tax day). Then loss lines (Task 6) | live-observing | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
 | pipeline.133 | One city: the hood table counts every resident. LIVE stage 127 @262. Read C120 Sun 2026-12-13; then how the desks cover it, 4 weeks | live-observing | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
 | engine.404 | Small visits to care: seen and home the same week, city count + named few. LIVE stage 131 @266 + 50 lines. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
+| engine.399 | The reported crime count: readers see reported incidents and arrests ÷ reported. LIVE stage 134 @269, readers on main. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-the-reported-crime-count]] |
+| engine.400 | Crime record true-up: own crime counted, kinds, fines by kind, short weeks. LIVE stage 138 @273 (bench PASS). Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -91,25 +93,23 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
+| engine.398 | Crime has victims (builder 12-10): a followed citizen can be a crime victim, by kind, as the hood's crime rises. Rulings and lines in; building on e398 | in-progress | research-build | [[../plans/2026-12-13-crime-has-victims]] |
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.403 | Housing demand: entry-only + wordings @264, move lines @265 LIVE. Read C120 Sun 2026-12-13: few moves, each with an approved line. Readers' words left | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| engine.403 | Housing demand: entry-only, move lines, labels; off crisis signs, Friction, debt, schools, QoL. All LIVE @274. Read C120 Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.400 | Crime record true-up (builder 12-10): own crime counts, incidents by kind, fines by severity, short weeks marked; dead crime helpers out. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
-| engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
-| engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
+| infrastructure.22 | Broken code sweep (builder 12-13 "use as many agents as needed"): every failing suite triaged and fixed; bugs found fixed or filed. After engine.398 | ready | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Street look and a trade's own room on (12-12), live at the C120 publish. Next: README §Next up — C120 read | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
-| engine.376 | Crime detail kept (builder 12-05): the cleared-case count behind the clearance rate. Hospital half moved to engine.404. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §7 |
 | engine.382 | The fund reaches who it is for (12-08, rulings 3–4): priced-out test; off-ledger dollars on record (ruling 2 moot after engine.381). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · G-EC51 |
 | engine.383 | Pressure eases while an initiative is in motion (12-08, ruling 7), no made-up rate. Hook half folded into engine.381 (12-11). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · G-EC51 |
 | engine.384 | Housing events on both records: sale, purchase, forced sale, settled-in, grant on cell and log; 'staying put' skips a mover; Who Lived It names them. Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · `output/production_log_run_cycle_c119_gaps.md` G-EC51 |

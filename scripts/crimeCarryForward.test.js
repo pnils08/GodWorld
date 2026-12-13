@@ -89,8 +89,15 @@ console.log('═══ 1 — first run seeds the level from last cycle\'s observ
   check('1b Piedmont Ave level starts at its C106 index 22, not the authored 25', Math.abs(pa.propertyLevel - 22) <= 3.5, String(pa.propertyLevel));
   check('1c every hood carries all three level columns as finite numbers',
     NM.every(h => [r.written[h].propertyLevel, r.written[h].violentLevel, r.written[h].qolLevel].every(x => isFinite(x) && x > 0)));
-  check('1d the row data written to the tab carries 13 columns in CRIME_METRICS_HEADERS order (engine.235 K–M)',
-    sb.CRIME_METRICS_HEADERS.length === 13 && sb.crimeMetricsRowData_('X', dt, 107).length === 13 && sb.crimeMetricsRowData_('X', dt, 107)[7] === dt.propertyLevel);
+  // engine.399: 13 → 16 on purpose (ReportedIncidents, ReportingRate, ReportedClearance at N–P)
+  check('1d the row data written to the tab carries 24 columns in CRIME_METRICS_HEADERS order (engine.235 K–M, engine.399 N–P, engine.400 Q–X)',
+    sb.CRIME_METRICS_HEADERS.length === 24 && sb.crimeMetricsRowData_('X', dt, 107).length === 24 && sb.crimeMetricsRowData_('X', dt, 107)[7] === dt.propertyLevel);
+  check('1d2 the reported pair lands at N–O, the reader clearance cell P is blank until Phase 4 fills it',
+    (() => { const row = sb.crimeMetricsRowData_('X', dt, 107), H = sb.CRIME_METRICS_HEADERS;
+      return row[H.indexOf('ReportedIncidents')] === dt.reportedIncidentCount && row[H.indexOf('ReportingRate')] === dt.reportingRate &&
+        row[H.indexOf('ReportedClearance')] === '' && Number.isInteger(dt.reportedIncidentCount); })());
+  check('1d3 a caller with no reported fields writes blanks, never undefined — and (engine.400) a blank response time and clearance, never 8 / 0.35',
+    (() => { const row = sb.crimeMetricsRowData_('X', { propertyCrimeIndex: 40 }, 107); return row.length === 24 && row.slice(13).every(v => v === '') && row[3] === '' && row[4] === ''; })());
   check('1e a blank level cell reads null, never 0 (getCrimeMetrics_ contract)',
     (() => { const rows = [['Neighborhood', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'IncidentCount', 'LastUpdated', 'PropertyLevel', 'ViolentLevel', 'QolLevel'], ['H', 40, 30, 8, 0.3, 4, 106, '', '', '']];
       sb.getCrimeMetrics_ = undefined; load(sb, 'utilities/ensureCrimeMetrics.js');
@@ -282,14 +289,15 @@ console.log('═══ 10q — quality of life is read from the hood\'s own meas
   check('10q-a same crime, twice the joblessness → lower quality of life (' + cx.byHood.A.qualityOfLifeIndex + ' > ' + cx.byHood.B.qualityOfLifeIndex + ')', cx.byHood.A.qualityOfLifeIndex > cx.byHood.B.qualityOfLifeIndex);
   check('10q-b safetyIndex keeps the crime-only reading', cx.byHood.B.safetyIndex === 0.5);
   cx = mk(); sb.applyHoodLifeQuality_(cx, { A: demo(50), B: demo(50), C: demo(50) }, { A: st(12, 0, 0.4), B: st(8, 6, 0.1), C: st(8, 0, 0.4) }, ['A', 'B', 'C']);
-  check('10q-c a busy street lifts it, housing pressure and a low mood cut it (A ' + cx.byHood.A.qualityOfLifeIndex + ' > C ' + cx.byHood.C.qualityOfLifeIndex + ' > B ' + cx.byHood.B.qualityOfLifeIndex + ')',
+  check('10q-c a busy street lifts it, a low mood cuts it (A ' + cx.byHood.A.qualityOfLifeIndex + ' > C ' + cx.byHood.C.qualityOfLifeIndex + ' > B ' + cx.byHood.B.qualityOfLifeIndex + ')',
     cx.byHood.A.qualityOfLifeIndex > cx.byHood.C.qualityOfLifeIndex && cx.byHood.C.qualityOfLifeIndex > cx.byHood.B.qualityOfLifeIndex);
   cx = mk(); sb.applyHoodLifeQuality_(cx, { A: demo(50), B: demo(50), C: demo(50) }, base, ['A', 'B', 'C']);
   check('10q-d a hood at the city middle on everything reads 0.5', cx.byHood.A.qualityOfLifeIndex === 0.5);
-  // the medians count zeros and negatives (crimeMedian_ drops them — right for crime, wrong here):
-  // most hoods at HousingPressure 0 means 0 IS the middle, so a hood at 0 gets no housing bonus
-  cx = mk(); sb.applyHoodLifeQuality_(cx, { A: demo(50), B: demo(50), C: demo(50) }, { A: st(8, 0, 0.4), B: st(8, 0, 0.4), C: st(8, 5, 0.4) }, ['A', 'B', 'C']);
-  check('10q-e housing median counts the zero hoods — A at 0 gets no housing part (' + cx.byHood.A.qolParts.housing + ')', cx.byHood.A.qolParts.housing === 0);
+  // engine.403 (ruled 2026-12-13): the housing number is no part of quality of life — a hood at 10 reads as one at 0.
+  cx = mk(); sb.applyHoodLifeQuality_(cx, { A: demo(50), B: demo(50), C: demo(50) }, { A: st(8, 10, 0.4), B: st(8, 0, 0.4), C: st(8, 0, 0.4) }, ['A', 'B', 'C']);
+  check('10q-e engine.403 a hood at 10 on the housing number has the quality of life of one at 0 (' + cx.byHood.A.qualityOfLifeIndex + ' = ' + cx.byHood.B.qualityOfLifeIndex + '), and no housing part',
+    cx.byHood.A.qualityOfLifeIndex === cx.byHood.B.qualityOfLifeIndex && !('housing' in cx.byHood.A.qolParts));
+  // the medians count zeros and negatives (crimeMedian_ drops them — right for crime, wrong for sentiment):
   cx = mk(); sb.applyHoodLifeQuality_(cx, { A: demo(50), B: demo(50), C: demo(50) }, { A: st(8, 0, -0.2), B: st(8, 0, -0.1), C: st(8, 0, 0.3) }, ['A', 'B', 'C']);
   check('10q-f mood median counts negative sentiment — B at the middle (−0.1) gets no mood part', Math.abs(cx.byHood.B.qolParts.mood) < 1e-9);
 }
@@ -365,7 +373,8 @@ console.log('═══ 12 — contract guard: the dead v1.2 crime names stay dea
   const pkt = fs.readFileSync(path.join(ROOT, 'phase10-persistence/buildCyclePacket.js'), 'utf8');
   const read = (pkt.match(/crimeCity\.([A-Za-z]+)/g) || []).map(x => x.split('.')[1]);
   check('12b every crimeCity.<key> the cycle packet prints is a key calculateCityWideFromMap_ returns (' + read.join(', ') + ')',
-    read.length === 5 && read.every(k => keys.indexOf(k) >= 0), JSON.stringify({ read, keys }));
+    // engine.399: 5 → 4 on purpose — the packet's clearance is the reported clearance off S.careJusticeDemand, not crimeCity
+    read.length === 4 && read.indexOf('totalReportedIncidents') >= 0 && read.every(k => keys.indexOf(k) >= 0), JSON.stringify({ read, keys }));
 }
 // ── 13. engine.365 — incidents follow residents; per-event additions stay whole ──────────────
 console.log('═══ 13 — engine.365: a hood\'s incidents follow its residents at its own level');

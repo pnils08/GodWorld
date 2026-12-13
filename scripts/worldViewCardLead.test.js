@@ -54,3 +54,19 @@ test('a retiree\'s everyday line is an ordinary day; ties and family lines take 
   for (const t of ['Bond', 'ConnectionMaintained', 'Daily-Family-Up-M', 'Neighborhood-Family-Up-S']) assert.deepEqual(kindOf(t), ['t', 6], t);
   for (const t of ['ConnectionWithdrawn', 'TrustGuarded', 'Daily-Family-Down-S']) assert.deepEqual(kindOf(t), ['h', 6], t);
 });
+
+test('a bad week\'s own lines take the hard color: a ticket, a layoff, a lost bet, a closed venture lead nothing (infrastructure.22 K5)', () => {
+  // Setback is the chaos cars' victim line (ticket, parking_ticket, lost_package, mail_theft_reported), composure -5
+  for (const t of ['Setback', 'Setback|chaos_cars|street_sweeper|chaosOutcome:parking_ticket', 'Setback|chaos_cars|cop_car', 'Setback|chaos_cars|mail|chaosOutcome:mail_theft_reported',
+    'Career-Layoff', 'RoutineRetrenched', 'Casino-Loss-S', 'Casino-Loss-M', 'Casino-Loss-L']) assert.deepEqual(kindOf(t, 'a bad week'), ['h', 6], t);
+  // Stumble sits with its pressure siblings
+  assert.deepEqual(kindOf('Stumble'), kindOf('Friction')); assert.deepEqual(kindOf('Stumble'), ['h', 3]);
+  // a ticket never outranks a day's ordinary line, and an arrest or a hospital stay still leads it
+  assert.equal(lead([['Setback|chaos_cars|cop_car', 'Cop car: ticket.'], ['Neighborhood-Sociability-Up-M', 'a quiet afternoon']]), 'Cop car: ticket.');
+  assert.equal(lead([['Neighborhood-Sociability-Up-M', 'a quiet afternoon'], ['Setback|chaos_cars|cop_car', 'Cop car: ticket.']]), 'a quiet afternoon');
+  assert.equal(lead([['Setback', 'a ticket'], ['Hospitalized', 'in hospital']]), 'in hospital');
+  // the gains beside them stay ordinary, and the lines ruled everyday stay as they were
+  for (const t of ['Casino-Win-S', 'Casino-Win-L', 'Career-Hired']) assert.notEqual(kind(t), 'h', t);
+  assert.deepEqual(kindOf('Health', 'slept badly for a few nights running'), ['p', 6]);
+  assert.deepEqual(kindOf('Care-Visit|care_visit|kind:migraine'), ['p', 6]);
+});

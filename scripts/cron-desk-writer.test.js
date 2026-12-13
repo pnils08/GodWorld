@@ -20,7 +20,7 @@ const {
   const grid = [head, ['119', 'city', 'covered-sum', '36', '2', '34', '69', '1', '68', '68'], ['119', 'unallocated', 'tracked-outside-table', '0', '0', '0', '0', '0', '0', '0']];
   assert.deepStrictEqual(privateRowsOff('Care_Justice_Census', grid), [['Cycle', 'GeographicScope', 'TotalIntakes', 'ClosingOccupancy', 'BedsOccupied'], ['119', 'city', '36', '69', '68'], ['119', 'unallocated', '0', '0', '0']]);
   assert.ok(!/tracked|other ?resident/i.test(JSON.stringify(privateRowsOff('Care_Justice_Census', grid))));
-  assert.deepStrictEqual(CENSUS_SPLIT_COLS, ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis']);
+  assert.deepStrictEqual(CENSUS_SPLIT_COLS, ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis', 'ModelShortBy']);
   assert.strictEqual(privateRowsOff('Crime_Metrics', grid), grid);
   console.log('cron-desk-writer p133 census split tests: PASS');
 }

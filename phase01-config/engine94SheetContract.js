@@ -282,7 +282,6 @@ var ENGINE396_CONFIG_SEEDS = [
   ['schoolQuarterCycles', 13, 'engine.396 the school quarter: school money moves on the weeks of the sim year where (week - schoolQuarterOffset) divides by this; 0 = school money never moves', 0, 52, true],
   ['schoolQuarterOffset', 0, 'engine.396 the school quarter: weeks the quarter is shifted by (0 with 13 = weeks 13, 26, 39, 52)', 0, 51, true],
   ['publicSchoolYearlyCostPerChild', 0, 'engine.396 the city\'s yearly public-school spend per student at a city-median-rent hood (a hood pays this x its rent ratio, a quarter at a time, as one City_Treasury EXPENSE PUBLIC-SCHOOLS); what was paid per student becomes the hood Funding. 0 = nothing is paid and Funding is untouched', 0, 1000000, false],
-  ['schoolPressureWeight', 0.2, 'engine.396 school drift: weight of a hood\'s HousingPressure over the city median against its schools (0.2 = the divide-by-5 the code carried; 0 = pressure does not touch schools)', 0, 5, false],
   ['schoolFundingWeight', 2, 'engine.396 school drift: weight of a hood\'s Funding over the reference (the city median, or schoolFullFundingPerChild when set)', 0, 20, false],
   ['schoolInitiativeWeight', 10, 'engine.396 school drift: weight of a school-quality effect landing on the hood (a delivering education initiative, a passed school motion, a standing school)', 0, 100, false],
   ['schoolFundingFloor', 1, 'engine.396 school drift: the lowest level (1-10) money alone can pull a hood\'s schools toward; 1 = no floor above the scale\'s own', 1, 10, false],

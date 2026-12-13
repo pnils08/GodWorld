@@ -140,6 +140,18 @@ The idea (§Next up, Ideas): the famous person's own page says where they were s
 - **What would make it buildable:** the night's carry keeping the seen person's POPID and the line tagging it (e.g. `seen:POP-…`); an engine change, not the page's.
 - **Scandal lines** (`Scandal-Composure-Down-<band>`, `phase07-evening-media/citizenScandal.js:123`; bench C120: 1, C119: 0) are on the scandal citizen's own record with no seer and no place: a different kind, already shown as an ordinary line on their page.
 
+## A seat's week on the holder's own page (2026-12-13; `SEATWEEK=1`, off until seen)
+
+The idea (§Next up, Ideas): city hall's "Worked this week" (work list N15) also on the seat holder's own page, with the streets the initiative touches as links.
+
+- **Rows:** `Initiative_Tracker` rows with `LastWorkCycle` = this cycle; each seat its `LastWorkSeat` names (`civic-office-council-d<N>` = District N, `civic-office-mayor` = the mayor, `scripts/civicSeat.js`; a `proj-` office is no seat); the holder is the active `Civic_Office_Ledger` row's `PopId`. C119: 4 initiatives worked by 6 seats (Mayor and District 9: Laurel Neighborhood Patch and Clean-Up; District 1 and 5: Oakland Youth Apprenticeship Pipeline; District 3: Fruitvale Transit Hub Phase II — Visioning; District 7: Temescal Community Health Center); all six holders are on a street (Avery Santana, Warren Ashford on Rockridge; Denise Carter on West Oakland; Rose Delgado on Fruitvale; Janae Rivers on Piedmont Ave; Terrence Mobley on Uptown). Bench C120: none worked (no `LastWorkCycle` 120).
+- **Streets:** the row's `AffectedNeighborhoods`, split on `,` / `;` as the initiative notices split it; C119 every name is one of the 22 streets (Fruitvale; Temescal; West Oakland, East Oakland, Fruitvale; Laurel). A name that is not a street is shown as plain words.
+- **Built:** `build.js` keeps, beside `offices.worked`, the same pairs under the holder's POPID (`seatWeekOf`); `who(id)` puts them on the person as `sw: [{ t, i, s }]` (seat, initiative name, streets). `template.html` (`startVisit`, between `/*<SEATWEEK*/` and `/*SEATWEEK>*/`): a "Worked this week" list after "Through the day": the seat in grey, the initiative's name, and under it each street as a link that goes to that street. No new words: the heading is city hall's, the seat and name are city hall's.
+- **The switch:** `SEATWEEK=1`. Off, `build.js` drops the template block, markers and all (`blocks`), and fills no `sw`: the page is byte-identical to the page before (`cmp`, both weeks).
+- **Check rule `seatweek`:** with the switch on, every person on a street carries exactly the pairs the tracker and the offices record give their POPID, in order, and nobody else carries one; a seat id printed fails; with it off, any `sw` fails. The check reads the switch from `build.js` (`SEATWEEK` on its exports), so run it with the switch set as the page was built. Failing cases in `worldViewCheck.test.js` (left off, last week's work, a street dropped or invented, a seat id, an inactive seat, another seat, switch off).
+- **Proof:** C119 and bench C120 off: `cmp` identical, page check PASS. On: page check PASS (C119 "seat week: 6 holder(s)", C120 0); headless load no page error; Denise Carter's three streets, East Oakland tapped, lands on East Oakland.
+- **Open:** the street link goes to the street, not to the initiative's notice on it; the words need a yes before the switch goes on.
+
 ## Builder rulings (2026-11-10)
 
 - Layout latitude: "The landmass doesn't need to be a 1 for 1 with real Oakland, who you set the hood parcel and where landmarks appear is your call based on fit." Where a street runs and where a set piece stands are drawing choices; names and character still come from canon.

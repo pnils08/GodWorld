@@ -237,6 +237,7 @@ function who(id) {
   if (paidOf.has(id)) o.paid = paidOf.get(id);
   if (paperOf.has(id)) o.paper = paperOf.get(id);
   if (nightOf.has(id)) o.ln = nightOf.get(id);
+  if (seatWeekOf.has(id)) o.sw = seatWeekOf.get(id);
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -344,6 +345,9 @@ bizById.forEach((b, id) => {
 // whose Sector is the municipal government. Elected citywide seats first (the mayor leading), the council by
 // district, then every other seat. Title, holder and id are the row's own; nothing else of the row is shown.
 let offices = null;
+// A seat's week on the holder's own page (SEATWEEK=1; off until seen): the same pairs as "Worked this week" below, under
+// the holder's POPID — the seat, the initiative's name, and the streets its AffectedNeighborhoods names, as written.
+const SEATWEEK = process.env.SEATWEEK === '1', seatWeekOf = new Map();
 { let rows = []; try { rows = rd('Civic_Office_Ledger'); } catch (e) { console.warn('world-view: no Civic_Office_Ledger in the dump; city hall lists no seats'); }
   const act = rows.filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
   const seat = r => { const o = { t: String(r.Title).trim(), n: String(r.Holder).trim() }; if (/^POP-\d+$/.test(String(r.PopId || '').trim())) o.id = String(r.PopId).trim(); return o; };
@@ -360,6 +364,8 @@ let offices = null;
   inits.filter(r => String(r.LastWorkCycle || '').trim() === CYCLE && String(r.Name || '').trim()).forEach(r => String(r.LastWorkSeat || '').split(',').map(x => x.trim()).forEach(sid => {
     const d = /^civic-office-council-d(\d+)$/.exec(sid), row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && elected(a)) : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title).trim())) : null;
     if (row) worked.push(Object.assign(seat(row), d ? { t: 'District ' + d[1] } : {}, { init: String(r.Name).trim() }));
+    const w = worked[worked.length - 1];
+    if (SEATWEEK && row && w.id) { if (!seatWeekOf.has(w.id)) seatWeekOf.set(w.id, []); seatWeekOf.get(w.id).push({ t: w.t, i: w.init, s: String(r.AffectedNeighborhoods || '').split(/\s*[,;]\s*/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean) }); }
   }));
   worked.sort((a, b) => (a.t === 'Mayor' ? 0 : Number(a.t.replace(/\D/g, '')) || 99) - (b.t === 'Mayor' ? 0 : Number(b.t.replace(/\D/g, '')) || 99));
   if (worked.length) o.worked = worked;
@@ -1027,7 +1033,7 @@ const data = {
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
 
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { SEATWEEK, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
@@ -1052,7 +1058,10 @@ const packData = d => {
 };
 const dataText = JSON.stringify(process.env.NOPACK ? data : packData(data)).replace(/</g, '\\u003c');
 const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__dirname, 'room-kind.js'), 'utf8') + '\n'; // always on the page: every room is read through it
-const out = tpl.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+// A switch's page code sits in template.html between /*<NAME*/ and /*NAME>*/; with the switch off the block goes, markers
+// and all, and the page is the page without it byte for byte.
+const blocks = (t, on) => Object.keys(on).reduce((x, k) => x.replace(new RegExp('/\\*<' + k + '\\*/([\\s\\S]*?)/\\*' + k + '>\\*/', 'g'), (m, body) => (on[k] ? body : '')), t);
+const out = blocks(tpl, { SEATWEEK }).replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);

@@ -620,3 +620,25 @@ test('someone the fire took off the ledger this cycle is proven by their Citizen
   const back = withGone(fixture()); back.sources.ledger.push({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', Neighborhood: back.hood.name, BirthYear: 2000, Gender: 'male', RoleType: 'SYNTHETIC gone role' });
   assert.ok(check(back).some(s => s.startsWith('gone ')));
 });
+test('a seat\'s week (SEATWEEK): the holder\'s page carries their seat\'s worked initiatives and streets, exactly, and only with the switch on', () => {
+  const seatWeek = f => {
+    f.build.SEATWEEK = true;
+    f.sources.offices = [{ Title: 'Councilmember', Holder: f.person.n, PopId: 'POP-90001', District: 'D3', Type: 'elected', Status: 'active' },
+      { Title: 'Mayor', Holder: 'SYNTHETIC Citizen Two', PopId: 'POP-90002', District: '', Type: 'elected', Status: 'active' }];
+    f.sources.initiatives = [{ InitiativeID: 'INIT-901', Name: 'SYNTHETIC Initiative', LastWorkCycle: '115', LastWorkSeat: 'civic-office-council-d3, civic-office-mayor', AffectedNeighborhoods: 'SYNTHETIC District, SYNTHETIC Elsewhere' },
+      { InitiativeID: 'INIT-902', Name: 'SYNTHETIC Old Work', LastWorkCycle: '114', LastWorkSeat: 'civic-office-council-d3', AffectedNeighborhoods: 'SYNTHETIC District' }];
+    f.person.sw = [{ t: 'District 3', i: 'SYNTHETIC Initiative', s: ['SYNTHETIC District', 'SYNTHETIC Elsewhere'] }];
+    return f;
+  };
+  assert.deepEqual(check(seatWeek(fixture())), []);
+  rejects('seatweek', f => { seatWeek(f); delete f.person.sw; });                                             // their seat worked one; the page says nothing
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].i = 'SYNTHETIC Old Work'; });                      // last week's work
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].s = ['SYNTHETIC District']; });                    // a street left off
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].s.push('SYNTHETIC Invented'); });                  // a street the row does not name
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].t = 'civic-office-council-d3'; });                 // a seat id printed
+  rejects('seatweek', f => { seatWeek(f); f.sources.offices[0].Status = 'inactive'; });                     // not their seat this week
+  rejects('seatweek', f => { seatWeek(f); f.sources.initiatives[0].LastWorkSeat = 'civic-office-council-d4'; });
+  rejects('seatweek', f => { seatWeek(f); f.build.SEATWEEK = false; });                                     // switch off: the page carries none of it
+  const off = fixture(); off.sources.initiatives = seatWeek(fixture()).sources.initiatives; off.sources.offices = seatWeek(fixture()).sources.offices;
+  assert.deepEqual(check(off), []);                                                                         // switch off, nothing on the page: passes
+});

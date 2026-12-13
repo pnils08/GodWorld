@@ -278,6 +278,27 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
     }
   }
+  // A seat's week (SEATWEEK): a person's `sw` is each pair "Worked this week" is made of whose seat row carries their POPID
+  // — the seat (District N / Mayor), the initiative's Name, and the streets its AffectedNeighborhoods names, in the
+  // tracker's order; nobody else carries one. With the switch off nobody carries one at all.
+  {
+    const cyc = String(build.data.cycle), act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+    const want = new Map();
+    for (const r of (sources.initiatives || [])) { if (String(r.LastWorkCycle || '').trim() !== cyc || !String(r.Name || '').trim()) continue;
+      for (const sid of String(r.LastWorkSeat || '').split(',').map(x => x.trim())) { const d = /^civic-office-council-d(\d+)$/.exec(sid);
+        const row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && String(a.Type || '').trim().toLowerCase() === 'elected') : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title || '').trim())) : null;
+        const id = row && String(row.PopId || '').trim(); if (!row || !/^POP-\d+$/.test(id)) continue;
+        if (!want.has(id)) want.set(id, []);
+        want.get(id).push({ t: d ? 'District ' + d[1] : String(row.Title).trim(), i: String(r.Name).trim(), s: String(r.AffectedNeighborhoods || '').split(/\s*[,;]\s*/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean) }); } }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (!build.SEATWEEK) { if (p.sw !== undefined) fail('seatweek', p.id, 'carries a seat\'s week with the switch off'); return; }
+      if (p.sw !== undefined && /civic-office|proj-/.test(JSON.stringify(p.sw))) fail('seatweek', p.id, 'a seat id is printed');
+      if (!equal(p.sw || null, want.get(p.id) || null)) fail('seatweek', p.id, `the page says ${JSON.stringify(p.sw || null).slice(0, 160)}; the tracker and the offices record say ${JSON.stringify(want.get(p.id) || null).slice(0, 160)}`);
+      if (p.sw) n++;
+    }));
+    if (build.SEATWEEK) reports.push('seat week: ' + n + ' holder(s) on a street with their seat\'s work this week (' + want.size + ' holder(s) worked)');
+  }
   // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
   // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
   // needs a boom above 0), and never on a lot somebody on record lives or trades in unless it is a firm of the boom's.

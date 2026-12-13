@@ -151,10 +151,18 @@ for (const pressure of ['housingPressure', 'crimeIndex']) {
     return { ctx, tags: writes.filter(x => x.tab === 'LifeHistory_Log').map(x => x.row[3]) };
   }
   const ordinary = neighborhoodRun(false), stressed = neighborhoodRun(true);
-  assert(`S451/engine.299 the hood line carries the hood's trajectory, never its rank (growth Up, decay Down); ${pressure} still tints Friction`,
-    JSON.stringify(ordinary.tags) === '["Neighborhood-Outabout-Up-S","Neighborhood-Outabout-Down-S"]' &&
-    stressed.tags[0] === 'Friction' && counts(stressed.ctx, 'Friction')[0] === 1,
-    JSON.stringify({ ordinary: ordinary.tags, stressed: stressed.tags }));
+  // engine.403 (ruled 2026-12-12): the housing number is demand and never tints; crime over its bar still does.
+  if (pressure === 'housingPressure') {
+    assert('engine.403 a hood high on the housing number draws no Friction line — its residents keep the ordinary hood line',
+      JSON.stringify(ordinary.tags) === '["Neighborhood-Outabout-Up-S","Neighborhood-Outabout-Down-S"]' &&
+      JSON.stringify(stressed.tags) === JSON.stringify(ordinary.tags) && counts(stressed.ctx, 'Friction')[0] === 0,
+      JSON.stringify({ ordinary: ordinary.tags, stressed: stressed.tags }));
+  } else {
+    assert(`S451/engine.299 the hood line carries the hood's trajectory, never its rank (growth Up, decay Down); ${pressure} still tints Friction`,
+      JSON.stringify(ordinary.tags) === '["Neighborhood-Outabout-Up-S","Neighborhood-Outabout-Down-S"]' &&
+      stressed.tags[0] === 'Friction' && counts(stressed.ctx, 'Friction')[0] === 1,
+      JSON.stringify({ ordinary: ordinary.tags, stressed: stressed.tags }));
+  }
   // engine.299: a hood with no trajectory gives the line no sign — nothing written, the skip counted.
   {
     const ctx = context(rows.map(r => r.slice())); ctx.rng = () => 0;

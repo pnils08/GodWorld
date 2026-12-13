@@ -692,14 +692,16 @@ function runNeighborhoodEngine_(ctx) {
       var entry = picked.t;
       var entryDial = picked.d;
 
-      // engine.176 (S438): a hood under PERSISTED pressure (Neighborhood_Map via
+      // engine.176 (S438): a hood over the PERSISTED crime bar (Neighborhood_Map via
       // S.neighborhoodState — never the same-cycle pulse) tints this citizen's
       // neighborhood line to a pressure tag instead of the ordinary sociability
       // line. Claims the citizen's one pressure tag for the cycle (Neighborhoods
       // runs before Career/Money/Migration), so the collision emitters skip.
+      // engine.403 (ruled 2026-12-12): the hood's HousingPressure is housing demand and
+      // never tints — it used to, at dialHoodPressureBar (39 lines at C119, none from
+      // crime). That World_Config key now has no reader. Crime is the one trigger left.
       var hoodSt = S.neighborhoodState ? S.neighborhoodState[neighborhood] : null;
-      if (hoodSt && ((Number(hoodSt.housingPressure) >= pressureBar_(ctx, 'dialHoodPressureBar')) ||
-                     (Number(hoodSt.crimeIndex) >= hoodCrimeBar_(ctx, S)))) {
+      if (hoodSt && (Number(hoodSt.crimeIndex) >= hoodCrimeBar_(ctx, S))) {
         var tintTag = emitPressureTag_(ctx, row, iLife, String(row[iPopID] || ''), 'hood', pressureText_('hood', cycle + r),
           { name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(), hood: neighborhood });
         if (tintTag) {

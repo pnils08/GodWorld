@@ -1,0 +1,105 @@
+---
+title: Crime Record True-Up Plan
+created: 2026-12-12
+updated: 2026-12-12
+type: plan
+tags: [engine, crime, justice, draft]
+sources:
+  - docs/research/2026-12-09-grok-crime-system.md §Builder ruling (2026-12-10), findings 4–7
+  - phase05-citizens/runConductEngine.js:205-370 (moral test, write path)
+  - utilities/compressLifeHistory.js:1505-1509 (crimeReach)
+  - phase03-population/updateCrimeMetrics.js:652-712 (levels, incident count)
+  - phase04-events/careJusticeService.js:277-300, :354-400 (charges, the short model)
+  - phase05-citizens/judicialLifecycle.js:182-215, :501-530, :695-712 (case door, court take)
+  - live Simulation_Ledger DialState + LifeHistory_Log, read 2026-12-12
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.400"
+  - "[[2026-12-12-the-reported-crime-count]] — engine.399, the base this is cut on"
+  - "[[2026-12-10-crime-readers-know-the-data-set]] — where the row came from"
+---
+
+# Crime Record True-Up Plan
+
+**Rulings (2026-12-10, docs/research/2026-12-09-grok-crime-system.md §Builder ruling):** a tracked citizen's own crime — **"Count it"** (adds to the hood's incidents, can become a charge and a court case) · incident kinds — **"Split by kind"** (property, violent, disorder) · fines — **"Fines by severity"** (a cleared unnamed charge priced by its kind's severity, not all minor) · the census — **"Mark short weeks"** (a week the model came up short shows on the row) · arrest base — **"All crime"**, no change. The dead-helper and stale-header cleanup rides this row.
+
+Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cron is never handed Civis's method; a case never opens without a person (judicialLifecycle.js:182-204 stays); hardship is the rarest event (2026-12-12).
+
+**Goal:** the crime record adds up — a citizen's own crime is in the neighborhood's week, the week says what kinds of crime it was, the court's take follows the kind, and a short model week is on the census row — with no change to how much crime there is.
+
+**Rows:** engine.400 · **Owner:** research-build · **Base:** branch e399 (engine.399 must be on PROD first; the same six files).
+
+## Ground truth (2026-12-12, at the line)
+
+| # | Fact | Evidence |
+|---|---|---|
+| G1 | Order in a Cycle: Phase3-Crime (incident count) → Phase4-CareJusticeDemand (charges, arrests) → Phase4-ChaosCars (named arrests) → Phase5-Conduct (moral tests) → Phase5-Judicial (cases, fines) → Phase10 census. A moral-test crime happens after the week's incidents and arrests are fixed | godWorldEngine2.js:700, :713, :714, :752, :754, :950 |
+| G2 | A committed moral test writes a life line, a LifeHistory_Log row, a scandal fact, a pulse on the map's CrimeIndex; Serious / Grave file a SAFETY hook. Nothing reaches incidentCount, S.judicialEvents or the census | runConductEngine.js:300-362 |
+| G3 | The crime door: `crimeReach` = 0 at integrity 30 and above — unless integrity is under 50 with composure under 30 (the second path: 0.25 at integrity 45 / composure 10); 0.5 at 20, 1 at 10. Commit odds = reach × ladder | compressLifeHistory.js:1508-1509; citizenMemory.js:265, :270; runConductEngine.js:232-236 (agy §7.1, held) |
+| G4 | **No one on the live ledger can commit one today.** 1,085 citizens carry dials; lowest base integrity 39.6, 14 at or under 40, 909 at or under 50, median 50. LifeHistory_Log C108–C119 (31,217 rows): no citizen has composure under 30, so the second path is shut too. Transgression-* 0, Resisted 0, BoundaryKept 26, BoundaryCompromised 10. A test fires ~3 a Cycle (cap); every one resolved as an ordinary temptation | live sheet read 2026-12-12 |
+| G5 | Integrity moves −1 on a slip, +1 on a kept boundary; 10 slips against 26 kept in 12 Cycles citywide — the cohort drifts up, away from the door | G4 counts; runConductEngine.js:253-262 |
+| G6 | The case door takes a receipt with a POPID and a SourceEventId and makes one case per person per Cycle; Conduct runs before Judicial, so a receipt pushed in Conduct can open the same Cycle | judicialLifecycle.js:182-215; G1 |
+| G7 | IncidentCount is one integer; the three carried levels (property, violent, quality-of-life) move separately and are on the row | updateCrimeMetrics.js:652-712 |
+| G8 | Unnamed cleared charges: every one fined at `cityFine_(median, 'minor')`; a hood with charges and no median income is skipped with no word; the treasury note says "N cleared charges, fined at the hood rate" | judicialLifecycle.js:509-530, :709 |
+| G9 | `cityFine_` already prices minor / serious / grave; named cases carry a ChargeGravity from the chaos outcome | judicialLifecycle.js:455; chaosCarsEngine.js:114, :635 |
+| G10 | Short model: tracked arrests > modelled → other 0, total revised up, `overdrawn: true`, one log line; the census row's Completeness is complete / incomplete / unavailable and has checks tied to those three values | careJusticeService.js:381-400; careJusticeAccounting.js:291-302, :417-449, :908 |
+| G11 | 0 callers in phase*, utilities, scripts, lib, dashboard, world-view: `getCrimeProfile_`, `getHighCrimeNeighborhoods_`, `seedCrimeMetricsFromProfiles_`, `getCityWideCrimeStats_`, `getCrimeMetricsForNeighborhood_`, `updateCrimeMetrics_` (exact name). Stale "inert" comments: runConductEngine.js:44-46, :194-195; godWorldEngine2.js:752, :2485 | grep 2026-12-12; agy §6, §7.4 (held; Apps Script triggers outside the repo not inspected) |
+| G12 | The incident count is built from the property and violent levels only (plus event and noise terms); the quality-of-life level adds no incident | updateCrimeMetrics.js:589, :690 (agy 3a, held) |
+| G13 | C119: cleared unnamed charges are 1 or 2 a hood (14 hoods at 1, 8 at 2; 30 in all); violent < property < quality-of-life level in 22 of 22 hoods — a per-hood whole-number split gives 0 violent citywide. COURT C119 = $131,534 | Crime_Metrics, Care_Justice_Census, City_Treasury C119 dumps (agy 3b, reproduced) |
+| G14 | By Conduct, the week is fixed: cityWide and category totals, the reader context, the queued row (ReportedIncidents, ReportingRate), Phase 4's charges / arrests / ReportedClearance, the cop-car draw. After it: the court take and the census read `S.careJusticeDemand.hoods[h].judicialIntakes`; `other = max(0, cleared − tracked)`, `overdrawn = tracked > modelled` | updateCrimeMetrics.js:316-319, :373; careJusticeService.js:280-305, :389-390; judicialLifecycle.js:522-523 (agy §1, held) |
+| G15 | The conduct cohort excludes only the Deceased: a citizen in custody, with an open case, or in a hospital state can be tested. The cop-car pass withholds a receipt for a health state; a second receipt in a Cycle becomes a transition | compressLifeHistory.js:~1522; chaosCarsEngine.js:628; judicialLifecycle.js:186-194, :597, :609-611, :684 (agy 2a, held) |
+| G16 | The census header check throws on a missing column (no self-arming append); four loops index the header array by position; the test pins 22 columns; `CENSUS_SPLIT_COLS` (the split kept from readers) lives in two files | buildCyclePacket.js:1131-1138; careJusticeAccounting.js:463, :605, :902, :959; careJusticeAccounting.test.js:66; cron-desk-writer.js:990; cityFeedWriter.js:157 (agy §4, held) |
+
+## Design (engineering calls — revised for the agy HOLD)
+
+1. **A citizen's crime is in the week ("Count it"), through one function.** `crimeAddCitizenIncident_(ctx, hood, cleared)` in updateCrimeMetrics.js is the only writer, called from Conduct on a Transgression-*. It moves everything G14 lists together, or nothing: the hood's `incidentCount` and `trueIncidentCount` +1; `reportedIncidentCount` +1 when cleared (an arrest is a reported crime), else re-derived from the week's rate; the queued row's IncidentCount / ReportedIncidents; `cityWide`, the category totals and the reader context's two counts; `S.careJusticeDemand.hoods[h].charges` +1 and, when cleared, `judicialIntakes` +1 (so the court take and the census do not net the citizen's arrest against the modelled ones — agy 1b), then `ReportedClearance` re-filled for the hood and the city by engine.399's own arithmetic. A hood not on the table: one log line, no count.
+2. **Whether it is cleared, and who can be charged.** One draw at the hood's clearance rate on `seededRngFor_` / `ctx.rngFor`, salt `conduct-clearance:C<cycle>:<popId>` (no other draw moves; agy 2b). No clearance draw — the incident still counts — for a citizen in custody, with an open case, already arrested this Cycle, or in a hospital state (G15; the cop-car pass's own rule). Cleared → a receipt through `admitJudicialReceipt_` (`sourceSystem: 'conduct'`, gravity = the test's severity); the case opens the same Cycle.
+3. **Kinds ("Split by kind").** Held on Q2: the count is made of property and violent crime only (G12), so a disorder kind has nothing behind it today. Whole numbers a hood: the split carries its remainder week to week (the arrest carry's pattern), so a small hood's violent share is not rounded to 0 every week (G13). Columns at the end of the row; the full-count kinds join `CRIME_ENGINE_COLS`, the reported kinds are the readers'.
+4. **Fines by severity.** Money needs no whole-number split: each hood's unnamed take = cleared × Σ(kind share × that kind's fine). Shares ride on `S.careJusticeDemand.hoods[h]` from Phase 4 (a fixture without them → all minor, as today). A hood with charges and no median income goes in a new `skipped` list on the court result and into the treasury note — not `unavailable`, which logs "no court row this Cycle" (agy 3c). Held on Q3 (the picture of the court take).
+5. **Short weeks.** One census column at the end, set on a judicial row when tracked exceeded the model. With it: an append-only header ensure before the Phase 10 check; '' on every other row and on blanked rows; out of the count fields; the 22-column test pin moved on purpose; the column added to `CENSUS_SPLIT_COLS` in both files (it is the split, and readers are not handed it) (G16).
+6. **Cleanup.** The six dead helpers out; the four stale comments trued; `crimeMetricsRowData_` writes '' for a missing response time or clearance instead of 8 / 0.35 (the caller with no fields: crimeCarryForward.test.js:100, re-pinned).
+7. **Dropped 2026-12-12: lower-severity crimes now and then.** The owner left it to fit. It does not fit this row: four of the eight petty lines are not crimes; a petty tag is integrity −4 against the slip's −1, three times the scandal weight, a crime pulse on the hood's map, a salient wake slot; the conduct counterweight does not reach the slip band (agy §5, every claim held). Count-it stays wired and silent until a citizen reaches the door (G4).
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Q1 (G4: the door is shut for everyone) | rb · owner | done — ruled 2026-12-12: lower-severity crimes now and then, then left to fit; dropped (Design 7) |
+| 2 | agy plan review; every claim checked at the line; fold | rb · agy | done 2026-12-12 — HOLD, 33 claims checked, all held (12 with a correction), folded |
+| 3 | Q2 (is there a disorder kind), then Q3 (the court take, one picture) | rb · owner | Q2 open |
+| 4 | Build on a branch cut from e399 after engine.399 is on PROD; node suites; agy diff review | rb | not started |
+| 5 | Sandbox: base vs candidate — incident totals, arrests, census identical (no citizen crime fires); COURT moves by Design 4 only; a planted bench-only low-integrity citizen for Count-it, cleared and not cleared | rb | not started |
+| 6 | PROD; read the next live Cycle | rb | not started |
+
+## Acceptance
+
+1. Per hood, the kinds sum to IncidentCount and the reported kinds to ReportedIncidents every Cycle; over 12 bench Cycles a hood's kinds track its shares.
+2. City incident total, arrests and census rows identical to base on a week with no citizen crime.
+3. A planted citizen crime on the bench: every G14 field moves together (row, city totals, reported pair, demand); cleared → one case with the POPID, one tracked intake, the court's unnamed count unchanged; not cleared → no case; a citizen in custody or hospital → counted, no draw.
+4. COURT row: amount = Σ hoods cleared × Σ(share × fine); a hood with no median named in the note; no "no court row" error.
+5. A bench week with tracked > modelled carries the short-week mark; `sheet_read` and `record_read` on the census return no such column.
+
+## Pre-mortem
+
+1. **Count-it ships and never fires** (G4). Proven on the bench only; live shows nothing until someone falls that far. Accepted (Design 7).
+2. **One field missed in the +1.** The first draft moved one number and left six stale (agy 1a). Guard: one function, and Acceptance 3 reads every G14 field.
+3. **Court money moves every Cycle** — C119 $131.5k → roughly $170k–$490k depending on Q2 / Q3. Shown to the owner as one before / after before the build.
+4. **The census column breaks the Phase 10 write** on a sheet without it (G16). Guard: the header ensure, proven on the bench from a live-synced tab.
+
+## Open questions
+
+- ~~Q1~~ **Ruled 2026-12-12:** lower-severity crimes by followed citizens happen now and then; then left to fit the world. Dropped from this row (Design 7).
+- **Q2 (owner).** The incident count is made of property and violent crime only; nothing in the engine produces a disorder incident. Two kinds (property, violent), or a third kind that would need its own source?
+- **Q3 (owner, after Q2).** The court take under fines by severity — one before / after picture on C119.
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| grok crime-system review | grok | [[../research/2026-12-09-grok-crime-system]] | read-only; findings 4–7 and the 12-10 rulings are this row |
+| agy plan review | agy | `output/antigravity/2026-12-12-review-e400-plan.md` | HOLD — 33 claims checked at the line (Opus checker; rb re-ran the door count live): 21 held, 12 held with a correction, 0 failed; folded into G3, G11–G16 and Design 1–7. Corrections kept: a conduct test is 3–4 draws, not 2; the flight's fallback tag is "an ordinary week", not green; 2-way unrounded court take $486k |
+
+## Changelog
+
+- 2026-12-12 (research-build) — Created at pickup while engine.399 waits on the sandbox. Code read at the line; live read: the crime door is shut for every citizen (G4). Q1 to the builder.
+- 2026-12-12 (research-build) — Q1 ruled: lower-severity crimes happen now and then. Design 6 drafted (a share of the ordinary slip band becomes a petty crime, dial on World_Config); Q4 added (which petty lines are crimes). agy plan review sent.
+- 2026-12-12 (research-build) — agy HOLD folded: Count-it through one function that moves every fixed field; custody / hospital guards; kinds carry a remainder; fines as shares, no rounding; the census column's four hazards. Petty crimes dropped (left to fit; does not). Q2 to the owner.

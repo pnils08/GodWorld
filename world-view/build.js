@@ -53,6 +53,9 @@ function kindOf(tag, text) {
   // (Casino-Loss-S|M|L), a venture closed (RoutineRetrenched) — take the hard color and lead nothing: rank 6, the rank a
   // layoff and a ticket already had ("A layoff does not lead"; scripts/worldViewCardLead.test.js pins Setback at 6).
   if (t === 'Setback' || t === 'Career-Layoff' || t === 'RoutineRetrenched' || /^Casino-Loss-[SML]$/.test(t)) return ['h', 6];
+  // infrastructure.22 (owner 2026-12-13, "Yes"): a citizen's own crime (Transgression-Petty|Serious|Grave, the conduct engine's
+  // tags) takes the hard color too; colour only — rank 6, so it leads no sooner than before (an arrest already leads at -6).
+  if (/^Transgression-(Petty|Serious|Grave)$/.test(t)) return ['h', 6];
   // infrastructure.22: these two families keep their rank, but a graded -Down- line in them (Media-Composure-Down-S,
   // Work-Drive-Down-S) lowered the citizen's dial: it takes the hard color at the family's own rank, as PostCareer and QoL do.
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return /-Down-[A-Z]$/.test(t) ? ['h', 4] : ['p', 4];

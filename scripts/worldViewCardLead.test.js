@@ -95,3 +95,10 @@ test('a graded -Down- line in the Work / Media families takes the hard color at 
   // a bookkeeping line in these families keeps its quiet color
   assert.deepEqual(kindOf('Advancement-Drive-Down-S', 'Updated to Tier 3'), ['p', 9]);
 });
+
+test('a citizen\'s own crime line takes the hard color, colour only (owner 2026-12-13, infrastructure.22)', () => {
+  for (const t of ['Transgression-Petty', 'Transgression-Serious', 'Transgression-Grave']) assert.deepEqual(kindOf(t, 'took home office supplies that weren\'t theirs'), ['h', 6], t);
+  // leads no sooner than before: an ordinary day still leads it; an arrest still leads it
+  assert.equal(lead([['Transgression-Serious', 'a crime line'], ['Neighborhood-Sociability-Up-M', 'a quiet afternoon']]), 'a quiet afternoon');
+  assert.deepEqual(kindOf('Transgression-Serious|chaos_cars|cop_car|chaosOutcome:arrested'), ['h', -6]);
+});

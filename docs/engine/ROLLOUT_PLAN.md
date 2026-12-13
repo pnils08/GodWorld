@@ -101,7 +101,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.400 | Crime record true-up (builder 12-10): own crime counts, incidents by kind, fines by severity, short weeks marked; dead crime helpers out. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
+| engine.400 | Crime record true-up (builder 12-10): own crime, kinds, fines by severity, short weeks; dead helpers out. Plan agy-reviewed; Q2 open; after engine.399 | ready | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
@@ -109,7 +109,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
-| engine.376 | Crime detail kept: closed into engine.399 (builder 12-05 / 12-12 "Yes") — the cleared-case count is the census arrests, B's numerator there | done-pending-archive | research-build | [[../plans/2026-12-12-the-reported-crime-count]] |
 | engine.382 | The fund reaches who it is for (12-08, rulings 3–4): priced-out test; off-ledger dollars on record (ruling 2 moot after engine.381). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · G-EC51 |
 | engine.383 | Pressure eases while an initiative is in motion (12-08, ruling 7), no made-up rate. Hook half folded into engine.381 (12-11). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · G-EC51 |
 | engine.384 | Housing events on both records: sale, purchase, forced sale, settled-in, grant on cell and log; 'staying put' skips a mover; Who Lived It names them. Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · `output/production_log_run_cycle_c119_gaps.md` G-EC51 |

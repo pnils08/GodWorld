@@ -45,7 +45,7 @@ pointers:
 | 1 | Full run on main (runner), triage list | rb | done 2026-12-13 — 357 pass, 4 fail (lib/mags.searchDisk, lib/wakePerception, scripts/testNeighborhoodLoop, scripts/wakeHealthPerception), 38 skipped because their code reaches a paid client (maraM1 among them: unverified, not run) |
 | 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | done 2026-12-13 — all five back, verified at the line, landed (below) |
 | 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | first candidate LIVE 06:23 — stage 141 @276 (22 files at `e3c698c84`); second candidate LIVE 09:56 — stage 142 @277 (12 files at `92c206134`; bench: outcome tabs identical, 0 new Engine_Errors) |
-| 4 | Re-run the full suite on main; close | rb | not started |
+| 4 | Re-run the full suite on main; close | rb | suite done 2026-12-13 12:5x — 349 pass, 0 fail, 51 guard-skipped (`output/research-build/2026-12-13-sweep/main-suites-3.json`); close after the media-seen PROD push (after the live C120) |
 
 ## Results (2026-12-13)
 
@@ -117,3 +117,4 @@ pointers:
 - 2026-12-13 (research-build) — Media-profile line built on a branch (e9c7df182: Phase-11 direct write, hand-typed rows only). Owner "Yes": the paper's own featured people get it too → reworked to one door, where paper fame is scored (Citizen_Media_Usage, through ctx.ledger), exactly once per usage row. Bench + PROD after C120.
 - 2026-12-13 (research-build) — Media-seen line reworked to one door (Phase 5 processMediaUsage_, ba7d65987 / 6bdcedc7a; fame unchanged against main). Owner: "Agree" — a hard-light feature gets no media-seen line; "you should get the line the week you are covered or featured" — pilots get it every week named (profiled / featured only; no words for mentioned / quoted). Final change building; bench + PROD after C120.
 - 2026-12-13 (research-build) — Media-seen candidate (ca9ea7160, 2 files) bench PASS: 5 featured citizens got the approved line, fame identical. PROD after the live C120 (prod-push.sh ready, dry run clean).
+- 2026-12-13 (research-build) — Task 4: full suite on main after stages 141–142 — 349 pass, 0 fail, 51 guard-skipped. Left: the media-seen PROD push after the live C120, then close.

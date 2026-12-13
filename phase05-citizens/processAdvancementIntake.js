@@ -422,12 +422,19 @@ function processMediaUsage_(ctx, now, cycle) {
   var ss = ctx.ss;
   var results = { processed: 0, skipped: 0, promotionsTriggered: 0 };
   if (ctx.summary) ctx.summary.paperFameByPop = {};   // engine.312: set below from the whole tab
+  // engine.405 (ruled 2026-12-13): each citizen's last printed naming, read by the Phase-7 fade.
+  // Absent = this pass did not run (no tab, no name / Cycle / POPID column, a throw) and the fade
+  // skips the Cycle; {} = it ran and named nobody. Never carried over from earlier in the ctx.
+  if (ctx.summary) delete ctx.summary.paperLastCycleByPop;
 
   var usageSheet = ss.getSheetByName('Citizen_Media_Usage');
   if (!usageSheet) return results;
   
   var usageData = usageSheet.getDataRange().getValues();
-  if (usageData.length < 2) return results;
+  if (usageData.length < 2) {
+    if (ctx.summary) ctx.summary.paperLastCycleByPop = {};   // engine.405: the tab was read and holds no rows
+    return results;
+  }
   
   var usageHeaders = usageData[0];
   var nameCol = findColByName_(usageHeaders, 'CitizenName');
@@ -648,7 +655,12 @@ function processMediaUsage_(ctx, now, cycle) {
   // Cultural_Ledger row created for the citizen this Cycle (registrar CREATE).
   // Not the re-base manifest: an old own-byline row typed 'mentioned' counts +1
   // here and 0 in the re-base (plan §engine.312 R5 limit).
+  // engine.405 (ruled 2026-12-13): the same loop keeps each citizen's highest counted row Cycle
+  // (the tab's Cycle column by exact header, non-digits stripped as LastSeenCycle reads are).
   var paperByPop = {};
+  var paperLastByPop = {};
+  var usageCycleCol = -1;
+  for (var uc = 0; uc < usageHeaders.length; uc++) if (String(usageHeaders[uc]).trim() === 'Cycle') usageCycleCol = uc;
   if (lPopIdCol >= 0) {
     for (var pf = 1; pf < usageData.length; pf++) {
       var pRow = usageData[pf];
@@ -660,9 +672,15 @@ function processMediaUsage_(ctx, now, cycle) {
       if (pHits.length !== 1) continue;
       var pPop = String(ledgerRows[pHits[0]][lPopIdCol] || '').trim().toUpperCase();
       if (pPop) paperByPop[pPop] = (paperByPop[pPop] || 0) + pDelta;
+      if (pPop && usageCycleCol >= 0) {
+        var pCycle = Number(String(pRow[usageCycleCol] || '').replace(/[^0-9]/g, '')) || 0;
+        if (pCycle && pCycle > (paperLastByPop[pPop] || 0)) paperLastByPop[pPop] = pCycle;
+      }
     }
   }
   if (ctx.summary) ctx.summary.paperFameByPop = paperByPop;
+  // engine.405: set only when the record pass could run — no POPID or Cycle column leaves it absent
+  if (ctx.summary && lPopIdCol >= 0 && usageCycleCol >= 0) ctx.summary.paperLastCycleByPop = paperLastByPop;
 
   if (genericSheet && gEmergenceCol >= 0 && genericData.length > 1) {
     // engine.230: ONE column write instead of a setValue per touched GC row — each was its own

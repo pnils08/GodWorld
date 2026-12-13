@@ -4093,6 +4093,15 @@
         "phase07-evening-media/culturalLedger.js::registerCulturalEntity_"
       ]
     },
+    "paperLastCycleByPop": {
+      "writers": [
+        "phase05-citizens/processAdvancementIntake.js::processMediaUsage_"
+      ],
+      "readers": [
+        "phase05-citizens/processAdvancementIntake.js::processMediaUsage_",
+        "phase07-evening-media/culturalLedger.js::decayCulturalFame_"
+      ]
+    },
     "tierLadder": {
       "writers": [
         "phase05-citizens/processAdvancementIntake.js::applyTierLadderState_"
@@ -4836,7 +4845,9 @@
       "writers": [
         "phase08-v3-chicago/v3Integration.js::v3Integration_"
       ],
-      "readers": []
+      "readers": [
+        "phase08-v3-chicago/v3Integration.js::v3Integration_"
+      ]
     },
     "v3Arcs": {
       "writers": [],

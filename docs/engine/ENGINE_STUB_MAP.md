@@ -2843,8 +2843,8 @@
 - **buildNameIndex_(rows, firstCol, lastCol, filterFn, startRow)**
 
 - **processMediaUsage_(ctx, now, cycle)**
-  Reads: S.paperFameByPop
-  Writes: S.paperFameByPop
+  Reads: S.paperFameByPop, S.paperLastCycleByPop
+  Writes: S.paperFameByPop, S.paperLastCycleByPop
   Sheets: Citizen_Media_Usage, Generic_Citizens, LifeHistory_Log
 
 - **lifeLogRowNormalizer_(ctx)**
@@ -3683,7 +3683,7 @@
 - **culturalFamePendingFinal_(acc, paperBy, pc)**
 
 - **decayCulturalFame_(ctx)**
-  Reads: S.cycleId
+  Reads: S.cycleId, S.paperLastCycleByPop
   Config: ctx.config.cycleCount
 
 - **culturalStatusByPop_(ctx)**
@@ -3943,7 +3943,7 @@
 - **bondEngine_(ctx)**
 
 - **v3Integration_(ctx)**
-  Reads: S.cycleId, S.domainPresence, S.economicRipples, S.eventArcs, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.season, S.sportsSeason, S.textureTriggers
+  Reads: S.cycleId, S.domainPresence, S.economicRipples, S.eventArcs, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.season, S.sportsSeason, S.textureTriggers, S.v3ModulesRan
   Writes: S.cycleId, S.eventArcs, S.v3CalendarContext, S.v3IntegrationComplete, S.v3ModulesRan
   Config: ctx.config.cycleCount
 

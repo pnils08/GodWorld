@@ -47,8 +47,8 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Wiring card for `decayCulturalFame_` and the Phase-5 media pass at both entry points; confirm Phase 5 runs before the Phase-7 fade on each | es | not started |
-| 2 | Build on a worktree branch: `S.paperLastCycleByPop` (processAdvancementIntake.js), the fade's clock (culturalLedger.js); tests failing first; coupling map line | es (Opus agent) | not started |
+| 1 | Wiring card for `decayCulturalFame_` and the Phase-5 media pass at both entry points; confirm Phase 5 runs before the Phase-7 fade on each | es | done (two cards, 2026-12-13) |
+| 2 | Build on a worktree branch: `S.paperLastCycleByPop` (processAdvancementIntake.js), the fade's clock (culturalLedger.js); tests failing first; coupling map line | es (Opus agent) | done on branch e405-paper-fade (not benched, not on PROD) |
 | 3 | agy diff review (the one external review), verified and folded | es / agy | not started |
 | 4 | Bench SANDBOX 1004 (a = PROD, b = candidate): the pass rule written before the fire; read every row whose fade differs between the arms, and the three never-sighted rows | es | not started |
 | 5 | PROD push, records; §2 read at the first live fire on it | es | not started |
@@ -74,3 +74,4 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 
 - 2026-12-13 (engine-sheet) — plan written from the ruling and a read of the two files.
 - 2026-12-13 (engine-sheet) — advisor read folded: narrow rule (a naming moves a clock, never starts one); map-absent = skip the fade + Engine_Errors; acceptance 2 by rule; live fade table added; one external review (the diff).
+- 2026-12-13 (engine-sheet) — Task 2 built on e405-paper-fade: Phase 5 writes S.paperLastCycleByPop (absent when the pass cannot run, incl. no Cycle / POPID column); the fade reads it on the credit row; the fade's catch now logs to Engine_Errors. scripts/paperMentionFade.test.js 26/26.

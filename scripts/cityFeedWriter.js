@@ -154,9 +154,12 @@ function loadTab(tab, root) {
 // p133: the census's tracked / other-resident split never reaches the feed's writer (the same columns
 // cron-desk-writer.js CENSUS_SPLIT_COLS takes off the reporters' and workers' sheet_read; PopulationBasis reads
 // "tracked-outside-table" on the unallocated rows).
-const CENSUS_SPLIT_COLS = new Set(['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis']);
+const CENSUS_SPLIT_COLS = new Set(['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis', 'ModelShortBy']);
+const { CRIME_ENGINE_COLS } = require('./beatSliceKit');   // engine.399: the engine's crime columns, off record_read
 function rowLine(tab, r) {
-  const bits = Object.entries(r.o).filter(([k, v]) => String(v == null ? '' : v).trim() !== '' && !(tab === 'Care_Justice_Census' && CENSUS_SPLIT_COLS.has(k))).map(([k, v]) => k + ': ' + String(v).replace(/\s+/g, ' ').slice(0, 300));
+  // engine.399: on Crime_Metrics, the engine's three columns are off once the tab has the reported pair
+  const bits = Object.entries(r.o).filter(([k, v]) => String(v == null ? '' : v).trim() !== '' && !(tab === 'Care_Justice_Census' && CENSUS_SPLIT_COLS.has(k)) &&
+    !(tab === 'Crime_Metrics' && 'ReportedIncidents' in r.o && CRIME_ENGINE_COLS.indexOf(k) >= 0)).map(([k, v]) => k + ': ' + String(v).replace(/\s+/g, ' ').slice(0, 300));
   return tab + ' row ' + r.row + ' | ' + bits.join(' | ');
 }
 function recordRead(input, root) {

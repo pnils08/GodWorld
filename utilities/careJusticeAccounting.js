@@ -21,7 +21,12 @@ var CARE_JUSTICE_CENSUS_HEADERS = [
   'TotalIntakes', 'TrackedIntakes', 'OtherResidentIntakes',
   'OccupancyMeasure', 'OpeningOccupancy', 'ClosingOccupancy',
   'TrackedOccupancy', 'OtherResidentOccupancy', 'BedsOccupied',
-  'TransfersIn', 'TransfersOut', 'Exits', 'Corrections'
+  'TransfersIn', 'TransfersOut', 'Exits', 'Corrections',
+  // engine.400 (builder 2026-12-10 "Mark short weeks"): on a judicial row, how many more tracked arrests
+  // the week held than the model made (the model came up short; the row's total was revised up to the
+  // tracked count). Blank on every other row. Not a count field: nothing sums or balances on it but the
+  // city row, and it is kept from readers with the tracked / other split (CENSUS_SPLIT_COLS).
+  'ModelShortBy'
 ];
 
 var CARE_JUSTICE_TYPES = {
@@ -114,7 +119,7 @@ function careJusticeBlankCell_() {
     trackedIntakes: 0, otherIntakes: 0,
     openingTracked: 0, openingOther: 0,
     closingOther: 0, otherGiven: false,
-    trackedOpen: 0, trackedBeds: 0, otherBeds: 0,
+    trackedOpen: 0, trackedBeds: 0, otherBeds: 0, shortBy: 0,
     intakes: 0, transfersIn: 0, transfersOut: 0, exits: 0, corrections: 0,
     otherMoves: { transfersIn: 0, transfersOut: 0, exits: 0, corrections: 0 }
   };
@@ -232,6 +237,7 @@ function buildCareJusticeCensus_(input) {
       xc[moves[m]] += mv; xc.otherMoves[moves[m]] += mv;
     }
     xc.otherBeds += Number(ot.beds) || 0;
+    xc.shortBy += Number(ot.shortBy) || 0;
   }
 
   var rows = [];
@@ -280,6 +286,10 @@ function buildCareJusticeCensus_(input) {
           row.TransfersOut = ce.transfersOut;
           row.Exits = ce.exits;
           row.Corrections = ce.corrections;
+          if (system === 'judicial' && ce.shortBy > 0) {
+            row.ModelShortBy = ce.shortBy;
+            allRow.ModelShortBy = (Number(allRow.ModelShortBy) || 0) + ce.shortBy;
+          }
           careJusticeAdd_(allRow, row);
         }
         typed.push(row);
@@ -289,7 +299,7 @@ function buildCareJusticeCensus_(input) {
       for (var w = 0; w < typed.length; w++) {
         var tr = typed[w];
         tr.Completeness = unavailable ? 'unavailable' : (scopeIncomplete ? 'incomplete' : 'complete');
-        if (unavailable) careJusticeBlank_(tr);
+        if (unavailable) { careJusticeBlank_(tr); tr.ModelShortBy = ''; }
         rows.push(tr);
         if (!cityByType[tr.IntakeType]) {
           cityByType[tr.IntakeType] = careJusticeRow_(cycle, system, 'city', '', tr.IntakeType, cityPop);
@@ -299,6 +309,7 @@ function buildCareJusticeCensus_(input) {
         if (unavailable) { cr.Completeness = 'unavailable'; careJusticeBlank_(cr); }
         else {
           careJusticeAdd_(cr, tr);
+          if (tr.ModelShortBy !== '') cr.ModelShortBy = (Number(cr.ModelShortBy) || 0) + tr.ModelShortBy;
           if (tr.Completeness === 'incomplete') cr.Completeness = 'incomplete';
         }
       }
@@ -316,7 +327,7 @@ function careJusticeRow_(cycle, system, scope, neighborhood, type, coveredPopula
     Cycle: cycle, System: system, GeographicScope: scope, Neighborhood: neighborhood || '',
     IntakeType: type, PopulationBasis: CARE_JUSTICE_BASIS[scope],
     CoveredPopulation: coveredPopulation, MethodVersion: CARE_JUSTICE_METHOD_VERSION,
-    Completeness: '', OccupancyMeasure: CARE_JUSTICE_MEASURE[system]
+    Completeness: '', OccupancyMeasure: CARE_JUSTICE_MEASURE[system], ModelShortBy: ''
   };
   for (var i = 0; i < CARE_JUSTICE_COUNT_FIELDS.length; i++) row[CARE_JUSTICE_COUNT_FIELDS[i]] = 0;
   if (system !== 'hospital') row.BedsOccupied = '';
@@ -801,7 +812,9 @@ function planCareJusticeCensus_(args) {
       handled[cellKey] = true;
       otherResident.push({ system: os, scope: 'neighborhood', neighborhood: name, intakeType: type,
         intakes: cellData.other, exits: win.exits, corrections: win.corrections,
-        beds: os === 'hospital' ? win.closing : 0 });
+        beds: os === 'hospital' ? win.closing : 0,
+        // engine.400: the model came up short of the tracked arrests in this hood this Cycle
+        shortBy: (os === 'judicial' && cellData.overdrawn) ? cellData.tracked - cellData.modelledTotal : 0 });
     }
   }
   // Stock in a cell the model no longer feeds leaves this Cycle.

@@ -1,0 +1,22 @@
+
+== arm a C120: verdict PASS, newEE []
+  base header cols 13
+
+== arm b C120: verdict PASS, newEE []
+  header cols 16 [..ReportedIncidents, ReportingRate, ReportedClearance]; rows 22, with the reported columns 22; blank clearance (reported 0) 0; over 1: 0
+  city: incidents 135, reported 83, arrests 28, arrests/reported 0.34; reporting rate(s) 0.62
+  row checks failed: 0
+
+== arm c C120: verdict PASS, newEE []
+  header cols 16 [..ReportedIncidents, ReportingRate, ReportedClearance]; rows 22, with the reported columns 22; blank clearance (reported 0) 0; over 1: 0
+  city: incidents 137, reported 86, arrests 31, arrests/reported 0.36; reporting rate(s) 0.62
+  row checks failed: 0
+
+== STARTING STATE a-pre vs b-pre: tabs that differ 0 — the two arms started from one state
+
+== a vs b, Crime_Metrics first 13 columns (the engine's own): IDENTICAL
+== a vs b, Care_Justice_Census C120 rows: IDENTICAL
+== a vs b, every tab: identical 81, same but for time stamps 6, different 6
+   DIFFERENT: Crime_Metrics (rows 22/22, only-a 0, only-b 0); Cultural_Ledger (rows 58/58, only-a 1, only-b 1); Cycle_Packet (rows 79/79, only-a 1, only-b 1); Riley_Digest (rows 118/118, only-a 1, only-b 1); Story_Hook_Deck (rows 2438/2438, only-a 68, only-b 68); World_Config (rows 411/411, only-a 1, only-b 1)
+
+== arm c, the appended hood "Temescal": in pre false (rows 21); post rows 22, at row 23: {"Neighborhood":"Temescal","PropertyCrimeIndex":56,"ViolentCrimeIndex":48,"ResponseTimeAvg":10.3,"ClearanceRate":0.24,"IncidentCount":11,"LastUpdated":120,"PropertyLevel":56.67,"ViolentLevel":46.12,"QolLevel":45.14,"Trend":"rising","Hotspot":56,"PressureRatio":1.58,"ReportedIncidents":7,"ReportingRate":0.62,"ReportedClearance":0.43}

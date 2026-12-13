@@ -44,14 +44,20 @@ const BLOCK = (Object.keys(HOODS).length + 2) * 11; // 55: 9 a scope for hospita
 function tab(header) {
   const rows = [header.slice()];
   const blank = r => !r || r.every(v => String(v === null || v === undefined ? '' : v) === '');
-  return { rows,
+  const t = { rows,
     getLastRow: () => { let n = rows.length; while (n > 0 && blank(rows[n - 1])) n--; return n; },
     getDataRange: () => ({ getValues: () => rows.map(r => r.slice()) }),
     getRange: (r, c, n, w) => ({
       getValues: () => { const out = []; for (let i = 0; i < n; i++) {
         const src = rows[r - 1 + i] || []; const row = []; for (let j = 0; j < w; j++) row.push(src[c - 1 + j] === undefined ? '' : src[c - 1 + j]); out.push(row); } return out; },
-      setValues: values => values.forEach((v, i) => { rows[r - 1 + i] = v.slice(); })
+      setValues: values => values.forEach((v, i) => { rows[r - 1 + i] = v.slice(); }),
+      setValue: v => { while (rows[r - 1].length < c) rows[r - 1].push(''); rows[r - 1][c - 1] = v; t.headerWrites.push(v); }
     }) };
+  // engine.400: the grid's width (a tab made before the short-week column ends at its last header)
+  t.grid = header.length; t.headerWrites = []; t.inserted = 0;
+  t.getMaxColumns = () => t.grid;
+  t.insertColumnsAfter = (after, n) => { t.grid += n; t.inserted += n; };
+  return t;
 }
 // A world: three hoods, both ledgers, the census tab, a tracked ledger.
 function world(opts) {
@@ -117,6 +123,37 @@ const text = rows => JSON.stringify(rows);
   assert('1 the city row is the covered sum, on the new basis',
     city.CoveredPopulation === 2300 && city.PopulationBasis === 'covered-sum' && city.ClosingOccupancy === 1 + 4 + 0 + 2 && city.MethodVersion === 'cj-3', text(city));
   assert('1 rows written are the validator\'s own balance', box.validateCareJusticeCensus_(block(w, 110)).length === 0);
+}
+
+// ── engine.400. The short-week column: self-arming, and set only where the model came up short ──
+{
+  const w = world();
+  assert('400-1 a tab that already carries the column is not touched', (run(w, 110), w.census.headerWrites.length === 0 && w.census.inserted === 0));
+  const old = world({ census: tab(HEADERS.slice(0, 22)) });
+  const res = run(old, 110);
+  assert('400-2 a 22-column tab: the grid is widened by one, the one header is written, the block lands',
+    old.census.inserted === 1 && old.census.headerWrites.join() === 'ModelShortBy' && old.census.rows[0].length === 23 &&
+    old.census.rows[0][22] === 'ModelShortBy' && res.action === 'write' && block(old, 110).length === BLOCK, text(old.census.rows[0]));
+  const wrong = world({ census: tab(['Cycle', 'Sistem'].concat(HEADERS.slice(2, 22))) });
+  let err = ''; try { run(wrong, 110); } catch (e) { err = e.message; }
+  assert('400-3 a tab with another header wrong still throws, and no header is written', /System header missing/.test(err) && wrong.census.headerWrites.length === 0, err);
+  assert('400-4 a week the model covers: the column is blank on every row', block(w, 110).every(r => r.ModelShortBy === ''));
+  // Birch models 0 arrests; two tracked arrests there this Cycle
+  const s = world();
+  s.people = [['P1', 'detained', 'Birch'], ['P2', 'detained', 'Birch']];
+  s.judicial.rows.push(jrow({ CaseId: 'J-C110-P1', POPID: 'P1', Neighborhood: 'Birch', OpenCycle: 110, ArrestCycle: 110, LastTransitionCycle: 110, SourceEventId: 'e1' }));
+  s.judicial.rows.push(jrow({ CaseId: 'J-C110-P2', POPID: 'P2', Neighborhood: 'Birch', OpenCycle: 110, ArrestCycle: 110, LastTransitionCycle: 110, SourceEventId: 'e2' }));
+  let sres; try { sres = run(s, 110, ctx => { ctx.summary.judicialEvents = [
+    { popId: 'P1', kind: 'intake', cycle: 110, neighborhood: 'Birch', intakeType: 'arrest', caseId: 'J-C110-P1' },
+    { popId: 'P2', kind: 'intake', cycle: 110, neighborhood: 'Birch', intakeType: 'arrest', caseId: 'J-C110-P2' }]; }); } catch (e) { sres = { error: e.message }; }
+  const b = cell(s, 110, 'judicial', 'neighborhood', 'Birch', 'arrest') || {};
+  assert('400-5 two tracked arrests where the model made none: short by 2 on the arrest row, total revised to 2',
+    !sres.error && b.ModelShortBy === 2 && b.TrackedIntakes === 2 && b.OtherResidentIntakes === 0 && b.TotalIntakes === 2, sres.error || text(b));
+  assert('400-6 the hood\'s all row and the city\'s two judicial rows carry it; nothing else does',
+    !sres.error && cell(s, 110, 'judicial', 'neighborhood', 'Birch', 'all').ModelShortBy === 2 && cell(s, 110, 'judicial', 'city', '', 'arrest').ModelShortBy === 2 &&
+    cell(s, 110, 'judicial', 'city', '', 'all').ModelShortBy === 2 && block(s, 110).filter(r => r.ModelShortBy !== '').length === 4, sres.error);
+  assert('400-7 the short week still balances and a re-run of the same Cycle writes nothing',
+    !sres.error && box.validateCareJusticeCensus_(block(s, 110)).length === 0 && run(s, 110, ctx => { ctx.summary.judicialEvents = []; }).action === 'skip');
 }
 
 // ── 2. The old row leaves in the first census Cycle — by discharge and by ghost release ──

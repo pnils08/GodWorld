@@ -99,6 +99,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing demand: entry-only, move lines, labels; off crisis signs, Friction, debt, schools, QoL. All LIVE @274. Read C120 Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| engine.405 | A paper mention restarts the fame fade clock (ruled 12-13). Plan written; next: advisor + agy plan review, then the build on a branch | in-progress | engine-sheet | [[../plans/2026-12-13-paper-mention-restarts-the-fade]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 LIVE, suite on main 349/0. Left: media-seen line to PROD after the live C120, then close | in-progress | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | pipeline.134 | Storyline loop slim: live part kept, 97 legacy rows removed (saved). Next: dead engine types on the next bench; dashboard panel waits | in-progress | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 

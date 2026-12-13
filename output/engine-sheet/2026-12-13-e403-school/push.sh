@@ -8,7 +8,7 @@
 set -euo pipefail
 MODE=${1:?base|cand|cand2}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
-WT=/root/GodWorld-e403school; COMMIT=74b5a2828; MAINREF=main
+WT=/root/GodWorld-e403qol; COMMIT=cd4641fb4; MAINREF=main
 NEWFILE=__none__
 PROD_ID=1hL59VnByrXfWdz6EKZZQ1ss8DH1PFfDT9vVDvmjqHY_pwLyTB_N1iKW5
 BENCH_ID=1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2
@@ -18,12 +18,12 @@ STAGE=$OUT/stage137.sha256
 MAN=$OUT/bench-pushed-$MODE.sha256
 case $MODE in
   base) DESC="bench = PROD stage 137 (engine.403 school-drift bench base), 2026-12-12" ;;
-  cand) DESC="bench = stage 137 + engine.403 the housing number out of school drift (2 files at $COMMIT)" ;;
+  cand) DESC="bench = stage 137 + engine.403 the housing number out of school drift and quality of life (4 files at $COMMIT)" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" != base ] && FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
 echo "MODE $MODE COMMIT $COMMIT FILES [$FILES]"
-[ "$MODE" = base ] || [ "$FILES" = "phase01-config/engine94SheetContract.js phase03-population/updateNeighborhoodDemographics.js " ] || { echo "expected the one e403 file, got [$FILES] — stop"; exit 1; }
+[ "$MODE" = base ] || [ "$FILES" = "phase01-config/engine94SheetContract.js phase03-population/updateCrimeMetrics.js phase03-population/updateNeighborhoodDemographics.js phase05-citizens/generateCitizensEvents.js " ] || { echo "expected the one e403 file, got [$FILES] — stop"; exit 1; }
 W=/tmp/claude-0/-root-GodWorld/78a411b0-b9fd-4a70-8b8d-efa0ba9dab0c/scratchpad/e403s-$MODE-$(date +%s); mkdir -p "$W/stage" "$W/pullback"; echo "STAGE_DIR $W/stage"
 tree() { ( cd "$1" && find . -type f ! -name .clasp.json | sort | xargs sha256sum ); }
 ( cd "$W/stage" && printf '{"scriptId":"%s","rootDir":""}' "$PROD_ID" > .clasp.json && "$CLASP" pull >/dev/null )
@@ -44,8 +44,8 @@ DIFFS=$( { diff <(sort -k2 "$STAGE") <(sort -k2 "$MAN") || true; } | grep '^>' |
 [ "$(echo $DIFFS)" = "$(echo $FILES)" ] || { echo "differing files [$DIFFS] != [$FILES] — stop"; exit 1; }
 echo "staged differs from stage137 in exactly $(echo $FILES | wc -w) files: [$DIFFS]"
 if [ "$MODE" = cand ]; then
-  ! grep -qF "schoolPressureWeight', 0.2" "$W/stage/phase01-config/engine94SheetContract.js" && ! grep -qF "cfg.pressureWeight" "$W/stage/phase03-population/updateNeighborhoodDemographics.js" || { echo "cand marker missing — stop"; exit 1; }
-  echo "cand marker ok (housing number out of school drift)"
+  ! grep -qF "schoolPressureWeight', 0.2" "$W/stage/phase01-config/engine94SheetContract.js" && ! grep -qF "cfg.pressureWeight" "$W/stage/phase03-population/updateNeighborhoodDemographics.js" && ! grep -qF "housing: 0.10" "$W/stage/phase03-population/updateCrimeMetrics.js" || { echo "cand marker missing — stop"; exit 1; }
+  echo "cand marker ok (housing number out of school drift and quality of life)"
 else
   grep -qF "cfg.pressureWeight" "$W/stage/phase03-population/updateNeighborhoodDemographics.js" || { echo "base lacks the school term — stop"; exit 1; }
 fi

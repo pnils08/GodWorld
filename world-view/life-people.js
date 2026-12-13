@@ -258,7 +258,8 @@ LIFE.people = function (k, list) {
   function arrive(p, why) {
     if (p.xing && p.xing.ph === 0 && !p.link && Math.abs(p.z - p.xing.z) < 2.2) { p.xing.ph = 1; p.xing.t = simT + 0.7 + R2() * 0.8; p.st = 2; p.v = 0; p.yawT = p.s * Math.PI / 2; return; } // at the crossing: wait at the kerb
     if (p.xing) { if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('dropped at the crossing ph' + p.xing.ph + ' ' + (why || '') + ' dz' + Math.abs(p.z - p.xing.z).toFixed(1) + (p.link ? ' linked' : '')); p.xing = null; p.errand = null; } p.st = 0; if (dbg && !p.link && !free(p, p.z, Math.abs(p.x))) dbg.push((why || 'arrived') + ' onto someone at t=' + simT.toFixed(1) + ' #' + p.i + ' z' + p.z.toFixed(2) + ' x' + Math.abs(p.x).toFixed(2) + ' tz' + p.tz.toFixed(2) + ' v' + p.v.toFixed(2));
-    if (p.link) { p.until = simT + 60; if (p.link.st === 1 && p.link.seeker === p) p.link.st = 2; return; } // come to see someone, or stopped for them
+    /*PAIR{*/if (p.pr && p.pr.on && p.pr.M === p && p.pr.ph === 1) { p.until = simT + 60; return; } // come to stand with the other of their moment (pairTick takes it from here)
+    /*}PAIR*/if (p.link) { p.until = simT + 60; if (p.link.st === 1 && p.link.seeker === p) p.link.st = 2; return; } // come to see someone, or stopped for them
     if (p.errand) { // at their door, or outside their work: stand a while, facing it
       var er = p.errand; p.errand = null;
       if (er.kind === 'tie') { // over the road to someone they know: go up to them if they are still free, as on one pavement
@@ -332,17 +333,87 @@ LIFE.people = function (k, list) {
   function comeOn(p) { if (p.parked) p.z = p.zKeep; p.off = false; p.parked = false; p.onT = simT; p.errand = null; p.st = 0; p.v = 0; p.tz = p.z; p.until = simT + 1 + R2() * 4; }
   function fadeOf(p) { var b = p.lead || p; return b.off ? Math.max(0, 1 - (simT - b.offT)) : b.onT != null ? Math.min(1, simT - b.onT) : 1; }
   k.setPart = function (w) {
-    PART = w;
+    PART = w;/*PAIR{*/ PAIRS.forEach(function (P) { if (P.on && P.w !== w) pairEnd(P); });/*}PAIR*/
     list.forEach(function (p) {
       if (p.routeBy) { p.route = w < 0 ? p.routeAll : p.routeBy[w]; p.ri = null; }
       if (p.lead) return;
       p.offWant = !outIn(p, w); if (!p.offWant && p.off) comeOn(p);
       if (p.offWant && !p.off && simT === 0) { p.off = true; p.offT = -9; p.zKeep = p.z; p.z = PARK; p.parked = true; } // as the street opens: nobody is seen leaving
-    });
+    });/*PAIR{*/
+    PAIRS.forEach(function (P) { if (!P.on && P.w === w) pairStart(P); });/*}PAIR*/
   };
   k.bring = function (p) { var b = boss(p), u = UNIT[b.i]; if (u) u.keep = true;/*N3{ if (u) u.keep3 = true;}N3*/ b.offWant = false; if (b.off) comeOn(b); };
   k.outNow = function () { var c = 0; list.forEach(function (p) { if (!boss(p).off && !boss(p).offWant) c++; }); return c; };
-  function depart(p) {/*N3{
+/*PAIR{*/
+  // ---------- two people, one moment (PAIR; the page's kit.pairs, from build.js pv) ----------
+  // The engine wrote one moment on both their records, on the pavement, in a part of the day: in that part the two
+  // stand together on their street, a pace apart, facing each other, taking turns to talk, and each card reads their
+  // own line. One of them comes to the other: the one free to walk (on their own, not posted at a door or a business,
+  // not one the page stands still); the other stays where they are. As the street opens, or as they come out for the
+  // part, they are simply there; already out and near on the same side, they walk over; already out and far, they go
+  // in and come out beside the other. Out of the part, both go on as before. Nobody else is moved for them: no room
+  // beside the other, no pair this time (P.why). The pair's own draws are on a stream of their own.
+  var RP = seeded ? rng(hash(k.H.name + '|people-pair')) : k.r, PAIRS = [];
+  (k.pairs || []).forEach(function (pr) {
+    var a = pr.a, b = pr.b; if (a.i == null || b.i == null) return;
+    var mv = function (p) { return !p.lead && !p.size && !p.post && p.amp > 0; }, M = mv(b) && !a.lead ? b : mv(a) && !b.lead ? a : null;
+    PAIRS.push({ a: a, b: b, w: pr.w, xa: pr.xa, xb: pr.xb, M: M, N: M ? (M === a ? b : a) : null, on: false, ph: 0, why: a.d.hh && a.d.hh === b.d.hh ? 'one household' : M ? '' : 'neither free to walk', sp: 0, turnAt: 0 });
+  });
+  if (window.WV_DEBUG) window.__wvPairs = PAIRS;
+  function lineOf(P, p) { var m = p === P.a ? P.xa : P.xb; return { kind: 'moment', w: P.w, x: m.x, bc: m.bc, wk: m.wk, wi: m.wi }; }
+  // room for M beside N at z (on N's side, at N's distance from the road): nobody else standing or headed there, nothing standing on the pavement
+  function roomBeside(M, N, z, lane) {
+    var j, o, L;
+    for (j = 0; j < n; j++) {
+      o = list[j]; if (o === M || boss(o) === N || o.s !== N.s) continue;
+      if (Math.abs(o.z - z) < 1.1 && Math.abs(Math.abs(o.x) - lane) < 0.75) return false;
+      L = o.lead || o; if (L.st === 1 && Math.abs(L.tz + (o.lead ? o.oz : 0) - z) < 1.1 && Math.abs((o.lead ? Math.abs(L.s * L.laneT + o.ox) : L.laneT) - lane) < 0.75) return false;
+    }
+    for (j = 0; j < SOL.length; j++) { o = SOL[j]; if (o.s === N.s && Math.abs(o.z - z) < o.solid + 0.5 && Math.abs(Math.abs(o.x) - lane) < o.solid + 0.36) return false; }
+    return true;
+  }
+  // where M stands: a pace along from N, the near side first (behind a household standing with N, past its members)
+  function pairSpot(P) {
+    var M = P.M, N = P.N, lane = clamp(Math.abs(N.x), LO, HI), first = (M.s === N.s ? M.z : M.zKeep != null && M.parked ? M.zKeep : M.z) >= N.z ? 1 : -1;
+    for (var t = 0; t < 2; t++) { var sd = t ? -first : first, z = N.z + sd * (sd > 0 && N.size ? 2.85 : 0.95); if (z > zMin && z < zMax && roomBeside(M, N, z, lane)) return { z: z, lane: lane }; }
+    return null;
+  }
+  // (both are out in their part: their own line is timed in it.) Not now — one of them on the road, talking with someone
+  // they know, or no room beside the other — and the pair is tried again a moment later (pairTick), while the part lasts.
+  function pairStart(P) {
+    var M = P.M, N = P.N; if (!M || P.why === 'one household' || boss(M).offWant || boss(N).offWant) return;
+    if (M.st === 2 || N.st === 2 || M.link || N.link) { P.why = 'not now'; return; }
+    var sp = pairSpot(P); if (!sp) { P.why = 'no room beside'; return; }
+    P.why = ''; P.on = true; P.ph = 0; M.pr = N.pr = P; M.at = lineOf(P, M); N.at = lineOf(P, N); M.errand = N.errand = null; M.xing = N.xing = null;
+    if (N.st === 1) N.tz = N.z + N.dir * 0.35; N.until = simT + 60; // the other stops where they are
+    if (simT === 0 || (M.onT != null && simT - M.onT < 0.05) || M.off) { // as the street opens, or coming out for the part: there already (fading in)
+      if (M.off) { M.off = false; M.parked = false; M.onT = simT; }
+      M.s = N.s; M.z = M.tz = sp.z; M.x = N.s * sp.lane; M.laneT = sp.lane; M.st = 0; M.v = 0; M.until = simT + 60; P.ph = 3; pairFace(P);
+    } else if (M.s === N.s && Math.abs(M.z - sp.z) < 20) { M.tz = sp.z; M.laneT = sp.lane; M.dir = M.tz > M.z ? 1 : -1; M.yawT = heading(M); M.st = 1; P.ph = 1; } // near: they walk over
+    else { goOff(M); M.offWant = false; M.at = lineOf(P, M); P.ph = 2; } // far: in, and out again beside them
+  }
+  function pairFace(P) { var M = P.M, N = P.N; M.eye = N; N.eye = M; if (M.st === 0) M.yawT = face(M, N); if (N.st === 0 && !N.lead) N.yawT = face(N, M); }
+  function pairEnd(P) {
+    var M = P.M, N = P.N; P.on = false; P.ph = 0;
+    [M, N].forEach(function (p) { if (p.pr !== P) return; p.pr = null; p.eye = null; p.gest = 0; p.at = null; if (p.st === 0 && !p.link) p.until = simT + 0.3 + RP() * 1.2; });
+    if (M.off && !M.offWant) { M.off = false; if (M.parked) M.z = M.zKeep; M.parked = false; M.onT = simT; M.st = 0; M.v = 0; M.tz = M.z; } // gone in to come out beside them, and the part is over: back where they were
+  }
+  function pairTick() {
+    for (var i = 0; i < PAIRS.length; i++) {
+      var P = PAIRS[i], M = P.M, N = P.N;
+      if (!P.on) { if (M && P.w === PART && (P.why === 'not now' || P.why === 'no room beside')) pairStart(P); continue; }
+      if (N.st === 0) N.until = simT + 60;
+      if (P.ph === 2 && M.parked) { var sp = pairSpot(P); if (!sp) { pairEnd(P); P.why = 'no room beside'; continue; } M.s = N.s; M.zKeep = M.z = M.tz = sp.z; M.x = N.s * sp.lane; M.laneT = sp.lane; M.off = false; M.parked = false; M.onT = simT; M.st = 0; M.v = 0; M.until = simT + 60; P.ph = 3; }
+      if (P.ph === 1 && M.st === 0) { // arrived (arrive() leaves them standing); stopped short and away from them: on again to a spot beside them
+        if (M.s === N.s && Math.abs(M.z - N.z) < 3.5) P.ph = 3;
+        else { var sp1 = pairSpot(P); if (!sp1 || M.s !== N.s) { pairEnd(P); P.why = 'no room beside'; continue; } M.tz = sp1.z; M.laneT = sp1.lane; M.dir = M.tz > M.z ? 1 : -1; M.yawT = heading(M); M.st = 1; }
+      }
+      if (P.ph !== 3) continue;
+      M.until = simT + 60; pairFace(P);
+      if (simT >= P.turnAt) { P.sp = 1 - P.sp; P.turnAt = simT + 1.6 + RP() * 3.4; M.gest = P.sp ? 1 : 0; N.gest = P.sp ? 0 : 1; }
+    }
+  }
+/*}PAIR*/  function depart(p) {/*N3{
     if (PART === 3 && p.nightSpot && p.at === p.nightSpot && Math.abs(p.z - p.nightSpot.z) < 3) { p.until = simT + 20 + RN() * 25; return; } // at their night's place (the night part): they stay}N3*/
     var lo = Math.max(zMin, p.z0 - p.amp), hi = Math.min(zMax, p.z0 + p.amp), tz, lane, tries = 0;
     if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('set off again elsewhere'); 
@@ -569,7 +640,7 @@ LIFE.people = function (k, list) {
   }
   function sim(h) {
     var i, p;
-    if (tick++ % 6 === 0) { avoid(); if (links.length) meetTick(); }
+    if (tick++ % 6 === 0) { avoid(); if (links.length) meetTick();/*PAIR{*/ if (PAIRS.length) pairTick();/*}PAIR*/ }
     for (i = 0; i < n; i++) {
       p = list[i]; if (p.lead) continue;
       if (p.offWant && !p.off && p.st !== 2 && !p.hold) goOff(p);

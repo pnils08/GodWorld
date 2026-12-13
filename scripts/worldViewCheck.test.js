@@ -797,3 +797,43 @@ test('the night part (NIGHTPART): each person\'s night lines as written, where t
   // on, and a person with night lines carries none
   failsWith(/^nightpart /, f => { nights(f); delete f.person.nt; f.second = structuredClone(f.build); });
 });
+
+test('two people, one moment (PAIR): a shared moment on the pavement stood together on both records, one pair a person a part, nothing with the switch off', () => {
+  // Citizen One and Citizen Two share a moment (shared:both, each row naming the other), timed, no place, act:game:
+  // on the pavement by its tags. A third person shares an afternoon moment with Citizen One too, later in the log.
+  const TAGS = 'Daily-Family-Up-M|source:familyLife|dial:family:up:M|act:game|shared:both|with:friend|when:afternoon';
+  const pairs = (f, opt = {}) => {
+    Object.assign(f.sources.ledger.find(r => r.POPID === 'POP-90002'), { Gender: 'male', BirthYear: 2000 });
+    const two = { id: 'POP-90002', lives: f.hood.name, g: 'm', ab: 'adult', n: 'SYNTHETIC Citizen Two', x: 'SYNTHETIC played catch with SYNTHETIC Citizen One', all: [['p', 'SYNTHETIC played catch with SYNTHETIC Citizen One']] };
+    const row = (id, n, x, wi, tags) => ({ POPID: id, Name: n, Neighborhood: f.hood.name, Cycle: '115', EventText: x, EventTag: tags || TAGS, PlaceId: '', WithPopId: wi });
+    f.sources.life.push(row(f.person.id, f.person.n, 'SYNTHETIC played catch with SYNTHETIC Citizen Two', 'POP-90002', opt.tagsA), row('POP-90002', two.n, two.x, f.person.id, opt.tagsB));
+    f.person.all.push(['p', 'SYNTHETIC played catch with SYNTHETIC Citizen Two']);
+    f.person.day = [{ w: 1, x: 'SYNTHETIC played catch with SYNTHETIC Citizen Two', wi: 'POP-90002', wn: two.n, pv: 1 }];
+    two.day = [{ w: 1, x: two.x, wi: f.person.id, wn: f.person.n, pv: 1 }];
+    f.hood.people.push(two);
+    if (opt.third) {
+      const three = { id: 'POP-90003', lives: f.hood.name, g: 'm', ab: 'adult', n: 'SYNTHETIC Citizen Three', x: 'SYNTHETIC played catch with SYNTHETIC Citizen One', all: [['p', 'SYNTHETIC played catch with SYNTHETIC Citizen One']], day: [{ w: 1, x: 'SYNTHETIC played catch with SYNTHETIC Citizen One', wi: f.person.id, wn: f.person.n }] };
+      f.sources.ledger.push({ POPID: 'POP-90003', Name: three.n, Neighborhood: f.hood.name, Gender: 'male', BirthYear: 2000 });
+      f.sources.life.push(row(f.person.id, f.person.n, 'SYNTHETIC played catch with SYNTHETIC Citizen Three', 'POP-90003'), row('POP-90003', three.n, three.x, f.person.id));
+      f.person.all.push(['p', 'SYNTHETIC played catch with SYNTHETIC Citizen Three']);
+      f.person.day.push({ w: 1, x: 'SYNTHETIC played catch with SYNTHETIC Citizen Three', wi: 'POP-90003', wn: three.n });
+      f.hood.people.push(three);
+    }
+    if (!opt.off) f.build.data.pair = 1;
+    f.second = structuredClone(f.build);
+  };
+  const ok = fixture(); pairs(ok); assert.deepEqual(check(ok), []);
+  // one pair a person a part: Citizen One's first moment in the log stands; the later one with Citizen Three does not
+  const three = fixture(); pairs(three, { third: true }); assert.deepEqual(check(three), []);
+  const failsPair = mutate => { const f = fixture(); mutate(f); const out = check(f).filter(x => x.startsWith('pair ')); assert.ok(out.length, 'expected a pair failure'); };
+  // the switch off: no line carries it
+  failsPair(f => pairs(f, { off: true }));
+  // on: the later moment stood instead of the first; a word changed; one record without it; a pair whose tags put it elsewhere
+  failsPair(f => { pairs(f, { third: true }); f.person.day[0].pv = undefined; delete f.person.day[0].pv; f.person.day[1].pv = 1; f.hood.people[2].day[0].pv = 1; f.hood.people[1].day[0].pv = undefined; delete f.hood.people[1].day[0].pv; f.second = structuredClone(f.build); });
+  failsPair(f => { pairs(f); f.person.day[0].x += ' invented'; f.second = structuredClone(f.build); });
+  failsPair(f => { pairs(f); delete f.hood.people[1].day[0].pv; f.second = structuredClone(f.build); });
+  failsPair(f => pairs(f, { tagsA: TAGS.replace('act:game', 'act:visit|at:school'), tagsB: TAGS.replace('act:game', 'act:visit|at:school') }));   // at school: not the pavement
+  failsPair(f => pairs(f, { tagsA: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M'), tagsB: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M') })); // took them to the game
+  failsPair(f => pairs(f, { tagsB: TAGS.replace('shared:both', 'shared:one') }));                                                                   // one-sided: no moment the two share
+  failsPair(f => pairs(f, { tagsB: TAGS.replace('when:afternoon', 'when:evening') }));                                                             // not the same part
+});

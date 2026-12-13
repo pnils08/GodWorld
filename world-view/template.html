@@ -1515,7 +1515,14 @@ function litWindows(H0, idx, H, LAY, yAt, root) {
   people.forEach(function (o) { var nw = o.nightWant; if (nw && (nw.s === o.s || (crossings.length > 0 && !o.lead))) o.nightSpot = nw; }); // (a night place across the road is reached over a crossing)
   var nightWin = litWindows(H0, idx, H, LAY, yAt, root);
   }N3*/
-  kit.ties = tiesHere;
+/*PAIR{*/
+  // two people, one moment (PAIR; build.js pv): the two whose shared line puts them on the pavement in a part of the
+  // day, both here; life-people.js stands them together in that part (the line's meet above stays: nothing else
+  // here draws differently for it, and with no room beside the other it is the walk over it always was)
+  var pairs = [];
+  people.forEach(function (o) { (o.d.day || []).forEach(function (m) { var q = m.pv && tieBy[m.wi]; if (!q || q === o || o.d.id > q.d.id) return; var mq = (q.d.day || []).filter(function (l) { return l.pv && l.wi === o.d.id && l.w === m.w; })[0]; if (mq) pairs.push({ a: o, b: q, w: m.w, xa: m, xb: mq }); }); });
+  kit.pairs = pairs;
+/*}PAIR*/  kit.ties = tiesHere;
   kit.people = people; // (the traffic file finds a citizen here when a chaos car has come for them)
   // a chaos car's own citizen is on the pavement whatever the part of the day (the car comes for them)
   (H.chaos || []).forEach(function (ev) { if (ev.p) people.forEach(function (o) { if (o.d.id === ev.p) o.keep = true; }); });
@@ -1536,7 +1543,7 @@ function litWindows(H0, idx, H, LAY, yAt, root) {
 
   scene.add(root);
   var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
-  return { /*N3{nightWin: nightWin, }N3*/lake: kit._water, setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { /*N3{nightWin: nightWin, }N3*//*PAIR{*/pairs: kit.pairs, /*}PAIR*/lake: kit._water, setPart: kit.setPart, bring: kit.bring, outNow: kit.outNow, part: -1, ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------

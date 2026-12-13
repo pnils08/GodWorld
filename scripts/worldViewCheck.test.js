@@ -212,7 +212,7 @@ test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is
   { const f = fixture(); entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; assert.deepEqual(check(f), []); }
   { const f = fixture(); entry(f); f.sources.style.TECH[f.hood.name].why = []; assert.deepEqual(check(f), []); }
   rejects('tech', f => { withTech(f); delete f.build.data.tech; });                                      // on the page without the switch
-  rejects('tech', f => { entry(f); f.build.data.tech = 1; });                                           // the switch on and no street wears it
+  { const f = fixture(); entry(f); f.build.data.tech = 1; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // the switch on in a week no street is eligible (its label has no pieces): nothing to wear, nothing fails
   rejects('tech', f => { withTech(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch on
   rejects('tech', f => { withTech(f); f.sources.style.TECH[f.hood.name].why = []; });
   // two streets the rule gives it, one left bare (each fails for that reason alone)
@@ -866,6 +866,10 @@ test('two people, one moment (PAIR): a shared moment on the pavement stood toget
     f.second = structuredClone(f.build);
   };
   const ok = fixture(); pairs(ok); assert.deepEqual(check(ok), []);
+  // the switch as built against the page: on with no data.pair, off with it
+  failsWith(/^switch "PAIR": built with PAIR=1 and the page carries no data\.pair/, f => { pairs(f, { off: true }); f.build.PAIR = true; f.person.day.forEach(m => delete m.pv); f.hood.people.forEach(q => (q.day || []).forEach(m => delete m.pv)); f.second = structuredClone(f.build); });
+  failsWith(/^switch "PAIR": built without PAIR and the page carries data\.pair/, f => { pairs(f); f.build.PAIR = false; f.second = structuredClone(f.build); });
+  { const f = fixture(); pairs(f); f.build.PAIR = true; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
   // one pair a person a part: Citizen One's first moment in the log stands; the later one with Citizen Three does not
   const three = fixture(); pairs(three, { third: true }); assert.deepEqual(check(three), []);
   const failsPair = mutate => { const f = fixture(); mutate(f); const out = check(f).filter(x => x.startsWith('pair ')); assert.ok(out.length, 'expected a pair failure'); };
@@ -879,4 +883,12 @@ test('two people, one moment (PAIR): a shared moment on the pavement stood toget
   failsPair(f => pairs(f, { tagsA: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M'), tagsB: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M') })); // took them to the game
   failsPair(f => pairs(f, { tagsB: TAGS.replace('shared:both', 'shared:one') }));                                                                   // one-sided: no moment the two share
   failsPair(f => pairs(f, { tagsB: TAGS.replace('when:afternoon', 'when:evening') }));                                                             // not the same part
+});
+test('two people, one moment: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  for (const file of ['world-view/template.html', 'world-view/life-people.js']) {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8'), off = gate(src, 'PAIR', false), on = gate(src, 'PAIR', true);
+    assert.ok(src.includes('/*PAIR{*/') && !/PAIR\{|\}PAIR/.test(on), file + ': markers left with the switch on');
+    assert.ok(!/PAIR\{|\}PAIR|kit\.pairs|people-pair|pairFace/.test(off), file + ': pair code outside its switch blocks');
+  }
 });

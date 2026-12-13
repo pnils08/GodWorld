@@ -322,6 +322,7 @@ LIFE.people = function (k, list) {
     // as one, so it is out only when each of them is: the first of them has a walk to their place, and every other one's own
     // line names that same place (outIn). Someone the page asks to keep (a chaos car's citizen, the person being read
     // about) stays; whoever the ledger posts does not, unless their own line has them out.
+    if (p.nightSpot && p.nightSpot.s !== p.s && !canCross(p)) p.nightSpot = null; // a place over the road is a walk only for someone who crosses (on their own, not posted): otherwise no walk, and they are in
     var nb3 = p.d && p.d.nt && p.d.nt.b != null ? p.d.nt.b : null;
     if (p === b) u.at3 = nb3 != null && p.nightSpot ? nb3 : null; else (u.fb3 || (u.fb3 = [])).push(nb3);
     if (p.keep) u.keep3 = true;

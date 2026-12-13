@@ -123,6 +123,8 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 | This week against last | `CHANGED=1` | built: home street, rented / owned, a tie's status | §This week against last |
 | Hood variety | `TECH=1` | built: West Oakland, Baylight District, Brooklyn; a proposal table for eight more | §Hood variety |
 
+Review (agy, 12-13; `output/antigravity/2026-12-13-review-wv-switches-diff.md` HOLD, 23 rows → folded → `…-rereview.md` HOLD, 10 rows → fixed in place; no third round). From the re-review: a night place over the road is a walk only for someone who crosses (on their own, not posted) — otherwise no walk and they are in (`life-people.js`, inside the night block); the `switch` rule also holds PAIR; the page-wide "no street wears it" failure is gone (each eligible street is held to wearing it; a week with none eligible passes); PAIR tests for the switch against the page and for code outside its blocks. Left open from it: the TECH rule does not recompute the new blocks' count or sizes (drawn dress, no fact rides on it); PAIR tests for a placed line and a pair split across two streets; with the day running a standing pair skips its look-around draws, so walkers that evening differ from the page without the switch.
+
 Three block styles carry the switches' page code and sit side by side: `/*NAME{*/ … /*}NAME*/` (`gate`: SLIPS, MONEY, PAIR — PAIR also in `life-people.js`), `/*<NAME*/ … /*NAME>*/` (`blocks`: SEATWEEK, CHANGED), `/*N3{ … }N3*/` (NIGHTPART, also in `life-people.js`). The page check reads the same env vars as the build: run both with the same switches.
 
 ## Someone who left this week (2026-12-13, the C120 rehearsal)

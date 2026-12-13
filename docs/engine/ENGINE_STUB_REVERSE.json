@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 183,
   "functionsMapped": 1967,
@@ -3042,8 +3042,19 @@
         "phase09-digest/finalizeCycleState.js::compactCareJusticeCarry_",
         "phase09-digest/finalizeCycleState.js::compactHospitalAdmitCarry_",
         "phase09-digest/finalizeCycleState.js::savePreviousCycleState_",
+        "phase10-persistence/buildCyclePacket.js::buildCyclePacket_",
         "phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_",
-        "utilities/careJusticeAccounting.js::planCareJusticeCensus_"
+        "utilities/careJusticeAccounting.js::planCareJusticeCensus_",
+        "utilities/exportCycleArtifacts.js::buildCycleContextPack_"
+      ]
+    },
+    "crimeMetricsRowCells": {
+      "writers": [
+        "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_"
+      ],
+      "readers": [
+        "phase04-events/careJusticeService.js::runCareJusticeDemand_",
+        "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_"
       ]
     },
     "previousArrestCarry": {

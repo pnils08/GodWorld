@@ -1,6 +1,6 @@
 # Engine Stub Reverse Index
 
-**Generated:** 2026-12-12 by `scripts/stubEngine.js` (mechanical — no LLM).
+**Generated:** 2026-12-13 by `scripts/stubEngine.js` (mechanical — no LLM).
 
 **Purpose:** Cheap lookup — given an `S.*` field or sheet name, find every function that reads or writes it. Companion to `ENGINE_STUB_MAP.md` (forward: function → fields).
 
@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 183 · **Functions mapped:** 1967 · **S.* fields:** 412 · **Sheets:** 65
+**Files scanned:** 183 · **Functions mapped:** 1967 · **S.* fields:** 413 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -59,7 +59,7 @@
 | `S.careerChurn` | `phase06-analysis/economicRippleEngine.js::detectCareerRipples_` | _(none)_ | 1 | 0 |
 | `S.careerEvents` | `phase05-citizens/runCareerEngine.js::runCareerEngine_` | _(none)_ | 1 | 0 |
 | `S.careerSignals` | `phase05-citizens/runCareerEngine.js::runCareerEngine_` | `phase05-citizens/educationCareerEngine.js::settleAdulthood_`, `phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_`, `phase05-citizens/runCareerEngine.js::applyCustodyDismissals_`, `phase05-citizens/runCareerEngine.js::applyEmployerSuccess_`, `phase05-citizens/runCareerEngine.js::careerApplyLayoff_`, `phase05-citizens/runCareerEngine.js::careerApplyPromotion_`, …(+4 more) | 1 | 10 |
-| `S.careJusticeDemand` | `phase04-events/careJusticeService.js::runCareJusticeDemand_` | `phase04-events/careJusticeService.js::runCareJusticeDemand_`, `phase04-events/chaosCarsEngine.js::pickCareJusticeTarget_`, `phase04-events/chaosCarsEngine.js::runChaosCarsEngine_`, `phase04-events/chaosCarsEngine.js::runChaosNamedPass_`, `phase05-citizens/careVisitEngine.js::runCareVisitPass_`, `phase05-citizens/generationalWealthEngine.js::collectPropertyTax_`, …(+7 more) | 1 | 13 |
+| `S.careJusticeDemand` | `phase04-events/careJusticeService.js::runCareJusticeDemand_` | `phase04-events/careJusticeService.js::runCareJusticeDemand_`, `phase04-events/chaosCarsEngine.js::pickCareJusticeTarget_`, `phase04-events/chaosCarsEngine.js::runChaosCarsEngine_`, `phase04-events/chaosCarsEngine.js::runChaosNamedPass_`, `phase05-citizens/careVisitEngine.js::runCareVisitPass_`, `phase05-citizens/generationalWealthEngine.js::collectPropertyTax_`, …(+9 more) | 1 | 15 |
 | `S.careJusticeWriteStatus` | `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | `phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_` | 1 | 1 |
 | `S.careVisitEclDraws` | `phase05-citizens/careVisitEngine.js::careVisitLine_` | `phase05-citizens/careVisitEngine.js::careVisitLine_` | 1 | 1 |
 | `S.careVisitResult` | `phase05-citizens/careVisitEngine.js::runCareVisitPass_` | `phase05-citizens/careVisitEngine.js::runCareVisitPass_`, `phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_` | 1 | 2 |
@@ -124,6 +124,7 @@
 | `S.crimeEvents` | _(none)_ | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase09-digest/finalizeCycleState.js::compactActivityObservations_` | 0 | 2 |
 | `S.crimeLag` | `phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_` | `phase03-population/updateCrimeMetrics.js::getNeighborhoodLag_`, `phase03-population/updateCrimeMetrics.js::updateCrimeLagState_`, `phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_` | 1 | 3 |
 | `S.crimeMetrics` | `phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_` | `phase03-population/updateNeighborhoodDemographics.js::buildHoodIllnessWeights_`, `phase03-population/updateNeighborhoodDemographics.js::driftNeighborhoodEducation_`, `phase04-events/careJusticeService.js::runCareJusticeDemand_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_`, `phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_`, …(+9 more) | 1 | 15 |
+| `S.crimeMetricsRowCells` | `utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_` | `phase04-events/careJusticeService.js::runCareJusticeDemand_`, `utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_` | 1 | 2 |
 | `S.crimeSpikes` | _(none)_ | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase09-digest/finalizeCycleState.js::compactActivityObservations_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 0 | 3 |
 | `S.crisisArcsActive` | `phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_` | `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 1 |
 | `S.crisisMemory` | `phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_`, `phase03-population/generateCrisisBuckets.js::rememberCrisis_` | `phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_`, `phase03-population/generateCrisisBuckets.js::lastCrisisIn_`, `phase03-population/generateCrisisBuckets.js::rememberCrisis_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 2 | 4 |

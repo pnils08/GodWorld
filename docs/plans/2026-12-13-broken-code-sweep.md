@@ -44,7 +44,7 @@ pointers:
 |---|------|-------|--------|
 | 1 | Full run on main (runner), triage list | rb | done 2026-12-13 — 357 pass, 4 fail (lib/mags.searchDisk, lib/wakePerception, scripts/testNeighborhoodLoop, scripts/wakeHealthPerception), 38 skipped because their code reaches a paid client (maraM1 among them: unverified, not run) |
 | 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | done 2026-12-13 — all five back, verified at the line, landed (below) |
-| 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | not started |
+| 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | benching 2026-12-13 — one candidate, 22 files at `e3c698c84` |
 | 4 | Re-run the full suite on main; close | rb | not started |
 
 ## Results (2026-12-13)
@@ -83,6 +83,10 @@ pointers:
   - Dead code with stale layouts: `householdFormationEngine.js:934` `formNewHouseholds_` (disabled, no caller), `ensureNeighborhoodDemographics.js:211` `updateSingleNeighborhoodDemographics_` (no caller; would blank the education columns), `undockedShowContract.js:12` `FEED_HEADERS` (export only). Left.
   - Old shifted rows from positional writers before engine.318 (5ed4ceba2): Citizen_Usage_Intake rows 853–877, Citizen_Media_Usage rows 526–560 (C90), Media_Ledger 4 rows. Engine output stands (Rule 4); not touched.
   - Reflection_Intake columns I–K (BondTarget, Tension, Resolves) carry data with no header; writers and readers agree by position (documented).
+- Dropped-write scan (agent; acorn AST over 169 engine files, each hit checked against the 93 snapshot headers): no unguarded write to a column missing live today. 14 functions wrote to present columns with no guard (a renamed column would vanish into `row[-1]`); each now refuses by name (`532a65348`): updateNamedCitizens_, runGenerationalEngine_ / applyMilestone_, runCivicInitiativeEngine_ (veto block) and manualRunVote, executeOwnerMove_, updateHeritage_, reconcileHouseholds_, runAsUniversePipeline_, the rehire matcher, and the conduct / education / household / neighborhood / relationship engines. Missing live, other classes (reported): Simulation_Ledger has no `Occupation` column, read by `ensureNeighborhoodDemographics.js:435` and `seedRelationBondsv1.js:105` (both dormant; which column should stand in is a sim call); `updateHouseholdWealth_` never runs (needs Household_Ledger.HouseholdWealth, not live — returns updated 0 every Cycle); CreatedAt / OriginVault writes skip quietly (optional columns, not live).
+- `processAdvancementIntake.js:856` looked up 'Last Updated' (live: 'LastUpdated') — an intake edit or a minted citizen never got a stamp; fixed in the candidate (in-world stamp).
+- `updateNamedCitizens_` skipped only 'Deceased' with a capital D; the ledger writes 'deceased', so every dead row was re-stamped each fire; fixed in the candidate.
+- **The engine candidate** (`e3c698c84`, 22 files): Simulation_Ledger.LastUpdated stamped in-world by all 38 engine writers (agent map: every reader is display, excluded or dead; nothing parses it as a date) + the 14 guards + the two fixes above. Every stamp variable reused is declared earlier in its own function (checked). Suites: 348 pass, 1 fail (employerSuccess — the known checkout-only case), 51 guard-skipped. Benching.
 - `runDryRunCycle` / `replayCycle` (godWorldEngine2.js ~:2204, :2309) run the phases without the `ensure*Config_` seeding that `runWorldCycleLocked_` does; a dry run or replay on a sheet still missing seeded keys hits by-name throws (caught per phase). Seeding there would make a dry run write the sheet — left; noted.
 
 ## Acceptance
@@ -104,3 +108,4 @@ pointers:
 - 2026-12-13 (research-build) — Card colour ordering slip fixed on the owner's word (113 graded -Down- rows now hard at their family's rank).
 - 2026-12-13 (research-build) — Config-fallback scan: 17 keys with no row (9 migration feedback → engine.368's existing inventory, not touched), dry-run seeding gap noted.
 - 2026-12-13 (research-build) — Header-order scan: no live mis-write; two dangerous one-off scripts now refuse; the media tier-review flag's wrong layout goes to the owner.
+- 2026-12-13 (research-build) — Dropped-write guards and the LastUpdated in-world change combined into one engine candidate with two small fixes; on the sandbox.

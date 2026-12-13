@@ -114,3 +114,4 @@ pointers:
 - 2026-12-13 (research-build) — First engine candidate bench PASS (LastUpdated the only changed column, 1,078 in-world) and LIVE stage 141 @276.
 - 2026-12-13 (research-build) — Second engine candidate (swallowed-error pass) bench PASS and LIVE stage 142 @277.
 - 2026-12-13 (research-build) — Owner: own-crime card colour "Yes" (landed); media profile → the two lines "Yes" (building).
+- 2026-12-13 (research-build) — Media-profile line built on a branch (e9c7df182: Phase-11 direct write, hand-typed rows only). Owner "Yes": the paper's own featured people get it too → reworked to one door, where paper fame is scored (Citizen_Media_Usage, through ctx.ledger), exactly once per usage row. Bench + PROD after C120.

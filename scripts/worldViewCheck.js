@@ -337,6 +337,47 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }));
     if (build.SEATWEEK) reports.push('seat week: ' + n + ' holder(s) on a street with their seat\'s work this week (' + want.size + ' holder(s) worked)');
   }
+  // Who was seen (SEEN, 2026-12-13; build.js data.seen, only with SEEN=1): data.seen[<id>] is, for someone on a street,
+  // every LifeHistory_Log row of this cycle tagged evening:sawFamous whose seen:<POPID> tag is theirs — never the
+  // sentence — grouped by place in the log's order: { at: the Business_Ledger Name of the business the row names by id
+  // (biz:, else PlaceId, else place:) } or { st: its nh: street } when it names no business on the ledger, and by: the
+  // sighters ({ id: POPID, n: the row's Name, else the name on record }) in the log's order, once each. A seen id with no
+  // ledger or gone-this-cycle row, or the sighter's own id, gives nothing; nobody else carries a sighting.
+  {
+    const seen = build.data?.seen;
+    if (seen !== undefined) {
+      if (!seen || typeof seen !== 'object' || Array.isArray(seen)) fail('seen', 'data.seen', 'expected an object');
+      else {
+        const cyc = String(build.CYCLE), onStreet = new Set();
+        for (const h of build.data.hoods || []) for (const p of h?.people || []) if (p?.id) onStreet.add(p.id);
+        const recName = id => { const row = ledger.get(id) || gone.get(id); return row ? nameOf(row).trim() : ''; };
+        const want = new Map();
+        for (const r of sources.life || []) {
+          if (String(r.Cycle) !== cyc || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+          const tags = String(r.EventTag || '').split('|').map(t => t.trim());
+          if (!tags.includes('evening:sawFamous')) continue;
+          const val = pre => { for (const t of tags) if (t.startsWith(pre)) return t.slice(pre.length).trim(); return ''; };
+          const who = val('seen:'), by = String(r.POPID || '').trim();
+          if (!/^POP-\d+$/.test(who) || !by || who === by || !recName(who) || !onStreet.has(who)) continue;
+          const n = String(r.Name || '').trim() || recName(by); if (!n) continue;
+          const bid = val('biz:') || String(r.PlaceId || '').trim() || val('place:'), B = bid ? businesses.get(bid) : null, st = val('nh:');
+          const key = B ? 'b:' + bid : st ? 's:' + st : null; if (!key) continue;
+          if (!want.has(who)) want.set(who, new Map());
+          const places = want.get(who);
+          if (!places.has(key)) places.set(key, B ? { at: String(B.Name || '').trim(), by: [] } : { st, by: [] });
+          const e = places.get(key); if (!e.by.some(x => x.id === by)) e.by.push({ id: by, n });
+        }
+        for (const [id, got] of Object.entries(seen)) {
+          if (!onStreet.has(id)) { fail('seen', id, 'shown as seen, and they are on no street of the page'); continue; }
+          if (!want.has(id)) { fail('seen', id, 'shown as seen, and no row of this cycle tags them seen'); continue; }
+          const w = Array.from(want.get(id).values());
+          if (!equal(got, w)) fail('seen', id, `the page says ${JSON.stringify(got).slice(0, 200)}; the rows say ${JSON.stringify(w).slice(0, 200)}`);
+        }
+        for (const id of want.keys()) if (!seen[id]) fail('seen', id, 'rows of this cycle tag them seen; the page shows none');
+        reports.push(`SEEN ${want.size} person(s) on a street tagged seen last night: ${Array.from(want).map(([id, m]) => recName(id) + ' (' + Array.from(m.values()).map(e => (e.at || e.st) + ' by ' + e.by.length).join(', ') + ')').join('; ') || 'none'}`);
+      }
+    }
+  }
   // This week against last (CHANGED): a person's `chg` is, in order, what two rows say changed — their one active
   // household's street (when it is the ledger's home this week) and HousingType, each bond row of the same BondId and
   // pair whose Status moved — "<field>: <last week> last week, <this week> this week." as the rows write them; none when
@@ -440,7 +481,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
   // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
-  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money'], ['NIGHTPART', 'nightPart'], ['PAIR', 'pair']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
+  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money'], ['NIGHTPART', 'nightPart'], ['PAIR', 'pair'], ['SEEN', 'seen']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
   // a street counts for hood variety when its entry is there and, on a page built by default (build.TECH_ONLY_YES), carries `yes`
   const techCounts = te => !!te && (!build.TECH_ONLY_YES || !!te.yes);
   if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {}).filter(e => techCounts(e[1]))) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)

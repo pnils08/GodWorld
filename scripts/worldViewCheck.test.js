@@ -897,3 +897,57 @@ test('two people, one moment: with the switch off the page carries none of its c
     assert.ok(!/PAIR\{|\}PAIR|kit\.pairs|people-pair|pairFace/.test(off), file + ': pair code outside its switch blocks');
   }
 });
+
+// Who was seen (SEEN=1, 2026-12-13): a sighting row of this cycle (evening:sawFamous) names the seen citizen by its
+// seen:<POPID> tag; their page lists each place (the business by its ledger name, else the street) and who saw them.
+test('who was seen (SEEN): the seen person\'s page carries every tagged sighting of this cycle, by place and sighter, and nothing else', () => {
+  const TAG = 'PrevEvening-Outabout-Up-S|source:prevEvening|evening:sawFamous|nh:SYNTHETIC District|biz:BIZ-SYNTHETIC-2|place:BIZ-SYNTHETIC-2';
+  const row = (o = {}) => Object.assign({ POPID: 'POP-90002', Name: 'SYNTHETIC Citizen Two', Neighborhood: 'SYNTHETIC District', Cycle: '115', EventTag: TAG + '|seen:POP-90001', EventText: 'saw SYNTHETIC Citizen One at SYNTHETIC Venue last night', PlaceId: 'BIZ-SYNTHETIC-2', WithPopId: '' }, o);
+  const three = { POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Three', Neighborhood: 'SYNTHETIC District' };
+  const venue = { at: 'SYNTHETIC Venue', by: [{ id: 'POP-90002', n: 'SYNTHETIC Citizen Two' }] };
+  const mk = (f, rows, seen) => { f.sources.life.push(...rows); f.sources.ledger.push(three); f.build.SEEN = true; f.build.data.seen = seen; f.second = structuredClone(f.build); return f; };
+  const own = f => check(f).filter(x => /^(seen|switch) /.test(x));
+  const ok = (rows, seen) => assert.deepEqual(own(mk(fixture(), rows, seen)), []);
+  const fails = (re, rows, seen, more) => { const f = mk(fixture(), rows, seen); if (more) { more(f); f.second = structuredClone(f.build); } const got = own(f); assert.ok(got.some(x => re.test(x)), `expected ${re}, got ${JSON.stringify(got)}`); };
+  ok([row()], { 'POP-90001': [venue] });
+  // two sighters at one venue: one line; the same person at a second place (no business on the ledger: the street)
+  const two = row({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Three' });
+  const street = row({ EventTag: 'PrevEvening-Outabout-Up-S|source:prevEvening|evening:sawFamous|nh:SYNTHETIC Elsewhere|seen:POP-90001', EventText: 'saw SYNTHETIC Citizen One out in the neighborhood last night', PlaceId: '' });
+  ok([row(), two, street], { 'POP-90001': [{ at: 'SYNTHETIC Venue', by: [{ id: 'POP-90002', n: 'SYNTHETIC Citizen Two' }, { id: 'POP-90003', n: 'SYNTHETIC Citizen Three' }] }, { st: 'SYNTHETIC Elsewhere', by: [{ id: 'POP-90002', n: 'SYNTHETIC Citizen Two' }] }] });
+  // nothing to show: no seen: tag (the name in the sentence is not read), last week's row, an id on no record, the sighter's own id
+  ok([row({ EventTag: TAG })], {});
+  ok([row({ Cycle: '114' })], {});
+  ok([row({ EventTag: TAG + '|seen:POP-99999' })], {});
+  ok([row({ POPID: 'POP-90001', Name: 'SYNTHETIC Citizen One' })], {});
+  // a sighter with no name on the row takes the name on record
+  ok([row({ Name: '' })], { 'POP-90001': [venue] });
+  fails(/^seen "POP-90001": the page says/, [row(), two], { 'POP-90001': [venue] });                                                  // a sighter left off
+  fails(/^seen "POP-90001": the page says/, [row()], { 'POP-90001': [{ at: 'SYNTHETIC Venue', by: venue.by.concat([{ id: 'POP-90003', n: 'SYNTHETIC Citizen Three' }]) }] }); // a sighter no row names
+  fails(/^seen "POP-90001": the page says/, [row()], { 'POP-90001': [{ at: 'SYNTHETIC Business', by: venue.by }] });                  // the wrong venue
+  fails(/^seen "POP-90001": the page says/, [row(), street], { 'POP-90001': [venue] });                                                // a second place left off
+  fails(/^seen "POP-90001": shown as seen, and no row of this cycle tags them seen/, [row({ EventTag: TAG })], { 'POP-90001': [venue] }); // a row without the tag shown by the name in its sentence
+  fails(/^seen "POP-90001": shown as seen, and no row of this cycle tags them seen/, [], { 'POP-90001': [venue] });                    // shown as seen, no row at all
+  fails(/^seen "POP-90001": shown as seen, and no row of this cycle tags them seen/, [row({ EventTag: TAG + '|seen:POP-99999' })], { 'POP-90001': [venue] }); // an id on no record
+  fails(/^seen "POP-90001": rows of this cycle tag them seen; the page shows none/, [row()], {});                                     // every tagged row shown
+  fails(/^seen "POP-90002": shown as seen, and they are on no street/, [row({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Three', EventTag: TAG + '|seen:POP-90002' })], { 'POP-90002': [venue] });
+  fails(/^seen "data.seen": expected an object/, [row()], [venue]);
+  // the switch as built against the page
+  fails(/^switch "SEEN": built with SEEN=1 and the page carries no data\.seen/, [row()], {}, f => { delete f.build.data.seen; });
+  fails(/^switch "SEEN": built without SEEN and the page carries data\.seen/, [row()], { 'POP-90001': [venue] }, f => { f.build.SEEN = false; });
+  // someone who left the ledger this cycle: a gone sighter is named by their archive row
+  { const f = mk(fixture(), [row({ POPID: 'POP-90004', Name: '' })], { 'POP-90001': [{ at: 'SYNTHETIC Venue', by: [{ id: 'POP-90004', n: 'SYNTHETIC Citizen Four' }] }] });
+    f.sources.archive = [{ POPID: 'POP-90004', Name: 'SYNTHETIC Citizen Four', ExitCycle: '115', ArchiveReason: 'traded-away' }]; f.sources.archiveMeta = { cycle: 115 };
+    assert.deepEqual(own(f), []); }
+  // the seen person left the ledger this cycle: their page is kept, and their sightings are on it (their archive row)
+  { const gone = f => { f.sources.ledger = f.sources.ledger.filter(r => r.POPID !== 'POP-90001'); f.sources.archive = [{ POPID: 'POP-90001', Name: 'SYNTHETIC Citizen One', ExitCycle: '115', ArchiveReason: 'deceased' }]; f.sources.archiveMeta = { cycle: 115 }; };
+    const f = mk(fixture(), [row()], { 'POP-90001': [venue] }); gone(f); assert.deepEqual(own(f), []);
+    const g = mk(fixture(), [row()], {}); gone(g); assert.ok(own(g).some(x => /^seen "POP-90001": rows of this cycle tag them seen; the page shows none/.test(x)), JSON.stringify(own(g))); }
+});
+test('who was seen: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  const tpl = fs.readFileSync(path.join(ROOT, 'world-view/template.html'), 'utf8');
+  const off = gate(tpl, 'SEEN', false), on = gate(tpl, 'SEEN', true);
+  assert.ok(tpl.includes('/*SEEN{*/') && on.includes('DATA.seen') && on.includes('Seen last night'));
+  assert.ok(!/SEEN\{|\}SEEN|DATA\.seen|Seen last night|On the street in/.test(off), 'seen code outside its switch blocks');
+  assert.ok(!/\/\*\}?SEEN\{?\*\//.test(on), 'markers left on the page');
+});

@@ -572,7 +572,9 @@ function processMediaUsage_(ctx, now, cycle) {
     var found = false;
     var ledgerHit = false;
     var ledgerHitCount = 0;   // infrastructure.22: >1 is the ambiguous case, logged below once
-    var seenKind = MEDIA_SEEN_LINES_.hasOwnProperty(usageType.toLowerCase()) ? usageType.toLowerCase() : '';
+    // infrastructure.22 (owner 2026-12-13): a featured / profiled row in a hard light (hardLight above, engine.152)
+    // gets no media-seen line — it keeps only the hard-light line; unkind coverage is not recognition (engine.349)
+    var seenKind = (!hardLight && MEDIA_SEEN_LINES_.hasOwnProperty(usageType.toLowerCase())) ? usageType.toLowerCase() : '';
 
     if (split) {
       var usageKey = normalizeCitizenName_(split.first) + ' ' + normalizeCitizenName_(split.last);

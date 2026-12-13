@@ -168,13 +168,21 @@ console.log('\n6. never a guessed person');
   check('no Advancement_Intake1 access in any of these', [u, a, d, s, h].every((x) => x.adv.calls === 0));
 }
 
-console.log('\n7. a featured row in a hard light');
+console.log('\n7. a featured / profiled row in a hard light (owner 2026-12-13: unkind coverage is not recognition)');
 {
-  const w = world([['Briar Soto', 'featured', '', 'negative']]);
+  const w = world([['Briar Soto', 'featured', '', 'negative'], ['Lila Mezran', 'profiled', 'media-room', 'negative']]);
   run(w);
   const lines = life(w, 'POP-00926').split('\n');
-  check('both facts on the record: the hard light and the featured line', lines.some((l) => /\[Media-Composure-Down-M\] Named in a hard light/.test(l)) && lines.some((l) => l.endsWith(FEAT)), JSON.stringify(lines));
+  check('featured in a hard light: only the hard-light line, no media-seen line', lines.some((l) => /\[Media-Composure-Down-M\] Named in a hard light/.test(l)) && !lines.some((l) => /Media-Sociability-Up-S/.test(l)), JSON.stringify(lines));
+  check('profiled in a hard light: only the hard-light line', /\[Media-Composure-Down-M\] Named in a hard light/.test(life(w, 'POP-00300')) && !/Media-Sociability-Up-S/.test(life(w, 'POP-00300')), life(w, 'POP-00300'));
+  check('no media-seen log row; the hard-light log rows stand', seenIntents().length === 0 && intents.filter((i) => i.tab === 'LifeHistory_Log' && /^Media\|hard-light/.test(i.row[3])).length === 2);
+  check('no "no media line" log for a hard-light row (it was never a candidate)', !logs.some((m) => /no media line/.test(m)), JSON.stringify(logs));
   check('the count moves as a hard light always did (2 → 1)', w.ctx.ledger.rows[0][5] === 1);
+  // the ruling is per row: a kind piece the same week is its own coverage and gets its line
+  const m = world([['Briar Soto', 'featured', '', 'negative'], ['Briar Soto', 'featured', '', 'positive']]);
+  run(m);
+  const ml = life(m, 'POP-00926').split('\n');
+  check('a hard-light piece and a kind piece the same week: the hard-light line and one featured line', ml.filter((l) => /Named in a hard light/.test(l)).length === 1 && ml.filter((l) => l.endsWith(FEAT)).length === 1, JSON.stringify(ml));
 }
 
 console.log('\n8. the manual runner (no Phase 10)');

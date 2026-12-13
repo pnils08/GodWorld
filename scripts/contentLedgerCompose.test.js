@@ -899,7 +899,7 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
     telemetry.length = 0;
     generateCitizensEvents_(ctx);
     // [now, POPID, Name, EventTag, EventText, Neighborhood, Cycle, PlaceId, WithPopId]
-    return { log: log.map(r => ({ pop: r[1], tags: String(r[3]).split('|'), text: String(r[4]), place: r[7] })), tel: telemetry[0] };
+    return { log: log.map(r => ({ pop: r[1], tags: String(r[3]).split('|'), text: String(r[4]), place: r[7], withPop: r[8] })), tel: telemetry[0] };
   }
   const SPOT = { 'Harbor Tap': { hood: 'Jack London', id: 'BIZ-1' }, 'Uptown Lounge': { hood: 'Uptown', id: 'BIZ-2' }, 'Shuttered Club': { hood: 'Jack London', id: 'BIZ-9' } };
   const all = [], nulls = {}, draws = {};
@@ -985,6 +985,32 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
     shutLog.some(l => l.text === 'spent last night at Harbor Tap' && l.place === 'BIZ-1'));
   assert('a sighting at a place closed before last night keeps the sighting, without the venue or a PlaceId',
     shutLog.some(l => l.text === 'saw Star Q out in the neighborhood last night' && !l.place));
+  // infrastructure.19 (who was seen): the carried sighting's citizen id rides the sighter's line as seen:<POPID>. Only
+  // an id the carry itself holds — a sighting with no id, a blank one, a snapshot saved before the key existed, or a
+  // value that is not a citizen id gives no tag (never read out of the name). The tag is not the head, and the
+  // sentence, the place and the companion cell are as before.
+  const seenRun = (famousSeen, opt) => { const p = PREV(); p.famousSeen = famousSeen; const o = [];
+    for (let seed = 1; seed <= 12; seed++) o.push.apply(o, nightRun(seed * 7919, p, [], opt).log); return o.filter(l => /^saw Star Q /.test(l.text)); };
+  const seenTag = l => l.tags.filter(t => t.indexOf('seen:') === 0);
+  const withId = seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1', pop: 'POP-00777' }]);
+  assert('a sighting whose carry holds the id: every line carries exactly seen:POP-00777, after the head tags, PlaceId as before (' + withId.length + ' lines)',
+    withId.length > 0 && withId.every(l => seenTag(l).join() === 'seen:POP-00777' && l.tags.indexOf('seen:POP-00777') > 2 && l.tags[1] === 'source:prevEvening' &&
+      l.text === 'saw Star Q at Harbor Tap last night' && l.place === 'BIZ-1' && !l.withPop), JSON.stringify(withId.slice(0, 1)));
+  const noId = seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1' }])
+    .concat(seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1', pop: '' }]));
+  assert('a snapshot saved before the key existed, or a blank id: the line is written, no seen: tag (' + noId.length + ' lines)',
+    noId.length > 0 && noId.every(l => seenTag(l).length === 0 && l.text === 'saw Star Q at Harbor Tap last night'), JSON.stringify(noId.slice(0, 1)));
+  const badId = seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1', pop: 'Star Q' }])
+    .concat(seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1', pop: 'POP-12|x' }]))
+    .concat(seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1', pop: { id: 'POP-00777' } }]));
+  assert('a value that is not a citizen id gives no tag and breaks no tag string (' + badId.length + ' lines)',
+    badId.length > 0 && badId.every(l => seenTag(l).length === 0 && l.tags.every(t => t.indexOf('POP-12') < 0)), JSON.stringify(badId.slice(0, 1)));
+  const shutId = seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Shuttered Club', bizId: 'BIZ-9', pop: 'pop-00777' }], { open: { 'BIZ-2': 1, 'BIZ-3': 1 }, closures: CLOSURES });
+  assert('a sighting at a place closed before last night drops the venue and keeps who was seen (id upper-cased) (' + shutId.length + ' lines)',
+    shutId.length > 0 && shutId.every(l => l.text === 'saw Star Q out in the neighborhood last night' && !l.place && seenTag(l).join() === 'seen:POP-00777'), JSON.stringify(shutId.slice(0, 1)));
+  const sameA = seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1', pop: 'POP-00777' }]).map(l => l.pop + '|' + l.text).join('\n');
+  const sameB = seenRun([{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1' }]).map(l => l.pop + '|' + l.text).join('\n');
+  assert('the id changes who draws a sighting line for nobody: same sighters, same words, with and without it', sameA === sameB && sameA.length > 0);
   const d1 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
   const d2 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
   assert('night slot lines: same seed -> byte-identical', d1 === d2);

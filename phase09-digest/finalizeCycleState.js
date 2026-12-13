@@ -492,12 +492,15 @@ function snapshotEveningForCarryForward_(ctx) {
   for (var fsi = 0; fsi < Math.min(sightings.length, 3); fsi++) {
     var fs = sightings[fsi];
     if (fs && fs.name) {
-      snapshot.famousSeen.push({
+      var fsCarry = {
         name: String(fs.name),
         neighborhood: fs.neighborhood || '',
         venue: (fs.venue && fs.venue.name) ? String(fs.venue.name) : '',
         bizId: (fs.venue && fs.venue.bizId) ? String(fs.venue.bizId) : ''   // the venue is a Business_Ledger row (buildEveningFamous venuesByHood)
-      });
+      };
+      // infrastructure.19 (who was seen): the seen citizen's id, when the night's entry had one; no key otherwise
+      if (fs.pop) fsCarry.pop = String(fs.pop);
+      snapshot.famousSeen.push(fsCarry);
     }
   }
 

@@ -2349,8 +2349,15 @@ function generateCitizensEvents_(ctx) {
         // engine.387 review fold: the sighting happened in the hood; a venue that was not open that night is dropped,
         // and the line takes the no-venue words with no biz: / place: (the sighting is the event, the venue garnish)
         var fsAt = (fsn.bizId && !evePlaceOpenThatNight_(fsn.bizId, prev.cycle)) ? { neighborhood: fsn.neighborhood } : fsn;
+        // infrastructure.19 (who was seen): the seen citizen's id rides the line as seen:<POPID>, last of the line's own
+        // tags. Read off the carried sighting (fsn — a closed venue's fsAt has no id), only when it is a citizen id: a
+        // snapshot saved before the key existed, a sighting with no id, or any other value gives no tag. Not
+        // contactPopId: — that fills WithPopId, which says the two were together.
+        var fsTags = eTags("evening:sawFamous", fsAt);
+        var fsPop = (typeof fsn.pop === "string") ? fsn.pop.trim().toUpperCase() : "";
+        if (/^POP-\d+$/.test(fsPop)) fsTags.push("seen:" + fsPop);
         pool.push(makeEntry("saw " + fsn.name + (fsAt.venue ? " at " + fsAt.venue : " out in the neighborhood") + " last night",
-          eTags("evening:sawFamous", fsAt), 1.6, false));
+          fsTags, 1.6, false));
       }
     }
     var eTitles = (prev.tv || []).concat(prev.movies || []);

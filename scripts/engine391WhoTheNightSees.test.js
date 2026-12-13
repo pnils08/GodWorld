@@ -69,6 +69,7 @@ const LROWS = [['POP-90001', 'Dan', 'Horn', 1, 'GAME', 'Active', 'MLB', 'Downtow
   ['POP-90010', 'Pilot', 'Leader', 4, 'ENGINE', 'Active', '', 'Uptown', '', ''],
   ['POP-90011', 'Pilot', 'Trailer', 4, 'ENGINE', 'Active', '', 'Uptown', '', ''],
   ['POP-90012', 'Pilot', 'Idle', 4, 'ENGINE', 'Active', '', 'Uptown', '', '']];
+const noPop = x => { const o = Object.assign({}, x); delete o.pop; return o; };
 function night(seed, cfg, over, src) {
   const files = ['utilities/sportsWeekRecord.js', 'utilities/utilityFunctions.js', 'phase07-evening-media/buildEveningFood.js', 'phase07-evening-media/buildEveningFamous.js'];
   const sb = box(files, src);
@@ -94,9 +95,18 @@ function night(seed, cfg, over, src) {
   const MAIN = f => /buildEveningFamous\.js$|utilityFunctions\.js$/.test(f) ? readMain(f) : read(f);
   const diff = SEEDS.filter(s => {
     const a = night(s, NEUTRAL), b = night(s, {}, undefined, MAIN);
-    return JSON.stringify(a.S.famousSightings) !== JSON.stringify(b.S.famousSightings) || a.draws !== b.draws;
+    // infrastructure.19 (who was seen): a sighting now keeps its entry's citizen id; the baseline tree has no such key,
+    // so the night is compared with it taken off and the key is held on its own below.
+    return JSON.stringify(a.S.famousSightings.map(noPop)) !== JSON.stringify(b.S.famousSightings) || a.draws !== b.draws;
   });
   check('neutral settings: sightings and rng draw count equal main\'s night, seed for seed (airing pilots present, not added)', diff.length === 0, JSON.stringify(diff));
+  // infrastructure.19: the id on the sighting is the id on the entry drawn — a ledger player's POPID, a cultural row's
+  // UniverseLinks POPID — and a row with no link carries no key (never looked up by name).
+  const POP_OF = { 'Dan Horn': 'POP-90001', 'Synthia Arden': 'POP-90003', 'Muralist Synthia Arden': 'POP-90003', 'Arden Dynasty': 'POP-90003' };
+  const seenAll = [].concat.apply([], SEEDS.map(s => night(s, NEUTRAL).S.famousSightings));
+  const wrong = seenAll.filter(x => POP_OF[x.name] ? x.pop !== POP_OF[x.name] : ('pop' in x));
+  check('a sighting keeps its entry\'s citizen id; an unlinked cultural row has no pop key (' + seenAll.filter(x => x.pop).length + ' of ' + seenAll.length + ' carry one)',
+    wrong.length === 0 && seenAll.some(x => x.pop) && seenAll.some(x => !('pop' in x)), JSON.stringify(wrong.slice(0, 3)));
   const pool = night(0.37, NEUTRAL).S.famousDrawLog;
   check('neutral: no pilot in the pool, the draw is not weighted', pool.pilots === 0 && pool.weighted === false, JSON.stringify(pool));
 }

@@ -67,8 +67,8 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 | 2 | agy plan review, fold, one re-review of the fold | rb · agy | done 2026-12-12 — HOLD (33 claims, all held) folded; re-review HOLD (13 findings, the load-bearing nine opened at the line, all held) folded in place; no third round |
 | 3 | Q2 (kinds), Q3 (fine levels, A) and the conduct lines' kinds ruled | rb · owner | done 2026-12-12 — all 18 marks approved as shown |
 | 4 | Build on a branch cut from main (engine.399 is on PROD); node suites; agy diff review | rb | done 2026-12-12 — branch e400 (worktree /root/GodWorld-e400), 8 engine files + 3 node readers; suites pass; agy SHIP-WITH-FIXES, five findings opened at the line, all folded (a47b0eddb) |
-| 5 | Sandbox: a = PROD, b = candidate (incidents, arrests, census = a; kinds sum; court by kind; census column self-arms on the live tab), c = candidate + plant (bench only: Tier 3/4 ENGINE citizens at integrity 5, carried clearance 0.7, so citizen crimes happen and some clear) | rb | harness ready (output/research-build/2026-12-12-e400-bench/), waiting on SANDBOX 1004 |
-| 6 | PROD; read the next live Cycle | rb | not started |
+| 5 | Sandbox: a = PROD, b = candidate, c = candidate + bench plant | rb | done 2026-12-13 — all PASS, 0 new Engine_Errors; Acceptance 1–4 met (b = a in incidents, arrests, census, cases; kinds sum; COURT by kind reproduced); c: three citizen crimes counted and cleared by the seeded draw into three cases. Acceptance 5's short week did not occur on the bench (0 rows); proven in node (careJusticeCensus 400-5..7). The not-cleared path proven in node only (all three planted crimes cleared) |
+| 6 | PROD; read the next live Cycle | rb | LIVE stage 138 @273 (2026-12-13 00:33); read C120 |
 
 ## Acceptance
 
@@ -136,3 +136,4 @@ A line marked not a crime lands on the citizen's record as today and adds no inc
 - 2026-12-12 (research-build) — Q3 ruled A. The 18 conduct lines' kinds shown to the owner.
 - 2026-12-12 (research-build) — The 18 conduct lines' kinds approved as shown. No open questions; Task 4 (build) starts on branch e400 from main.
 - 2026-12-12 (research-build) — Built on e400; agy diff review SHIP-WITH-FIXES, five findings folded. Acceptance 1's 12-Cycle share check is a node run (40 and 20,000 Cycles on live shares) rather than 12 bench fires. Bench harness ready.
+- 2026-12-13 (research-build) — Bench PASS (three arms); PROD stage 138 @273; landed on main `9f353730b`. Read C120.

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { checkWorldView, loadEngine, run, ROOM_WORDS } = require('./worldViewCheck');
+const { checkWorldView, loadEngine, run, ROOM_WORDS, TECH_GADGETS } = require('./worldViewCheck');
 const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
 const ROOT = path.resolve(__dirname, '..');
 const engine = loadEngine(ROOT);
@@ -198,6 +198,30 @@ test('a street look hangs off canon phrases, and its lots and furniture stay off
   rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
   rejects('look', f => { f.hood.lay.furn = { kerb: ['bench'], shop: [] }; });
   rejects('look', f => { f.hood.lay.parcels[1].wall = 'flats'; });
+});
+test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is absent from a page built without it', () => {
+  const entry = f => { f.sources.style.TECH = { [f.hood.name]: { why: ['SYNTHETIC canon phrase'], blocks: true, pavilions: true } }; };
+  const withTech = (f, exp = 'born') => {
+    entry(f); f.build.data.tech = 1;
+    f.sources.nmap = [{ Neighborhood: f.hood.name, Cycle: '115', BoomExposure: ' ' + exp + ' ', BoomIndex: '0.9' }];
+    f.hood.lay.tech = { why: ['SYNTHETIC canon phrase'], exp, furn: TECH_GADGETS[exp].slice(), boom: 0.9, pavilions: 1, blocks: [{ s: 1, z: -20, w: 20, h: 26, d: 18, x: 56 }] };
+  };
+  { const f = fixture(); withTech(f); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
+  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the entry is still read against canon, the page has none of it
+  rejects('tech', f => { withTech(f); delete f.build.data.tech; });                                      // on the page without the switch
+  rejects('tech', f => { entry(f); f.build.data.tech = 1; });                                           // the switch on and no street wears it
+  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch off
+  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = []; });
+  rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name]; });                      // a street with no canon entry
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.why = ['SYNTHETIC phrase not in the file']; });
+  rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomExposure = 'anchor'; });                      // read off another label than the sheet's
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.furn.push('pillar'); });                            // a piece the label does not give
+  rejects('tech', f => { withTech(f, 'new-build'); f.hood.lay.tech.furn = TECH_GADGETS.born.slice(); });
+  rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomIndex = '0'; });
+  rejects('tech', f => { withTech(f); f.sources.nmap = []; });
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.fins = 1; });                                       // dress hoods.js does not give
+  rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name].blocks; });
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.blocks[0].x = 4; });                                // a block on the street's own ground
 });
 test("a room is the kind the ledger row's own words give, and a trade's room needs its word in the row", () => {
   const kind = (n, s, on = true, can = ROOM_TRADES) => ROOM_KIND(n, s, on, can).kind;
@@ -746,4 +770,70 @@ test('this week against last (CHANGED): each line is two rows\' before and after
   const gf = check(g); assert.ok(!gf.some(x => x.startsWith('changed ')), JSON.stringify(gf.filter(x => x.startsWith('changed '))));
   rejects('changed', f => { leaving(f); });                                                                       // the tie to someone gone, said
   const off = changed(fixture()); off.build.CHANGED = false; delete off.person.chg; assert.deepEqual(check(off), []);
+});
+
+test('the night part (NIGHTPART): each person\'s night lines as written, where they are decided by those lines alone, nothing with the switch off', () => {
+  // two night lines: hearsay first, then a night at the venue on their street (its biz: tag, so also on the venue's "Last night" panel)
+  const nights = f => {
+    const row = (x, tags) => ({ POPID: f.person.id, Name: f.person.n, Neighborhood: f.hood.name, Cycle: '115', EventText: x, EventTag: 'PrevEvening-Outabout-Up-S|source:prevEvening|' + tags, PlaceId: '' });
+    f.sources.life.push(row('SYNTHETIC heard it was packed last night', 'evening:crowd'), row('SYNTHETIC spent last night at the venue', 'evening:nightOut|biz:BIZ-SYNTHETIC-2'));
+    f.hood.biz[1].night = [{ id: f.person.id, n: f.person.n, x: 'SYNTHETIC spent last night at the venue' }]; f.person.ln = 'BIZ-SYNTHETIC-2';
+    f.build.data.nightPart = 1;
+    f.person.nt = { l: ['SYNTHETIC heard it was packed last night', 'SYNTHETIC spent last night at the venue'], at: 1, b: 1 };
+  };
+  const at = fixture(); nights(at); at.second = structuredClone(at.build); assert.deepEqual(check(at), []);
+  // a night in, with no place on the street: at home
+  const stay = fixture(); stay.sources.life.push({ POPID: stay.person.id, Name: stay.person.n, Neighborhood: stay.hood.name, Cycle: '115', EventText: 'SYNTHETIC stayed in and watched a show last night', EventTag: 'PrevEvening-Outabout-Down-S|source:prevEvening|evening:watched|act:rest|when:evening', PlaceId: '' });
+  stay.build.data.nightPart = 1; stay.person.nt = { l: ['SYNTHETIC stayed in and watched a show last night'], in: 0 }; stay.person.day = [{ w: 2, x: 'SYNTHETIC stayed in and watched a show last night' }]; /* (the engine times a night in when:evening: it is on the evening as well) */ stay.second = structuredClone(stay.build); assert.deepEqual(check(stay), []);
+  // the switch off: no person carries a night
+  failsWith(/^nightpart .*switch off/, f => { nights(f); delete f.build.data.nightPart; f.second = structuredClone(f.build); });
+  // on: a word changed, a line dropped, the wrong place, a place the line does not name, a night in for hearsay, a night with no line
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.l[1] += ' invented'; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.l.shift(); f.person.nt.at = 0; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.b = 0; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.sources.life[f.sources.life.length - 1].EventTag = 'PrevEvening-Outabout-Up-S|source:prevEvening|evening:nightOut'; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt = { l: f.person.nt.l, in: 0 }; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart .*no night line/, f => { f.build.data.nightPart = 1; f.person.nt = { l: ['SYNTHETIC invented night'] }; f.second = structuredClone(f.build); });
+  // on, and a person with night lines carries none
+  failsWith(/^nightpart /, f => { nights(f); delete f.person.nt; f.second = structuredClone(f.build); });
+});
+
+test('two people, one moment (PAIR): a shared moment on the pavement stood together on both records, one pair a person a part, nothing with the switch off', () => {
+  // Citizen One and Citizen Two share a moment (shared:both, each row naming the other), timed, no place, act:game:
+  // on the pavement by its tags. A third person shares an afternoon moment with Citizen One too, later in the log.
+  const TAGS = 'Daily-Family-Up-M|source:familyLife|dial:family:up:M|act:game|shared:both|with:friend|when:afternoon';
+  const pairs = (f, opt = {}) => {
+    Object.assign(f.sources.ledger.find(r => r.POPID === 'POP-90002'), { Gender: 'male', BirthYear: 2000 });
+    const two = { id: 'POP-90002', lives: f.hood.name, g: 'm', ab: 'adult', n: 'SYNTHETIC Citizen Two', x: 'SYNTHETIC played catch with SYNTHETIC Citizen One', all: [['p', 'SYNTHETIC played catch with SYNTHETIC Citizen One']] };
+    const row = (id, n, x, wi, tags) => ({ POPID: id, Name: n, Neighborhood: f.hood.name, Cycle: '115', EventText: x, EventTag: tags || TAGS, PlaceId: '', WithPopId: wi });
+    f.sources.life.push(row(f.person.id, f.person.n, 'SYNTHETIC played catch with SYNTHETIC Citizen Two', 'POP-90002', opt.tagsA), row('POP-90002', two.n, two.x, f.person.id, opt.tagsB));
+    f.person.all.push(['p', 'SYNTHETIC played catch with SYNTHETIC Citizen Two']);
+    f.person.day = [{ w: 1, x: 'SYNTHETIC played catch with SYNTHETIC Citizen Two', wi: 'POP-90002', wn: two.n, pv: 1 }];
+    two.day = [{ w: 1, x: two.x, wi: f.person.id, wn: f.person.n, pv: 1 }];
+    f.hood.people.push(two);
+    if (opt.third) {
+      const three = { id: 'POP-90003', lives: f.hood.name, g: 'm', ab: 'adult', n: 'SYNTHETIC Citizen Three', x: 'SYNTHETIC played catch with SYNTHETIC Citizen One', all: [['p', 'SYNTHETIC played catch with SYNTHETIC Citizen One']], day: [{ w: 1, x: 'SYNTHETIC played catch with SYNTHETIC Citizen One', wi: f.person.id, wn: f.person.n }] };
+      f.sources.ledger.push({ POPID: 'POP-90003', Name: three.n, Neighborhood: f.hood.name, Gender: 'male', BirthYear: 2000 });
+      f.sources.life.push(row(f.person.id, f.person.n, 'SYNTHETIC played catch with SYNTHETIC Citizen Three', 'POP-90003'), row('POP-90003', three.n, three.x, f.person.id));
+      f.person.all.push(['p', 'SYNTHETIC played catch with SYNTHETIC Citizen Three']);
+      f.person.day.push({ w: 1, x: 'SYNTHETIC played catch with SYNTHETIC Citizen Three', wi: 'POP-90003', wn: three.n });
+      f.hood.people.push(three);
+    }
+    if (!opt.off) f.build.data.pair = 1;
+    f.second = structuredClone(f.build);
+  };
+  const ok = fixture(); pairs(ok); assert.deepEqual(check(ok), []);
+  // one pair a person a part: Citizen One's first moment in the log stands; the later one with Citizen Three does not
+  const three = fixture(); pairs(three, { third: true }); assert.deepEqual(check(three), []);
+  const failsPair = mutate => { const f = fixture(); mutate(f); const out = check(f).filter(x => x.startsWith('pair ')); assert.ok(out.length, 'expected a pair failure'); };
+  // the switch off: no line carries it
+  failsPair(f => pairs(f, { off: true }));
+  // on: the later moment stood instead of the first; a word changed; one record without it; a pair whose tags put it elsewhere
+  failsPair(f => { pairs(f, { third: true }); f.person.day[0].pv = undefined; delete f.person.day[0].pv; f.person.day[1].pv = 1; f.hood.people[2].day[0].pv = 1; f.hood.people[1].day[0].pv = undefined; delete f.hood.people[1].day[0].pv; f.second = structuredClone(f.build); });
+  failsPair(f => { pairs(f); f.person.day[0].x += ' invented'; f.second = structuredClone(f.build); });
+  failsPair(f => { pairs(f); delete f.hood.people[1].day[0].pv; f.second = structuredClone(f.build); });
+  failsPair(f => pairs(f, { tagsA: TAGS.replace('act:game', 'act:visit|at:school'), tagsB: TAGS.replace('act:game', 'act:visit|at:school') }));   // at school: not the pavement
+  failsPair(f => pairs(f, { tagsA: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M'), tagsB: TAGS.replace('dial:family:up:M', 'dial:fandom:up:M') })); // took them to the game
+  failsPair(f => pairs(f, { tagsB: TAGS.replace('shared:both', 'shared:one') }));                                                                   // one-sided: no moment the two share
+  failsPair(f => pairs(f, { tagsB: TAGS.replace('when:afternoon', 'when:evening') }));                                                             // not the same part
 });

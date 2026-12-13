@@ -1100,7 +1100,7 @@ function litWindows(H0, idx, H, LAY, yAt, root) {
     var empty = DOWN && rf() < DOWN * 0.09 ? (DOWN >= 3 && rf() < (DOWN - 2) * 0.25 ? 'gwinBoard' : 'gwinShut') : null, boxes = UP && rf() < UP * 0.1;
     if (UP >= 3 && p.h < 20 && rdr() < (UP - 2) * 0.05) scafWant.push(p); // put up once the signs and stalls are known (below)
     for (bay = 0; bay < p.B; bay++) {
-      var t0 = -p.w / 2 + bay * cw, t1 = t0 + cw, mid = (t0 + t1) / 2, door = bay === doorBay;
+      var t0 = -p.w / 2 + bay * cw, t1 = t0 + cw, mid = (t0 + t1) / 2, door = bay === doorBay;/*TECH{*/ if (door) p.eDoorZ = p.z + p.s * mid; // (TECH: where the street door is, so life-tech.js stands no parcel locker across it)/*}TECH*/
       if (p.wall === 'glass') {
         // a glass building: lobby glazing from pavement to the first floor, doors where the lobby is lit
         var on = !empty && (door || (Math.abs(bay - doorBay) === 1 && rf() < 0.7) || rf() < p.lit * 0.4);

@@ -594,7 +594,7 @@ const LOOK = process.env.LOOK !== '0';
 // Hood variety (2026-12-13): TECH=1 builds the page with it (off by default; it rides on the look, so LOOK=0 leaves it
 // off too). Its building dress is hoods.js TECH, by canon phrase; its pavement pieces are TECH_FURN, by the sheet's label.
 const TECH = process.env.TECH === '1' && LOOK;
-Object.keys(STYLE.TECH || {}).forEach(n => {
+if (TECH) Object.keys(STYLE.TECH || {}).forEach(n => { // (read only with the switch: an idea left off never stops the build)
   const t = STYLE.TECH[n];
   if (!hoods.some(h => h.name === n)) missing.push('tech entry for a neighborhood not on the page: ' + n);
   if (!(t.why || []).length) missing.push(n + ': tech with no canon phrase (why)');
@@ -1198,8 +1198,9 @@ if (MONEY) {
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
+Object.assign(module.exports, { TECH }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
 if (require.main === module) {
-const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+const tpl = gate(fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8'), 'TECH', TECH); // (TECH's one line in the template: kept only with the switch)
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
 if (!tpl.includes('/*__PLACES__*/')) { console.error('template has no places marker'); process.exit(1); }
 const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js'].concat(TECH ? ['life-tech.js'] : [], ['sound.js']);

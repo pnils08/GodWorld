@@ -207,11 +207,31 @@ test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is
     f.hood.lay.tech = { why: ['SYNTHETIC canon phrase'], exp, furn: TECH_GADGETS[exp].slice(), boom: 0.9, pavilions: 1, blocks: [{ s: 1, z: -20, w: 20, h: 26, d: 18, x: 56 }] };
   };
   { const f = fixture(); withTech(f); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
-  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the entry is still read against canon, the page has none of it
+  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the page has none of it
+  // the switch off: an entry whose phrase canon lacks (or with none) never fails the page — an idea left off never stops the publish
+  { const f = fixture(); entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; assert.deepEqual(check(f), []); }
+  { const f = fixture(); entry(f); f.sources.style.TECH[f.hood.name].why = []; assert.deepEqual(check(f), []); }
   rejects('tech', f => { withTech(f); delete f.build.data.tech; });                                      // on the page without the switch
   rejects('tech', f => { entry(f); f.build.data.tech = 1; });                                           // the switch on and no street wears it
-  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch off
-  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = []; });
+  rejects('tech', f => { withTech(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch on
+  rejects('tech', f => { withTech(f); f.sources.style.TECH[f.hood.name].why = []; });
+  // two streets the rule gives it, one left bare (each fails for that reason alone)
+  failsWith(/^tech "SYNTHETIC Second": an entry, the sheet's label and a BoomIndex above 0, and the street does not wear it/, f => {
+    withTech(f); const h2 = structuredClone(f.hood); h2.name = 'SYNTHETIC Second'; h2.people = []; h2.biz = []; delete h2.lay.tech; h2.lay.parcels = [{ id: 'synthetic-s01' }]; h2.lay.places = [];
+    f.build.data.hoods.push(h2); f.sources.style[h2.name] = f.sources.style[f.hood.name]; f.build.data.style[h2.name] = f.sources.style[h2.name];
+    f.sources.style.TECH[h2.name] = { why: ['SYNTHETIC canon phrase'], fins: true }; f.sources.nmap.push({ Neighborhood: h2.name, Cycle: '115', BoomExposure: 'anchor', BoomIndex: '1' });
+    f.second = structuredClone(f.build); });
+  { const f = fixture(); withTech(f); f.sources.nmap[0].BoomExposure = 'transit'; delete f.hood.lay.tech; assert.deepEqual(check(f).filter(x => x.startsWith('tech ') && !/no street wears it/.test(x)), []); } // a label TECH_GADGETS lacks: bare is right
+  failsWith(/^tech .*boom 0\.5 is not the sheet's BoomIndex 0\.9/, f => { withTech(f); f.hood.lay.tech.boom = 0.5; });  // not the row's BoomIndex
+  { const f = fixture(); withTech(f); f.sources.nmap[0].BoomIndex = '1.4'; f.hood.lay.tech.boom = 1; assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // held to 1, as the build holds it
+  failsWith(/^tech .*hoods\.js TECH gives pavilions and the page has none/, f => { withTech(f); delete f.hood.lay.tech.pavilions; }); // a dress the entry gives, left off
+  failsWith(/^tech .*hoods\.js TECH gives blocks and the page has none/, f => { withTech(f); delete f.hood.lay.tech.blocks; });
+  { const f = fixture(); withTech(f); f.hood.lay.tech.blocks = []; assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // none of the blocks built: the list is there, empty
+  failsWith(/^tech .*stands on the street's own ground or on the water side/, f => { withTech(f); f.hood.lay.water = 1; });  // a block on the water side
+  // the switch as built against the page: on with no data.tech, off with it
+  failsWith(/^switch "TECH": built with TECH=1 and the page carries no data\.tech/, f => { withTech(f); f.build.TECH = true; delete f.build.data.tech; delete f.hood.lay.tech; f.second = structuredClone(f.build); });
+  failsWith(/^switch "TECH": built without TECH and the page carries data\.tech/, f => { withTech(f); f.build.TECH = false; f.second = structuredClone(f.build); });
+  { const f = fixture(); withTech(f); f.build.TECH = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => /^(tech|switch) /.test(x)), []); }
   rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name]; });                      // a street with no canon entry
   rejects('tech', f => { withTech(f); f.hood.lay.tech.why = ['SYNTHETIC phrase not in the file']; });
   rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomExposure = 'anchor'; });                      // read off another label than the sheet's

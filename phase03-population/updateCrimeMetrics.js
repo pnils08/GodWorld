@@ -539,6 +539,93 @@ function crimeKindSplit_(count, shares, carryCell, caps) {
   return { kinds: kinds, carry: out.join(',') };
 }
 
+/**
+ * engine.400 (builder 2026-12-10 "Count it"): a followed citizen's own crime is in their hood's week.
+ * The ONLY writer of a citizen incident — called from Conduct (Phase 5), after Phase 3 and Phase 4 have
+ * fixed the week. It moves every published copy of the count together, or nothing:
+ *   the hood's metrics (incidentCount, trueIncidentCount, its kind; the reported count and reported kind),
+ *   the queued Crime_Metrics row (held by reference on S.crimeMetricsRowCells),
+ *   the city totals (cityWide, categoryCityWide, the reader context's two counts and reportingGap),
+ *   Phase 4's demand (hood and city: charges, reportedIncidents, and judicialIntakes when cleared),
+ *   the reader clearance (hood, row cell, city) by engine.399's arithmetic.
+ * Reported: +1 when cleared (an arrest is a reported crime); otherwise re-derived from the new full
+ * count and never lowered (agy re-review 2). Not moved, on purpose: the arrest carry and OARI counts
+ * (next week's modelled arrests do not take a citizen's draw), the kind carries, and the context's
+ * trend / capacity ratios (Phase 3's reading against last week).
+ * @return {Object|null} { reportedAdded } — null (one log line, nothing moved) when the hood is not on
+ *   the table or the week's state is not all there.
+ */
+function crimeAddCitizenIncident_(ctx, hood, kind, cleared) {
+  if (CRIME_KINDS.indexOf(kind) < 0) throw new Error('crimeAddCitizenIncident_: unknown kind "' + kind + '"');
+  var S = ctx.summary || {};
+  var cmx = S.crimeMetrics, demand = S.careJusticeDemand, cells = S.crimeMetricsRowCells;
+  var m = cmx && cmx.byNeighborhood && cmx.byNeighborhood[hood];
+  var dh = demand && demand.hoods && demand.hoods[hood];
+  var cell = cells && cells[hood];
+  var cyc = Number(S.absoluteCycle || S.cycleId);
+  var missing = !m ? 'no Crime_Metrics hood' : (!dh ? 'no Phase 4 demand for the hood' : (!cell ? 'no queued Crime_Metrics row' :
+    ((cyc > 0 && Number(demand.cycle) > 0 && Number(demand.cycle) !== cyc) ? 'Phase 4 demand is for Cycle ' + demand.cycle :
+    (!cmx.cityWide || !cmx.categoryCityWide || !cmx.context || !cmx.context.city || !demand.city ? 'city totals missing' :
+    (!m.kinds || !m.reportedKinds ? 'hood kinds missing' : '')))));
+  if (missing) {
+    if (typeof Logger !== 'undefined') Logger.log('crimeAddCitizenIncident_ C' + cyc + ': ' + hood + ' ' + kind + ' not counted — ' + missing);
+    return null;
+  }
+  var H = CRIME_METRICS_HEADERS, col = function(name) {
+    var i = H.indexOf(name);
+    if (i < 0 || i >= cell.length) throw new Error('crimeAddCitizenIncident_: Crime_Metrics.' + name + ' not on the queued row');
+    return i;
+  };
+  var KIND_COL = { property: 'PropertyIncidents', violent: 'ViolentIncidents', disorder: 'DisorderIncidents' };
+  var REP_COL = { property: 'ReportedProperty', violent: 'ReportedViolent', disorder: 'ReportedDisorder' };
+  var iInc = col('IncidentCount'), iRep = col('ReportedIncidents'), iClr = col('ReportedClearance'),
+    iKind = col(KIND_COL[kind]), iRepKind = col(REP_COL[kind]);
+
+  // the full count
+  m.incidentCount = Number(m.incidentCount || 0) + 1;
+  m.trueIncidentCount = Number(m.trueIncidentCount || 0) + 1;
+  m.kinds[kind] = Number(m.kinds[kind] || 0) + 1;
+  // the reported count
+  var reportedWas = Number(m.reportedIncidentCount || 0), reportedNow;
+  if (cleared) reportedNow = reportedWas + 1;
+  else reportedNow = Math.max(reportedWas, Math.min(reportedWas + 1,
+    Math.round(m.trueIncidentCount * Number(m.reportingRate || 0) * Number(m.reportingMultiplier || 1))));
+  var added = reportedNow - reportedWas;
+  m.reportedIncidentCount = reportedNow;
+  if (added) m.reportedKinds[kind] = Number(m.reportedKinds[kind] || 0) + added;
+  // the queued row
+  cell[iInc] = m.incidentCount;
+  cell[iRep] = m.reportedIncidentCount;
+  cell[iKind] = m.kinds[kind];
+  cell[iRepKind] = m.reportedKinds[kind];
+  // the city
+  cmx.cityWide.totalIncidents = Number(cmx.cityWide.totalIncidents || 0) + 1;
+  cmx.cityWide.totalReportedIncidents = Number(cmx.cityWide.totalReportedIncidents || 0) + added;
+  cmx.categoryCityWide.totalTrueIncidents = Number(cmx.categoryCityWide.totalTrueIncidents || 0) + 1;
+  cmx.categoryCityWide.totalReportedIncidents = Number(cmx.categoryCityWide.totalReportedIncidents || 0) + added;
+  var cc = cmx.context.city;
+  cc.trueIncidentCount = Number(cc.trueIncidentCount || 0) + 1;
+  cc.reportedIncidentCount = Number(cc.reportedIncidentCount || 0) + added;
+  cc.reportingGap = cc.trueIncidentCount > 0
+    ? Math.round((CRIME_ADVANCED.BASE_REPORTING_RATE - cc.reportedIncidentCount / cc.trueIncidentCount) * 100) / 100 : 0;
+  // Phase 4's demand
+  dh.charges = Number(dh.charges || 0) + 1;
+  demand.city.charges = Number(demand.city.charges || 0) + 1;
+  if (dh.reportedIncidents !== null && dh.reportedIncidents !== undefined) dh.reportedIncidents = reportedNow;
+  demand.city.reportedIncidents = Number(demand.city.reportedIncidents || 0) + added;
+  if (cleared) {
+    dh.judicialIntakes = Number(dh.judicialIntakes || 0) + 1;
+    demand.city.judicialIntakes = Number(demand.city.judicialIntakes || 0) + 1;
+  }
+  // the reader clearance (engine.399): arrests ÷ reported, blank when nothing was reported
+  dh.reportedClearance = reportedNow > 0 ? Math.round(Number(dh.judicialIntakes || 0) / reportedNow * 100) / 100 : '';
+  m.reportedClearance = dh.reportedClearance;
+  cell[iClr] = dh.reportedClearance;
+  demand.city.reportedClearance = demand.city.reportedIncidents > 0
+    ? Math.round(demand.city.judicialIntakes / demand.city.reportedIncidents * 100) / 100 : '';
+  return { reportedAdded: added };
+}
+
 function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context, events, advanced, rng) {
   // ---- the persistent level: last cycle's, or the seed for a hood with no row -------------------
   var seedProperty = 50 * profile.propertyCrimeMod;

@@ -17,7 +17,7 @@ pointers:
 
 # The Reported Crime Count Plan
 
-**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"** · the Oakland week flight, reported pair or full count: **"Probably the reported pair"** · the storm-week seed, keep / stop / new words ("Calls to police ran low this week. Why aren't residents calling it in?"): **"New words approved"**
+**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"** · the Oakland week flight, reported pair or full count: **"Probably the reported pair"** · the storm-week seed, keep / stop / new words ("Calls to police ran low this week. Why aren't residents calling it in?"): **"New words approved"** · the milder seed, "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed.": **"Your words approved"**
 
 Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no change to the arrest base; the 2026-09-29 rarity stands). A cron is a life in the world; never hand it Civis's method (2026-12-10, memory untracked-crime-is-the-city-not-a-gap).
 
@@ -59,7 +59,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | Civis journal (Varek) | "recorded incidents rose / fell" on IncidentCount | unchanged — full count ("Stay full count", Q2) |
 | Voice workspaces crime table | `eveningCtx.crimeSnapshot` | unchanged — no writer anywhere (grep), a dead input |
 | Dashboard `/api/neighborhoods` | ClearanceRate | unchanged — the builder's own screen (visual-qa reads it) |
-| Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | the strong seed's words → "Calls to police ran low this week. Why aren't residents calling it in?" (Q4); the milder seed ("Underreporting pattern detected. Trust or fatigue? Community voices needed.") — Q5 |
+| Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | the strong seed's words → "Calls to police ran low this week. Why aren't residents calling it in?" (Q4); the milder seed → "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed." (Q5) |
 
 ## Design (engineering calls)
 
@@ -100,7 +100,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - ~~Q2~~ **Ruled 2026-12-12: "Stay full count".** Was: Varek's Civis journal says whether "recorded incidents" rose or fell. Civis is his company and holds the full count. Keep it on the full count, or the reported count like everyone else?
 - ~~Q3~~ **Ruled 2026-12-12: "Probably the reported pair".** Was: The Oakland week flight shows each neighborhood's incidents and clearance rate on its card. Show the reported pair there too, or the full count (it is a page for people, like your dashboard)? The flight is engine-sheet's job (infrastructure.19); a change rides there.
 - ~~Q4~~ **Ruled 2026-12-12: "New words approved"** — "Calls to police ran low this week. Why aren't residents calling it in?" Was: The underreporting story seed fires on a storm week with the words "Significant gap between reported and actual incidents. Why aren't residents calling it in?" (and a milder one). Under A no desk is handed an "actual" count. Keep the seed as it is, stop it, or new words for your approval?
-- Q5: The milder storm seed reads "Underreporting pattern detected. Trust or fatigue? Community voices needed." Draft: "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed."
+- ~~Q5~~ **Ruled 2026-12-12: "Your words approved".** Was: The milder storm seed reads "Underreporting pattern detected. Trust or fatigue? Community voices needed." Draft: "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed."
 - ~~engine.376~~ **Ruled 2026-12-12: "Yes"** — closed into this row: the cleared-case count is the census's per-hood arrests, saved every Cycle, B's numerator.
 
 ## Reviews reconciled
@@ -147,3 +147,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — Q3 ruled "Probably the reported pair" (the flight switches); Q4 "New words approved" (strong storm seed). Q5, the milder seed's words, to the builder.
 - 2026-12-12 (research-build) — Built on branch e399 (worktree /root/GodWorld-e399): engine half `dd2d2e76c`, readers `0b28a6f3d`. Readers land after C121 (first Cycle with N–P). Guarded A/B waits on the unlock; Q5 open.
 - 2026-12-12 (research-build) — Advisor fold: checkpoint saves only after every producer (godWorldEngine2.js checkpointGate_ after Phase10-CommitLedger), so the Phase 4 fill rides the queued array into any resume; readers reworked to switch on the column and land with the engine (`fc63e8441`); voice workspaces' crime input has no writer (left); engine-sheet noted on the flight.
+- 2026-12-12 (research-build) — Q5 ruled "Your words approved" (milder storm seed, on e399). Builder OK'd the one-hour spend unlock for the guarded offline A/B (no model call).

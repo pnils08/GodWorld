@@ -83,6 +83,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.404 | Small visits to care: seen and home the same week, city count + named few. LIVE stage 131 @266 + 50 lines. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
 | engine.399 | The reported crime count: readers see reported incidents and arrests ÷ reported. LIVE stage 134 @269, readers on main. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-the-reported-crime-count]] |
 | engine.400 | Crime record true-up: own crime counted, kinds, fines by kind, short weeks. LIVE stage 138 @273 (bench PASS). Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
+| engine.398 | Crime has victims: a followed citizen can be a crime victim, by kind, at the police-call rate. LIVE stage 140 @275 + 24 ECL lines. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-13-crime-has-victims]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -93,7 +94,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.398 | Crime has victims (builder 12-10): a followed citizen can be a crime victim, by kind, as the hood's crime rises. Rulings and lines in; building on e398 | in-progress | research-build | [[../plans/2026-12-13-crime-has-victims]] |
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |

@@ -213,6 +213,12 @@ async function main() {
       console.log('    source: ' + a.source);
     }
     if (APPLY) {
+      // infrastructure.22 (2026-12-13): HEADERS is the S232 header; the live tab has moved (col C MaidenName, col P SpouseId),
+      // so a positional append would put values under the wrong columns. Refuse unless the live header still equals HEADERS.
+      const liveHeader = (rows[0] || []).map(String);
+      if (HEADERS.length > liveHeader.length || HEADERS.some((h, i) => String(h).trim() !== String(liveHeader[i] || '').trim())) {
+        throw new Error('canon3_backfill_t9: live Simulation_Ledger header no longer matches the S232 HEADERS this script appends by position — refusing --apply.');
+      }
       const rowsToAppend = APPENDS.map(buildAppendRow);
       console.log('\n[canon3_backfill_t9] appending ' + rowsToAppend.length + ' rows to Simulation_Ledger…');
       await sheets.appendRows('Simulation_Ledger', rowsToAppend);

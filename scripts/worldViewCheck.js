@@ -82,6 +82,9 @@ function readSources(root) {
     // check asks it, not the summary's table
     chaosCars: (() => { try { const m = readJson(path.join(beats, 'meta.json')); if (!m.rows || !('Chaos_Cars' in m.rows)) return undefined;
       return readRows(path.join(beats, 'Chaos_Cars.jsonl')).filter(r => String(r.CycleId) === String(m.cycle)); } catch (e) { return null; } })(),
+    // last week's rows (output/beats/prev/, the dump's other cycle): what "Since last week" (CHANGED) is read against
+    prev: (() => { try { const d = path.join(beats, 'prev'), rows = f => readRows(path.join(d, f + '.jsonl'));
+      return { meta: readJson(path.join(d, 'meta.json')), households: rows('Household_Ledger'), roster: rows('Employment_Roster'), bonds: rows('Relationship_Bonds'), businesses: rows('Business_Ledger') }; } catch (e) { return null; } })(),
     worldSummary: (() => { try { return fs.readFileSync(path.join(root, 'output', `world_summary_c${readJson(path.join(beats, 'meta.json')).cycle}.md`), 'utf8'); } catch (e) { return null; } })(),
   };
 }
@@ -277,6 +280,95 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       if (B.all !== ids.size) fail('bets', club, `${ids.size} people have an open slip on the club, the notice says ${B.all}`);
       build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
     }
+  }
+  // MONEY (follow the money down the street, 2026-12-13; build.js data.money, only with MONEY=1): for an initiative with a
+  // notice, the City_Treasury rows of this cycle whose Counterparty is its InitiativeID, in the tab's order, amount and
+  // note as city hall has them; and what is left (BudgetRemaining of BudgetTotal, the tracker row's own numbers) only
+  // where the tab carries an APPROPRIATION or PREFUNDED row for that id. Every initiative with a notice and such a row
+  // or such funding is there; nothing else is.
+  const imoney = build.data?.money;
+  if (imoney !== undefined) {
+    if (!imoney || typeof imoney !== 'object' || Array.isArray(imoney)) fail('imoney', 'data.money', 'expected an object');
+    else {
+      const wsp = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), noPopM = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+      const tab = sources.treasury || [], now = tab.filter(r => String(r.Cycle) === String(build.CYCLE));
+      const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(wsp(r.Entry)) && wsp(r.Counterparty)).map(r => wsp(r.Counterparty)));
+      const noted = new Set(); for (const h of build.data.hoods || []) for (const nt of h?.notes || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id); for (const nt of build.data.notesElsewhere || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id);
+      const want = {};
+      for (const r of sources.initiatives || []) {
+        const id = wsp(r.InitiativeID); if (!id || !noted.has(id)) continue;
+        const rows = now.filter(t => wsp(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPopM(t.Note) }));
+        const o = {}; if (rows.length) o.rows = rows;
+        const left = wsp(r.BudgetRemaining), of = wsp(r.BudgetTotal);
+        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+        if (o.rows || o.left != null) want[id] = o;
+      }
+      for (const [id, got] of Object.entries(imoney)) {
+        if (!want[id]) { fail('imoney', id, noted.has(id) ? 'no treasury row of this cycle names it and the treasury never funded it' : 'no initiative notice on the page has this id'); continue; }
+        if (!equal(got, want[id])) fail('imoney', id, `the page holds ${JSON.stringify(got).slice(0, 140)}, the rows give ${JSON.stringify(want[id]).slice(0, 140)}`);
+      }
+      for (const id of Object.keys(want)) if (!imoney[id]) fail('imoney', id, 'the rows give it money to show, the page shows none');
+      reports.push(`MONEY ${Object.keys(imoney).length} initiative notice(s) carry city money: ${Object.keys(imoney).map(id => id + (imoney[id].rows ? ' ' + imoney[id].rows.length + ' row(s)' : '') + (imoney[id].left != null ? ' left' : '')).join(', ')}`);
+    }
+  }
+  // A seat's week (SEATWEEK): a person's `sw` is each pair "Worked this week" is made of whose seat row carries their POPID
+  // — the seat (District N / Mayor), the initiative's Name, and the streets its AffectedNeighborhoods names, in the
+  // tracker's order; nobody else carries one. With the switch off nobody carries one at all.
+  {
+    const cyc = String(build.data.cycle), act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+    const want = new Map();
+    for (const r of (sources.initiatives || [])) { if (String(r.LastWorkCycle || '').trim() !== cyc || !String(r.Name || '').trim()) continue;
+      for (const sid of String(r.LastWorkSeat || '').split(',').map(x => x.trim())) { const d = /^civic-office-council-d(\d+)$/.exec(sid);
+        const row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && String(a.Type || '').trim().toLowerCase() === 'elected') : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title || '').trim())) : null;
+        const id = row && String(row.PopId || '').trim(); if (!row || !/^POP-\d+$/.test(id)) continue;
+        if (!want.has(id)) want.set(id, []);
+        want.get(id).push({ t: d ? 'District ' + d[1] : String(row.Title).trim(), i: String(r.Name).trim(), s: String(r.AffectedNeighborhoods || '').split(/\s*[,;]\s*/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean) }); } }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (!build.SEATWEEK) { if (p.sw !== undefined) fail('seatweek', p.id, 'carries a seat\'s week with the switch off'); return; }
+      if (p.sw !== undefined && /civic-office|proj-/.test(JSON.stringify(p.sw))) fail('seatweek', p.id, 'a seat id is printed');
+      if (!equal(p.sw || null, want.get(p.id) || null)) fail('seatweek', p.id, `the page says ${JSON.stringify(p.sw || null).slice(0, 160)}; the tracker and the offices record say ${JSON.stringify(want.get(p.id) || null).slice(0, 160)}`);
+      if (p.sw) n++;
+    }));
+    if (build.SEATWEEK) reports.push('seat week: ' + n + ' holder(s) on a street with their seat\'s work this week (' + want.size + ' holder(s) worked)');
+  }
+  // This week against last (CHANGED): a person's `chg` is, in order, what two rows say changed — their one active
+  // household's street (when it is the ledger's home this week) and HousingType, each bond row of the same BondId and
+  // pair whose Status moved — "<field>: <last week> last week, <this week> this week." as the rows write them; none when
+  // a line of theirs this week already says it (a move, wedding, divorce, birth or death, a home bought or sold;
+  // ConnectionWithdrawn / ConnectionMaintained naming the other by id); none for or about someone who left the ledger
+  // this week; none at all when prev/ is not the week before. Nobody carries a work line.
+  {
+    const t = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), cyc = String(build.data.cycle), P = sources.prev, want = new Map();
+    const fresh = P && Number(P.meta && P.meta.cycle) === Number(cyc) - 1;
+    if (build.CHANGED && fresh) {
+      const heads = new Map();
+      for (const r of (sources.life || [])) { if (String(r.Cycle) !== cyc || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+        const tags = String(r.EventTag || '').split('|'), cp = tags.find(x => x.indexOf('contactPopId:') === 0);
+        if (!heads.has(r.POPID)) heads.set(r.POPID, []); heads.get(r.POPID).push({ h: tags[0], wi: t(r.WithPopId) || (cp ? t(cp.slice(13)) : '') }); }
+      const said = (id, re) => (heads.get(id) || []).some(x => re.test(x.h)), add = (id, e) => { if (!want.has(id)) want.set(id, []); want.get(id).push(e); };
+      const was = (a, b) => a + ' last week, ' + b + ' this week.';
+      const homeOf = rows => { const m = new Map(); for (const h of (rows || [])) { if (t(h.Status).toLowerCase() !== 'active') continue; let mem = []; try { mem = JSON.parse(h.Members || '[]'); } catch (e) { mem = []; } for (const id of (Array.isArray(mem) ? mem : [])) m.set(id, m.has(id) ? null : h); } return m; };
+      const hPrev = homeOf(P.households);
+      homeOf(sources.households).forEach((b, id) => { const a = hPrev.get(id), L = ledger.get(id); if (!a || !b || !L || gone.has(id)) return; const x = [];
+        if (t(a.Neighborhood) && t(b.Neighborhood) && t(a.Neighborhood) !== t(b.Neighborhood) && t(b.Neighborhood) === t(L.Neighborhood)) x.push('Home street: ' + was(t(a.Neighborhood), t(b.Neighborhood)));
+        if (t(a.HousingType) && t(b.HousingType) && t(a.HousingType) !== t(b.HousingType)) x.push('Home: ' + was(t(a.HousingType), t(b.HousingType)));
+        if (x.length && !said(id, /^(Relocation|Sports-Moved|Wedding|Divorce|Birth|Death)|^(Home|LifeEvent-Home-(Up|Down)-L)$/)) x.forEach(s => add(id, { x: s })); });
+      const bPrev = new Map((P.bonds || []).map(r => [t(r.BondId), r])), nm = id => nameOf(ledger.get(id) || gone.get(id) || {});
+      for (const r of (sources.bonds || [])) { const o = bPrev.get(t(r.BondId)); if (!o || t(o.CitizenA) !== t(r.CitizenA) || t(o.CitizenB) !== t(r.CitizenB)) continue;
+        const a = t(o.Status).toLowerCase(), b = t(r.Status).toLowerCase(), A = t(r.CitizenA), B = t(r.CitizenB); if (!a || !b || a === b || !/^POP-\d+$/.test(A) || !/^POP-\d+$/.test(B) || A === B) continue;
+        if (gone.has(A) || gone.has(B)) continue;   // someone who left the ledger this week: their exit is what is said
+        const tag = b === 'dormant' ? 'ConnectionWithdrawn' : b === 'active' ? 'ConnectionMaintained' : '';
+        for (const [me, other] of [[A, B], [B, A]]) { const n = nm(other); if (!n) continue; if (tag && (heads.get(me) || []).some(x => x.h === tag && x.wi === other)) continue; add(me, { x: 'Tie with ' + n + ': ' + was(a, b), id: other, n }); } }
+    }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (p.chg !== undefined && !build.CHANGED) { fail('changed', p.id, 'carries a change since last week with the switch off'); return; }
+      if (!build.CHANGED) return;
+      if (!equal(p.chg || null, want.get(p.id) || null)) fail('changed', p.id, `the page says ${JSON.stringify(p.chg || null).slice(0, 160)}; last week's and this week's rows say ${JSON.stringify(want.get(p.id) || null).slice(0, 160)}`);
+      if (p.chg) n++;
+    }));
+    if (build.CHANGED) reports.push(fresh ? 'since last week: ' + n + ' people on a street with a change two rows prove' : 'since last week: not read, output/beats/prev/ is not the week before (' + (P && P.meta ? P.meta.cycle : 'none') + ')');
   }
   // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
   // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
@@ -766,6 +858,39 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // rows that name a place the page has no room for (a business or program on no street, a household not on a parcel)
     const roomIds = new Set(hoods.flatMap(h => spots(h).map(b => b?.id))); let lost = 0; for (const [k, rows] of placed) if (!roomIds.has(k)) lost += rows.length;
     if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the place, in ${inB} businesses, homes and programs; ${lost} more name a place with no room on the page`);
+    // SLIPS (the slip on the wall, 2026-12-13; build.js data.slips, only with SLIPS=1): the people a row of this cycle puts
+    // inside a bar on a street (the room room-kind.js gives the ledger row — BAR, not a club's room) who hold a slip
+    // still open on Casino_Ledger: each carries exactly their open slips, every one, in the tab's order, each line the
+    // engine's words for the slip (casinoBetWords_) as their own page words it; nobody else is on the board. A settled slip
+    // is never on it. Absent from a page built without the switch.
+    const slips = build.data?.slips;
+    if (slips !== undefined) {
+      if (!slips || typeof slips !== 'object' || Array.isArray(slips)) fail('slips', 'data.slips', 'expected an object');
+      else {
+        let words = null; try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { words = null; }
+        if (typeof words !== 'function') fail('slips', 'casinoBetWords_', 'the engine\'s bet words could not be read');
+        const usd = n => '$' + Math.round(n).toLocaleString('en-US'), lnm = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
+        const openOf = id => (sources.casino || []).filter(r => String(r.POPID || '').trim() === id && String(r.Status || '').trim() === 'open' && Number(r.Stake) > 0)
+          .map(r => 'Has ' + usd(Number(r.Stake)) + ' on ' + (typeof words === 'function' ? words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, lnm) : '?') + ', placed week ' + String(r.CyclePlaced).trim() + '.');
+        const inBar = new Set(), clubs = build.data?.club || {};
+        for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
+          const src = b && businesses.get(b.id); if (!src || clubs[b.id] || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
+          for (const f of placed.get(b.id) || []) inBar.add(f.id);
+        }
+        const pageBets = new Map(); for (const h of hoods) for (const p of h?.people || []) if (p?.id) pageBets.set(p.id, Array.isArray(p.bets) ? p.bets : []);
+        let sN = 0;
+        for (const [id, got] of Object.entries(slips)) {
+          if (!inBar.has(id)) { fail('slips', id, 'on the board, and no row of this cycle puts them inside a bar on a street'); continue; }
+          const want = openOf(id);
+          if (!Array.isArray(got) || !equal(got, want)) { fail('slips', id, `the board holds ${JSON.stringify(got).slice(0, 120)}, their open slips are ${JSON.stringify(want).slice(0, 120)}`); continue; }
+          if (!want.length) fail('slips', id, 'on the board with no open slip');
+          if (pageBets.has(id)) for (const x of got) if (!pageBets.get(id).includes(x)) fail('slips', id, `not as their own page words it: ${x.slice(0, 80)}`);
+          sN += got.length;
+        }
+        for (const id of inBar) if (!slips[id] && openOf(id).length) fail('slips', id, `inside a bar with ${openOf(id).length} open slip(s), none on the board`);
+        reports.push(`SLIPS ${Object.keys(slips).length} people a row puts in a bar hold ${sN} open slip(s)`);
+      }
+    }
   }
   // notices: every notice on a street is a row of this cycle (a Faith_Ledger row of that neighborhood, or a sports
   // feed row whose HomeNeighborhood it is), word for word; a faith notice at a building is at the business of the

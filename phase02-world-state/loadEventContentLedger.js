@@ -72,7 +72,10 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:scandal': 1,
   // engine.404: careVisit.* pools, drawn only by the small-visit pass (careVisitEngine.js careVisitLine_); the
   // Phase-5 generator skips the prefix (generateCitizensEvents.js), so the lines reach only a person seen that week.
-  'source:careVisit': 1
+  'source:careVisit': 1,
+  // engine.398: crime.victim.* pools, drawn only by the victim pass (crimeVictimEngine.js crimeVictimLine_); the
+  // Phase-5 generator skips the prefix (generateCitizensEvents.js), so the lines reach only a victim of the week's crime.
+  'source:crimeVictim': 1
 };
 
 // Conditions micro-DSL (S289 resolver table — vocab locked to code enums).

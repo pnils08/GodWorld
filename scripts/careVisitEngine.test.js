@@ -151,6 +151,22 @@ const snapshot = ctx => JSON.stringify(ctx.ledger.rows);
   const r3 = E.runCareVisitPass_(offTable);
   check('C5 an ambulance call in a hood off the table, or a repeat, is logged and not counted',
     r3.ambulance === 1 && r3.dropped.length === 2 && offTable.draws() === 0);
+  // engine.398 (agy F5): an entry keeps its own source; `ambulance` counts the ambulance only; every source is counted apart
+  const mixed = makeCtx({ visits: { Fruitvale: 0, Temescal: 0, Downtown: 0 },
+    sources: [{ popId: 'SYN-003', name: 'Syn 003', hood: 'Temescal', source: 'ambulance' },
+      { popId: 'SYN-004', name: 'Syn 004', hood: 'Downtown', source: 'crime-victim' },
+      { popId: 'SYN-001', name: 'Syn 001', hood: 'Fruitvale' },
+      { popId: 'SYN-004', name: 'Syn 004', hood: 'Downtown', source: 'crime-victim' }] });
+  const lm = logs.length, beforeM = snapshot(mixed);
+  const rm = E.runCareVisitPass_(mixed);
+  check('C6 a crime victim\'s clinic visit keeps its source, counts in its hood, and is not an ambulance call',
+    rm.ambulance === 2 && rm.bySource.ambulance === 2 && rm.bySource['crime-victim'] === 1 && rm.byHood.Downtown.tracked === 1 &&
+    mixed.summary.careVisits.map(v => v.popId + ':' + v.source).join(' ') === 'SYN-003:ambulance SYN-004:crime-victim SYN-001:ambulance' &&
+    JSON.stringify(rm.dropped) === JSON.stringify(['crime-victim:SYN-004:repeat']) && mixed.draws() === 0 && snapshot(mixed) === beforeM,
+    JSON.stringify(rm));
+  check('C7 the log line names the other source after the ambulance count',
+    logs.slice(lm).some(l => /^careVisitNamed C120 dial=1 visits=0 expected=0 named=0 ambulance=2 crime-victim=1 dropped=1 \(crime-victim:SYN-004:repeat\) \[\]$/.test(l)),
+    logs.slice(lm).join(' | '));
 }
 
 // D — words: no approved words, no named visit.
@@ -205,8 +221,9 @@ const snapshot = ctx => JSON.stringify(ctx.ledger.rows);
     !/hospitalEvents|hospitalReceipt|storyHooks|accrueChaos_|Chaos_Cars|Hospital_Ledger|StatusStartCycle\]|HealthCause\]|\[iStatus\] =/.test(code));
   check('F2 no Math.random', !/Math\.random/.test(code));
   const eng = fs.readFileSync(path.join(__dirname, '../phase01-config/godWorldEngine2.js'), 'utf8');
-  const after = /'Phase5-MigrationTracking', function\(\) \{ processMigrationTracking_\(ctx\); \}\);\n[^\n]*\n\s*safePhaseCall_\(ctx, 'Phase5-CareVisits', function\(\) \{ runCareVisitPass_\(ctx\); \}\);/g;
-  check('F3 the pass runs right after the last Phase 5 step, at both entries', (eng.match(after) || []).length === 2);
+  // engine.398: the victim pass sits between the last Phase 5 step and this one (its violent victims are counted here)
+  const after = /'Phase5-MigrationTracking', function\(\) \{ processMigrationTracking_\(ctx\); \}\);\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase5-CrimeVictims', function\(\) \{ runCrimeVictimPass_\(ctx\); \}\);\n[^\n]*\n\s*safePhaseCall_\(ctx, 'Phase5-CareVisits', function\(\) \{ runCareVisitPass_\(ctx\); \}\);/g;
+  check('F3 the pass runs right after the last Phase 5 step and the victim pass, at both entries', (eng.match(after) || []).length === 2);
   const p5 = eng.indexOf("'Phase5-CareVisits'"), p6 = eng.indexOf("'Phase6-"), p9 = eng.indexOf("'Phase9-CompressLifeHistory'");
   check('F4 before Phase 6, and before the fold and the ledger commit', p5 > 0 && p5 < p6 && p5 < p9);
 }

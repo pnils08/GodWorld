@@ -620,3 +620,130 @@ test('someone the fire took off the ledger this cycle is proven by their Citizen
   const back = withGone(fixture()); back.sources.ledger.push({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', Neighborhood: back.hood.name, BirthYear: 2000, Gender: 'male', RoleType: 'SYNTHETIC gone role' });
   assert.ok(check(back).some(s => s.startsWith('gone ')));
 });
+
+// The slip on the wall (SLIPS=1): the open slips of the people a row puts inside a bar, each as their own page words it.
+test('the slip on the wall: only people a row puts in a bar, only their open slips, as their page words them', () => {
+  const at = { POPID: 'POP-90001', Name: 'SYNTHETIC Citizen One', Neighborhood: 'SYNTHETIC District', Cycle: '115', EventTag: 'Personal-Composure-Up-S|place:BIZ-SYNTHETIC-2', EventText: 'SYNTHETIC quiet minute at the bar.', PlaceId: 'BIZ-SYNTHETIC-2' };
+  const slip = { WagerId: 'w9', POPID: 'POP-90001', CyclePlaced: '115', CycleSettled: '', MarketFamily: 'undocked', MarketId: 'mishap', EventId: 'c116:POP-90002', Side: 'yes', Stake: '40', Payout: '0', Status: 'open' };
+  const line = 'Has $40 on SYNTHETIC Citizen Two to have a mishap on UNDOCKED, placed week 115.';
+  const lost = { WagerId: 'w8', POPID: 'POP-90001', CyclePlaced: '114', CycleSettled: '115', MarketFamily: 'undocked', MarketId: 'mishap', EventId: 'c115:POP-90002', Side: 'no', Stake: '30', Payout: '0', Status: 'settled-loss' };
+  const lostLine = 'Lost $30 on SYNTHETIC Citizen Two not to have a mishap on UNDOCKED, week 115.';
+  const bar = (f, opts = {}) => {
+    const sec = opts.sector || 'Tavern'; f.sources.businesses[1].Sector = sec; f.hood.biz[1].s = sec;
+    f.sources.life.push(at); f.person.all.push(['p', at.EventText]);
+    f.hood.biz[1].inn = [{ id: 'POP-90001', n: 'SYNTHETIC Citizen One', w: -1, x: at.EventText }];
+    f.sources.casino = [slip].concat(opts.settled ? [lost] : []); f.person.bets = [line].concat(opts.settled ? [lostLine] : []);
+    f.build.data.slips = { 'POP-90001': [line] };
+  };
+  const done = f => { f.second = structuredClone(f.build); return f; };
+  { const f = fixture(); bar(f); assert.deepEqual(check(done(f)), []); }
+  { const f = fixture(); bar(f, { settled: true }); assert.deepEqual(check(done(f)), []); } // a settled slip is on their page, not on the board
+  { const f = fixture(); bar(f); delete f.build.data.slips; assert.deepEqual(check(done(f)), []); } // switch off: nothing on the page, nothing checked
+  failsWith(/^slips "POP-90001": inside a bar with 1 open slip\(s\), none on the board/, f => { bar(f); f.build.data.slips = {}; done(f); });
+  failsWith(/^slips "POP-90001": the board holds/, f => { bar(f, { settled: true }); f.build.data.slips = { 'POP-90001': [line, lostLine] }; done(f); }); // a settled slip on the board
+  failsWith(/^slips "POP-90001": the board holds/, f => { bar(f); f.build.data.slips = { 'POP-90001': [line.replace('mishap', 'fall')] }; done(f); }); // a changed word
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f, { sector: 'SYNTHETIC venue sector' }); done(f); }); // a room that is no bar
+  failsWith(/^slips "POP-90001": on the board, and no row of this cycle puts them inside a bar/, f => { bar(f); f.build.data.club = { 'BIZ-SYNTHETIC-2': { same: 'BIZ-X' } }; done(f); }); // a club's room
+  failsWith(/^slips "POP-90002": on the board, and no row/, f => { bar(f); f.build.data.slips['POP-90002'] = [line]; done(f); }); // someone no line puts there
+  failsWith(/^slips "POP-90001": not as their own page words it/, f => { bar(f); f.person.bets = [line + ' ']; done(f); });
+  failsWith(/^slips "data.slips": expected an object/, f => { bar(f); f.build.data.slips = [line]; done(f); });
+});
+test('the slip on the wall: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  const tpl = fs.readFileSync(path.join(ROOT, 'world-view/template.html'), 'utf8');
+  const off = gate(tpl, 'SLIPS', false), on = gate(tpl, 'SLIPS', true);
+  assert.ok(tpl.includes('/*SLIPS{*/') && on.includes('DATA.slips') && on.includes("k: 'slips'"));
+  assert.ok(!/SLIPS\{|\}SLIPS|DATA\.slips|slipsList|k: 'slips'|'slips'/.test(off), 'slips code outside its switch blocks');
+  assert.ok(!/\/\*SLIPS\{\*\/|\/\*\}SLIPS\*\//.test(on), 'markers left on the page');
+});
+
+// Follow the money down the street (MONEY=1): an initiative's notice carries this cycle's treasury rows that name it and,
+// where the treasury funded it, what is left of its budget, the tracker row's own figures.
+test('follow the money: the treasury rows that name the initiative, and what is left only where the treasury funded it', () => {
+  const init = { InitiativeID: 'INIT-SYN', Name: 'SYNTHETIC Initiative', Status: 'passed', ImplementationPhase: 'underway', Stage: 'Standing', Budget: '1000', AffectedNeighborhoods: '', BizID: '', BudgetTotal: '2500000', BudgetRemaining: '1900000.5' };
+  const ap = { Cycle: '115', Entry: 'APPROPRIATION', Amount: '-2500000', Counterparty: 'INIT-SYN', BalanceAfter: '100', Note: 'funded in full' };
+  const mk = (f, opts = {}) => {
+    const r = Object.assign({}, init, { AffectedNeighborhoods: f.hood.name }); f.sources.initiatives = [r];
+    f.hood.notes = [{ k: 'i', id: 'INIT-SYN', n: 'SYNTHETIC Initiative', st: 'passed', x: 'passed · underway · stage: standing', ph: 'underway', stage: 'Standing', bud: 1000, hoods: f.hood.name }];
+    f.sources.treasury = opts.treasury || [ap];
+    f.build.data.money = { 'INIT-SYN': opts.money || { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }], left: 1900000.5, of: 2500000 } };
+    if (opts.noMoney) delete f.build.data.money;
+    f.second = structuredClone(f.build); return f;
+  };
+  assert.deepEqual(check(mk(fixture())), []);
+  assert.deepEqual(check(mk(fixture(), { noMoney: true })), []); // switch off: nothing on the page, nothing checked
+  { const prior = Object.assign({}, ap, { Cycle: '113' }); // funded in an earlier week: what is left, no row this week
+    assert.deepEqual(check(mk(fixture(), { treasury: [prior], money: { left: 1900000.5, of: 2500000 } })), []); }
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { money: { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in part' }], left: 1900000.5, of: 2500000 } })); // a changed note
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { money: { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }], left: 2500000, of: 2500000 } })); // not the tracker's figure
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { money: { left: 1900000.5, of: 2500000 } })); // the week's row left off
+  failsWith(/^imoney "INIT-SYN": no treasury row of this cycle names it and the treasury never funded it/, f => mk(f, { treasury: [], money: { left: 1900000.5, of: 2500000 } })); // left shown, never funded
+  failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { treasury: [ap, { Cycle: '115', Entry: 'RENEWAL', Amount: '-5', Counterparty: 'INIT-SYN', BalanceAfter: '95', Note: 'SYNTHETIC renewal' }] })); // a second row of the week left off
+  failsWith(/^imoney "INIT-SYN": the rows give it money to show, the page shows none/, f => { mk(f); f.build.data.money = {}; f.second = structuredClone(f.build); });
+  failsWith(/^imoney "INIT-NONE": no initiative notice on the page has this id/, f => { mk(f); f.build.data.money['INIT-NONE'] = { left: 1, of: 1 }; f.second = structuredClone(f.build); });
+});
+test('follow the money: with the switch off the page carries none of its code', () => {
+  const { gate } = require('../world-view/build.js');
+  const tpl = fs.readFileSync(path.join(ROOT, 'world-view/template.html'), 'utf8');
+  const off = gate(tpl, 'MONEY', false), on = gate(tpl, 'MONEY', true);
+  assert.ok(tpl.includes('/*MONEY{*/') && on.includes('DATA.money') && on.includes('Left in its budget'));
+  assert.ok(!/MONEY\{|\}MONEY|DATA\.money|Left in its budget|imo\b/.test(off), 'money code outside its switch blocks');
+});
+test('a seat\'s week (SEATWEEK): the holder\'s page carries their seat\'s worked initiatives and streets, exactly, and only with the switch on', () => {
+  const seatWeek = f => {
+    f.build.SEATWEEK = true;
+    f.sources.offices = [{ Title: 'Councilmember', Holder: f.person.n, PopId: 'POP-90001', District: 'D3', Type: 'elected', Status: 'active' },
+      { Title: 'Mayor', Holder: 'SYNTHETIC Citizen Two', PopId: 'POP-90002', District: '', Type: 'elected', Status: 'active' }];
+    f.sources.initiatives = [{ InitiativeID: 'INIT-901', Name: 'SYNTHETIC Initiative', LastWorkCycle: '115', LastWorkSeat: 'civic-office-council-d3, civic-office-mayor', AffectedNeighborhoods: 'SYNTHETIC District, SYNTHETIC Elsewhere' },
+      { InitiativeID: 'INIT-902', Name: 'SYNTHETIC Old Work', LastWorkCycle: '114', LastWorkSeat: 'civic-office-council-d3', AffectedNeighborhoods: 'SYNTHETIC District' }];
+    f.person.sw = [{ t: 'District 3', i: 'SYNTHETIC Initiative', s: ['SYNTHETIC District', 'SYNTHETIC Elsewhere'] }];
+    return f;
+  };
+  assert.deepEqual(check(seatWeek(fixture())), []);
+  rejects('seatweek', f => { seatWeek(f); delete f.person.sw; });                                             // their seat worked one; the page says nothing
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].i = 'SYNTHETIC Old Work'; });                      // last week's work
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].s = ['SYNTHETIC District']; });                    // a street left off
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].s.push('SYNTHETIC Invented'); });                  // a street the row does not name
+  rejects('seatweek', f => { seatWeek(f); f.person.sw[0].t = 'civic-office-council-d3'; });                 // a seat id printed
+  rejects('seatweek', f => { seatWeek(f); f.sources.offices[0].Status = 'inactive'; });                     // not their seat this week
+  rejects('seatweek', f => { seatWeek(f); f.sources.initiatives[0].LastWorkSeat = 'civic-office-council-d4'; });
+  rejects('seatweek', f => { seatWeek(f); f.build.SEATWEEK = false; });                                     // switch off: the page carries none of it
+  const off = fixture(); off.sources.initiatives = seatWeek(fixture()).sources.initiatives; off.sources.offices = seatWeek(fixture()).sources.offices;
+  assert.deepEqual(check(off), []);                                                                         // switch off, nothing on the page: passes
+});
+test('this week against last (CHANGED): each line is two rows\' before and after, none the engine already says, and only with the switch on', () => {
+  const changed = f => {
+    housed(f); f.build.CHANGED = true;   // their home this week: the fixture's household, active, rented, on this street
+    f.sources.bonds = [{ BondId: 'B-1', CitizenA: 'POP-90001', CitizenB: 'POP-90002', Status: 'dormant', BondType: 'friendship' }];
+    f.sources.prev = { meta: { cycle: 114 },
+      households: [{ HouseholdId: 'HH-SYNTHETIC', Members: '["POP-90001","POP-90002"]', HouseholdType: 'single', HousingType: 'owned', Neighborhood: 'SYNTHETIC Old Street', Status: 'active' }],
+      roster: [], bonds: [{ BondId: 'B-1', CitizenA: 'POP-90001', CitizenB: 'POP-90002', Status: 'active', BondType: 'professional' }], businesses: [] };
+    f.person.chg = [{ x: 'Home street: SYNTHETIC Old Street last week, ' + f.hood.name + ' this week.' }, { x: 'Home: owned last week, rented this week.' },
+      { x: 'Tie with SYNTHETIC Citizen Two: active last week, dormant this week.', id: 'POP-90002', n: 'SYNTHETIC Citizen Two' }];
+    return f;
+  };
+  assert.deepEqual(check(changed(fixture())), []);
+  rejects('changed', f => { changed(f); f.person.chg.pop(); });                                                  // a change two rows prove, left off
+  rejects('changed', f => { changed(f); f.person.chg[1].x = 'Home: rented last week, owned this week.'; });     // before and after swapped
+  rejects('changed', f => { changed(f); f.person.chg.push({ x: 'Household: single last week, couple this week.' }); }); // a type the reconcile re-derives: not said
+  rejects('changed', f => { changed(f); f.person.chg.push({ x: 'Work: SYNTHETIC Old Work last week, SYNTHETIC Business this week.' }); }); // work: never said
+  rejects('changed', f => { changed(f); f.sources.prev.meta.cycle = 113; });                                     // prev/ is not the week before
+  rejects('changed', f => { changed(f); f.sources.bonds[0].CitizenB = 'POP-90003'; });                         // not the same pair: no tie line
+  rejects('changed', f => { changed(f); f.build.CHANGED = false; });                                             // switch off: the page carries none of it
+  // the engine already says it in a line this week: not said again
+  const said = (tag, keep, extra) => { const f = changed(fixture()); f.sources.life.push(Object.assign({ POPID: 'POP-90001', Name: f.person.n, Neighborhood: f.hood.name, Cycle: '115', EventTag: tag, EventText: 'SYNTHETIC said line' }, extra || {}));
+    f.person.all.push(['p', 'SYNTHETIC said line']); f.person.chg = f.person.chg.filter((c, i) => keep.includes(i)); return f; };
+  assert.deepEqual(check(said('Relocation-Drive-Up-M', [2])), []);
+  assert.deepEqual(check(said('Home', [2])), []);                                                                // a purchase line, were it on the log
+  assert.deepEqual(check(said('ConnectionWithdrawn', [0, 1], { WithPopId: 'POP-90002' })), []);
+  rejects('changed', f => { Object.assign(f, said('ConnectionWithdrawn', [0, 1], { WithPopId: 'POP-90009' })); }); // names someone else: the tie is still to be said
+  rejects('changed', f => { Object.assign(f, said('LifeEvent-Home-Up-S', [2])); });                              // saving for a down payment does not say the purchase
+  // someone who left the ledger this week: no line on their page, and a tie to them is not said (their exit is)
+  const leaving = f => { changed(f); f.sources.archiveMeta = { cycle: 115 };
+    f.sources.archive = [{ POPID: 'POP-90002', First: 'SYNTHETIC', Last: 'Citizen Two', ExitCycle: '115', ArchiveReason: 'deceased' }];
+    f.sources.ledger = f.sources.ledger.filter(r => r.POPID !== 'POP-90002'); return f; };
+  const g = leaving(fixture()); g.person.chg = g.person.chg.slice(0, 2);
+  const gf = check(g); assert.ok(!gf.some(x => x.startsWith('changed ')), JSON.stringify(gf.filter(x => x.startsWith('changed '))));
+  rejects('changed', f => { leaving(f); });                                                                       // the tie to someone gone, said
+  const off = changed(fixture()); off.build.CHANGED = false; delete off.person.chg; assert.deepEqual(check(off), []);
+});

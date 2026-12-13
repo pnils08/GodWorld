@@ -776,6 +776,9 @@ function runWorldCycleLocked_(ss, fire) {
   safePhaseCall_(ctx, 'Phase5-EducationCareer', function() { processEducationCareer_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Trajectory', function() { processNeighborhoodTrajectory_(ctx); });
   safePhaseCall_(ctx, 'Phase5-MigrationTracking', function() { processMigrationTracking_(ctx); });
+  // engine.398: crime has victims — after conduct (a citizen's own crime is in the count) and right before the visit
+  // pass (a violent victim's clinic visit is counted there); its own seeded streams, no ctx.rng draw.
+  safePhaseCall_(ctx, 'Phase5-CrimeVictims', function() { runCrimeVictimPass_(ctx); });
   // engine.404: small visits to care — last in Phase 5, so Phases 1-5 draw as they did; no draw at dial 0.
   safePhaseCall_(ctx, 'Phase5-CareVisits', function() { runCareVisitPass_(ctx); });
 
@@ -2510,6 +2513,9 @@ function runCyclePhases_(ctx) {
   safePhaseCall_(ctx, 'Phase5-EducationCareer', function() { processEducationCareer_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Trajectory', function() { processNeighborhoodTrajectory_(ctx); });
   safePhaseCall_(ctx, 'Phase5-MigrationTracking', function() { processMigrationTracking_(ctx); });
+  // engine.398: crime has victims — after conduct (a citizen's own crime is in the count) and right before the visit
+  // pass (a violent victim's clinic visit is counted there); its own seeded streams, no ctx.rng draw.
+  safePhaseCall_(ctx, 'Phase5-CrimeVictims', function() { runCrimeVictimPass_(ctx); });
   // engine.404: small visits to care — last in Phase 5, so Phases 1-5 draw as they did; no draw at dial 0.
   safePhaseCall_(ctx, 'Phase5-CareVisits', function() { runCareVisitPass_(ctx); });
 

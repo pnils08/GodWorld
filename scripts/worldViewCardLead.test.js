@@ -47,6 +47,16 @@ test('the color says what the leading line is', () => {
   assert.equal(kind('Relocation-Drive-Up-M'), 'v'); assert.equal(kind('Sports-Win'), 's'); assert.equal(kind('Business-Owner'), 'm');
 });
 
+test('engine.398: a crime victim\'s line is a hard line — hurt leads as a small ambulance call, robbed or a rough night at Friction\'s place', () => {
+  assert.deepEqual(kindOf('Crime-Hurt|crime_victim|violent', 'got shoved against a storefront'), ['h', -5]);
+  assert.deepEqual(kindOf('Setback|crime_victim|property', 'came back to a broken car window'), ['h', 3]);
+  assert.deepEqual(kindOf('Friction|crime_victim|disorder', 'listened to a loud fight break out'), ['h', 3]);
+  assert.equal(rank('Crime-Hurt|crime_victim|violent'), rank('Care-Visit|chaos_cars|ambulance|chaosOutcome:minor_injury'));
+  assert.equal(rank('Setback|crime_victim|property'), rank('Friction'));
+  const week = [['Daily-Sociability-Up-M', 'spent the afternoon out'], ['Work-Drive-Up-M', 'stayed late']];
+  assert.equal(lead(week.concat([['Crime-Hurt|crime_victim|violent', 'took a stray elbow outside a late show']])), 'took a stray elbow outside a late show');
+});
+
 test('a retiree\'s everyday line is an ordinary day; ties and family lines take the ties color without leading sooner', () => {
   assert.deepEqual(kindOf('PostCareer-Drive-Up-S|source:retirement'), ['p', 6]);
   assert.deepEqual(kindOf('PostCareer-Sociability-Down-S'), ['h', 6]);

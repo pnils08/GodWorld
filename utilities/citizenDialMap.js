@@ -132,6 +132,9 @@ var DIAL_MAP = {
   'Care-Visit':         { composure: -2 },
   'Critical':           { composure: -8, outabout: -1 },  // engine.201 ruling 2: health limits getting out
   'Hospitalized':       { composure: -6, outabout: -1 },
+  // engine.398 (ruled 2026-12-13): hurt in one of the week's violent crimes, treated and sent home the same week —
+  // the ladder's step above Setback, a hospital stay's size without the stay's name (no Status, no illness mark).
+  'Crime-Hurt':         { composure: -6, outabout: -1 },
   'Setback':            { composure: -5 },
   // engine.350 Task 8: a settled bet by its size against a week of the bettor's pay (casinoLedgerEngine
   // casinoBetSize_). Small is what any bet gave before (the CONTENT_RULES word-match on a bare [Casino],

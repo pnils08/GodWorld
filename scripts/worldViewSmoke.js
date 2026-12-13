@@ -53,8 +53,11 @@ const { chromium } = require('playwright');
   await pg.goto('file://' + require('path').resolve(process.argv[2]) + '#lake-merritt', { waitUntil: 'load' }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(4000);
   const dayRead = () => pg.evaluate(() => { const bs = Array.from(document.querySelectorAll('#dayBar button')); return [bs.map(b => b.textContent).join('/'), bs.findIndex(b => b.getAttribute('aria-pressed') === 'true'), document.getElementById('dayBar') ? document.getElementById('dayBar').textContent : '', document.body.classList.contains('day')]; });
   out.day0 = await dayRead();
-  await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayHeld = await dayRead();
-  await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayRuns = await dayRead();
+  // a page built NIGHTPART=1 has last night first (four keys): the street opens on it; its morning is read by a tap, and Evening is the fourth key
+  const night = out.day0[0].indexOf('Last night/') === 0, EVE = night ? 3 : 2; out.night = night;
+  if (night) { await pg.evaluate(() => document.querySelectorAll('#dayBar button')[1].click()); await pg.waitForTimeout(1500); out.dayMorning = await dayRead(); await pg.evaluate(() => document.querySelectorAll('#dayBar button')[1].click()); await pg.waitForTimeout(500); }
+  await pg.evaluate(i => document.querySelectorAll('#dayBar button')[i].click(), EVE); await pg.waitForTimeout(1500); out.dayHeld = await dayRead();
+  await pg.evaluate(i => document.querySelectorAll('#dayBar button')[i].click(), EVE); await pg.waitForTimeout(1500); out.dayRuns = await dayRead();
   // a friend across the road, seen to arrive (work list N17): the look-test knob takes every chance to go over, the
   // clock is stepped with nothing drawn (__wv.tick) until someone who set off for a friend has crossed and met them, or
   // the pass down the street ends. The busiest streets, each part of the day, until one does.
@@ -88,13 +91,15 @@ const { chromium } = require('playwright');
   if (!(out.more[1] > out['q:'][2])) bad.push('Show more did not lengthen the list');
   if (out.person[0] || !out.person[1]) bad.push('a person did not open from the list');
   if (process.argv[3] === '--sharp' && !(out.sharp && out.sharpOpens && !out.sharpOpens[0] && out.sharp.indexOf(out.sharpOpens[1]) === 0)) bad.push('Fruitvale did not open on its big event, or the line did not open its person');
-  if (out.day0[0] !== 'Morning/Afternoon/Evening' || out.day0[1] !== 0) bad.push('a street did not open on its morning with the three parts under its facts');
-  if (out.dayHeld[1] !== 2 || !/held/.test(out.dayHeld[2])) bad.push('a tap on Evening did not hold the street at evening');
+  if (out.night) { if (out.day0[0] !== 'Last night/Morning/Afternoon/Evening' || out.day0[1] !== 0 || out.day0[3]) bad.push('a street of a night-part page did not open on last night, in the dark, with the four parts under its facts'); }
+  else if (out.day0[0] !== 'Morning/Afternoon/Evening' || out.day0[1] !== 0) bad.push('a street did not open on its morning with the three parts under its facts');
+  if (out.dayHeld[1] !== (out.night ? 3 : 2) || !/held/.test(out.dayHeld[2])) bad.push('a tap on Evening did not hold the street at evening');
   if (/held/.test(out.dayRuns[2])) bad.push('a second tap did not let the day run');
   // the light of the day (I7 cut 2): the morning is daylight unless the page was built LIGHT=0; either way a street held at evening is the dusk
   if (out.dayHeld[3]) bad.push('a street held at evening is in daylight');
   console.log('the light of the day: ' + (out.day0[3] ? 'on' : 'off (this page was built with LIGHT=0: one dusk)'));
-  const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]); if (!(outOf(out.day0[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(out.day0[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
+  const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]), am = out.night ? out.dayMorning : out.day0; if (!(outOf(am[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(am[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
+  if (out.night) console.log('the night part: on (Lake Merritt opens on last night, ' + outOf(out.day0[2]) + ' out)');
   if (!/Elected.*Mayor.*Council.*District 1.*Appointed \(\d+\)/i.test(hallAll)) bad.push('city hall did not list its seats, elected first');
   if (!T.hall || !T.hall.worked) skipped.push('no seat worked an initiative this week'); else if (!/Worked this week.*(District \d|Mayor)/i.test(hallAll)) bad.push('city hall did not show the week\'s council work');
   if (!T.hall || !T.hall.money) skipped.push('no treasury row this week'); else if (!/City money this week.*(In|Out) \$[\d,]+.*The city holds \$/i.test(hallAll)) bad.push('city hall did not show the week\'s money');

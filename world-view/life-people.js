@@ -37,7 +37,8 @@ LIFE.people = function (k, list) {
   var seeded = typeof rng === 'function' && typeof hash === 'function';
   var R = seeded ? rng(hash(k.H.name + '|people')) : k.r;      // looks: fixed for the place
   var R2 = seeded ? rng(hash(k.H.name + '|people-walk')) : k.r; // choices made as time runs
-  var temp = k.temp != null && !isNaN(k.temp) ? k.temp : 60, wet = k.WX === 'rain';
+  var temp = k.temp != null && !isNaN(k.temp) ? k.temp : 60, wet = k.WX === 'rain';/*N3{
+  var RN = seeded ? rng(hash(k.H.name + '|people-night')) : k.r; // the night part's own draws}N3*/
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function smooth(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
   function wrap(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
@@ -342,7 +343,7 @@ LIFE.people = function (k, list) {
   k.bring = function (p) { var b = boss(p), u = UNIT[b.i]; if (u) u.keep = true;/*N3{ if (u) u.keep3 = true;}N3*/ b.offWant = false; if (b.off) comeOn(b); };
   k.outNow = function () { var c = 0; list.forEach(function (p) { if (!boss(p).off && !boss(p).offWant) c++; }); return c; };
   function depart(p) {/*N3{
-    if (PART === 3 && p.nightSpot && p.at === p.nightSpot && Math.abs(p.z - p.nightSpot.z) < 3) { p.until = simT + 20 + R2() * 25; return; } // at their night's place (the night part): they stay}N3*/
+    if (PART === 3 && p.nightSpot && p.at === p.nightSpot && Math.abs(p.z - p.nightSpot.z) < 3) { p.until = simT + 20 + RN() * 25; return; } // at their night's place (the night part): they stay}N3*/
     var lo = Math.max(zMin, p.z0 - p.amp), hi = Math.min(zMax, p.z0 + p.amp), tz, lane, tries = 0;
     if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('set off again elsewhere'); 
     p.at = null; p.errand = null;

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { checkWorldView, loadEngine, run, ROOM_WORDS } = require('./worldViewCheck');
+const { checkWorldView, loadEngine, run, ROOM_WORDS, TECH_GADGETS } = require('./worldViewCheck');
 const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
 const ROOT = path.resolve(__dirname, '..');
 const engine = loadEngine(ROOT);
@@ -198,6 +198,30 @@ test('a street look hangs off canon phrases, and its lots and furniture stay off
   rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
   rejects('look', f => { f.hood.lay.furn = { kerb: ['bench'], shop: [] }; });
   rejects('look', f => { f.hood.lay.parcels[1].wall = 'flats'; });
+});
+test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is absent from a page built without it', () => {
+  const entry = f => { f.sources.style.TECH = { [f.hood.name]: { why: ['SYNTHETIC canon phrase'], blocks: true, pavilions: true } }; };
+  const withTech = (f, exp = 'born') => {
+    entry(f); f.build.data.tech = 1;
+    f.sources.nmap = [{ Neighborhood: f.hood.name, Cycle: '115', BoomExposure: ' ' + exp + ' ', BoomIndex: '0.9' }];
+    f.hood.lay.tech = { why: ['SYNTHETIC canon phrase'], exp, furn: TECH_GADGETS[exp].slice(), boom: 0.9, pavilions: 1, blocks: [{ s: 1, z: -20, w: 20, h: 26, d: 18, x: 56 }] };
+  };
+  { const f = fixture(); withTech(f); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
+  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the entry is still read against canon, the page has none of it
+  rejects('tech', f => { withTech(f); delete f.build.data.tech; });                                      // on the page without the switch
+  rejects('tech', f => { entry(f); f.build.data.tech = 1; });                                           // the switch on and no street wears it
+  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch off
+  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = []; });
+  rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name]; });                      // a street with no canon entry
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.why = ['SYNTHETIC phrase not in the file']; });
+  rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomExposure = 'anchor'; });                      // read off another label than the sheet's
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.furn.push('pillar'); });                            // a piece the label does not give
+  rejects('tech', f => { withTech(f, 'new-build'); f.hood.lay.tech.furn = TECH_GADGETS.born.slice(); });
+  rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomIndex = '0'; });
+  rejects('tech', f => { withTech(f); f.sources.nmap = []; });
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.fins = 1; });                                       // dress hoods.js does not give
+  rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name].blocks; });
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.blocks[0].x = 4; });                                // a block on the street's own ground
 });
 test("a room is the kind the ledger row's own words give, and a trade's room needs its word in the row", () => {
   const kind = (n, s, on = true, can = ROOM_TRADES) => ROOM_KIND(n, s, on, can).kind;

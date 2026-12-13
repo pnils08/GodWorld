@@ -508,6 +508,15 @@ hoods.forEach(h => {
 // Each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws it): on since 2026-12-12, when
 // the pictures of all 22 streets got a yes. LOOK=0 builds the page without it, lot for lot the page before.
 const LOOK = process.env.LOOK !== '0';
+// Hood variety (2026-12-13): TECH=1 builds the page with it (off by default; it rides on the look, so LOOK=0 leaves it
+// off too). Its building dress is hoods.js TECH, by canon phrase; its pavement pieces are TECH_FURN, by the sheet's label.
+const TECH = process.env.TECH === '1' && LOOK;
+Object.keys(STYLE.TECH || {}).forEach(n => {
+  const t = STYLE.TECH[n];
+  if (!hoods.some(h => h.name === n)) missing.push('tech entry for a neighborhood not on the page: ' + n);
+  if (!(t.why || []).length) missing.push(n + ': tech with no canon phrase (why)');
+  (t.why || []).forEach(w => { if (!canon.includes(w)) missing.push(n + ': tech phrase not in INSTITUTIONS.md: ' + w); });
+});
 if (missing.length && require.main === module) { console.error(missing.join('\n')); process.exit(1); }
 
 // ---------- parcels ----------
@@ -630,6 +639,15 @@ const STREET_FURN = {
   construction: { kerb: ['cone', 'bin', 'barrier'], shop: [], lot: 'hoarding' }
 };
 const BACK = { w: [26, 42], h: [15, 22], d: [18, 26], gap: [5, 14], off: 16 }; // metres: along the street, tall, deep, between two, behind the pavement's back edge
+// Hood variety (TECH): what stands on the pavement and over it, by the sheet's own Neighborhood_Map.BoomExposure (one
+// value a street today: born West Oakland, anchor Baylight, new-build Brooklyn), never by neighbourhood; a street gets
+// it only where hoods.js TECH has an entry for it too. Shapes are life-tech.js's; nothing is lettered, nothing is an event.
+//   robot: a small delivery robot going up and down a clear stretch of the kerb   drone: a delivery drone between two roofs
+//   sensor: a sensor pod on a lamp post   dock: a robot's charging bay at the kerb   kiosk: an unlettered light post
+//   pillar: a slim light post   canopy: a bench under a solar canopy   edge: a lit line along the water's edge
+//   charger: a car charging post beside a parked car   locker: a parcel locker at a door
+const TECH_FURN = { born: ['robot', 'drone', 'sensor', 'dock', 'kiosk'], anchor: ['pillar', 'canopy', 'edge'], 'new-build': ['charger', 'locker'] };
+const TECH_BLOCK = { w: [18, 30], h: [24, 34], d: [16, 22], gap: [10, 22], off: 56, fill: [16, 24] }; // metres: a new block's length, height, depth, the space between two, how far behind the pavement's back edge the far line stands, the height of one in an empty spot of the back row
 function layout(H) {
   const ST = Object.assign({}, DEF, STYLE[H.name]);
   const r = rng(hash(H.name + '|parcels')), rr = a => a[0] + r() * (a[1] - a[0]);
@@ -751,7 +769,35 @@ function layout(H) {
     });
   }
   const furn = LOOK ? STREET_FURN[String(nm.EmployerCharacter || '').trim()] || { kerb: ['bench', 'bin'], shop: [] } : undefined;
-  return { furn, back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
+  // Hood variety (TECH): the street's canon entry (hoods.js TECH) and its sheet label (TECH_FURN by BoomExposure), both.
+  let tech;
+  const TS = TECH && STYLE.TECH && STYLE.TECH[H.name], expT = TS ? String((nmap.find(x => x.Neighborhood === H.name) || {}).BoomExposure || '').trim() : '';
+  const TF = TS && TECH_FURN[expT], boomT = Math.max(0, Math.min(1, Number(nm.BoomIndex) || 0));
+  if (TS && TF && boomT > 0) {
+    tech = { why: TS.why.slice(), exp: expT, furn: TF.slice(), boom: boomT };
+    ['pavilions', 'bridge', 'fins', 'gardens'].forEach(k => { if (TS[k]) tech[k] = 1; });
+    if (TS.blocks) {
+      // new blocks: in the back row's empty spots (the same walk as the back row, its own stream read again, so the row
+      // is as it was) and a line further back, a share BoomIndex of it built; all on a stream of their own
+      const rb = rng(hash(H.name + '|back')), span = a => a[0] + rb() * (a[1] - a[0]), rt = rng(hash(H.name + '|tech-blocks')), tsp = a => a[0] + rt() * (a[1] - a[0]);
+      const clearOf = (s, zc, w) => !places.some(p => p.z != null && (p.type === 'rail' || p.type === 'station' ? Math.abs(p.z - zc) < w / 2 + 14 : p.half >= 20 && p.s === s && Math.abs(p.z - zc) < w / 2 + p.half + 6));
+      const blocks = [];
+      (water ? [-water] : [-1, 1]).forEach(s => {
+        for (let z = 30 - rb() * 20; z > -(L + 30);) {
+          const w = r2(span(BACK.w)); span(BACK.h); const d = r2(span(BACK.d)), g = span(BACK.gap), built = rb() < boomT, zc = r2(z - w / 2);
+          if (back && !built && clearOf(s, zc, w) && zc < 10 && zc > -L) blocks.push({ s, z: zc, w: r2(w - 4), h: r2(tsp(TECH_BLOCK.fill)), d, x: BACK.off });
+          z -= w + g;
+        }
+        for (let z = 20 - rt() * 30; z > -(L + 40);) {
+          const w = r2(tsp(TECH_BLOCK.w)), h = r2(tsp(TECH_BLOCK.h)), d = r2(tsp(TECH_BLOCK.d)), g = tsp(TECH_BLOCK.gap), zc = r2(z - w / 2);
+          if (rt() < boomT && clearOf(s, zc, w)) blocks.push({ s, z: zc, w, h, d, x: TECH_BLOCK.off });
+          z -= w + g;
+        }
+      });
+      tech.blocks = blocks;
+    }
+  }
+  return { furn, tech, back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
 }
 hoods.forEach(h => { const lay = layout(h); h.homes = lay.homes; delete lay.homes; if (lay.block) h.block = lay.block; delete lay.block; h.lay = lay; if (RAIL[h.name]) h.rail = RAIL[h.name]; });
 const homesElsewhere = []; Object.keys(hhByHood).forEach(n => { if (!hoods.some(h => h.name === n)) hhByHood[n].forEach(h => homesElsewhere.push({ hh: h.HouseholdId, hood: n })); });
@@ -1000,6 +1046,7 @@ const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(
 const data = {
   cycle: +CYCLE,
   rooms: ROOMS ? 1 : undefined, // a trade's own room (absent with ROOMS=0)
+  tech: TECH ? 1 : undefined, // hood variety (life-tech.js; hoods.js TECH, TECH_FURN): absent unless built with TECH=1
   look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
@@ -1027,12 +1074,12 @@ const data = {
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
 
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
 if (!tpl.includes('/*__PLACES__*/')) { console.error('template has no places marker'); process.exit(1); }
-const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js', 'sound.js'];
+const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js'].concat(TECH ? ['life-tech.js'] : [], ['sound.js']);
 // NOLIFE=1 builds without the ambient modules; LIFE=life-water.js,sound.js builds with only those (to publish while another is mid-edit)
 // COMMITTED=life-water.js takes those files as last committed, not as they sit on disk (one may be mid-edit by a helper).
 const committed = (process.env.COMMITTED || '').split(',').filter(Boolean);

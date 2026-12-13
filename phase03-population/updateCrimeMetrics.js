@@ -488,6 +488,148 @@ function crimeCityMeanResidents_(demographics, neighborhoods) {
   return sum / neighborhoods.length;
 }
 
+// engine.400 — the three kinds, in the order every "p,v,d" carry string is written.
+var CRIME_KINDS = ['property', 'violent', 'disorder'];
+
+// The three levels' shares of their sum; an unreadable or all-zero set is thirds.
+function crimeKindShares_(levelProperty, levelViolent, levelQoL) {
+  var l = [Number(levelProperty), Number(levelViolent), Number(levelQoL)], sum = 0;
+  for (var i = 0; i < 3; i++) { if (!isFinite(l[i]) || l[i] < 0) l[i] = 0; sum += l[i]; }
+  var out = {};
+  for (var k = 0; k < 3; k++) out[CRIME_KINDS[k]] = sum > 0 ? l[k] / sum : 1 / 3;
+  return out;
+}
+
+// "p,v,d" → three numbers; anything else (a blank cell, a hood with no row) is 0,0,0.
+function crimeKindCarryParse_(cell) {
+  var parts = String(cell === null || cell === undefined ? '' : cell).split(',');
+  if (parts.length !== 3) return [0, 0, 0];
+  var out = [];
+  for (var i = 0; i < 3; i++) { var n = Number(parts[i]); if (!isFinite(n)) return [0, 0, 0]; out.push(n); }
+  return out;
+}
+
+/**
+ * Split a whole count into the three kinds by `shares`, exact every Cycle: target = carry + share × count,
+ * the count's units handed out one at a time to the kind furthest under its target, carry' = target − given.
+ * The carries are signed and sum to 0, so given always sums to count (agy re-review 6: a floor-and-carry
+ * per kind does not). `caps` (optional, { property, violent, disorder }) bounds each kind — the reported
+ * split may not show more of a kind than there was. No rng draw.
+ * @return {{ kinds: {property, violent, disorder}, carry: String }}
+ */
+function crimeKindSplit_(count, shares, carryCell, caps) {
+  var n = Math.max(0, Math.round(Number(count) || 0));
+  var carry = crimeKindCarryParse_(carryCell);
+  var target = [], given = [0, 0, 0], cap = [];
+  for (var i = 0; i < 3; i++) {
+    target.push(carry[i] + (Number(shares[CRIME_KINDS[i]]) || 0) * n);
+    cap.push(caps ? Math.max(0, Number(caps[CRIME_KINDS[i]]) || 0) : Infinity);
+  }
+  for (var u = 0; u < n; u++) {
+    var best = -1;
+    for (var k = 0; k < 3; k++) {
+      if (given[k] >= cap[k]) continue;
+      if (best < 0 || (target[k] - given[k]) > (target[best] - given[best]) + 1e-9) best = k;
+    }
+    if (best < 0) throw new Error('crimeKindSplit_: ' + n + ' incidents do not fit the caps ' + cap.join(','));
+    given[best] += 1;
+  }
+  var kinds = {};
+  for (var j = 0; j < 3; j++) kinds[CRIME_KINDS[j]] = given[j];
+  // the carries are written to 3 decimals; the third is minus the other two, so the written three sum to 0
+  // exactly and rounding does not walk the sum away from 0 over the years (agy diff F2)
+  var r3 = function(x) { var v = Math.round(x * 1000) / 1000; return v === 0 ? 0 : v; };
+  var c0 = r3(target[0] - given[0]), c1 = r3(target[1] - given[1]), c2 = r3(-(c0 + c1));
+  return { kinds: kinds, carry: [c0, c1, c2].join(',') };
+}
+
+/**
+ * engine.400 (builder 2026-12-10 "Count it"): a followed citizen's own crime is in their hood's week.
+ * The ONLY writer of a citizen incident — called from Conduct (Phase 5), after Phase 3 and Phase 4 have
+ * fixed the week. It moves every published copy of the count together, or nothing:
+ *   the hood's metrics (incidentCount, trueIncidentCount, its kind; the reported count and reported kind),
+ *   the queued Crime_Metrics row (held by reference on S.crimeMetricsRowCells),
+ *   the city totals (cityWide, categoryCityWide, the reader context's two counts and reportingGap),
+ *   Phase 4's demand (hood and city: charges, reportedIncidents, and judicialIntakes when cleared),
+ *   the reader clearance (hood, row cell, city) by engine.399's arithmetic.
+ * Reported: +1 when cleared (an arrest is a reported crime); otherwise re-derived from the new full
+ * count and never lowered (agy re-review 2). Not moved, on purpose: the arrest carry and OARI counts
+ * (next week's modelled arrests do not take a citizen's draw), the kind carries, and the context's
+ * trend / capacity ratios (Phase 3's reading against last week).
+ * @return {Object|null} { reportedAdded } — null (one log line, nothing moved) when the hood is not on
+ *   the table or the week's state is not all there.
+ */
+function crimeAddCitizenIncident_(ctx, hood, kind, cleared) {
+  if (CRIME_KINDS.indexOf(kind) < 0) throw new Error('crimeAddCitizenIncident_: unknown kind "' + kind + '"');
+  var S = ctx.summary || {};
+  var cmx = S.crimeMetrics, demand = S.careJusticeDemand, cells = S.crimeMetricsRowCells;
+  var m = cmx && cmx.byNeighborhood && cmx.byNeighborhood[hood];
+  var dh = demand && demand.hoods && demand.hoods[hood];
+  var cell = cells && cells[hood];
+  var cyc = Number(S.absoluteCycle || S.cycleId);
+  var missing = !m ? 'no Crime_Metrics hood' : (!dh ? 'no Phase 4 demand for the hood' : (!cell ? 'no queued Crime_Metrics row' :
+    ((cyc > 0 && Number(demand.cycle) > 0 && Number(demand.cycle) !== cyc) ? 'Phase 4 demand is for Cycle ' + demand.cycle :
+    (!cmx.cityWide || !cmx.categoryCityWide || !cmx.context || !cmx.context.city || !demand.city ? 'city totals missing' :
+    (!m.kinds || !m.reportedKinds ? 'hood kinds missing' : '')))));
+  if (missing) {
+    if (typeof Logger !== 'undefined') Logger.log('crimeAddCitizenIncident_ C' + cyc + ': ' + hood + ' ' + kind + ' not counted — ' + missing);
+    return null;
+  }
+  var H = CRIME_METRICS_HEADERS, col = function(name) {
+    var i = H.indexOf(name);
+    if (i < 0 || i >= cell.length) throw new Error('crimeAddCitizenIncident_: Crime_Metrics.' + name + ' not on the queued row');
+    return i;
+  };
+  var KIND_COL = { property: 'PropertyIncidents', violent: 'ViolentIncidents', disorder: 'DisorderIncidents' };
+  var REP_COL = { property: 'ReportedProperty', violent: 'ReportedViolent', disorder: 'ReportedDisorder' };
+  var iInc = col('IncidentCount'), iRep = col('ReportedIncidents'), iClr = col('ReportedClearance'),
+    iKind = col(KIND_COL[kind]), iRepKind = col(REP_COL[kind]);
+
+  // the full count
+  m.incidentCount = Number(m.incidentCount || 0) + 1;
+  m.trueIncidentCount = Number(m.trueIncidentCount || 0) + 1;
+  m.kinds[kind] = Number(m.kinds[kind] || 0) + 1;
+  // the reported count
+  var reportedWas = Number(m.reportedIncidentCount || 0), reportedNow;
+  if (cleared) reportedNow = reportedWas + 1;
+  else reportedNow = Math.max(reportedWas, Math.min(reportedWas + 1,
+    Math.round(m.trueIncidentCount * Number(m.reportingRate || 0) * Number(m.reportingMultiplier || 1))));
+  var added = reportedNow - reportedWas;
+  m.reportedIncidentCount = reportedNow;
+  if (added) m.reportedKinds[kind] = Number(m.reportedKinds[kind] || 0) + added;
+  // the queued row
+  cell[iInc] = m.incidentCount;
+  cell[iRep] = m.reportedIncidentCount;
+  cell[iKind] = m.kinds[kind];
+  cell[iRepKind] = m.reportedKinds[kind];
+  // the city
+  cmx.cityWide.totalIncidents = Number(cmx.cityWide.totalIncidents || 0) + 1;
+  cmx.cityWide.totalReportedIncidents = Number(cmx.cityWide.totalReportedIncidents || 0) + added;
+  cmx.categoryCityWide.totalTrueIncidents = Number(cmx.categoryCityWide.totalTrueIncidents || 0) + 1;
+  cmx.categoryCityWide.totalReportedIncidents = Number(cmx.categoryCityWide.totalReportedIncidents || 0) + added;
+  var cc = cmx.context.city;
+  cc.trueIncidentCount = Number(cc.trueIncidentCount || 0) + 1;
+  cc.reportedIncidentCount = Number(cc.reportedIncidentCount || 0) + added;
+  cc.reportingGap = cc.trueIncidentCount > 0
+    ? Math.round((CRIME_ADVANCED.BASE_REPORTING_RATE - cc.reportedIncidentCount / cc.trueIncidentCount) * 100) / 100 : 0;
+  // Phase 4's demand
+  dh.charges = Number(dh.charges || 0) + 1;
+  demand.city.charges = Number(demand.city.charges || 0) + 1;
+  dh.reportedIncidents = reportedNow;
+  demand.city.reportedIncidents = Number(demand.city.reportedIncidents || 0) + added;
+  if (cleared) {
+    dh.judicialIntakes = Number(dh.judicialIntakes || 0) + 1;
+    demand.city.judicialIntakes = Number(demand.city.judicialIntakes || 0) + 1;
+  }
+  // the reader clearance (engine.399): arrests ÷ reported, blank when nothing was reported
+  dh.reportedClearance = reportedNow > 0 ? Math.round(Number(dh.judicialIntakes || 0) / reportedNow * 100) / 100 : '';
+  m.reportedClearance = dh.reportedClearance;
+  cell[iClr] = dh.reportedClearance;
+  demand.city.reportedClearance = demand.city.reportedIncidents > 0
+    ? Math.round(demand.city.judicialIntakes / demand.city.reportedIncidents * 100) / 100 : '';
+  return { reportedAdded: added };
+}
+
 function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context, events, advanced, rng) {
   // ---- the persistent level: last cycle's, or the seed for a hood with no row -------------------
   var seedProperty = 50 * profile.propertyCrimeMod;
@@ -586,6 +728,8 @@ function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context,
 
   // ---- TRANSIENT OVERLAY on this cycle's observed index (not carried) ---------------------------
   var ovProperty = 1, ovViolent = 1, ovQoL = 1;
+  // engine.400: the total is made of the property and violent levels; its three kinds (crimeKindSplit_,
+  // below) are that total read by the three levels' shares — the split adds no incident.
   var baseIncidents = (levelProperty + levelViolent) / 2 * CRIME_LEVEL.INCIDENTS_PER_POINT;
 
   var w = (context.weather || '').toString();
@@ -712,6 +856,18 @@ function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context,
   out.incidentParts = { residentFactor: Math.round(residentFactor * 1000) / 1000,
     level: Math.round(incidentLevelPart * 100) / 100, events: Math.round(incidentEventPart * 100) / 100,
     noise: Math.round(incidentNoise * 100) / 100 };
+
+  // engine.400 (builder 2026-12-10 "Split by kind"; 2026-12-12: the week's total unchanged, split by the
+  // three levels' shares): property / violent / disorder (the quality-of-life level). The total above
+  // comes from the property and violent levels; the kinds are its reading by the three levels' shares.
+  out.kindShares = crimeKindShares_(levelProperty, levelViolent, levelQoL);
+  var kindSplit = crimeKindSplit_(trueIncidents, out.kindShares, prev ? prev.kindCarry : '', null);
+  out.kinds = kindSplit.kinds;
+  out.kindCarry = kindSplit.carry;
+  // the reported count's own three, never more of a kind than there was
+  var reportedSplit = crimeKindSplit_(reportedIncidents, out.kindShares, prev ? prev.reportedKindCarry : '', out.kinds);
+  out.reportedKinds = reportedSplit.kinds;
+  out.reportedKindCarry = reportedSplit.carry;
 
   out.enforcement = {
     neighborhoodShare: Math.round(enforcementShare * 100) / 100,

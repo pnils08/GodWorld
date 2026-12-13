@@ -1,0 +1,50 @@
+== arm a C120: verdict PASS, newEE []
+== arm b C120: verdict PASS, newEE []
+== arm c C120: verdict PASS, newEE []
+
+== start state a-pre vs b-pre: tabs that differ 1 — Reflection_Intake
+
+== Acceptance 1 + 2 — arm b (candidate) against arm a (base), no citizen crime planted
+  ok   Crime_Metrics: base has 16 columns, candidate 24 (eight kind columns at the end)
+  ok   Crime_Metrics first 16 columns identical to base (incidents, reported, clearance) — the split adds no incident
+  22 hoods; city incidents 135 = property 46 + violent 33 + disorder 56; reported 83 = 25 + 18 + 40
+  ok   per hood: kinds sum to IncidentCount, reported kinds to ReportedIncidents, none over, carries sum 0
+  ok   census header: 23 columns, ModelShortBy written by the self-arming ensure on the live-synced tab
+  ok   census C120 rows identical to base in the 22 shared columns (264 rows)
+  ModelShortBy set on 0 rows (no hood's tracked arrests exceeded the model this week)
+  ok   Judicial_Ledger cases opened C120 identical to base
+
+== Acceptance 4 — the court
+  ok   base COURT reproduced: 28 unnamed charges at the minor fine = 125272 (posted 125272)
+  ok   candidate COURT = Σ charges × Σ(share × fine): 321919 (posted 321916, within 0.5% — the tab rounds the levels)
+  ok   the note still starts "<N> cleared": "28 cleared charges, fined at the hood rate"
+  court take: base 125272 → candidate 321916 on 28 unnamed charges
+  Engine_Errors rows: a 11, b 11
+  every tab a vs b: identical 77, same but time stamps 5, different 11
+   DIFFERENT: Care_Justice_Census (rows 2424/2424, only-a 0, only-b 0); City_Treasury (rows 40/40, only-a 2, only-b 2); Crime_Metrics (rows 22/22, only-a 0, only-b 0); Cultural_Ledger (rows 58/58, only-a 1, only-b 1); Dial_Moves (rows 2975/2976, only-a 3, only-b 4); Dial_Pulse (rows 4/4, only-a 1, only-b 1); Reflection_Intake (rows 3697/3699, only-a 0, only-b 2); Riley_Digest (rows 118/118, only-a 1, only-b 1); Simulation_Ledger (rows 1078/1078, only-a 1, only-b 1); Story_Hook_Deck (rows 2436/2436, only-a 66, only-b 66); World_Config (rows 411/411, only-a 1, only-b 1)
+
+== Acceptance 3 — arm c, planted (bench only)
+  874 planted; C120 transgressions 3; conduct cases opened 3
+    POP-00216 Transgression-Serious [property] Piedmont Ave status Active draw 0.042 vs clearance 0.44 — "siphoned small amounts from a shared fund"
+    POP-00228 Transgression-Petty [property] Temescal status Active draw 0.400 vs clearance 0.44 — "took home office supplies that weren't theirs"
+    POP-00233 Transgression-Grave [property] Rockridge status Active draw 0.409 vs clearance 0.47 — "ran a small fraud on online buyers before going quiet"
+  ok   cleared exactly where the seeded draw fell under the hood's clearance: expected [POP-00216,POP-00228,POP-00233], cases [POP-00216,POP-00228,POP-00233]
+  ok   each conduct case: the line as the cause, the hood, an arrest opened this Cycle, gravity by severity
+  ok   each cleared citizen is in custody on the ledger (Status detained or a held state from Phase 5-Judicial)
+  ok   not cleared → no case: []; guarded (custody / care) → no case: []
+  22 hoods; city incidents 138 = property 49 + violent 33 + disorder 56; reported 86 = 28 + 18 + 40
+  ok   per hood after the citizen crimes: kinds and reported kinds still sum, carries sum 0
+  Piedmont Ave: citizen crimes 1 {"property":1,"violent":0,"disorder":0}, cleared 1; row IncidentCount 8, reported 5, ReportedClearance 0.8; census tracked 1 other 3 total 4 short 
+  ok   Piedmont Ave: reader clearance = census arrests ÷ reported
+  ok   Piedmont Ave: census tracked arrests ≥ the conduct arrests there
+  Temescal: citizen crimes 1 {"property":1,"violent":0,"disorder":0}, cleared 1; row IncidentCount 10, reported 7, ReportedClearance 0.71; census tracked 1 other 4 total 5 short 
+  ok   Temescal: reader clearance = census arrests ÷ reported
+  ok   Temescal: census tracked arrests ≥ the conduct arrests there
+  Rockridge: citizen crimes 1 {"property":1,"violent":0,"disorder":0}, cleared 1; row IncidentCount 8, reported 5, ReportedClearance 0.8; census tracked 1 other 3 total 4 short 
+  ok   Rockridge: reader clearance = census arrests ÷ reported
+  ok   Rockridge: census tracked arrests ≥ the conduct arrests there
+  IncidentCount c − b by hood (non-zero): Temescal 1, Rockridge 1, Piedmont Ave 1; citizen crimes: Piedmont Ave 1, Rockridge 1, Temescal 1
+  (equal → Phase 3 ran the same week in both arms and the only change is the citizen crimes; unequal → the plant moved Phase 3 too, read the sums above)
+  ok   COURT in arm c = the unnamed charges × Σ(share × fine), the conduct arrests not fined twice: 59 charges, 682539 (posted 682533)
+
+READ FAILS 0

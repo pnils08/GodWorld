@@ -1,0 +1,89 @@
+---
+title: Crime Has Victims Plan
+created: 2026-12-13
+updated: 2026-12-13
+type: plan
+tags: [engine, crime, citizens, draft]
+sources:
+  - output/research-build/2026-12-13-e398-ground-truth.md (G1–G66; Opus agent, load-bearing rows re-read by rb)
+  - docs/plans/2026-12-10-crime-readers-know-the-data-set.md (G15, G16, Q1 — where the row came from)
+  - docs/research/2026-12-09-grok-crime-system.md §Builder ruling (2026-12-10)
+  - phase04-events/chaosCarsEngine.js:987-1035 (the named police-call pass — the shape a victim draw copies)
+  - phase03-population/updateCrimeMetrics.js (engine.400 kinds, branch e400)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — row engine.398"
+  - "[[2026-12-12-crime-record-true-up]] — engine.400, the kinds this row reads"
+---
+
+# Crime Has Victims Plan
+
+**Builder's words (2026-12-10):** "as crime numbers rise the threat of crime effecting tier 1-4 increases" · on the open question, threat = the police calls or a victim path: **"Add a victim path"**.
+
+**Goal:** a followed citizen can be the victim of one of the week's crimes in their own neighborhood — more often where and when there is more crime — and it lands on their life by the crime's kind.
+
+**Rows:** engine.398 · **Owner:** research-build · **Base:** main after engine.400 is on PROD (the kinds).
+
+## Ground truth (rb re-read the load-bearing rows; full map in the ground-truth file)
+
+| # | Fact | Source |
+|---|---|---|
+| V1 | No path makes a followed citizen the victim of a counted crime. The police car's "helped by police" (0.25 of named calls) is tagged Recovering (composure +2); none of its five live lines names a crime. `role: 'victim'` has no reader. Mail theft is a victim line but crime-blind (~0.09 a week) | GT G9–G13, G21–G26; citizenDialMap.js:150 |
+| V2 | The named police-call pass: per hood, Binomial(the week's incidents, trackedShare × careJusticeExposureDial); dial live = 1; the person picked uniformly from the hood's followed residents (deceased / inactive / traded / pending / detained excluded) | chaosCarsEngine.js:987-1033; careJusticeService.js:158-187 |
+| V3 | The same draw for victims, C119: **0.364 a week citywide** (property 0.131, violent 0.084, disorder 0.149) — about 19 a year; equal to the engine's own logged expectation for named police calls that week (`expected=0.3640886624713781`). Observed named calls C110–C119: 4 against 4.64 expected | GT G55–G59; execution_log_c119.txt:132 |
+| V4 | Per followed person the weekly chance is the hood's incidents ÷ its share of the city: Uptown 1 in ~1,960 weeks, Eastlake 1 in ~4,230. More crime in a hood → proportionally more victims there | GT G58 |
+| V5 | Building blocks exist: money out of NetWorth (`cityChargeNetWorth_`: savings, else NetWorth 0 and DebtLevel +1); an injury to the hospital (receipt intakeType injury, Status injured); dial tags (Setback −5, Friction −2, Care-Visit −2…); story hooks / ripples; line pools on the Event_Content_Ledger | GT G41–G53 |
+| V6 | An injured admission can, rarely, go injured → hospitalized (0.05) → critical → deceased (0.40–0.60) through the health lifecycle | generationalEventsEngine.js:106-125 |
+| V7 | With engine.400 each hood's week carries whole kind counts (`S.crimeMetrics.byNeighborhood[h].kinds`) and a clearance rate | updateCrimeMetrics.js [e400] |
+| V8 | A new draw on the shared dice shifts every later draw; conduct's clearance uses its own seeded stream (`ctx.rngFor(salt)`), care visits sit last in Phase 5 | GT G64 |
+
+## Design (engineering calls; the owner's calls are under Open questions)
+
+1. **One victim pass, after the week is whole.** Last in Phase 5 (after conduct, so a followed citizen's own crime is in the count), in both entry points. Per hood and per kind: Binomial(that kind's incidents this week, trackedShare × careJusticeExposureDial) on its own seeded stream (salt `crime-victim:C<cycle>:<hood>:<kind>`) — no draw from the shared dice, so nothing else in the week moves. The victim is one of the hood's followed residents, same eligibility as the police car, and not the citizen who committed a crime this week.
+2. **A victim adds nothing to the counts** — the crime is already one of the week's incidents.
+3. **What it writes** follows the kind (Q2): a life line from its own line pool (Event_Content_Ledger, `crime.victim.<kind>`), a dial tag, and the kind's consequence through the existing primitives — no new money or hospital system.
+4. **Tags** reuse DIAL_MAP keys where one fits; a new key only if Q2 needs one, registered per the Care-Visit recipe (GT G45).
+5. **Readers** see a victim the way they see any life event: LifeHistory and LifeHistory_Log, a SAFETY story hook for the kinds Q2 marks as news.
+
+## Open questions (one at a time, a picture each)
+
+- ~~Q1~~ **Ruled 2026-12-13: "Looks right"** — the named police-call size (V3): per hood and kind, Binomial(incidents, trackedShare × careJusticeExposureDial); C119 ≈ 0.36 a week citywide, ~19 a year (property ~7, violent ~4, disorder ~8).
+- ~~Q2~~ **Ruled 2026-12-13: "Approved"** as shown —
+  - property: something stolen; money out at the ticket scale (`cityFine_(Income, 'ticket')` = min(Income × fineRateTicket, fineCapTicket); followed incomes p10 $58k / median $94.5k / p90 $166k → $290 / $473 / $500) via `cityChargeNetWorth_` (savings, else borrowed); tag Setback (composure −5, the ticket's); no hook. No treasury row (a thief is not the city).
+  - violent: hurt, treated and sent home the same week — **no hospital stay, no Status change** (so no lifecycle death path, V6); a bigger composure knock (a new DIAL_MAP key, Design 4); a SAFETY story hook.
+  - disorder: a rough night on the block; tag Friction (composure −2, the warning's); no money, no hook.
+- **Q3 — the lines.** agy drafts each pool, rb checks, the owner approves word for word (as the ECL lines were).
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Ground truth | rb | done 2026-12-13 — Opus agent map, load-bearing rows re-read |
+| 2 | Q1, Q2 with the owner | rb · owner | done 2026-12-13 — Q1 "Looks right", Q2 "Approved" |
+| 3 | Lines: agy drafts, owner approves word for word | rb · agy · owner | not started |
+| 4 | agy plan review, fold | rb · agy | not started |
+| 5 | Build on a branch from main (after engine.400 is live); node suites; agy diff review | rb | not started |
+| 6 | Sandbox: base vs candidate — the rest of the week identical (own stream); a planted arm with the dial raised on the bench so victims of each kind appear | rb | not started |
+| 7 | PROD; read the next live Cycles | rb | not started |
+
+## Acceptance
+
+1. With the pass on, every other tab is identical to base on the bench (the pass draws only on its own stream).
+2. A bench arm with the exposure dial raised shows victims of each kind, each in their own hood, never the week's offender, each with its line, tag and consequence.
+3. Over the week's hoods, victims track incidents × trackedShare (node, many Cycles).
+
+## Pre-mortem
+
+1. **Hardship made common.** Guard: the rate is the police-call rate (~19 a year among 1,084 people); the consequence is the owner's call (Q2).
+2. **A death from a crime nobody chose.** The injury path carries the health lifecycle's rare death (V6). Shown to the owner in Q2.
+3. **The police calls double up.** A citizen can be helped by police and be a victim in one week; both are independent draws, each rare.
+
+## Reviews reconciled
+
+| Review | Lane | File | Result |
+|---|---|---|---|
+
+## Changelog
+
+- 2026-12-13 (research-build) — Drafted from the Opus ground-truth map (G1–G66) while the engine.400 bench ran; Q1 to the owner.
+- 2026-12-13 (research-build) — Q1 ruled ("Looks right"); Q2 shown.
+- 2026-12-13 (research-build) — Q2 ruled ("Approved": property at the ticket scale, violent treated and sent home with no hospital stay, disorder a rough night). Lines to agy.

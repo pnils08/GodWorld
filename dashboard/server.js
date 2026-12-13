@@ -2305,37 +2305,9 @@ app.get('/api/arcs', (req, res) => {
   res.json({ cycle: meta?.cycle ?? null, total: 0, arcs: [] });
 });
 
-// --- Storylines ---
-// S502: was gathered from all 5 per-desk packets' Tracker-shaped adapter
-// output (that pipeline is retired along with the adapter). dashboard.md's
-// own contract already says storylines come from Storyline_Ledger directly
-// (Storyline_Tracker discontinued 2026-08-05) — read it live, same pattern
-// /api/world-state already uses for weather/config/population.
-app.get('/api/storylines', async (req, res) => {
-  const { status, neighborhood } = req.query;
-  const rows = await getLiveSheetData('Storyline_Ledger');
-  if (!rows) return res.json({ storylines: [], cycle: null });
-
-  let storylines = rows.filter(r => r.StorylineId).map(r => ({
-    storylineId: r.StorylineId,
-    description: String(r.StorylineId || '').replace(/-/g, ' '),
-    status: r.Status || '',
-    firstCycle: parseInt(r.FirstCycle) || null,
-    lastCycle: parseInt(r.LastCycle) || null,
-    advanced: parseInt(r.Advanced) || 0,
-    opened: parseInt(r.Opened) || 0,
-    closed: parseInt(r.Closed) || 0,
-    referenced: parseInt(r.Referenced) || 0,
-    articles: parseInt(r.Articles) || 0,
-    relatedCitizens: r.Citizens || '',
-    neighborhood: r.Hoods || '',
-    desks: (r.Desks || '').split(',').map(d => d.trim()).filter(Boolean),
-  }));
-  if (status) storylines = storylines.filter(s => s.status?.toLowerCase() === status.toLowerCase());
-  if (neighborhood) storylines = storylines.filter(s => s.neighborhood?.toLowerCase().includes(neighborhood.toLowerCase()));
-
-  res.json({ total: storylines.length, storylines });
-});
+// --- Storylines --- retired 2026-12-13 (pipeline.134): the Intel panel asked for a status no
+// Storyline_Ledger row carries and read fields this route never sent; the Tracker tab already
+// shows every initiative with its stage and its articles.
 
 // --- Edition Score History ---
 app.get('/api/scores', (req, res) => {
@@ -2732,7 +2704,6 @@ app.listen(PORT, BIND_HOST, () => {
   console.log(`  /api/civic-documents     — City Civic Database filings (?initiative=&type=&cycle=)`);
   console.log(`  /api/hooks               — Story hooks (?desk=&domain=&priority=)`);
   console.log(`  /api/arcs                — Multi-cycle arcs (?domain=&phase=)`);
-  console.log(`  /api/storylines          — Active storylines (?status=&priority=&neighborhood=)`);
   console.log(`  /api/scores              — Edition score history`);
   console.log(`  /api/mara                — Mara Vance directives`);
   console.log(`  /api/newsroom            — Newsroom operations dashboard`);

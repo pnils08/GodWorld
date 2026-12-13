@@ -165,4 +165,138 @@ for (const stem of ['sports_c103_x_packet-v2_deepseek-deepseek-chat', 'civic_c10
   try { box.processArticleIntake_({ getSheetByName: (n) => n === 'Media_Intake' ? mi : n === 'Media_Ledger' ? killed() : null }, 112, {}); } catch (e) { threw = true; }
   eq(threw && mi.rows[1][6], '', 'article intake: a kill on the Media_Ledger mention leaves the article unprocessed');
 }
+// infrastructure.22 (owner 2026-12-13, the two lines word for word): a profiled / featured usage no longer
+// queues an Advancement_Intake1 row; the citizen gets one line on their own record — found on the
+// committed Simulation_Ledger by name (exactly one match), written to the cell + one LifeHistory_Log row.
+{
+  const logs = [];
+  const box = vm.createContext({ Logger: { log(m) { logs.push(String(m)); } }, SpreadsheetApp: {}, Utilities: { sleep() {} } });
+  for (const rel of ['phase07-evening-media/mediaRoomIntake.js', 'phase05-citizens/processAdvancementIntake.js', 'phase01-config/advanceSimulationCalendar.js', 'utilities/writeIntents.js', 'phase10-persistence/persistenceExecutor.js']) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), box, { filename: rel });
+  }
+  const errs = [];
+  box.logEngineError_ = (ctx, phase, e) => errs.push(phase + ': ' + e.message);
+  box.requireTab_ = (ss, name) => { const t = ss.getSheetByName(name); if (!t) throw new Error('no tab ' + name); return t; };
+  const sheet = (rows) => {
+    const s = { rows, calls: [],
+      getLastRow: () => rows.length,
+      getLastColumn: () => Math.max(0, ...rows.map((r) => r.length)),
+      getDataRange: () => { s.calls.push('getDataRange'); return { getValues: () => rows.map((r) => r.slice()) }; },
+      appendRow: (r) => { s.calls.push('appendRow'); rows.push(r.slice()); },
+      getRange: (r, c, nr, nc) => ({
+        getValues: () => rows.slice(r - 1, r - 1 + (nr || 1)).map((x) => { const o = []; for (let j = 0; j < (nc || 1); j++) o.push(x[c - 1 + j] === undefined ? '' : x[c - 1 + j]); return o; }),
+        setValue: (v) => { s.calls.push('setValue:' + r + ',' + c); (rows[r - 1] = rows[r - 1] || [])[c - 1] = v; },
+        setValues: (vals) => { s.calls.push('setValues'); for (let i = 0; i < vals.length; i++) { rows[r - 1 + i] = rows[r - 1 + i] || []; for (let j = 0; j < vals[i].length; j++) rows[r - 1 + i][c - 1 + j] = vals[i][j]; } }
+      }) };
+    return s;
+  };
+  const SL_HEAD = ['POPID', 'First', 'Last', 'Status', 'LifeHistory', 'Neighborhood'];
+  const world = (usages, opts = {}) => {
+    const cui = sheet([['CitizenName', 'POPID', 'UsageType', 'Context', 'Reporter', 'Status']].concat(usages.map((u) => [u[0], '', u[1], u[2] || 'ctx', 'Maria Keen', ''])));
+    const cmu = sheet([['Timestamp', 'Cycle', 'CitizenName', 'UsageType', 'Context', 'Reporter', 'Season', 'Holiday', 'HolidayPriority', 'IsFirstFriday', 'IsCreationDay', 'SportsSeason', 'Source']]);
+    const sl = sheet([SL_HEAD,
+      ['POP-00926', 'Briar', 'Soto', 'Active', 'Y3C15 — [Work-Drive-Up-S] stayed late', 'Fruitvale'],
+      ['POP-00300', 'Lila', 'Mezran', 'Active', '', 'Temescal'],
+      ['POP-00410', 'Sam', 'Reyes', 'Active', '', 'Jack London'],
+      ['POP-00411', 'Sam', 'Reyes', 'Active', '', 'Laurel'],          // two people, one name
+      ['POP-00520', 'Ada', 'Okoro', 'Deceased', 'Y3C14 — [Death] died', 'Rockridge'],
+      ['POP-00600', 'Rosa', 'Núñez', 'Retired', '', 'Dimond']]);
+    const lh = sheet([['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighborhood', 'Cycle', 'PlaceId', 'WithPopId']]);
+    const adv = sheet([['First', 'Middle', 'Last', 'RoleType', 'Tier', 'ClockMode', 'CIV', 'MED', 'UNI', 'Notes'], ['Briar', '', 'Soto', '', '', '', '', '', '', 'Media usage C111 (quoted): x']]);
+    const intake = sheet([['First', 'Last', 'Age', 'Neighborhood', 'RoleType', 'Category', 'Family', 'Notes', 'IntakeStatus']]);
+    const tabs = { Citizen_Usage_Intake: cui, Citizen_Media_Usage: cmu, Simulation_Ledger: sl, LifeHistory_Log: lh, Advancement_Intake1: adv, Intake: intake };
+    if (opts.noLedger) delete tabs.Simulation_Ledger;
+    const ss = { getSheetByName: (nm) => tabs[nm] || null };
+    return { ss, cui, cmu, sl, lh, adv, intake };
+  };
+  const ctx = { summary: { cycleRef: 'Y3C16', cycleId: 120 } };
+  const run = (w, c = ctx) => { logs.length = 0; errs.length = 0; return box.processCitizenUsageIntake_(w.ss, 120, {}, c); };
+  const advUntouched = (w) => w.adv.calls.length === 0 && w.adv.rows.length === 2 && w.intake.calls.length === 0;
+
+  // the tag: the media family's graded form, sociability +1 — nothing else
+  const dialMap = require(path.join(ROOT, 'utilities/citizenDialMap.js'));
+  eq(box.MEDIA_SEEN_TAG_, 'Media-Sociability-Up-S', 'infrastructure.22: the line carries the media family graded tag');
+  eq(JSON.stringify(dialMap.nudgesForEvent_(box.MEDIA_SEEN_TAG_, 1, box.MEDIA_SEEN_LINES_.profiled)), '{"sociability":1}', 'infrastructure.22: the tag moves sociability one step and no other dial');
+  eq(JSON.stringify(dialMap.nudgesForEvent_(box.MEDIA_SEEN_TAG_, 1, box.MEDIA_SEEN_LINES_.featured)), '{"sociability":1}', 'infrastructure.22: the featured words route the same');
+  eq(typeof box.flagCitizenForTierReview_, 'undefined', 'infrastructure.22: flagCitizenForTierReview_ is gone');
+
+  // profiled → its line, on the cell and the log, all nine log columns from the row itself
+  const a = world([['Briar Soto', 'profiled', 'civic_c120_carmen-delaine']]);
+  eq(run(a), 1, 'profiled: one usage processed');
+  eq(a.sl.rows[1][4], 'Y3C15 — [Work-Drive-Up-S] stayed late\nY3C16 — [Media-Sociability-Up-S] read their own profile in the Bay Tribune', 'profiled: the owner\'s line appended to the citizen\'s own cell');
+  eq(a.sl.calls.filter((x) => x.startsWith('setValue')).join(), 'setValue:2,5', 'profiled: one cell write, the citizen\'s LifeHistory cell only');
+  eq(JSON.stringify(a.lh.rows[1]), JSON.stringify(['Y3C16', 'POP-00926', 'Briar Soto', 'Media-Sociability-Up-S|media_room|profiled', 'read their own profile in the Bay Tribune', 'Fruitvale', 120, '', '']), 'profiled: one LifeHistory_Log row, stamp / Name / Neighborhood filled');
+  eq(advUntouched(a), true, 'profiled: no Advancement_Intake1 or Intake write');
+  eq(a.cmu.rows.length === 2 && a.cmu.rows[1][3] === 'profiled' && a.cmu.rows[1][12] === 'media-room', true, 'profiled: the Citizen_Media_Usage row lands exactly as before (Source media-room)');
+  eq(a.cui.rows[1][5], 'processed', 'profiled: the intake row is marked processed');
+
+  // featured → its line
+  const b = world([['Briar Soto', 'featured']]);
+  run(b);
+  eq(b.sl.rows[1][4].split('\n').pop(), 'Y3C16 — [Media-Sociability-Up-S] saw themselves featured in the Bay Tribune', 'featured: the owner\'s line');
+  eq(b.lh.rows.length === 2 && b.lh.rows[1][3] === 'Media-Sociability-Up-S|media_room|featured' && b.lh.rows[1][4] === 'saw themselves featured in the Bay Tribune', true, 'featured: its log row');
+  eq(advUntouched(b), true, 'featured: no Advancement_Intake1 write');
+
+  // mentioned / quoted → no line, the ledger not even read
+  const c = world([['Briar Soto', 'mentioned'], ['Lila Mezran', 'quoted']]);
+  eq(run(c), 2, 'mentioned / quoted: both usages processed');
+  eq(c.sl.calls.length + c.lh.calls.length, 0, 'mentioned / quoted: no ledger read, no line, no log row');
+  eq(advUntouched(c), true, 'mentioned / quoted: no Advancement_Intake1 write');
+
+  // an unmatched name → nothing written, one log line
+  const d = world([['Neve Newcomer', 'profiled']]);
+  run(d);
+  eq(d.sl.calls.filter((x) => x.startsWith('setValue')).length + d.lh.rows.length - 1, 0, 'unmatched: nothing written');
+  eq(logs.filter((m) => /"Neve Newcomer" \(profiled\) matches no one on Simulation_Ledger — no line written/.test(m)).length, 1, 'unmatched: one log line names it');
+  eq(advUntouched(d), true, 'unmatched: no Advancement_Intake1 write (the old path minted from here)');
+
+  // an ambiguous name → nothing, never a guessed person
+  const e = world([['Sam Reyes', 'featured']]);
+  run(e);
+  eq(e.sl.rows[3][4] + e.sl.rows[4][4] + (e.lh.rows.length - 1), '0', 'ambiguous: neither Sam Reyes gets a line, no log row');
+  eq(logs.filter((m) => /"Sam Reyes" \(featured\) matches 2 people on Simulation_Ledger — no line written/.test(m)).length, 1, 'ambiguous: one log line');
+  eq(advUntouched(e), true, 'ambiguous: no Advancement_Intake1 write');
+
+  // a deceased citizen cannot read the paper (an obituary is a profile)
+  const f = world([['Ada Okoro', 'profiled']]);
+  run(f);
+  eq(f.sl.rows[5][4] === 'Y3C14 — [Death] died' && f.lh.rows.length === 1, true, 'deceased: no line, no log row');
+  eq(logs.some((m) => /POP-00520 "Ada Okoro" \(profiled\) is deceased — no line written/.test(m)), true, 'deceased: logged');
+
+  // the router's name rules: one leading honorific off a three-token name; accents fold
+  const g = world([['Dr. Lila Mezran', 'profiled'], ['Rosa Nunez', 'featured']]);
+  run(g);
+  eq(g.sl.rows[2][4], 'Y3C16 — [Media-Sociability-Up-S] read their own profile in the Bay Tribune', 'honorific: "Dr. Lila Mezran" is Lila Mezran (empty cell: the line alone)');
+  eq(g.sl.rows[6][4], 'Y3C16 — [Media-Sociability-Up-S] saw themselves featured in the Bay Tribune', 'accent-folded match: "Rosa Nunez" is Rosa Núñez (Retired reads the paper)');
+
+  // both kinds in one batch → two lines; the same kind twice → one; a re-run after a kill → none twice
+  const h = world([['Briar Soto', 'profiled'], ['Briar Soto', 'featured'], ['Briar Soto', 'profiled']]);
+  run(h);
+  eq(h.sl.rows[1][4].split('\n').length, 3, 'same batch: profiled + featured = two lines, the repeated profile once');
+  eq(h.lh.rows.length, 3, 'same batch: two log rows');
+  h.cui.rows.slice(1).forEach((r) => { r[5] = ''; });   // a kill before the processed mark: the batch runs again
+  run(h);
+  eq(h.sl.rows[1][4].split('\n').length === 3 && h.lh.rows.length === 3, true, 're-run: the lines already on the record are not written again');
+  eq(advUntouched(h), true, 'same batch / re-run: no Advancement_Intake1 write');
+
+  // the operator menu path (no ctx): the file's 'C' + cycle stamp
+  const k = world([['Briar Soto', 'profiled']]);
+  run(k, null);
+  eq(k.sl.rows[1][4].split('\n').pop(), 'C120 — [Media-Sociability-Up-S] read their own profile in the Bay Tribune', 'no ctx: C<cycle> stamp');
+
+  // a failure in the line step is logged and never holds the processed mark (an unmarked batch re-lands its usage rows)
+  const m = world([['Briar Soto', 'profiled']], { noLedger: true });
+  eq(run(m), 1, 'no ledger tab: the usage still processes');
+  eq(m.cmu.rows.length === 2 && m.cui.rows[1][5] === 'processed', true, 'no ledger tab: usage row landed and marked');
+  eq(errs.length === 1 && /^Phase11-MediaSeenLines: no tab Simulation_Ledger/.test(errs[0]), true, 'no ledger tab: one Engine_Errors row');
+  eq(advUntouched(m), true, 'no ledger tab: no Advancement_Intake1 write');
+
+  // through the Phase-11 entry: processAllIntakeSheets_ hands its ctx down
+  const p = world([['Briar Soto', 'featured']]);
+  logs.length = 0;
+  box.processAllIntakeSheets_({ summary: { cycleRef: 'Y3C16' }, ledger: { headers: SL_HEAD, rows: p.sl.rows.slice(1).map((r) => r.slice()) } }, p.ss, 120, {});
+  eq(p.sl.rows[1][4].split('\n').pop(), 'Y3C16 — [Media-Sociability-Up-S] saw themselves featured in the Bay Tribune', 'Phase-11 entry: the line carries the in-world stamp');
+  eq(p.adv.rows.length === 3 && p.adv.rows[2][0] === 'Briar' && p.adv.rows[2][2] === 'Soto' && p.adv.rows[2][6] === '' && /^Media usage C120 \(featured\)/.test(p.adv.rows[2][9]), true,
+    'Phase-11 entry: the only Advancement_Intake1 row is the router\'s own well-formed one (First / Last split, CIV blank) — no \'pending\' row');
+}
 console.log('mediaRoomIntake.test.js: ' + n + '/' + n + ' passed');

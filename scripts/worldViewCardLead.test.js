@@ -104,3 +104,11 @@ test('a citizen\'s own crime line takes the hard color, colour only (owner 2026-
   assert.equal(lead([['Transgression-Serious', 'a crime line'], ['Hospitalized', 'admitted for a week']]), 'admitted for a week');
   assert.deepEqual(kindOf('Transgression-Serious|chaos_cars|cop_car|chaosOutcome:arrested'), ['h', -6]);
 });
+
+test('a citizen who read their own profile or saw themselves featured: an ordinary media line that leads nothing (owner 2026-12-13, infrastructure.22)', () => {
+  // mediaRoomIntake.js MEDIA_SEEN_TAG_ on the cell; the LifeHistory_Log EventTag carries |media_room|<kind> after it
+  for (const t of ['Media-Sociability-Up-S', 'Media-Sociability-Up-S|media_room|profiled', 'Media-Sociability-Up-S|media_room|featured']) {
+    assert.deepEqual(kindOf(t, 'read their own profile in the Bay Tribune'), ['p', 9], t);
+  }
+  assert.equal(lead([['Media-Sociability-Up-S', 'saw themselves featured in the Bay Tribune'], ['Neighborhood-Sociability-Up-M', 'a quiet afternoon']]), 'a quiet afternoon');
+});

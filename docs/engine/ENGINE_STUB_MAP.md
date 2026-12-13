@@ -3787,7 +3787,7 @@
 - **processArticleIntake_(ss, cycle, cal)**
   Sheets: Media_Intake
 
-- **processCitizenUsageIntake_(ss, cycle, cal)**
+- **processCitizenUsageIntake_(ss, cycle, cal, ctx)**
   Sheets: Citizen_Usage_Intake
 
 - **usageIntakeColumns_(header)**
@@ -3812,8 +3812,10 @@
 - **logCulturalMention_(ss, cycle, journalist, entityName, cal)**
   Sheets: Cultural_Ledger
 
-- **flagCitizenForTierReview_(ss, citizenName, cycle, usageType)**
-  Sheets: Advancement_Intake1
+- **citizenLedgerMatches_(ledgerData, firstName, lastName)**
+
+- **writeMediaSeenLines_(ctx, ss, seen, cycle)**
+  Sheets: LifeHistory_Log, Simulation_Ledger
 
 - **upgradeMediaIntakeSheets()**
 
@@ -3943,7 +3945,7 @@
 - **bondEngine_(ctx)**
 
 - **v3Integration_(ctx)**
-  Reads: S.cycleId, S.domainPresence, S.economicRipples, S.eventArcs, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.season, S.sportsSeason, S.textureTriggers
+  Reads: S.cycleId, S.domainPresence, S.economicRipples, S.eventArcs, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.season, S.sportsSeason, S.textureTriggers, S.v3ModulesRan
   Writes: S.cycleId, S.eventArcs, S.v3CalendarContext, S.v3IntegrationComplete, S.v3ModulesRan
   Config: ctx.config.cycleCount
 
@@ -5390,4 +5392,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 184
-**Functions mapped:** 1975
+**Functions mapped:** 1976

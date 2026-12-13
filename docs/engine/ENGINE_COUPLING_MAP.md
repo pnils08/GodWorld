@@ -802,6 +802,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Manages schema upgrades across these sheets.
 - **Cross-sheet:** **High integration with GAS**. Massively reads and writes to various ledger sheets based on parsing raw text logs from media operations.
 - **Full-read catches:** None.
+- **infrastructure.22 (2026-12-13):** a profiled / featured Citizen_Usage_Intake row no longer appends to `Advancement_Intake1` (`flagCitizenForTierReview_` removed). `writeMediaSeenLines_` (called from `processCitizenUsageIntake_`, which now takes `ctx` from `processAllIntakeSheets_`) reads the committed `Simulation_Ledger` at Phase 11, resolves the name (exactly one match: `citizenLedgerMatches_` over `normalizeCitizenName_`, `splitUsageName_` for a three-token name), skips a deceased row, and writes one `[Media-Sociability-Up-S]` line to that row's LifeHistory cell + one LifeHistory_Log row. Reads `inWorldStamp_(ctx)` (`S.cycleRef`).
 
 ### `buildEveningFood.js` / `buildEveningMedia.js` / `buildNightLife.js` (Phase 7) — FULL-READ
 - **Gate:** `ctx.summary`

@@ -1248,8 +1248,8 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lClockMode >= 0) newRow[lClockMode] = clockMode;
       // pipeline.73: a flag the intake row carries lands as the ledger's own yes/no; a blank stays blank
       // (every queued row before this carried blanks). Anything else is left blank and logged, never
-      // thrown: flagCitizenForTierReview_ (mediaRoomIntake.js) queues 'pending' in G, and one such row
-      // must not stop the whole pass (codex impl review 2026-10-14, hunt 6).
+      // thrown: flagCitizenForTierReview_ (mediaRoomIntake.js) queued 'pending' in G (removed infrastructure.22,
+      // 2026-12-13), and one such row must not stop the whole pass (codex impl review 2026-10-14, hunt 6).
       for (var fc = 0; fc < flagCols.length; fc++) {
         var fSpec = flagCols[fc];
         if (fSpec.i < 0 || fSpec.l < 0) continue;

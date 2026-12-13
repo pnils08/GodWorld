@@ -65,7 +65,7 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 |---|------|-------|--------|
 | 1 | Q1 (G4: the door is shut for everyone) | rb · owner | done — ruled 2026-12-12: lower-severity crimes now and then, then left to fit; dropped (Design 7) |
 | 2 | agy plan review, fold, one re-review of the fold | rb · agy | done 2026-12-12 — HOLD (33 claims, all held) folded; re-review HOLD (13 findings, the load-bearing nine opened at the line, all held) folded in place; no third round |
-| 3 | Q2 (kinds) and Q3 (fine levels, A) ruled; the conduct lines' kinds, each line shown (18 lines) | rb · owner | lines shown 2026-12-12 |
+| 3 | Q2 (kinds), Q3 (fine levels, A) and the conduct lines' kinds ruled | rb · owner | done 2026-12-12 — all 18 marks approved as shown |
 | 4 | Build on a branch cut from e399 after engine.399 is on PROD; node suites; agy diff review | rb | not started |
 | 5 | Sandbox: base vs candidate — incident totals, arrests, census identical (no citizen crime fires); COURT moves by Design 4 only; a planted bench-only low-integrity citizen for Count-it, cleared and not cleared | rb | not started |
 | 6 | PROD; read the next live Cycle | rb | not started |
@@ -91,6 +91,31 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 - ~~Q2~~ **Ruled 2026-12-12: yes** — three kinds; each week's total stays as it is and is split by the three levels' shares (C119: 134 incidents = property 47, violent 35, disorder 52). Disorder is the engine's quality-of-life level (nightlife, public spaces, unemployment, youth share, mood; updateCrimeMetrics.js:524-640). Was: the count is made of property and violent crime only — two kinds, or a third that would need its own source?
 - ~~Q3~~ **Ruled 2026-12-12: A** — disorder at the minor fine, property at the serious, violent at the grave (C119: $131,500 → $343,042), chosen over B (violent at serious, $234,392) with the fact in front of him. Reopened the same day: The yes was conditional on it making sense, and the check behind it overstated: the three fine levels and rates are shared, but every named arrest today comes from the cop car and is graded serious (chaosCarsConfig.js:184) — no named person has been fined at minor or grave, and no violent call produces an arrest (agy re-review 9, held). C119, 30 unnamed cleared charges, today $131,500: disorder minor / property serious / violent grave → $343,042; disorder minor / property serious / violent serious → $234,392. Nothing reads the court line or the treasury balance as a gate (re-review 10).
 
+## The conduct lines' kinds (approved 2026-12-12, as shown)
+
+| Pool | Line | Kind |
+|---|---|---|
+| Petty | kept the extra change a cashier handed over by mistake | not a crime |
+| Petty | took credit for a coworker's idea in a small meeting | not a crime |
+| Petty | slipped a paperback into their bag without paying | property |
+| Petty | fudged a number on a reimbursement form | property |
+| Petty | let a friend cover a shared bill and never settled up | not a crime |
+| Petty | took home office supplies that weren't theirs | property |
+| Petty | lied about plans to dodge a commitment they'd made | not a crime |
+| Petty | rode transit on an expired pass and shrugged it off | disorder |
+| Serious | padded an expense report over several weeks | property |
+| Serious | pocketed merchandise from a local shop | property |
+| Serious | forged a signature to push a personal claim through | property |
+| Serious | siphoned small amounts from a shared fund | property |
+| Serious | sold a borrowed item and denied ever having it | property |
+| Serious | took a package from a neighbor's doorstep | property |
+| Grave | moved money out of an employer's accounts and covered the trail | property |
+| Grave | broke into a storage unit and took what they could carry | property |
+| Grave | got into a confrontation that left someone hurt | violent |
+| Grave | ran a small fraud on online buyers before going quiet | property |
+
+A line marked not a crime lands on the citizen's record as today and adds no incident and no case.
+
 ## Reviews reconciled
 
 | Review | Lane | Pointer | Result |
@@ -108,3 +133,4 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 - 2026-12-12 (research-build) — Q3 ruled yes on the coherence check (same levels and rates as named defendants; court line 2.6% → 6.7% of weekly city revenue). No open questions; the build waits on engine.399's PROD.
 - 2026-12-12 (research-build) — agy re-review HOLD folded in place (Design 1–4, 6); no third round. Q3 reopened: named arrests are all graded serious today, so the first coherence check overstated; two court-take pictures to the owner.
 - 2026-12-12 (research-build) — Q3 ruled A. The 18 conduct lines' kinds shown to the owner.
+- 2026-12-12 (research-build) — The 18 conduct lines' kinds approved as shown. No open questions; Task 4 (build) starts on branch e400 from main.

@@ -2,6 +2,6 @@
 
 **PIN:** S854 | Day 252 | Canon C119 | PROD @269 (stage 134; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
-**NEXT[research-build]:** engine.400 → the conduct lines' kinds with Mike (18 lines shown 12-12), then build from main (reviews folded, Q3 = A). pipeline.131 → Cut 8 Mon 12-14. pipeline.114 → Jax Wed 12-16. Then engine.398, faith .350/.378. Hold: IA worker.
+**NEXT[research-build]:** engine.400 → build on branch e400 (worktree /root/GodWorld-e400), plan Task 4; all rulings in. pipeline.131 → Cut 8 Mon 12-14. pipeline.114 → Jax Wed 12-16. Then engine.398, faith .350/.378. Hold: IA worker.
 
 **NEXT[engine-sheet]:** engine.403 → live @268; read C120. Next, one at a time: the crime Friction pool's two rent lines, then the number as a cost in credit, schools, QoL. Two-arm benches drift while live is edited — read by counts. infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

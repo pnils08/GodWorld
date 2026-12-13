@@ -103,8 +103,10 @@ Remaining work, in order. Each is checked the same way as today's: a check rule 
 **Asks (2026-12-13), in this order, ahead of the picks above:**
 
 1. **Someone who died or was traded away this week** (§Someone who left this week; a still of the bench C120 page was shown): proposed — not drawn walking, the page kept (opened from the notice and from Find), its line "Died this week." / "Traded away this week." in place of "The ledger has no home for them." Or on the street one last week, as built.
-2. **The label on a street's numbers** for `HousingPressure`: the page says "Housing pressure" (`template.html` label map); the number was ruled housing demand 12-12 and the engine's hook now says "housing demand". Proposed: "Housing demand".
+2. **The label on a street's numbers** for `HousingPressure`: the page says "Housing pressure" (`template.html` label map); the number was ruled housing demand 12-12 and the engine's hook now says "housing demand". Proposed: "Housing demand". **Answered 12-13: no — the label stays "Housing pressure".**
 3. G-EC65 (gap log): an archived citizen's household stays active — a home on the street with nobody on the ledger in it. Read on the live C120 tabs first.
+
+**Picked 12-13: all seven ideas below, worked through in turn, Opus agents helping.** Each is built behind its own switch (off; the page byte-identical without it), shown with stills and its exact words, and turned on by a yes — as the street look was.
 
 Ideas, not built and not approved — each needs the builder's pick. All read rows the engine already writes; none invents anything.
 

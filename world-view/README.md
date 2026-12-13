@@ -118,12 +118,12 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 | Who was seen | — | read, not built: the sighting row carries the seen person only in its sentence; needs an engine change (keep the id on the sighting and tag the line) | §Who was seen |
 | Follow the money down the street | `MONEY=1` | built | §Follow the money down the street |
 | A seat's week on the holder's own page | `SEATWEEK=1` | built | §A seat's week |
-| Two people, one moment | `PAIR=1` | in build (branch `wv-pair`) | — |
+| Two people, one moment | `PAIR=1` | built: the played-catch pairs (C119 14, bench C120 21), evening; which shared moments are on the pavement is a tag rule that waits on a ruling | §Two people, one moment |
 | The slip on the wall | `SLIPS=1` | built | §The slip on the wall |
 | This week against last | `CHANGED=1` | built: home street, rented / owned, a tie's status | §This week against last |
 | Hood variety | `TECH=1` | built: West Oakland, Baylight District, Brooklyn; a proposal table for eight more | §Hood variety |
 
-Three block styles carry the switches' page code and sit side by side: `/*NAME{*/ … /*}NAME*/` (`gate`: SLIPS, MONEY), `/*<NAME*/ … /*NAME>*/` (`blocks`: SEATWEEK, CHANGED), `/*N3{ … }N3*/` (NIGHTPART, also in `life-people.js`). The page check reads the same env vars as the build: run both with the same switches.
+Three block styles carry the switches' page code and sit side by side: `/*NAME{*/ … /*}NAME*/` (`gate`: SLIPS, MONEY, PAIR — PAIR also in `life-people.js`), `/*<NAME*/ … /*NAME>*/` (`blocks`: SEATWEEK, CHANGED), `/*N3{ … }N3*/` (NIGHTPART, also in `life-people.js`). The page check reads the same env vars as the build: run both with the same switches.
 
 ## Someone who left this week (2026-12-13, the C120 rehearsal)
 

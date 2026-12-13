@@ -533,7 +533,7 @@ function runNeighborhoodEngine_(ctx) {
       if (iNeighborhood >= 0) {
         row[iNeighborhood] = neighborhood;
       }
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
       assignmentsCount++;
     }
 
@@ -705,7 +705,7 @@ function runNeighborhoodEngine_(ctx) {
         var tintTag = emitPressureTag_(ctx, row, iLife, String(row[iPopID] || ''), 'hood', pressureText_('hood', cycle + r),
           { name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(), hood: neighborhood });
         if (tintTag) {
-          row[iLastUpdated] = ctx.now;
+          row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
           neighborhoodDriftEvents.push({ citizen: (row[iFirst] + " " + row[iLast]).trim(), neighborhood: neighborhood, event: pressureText_('hood', cycle + r), tag: tintTag });
           globalEvents++;
           S.eventsGenerated = (S.eventsGenerated || 0) + 1;
@@ -740,7 +740,7 @@ function runNeighborhoodEngine_(ctx) {
       var line = stamp + " — [" + eventTag + "] " + entry;
 
       row[iLife] = existing ? existing + "\n" + line : line;
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = stamp;  // infrastructure.22: in-world, not wall-clock
 
       // Log to LifeHistory_Log
       queueAppendIntent_(

@@ -1907,7 +1907,7 @@ function applyMilestone_(ctx, row, iLife, iLastU, milestone, name, popId, neighb
   var line = stamp + " — [" + milestone.tag + "] " + milestone.description;
 
   row[iLife] = existing ? existing + "\n" + line : line;
-  row[iLastU] = ctx.now;
+  row[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
 
   // S204 B2: queue baseline 7-col log entry. Holiday + season extras dropped
   // (cols H, I deliberately unnamed on LifeHistory_Log per Mike directive);

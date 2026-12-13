@@ -253,7 +253,7 @@ function latestCareerMoveIsLayoff_(lifeHistory) {
 // counter and no business signal in here — each caller keeps its own, where it had them.
 function careerRecordLayoff_(ctx, row, cols, cycle, text, logRows) {
   row[cols.iEmp] = '';
-  if (cols.iLastUpd >= 0) row[cols.iLastUpd] = ctx.now;
+  if (cols.iLastUpd >= 0) row[cols.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
   appendCareerLifeLine_(ctx, row, cols.iLife, cycle, 'Career-Layoff', text); // engine.201 W1a: the fold reads the cell, not the log
   noteRetrenchAfterFieldChange_(ctx, row, cols.iLife, cycle); // engine.201 Wave 2
   logRows.push([ctx.now, row[cols.iPop], '', 'Career-Layoff', text, '', cycle]);
@@ -459,7 +459,7 @@ function careerApplyPromotion_(ctx, S, row, c, cycle, roll, verb) {
   if (c.iLastPromo >= 0) row[c.iLastPromo] = cycle;
   if (typeof stampPromotion_ === 'function') {
     stampPromotion_(ctx, row, c.iLife, c.iLastUpd, c.iPop, c.iFirst, c.iLast, c.iNb, c.iRole, verb, Number(row[c.iYears]) || 0, cycle);
-  } else if (c.iLastUpd >= 0) row[c.iLastUpd] = ctx.now;
+  } else if (c.iLastUpd >= 0) row[c.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
   S.careerSignals.promotions += 1;
   S.careerSignals.transitions += 1;
   S.eventsGenerated = (S.eventsGenerated || 0) + 1;
@@ -618,7 +618,7 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     var tag = lifeEventTag_('Promotion', ev.dir, ev.band);
     appendCareerLifeLine_(ctx, row, c.iLife, cycle, tag, text);
     logRows.push([ctx.now, row[c.iPop], '', tag, text, '', cycle]);
-    if (c.iLastUpd >= 0) row[c.iLastUpd] = ctx.now;
+    if (c.iLastUpd >= 0) row[c.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
     if (ev.band === 'M') {
       var d = ev.dir === 'up' ? 1 : -1;
       lifeEventSetMark_(row, c.iDS, { k: 'promotion', d: d, c: cycle }); // lifeEventCanHold_ checked above
@@ -1517,7 +1517,7 @@ function runCareerEngine_(ctx) {
         var hitLine = inWorldStamp_(ctx) + " — [Career-Health] " + hitText + " " + hitMarker;
         row[iLife] = existing ? (existing + "\n" + hitLine) : hitLine;
         row[iLife] = setHospitalIncomeState_(row[iLife], admitC, admitC);
-        row[iLastUpd] = ctx.now;
+        row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
         logRows.push([ctx.now, row[iPopID], '', "Career-Health", hitText, '', cycle]);
         rows[r] = row;
       }
@@ -1695,7 +1695,7 @@ function runCareerEngine_(ctx) {
 
     if (line || shouldPersistState) {
       row[iLife] = lifeOut;
-      row[iLastUpd] = ctx.now;
+      row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
     }
 
     // v2.3: batch logs (no appendRow inside loop)
@@ -2025,7 +2025,7 @@ function runCareerEngine_(ctx) {
           // same-field rehire recovers ground (+5-10%); a career change starts flatter
           hRow[iIncome] = Math.round(hInc * (isCross ? (0.95 + roll() * 0.10) : (1.05 + roll() * 0.05)));
         }
-        hRow[iLastUpd] = ctx.now;
+        hRow[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
         var bizName = String(bNm >= 0 ? (bizData[br3][bNm] || bizId2) : bizId2);
         var hireTag = isCross ? 'Career-FieldChange' : 'Career-Hired';
         var hireText = isCross
@@ -2100,7 +2100,7 @@ function runCareerEngine_(ctx) {
             if (cInc > 0) {
               cRow[iIncome] = Math.round(cInc * (cIsCross ? (0.95 + roll() * 0.10) : (1.05 + roll() * 0.05)));
             }
-            cRow[iLastUpd] = ctx.now;
+            cRow[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
             var civicTag = cIsCross ? 'Career-FieldChange' : 'Career-Hired';
             var civicText = cIsCross
               ? 'Changed fields — left ' + oldBizName + ' for an opening at ' + newBizName + ' (' + cat + ')'

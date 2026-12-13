@@ -716,7 +716,7 @@ function runHouseholdEngine_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     queueAppendIntent_(
       ctx,

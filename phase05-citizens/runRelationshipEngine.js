@@ -608,7 +608,7 @@ function runRelationshipEngine_(ctx) {
       var line = stamp + " — [" + eventTag + "] " + pick;
 
       row[iLife] = existing ? existing + "\n" + line : line;
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = stamp;  // infrastructure.22: in-world, not wall-clock
 
       // Track active citizen for Bond Engine
       ctx.summary.cycleActiveCitizens.push(popId);

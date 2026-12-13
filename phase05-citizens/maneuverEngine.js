@@ -587,7 +587,7 @@ function runManeuverEngine_(ctx) {
       var life = row[iLife] ? String(row[iLife]) : '';
       if (life.indexOf(lineOut) < 0) {
         row[iLife] = life ? life + '\n' + lineOut : lineOut;
-        if (iLastUpd >= 0) row[iLastUpd] = ctx.now;
+        if (iLastUpd >= 0) row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
         ctx.ledger.dirty = true;
         result.counts.lines += 1;
         if (typeof queueAppendIntent_ === 'function') {

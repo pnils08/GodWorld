@@ -1782,7 +1782,7 @@ function processIntake_(ctx) {
           lRow[idxL('BirthYear')] = by;
         }
       }
-      if (idxL('LastUpdated') >= 0) lRow[idxL('LastUpdated')] = ctx.now;
+      if (idxL('LastUpdated') >= 0) lRow[idxL('LastUpdated')] = stamp;  // infrastructure.22: in-world, not wall-clock
       ctx.ledger.dirty = true;
       if (edits.length && logSheet) {
         logSheet.appendRow([stamp, popIdE, first + ' ' + last, 'IntakeEdit',
@@ -2021,6 +2021,7 @@ function updateNamedCitizens_(ctx) {
   var iClock = idx('ClockMode');
   var iStatus = idx('Status');
   var iLast = idx('LastUpdated');
+  var stamp = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
 
   var updated = 0;
   for (var i = 0; i < rows.length; i++) {
@@ -2032,7 +2033,7 @@ function updateNamedCitizens_(ctx) {
     if (status === 'Deceased') continue;
     if (mode !== 'ENGINE') continue;
 
-    row[iLast] = ctx.now;
+    row[iLast] = stamp;
 
     rows[i] = row;
     ctx.summary.citizensUpdated++;

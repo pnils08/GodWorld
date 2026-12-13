@@ -574,7 +574,7 @@ function runEducationEngine_(ctx) {
     var line = stamp + " — [" + eventTag + "] " + pick;
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
     written++;
 
     if (logSheet) {

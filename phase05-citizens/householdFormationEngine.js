@@ -1556,7 +1556,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
           if (String(ctx.ledger.rows[lr][lPop]).trim() === gr.head) {
             var nw0 = Number(String(ctx.ledger.rows[lr][lNW]).replace(/[$,\s]/g, '')) || 0;
             ctx.ledger.rows[lr][lNW] = Math.round((nw0 + gr.amount) * 100) / 100;
-            if (lLastUpd >= 0) ctx.ledger.rows[lr][lLastUpd] = ctx.now;
+            if (lLastUpd >= 0) ctx.ledger.rows[lr][lLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
             ctx.ledger.dirty = true;
             break;
           }

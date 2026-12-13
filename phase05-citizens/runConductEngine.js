@@ -383,7 +383,7 @@ function runConductEngine_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     // engine.391 (builder 2026-12-09): a charge is a fact a scandal can carry ("Fine, court or casino loss"); an
     // ordinary slip that lowers integrity is "A lapse in their own week" (agy F3: BoundaryCompromised, integrity −1).

@@ -148,7 +148,7 @@ node world-view/build.js          # rebuilds world-view/oakland-week.html from o
 node scripts/worldViewCheck.js    # must end: PASS world-view C{XX}
 ```
 
-Before the publish, the phone run (world-view work list M4; not part of the step, it holds nothing): `node scripts/worldViewSmoke.js world-view/oakland-week.html` — headless Chrome at a phone's size, several minutes, longer on a busy machine; it must end `SMOKE PASS`. A `skipped (the week has no such row)` line is not a failure. `SMOKE FAIL`: do not publish; last week's page stays up, one line in the gap log.
+Before the publish, the phone run (world-view work list M4; not part of the step, it holds nothing): `node scripts/worldViewSmoke.js world-view/oakland-week.html` — headless Chrome at a phone's size; it must end `SMOKE PASS`. It ran 10 and 13 minutes on a busy machine (2026-12-13), past a foreground command's limit: run it in the background and give it 15 minutes or more. A `skipped (the week has no such row)` line is not a failure. `SMOKE FAIL … browser has been closed` is a run that was cut (a timeout killed it), not a page failure: run it again. Any other `SMOKE FAIL`: do not publish; last week's page stays up, one line in the gap log.
 
 Then publish `world-view/oakland-week.html` to the link in `world-view/README.md` (Artifact tool, `url` = that link; the tool wants the artifact read once in the session before it will publish to it). Publish any time after Step 5.57 reads PASS and the phone run ends `SMOKE PASS` — the close need not have passed.
 

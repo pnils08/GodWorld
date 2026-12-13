@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-12 19:03, research-build):** engine.404 small visits — base = PROD stage 129 (@264); a = base C120; b = + 15 files at `b994ebeea` (13 changed, 2 new), dial 0, C120; c = cand, dial 0.001 + the 50 approved lines on the bench ECL, C120; d = cand, C121 on c's state. Synced arms from a fresh live sync (`output/research-build/2026-12-12-e404-bench/run.sh`). Ends with the bench at stage 129, resynced and cleared; this line is replaced then. A PROD push from either lane while this runs moves the base under it — re-read this file first.
+
 **Bench (2026-12-12 18:37 – 19:01, engine-sheet, engine.403 Task 13 — done, SANDBOX 1004 FREE):** d = PROD stage 129, e = stage 129 + 1 file at `90abdd1ba` (move lines from the line library), one C120 fire each with the 38 approved rows on the bench tab; both PASS, 0 new Engine_Errors; same five movers, only the words differ (`output/engine-sheet/2026-12-12-e403-lines/RESULTS.md`). Bench code restored to **stage 129** (`bench-pushed-base.sha256`), data resynced to live C119, guard 0, fire record cleared. The candidate is not on PROD.
 
 **Current (2026-12-12 16:23, engine-sheet):** PROD = **stage 129 @264** (stage 128 + engine.403, 3 files at `bf0bfc9c7`: `phase05-citizens/migrationTrackingEngine.js`, `phase05-citizens/neighborhoodTrajectoryEngine.js`, `phase05-citizens/generateCitizensEvents.js`; manifest `output/engine-sheet/2026-12-12-e403-entry/stage129.sha256` = the bench's arm c tree; landed on main by fast-forward `57976f174`; DEPLOY_HISTORY §PROD stage 129). **A push based on stage 128 now has a stale base — rebase on `stage129.sha256`.** First live fire C120 Sun 2026-12-13.

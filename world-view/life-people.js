@@ -409,12 +409,13 @@ LIFE.people = function (k, list) {
         else { var sp1 = pairSpot(P); if (!sp1 || M.s !== N.s) { pairEnd(P); P.why = 'no room beside'; continue; } M.tz = sp1.z; M.laneT = sp1.lane; M.dir = M.tz > M.z ? 1 : -1; M.yawT = heading(M); M.st = 1; }
       }
       if (P.ph !== 3) continue;
-      M.until = simT + 60; pairFace(P);
+      M.until = simT + 60; pairFace(P); if (!M.at) M.at = lineOf(P, M); if (!N.at) N.at = lineOf(P, N);
       if (simT >= P.turnAt) { P.sp = 1 - P.sp; P.turnAt = simT + 1.6 + RP() * 3.4; M.gest = P.sp ? 1 : 0; N.gest = P.sp ? 0 : 1; }
     }
   }
 /*}PAIR*/  function depart(p) {/*N3{
-    if (PART === 3 && p.nightSpot && p.at === p.nightSpot && Math.abs(p.z - p.nightSpot.z) < 3) { p.until = simT + 20 + RN() * 25; return; } // at their night's place (the night part): they stay}N3*/
+    if (PART === 3 && p.nightSpot && p.at === p.nightSpot && Math.abs(p.z - p.nightSpot.z) < 3) { p.until = simT + 20 + RN() * 25; return; } // at their night's place (the night part): they stay}N3*//*PAIR{*/
+    if (p.pr && p.pr.on) { p.until = simT + 60; return; } // standing with the other of their moment: they stay/*}PAIR*/
     var lo = Math.max(zMin, p.z0 - p.amp), hi = Math.min(zMax, p.z0 + p.amp), tz, lane, tries = 0;
     if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('set off again elsewhere'); 
     p.at = null; p.errand = null;

@@ -1,0 +1,30 @@
+
+=== arm a C120
+  seen: Carmen Delaine POP-00011 at Ivy Hill Cafe | ledger status active | fame 25 journalist, last seen  -> 120
+  seen: Marin Tao POP-00537 at Glenview Cafe | ledger status active | fame 16 musician, last seen 104 -> 120
+  seen: Tara Ellison POP-00546 at Hillcrest Kitchen | ledger status active | fame 5 journalist, last seen 112 -> 120
+  POP-00001 going in: status Retired, fame 57 athlete, last seen 115 | coming out: fame 57, last seen 115
+
+=== arm a C121
+  seen: Vladimir Gonzalez POP-00598 at Taquería El Andén | ledger status active | fame 11 athlete, last seen 118 -> 121
+  seen: Desmond Morton POP-00051 at Glenview Kitchen | ledger status active | fame 13 athlete, last seen 119 -> 121
+  seen: Mike Paulson POP-00527 at Prescott Natural Foods | ledger status active | fame 38 sports-figure, last seen 106 -> 121
+  POP-00001 going in: status Retired, fame 57 athlete, last seen 115 | coming out: fame 57, last seen 115
+
+=== arm b C120
+  seen: Carmen Delaine POP-00011 at Ivy Hill Cafe | ledger status active | fame 25 journalist, last seen  -> 120
+  seen: Marin Tao POP-00537 at Glenview Cafe | ledger status active | fame 16 musician, last seen 104 -> 120
+  seen: Rowan Pierce POP-00545 at Hillcrest Kitchen | ledger status active | fame 2 journalist, last seen 115 -> 120
+  POP-00001 going in: status Retired, fame 57 athlete, last seen 115 | coming out: fame 57, last seen 115
+
+=== arm b C121
+  seen: Vinnie Keane POP-00001 at Neon Alley Cocktails | ledger status retired | fame 57 athlete, last seen 115 -> 121
+  seen: Desmond Morton POP-00051 at Glenview Kitchen | ledger status active | fame 13 athlete, last seen 119 -> 121
+  seen: Mike Paulson POP-00527 at Prescott Natural Foods | ledger status active | fame 38 sports-figure, last seen 106 -> 121
+  POP-00001 going in: status Retired, fame 57 athlete, last seen 115 | coming out: fame 58, last seen 121
+
+=== the rule
+  arm a: POP-00001 in no sighting (as the base rule gives)
+  arm b: POP-00001 seen at C121
+
+read: no failure

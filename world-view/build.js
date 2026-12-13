@@ -40,11 +40,16 @@ function kindOf(tag, text) {
   if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired|Business-Owner)/.test(t)) return ['m', 0];
   if (/^QoL/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
   if (/^(Household|Relationship|Alliance)/.test(t)) return ['t', 2];
-  if (/^(Strain|Friction|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];
+  if (/^(Strain|Friction|Stumble|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];   // Stumble: the pressure family's first-breach state, beside Friction and Strain
   // the legend's colors for the tags the engine writes most: a tie made or kept and a family line are "family and
   // ties"; a tie gone quiet or a falling-out is "a hard week". Color only: they lead no sooner than before.
   if (t === 'Bond' || t === 'ConnectionMaintained' || /-Family-Up-[A-Z]$/.test(t)) return ['t', 6];
   if (t === 'ConnectionWithdrawn' || t === 'TrustGuarded') return ['h', 6];
+  // infrastructure.22 K5: a bad week's own lines — a Setback (a ticket, a mail theft, a lost package: composure -5), a layoff
+  // (Career-Layoff, composure -5 and drive -2, the dial map's "Setback with a drive cost"), a settled casino loss
+  // (Casino-Loss-S|M|L), a venture closed (RoutineRetrenched) — take the hard color and lead nothing: rank 6, the rank a
+  // layoff and a ticket already had ("A layoff does not lead"; scripts/worldViewCardLead.test.js pins Setback at 6).
+  if (t === 'Setback' || t === 'Career-Layoff' || t === 'RoutineRetrenched' || /^Casino-Loss-[SML]$/.test(t)) return ['h', 6];
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
   if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];
@@ -420,11 +425,15 @@ if (nmap.length) console.log('direction scale: ' + [5, 4, 3, 2, 1, 0, -1, -2, -3
 // Shown as the engine holds them, behind the top line (add-list 1 and 10). Nothing is drawn from them except the
 // direction scale above: how a street should look for its nightlife, retail, noise, mood or crime is the builder's.
 const NUM_MAP = ['Sentiment', 'NightlifeProfile', 'NoiseIndex', 'RetailVitality', 'EventAttractiveness', 'CrimeIndex', 'HousingPressure', 'MigrationFlow', 'MedianIncome', 'MedianRent', 'DemographicMarker', 'IncomeTier', 'EmployerCharacter', 'BoomIndex', 'District'];
-const NUM_CRIME = ['IncidentCount', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'Trend', 'Hotspot', 'PressureRatio'];
+// engine.399 (builder 2026-12-12, "Probably the reported pair"): the card shows the incidents called in and arrests ÷ them
+// once the tab has them (NUM_CRIME_BEFORE for a dump from before the engine wrote the columns)
+const NUM_CRIME = ['ReportedIncidents', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ReportedClearance', 'Trend', 'Hotspot', 'PressureRatio'];
+const NUM_CRIME_BEFORE = ['IncidentCount', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'Trend', 'Hotspot', 'PressureRatio'];
 let crimeRows = []; try { crimeRows = rd('Crime_Metrics'); } catch (e) { console.warn('world-view: no Crime_Metrics in the dump; the street\'s numbers are shown without it'); }
 hoods.forEach(h => {
   const pick = (row, cols) => { const o = {}; if (row) cols.forEach(c => { const v = String(row[c] == null ? '' : row[c]).trim(); if (v) o[c] = v; }); return o; };
-  const m = pick(nmap.find(x => x.Neighborhood === h.name), NUM_MAP), c = pick(crimeRows.find(x => x.Neighborhood === h.name), NUM_CRIME);
+  const m = pick(nmap.find(x => x.Neighborhood === h.name), NUM_MAP), cr = crimeRows.find(x => x.Neighborhood === h.name),
+    c = pick(cr, cr && Object.prototype.hasOwnProperty.call(cr, 'ReportedIncidents') ? NUM_CRIME : NUM_CRIME_BEFORE);
   if (Object.keys(m).length || Object.keys(c).length) h.nums = { map: m, crime: c };
 });
 

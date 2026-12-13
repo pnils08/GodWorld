@@ -681,3 +681,50 @@ test('a tracker row in the lean pack holds no chain prose (NextScheduledAction, 
   }
   assert.match(text((await ww.FILLS['STAFF-DM-COMM'].build(118, { deps: d })).blocks, /^Your initiative/), /MilestoneNotes: C117: filing drafted/);
 });
+
+// engine.399 (builder 2026-12-12, "A," then "B"): the reported pair, never the engine's crime columns
+test('engine.399: highLow reads ReportedClearance over the hoods that have one and says how many; other columns still need every row', () => {
+  const rows = [{ N: 'A', ReportedClearance: '0.5', X: '1' }, { N: 'B', ReportedClearance: '', X: '' }, { N: 'C', ReportedClearance: '0.25', X: '3' }];
+  const out = ww.highLow(rows, ['ReportedClearance', 'X'], 'N', ['ReportedClearance']);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].Column, 'ReportedClearance (2 of 3 neighborhoods; blank where none were reported)');
+  assert.equal(out[0].Highest, '0.5 — A'); assert.equal(out[0].Lowest, '0.25 — C');
+});
+test('engine.399: both sheet_reads drop IncidentCount, ClearanceRate, ReportingRate once the tab has the reported pair, and not before', () => {
+  const { privateRowsOff } = require('./cron-desk-writer');
+  const after = privateRowsOff('Crime_Metrics', [['Neighborhood', 'ClearanceRate', 'IncidentCount', 'ReportedIncidents', 'ReportingRate', 'ReportedClearance'], ['T', 0.2, 10, 6, 0.62, 0.33]]);
+  assert.deepEqual(after, [['Neighborhood', 'ReportedIncidents', 'ReportedClearance'], ['T', 6, 0.33]]);
+  const before = [['Neighborhood', 'ClearanceRate', 'IncidentCount'], ['T', 0.2, 10]];
+  assert.deepEqual(privateRowsOff('Crime_Metrics', before), before);
+});
+test('engine.399: the chief and the DA are handed the reported pair; the switch week\'s last Cycle is blank; before the switch, as it was', async () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-e399-ww-'));
+  const crimeAfter = [
+    { Neighborhood: 'Temescal', PropertyCrimeIndex: '51', ResponseTimeAvg: '10.7', ClearanceRate: '0.19', IncidentCount: '10', LastUpdated: '120', ReportedIncidents: '6', ReportingRate: '0.62', ReportedClearance: '0.33' },
+    { Neighborhood: 'KONO', PropertyCrimeIndex: '40', ResponseTimeAvg: '10.1', ClearanceRate: '0.25', IncidentCount: '1', LastUpdated: '120', ReportedIncidents: '0', ReportingRate: '0.62', ReportedClearance: '' }];
+  const crimeBefore = [{ Neighborhood: 'Temescal', PropertyCrimeIndex: '50', ResponseTimeAvg: '10.8', ClearanceRate: '0.22', IncidentCount: '9', LastUpdated: '119' },
+    { Neighborhood: 'KONO', PropertyCrimeIndex: '41', ResponseTimeAvg: '9.6', ClearanceRate: '0.26', IncidentCount: '4', LastUpdated: '119' }];
+  const census = [119, 120].map((c) => ({ Cycle: String(c), System: 'judicial', GeographicScope: 'city', Neighborhood: '', IntakeType: 'arrest', TotalIntakes: '2', OpeningOccupancy: '5', ClosingOccupancy: '5', Exits: '2' }));
+  const run = async (id, crime, prev) => {
+    const tabs = { Crime_Metrics: crime, Care_Justice_Census: census };
+    const sheets = { getSheetAsObjects: async (tab) => tabs[tab] || [], getRawSheetData: async () => [] };
+    const r = await ww.FILLS[id].build(120, { deps: { root, sheets, readPrev: (tab) => (tab === 'Crime_Metrics' ? prev : []) }, window: 1, cache: {} });
+    return r.blocks.map((b) => '## ' + b.title + '\n' + b.text).join('\n');
+  };
+  const chief = await run('CHIEF-POLICE', crimeAfter, crimeBefore);
+  assert.ok(!/IncidentCount|\| ClearanceRate|ReportingRate/.test(chief), 'no engine column on the chief\'s pack');
+  assert.match(chief, /ReportedIncidents \| ReportedClearance/);
+  assert.match(chief, /ReportedClearance \(1 of 2 neighborhoods; blank where none were reported\)/);
+  assert.match(chief, /\| Clearance rate\n/);
+  assert.match(chief, /\n119 \| [^\n]* \| 2 \| 5 \| 5 \| 2 \|  \| 10\.2 \| \n/, 'the switch week\'s last Cycle: incidents and clearance blank, never 0');
+  assert.match(chief, /\n120 \| [^\n]* \| 2 \| 5 \| 5 \| 2 \| 6 \| 10\.4 \| 0\.33/, 'this Cycle: reported incidents, arrests ÷ them');
+  const da = await run('DA-01', crimeAfter, crimeBefore);
+  assert.match(da, /Neighborhood \| ReportedIncidents \| ReportedClearance\n/);   // the fixture's level columns are blank, so the table leaves them out
+  assert.ok(!/IncidentCount|ClearanceRate \||ReportingRate/.test(da.split('Clearance and incidents')[1] || ''));
+  const chiefBefore = await run('CHIEF-POLICE', crimeBefore, []);
+  assert.match(chiefBefore, /IncidentCount/); assert.match(chiefBefore, /Average clearance rate/);
+  const daBefore = await run('DA-01', crimeBefore, []);
+  assert.match(daBefore, /Neighborhood \| IncidentCount \| ClearanceRate\n/);
+  fs.rmSync(root, { recursive: true, force: true });
+});

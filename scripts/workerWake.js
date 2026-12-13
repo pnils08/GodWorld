@@ -402,7 +402,8 @@ Object.assign(FILLS, {
     // city row) ÷ them; a Cycle on the other basis than this one (the switch week's last Cycle) prints blank, never 0 (agy F6)
     const totals = (rows) => {
       const reported = rows.length > 0 && hasReportedCrime(rows[0]);
-      return { reported, incidents: rows.reduce((a, r) => a + (reportedCrime(r).incidents || 0), 0),
+      const known = rows.filter((r) => reportedCrime(r).incidents != null);   // agy diff F2: all blank (a failed write) → blank, never 0
+      return { reported, incidents: known.length ? known.reduce((a, r) => a + reportedCrime(r).incidents, 0) : null,
         response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2),
         clearance: reported ? null : round(rows.reduce((a, r) => a + (num(r.ClearanceRate) || 0), 0) / rows.length, 3) };
     };

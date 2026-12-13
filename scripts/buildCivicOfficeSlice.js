@@ -319,7 +319,7 @@ function loadTurfMetrics(audit, hoods) {
     if (!want.has(hood.toLowerCase())) continue;
     let text = hood + ' crime: property ' + row.PropertyCrimeIndex +
       ', violent ' + row.ViolentCrimeIndex +
-      ', incidents ' + inc(row) + ' (cycle ' + row.LastUpdated + ')';
+      (String(inc(row) == null ? '' : inc(row)).trim() !== '' ? ', incidents ' + inc(row) : '') + ' (cycle ' + row.LastUpdated + ')';   // agy diff F3: a blank says nothing
     if (cityProp != null && cityViol != null) {
       text += ' — city property ' + cityProp.toFixed(1) +
         ', violent ' + cityViol.toFixed(1) +

@@ -139,8 +139,9 @@ const NODE_BUILDERS = {
     const hot = mine.slice().sort((a, b) => (Number(b.ViolentCrimeIndex) || 0) - (Number(a.ViolentCrimeIndex) || 0)).slice(0, 5);
     // engine.399: the incidents called in and arrests ÷ them once the tab has them; no clearance clause when none were reported
     const pair = (r) => ('ReportedIncidents' in r) ? [r.ReportedIncidents, r.ReportedClearance] : [r.IncidentCount, r.ClearanceRate];
-    return 'Crime picture this cycle:\n' + hot.map((r) => `${r.Neighborhood} — violent index ${r.ViolentCrimeIndex}, ${pair(r)[0]} incidents` +
-      (String(pair(r)[1] == null ? '' : pair(r)[1]).trim() !== '' ? `, clearance ${pair(r)[1]}` : '') + '.').join('\n');
+    const said = (v) => String(v == null ? '' : v).trim() !== '';   // agy diff F3: a blank cell says nothing
+    return 'Crime picture this cycle:\n' + hot.map((r) => `${r.Neighborhood} — violent index ${r.ViolentCrimeIndex}` + (said(pair(r)[0]) ? `, ${pair(r)[0]} incidents` : '') +
+      (said(pair(r)[1]) ? `, clearance ${pair(r)[1]}` : '') + '.').join('\n');
   },
   // pipeline.110 — every public feed row of the Cycle that names him, its note whole, his own stat segment
   // (lib/wakePerception loadOwnFeedLines). It used to hand him ONE row cut to 220 characters, and when the Cycle

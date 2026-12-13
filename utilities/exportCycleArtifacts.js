@@ -200,8 +200,8 @@ function buildCycleContextPack_(S, ctx, cycleId) {
         avgViolentCrime: cityCrime.avgViolentCrime,
         avgResponseTime: cityCrime.avgResponseTime,
         // engine.399: the reported pair, as every reader (the key names kept for the file's readers)
-        avgClearanceRate: (S.careJusticeDemand && S.careJusticeDemand.city && S.careJusticeDemand.city.reportedClearance !== '')
-          ? S.careJusticeDemand.city.reportedClearance : null,
+        avgClearanceRate: (S.careJusticeDemand && S.careJusticeDemand.city && S.careJusticeDemand.city.reportedClearance !== '' &&
+          S.careJusticeDemand.city.reportedClearance != null) ? S.careJusticeDemand.city.reportedClearance : null,   // agy diff F1
         totalIncidents: cityCrime.totalReportedIncidents
       }
     } : { crimeCityWide: null },

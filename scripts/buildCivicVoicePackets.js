@@ -69,6 +69,12 @@ function safe(val, def) {
   return val;
 }
 
+// engine.399 (agy diff F2): a blank incidents cell everywhere (a failed write) totals null, never 0; a real 0 stays 0
+function sumIncidents(hoods) {
+  const known = hoods.filter(n => n.incidents != null && n.incidents !== '');
+  return known.length ? known.reduce((s, n) => s + parseNum(n.incidents), 0) : null;
+}
+
 function cityReportedClearance(hoods) {
   let arrests = 0, reported = 0;
   for (const n of hoods) {
@@ -127,7 +133,7 @@ function aggregateNeighborhoodMetrics(neighborhoods) {
     avgSentiment: +(neighborhoods.reduce((s, n) => s + parseNum(n.sentiment), 0) / neighborhoods.length).toFixed(3),
     avgCrimeIndex: +(neighborhoods.reduce((s, n) => s + parseNum(n.crimeIndex), 0) / neighborhoods.length).toFixed(1),
     avgRetailVitality: +(neighborhoods.reduce((s, n) => s + parseNum(n.retailVitality), 0) / neighborhoods.length).toFixed(1),
-    totalIncidents: neighborhoods.reduce((s, n) => s + parseNum(n.incidents), 0),
+    totalIncidents: sumIncidents(neighborhoods),
     neighborhoods: neighborhoods.map(n => ({
       name: n.neighborhood,
       sentiment: parseNum(n.sentiment),
@@ -722,7 +728,7 @@ async function main() {
         ).toFixed(1),
         totalIncidents: neighborhoodData
           .filter(n => oariNeighborhoods.includes(n.neighborhood))
-          .reduce((s, n) => s + n.incidents, 0)
+          .reduce((s, n) => s + (n.incidents || 0), 0)
       },
       nonOariDistricts: {
         neighborhoods: nonOariNeighborhoods,
@@ -733,7 +739,7 @@ async function main() {
         ).toFixed(1),
         totalIncidents: neighborhoodData
           .filter(n => nonOariNeighborhoods.includes(n.neighborhood))
-          .reduce((s, n) => s + n.incidents, 0)
+          .reduce((s, n) => s + (n.incidents || 0), 0)
       }
     },
     transitMetrics: null,
@@ -817,10 +823,10 @@ async function main() {
     neighborhoodMetrics: null, // DA doesn't need neighborhood-level data
     crimeMetrics: {
       cityWide: {
-        totalIncidents: neighborhoodData.reduce((s, n) => s + n.incidents, 0),
+        totalIncidents: sumIncidents(neighborhoodData),
         avgResponseTime: +(neighborhoodData.reduce((s, n) => s + n.responseTime, 0) / neighborhoodData.length).toFixed(1),
-        // engine.399: the city's arrests ÷ the city's reported incidents (a hood's arrests = its rate × its reported count,
-        // whole), not a mean of 22 hood rates
+        // engine.399: the city's arrests ÷ the city's reported incidents, not a mean of 22 hood rates. A hood's arrests are
+        // its 2 dp rate × its reported count, rounded — exact while a hood's reported count is under 100 (C110–C119: ≤ 15)
         avgClearanceRate: cityReportedClearance(neighborhoodData),
         highCrimeNeighborhoods: neighborhoodData
           .filter(n => n.violentCrime > 60)

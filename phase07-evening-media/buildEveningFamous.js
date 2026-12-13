@@ -529,7 +529,8 @@ function buildEveningFamous_(ctx) {
     };
     // infrastructure.19 (who was seen): the sighting keeps its entry's citizen id (engine.391 put `pop` on every pool
     // entry that has one), so the sighter's line can say who. An entry with no id carries no key — never read by name.
-    if (ent.pop) sighting.pop = String(ent.pop);
+    var entPop = String(ent.pop || '').trim();
+    if (entPop) sighting.pop = entPop;
 
     // v2.5: Include trait and tier data for real players
     if (ent.role === "A's player") {

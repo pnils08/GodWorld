@@ -362,5 +362,24 @@ console.log('6. media ledger, config seeds, wiring');
   check('the five fact writers record their facts', writers.length === 5, writers.join());
 }
 
+// ── infrastructure.19 (who was seen): the id on a pilot's and a legend's sighting (agy 12-13 #6) ─────────────────
+console.log('who was seen: a pilot and an A\'s legend keep their id on the sighting');
+{
+  const PILOT = { 'Pilot Leader': 'POP-90010', 'Pilot Trailer': 'POP-90011' };
+  const SEEDS2 = []; for (let i = 1; i <= 60; i++) SEEDS2.push(i / 61);
+  const pil = [].concat.apply([], SEEDS2.map(s => night(s, { famousFameTilt: 0, famousPilotWeight: 5, famousPilotLeaderLean: 1, famousCountMode: 'ladder' }).S.famousSightings))
+    .filter(x => x.role === 'UNDOCKED pilot');
+  check('an airing pilot who is seen carries their ledger id (' + pil.length + ' pilot sightings)',
+    pil.length > 0 && pil.every(x => PILOT[x.name] && x.pop === PILOT[x.name]), JSON.stringify(pil.filter(x => x.pop !== PILOT[x.name]).slice(0, 2)));
+  // a legend by the ledger's word (engine.296): MLB origin, RoleType naming it; in the pool on a championship week (the week's band: top)
+  LROWS.push(['POP-90020', 'Darrin', 'Olden', 1, 'ENGINE', 'Retired', 'MLB', 'Downtown', '', "Left Fielder, Oakland A's Legend"]);
+  try {
+    const leg = [].concat.apply([], SEEDS2.map(s => night(s, NEUTRAL, { sportsSeason: 'championship', sportsCity: { band: 'top' } }).S.famousSightings)).filter(x => x.name === 'Darrin Olden');
+    check('an A\'s legend who is seen carries their ledger id (' + leg.length + ' legend sightings)',
+      leg.length > 0 && leg.every(x => x.pop === 'POP-90020' && x.role === "A's legend"), JSON.stringify(leg.slice(0, 2)));
+  } finally { LROWS.pop(); }
+  check('the ledger fixture is as it was', LROWS.length === 5);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

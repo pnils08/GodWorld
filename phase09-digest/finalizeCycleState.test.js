@@ -289,10 +289,10 @@ function initRipple(overrides) {
   var s7 = snap({ famousSightings: [
     { name: 'Dan Horn', role: "A's player", neighborhood: 'Downtown', pop: 'POP-90001', venue: { name: 'Harbor Tap', bizId: 'BIZ-1' } },
     { name: 'Star Low', role: 'Actor', neighborhood: 'Temescal' },
-    { name: 'Star Blank', role: 'Actor', neighborhood: 'Temescal', pop: '' }] });
+    { name: 'Star Blank', role: 'Actor', neighborhood: 'Temescal', pop: '   ' }] });
   assert('famousSeen keeps the seen citizen\'s id beside name, hood, venue and bizId',
     s7.famousSeen[0].pop === 'POP-90001' && s7.famousSeen[0].name === 'Dan Horn' && s7.famousSeen[0].venue === 'Harbor Tap' && s7.famousSeen[0].bizId === 'BIZ-1');
-  assert('a sighting with no id, or a blank one, carries no pop key',
+  assert('a sighting with no id, or a blank / whitespace one, carries no pop key',
     !('pop' in s7.famousSeen[1]) && !('pop' in s7.famousSeen[2]) &&
     JSON.stringify(s7.famousSeen[1]) === JSON.stringify({ name: 'Star Low', neighborhood: 'Temescal', venue: '', bizId: '' }));
   var s8 = snap({ famousSightings: [0, 1, 2, 3].map(function(i) { return { name: long('star' + i), neighborhood: 'West Oakland', pop: 'POP-0000' + i, venue: { name: long('venue' + i), bizId: 'BIZ-0001' + i, gameWeek: true } }; }) });

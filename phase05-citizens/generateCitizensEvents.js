@@ -2301,7 +2301,7 @@ function generateCitizensEvents_(ctx) {
     return eveClosedAt_.hasOwnProperty(id) && eveClosedAt_[id] > Number(nightCycle);   // NaN on either side → false (fail closed)
   }
 
-  function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood, noCoworkers) {
+  function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood, noCoworkers, selfPop) {
     var pool = [];
     var prev = S.previousEvening;
     if (!prev) return pool;
@@ -2345,17 +2345,23 @@ function generateCitizensEvents_(ctx) {
     for (var esi = 0; esi < eSeen.length; esi++) {
       var fsn = eSeen[esi];
       if (!fsn || !fsn.name || (selfName && fsn.name === selfName)) continue;   // nobody spots themselves
+      // infrastructure.19 (who was seen): the seen citizen's id, off the carried sighting (fsn — a closed venue's fsAt
+      // has none). A snapshot saved before the key existed, a sighting with no id, or a value that is not a citizen id
+      // reads as "". Nobody spots themselves by id either: a cultural row named otherwise than its citizen (agy 12-13 #2).
+      var fsPop = (typeof fsn.pop === "string") ? fsn.pop.trim().toUpperCase() : "";
+      if (!/^POP-\d+$/.test(fsPop)) fsPop = "";
+      if (fsPop && selfPop && fsPop === selfPop) continue;
       if (eHome && fsn.neighborhood && fsn.neighborhood === eHome) {
         // engine.387 review fold: the sighting happened in the hood; a venue that was not open that night is dropped,
         // and the line takes the no-venue words with no biz: / place: (the sighting is the event, the venue garnish)
         var fsAt = (fsn.bizId && !evePlaceOpenThatNight_(fsn.bizId, prev.cycle)) ? { neighborhood: fsn.neighborhood } : fsn;
-        // infrastructure.19 (who was seen): the seen citizen's id rides the line as seen:<POPID>, last of the line's own
-        // tags. Read off the carried sighting (fsn — a closed venue's fsAt has no id), only when it is a citizen id: a
-        // snapshot saved before the key existed, a sighting with no id, or any other value gives no tag. Not
-        // contactPopId: — that fills WithPopId, which says the two were together.
+        // infrastructure.19 (who was seen): the id rides the line as seen:<POPID>, last of the line's own tags, only
+        // when that citizen is on the ledger this Cycle under exactly the name the sentence says (nameByPop). A row
+        // named otherwise than its citizen (a title, a studio linked to one person), or an id off the ledger, gives the
+        // sentence and no tag: a missing tag can be added later, a wrong one on the log cannot be taken back
+        // (agy 12-13 #3). Not contactPopId: — that fills WithPopId, which says the two were together.
         var fsTags = eTags("evening:sawFamous", fsAt);
-        var fsPop = (typeof fsn.pop === "string") ? fsn.pop.trim().toUpperCase() : "";
-        if (/^POP-\d+$/.test(fsPop)) fsTags.push("seen:" + fsPop);
+        if (fsPop && nameByPop[fsPop] === fsn.name) fsTags.push("seen:" + fsPop);
         pool.push(makeEntry("saw " + fsn.name + (fsAt.venue ? " at " + fsAt.venue : " out in the neighborhood") + " last night",
           fsTags, 1.6, false));
       }
@@ -3919,7 +3925,8 @@ function generateCitizensEvents_(ctx) {
     var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
       status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired") ||
       // engine.380 R1/R2a (utilities/workLines.js): no coworkers to overhear without the job they work beside (minors left above)
-      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null));
+      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null),
+      popIdNorm);   // infrastructure.19: nobody spots themselves, by id
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }

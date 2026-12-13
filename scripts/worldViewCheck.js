@@ -112,6 +112,10 @@ const validCycle = value => /^\d+$/.test(String(value)) && Number.isSafeInteger(
 // A trade's own room: the word the ledger row must carry (in its Sector or its Name) for the room to be drawn. Every
 // trade the furniture file can furnish has a line here; one without a line fails every business given that room.
 const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
+// Hood variety (TECH=1; world-view/life-tech.js): what may stand on a street's pavement, by the sheet's own
+// Neighborhood_Map.BoomExposure, stated a second time here (build.js TECH_FURN) so a loosened table fails the check.
+const TECH_GADGETS = { born: ['robot', 'drone', 'sensor', 'dock', 'kiosk'], anchor: ['pillar', 'canopy', 'edge'], 'new-build': ['charger', 'locker'] };
+const TECH_DRESS = ['blocks', 'pavilions', 'bridge', 'fins', 'gardens'];
 const ROOM_WORDS = { laundry: /\blaundr/i, barber: /\bbarbers?\b/i, salon: /\bsalon\b|\bbraids?\b/i, school: /\bschool\b|\beducation\b|\btutoring\b|\bcollege\b/i,
   nursery: /preschool|childcare|nursery/i, music: /\bmusic\b/i, gallery: /\bgallery\b/i, climb: /\bclimbing\b/i, gym: /\bgym\b|\bathletic club\b/i,
   garage: /\bauto\b|\btires?\b|\btransmission\b/i, rowing: /\browing\b/i, kayak: /\bkayaks?\b|\bpaddle\b/i, print: /\bprint/i };
@@ -434,6 +438,12 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     byReflection.get(row.POPID).push(row);
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
+  for (const [n, te] of Object.entries(sources.style?.TECH || {})) { // every hood-variety entry hangs off phrases of the canon file, switch on or off
+    const why = Array.isArray(te?.why) ? te.why : [];
+    if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');
+    for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', n, `tech phrase absent from canon: ${w}`);
+  }
+  if (build.data?.tech && !arr(build.data?.hoods, 'data.hoods').some(h => h.lay?.tech)) fail('tech', 'page', 'built with hood variety and no street wears it');
   if (typeof sources.canon !== 'string' || !sources.canon.trim()) fail('canon', 'INSTITUTIONS.md', 'missing canon text');
   const hoods = arr(build.data?.hoods, 'data.hoods');
   if (!hoods.length) fail('shape', 'data.hoods', 'no neighborhoods rendered');
@@ -462,6 +472,29 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const why = Array.isArray(st.look.why) ? st.look.why : [];
       if (!why.length) fail('look', h.name, 'a look with no canon phrase');
       for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('look', h.name, `look phrase absent from canon: ${w}`);
+    }
+    // Hood variety (TECH=1): a street wears it only where hoods.js TECH has an entry for it, every phrase of which is in
+    // canon, and the sheet's BoomExposure for the cycle names its pavement pieces (TECH_GADGETS) with a BoomIndex above
+    // 0. A page built without the switch carries none of it.
+    const tk = h.lay?.tech;
+    if (tk && !build.data?.tech) fail('tech', h.name, 'hood variety on a page built without it');
+    if (tk) {
+      const te = sources.style?.TECH?.[h.name], row = arr(sources.nmap || [], 'Neighborhood_Map').find(r => r.Neighborhood === h.name && String(r.Cycle) === String(build.CYCLE));
+      if (!te) fail('tech', h.name, 'hood variety on a street with no canon entry for it');
+      const why = Array.isArray(tk.why) ? tk.why : [];
+      if (!why.length) fail('tech', h.name, 'hood variety with no canon phrase');
+      for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', h.name, `tech phrase absent from canon: ${w}`);
+      if (te && !equal(why, te.why)) fail('tech', h.name, 'tech phrases differ from hoods.js');
+      const exp = String(row?.BoomExposure ?? '').trim();
+      if (!row) fail('tech', h.name, 'hood variety with no Neighborhood_Map row for the cycle');
+      else {
+        if (tk.exp !== exp) fail('tech', h.name, `read as BoomExposure "${tk.exp}", the sheet has "${exp}"`);
+        if (!TECH_GADGETS[exp] || !equal(tk.furn, TECH_GADGETS[exp])) fail('tech', h.name, `pavement pieces ${JSON.stringify(tk.furn)} are not the ones for BoomExposure "${exp}"`);
+        if (!(Number(row.BoomIndex) > 0)) fail('tech', h.name, `hood variety with BoomIndex "${row.BoomIndex ?? ''}"`);
+      }
+      for (const k of TECH_DRESS) if ((k === 'blocks' ? tk.blocks?.length : tk[k]) && !te?.[k]) fail('tech', h.name, `${k} drawn and hoods.js TECH does not give them`);
+      for (const q of tk.blocks || []) if (!(q.x >= 16) || q.s === h.lay.water || ![-1, 1].includes(q.s)) fail('tech', h.name, `a new block at ${q.s}/${q.z} stands on the street's own ground or on the water side`);
+      reports.push(`TECH ${h.name}: ${exp}, ${why.length} canon phrase(s) — ${(tk.blocks || []).length} new blocks; ${TECH_DRESS.filter(k => k !== 'blocks' && tk[k]).join(', ') || 'no dress'}; ${tk.furn.join(', ')}`);
     }
     if (!build.data?.look) {
       if (h.lay?.furn) fail('look', h.name, 'pavement furniture on a page built without the look');
@@ -799,6 +832,30 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
     if (n) reports.push(`STAFF ${n} people matched to an Active Employment_Roster row at a business on their street`);
   }
+  // The night as a fourth part of the day (NIGHTPART=1): with the switch off no person carries `nt`. On, a shown person
+  // with night lines this cycle (source:prevEvening) carries `nt.l`, those lines word for word in the log's order, and
+  // nobody else does; `nt.at` / `nt.b` is the first of them whose place (biz:<id>, else PlaceId, else its first
+  // place:<id> tag) is a business on their street, and that business; failing that, `nt.in` is the first that is a
+  // night in (evening:watched / evening:watchedSports); nothing else.
+  {
+    const on = build.data.nightPart === 1, cyc = String(build.data.cycle), WORDS = /^(employer|their-home|congregation)$/, lines = new Map();
+    if (on) for (const r of (sources.life || [])) { const t = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || t.indexOf('source:prevEvening') < 0 || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+      const tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
+      const pl = tag('biz:') || String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '';
+      if (!lines.has(r.POPID)) lines.set(r.POPID, []); lines.get(r.POPID).push({ x: r.EventText, pl, ev: tag('evening:') }); }
+    let n = 0, at = 0, home = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (!on) { if (p.nt !== undefined) fail('nightpart', `${h.name}/${p.id}`, 'a night part on the page with the switch off'); return; }
+      const L = lines.get(p.id), biz = h.biz || [];
+      if (!L) { if (p.nt !== undefined) fail('nightpart', `${h.name}/${p.id}`, 'a night on the page and no night line of theirs this cycle'); return; }
+      const want = { l: L.map(r => r.x) };
+      for (let i = 0; i < L.length && want.at == null; i++) { const k = L[i].pl ? biz.findIndex(b => b && b.id === L[i].pl) : -1; if (k >= 0) { want.at = i; want.b = k; } }
+      if (want.at == null) { const k = L.findIndex(r => r.ev === 'watched' || r.ev === 'watchedSports'); if (k >= 0) want.in = k; }
+      if (!equal(p.nt, want)) { fail('nightpart', `${h.name}/${p.id}`, `their night lines give ${JSON.stringify(want).slice(0, 80)}, the page has ${JSON.stringify(p.nt || null).slice(0, 80)}`); return; }
+      n++; if (want.b != null) at++; else if (want.in != null) home++;
+    }));
+    if (on) reports.push(`NIGHT ${n} people's night lines matched to their own rows (${at} at a place on their street, ${home} stayed in)`);
+  }
   // the day (engine.356 cut C): every entry of a person's day is one of their own timed rows of this Cycle, word
   // for word, in the row's own part; morning before afternoon before evening; the business it points at is the
   // one the row names (PlaceId, else its first place:<id> tag) and stands on this street; the household and the
@@ -1026,4 +1083,4 @@ if (require.main === module) {
   if (process.argv.length > 2) { console.error('FAIL usage: node scripts/worldViewCheck.js (no arguments)'); process.exitCode = 1; }
   else process.exitCode = run();
 }
-module.exports = { checkWorldView, loadEngine, readSources, run, ROOM_WORDS };
+module.exports = { checkWorldView, loadEngine, readSources, run, ROOM_WORDS, TECH_GADGETS };

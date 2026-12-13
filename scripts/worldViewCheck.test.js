@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { checkWorldView, loadEngine, run, ROOM_WORDS } = require('./worldViewCheck');
+const { checkWorldView, loadEngine, run, ROOM_WORDS, TECH_GADGETS } = require('./worldViewCheck');
 const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
 const ROOT = path.resolve(__dirname, '..');
 const engine = loadEngine(ROOT);
@@ -198,6 +198,30 @@ test('a street look hangs off canon phrases, and its lots and furniture stay off
   rejects('look', f => { withLook(f); f.sources.style[f.hood.name].look.why = ['SYNTHETIC phrase not in the file']; });
   rejects('look', f => { f.hood.lay.furn = { kerb: ['bench'], shop: [] }; });
   rejects('look', f => { f.hood.lay.parcels[1].wall = 'flats'; });
+});
+test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is absent from a page built without it', () => {
+  const entry = f => { f.sources.style.TECH = { [f.hood.name]: { why: ['SYNTHETIC canon phrase'], blocks: true, pavilions: true } }; };
+  const withTech = (f, exp = 'born') => {
+    entry(f); f.build.data.tech = 1;
+    f.sources.nmap = [{ Neighborhood: f.hood.name, Cycle: '115', BoomExposure: ' ' + exp + ' ', BoomIndex: '0.9' }];
+    f.hood.lay.tech = { why: ['SYNTHETIC canon phrase'], exp, furn: TECH_GADGETS[exp].slice(), boom: 0.9, pavilions: 1, blocks: [{ s: 1, z: -20, w: 20, h: 26, d: 18, x: 56 }] };
+  };
+  { const f = fixture(); withTech(f); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
+  { const f = fixture(); entry(f); assert.deepEqual(check(f), []); } // the switch off: the entry is still read against canon, the page has none of it
+  rejects('tech', f => { withTech(f); delete f.build.data.tech; });                                      // on the page without the switch
+  rejects('tech', f => { entry(f); f.build.data.tech = 1; });                                           // the switch on and no street wears it
+  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = ['SYNTHETIC phrase not in the file']; }); // a phrase canon does not have, switch off
+  rejects('tech', f => { entry(f); f.sources.style.TECH[f.hood.name].why = []; });
+  rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name]; });                      // a street with no canon entry
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.why = ['SYNTHETIC phrase not in the file']; });
+  rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomExposure = 'anchor'; });                      // read off another label than the sheet's
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.furn.push('pillar'); });                            // a piece the label does not give
+  rejects('tech', f => { withTech(f, 'new-build'); f.hood.lay.tech.furn = TECH_GADGETS.born.slice(); });
+  rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomIndex = '0'; });
+  rejects('tech', f => { withTech(f); f.sources.nmap = []; });
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.fins = 1; });                                       // dress hoods.js does not give
+  rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name].blocks; });
+  rejects('tech', f => { withTech(f); f.hood.lay.tech.blocks[0].x = 4; });                                // a block on the street's own ground
 });
 test("a room is the kind the ledger row's own words give, and a trade's room needs its word in the row", () => {
   const kind = (n, s, on = true, can = ROOM_TRADES) => ROOM_KIND(n, s, on, can).kind;
@@ -746,4 +770,30 @@ test('this week against last (CHANGED): each line is two rows\' before and after
   const gf = check(g); assert.ok(!gf.some(x => x.startsWith('changed ')), JSON.stringify(gf.filter(x => x.startsWith('changed '))));
   rejects('changed', f => { leaving(f); });                                                                       // the tie to someone gone, said
   const off = changed(fixture()); off.build.CHANGED = false; delete off.person.chg; assert.deepEqual(check(off), []);
+});
+
+test('the night part (NIGHTPART): each person\'s night lines as written, where they are decided by those lines alone, nothing with the switch off', () => {
+  // two night lines: hearsay first, then a night at the venue on their street (its biz: tag, so also on the venue's "Last night" panel)
+  const nights = f => {
+    const row = (x, tags) => ({ POPID: f.person.id, Name: f.person.n, Neighborhood: f.hood.name, Cycle: '115', EventText: x, EventTag: 'PrevEvening-Outabout-Up-S|source:prevEvening|' + tags, PlaceId: '' });
+    f.sources.life.push(row('SYNTHETIC heard it was packed last night', 'evening:crowd'), row('SYNTHETIC spent last night at the venue', 'evening:nightOut|biz:BIZ-SYNTHETIC-2'));
+    f.hood.biz[1].night = [{ id: f.person.id, n: f.person.n, x: 'SYNTHETIC spent last night at the venue' }]; f.person.ln = 'BIZ-SYNTHETIC-2';
+    f.build.data.nightPart = 1;
+    f.person.nt = { l: ['SYNTHETIC heard it was packed last night', 'SYNTHETIC spent last night at the venue'], at: 1, b: 1 };
+  };
+  const at = fixture(); nights(at); at.second = structuredClone(at.build); assert.deepEqual(check(at), []);
+  // a night in, with no place on the street: at home
+  const stay = fixture(); stay.sources.life.push({ POPID: stay.person.id, Name: stay.person.n, Neighborhood: stay.hood.name, Cycle: '115', EventText: 'SYNTHETIC stayed in and watched a show last night', EventTag: 'PrevEvening-Outabout-Down-S|source:prevEvening|evening:watched|act:rest|when:evening', PlaceId: '' });
+  stay.build.data.nightPart = 1; stay.person.nt = { l: ['SYNTHETIC stayed in and watched a show last night'], in: 0 }; stay.person.day = [{ w: 2, x: 'SYNTHETIC stayed in and watched a show last night' }]; /* (the engine times a night in when:evening: it is on the evening as well) */ stay.second = structuredClone(stay.build); assert.deepEqual(check(stay), []);
+  // the switch off: no person carries a night
+  failsWith(/^nightpart .*switch off/, f => { nights(f); delete f.build.data.nightPart; f.second = structuredClone(f.build); });
+  // on: a word changed, a line dropped, the wrong place, a place the line does not name, a night in for hearsay, a night with no line
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.l[1] += ' invented'; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.l.shift(); f.person.nt.at = 0; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.b = 0; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.sources.life[f.sources.life.length - 1].EventTag = 'PrevEvening-Outabout-Up-S|source:prevEvening|evening:nightOut'; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt = { l: f.person.nt.l, in: 0 }; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart .*no night line/, f => { f.build.data.nightPart = 1; f.person.nt = { l: ['SYNTHETIC invented night'] }; f.second = structuredClone(f.build); });
+  // on, and a person with night lines carries none
+  failsWith(/^nightpart /, f => { nights(f); delete f.person.nt; f.second = structuredClone(f.build); });
 });

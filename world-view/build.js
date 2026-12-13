@@ -201,6 +201,22 @@ lifeAll.forEach(r => {
   if (!nightAt.has(bid)) nightAt.set(bid, []); nightAt.get(bid).push({ id: r.POPID, n: r.Name || nameOnRecord(r.POPID), x: String(r.EventText || '').trim() });
   if (!nightOf.has(r.POPID)) nightOf.set(r.POPID, bid);
 });
+// The night as a fourth part of the day (NIGHTPART=1; off until the builder's yes). Every night line of the cycle
+// (source:prevEvening: the engine's lines about the evening before, phase01-config/loadPreviousEvening.js — "last
+// night" in the row's own words), in the log's order, with the place it names (biz:<id>, else the PlaceId cell, else
+// its first place:<id> tag) and its evening:<kind>. Who is where at night is worked out per street in the hood loop
+// (ntFor): at the first place on their street a night line names; else at home if a line is a night in (the engine's
+// own test, evening:watched / evening:watchedSports, phase05-citizens/generateCitizensEvents.js applyGriefPoolWeights_);
+// else not out.
+const NIGHTPART = process.env.NIGHTPART === '1';
+const nightLinesOf = new Map();
+if (NIGHTPART) lifeAll.forEach(r => {
+  const tags = String(r.EventTag || '').split('|'); if (tags.indexOf('source:prevEvening') < 0 || !r.POPID) return;
+  const tag = pre => { const t = tags.find(x => x.indexOf(pre) === 0); return t ? t.slice(pre.length).trim() : ''; };
+  if (!nightLinesOf.has(r.POPID)) nightLinesOf.set(r.POPID, []);
+  nightLinesOf.get(r.POPID).push({ x: r.EventText, pl: tag('biz:') || momentOf(r).pl, ev: tag('evening:') });
+});
+const NIGHT_IN = /^(watched|watchedSports)$/;
 let treasuryRows = []; try { treasuryRows = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no City_Treasury in the dump; no city money shown'); }
 const noPop = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
 treasuryRows.forEach(r => { const m = /POP-\d+/.exec(String(r.Note || '')); if (!m || !(Number(r.Amount) > 0)) return; if (!paidOf.has(m[0])) paidOf.set(m[0], []); paidOf.get(m[0]).push('Paid the city $' + Math.round(Number(r.Amount)).toLocaleString('en-US') + ': ' + noPop(r.Note) + ', week ' + CYCLE + '.'); });
@@ -458,6 +474,15 @@ const hoods = Object.keys(byHood).map(name => {
   // a person's day: their timed lines, morning then afternoon then evening (the card's own order kept inside a
   // part). b = the business the line names, when it stands on this street; hh = the household it names (the
   // page knows which homes are on the street); wi / wn = the person it names.
+  // the night (NIGHTPART): l = their night lines as written; at / b = the first that names a business on this street, and
+  // which; in = else the first that is a night in. Nobody else is out at night.
+  const ntFor = p => {
+    const L = nightLinesOf.get(p.id); if (!L) return null;
+    const o = { l: L.map(r => r.x) };
+    for (let i = 0; i < L.length && o.at == null; i++) { const k = L[i].pl ? hoodBiz.findIndex(b => b.BIZ_ID === L[i].pl) : -1; if (k >= 0) { o.at = i; o.b = k; } }
+    if (o.at == null) { const k = L.findIndex(r => NIGHT_IN.test(r.ev)); if (k >= 0) o.in = k; }
+    return o;
+  };
   const dayFor = p => {
     const rows = p.all.filter(a => a[3]).map((a, i) => ({ a, i })).sort((x, y) => x.a[3].w - y.a[3].w || x.i - y.i);
     return rows.map(({ a }) => {
@@ -473,7 +498,7 @@ const hoods = Object.keys(byHood).map(name => {
     name,
     lines: h.lines,
     total: all.length,
-    people: shown.map(p => Object.assign({ id: p.id, n: p.n, k: p.k, x: p.x, c: p.c, pr: p.pr, all: p.all.map(a => [a[1], a[2]]) }, p.noPlace ? { noPlace: 1 } : {}, (dy => dy.length ? { day: dy } : {})(dayFor(p)), who(p.id))),
+    people: shown.map(p => Object.assign({ id: p.id, n: p.n, k: p.k, x: p.x, c: p.c, pr: p.pr, all: p.all.map(a => [a[1], a[2]]) }, p.noPlace ? { noPlace: 1 } : {}, (dy => dy.length ? { day: dy } : {})(dayFor(p)), who(p.id), (nt => nt ? { nt } : {})(NIGHTPART ? ntFor(p) : null))),
     // rk: the kind of room the row's own words give (room-kind.js); the page works it out again from the same function when the room is gone into, and the check holds the two to the ledger row
     biz: hoodBiz.map(b => Object.assign({ id: b.BIZ_ID, n: b.Name, s: b.Sector, e: Number(b.Employee_Count) || 1 }, ROOMS ? { rk: ROOM_KIND(b.Name, b.Sector, true, ROOM_TRADES).kind } : {}, bizDetail(b))),
     pop: d ? { a: +d.Adults, st: +d.Students, se: +d.Seniors } : null
@@ -566,6 +591,15 @@ hoods.forEach(h => {
 // Each street's own dress (hoods.js `look`, STREET_CHARACTER `furn`; life-look.js draws it): on since 2026-12-12, when
 // the pictures of all 22 streets got a yes. LOOK=0 builds the page without it, lot for lot the page before.
 const LOOK = process.env.LOOK !== '0';
+// Hood variety (2026-12-13): TECH=1 builds the page with it (off by default; it rides on the look, so LOOK=0 leaves it
+// off too). Its building dress is hoods.js TECH, by canon phrase; its pavement pieces are TECH_FURN, by the sheet's label.
+const TECH = process.env.TECH === '1' && LOOK;
+Object.keys(STYLE.TECH || {}).forEach(n => {
+  const t = STYLE.TECH[n];
+  if (!hoods.some(h => h.name === n)) missing.push('tech entry for a neighborhood not on the page: ' + n);
+  if (!(t.why || []).length) missing.push(n + ': tech with no canon phrase (why)');
+  (t.why || []).forEach(w => { if (!canon.includes(w)) missing.push(n + ': tech phrase not in INSTITUTIONS.md: ' + w); });
+});
 if (missing.length && require.main === module) { console.error(missing.join('\n')); process.exit(1); }
 
 // ---------- parcels ----------
@@ -688,6 +722,15 @@ const STREET_FURN = {
   construction: { kerb: ['cone', 'bin', 'barrier'], shop: [], lot: 'hoarding' }
 };
 const BACK = { w: [26, 42], h: [15, 22], d: [18, 26], gap: [5, 14], off: 16 }; // metres: along the street, tall, deep, between two, behind the pavement's back edge
+// Hood variety (TECH): what stands on the pavement and over it, by the sheet's own Neighborhood_Map.BoomExposure (one
+// value a street today: born West Oakland, anchor Baylight, new-build Brooklyn), never by neighbourhood; a street gets
+// it only where hoods.js TECH has an entry for it too. Shapes are life-tech.js's; nothing is lettered, nothing is an event.
+//   robot: a small delivery robot going up and down a clear stretch of the kerb   drone: a delivery drone between two roofs
+//   sensor: a sensor pod on a lamp post   dock: a robot's charging bay at the kerb   kiosk: an unlettered light post
+//   pillar: a slim light post   canopy: a bench under a solar canopy   edge: a lit line along the water's edge
+//   charger: a car charging post beside a parked car   locker: a parcel locker at a door
+const TECH_FURN = { born: ['robot', 'drone', 'sensor', 'dock', 'kiosk'], anchor: ['pillar', 'canopy', 'edge'], 'new-build': ['charger', 'locker'] };
+const TECH_BLOCK = { w: [18, 30], h: [24, 34], d: [16, 22], gap: [10, 22], off: 56, fill: [16, 24] }; // metres: a new block's length, height, depth, the space between two, how far behind the pavement's back edge the far line stands, the height of one in an empty spot of the back row
 function layout(H) {
   const ST = Object.assign({}, DEF, STYLE[H.name]);
   const r = rng(hash(H.name + '|parcels')), rr = a => a[0] + r() * (a[1] - a[0]);
@@ -809,7 +852,35 @@ function layout(H) {
     });
   }
   const furn = LOOK ? STREET_FURN[String(nm.EmployerCharacter || '').trim()] || { kerb: ['bench', 'bin'], shop: [] } : undefined;
-  return { furn, back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
+  // Hood variety (TECH): the street's canon entry (hoods.js TECH) and its sheet label (TECH_FURN by BoomExposure), both.
+  let tech;
+  const TS = TECH && STYLE.TECH && STYLE.TECH[H.name], expT = TS ? String((nmap.find(x => x.Neighborhood === H.name) || {}).BoomExposure || '').trim() : '';
+  const TF = TS && TECH_FURN[expT], boomT = Math.max(0, Math.min(1, Number(nm.BoomIndex) || 0));
+  if (TS && TF && boomT > 0) {
+    tech = { why: TS.why.slice(), exp: expT, furn: TF.slice(), boom: boomT };
+    ['pavilions', 'bridge', 'fins', 'gardens'].forEach(k => { if (TS[k]) tech[k] = 1; });
+    if (TS.blocks) {
+      // new blocks: in the back row's empty spots (the same walk as the back row, its own stream read again, so the row
+      // is as it was) and a line further back, a share BoomIndex of it built; all on a stream of their own
+      const rb = rng(hash(H.name + '|back')), span = a => a[0] + rb() * (a[1] - a[0]), rt = rng(hash(H.name + '|tech-blocks')), tsp = a => a[0] + rt() * (a[1] - a[0]);
+      const clearOf = (s, zc, w) => !places.some(p => p.z != null && (p.type === 'rail' || p.type === 'station' ? Math.abs(p.z - zc) < w / 2 + 14 : p.half >= 20 && p.s === s && Math.abs(p.z - zc) < w / 2 + p.half + 6));
+      const blocks = [];
+      (water ? [-water] : [-1, 1]).forEach(s => {
+        for (let z = 30 - rb() * 20; z > -(L + 30);) {
+          const w = r2(span(BACK.w)); span(BACK.h); const d = r2(span(BACK.d)), g = span(BACK.gap), built = rb() < boomT, zc = r2(z - w / 2);
+          if (back && !built && clearOf(s, zc, w) && zc < 10 && zc > -L) blocks.push({ s, z: zc, w: r2(w - 4), h: r2(tsp(TECH_BLOCK.fill)), d, x: BACK.off });
+          z -= w + g;
+        }
+        for (let z = 20 - rt() * 30; z > -(L + 40);) {
+          const w = r2(tsp(TECH_BLOCK.w)), h = r2(tsp(TECH_BLOCK.h)), d = r2(tsp(TECH_BLOCK.d)), g = tsp(TECH_BLOCK.gap), zc = r2(z - w / 2);
+          if (rt() < boomT && clearOf(s, zc, w)) blocks.push({ s, z: zc, w, h, d, x: TECH_BLOCK.off });
+          z -= w + g;
+        }
+      });
+      tech.blocks = blocks;
+    }
+  }
+  return { furn, tech, back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
 }
 hoods.forEach(h => { const lay = layout(h); h.homes = lay.homes; delete lay.homes; if (lay.block) h.block = lay.block; delete lay.block; h.lay = lay; if (RAIL[h.name]) h.rail = RAIL[h.name]; });
 const homesElsewhere = []; Object.keys(hhByHood).forEach(n => { if (!hoods.some(h => h.name === n)) hhByHood[n].forEach(h => homesElsewhere.push({ hh: h.HouseholdId, hood: n })); });
@@ -1058,7 +1129,9 @@ const betCount = club => { const all = openOn[club], byHood = {}; hoods.forEach(
 const data = {
   cycle: +CYCLE,
   rooms: ROOMS ? 1 : undefined, // a trade's own room (absent with ROOMS=0)
+  tech: TECH ? 1 : undefined, // hood variety (life-tech.js; hoods.js TECH, TECH_FURN): absent unless built with TECH=1
   look: LOOK ? 1 : undefined, // (absent with LOOK=0: the page's data is then the page before the look, byte for byte) each street's own dress (life-look.js; hoods.js look, STREET_FURN): off until the builder has seen it
+  nightPart: NIGHTPART ? 1 : undefined, // the night as a fourth part of the day (NIGHTPART=1; absent otherwise, the page then byte for byte the page before it)
   light: process.env.LIGHT === '0' ? 0 : 1, // morning, afternoon and dusk light (template.html, the light of the day; builder 2026-12-11: "On, as pictured"); LIGHT=0 = every part the one dusk
   bets: { oaks: betCount('oaks'), as: betCount('as') },
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
@@ -1124,12 +1197,12 @@ if (MONEY) {
 // markers and all, and the page is the page before byte for byte; on, only the markers go.
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
 if (!tpl.includes('/*__PLACES__*/')) { console.error('template has no places marker'); process.exit(1); }
-const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js', 'sound.js'];
+const LIFE_FILES = ['life-traffic.js', 'life-rail.js', 'life-nature.js', 'life-water.js', 'life-street.js', 'life-people.js', 'life-rooms.js', 'life-look.js'].concat(TECH ? ['life-tech.js'] : [], ['sound.js']);
 // NOLIFE=1 builds without the ambient modules; LIFE=life-water.js,sound.js builds with only those (to publish while another is mid-edit)
 // COMMITTED=life-water.js takes those files as last committed, not as they sit on disk (one may be mid-edit by a helper).
 const committed = (process.env.COMMITTED || '').split(',').filter(Boolean);
@@ -1153,7 +1226,11 @@ const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__
 // and all, and the page is the page without it byte for byte.
 const blocks = (t, on) => Object.keys(on).reduce((x, k) => x.replace(new RegExp('/\\*<' + k + '\\*/([\\s\\S]*?)/\\*' + k + '>\\*/', 'g'), (m, body) => (on[k] ? body : '')), t);
 const tplOn = blocks(gate(gate(tpl, 'SLIPS', SLIPS), 'MONEY', MONEY), { SEATWEEK, CHANGED });
-const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+// The night part's code sits in the template and life-people.js between /*N3{ and }N3*/: kept (unwrapped) with
+// NIGHTPART=1, cut out whole otherwise, so the page without it is the page before it, byte for byte.
+const N3 = /\/\*N3\{([\s\S]*?)\}N3\*\//g;
+const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace(N3, (m, code) => (NIGHTPART ? code : '')).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+if (/N3\{|\}N3/.test(out.replace(dataText, ''))) { console.error('world-view: a night-part marker is left on the page'); process.exit(1); }
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);
@@ -1178,5 +1255,13 @@ console.log('homes: ' + hoods.reduce((a, h) => a + h.homes.length, 0) + ' active
 if (CHANGED) { const on = hoods.reduce((a, h) => a + h.people.filter(p => p.chg).length, 0); console.log('changed since last week' + (changedPrev ? ': ' + changedCount.home + ' home, ' + changedCount.tie + ' tie line(s) for anyone on record (' + on + ' people on a street carry one); ' + changedCount.said + ' left unsaid, the engine says them in a line this week' : ': not read (output/beats/prev/ is not the week before)')); }
 console.log('staff: ' + hoods.reduce((a, h) => a + h.people.filter(p => p.wk != null).length, 0) + ' people are shown on the street of the business the roster has them working at');
 console.log('notices: ' + faithRows.length + ' faith event(s), ' + sportRows.length + ' sports row(s), ' + livedRows.length + ' lived event(s), ' + initRows.filter(r => ws(r.Status).toLowerCase() !== 'failed').length + ' initiative(s) not failed, ' + progRows.length + ' program(s), ' + cultRows.length + ' cultural figure(s), ' + transitRows.filter(r => stationBase[ws(r.Station)]).length + ' station row(s), ' + worldRows.length + ' world event(s), ' + textureRows.length + ' street texture(s) — ' + hoods.filter(h => h.notes.length).map(h => h.name + ': ' + h.notes.map(nt => nt.n + (nt.k === 's' ? ' ' + nt.type + (nt.week ? ' ' + nt.week : '') : nt.list ? ' (' + nt.list.length + ')' : nt.k === 't' ? (nt.line ? ' (at the line)' : ' (no line drawn)') : nt.hh ? ' (at their home)' : nt.b != null ? ' (at its building)' : ' (on the pavement)')).join(', ')).join('; ') + (notesElsewhere.length ? '; not on a street: ' + notesElsewhere.map(nt => nt.n + ' → ' + (nt.hood || 'no neighborhood')).join(', ') : ''));
+if (NIGHTPART) { // the night part: who is where, street by street (at = at a place on their street; in = stayed in, home on the main street / the block / not drawn; off = a night line that puts them nowhere on the street)
+  const per = hoods.map(h => { const blk = new Set(((h.block || {}).parcels || []).map(p => p.id)), c = { at: 0, noLot: 0, inMain: 0, inBlk: 0, inNone: 0, off: 0 };
+    h.people.forEach(p => { const t = p.nt; if (!t) return; if (t.b != null) { c.at++; if (!h.lay.parcels.some(q => q.b === t.b) && !h.lay.places.some(q => q.b === t.b && q.half > 0)) c.noLot++; }
+      else if (t.in != null) { const hm = h.homes.find(x => x.hh === p.hh); if (!hm) c.inNone++; else if (blk.has(hm.lot)) c.inBlk++; else c.inMain++; } else c.off++; });
+    return [h.name, c]; }), sum = k => per.reduce((a, x) => a + x[1][k], 0);
+  console.log('night part: ' + hoods.reduce((a, h) => a + h.people.filter(p => p.nt).length, 0) + ' people on a street with a night line; at a place on their street ' + sum('at') + (sum('noLot') ? ' (' + sum('noLot') + ' of those places with no lot drawn)' : '') + '; stayed in ' + (sum('inMain') + sum('inBlk') + sum('inNone')) + ' (home lit on the main street ' + sum('inMain') + ', on the block ' + sum('inBlk') + ', home not drawn ' + sum('inNone') + '); not out ' + sum('off') + ' — '
+    + per.filter(x => x[1].at + x[1].inMain + x[1].inBlk + x[1].inNone + x[1].off).map(x => x[0] + ' ' + x[1].at + '/' + (x[1].inMain + x[1].inBlk) + '/' + x[1].inNone + '/' + x[1].off).join(', ') + ' (at / lit / in, not drawn / not out)');
+}
 console.log('chaos cars:', chaosRead == null ? 'no world summary for C' + CYCLE + ' (none drawn)' : chaosRead.length + ' this week — ' + hoods.filter(h => h.chaos.length).map(h => h.name + ': ' + h.chaos.map(c => c.n + ' (' + c.o + (c.to && c.to !== h.name ? ' → ' + c.to : '') + ')').join(', ')).join('; ') + (chaosElsewhere.length ? '; not on a street: ' + chaosElsewhere.map(c => c.n + ' → ' + c.to).join(', ') : ''));
 }

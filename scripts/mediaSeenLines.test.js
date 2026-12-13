@@ -74,6 +74,14 @@ console.log('\n1. the tag and the words');
 check('the owner\'s two lines, word for word', E.MEDIA_SEEN_LINES_.featured === FEAT && E.MEDIA_SEEN_LINES_.profiled === PROF);
 check('tag Media-Sociability-Up-S moves sociability one step and no other dial', E.MEDIA_SEEN_TAG_ === 'Media-Sociability-Up-S' &&
   JSON.stringify(dialMap.nudgesForEvent_(E.MEDIA_SEEN_TAG_, 1, FEAT)) === '{"sociability":1}' && JSON.stringify(dialMap.nudgesForEvent_(E.MEDIA_SEEN_TAG_, 1, PROF)) === '{"sociability":1}');
+{
+  // the Phase-9 fold reads the cell line back as this Cycle's tagged entry (it folds entries above the watermark —
+  // this pins the parse; the fold order itself, Phase 5 before Phase 9, is the runner's, read not run)
+  const cx = vm.createContext({ Logger: { log() {} } });
+  vm.runInContext(R('utilities/compressLifeHistory.js'), cx);
+  const e = cx.parseHistoryLine_('Y3C16 — [' + E.MEDIA_SEEN_TAG_ + '] ' + FEAT);
+  check('the fold parses the line as cycle 120, tag Media-Sociability-Up-S', !!e && e.cycle === 120 && e.tag === 'Media-Sociability-Up-S', JSON.stringify(e));
+}
 
 console.log('\n2. the paper\'s featured row (blank Source) and a media-room profiled row');
 {

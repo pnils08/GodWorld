@@ -66,8 +66,8 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 | 1 | Q1 (G4: the door is shut for everyone) | rb · owner | done — ruled 2026-12-12: lower-severity crimes now and then, then left to fit; dropped (Design 7) |
 | 2 | agy plan review, fold, one re-review of the fold | rb · agy | done 2026-12-12 — HOLD (33 claims, all held) folded; re-review HOLD (13 findings, the load-bearing nine opened at the line, all held) folded in place; no third round |
 | 3 | Q2 (kinds), Q3 (fine levels, A) and the conduct lines' kinds ruled | rb · owner | done 2026-12-12 — all 18 marks approved as shown |
-| 4 | Build on a branch cut from e399 after engine.399 is on PROD; node suites; agy diff review | rb | not started |
-| 5 | Sandbox: base vs candidate — incident totals, arrests, census identical (no citizen crime fires); COURT moves by Design 4 only; a planted bench-only low-integrity citizen for Count-it, cleared and not cleared | rb | not started |
+| 4 | Build on a branch cut from main (engine.399 is on PROD); node suites; agy diff review | rb | done 2026-12-12 — branch e400 (worktree /root/GodWorld-e400), 8 engine files + 3 node readers; suites pass; agy SHIP-WITH-FIXES, five findings opened at the line, all folded (a47b0eddb) |
+| 5 | Sandbox: a = PROD, b = candidate (incidents, arrests, census = a; kinds sum; court by kind; census column self-arms on the live tab), c = candidate + plant (bench only: Tier 3/4 ENGINE citizens at integrity 5, carried clearance 0.7, so citizen crimes happen and some clear) | rb | harness ready (output/research-build/2026-12-12-e400-bench/), waiting on SANDBOX 1004 |
 | 6 | PROD; read the next live Cycle | rb | not started |
 
 ## Acceptance
@@ -121,6 +121,7 @@ A line marked not a crime lands on the citizen's record as today and adds no inc
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | grok crime-system review | grok | [[../research/2026-12-09-grok-crime-system]] | read-only; findings 4–7 and the 12-10 rulings are this row |
+| agy diff review | agy | `output/antigravity/2026-12-12-review-e400-diff.md` | SHIP-WITH-FIXES — F1 conduct could arrest an inactive / traded citizen (held at the line: the patrol car excludes them, the conduct cohort does not; none exist today) → same exclusions as the patrol car; F2 independent rounding walked the carry sum (held) → third carry = minus the other two; F3 Phase 4 hood reported count skipped when null (unreachable live) → always moved; F4 malformed kind shares priced $0 (unreachable) → minor and named; F5 whitespace reading (edge) → blank. Noted, not changed: re-running a pre-engine.400 Cycle that was complete and short refuses as before (replay only) |
 | agy re-review of the fold | agy | `output/antigravity/2026-12-12-review-e400-plan-rereview.md` | HOLD — 13 findings; 1–7, 9, 10, 13 opened at the line and held (5: a thrown Error, not a TypeError); folded in place: kind argument, reported never down, the full demand / context field list, guards' sources, exact split with zero-sum carries on the row, note format, base and line cites. 8 is the ruled Q2 (comments trued). 9 reopens Q3 |
 | agy plan review | agy | `output/antigravity/2026-12-12-review-e400-plan.md` | HOLD — 33 claims checked at the line (Opus checker; rb re-ran the door count live): 21 held, 12 held with a correction, 0 failed; folded into G3, G11–G16 and Design 1–7. Corrections kept: a conduct test is 3–4 draws, not 2; the flight's fallback tag is "an ordinary week", not green; 2-way unrounded court take $486k |
 
@@ -134,3 +135,4 @@ A line marked not a crime lands on the citizen's record as today and adds no inc
 - 2026-12-12 (research-build) — agy re-review HOLD folded in place (Design 1–4, 6); no third round. Q3 reopened: named arrests are all graded serious today, so the first coherence check overstated; two court-take pictures to the owner.
 - 2026-12-12 (research-build) — Q3 ruled A. The 18 conduct lines' kinds shown to the owner.
 - 2026-12-12 (research-build) — The 18 conduct lines' kinds approved as shown. No open questions; Task 4 (build) starts on branch e400 from main.
+- 2026-12-12 (research-build) — Built on e400; agy diff review SHIP-WITH-FIXES, five findings folded. Acceptance 1's 12-Cycle share check is a node run (40 and 20,000 Cycles on live shares) rather than 12 bench fires. Bench harness ready.

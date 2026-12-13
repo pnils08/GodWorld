@@ -77,8 +77,8 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | 2 | Engine, Design 1–2: ensureCrimeMetrics.js, updateCrimeMetrics.js, careJusticeService.js; buildCyclePacket.js and exportCycleArtifacts.js city lines. Node harness: row data 16 cells (blank last; '' when a caller passes no reported fields — `seedCrimeMetricsFromProfiles_`), the quotient lands in the queued array for an update row and an appended hood, blank at 0 reported, over 1 kept, no `ss` in Phase 4 | rb | done on branch e399 `dd2d2e76c` (engine399ReportedCrime 21/0; crimeCarryForward 62/0 with two pins moved on purpose; careJusticeService 42/0) |
 | 3 | Readers per the table, Design 3–5; each changed line shown to the builder before it lands | rb | built on e399 `0b28a6f3d` + `fc63e8441`: each reader switches on the column (a row with ReportedIncidents → the reported pair and the drops; without → as today), so readers land with the engine push and no window opens; unplanted C119 slice byte-identical to main. Lines shown to the builder 2026-12-12 |
 | 4 | Offline A/B on the C119 dump, the three columns planted (base rate 0.62, census arrests), switch week and week two | rb | done 2026-12-12 on e399 `3908eb7a8`: with no columns every reader is byte-identical to main (safety slice, chief, DA, both sheet_reads, record_read, flight); planted: the reported pair everywhere, engine three off every raw path, switch-week blanks, week-two deltas. Caught and fixed: a comment had swallowed record_read's map; the chief's label changed before the switch. Suites: engine399ReportedCrime 22/0, crimeCarryForward 62/0, careJusticeService 42/0, careJusticeCensus 122/0, judicialLifecycle 157/0, beatSlices PASS, engine395ChaosDesk 35/0, workerWake 41/0, cityFeedWriter 23, cron-desk-writer PASS, cron-work-wake 58/0, newsroomWakePackages PASS (guarded suites under the builder's unlock, no model call) |
-| 5 | Sandbox fire on the exact candidate after C120, live-synced: 22 rows carry the three columns; IncidentCount, ClearanceRate, census judicial intakes, COURT money identical to the base arm; 0 new Engine_Errors | rb | not started |
-| 6 | PROD; read C121 | rb | not started |
+| 5 | Sandbox fire on the exact candidate after C120, live-synced: 22 rows carry the three columns; IncidentCount, ClearanceRate, census judicial intakes, COURT money identical to the base arm; 0 new Engine_Errors | rb | done 2026-12-12 (not held for C120 — no ruling behind the wait): base stage 133 vs `07f6c793d`, three C120 fires PASS, 0 new errors; arms from one state; engine columns, census, treasury identical; 22 of 22 rows filled; appended hood filled (P1) — `output/research-build/2026-12-12-e399-bench/RESULTS.md` |
+| 6 | PROD; read C120 (the first live fire with the columns) | rb | PROD stage 134 @269 2026-12-12 22:55, readers on main `924f09c22`; read C120 Sun 2026-12-13 |
 
 ## Acceptance
 
@@ -128,7 +128,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 
 | # | Claim | Held by | Proof that settles it | Sources |
 |---|---|---|---|---|
-| P1 | Patching the queued array reaches the sheet for both the range and the append intent | rb | harness (Task 2) + sandbox readback (Task 5) | G9 |
+| P1 | Patching the queued array reaches the sheet for both the range and the append intent | rb | **proven 2026-12-12** — bench arm b (22 updated rows) and arm c (Temescal appended, 16 cells) | G9 |
 
 ### New concepts
 
@@ -151,3 +151,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — Q5 ruled "Your words approved" (milder storm seed, on e399). Builder OK'd the one-hour spend unlock for the guarded offline A/B (no model call).
 - 2026-12-12 (research-build) — Task 4 done under the builder's unlock (no model call): guarded A/B and suites green; two reader bugs caught and fixed. agy diff review next; bench after C120.
 - 2026-12-12 (research-build) — agy diff review SHIP-WITH-FIXES folded (`021f84483`): export blank, failed-write blanks never 0, blank clauses dropped, comment trued; chief / DA and record_read tests added. Next: Task 5 bench after C120, slot agreed with engine-sheet.
+- 2026-12-12 (research-build) — Task 5 bench PASS (three arms, one starting state, engine numbers identical to base, appended hood proven); PROD stage 134 @269 with the readers on main. Read C120 Sun 2026-12-13: acceptance 3 moves to the switch week (C120), deltas from C121.

@@ -89,8 +89,15 @@ console.log('═══ 1 — first run seeds the level from last cycle\'s observ
   check('1b Piedmont Ave level starts at its C106 index 22, not the authored 25', Math.abs(pa.propertyLevel - 22) <= 3.5, String(pa.propertyLevel));
   check('1c every hood carries all three level columns as finite numbers',
     NM.every(h => [r.written[h].propertyLevel, r.written[h].violentLevel, r.written[h].qolLevel].every(x => isFinite(x) && x > 0)));
-  check('1d the row data written to the tab carries 13 columns in CRIME_METRICS_HEADERS order (engine.235 K–M)',
-    sb.CRIME_METRICS_HEADERS.length === 13 && sb.crimeMetricsRowData_('X', dt, 107).length === 13 && sb.crimeMetricsRowData_('X', dt, 107)[7] === dt.propertyLevel);
+  // engine.399: 13 → 16 on purpose (ReportedIncidents, ReportingRate, ReportedClearance at N–P)
+  check('1d the row data written to the tab carries 16 columns in CRIME_METRICS_HEADERS order (engine.235 K–M, engine.399 N–P)',
+    sb.CRIME_METRICS_HEADERS.length === 16 && sb.crimeMetricsRowData_('X', dt, 107).length === 16 && sb.crimeMetricsRowData_('X', dt, 107)[7] === dt.propertyLevel);
+  check('1d2 the reported pair lands at N–O, the reader clearance cell P is blank until Phase 4 fills it',
+    (() => { const row = sb.crimeMetricsRowData_('X', dt, 107), H = sb.CRIME_METRICS_HEADERS;
+      return row[H.indexOf('ReportedIncidents')] === dt.reportedIncidentCount && row[H.indexOf('ReportingRate')] === dt.reportingRate &&
+        row[H.indexOf('ReportedClearance')] === '' && Number.isInteger(dt.reportedIncidentCount); })());
+  check('1d3 a caller with no reported fields writes blanks, never undefined (seedCrimeMetricsFromProfiles_)',
+    (() => { const row = sb.crimeMetricsRowData_('X', { propertyCrimeIndex: 40 }, 107); return row.length === 16 && row.slice(13).every(v => v === ''); })());
   check('1e a blank level cell reads null, never 0 (getCrimeMetrics_ contract)',
     (() => { const rows = [['Neighborhood', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'IncidentCount', 'LastUpdated', 'PropertyLevel', 'ViolentLevel', 'QolLevel'], ['H', 40, 30, 8, 0.3, 4, 106, '', '', '']];
       sb.getCrimeMetrics_ = undefined; load(sb, 'utilities/ensureCrimeMetrics.js');
@@ -365,7 +372,8 @@ console.log('═══ 12 — contract guard: the dead v1.2 crime names stay dea
   const pkt = fs.readFileSync(path.join(ROOT, 'phase10-persistence/buildCyclePacket.js'), 'utf8');
   const read = (pkt.match(/crimeCity\.([A-Za-z]+)/g) || []).map(x => x.split('.')[1]);
   check('12b every crimeCity.<key> the cycle packet prints is a key calculateCityWideFromMap_ returns (' + read.join(', ') + ')',
-    read.length === 5 && read.every(k => keys.indexOf(k) >= 0), JSON.stringify({ read, keys }));
+    // engine.399: 5 → 4 on purpose — the packet's clearance is the reported clearance off S.careJusticeDemand, not crimeCity
+    read.length === 4 && read.indexOf('totalReportedIncidents') >= 0 && read.every(k => keys.indexOf(k) >= 0), JSON.stringify({ read, keys }));
 }
 // ── 13. engine.365 — incidents follow residents; per-event additions stay whole ──────────────
 console.log('═══ 13 — engine.365: a hood\'s incidents follow its residents at its own level');

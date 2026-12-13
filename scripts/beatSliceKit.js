@@ -501,7 +501,7 @@ function person(popid, name, role, hood, why, business) {
  * says so — as what growth does, not what the number did this week (it can fall in a growth week). Never on decay/steady.
  */
 function pressureText(pressure, trajectory) {
-  return 'housing pressure ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
+  return 'housing demand ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
 }
 function personAdder(seat, profiles, people, cap) {
   return (popid, why) => {

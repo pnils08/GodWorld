@@ -22,7 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.254 | Census timing: growth was the tail read filling its 10-block cap (C118 3.7 s, C119 5.2 s, bench C120 4.3 s); no build. Read C120 Sun 2026-12-13: flat → close | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| infrastructure.21 | Model map by class; Mags on the credit (reflections since 12-06). Read Sat 2026-12-12 16:00: first Pulse on the credit; Task 2 after Sun | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
+| infrastructure.21 | Model map by class; Mags on the credit. First Pulse on the credit read 12-12: whole, 1,122 words, end_turn. Task 2 after Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | One life: Status Retired LIVE @239; faith titles and age-65 'retired' stamps settled 12-08. Read C120 Sun 2026-12-13 | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.395 | Chaos reaches the right desk (builder 12-10): LIVE @251 + 179 lines on live ECL. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
 | engine.396 | Schools: HOLD, untouched. LIVE @255 as is | live-observing | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
@@ -77,7 +77,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.393 | Line library with weight: built on e393, agy-reviewed, A/B identical. Bench after engine.390's PROD (after Sun 2026-12-13), then PROD switch 0 | blocked | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags ruled 12-09, dials.json), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
-| engine.381 | Moves without drama: A + week count LIVE @257, C on main. Read C120 Sun 2026-12-13: 0 new errors, count = the moves; few planners under engine.403 @260 | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
+| engine.381 | Moves without drama: A + week count LIVE @257, C on main. Read C120 Sun 2026-12-13: 0 new errors, count = the moves; few planners, few moves (engine.403) | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 | engine.295 | Club books + owner's loss LIVE stage 126 @261 with the two Oaks cells. Read C120 Sun 2026-12-13 (tax day). Then loss lines (Task 6) | live-observing | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
 | pipeline.133 | One city: the hood table counts every resident. LIVE stage 127 @262. Read C120 Sun 2026-12-13; then how the desks cover it, 4 weeks | live-observing | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
 
@@ -90,11 +90,11 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.394 | The sports week reads true: Tasks 1, 3, 4 live (4 @258); 2 approved, lands Sat 2026-12-12 evening; stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.375 | A business's week is kept: LIVE @259, two desks read it; next the owner's wake (4b) after engine.394 Task 2; read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
+| engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
+| engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.404 | Small visits to care: a migraine, a twisted ankle — seen and home the same week, city count + named few. Plan drafted; the ordinary-week call is next | in-progress | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
-| engine.403 | Housing demand: number stays as built; step 1 LIVE @260 (read C120). Entry-only rule on e403-entry: bench when the sandbox frees. Then move lines, readers | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| engine.404 | Small visits to care: seen and home the same week, city count + named few. all calls ruled, 50 lines approved; built and reviewed on e404-visits. Next: bench | in-progress | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
+| engine.403 | Housing demand: step 1 LIVE @260, entry-only + two wordings LIVE @264. Read C120 Sun 2026-12-13: few moves, no wave out. Then move lines, readers | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)
 

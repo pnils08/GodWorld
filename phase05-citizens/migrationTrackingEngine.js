@@ -544,7 +544,7 @@ function buildRelocationHoodState_(ctx) {
   return out;
 }
 
-function scoreHoodFit_(unitIncome, hood) {
+function scoreHoodFit_(unitIncome, hood, livesThere) {
   // Deterministic fit score for a unit in a neighborhood. Higher = better fit.
   var monthly = unitIncome / 12;
   if (monthly <= 0) return null;
@@ -555,8 +555,11 @@ function scoreHoodFit_(unitIncome, hood) {
   // Trajectory: growth pulls, decay repels
   if (hood.trajectory === 'growth') score += 1.5;
   else if (hood.trajectory === 'decay') score -= 2;
-  // Don't move into the same pressure trap
-  score -= hood.pressure / 4;
+  // engine.403 (ruled 2026-12-12): HousingPressure is housing demand — a wanted hood is harder to get
+  // into. It counts against a hood being entered, never against the hood a household already lives in
+  // (livesThere): before, the same subtraction on the mover's own hood sent households out of every hood
+  // at 10 (18 of 33 recorded moves C115–C119 cleared the margin only for that).
+  if (!livesThere) score -= hood.pressure / 4;
   // Class alignment: income proximity to hood median
   score += Math.max(0, 3 - Math.abs(unitIncome - hood.income) / 25000);
   return { score: score, burden: burden };
@@ -738,7 +741,7 @@ function processRelocations_(ctx, cycle) {
     if (rng() >= chance) continue;
 
     // ── Destination: best deterministic fit, must clear current by margin ──
-    var currentFit = scoreHoodFit_(unit.income, current);
+    var currentFit = scoreHoodFit_(unit.income, current, true); // its own hood: demand does not count against it (engine.403)
     if (!currentFit) continue;
     // engine.135 F (S399, builder point 9): a household moves only into a
     // neighborhood that admits its money — the unit's WealthLevel (its

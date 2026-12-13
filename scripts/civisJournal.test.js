@@ -120,7 +120,7 @@ assert.match(journal.translate(strain).text, /\u201cstrain\u201d \u2014 three we
 const decay = (hood, signals, rank, gap = 'no-mitigator-needs-new-initiative') => ({ type: 'math-imbalance', affectedEntities: { neighborhoods: [hood] },
   evidence: { fields: { Neighborhood: hood, decaySignals: signals, mitigatorState: gap, standing: { Sentiment: { rank, of: 22 } } } } });
 assert.equal(journal.translate(decay('Test District', ['Sentiment -0.170', 'HousingPressure +1.000'], 1)).text,
-  'Test District: mood fell and housing pressure climbed this week, with no city program aimed at it.');
+  'Test District: mood fell and housing demand climbed this week, with no city program aimed at it.');
 for (const p of [stuck, strain, decay('Test District', ['Sentiment -0.170', 'RetailVitality -2.04'], 1)]) {
   assert.doesNotMatch(journal.translate(p).text, /\d/, 'no digit reaches the writer');
 }
@@ -132,7 +132,7 @@ const folded = journal.foldDistricts(pats.map((p, i) => ({ id: 'F' + i, type: p.
 assert.deepEqual(folded.map(x => x.id), ['F0', 'F1', 'F4']);
 assert.deepEqual(folded[1].covers, ['F1', 'F2', 'F3']);
 assert.equal(folded[1].civisFinding, 'Readings decayed in three districts this week, and no city program is aimed at most of them. ' +
-  'Mood fell in North, South and East; street trade cooled in North; housing pressure climbed in South. North still carries the brightest mood in the city; South and East the lowest.');
+  'Mood fell in North, South and East; street trade cooled in North; housing demand climbed in South. North still carries the brightest mood in the city; South and East the lowest.');
 assert.equal(folded[2].civisFinding, 'Mood rose in two districts this week: North and South.');
 // "I", not "we"; and a sentence that already ran is never printed twice.
 assert.match(journal.assertEntry(prose.replace(/\bI\b/g, 'we'), frame, ids).failures.join(';'), /first-person/);

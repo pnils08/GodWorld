@@ -679,5 +679,43 @@ console.log('engine.403 step 1 — the leaving score: rent and savings only; hoo
   const mid = score({ income: 40000, hh: 'HH-S2' }, ['HH-S2', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.42 / 12), 0, 40000, 100, '', 'active', '', '']);
   assert('engine.403: rent at 42% -> score 1, considering', mid.risk === 1 && /considering/i.test(mid.intent), JSON.stringify(mid));
 }
+// ═══ engine.403 (ruled 2026-12-12): housing demand is harder to get into, not a push out ═══════
+console.log('engine.403 demand counts on the way in, not against the hood a household lives in');
+{
+  const scoreHoodFit_ = loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'scoreHoodFit_');
+  const at = (pressure) => ({ rent: 1875, income: 75000, trajectory: 'steady', pressure });
+  const entering = scoreHoodFit_(75000, at(10)).score, living = scoreHoodFit_(75000, at(10), true).score;
+  assert('a hood at 10 scores 2.5 lower for a household entering it than for one living there', Math.abs((living - entering) - 2.5) < 1e-9, living + ' / ' + entering);
+  assert('a hood at 0 scores the same either way', scoreHoodFit_(75000, at(0)).score === scoreHoodFit_(75000, at(0), true).score);
+  assert('entering: a hood at 10 loses to the same hood at 0', scoreHoodFit_(75000, at(10)).score < scoreHoodFit_(75000, at(0)).score);
+  // end to end: three identical hoods, the mover's own at 10, the others at 0. Before the ruling the own-hood
+  // subtraction (2.4 after this Cycle's steady step) cleared MIN_SCORE_GAIN and the unit left; now it stays.
+  rippleCalls = []; cellIntents = [];
+  const iP = NM_HEADER.indexOf('HousingPressure');
+  const city = [NM_HEADER.slice()];
+  ['H1', 'H2', 'H3'].forEach((h, i) => { const r = [200, h, 0.8, 10, 1, 30, 0, 'steady', 5, 190, 0, 75000, 1875]; r[iP] = i === 0 ? 10 : 0; city.push(r); });
+  // 120k against a 75k median: the move-up lane (1.5x) — the leave flag is rescored each run and would not hold a planted intent
+  const sl = [citizen('POP-9403', 'Stay', 'Put', 'H1', 120000, { edu: 'masters' })];
+  const ctx = buildCtx(sl, [], () => 0.0, city);
+  runBoth(ctx);
+  assert('a household in a hood at 10, every other hood the same but at 0: it stays', sl[0][col('Neighborhood')] === 'H1', sl[0][col('Neighborhood')]);
+  // and the number still closes the door: home in decay, two hoods otherwise equal, one at 10 — the mover takes the one at 0
+  rippleCalls = []; cellIntents = [];
+  const bestHoodForMoney_ = loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'bestHoodForMoney_');
+  const hoods = { Home: { rent: 1875, income: 75000, trajectory: 'decay', pressure: 0 }, Wanted: at(10), Quiet: at(0) };
+  const pick = bestHoodForMoney_(hoods, ['Wanted', 'Quiet', 'Home'], 75000, 0, {}, 'Home');
+  assert('two hoods alike but for the number: the mover is placed in the one at 0', pick && pick.name === 'Quiet', JSON.stringify(pick));
+}
+// ═══ engine.403: the hood line a desk gets at 8 or above says demand, as ruled word for word 2026-12-12 ═══
+console.log('engine.403 — the high-number hood line says housing demand');
+{
+  const TRsrc = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8');
+  const TR = new Function(TRsrc + '\nreturn { emitTrajectoryHooks_ };')();
+  const hooksAt = (p) => { const c = { summary: {} }; TR.emitTrajectoryHooks_(c, 120, 'Downtown', 'steady', 'steady', 5, p); return c.summary.storyHooks || []; };
+  const hi = hooksAt(10);
+  assert('a hood at 10: one hook, HOUSING_DEMAND_HIGH, the ruled words', hi.length === 1 && hi[0].hookType === 'HOUSING_DEMAND_HIGH' && hi[0].description === 'Downtown housing demand at 10/10: one of the most wanted neighborhoods in the city, hard to get into' && hi[0].severity === 7 && hi[0].domain === 'COMMUNITY' && hi[0].housingPressure === 10, JSON.stringify(hi));
+  assert('the bar is unchanged: 8 fires, 7.5 does not', hooksAt(8).length === 1 && hooksAt(7.5).length === 0);
+  assert('no "rents climbing", "stretching to stay" or "housing pressure at" left in the file', !/rents climbing|stretching to stay|housing pressure at|HOUSING_PRESSURE_HIGH/.test(TRsrc));
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

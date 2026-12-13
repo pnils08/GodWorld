@@ -2695,7 +2695,7 @@
   Reads: S.neighborhoodTrajectory
   Sheets: Neighborhood_Map
 
-- **scoreHoodFit_(unitIncome, hood)**
+- **scoreHoodFit_(unitIncome, hood, livesThere)**
 
 - **bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood)**
 

@@ -57,7 +57,7 @@ function stageWords(phase) { return String(phase || '').replace(/-?phase$/i, '')
 const SIGNAL_WORDS = {
   Sentiment: ['mood rose', 'mood fell'],
   RetailVitality: ['street trade picked up', 'street trade cooled'],
-  HousingPressure: ['housing pressure climbed', 'housing pressure eased'],
+  HousingPressure: ['housing demand climbed', 'housing demand eased'],
 };
 function signalWords(signals) {
   return (signals || []).map(sig => {
@@ -131,7 +131,7 @@ function foldDistricts(findings, patterns) {
     } else {
       const by = label => g.items.filter(x => signalWords(x.f.decaySignals).includes(label)).map(x => x.fd.target);
       const parts = [['mood fell', by('mood fell')], ['street trade cooled', by('street trade cooled')],
-        ['housing pressure climbed', by('housing pressure climbed')]].filter(([, h]) => h.length);
+        ['housing demand climbed', by('housing demand climbed')]].filter(([, h]) => h.length);
       const rank = (x, end) => { const st = (x.f.standing || {}).Sentiment || {};
         return end === 'top' ? Number(st.rank) <= 2 : Number(st.rank) >= Number(st.of) - 1; };
       const top = g.items.filter(x => rank(x, 'top')).map(x => x.fd.target);

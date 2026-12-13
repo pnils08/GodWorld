@@ -620,6 +620,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 1:** Groups population demographics into crisis impact buckets.
 - **Layer 2:** N/A.
 - **Cross-sheet:** Depends on crisis tracking. Feeds into drift mechanics.
+- **Channels (read 2026-12-12, engine.403):** per hood from `S.neighborhoodState` (prev-cycle Neighborhood_Map) — sentiment, retailVitality, crimeIndex (each z vs the city AND an absolute floor), `migrationFlow` <= -30; carried crime spikes and hospital events (`previousCycleState`); same-fire `S.weatherEvents` and `S.transitState`. Two channels open an arc (`ONSET_CHANNELS`). **`housingPressure` is not read**: it is housing demand and never a crisis sign (ruled 2026-12-12; until then z >= 1.5 over the city counted as one channel and named 'Housing Squeeze' — it was the second channel of the C114 Downtown arc). No `ctx.rng` draw in this file.
 - **Full-read catches:** None.
 
 ### `updateCrimeMetrics.js` (updateCrimeMetrics_, Phase 3) — FULL-READ

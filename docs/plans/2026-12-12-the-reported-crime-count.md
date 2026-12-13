@@ -17,13 +17,13 @@ pointers:
 
 # The Reported Crime Count Plan
 
-**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"** · the Oakland week flight, reported pair or full count: **"Probably the reported pair"** · the storm-week seed, keep / stop / new words ("Calls to police ran low this week. Why aren't residents calling it in?"): **"New words approved"**
+**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"** · the Oakland week flight, reported pair or full count: **"Probably the reported pair"** · the storm-week seed, keep / stop / new words ("Calls to police ran low this week. Why aren't residents calling it in?"): **"New words approved"** · the milder seed, "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed.": **"Your words approved"**
 
 Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no change to the arrest base; the 2026-09-29 rarity stands). A cron is a life in the world; never hand it Civis's method (2026-12-10, memory untracked-crime-is-the-city-not-a-gap).
 
 **Goal:** each Cycle every hood's reported incidents, the reporting rate and the clearance a reader sees (arrests ÷ reported) are saved on Crime_Metrics; every reader path that shows incidents or clearance today shows the reported pair instead; the full count and the engine's clearance keep driving charges, arrests and next week's carry, and reach no reader.
 
-**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** world-view/build.js + world-view/template.html (`NUM_CRIME` and its labels, engine-sheet's infrastructure.19 told), phase07-evening-media/applyStorySeeds.js (the two reporting-gap seed lines), scripts/cron-desk-writer.js (`privateRowsOff`, the newsroom pipeline's file) and scripts/cityFeedWriter.js (`rowLine`, the daily news pipeline's file) — one column drop each.
+**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** world-view/build.js + world-view/template.html (`NUM_CRIME` and its labels, engine-sheet's infrastructure.19 told by note 2026-12-12: docs/for-claude-review/2026-12-12-rb-note-es-e399-flight-crime-card.md), phase07-evening-media/applyStorySeeds.js (the two reporting-gap seed lines), scripts/cron-desk-writer.js (`privateRowsOff`, the newsroom pipeline's file) and scripts/cityFeedWriter.js (`rowLine`, the daily news pipeline's file) — one column drop each.
 
 ## Ground truth (2026-12-12, at the line)
 
@@ -48,17 +48,18 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | Chief (worker wake) | whole tab; high/low per column; Citywide by Cycle: incidents total, mean clearance | whole tab less IncidentCount, ClearanceRate, ReportingRate; Citywide: reported total, arrests ÷ reported |
 | DA (worker wake) | Neighborhood, IncidentCount, ClearanceRate, … | ReportedIncidents, ReportedClearance |
 | Work-wake crime pack | IncidentCount, ClearanceRate | the reported pair (the pack is dead today — no wake runs it) |
-| Civic voice packets (+ voice workspaces) | incidents, clearanceRate per hood; totals, mean | the reported pair; city clearance = Σ arrests ÷ Σ reported |
+| Civic voice packets | incidents, clearanceRate per hood; totals, mean | the reported pair; city clearance = Σ arrests ÷ Σ reported |
 | Initiative packets | incidents | ReportedIncidents |
 | Civic office slice | incidents per hood, city mean | ReportedIncidents |
 | Cycle packet (Phase 10; read by desk packets, post-cycle review) | Incidents, ClearanceRate (city) | reported total, Σ arrests ÷ Σ reported |
 | Export artifacts | totalIncidents, avgClearanceRate | the same two as the cycle packet |
 | sheet_read — reporters and workers (`privateRowsOff`) | the raw row | the raw row less IncidentCount, ClearanceRate, ReportingRate |
 | City feed writer record_read (`rowLine`) | the raw row | the raw row less the same three |
-| Oakland week flight (world-view build + template) | Incidents, Clearance rate on each hood's card | the reported pair (Q3); `NUM_CRIME` + the label map, owned by this row, engine-sheet told |
+| Oakland week flight (world-view build + template) | Incidents, Clearance rate on each hood's card | the reported pair (Q3); `NUM_CRIME` + the label map, owned by this row, engine-sheet told by note |
 | Civis journal (Varek) | "recorded incidents rose / fell" on IncidentCount | unchanged — full count ("Stay full count", Q2) |
+| Voice workspaces crime table | `eveningCtx.crimeSnapshot` | unchanged — no writer anywhere (grep), a dead input |
 | Dashboard `/api/neighborhoods` | ClearanceRate | unchanged — the builder's own screen (visual-qa reads it) |
-| Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | the strong seed's words → "Calls to police ran low this week. Why aren't residents calling it in?" (Q4); the milder seed ("Underreporting pattern detected. Trust or fatigue? Community voices needed.") — Q5 |
+| Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | the strong seed's words → "Calls to police ran low this week. Why aren't residents calling it in?" (Q4); the milder seed → "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed." (Q5) |
 
 ## Design (engineering calls)
 
@@ -73,9 +74,9 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Builder's call on what the clearance rate means to a reader under A (Q1) | rb · builder | done — "B" 2026-12-12 |
-| 2 | Engine, Design 1–2: ensureCrimeMetrics.js, updateCrimeMetrics.js, careJusticeService.js; buildCyclePacket.js and exportCycleArtifacts.js city lines. Node harness: row data 16 cells (blank last; '' when a caller passes no reported fields — `seedCrimeMetricsFromProfiles_`), the quotient lands in the queued array for an update row and an appended hood, blank at 0 reported, over 1 kept, no `ss` in Phase 4 | rb | not started |
-| 3 | Readers per the table, Design 3–5; each changed line shown to the builder before it lands | rb | not started |
-| 4 | Offline A/B on the C119 dump with the three columns planted from the harness: each reader in the table differs only in its crime lines; every other slice and worker fill byte-identical; suites (beatSlices, workerWake under the spend unlock, newsroomWakePackages) | rb | not started |
+| 2 | Engine, Design 1–2: ensureCrimeMetrics.js, updateCrimeMetrics.js, careJusticeService.js; buildCyclePacket.js and exportCycleArtifacts.js city lines. Node harness: row data 16 cells (blank last; '' when a caller passes no reported fields — `seedCrimeMetricsFromProfiles_`), the quotient lands in the queued array for an update row and an appended hood, blank at 0 reported, over 1 kept, no `ss` in Phase 4 | rb | done on branch e399 `dd2d2e76c` (engine399ReportedCrime 21/0; crimeCarryForward 62/0 with two pins moved on purpose; careJusticeService 42/0) |
+| 3 | Readers per the table, Design 3–5; each changed line shown to the builder before it lands | rb | built on e399 `0b28a6f3d` + `fc63e8441`: each reader switches on the column (a row with ReportedIncidents → the reported pair and the drops; without → as today), so readers land with the engine push and no window opens; unplanted C119 slice byte-identical to main. Lines shown to the builder 2026-12-12 |
+| 4 | Offline A/B on the C119 dump, the three columns planted (base rate 0.62, census arrests), switch week and week two | rb | done 2026-12-12 on e399 `3908eb7a8`: with no columns every reader is byte-identical to main (safety slice, chief, DA, both sheet_reads, record_read, flight); planted: the reported pair everywhere, engine three off every raw path, switch-week blanks, week-two deltas. Caught and fixed: a comment had swallowed record_read's map; the chief's label changed before the switch. Suites: engine399ReportedCrime 22/0, crimeCarryForward 62/0, careJusticeService 42/0, careJusticeCensus 122/0, judicialLifecycle 157/0, beatSlices PASS, engine395ChaosDesk 35/0, workerWake 41/0, cityFeedWriter 23, cron-desk-writer PASS, cron-work-wake 58/0, newsroomWakePackages PASS (guarded suites under the builder's unlock, no model call) |
 | 5 | Sandbox fire on the exact candidate after C120, live-synced: 22 rows carry the three columns; IncidentCount, ClearanceRate, census judicial intakes, COURT money identical to the base arm; 0 new Engine_Errors | rb | not started |
 | 6 | PROD; read C121 | rb | not started |
 
@@ -99,7 +100,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - ~~Q2~~ **Ruled 2026-12-12: "Stay full count".** Was: Varek's Civis journal says whether "recorded incidents" rose or fell. Civis is his company and holds the full count. Keep it on the full count, or the reported count like everyone else?
 - ~~Q3~~ **Ruled 2026-12-12: "Probably the reported pair".** Was: The Oakland week flight shows each neighborhood's incidents and clearance rate on its card. Show the reported pair there too, or the full count (it is a page for people, like your dashboard)? The flight is engine-sheet's job (infrastructure.19); a change rides there.
 - ~~Q4~~ **Ruled 2026-12-12: "New words approved"** — "Calls to police ran low this week. Why aren't residents calling it in?" Was: The underreporting story seed fires on a storm week with the words "Significant gap between reported and actual incidents. Why aren't residents calling it in?" (and a milder one). Under A no desk is handed an "actual" count. Keep the seed as it is, stop it, or new words for your approval?
-- Q5: The milder storm seed reads "Underreporting pattern detected. Trust or fatigue? Community voices needed." Draft: "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed."
+- ~~Q5~~ **Ruled 2026-12-12: "Your words approved".** Was: The milder storm seed reads "Underreporting pattern detected. Trust or fatigue? Community voices needed." Draft: "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed."
 - ~~engine.376~~ **Ruled 2026-12-12: "Yes"** — closed into this row: the cleared-case count is the census's per-hood arrests, saved every Cycle, B's numerator.
 
 ## Reviews reconciled
@@ -108,6 +109,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 |---|---|---|---|
 | grok crime-system review | grok | [[../research/2026-12-09-grok-crime-system]] | read-only; finding 3 is this row |
 | agy plan review | agy | `output/antigravity/2026-12-12-review-e399-plan.md` | HOLD — F1–F6 checked at the line, all held, folded |
+| agy diff review | agy | `output/antigravity/2026-12-12-review-e399-diff.md` | SHIP-WITH-FIXES — F1–F4 held, folded `021f84483`; test gaps G1 (chief / DA packs) and G2 (record_read) closed by new tests; G3 (flight fixture) and G4 (executor run) left to the A/B and the bench |
 
 ### Agreed
 
@@ -144,3 +146,8 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — Q2 ruled "Stay full count" (Civis journal unchanged); engine.376 closed into this row ("Yes"). agy plan review in flight.
 - 2026-12-12 (research-build) — agy plan review HOLD (F1–F6), every finding checked at the line and held; folded: drops in privateRowsOff + record_read, Phase 4 writes into the queued row array, blanks said never zero, G1 trued, G9–G10. Q3 (flight) and Q4 (storm seed) to the builder.
 - 2026-12-12 (research-build) — Q3 ruled "Probably the reported pair" (the flight switches); Q4 "New words approved" (strong storm seed). Q5, the milder seed's words, to the builder.
+- 2026-12-12 (research-build) — Built on branch e399 (worktree /root/GodWorld-e399): engine half `dd2d2e76c`, readers `0b28a6f3d`. Readers land after C121 (first Cycle with N–P). Guarded A/B waits on the unlock; Q5 open.
+- 2026-12-12 (research-build) — Advisor fold: checkpoint saves only after every producer (godWorldEngine2.js checkpointGate_ after Phase10-CommitLedger), so the Phase 4 fill rides the queued array into any resume; readers reworked to switch on the column and land with the engine (`fc63e8441`); voice workspaces' crime input has no writer (left); engine-sheet noted on the flight.
+- 2026-12-12 (research-build) — Q5 ruled "Your words approved" (milder storm seed, on e399). Builder OK'd the one-hour spend unlock for the guarded offline A/B (no model call).
+- 2026-12-12 (research-build) — Task 4 done under the builder's unlock (no model call): guarded A/B and suites green; two reader bugs caught and fixed. agy diff review next; bench after C120.
+- 2026-12-12 (research-build) — agy diff review SHIP-WITH-FIXES folded (`021f84483`): export blank, failed-write blanks never 0, blank clauses dropped, comment trued; chief / DA and record_read tests added. Next: Task 5 bench after C120, slot agreed with engine-sheet.

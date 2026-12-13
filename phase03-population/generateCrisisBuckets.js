@@ -26,9 +26,12 @@
  *   weather     engine.70 salient storm/flood/heat hits this hood (same cycle,
  *               Phase 2)
  *   transit     engine.70 service-disruption touching this hood (same cycle)
- *   migration/  neighborhoodState migrationFlow <= -bar / housingPressure >=
- *   housing     bar — DEFENSIVE ONLY: both columns are 0-filled live today;
- *               the channels arm themselves when their writers populate.
+ *   migration   neighborhoodState migrationFlow <= -bar — defensive.
+ *   (housing)   NOT a channel. engine.403 (ruled 2026-12-12): HousingPressure is
+ *               housing demand — highest where a hood is growing — and is never a
+ *               sign of crisis. Until this cut a hood z >= 1.5 over the city
+ *               counted as one channel; it was the second channel of the C114
+ *               Downtown arc. The 'Housing Squeeze' name went with it.
  *
  * LIFECYCLE (mean-reversion physics, no age counters): arcs carry across
  * cycles on previousCycleState.crisisArcs (weatherFrontTracking pattern —
@@ -61,7 +64,6 @@ var CRISIS_DETECT = {
   CRIME_Z: 1.5, CRIME_ABS: 0.75, CRIME_SPIKES_MIN: 2,
   HOSPITAL_CLUSTER_MIN: 2,
   MIGRATION_OUT_MIN: -30,      // defensive; column 0-filled on prod
-  HOUSING_Z: 1.5,              // defensive; z-relative (scale differs bench vs prod)
   ONSET_CHANNELS: 2,
   // engine.186 (2026-09-10): resolution MIRRORS onset. It used to demand ZERO bad
   // channels on two consecutive cycles while onset fired at two — so a hood that
@@ -103,7 +105,6 @@ var CRISIS_NAME_CHANNELS = [
   { key: 'crime',     match: 'crime ',               noun: 'Crime Spike' },
   { key: 'transit',   match: 'transit disruption',   noun: 'Transit Snarl' },
   { key: 'retail',    match: 'retail vitality',      noun: 'Retail Slide' },
-  { key: 'housing',   match: 'housing pressure',     noun: 'Housing Squeeze' },
   { key: 'migration', match: 'migration outflow',    noun: 'Outflow' },
   { key: 'sentiment', match: 'sentiment ',           noun: 'Hard Stretch' }
 ];
@@ -227,14 +228,13 @@ function generateCrisisBuckets_(ctx) {
   // ── channel state per hood ────────────────────────────────────────────────
   var nbState = S.neighborhoodState || {};
   var hoods = [];
-  var sentVals = [], retailVals = [], crimeVals = [], hpVals = [];
+  var sentVals = [], retailVals = [], crimeVals = [];
   for (var h in nbState) {
     if (!nbState.hasOwnProperty(h)) continue;
     hoods.push(h);
     sentVals.push(Number(nbState[h].sentiment) || 0);
     retailVals.push(Number(nbState[h].retailVitality) || 0);
     crimeVals.push(Number(nbState[h].crimeIndex) || 0);
-    hpVals.push(Number(nbState[h].housingPressure) || 0);
   }
   if (!hoods.length) {
     Logger.log('generateCrisisBuckets_ v3.0: no neighborhoodState — detector idle this cycle');
@@ -251,7 +251,6 @@ function generateCrisisBuckets_(ctx) {
   var sentStat = meanSd_(sentVals);
   var retailStat = meanSd_(retailVals);
   var crimeStat = meanSd_(crimeVals);
-  var hpStat = meanSd_(hpVals);
 
   // carried crime spikes per hood (engine.45 T3b snapshot channel)
   var spikesByHood = {};
@@ -318,11 +317,6 @@ function generateCrisisBuckets_(ctx) {
     }
     var migFlow = Number(st.migrationFlow) || 0;
     if (migFlow <= CRISIS_DETECT.MIGRATION_OUT_MIN) active.push('migration outflow ' + migFlow);
-    var hp = Number(st.housingPressure) || 0;
-    var hpZ = (hp - hpStat.mean) / hpStat.sd;
-    if (hp > 0 && hpZ >= CRISIS_DETECT.HOUSING_Z) {
-      active.push('housing pressure ' + hp.toFixed(2) + ' (city ' + hpStat.mean.toFixed(2) + ')');
-    }
     return { count: active.length, evidence: active, citizens: citizens };
   }
 

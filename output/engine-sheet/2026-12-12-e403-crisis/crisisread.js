@@ -1,7 +1,7 @@
 // engine.403 crisis-sign bench read: every crisis line of C120 in f (PROD) and g (candidate), and any line citing the housing number.
 const { load } = require('./tabdiff.js');
 const fs = require('fs');
-const tabs = fs.readdirSync(__dirname + '/snaps/g120-post').filter((f) => f.endsWith('.json.gz'));
+const tabs = fs.readdirSync('/tmp/claude-0/-root-GodWorld/78a411b0-b9fd-4a70-8b8d-efa0ba9dab0c/scratchpad/e403-snaps/g120-post').filter((f) => f.endsWith('.json.gz'));
 for (const arm of ['f', 'g']) {
   let strain = 0, cite = 0; const ex = [];
   for (const t of tabs) {

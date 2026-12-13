@@ -620,3 +620,29 @@ test('someone the fire took off the ledger this cycle is proven by their Citizen
   const back = withGone(fixture()); back.sources.ledger.push({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', Neighborhood: back.hood.name, BirthYear: 2000, Gender: 'male', RoleType: 'SYNTHETIC gone role' });
   assert.ok(check(back).some(s => s.startsWith('gone ')));
 });
+
+test('the night part (NIGHTPART): each person\'s night lines as written, where they are decided by those lines alone, nothing with the switch off', () => {
+  // two night lines: hearsay first, then a night at the venue on their street (its biz: tag, so also on the venue's "Last night" panel)
+  const nights = f => {
+    const row = (x, tags) => ({ POPID: f.person.id, Name: f.person.n, Neighborhood: f.hood.name, Cycle: '115', EventText: x, EventTag: 'PrevEvening-Outabout-Up-S|source:prevEvening|' + tags, PlaceId: '' });
+    f.sources.life.push(row('SYNTHETIC heard it was packed last night', 'evening:crowd'), row('SYNTHETIC spent last night at the venue', 'evening:nightOut|biz:BIZ-SYNTHETIC-2'));
+    f.hood.biz[1].night = [{ id: f.person.id, n: f.person.n, x: 'SYNTHETIC spent last night at the venue' }]; f.person.ln = 'BIZ-SYNTHETIC-2';
+    f.build.data.nightPart = 1;
+    f.person.nt = { l: ['SYNTHETIC heard it was packed last night', 'SYNTHETIC spent last night at the venue'], at: 1, b: 1 };
+  };
+  const at = fixture(); nights(at); at.second = structuredClone(at.build); assert.deepEqual(check(at), []);
+  // a night in, with no place on the street: at home
+  const stay = fixture(); stay.sources.life.push({ POPID: stay.person.id, Name: stay.person.n, Neighborhood: stay.hood.name, Cycle: '115', EventText: 'SYNTHETIC stayed in and watched a show last night', EventTag: 'PrevEvening-Outabout-Down-S|source:prevEvening|evening:watched|act:rest|when:evening', PlaceId: '' });
+  stay.build.data.nightPart = 1; stay.person.nt = { l: ['SYNTHETIC stayed in and watched a show last night'], in: 0 }; stay.person.day = [{ w: 2, x: 'SYNTHETIC stayed in and watched a show last night' }]; /* (the engine times a night in when:evening: it is on the evening as well) */ stay.second = structuredClone(stay.build); assert.deepEqual(check(stay), []);
+  // the switch off: no person carries a night
+  failsWith(/^nightpart .*switch off/, f => { nights(f); delete f.build.data.nightPart; f.second = structuredClone(f.build); });
+  // on: a word changed, a line dropped, the wrong place, a place the line does not name, a night in for hearsay, a night with no line
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.l[1] += ' invented'; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.l.shift(); f.person.nt.at = 0; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt.b = 0; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.sources.life[f.sources.life.length - 1].EventTag = 'PrevEvening-Outabout-Up-S|source:prevEvening|evening:nightOut'; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart /, f => { nights(f); f.person.nt = { l: f.person.nt.l, in: 0 }; f.second = structuredClone(f.build); });
+  failsWith(/^nightpart .*no night line/, f => { f.build.data.nightPart = 1; f.person.nt = { l: ['SYNTHETIC invented night'] }; f.second = structuredClone(f.build); });
+  // on, and a person with night lines carries none
+  failsWith(/^nightpart /, f => { nights(f); delete f.person.nt; f.second = structuredClone(f.build); });
+});

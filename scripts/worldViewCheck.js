@@ -707,6 +707,30 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
     if (n) reports.push(`STAFF ${n} people matched to an Active Employment_Roster row at a business on their street`);
   }
+  // The night as a fourth part of the day (NIGHTPART=1): with the switch off no person carries `nt`. On, a shown person
+  // with night lines this cycle (source:prevEvening) carries `nt.l`, those lines word for word in the log's order, and
+  // nobody else does; `nt.at` / `nt.b` is the first of them whose place (biz:<id>, else PlaceId, else its first
+  // place:<id> tag) is a business on their street, and that business; failing that, `nt.in` is the first that is a
+  // night in (evening:watched / evening:watchedSports); nothing else.
+  {
+    const on = build.data.nightPart === 1, cyc = String(build.data.cycle), WORDS = /^(employer|their-home|congregation)$/, lines = new Map();
+    if (on) for (const r of (sources.life || [])) { const t = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || t.indexOf('source:prevEvening') < 0 || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+      const tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
+      const pl = tag('biz:') || String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '';
+      if (!lines.has(r.POPID)) lines.set(r.POPID, []); lines.get(r.POPID).push({ x: r.EventText, pl, ev: tag('evening:') }); }
+    let n = 0, at = 0, home = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (!on) { if (p.nt !== undefined) fail('nightpart', `${h.name}/${p.id}`, 'a night part on the page with the switch off'); return; }
+      const L = lines.get(p.id), biz = h.biz || [];
+      if (!L) { if (p.nt !== undefined) fail('nightpart', `${h.name}/${p.id}`, 'a night on the page and no night line of theirs this cycle'); return; }
+      const want = { l: L.map(r => r.x) };
+      for (let i = 0; i < L.length && want.at == null; i++) { const k = L[i].pl ? biz.findIndex(b => b && b.id === L[i].pl) : -1; if (k >= 0) { want.at = i; want.b = k; } }
+      if (want.at == null) { const k = L.findIndex(r => r.ev === 'watched' || r.ev === 'watchedSports'); if (k >= 0) want.in = k; }
+      if (!equal(p.nt, want)) { fail('nightpart', `${h.name}/${p.id}`, `their night lines give ${JSON.stringify(want).slice(0, 80)}, the page has ${JSON.stringify(p.nt || null).slice(0, 80)}`); return; }
+      n++; if (want.b != null) at++; else if (want.in != null) home++;
+    }));
+    if (on) reports.push(`NIGHT ${n} people's night lines matched to their own rows (${at} at a place on their street, ${home} stayed in)`);
+  }
   // the day (engine.356 cut C): every entry of a person's day is one of their own timed rows of this Cycle, word
   // for word, in the row's own part; morning before afternoon before evening; the business it points at is the
   // one the row names (PlaceId, else its first place:<id> tag) and stands on this street; the household and the

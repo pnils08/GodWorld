@@ -679,8 +679,8 @@ function processMediaUsage_(ctx, now, cycle) {
     }
   }
   if (ctx.summary) ctx.summary.paperFameByPop = paperByPop;
-  // engine.405: set only when the record pass could run — no POPID or Cycle column leaves it absent
-  if (ctx.summary && lPopIdCol >= 0 && usageCycleCol >= 0) ctx.summary.paperLastCycleByPop = paperLastByPop;
+  // engine.405: set only when the record pass could run — no POPID, First, Last (no name resolves) or Cycle column leaves it absent
+  if (ctx.summary && lPopIdCol >= 0 && lFirstCol >= 0 && lLastCol >= 0 && usageCycleCol >= 0) ctx.summary.paperLastCycleByPop = paperLastByPop;
 
   if (genericSheet && gEmergenceCol >= 0 && genericData.length > 1) {
     // engine.230: ONE column write instead of a setValue per touched GC row — each was its own

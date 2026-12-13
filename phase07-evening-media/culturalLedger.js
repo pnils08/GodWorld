@@ -360,7 +360,8 @@ function culturalFamePendingFinal_(acc, paperBy, pc) {
 // engine.405 (ruled 2026-12-13): a printed naming restarts the clock as a
 // sighting does. Quiet = since the later of LastSeenCycle (sightings only; a
 // naming never writes it) and the citizen's last-named Cycle from Phase 5
-// (S.paperLastCycleByPop, capped at the Cycle being run), on the row the paper
+// (S.paperLastCycleByPop; a naming dated after the Cycle being run is not one yet
+// and is ignored — so is a Cycle cell that reads as a date), on the row the paper
 // credits (culturalTargetIdxByPop_) — a dynasty / institution or second row of
 // the citizen keeps the sighting clock. A row never sighted (LastSeenCycle
 // blank / 0) has no clock and never fades, named or not (G-EC67). Map absent
@@ -390,9 +391,10 @@ function decayCulturalFame_(ctx) {
       if (!last || (cycle - last) <= CULTURAL_FAME_QUIET_CYCLES) continue;
       var pop = String(v[r][acc.iPop] || '').trim().toUpperCase();
       var lastNamed = (pop && named.hasOwnProperty(pop)) ? (Number(named[pop]) || 0) : 0;
+      if (lastNamed > cycle) lastNamed = 0;   // not yet printed, or a cell that is not a Cycle (agy 2026-12-13 #2)
       if (lastNamed > last) {
         if (!targetIdx.hasOwnProperty(pop)) targetIdx[pop] = culturalTargetIdxByPop_(v, pop);
-        if (targetIdx[pop] === r) last = Math.min(lastNamed, cycle);
+        if (targetIdx[pop] === r) last = lastNamed;
         if ((cycle - last) <= CULTURAL_FAME_QUIET_CYCLES) continue;
       }
       culturalFameRow_(acc, r + 1).decay -= 1;

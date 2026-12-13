@@ -33,7 +33,7 @@ pointers:
 No new column, no stored state: the last-named Cycle is read from the record each Cycle. **Narrow rule: a naming can only move an existing clock later.** A row never sighted has no clock today and gets none from this change (the ruling restarts a clock; it does not start one — G-EC67 stays as logged).
 
 1. **Phase 5, the whole-record pass:** alongside `paperFameByPop`, build `S.paperLastCycleByPop` — for each citizen, the highest `Cycle` of a row that pass counts (same rule: `paperFameDelta_` non-zero, not a family row, the name resolving to exactly one ledger citizen). A negative-light naming is a naming. A byline is not (it scores 0 today and stays out). Set in the same two places `paperFameByPop` is set: `{}` = the pass ran and named nobody; absent = it did not run.
-2. **Phase 7, `decayCulturalFame_`:** for a row with a `LastSeenCycle`, the quiet clock starts at the later of `LastSeenCycle` and its citizen's last-named Cycle (capped at the Cycle being run), on the row the paper credits (`culturalTargetIdxByPop_`'s target). Any other row linked to the citizen (a dynasty row, a second row) fades as today.
+2. **Phase 7, `decayCulturalFame_`:** for a row with a `LastSeenCycle`, the quiet clock starts at the later of `LastSeenCycle` and its citizen's last-named Cycle (a naming dated after the Cycle being run is ignored — not yet printed, or a cell that is not a Cycle), on the row the paper credits (`culturalTargetIdxByPop_`'s target). Any other row linked to the citizen (a dynasty row, a second row) fades as today.
 3. `LastSeenCycle` keeps meaning "last sighted" — its readers (the trends slice, the cultural cards) are not told a naming was a sighting.
 4. **The map absent** (the Phase-5 pass did not run): no fade is taken that Cycle and one Engine_Errors row says so. A point wrongly taken cannot be put back without a hand edit; a fade skipped one Cycle is taken the next.
 
@@ -55,7 +55,7 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 
 ## Acceptance
 
-1. Unit tests, failing before the change: named within ten Cycles → no fade; silent in both for more than ten → −1; never sighted → no fade, named or not; a second / dynasty row of a named citizen still fades; a naming dated after the Cycle being run is capped; a byline alone moves nothing; the map absent → no fade and one Engine_Errors row.
+1. Unit tests, failing before the change: named within ten Cycles → no fade; silent in both for more than ten → −1; never sighted → no fade, named or not; a second / dynasty row of a named citizen still fades; a naming dated after the Cycle being run is ignored; a byline alone moves nothing; the map absent → no fade and one Engine_Errors row.
 2. Bench C120, b vs a: `Cultural_Ledger.FameScore` differs only on the rows the live read predicts stop fading (the engine's own resolver decides the final list), each by the one point not taken; every other tab equal but for what follows from those scores. C121 is read by rule (the night's weighted draw moves with fame), not by equality.
 3. 0 new Engine_Errors on the bench.
 
@@ -63,8 +63,14 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Diff review of `fbbc1198a` | agy | `output/antigravity/2026-12-13-review-e405-paper-fade.md` | PASS · 1 FIX, 4 NOTE |
 
 ### Agreed
+
+- #1 FIX: no First / Last column on the ledger left the map `{}` — now absent (verified at the set line; test added).
+- #2 NOTE: a Cycle cell reading as a date was clamped to the run Cycle and spared the row for ever — a naming dated after the run Cycle is now ignored (tests changed to say so).
+- #3, #4 NOTE: unresolved names keep the sighting clock; a missing `Cycle` header skips the fade with an Engine_Errors row each Cycle — as designed, no change.
+- #5 NOTE: the cap had no test that failed without it — moot, the cap is gone; First / Last cases added.
 
 ### Needs proof
 
@@ -75,3 +81,4 @@ No new column, no stored state: the last-named Cycle is read from the record eac
 - 2026-12-13 (engine-sheet) — plan written from the ruling and a read of the two files.
 - 2026-12-13 (engine-sheet) — advisor read folded: narrow rule (a naming moves a clock, never starts one); map-absent = skip the fade + Engine_Errors; acceptance 2 by rule; live fade table added; one external review (the diff).
 - 2026-12-13 (engine-sheet) — Task 2 built on e405-paper-fade: Phase 5 writes S.paperLastCycleByPop (absent when the pass cannot run, incl. no Cycle / POPID column); the fade reads it on the credit row; the fade's catch now logs to Engine_Errors. scripts/paperMentionFade.test.js 26/26.
+- 2026-12-13 (engine-sheet) — agy diff review (PASS, 1 FIX, 4 NOTE) folded: map absent without First / Last; a naming dated after the run Cycle ignored, not capped.

@@ -64,7 +64,7 @@ const CUL_ROWS = () => {
     crow('CUL-I', 'Byline Only', 'POP-90007', 40, 100),        // r10 only an own-work byline C119 → not a naming → fades
     crow('CUL-J', 'Hard Light', 'pop-90008 ', 40, 100),        // r11 named in a negative light C118 → restarts (link cell lower-case + space)
     crow('CUL-K', 'Media Room', 'POP-90009', 40, 100),         // r12 only a non-print (media-room) row C119 → fades
-    crow('CUL-L', 'Future Dated', 'POP-90010', 40, 100)        // r13 a naming dated C999 → capped at the run Cycle
+    crow('CUL-L', 'Future Dated', 'POP-90010', 40, 100)        // r13 a naming dated C999 → not yet printed at C120, ignored
   ];
   rows[6][C('FameCategory') - 1] = 'dynasty'; rows[6][C('RoleType') - 1] = 'Institution';
   return [CH].concat(rows);
@@ -120,13 +120,13 @@ console.log('engine.405 — the real Phase 5 pass, then the fade');
     m && !has(m, 'POP-90007') && !has(m, 'POP-90009'), JSON.stringify(m));
   fsb.decayCulturalFame_(w.ctx);
   const f = fadedRows(w.ctx);
-  check('the fade by the rule at C120 — r3 (named 15 ago), r5 (11 ago), r8 (dynasty row), r9 (not the target), r10 (byline only), r12 (media room) fade; nothing else',
-    f === '3,5,8,9,10,12', f);
+  check('the fade by the rule at C120 — r3 (named 15 ago), r5 (11 ago), r8 (dynasty row), r9 (not the target), r10 (byline only), r12 (media room), r13 (named only at C999) fade; nothing else',
+    f === '3,5,8,9,10,12,13', f);
   check('named within ten Cycles (r2, named C115, sighted C100) → no fade', !/(^|,)2(,|$)/.test(f), f);
   check('named exactly ten Cycles ago (r4, C110) → no fade; eleven ago (r5, C109) → fade', !/(^|,)4(,|$)/.test(f) && /(^|,)5(,|$)/.test(f), f);
   check('never sighted (r6 blank, named C118; r7 0, named C80) → no fade, named or not', !/(^|,)(6|7)(,|$)/.test(f), f);
   check('a negative-light naming restarts the clock (r11, named C118 in a hard light; link cell lower-case with a space)', !/(^|,)11(,|$)/.test(f), f);
-  check('a naming dated after the run Cycle (r13, C999) → treated as this Cycle, no fade', !/(^|,)13(,|$)/.test(f), f);
+  check('a naming dated after the run Cycle (r13, C999) is ignored: the row fades on its sighting clock', /(^|,)13(,|$)/.test(f), f);
   check('no Engine_Errors row on a normal run', errs.length === 0, JSON.stringify(errs));
 }
 
@@ -150,7 +150,9 @@ console.log('engine.405 — the fade alone, hand-set map');
   const nul = run(null, 120);
   check('map null (not an object) → treated as absent: no fade, one Engine_Errors row', !anyDecay(nul.w.ctx) && nul.errs.length === 1, JSON.stringify(nul.errs));
   const capNow = run({ 'POP-90010': 999 }, 120);
-  check('a naming dated C999 at C120 → r13 does not fade (capped to C120)', !/(^|,)13(,|$)/.test(capNow.f), capNow.f);
+  check('a naming dated C999 at C120 → ignored, r13 fades', /(^|,)13(,|$)/.test(capNow.f), capNow.f);
+  const dateCell = run({ 'POP-90010': 20261115 }, 120);
+  check('a Cycle cell that reads as a date (20261115) never spares the row', /(^|,)13(,|$)/.test(dateCell.f), dateCell.f);
   const capAt = run({ 'POP-90010': 999 }, 1009), capPast = run({ 'POP-90010': 999 }, 1010);
   check('the same naming once the real Cycle reaches it: C1009 (10 after) → no fade; C1010 (11 after) → fades',
     !/(^|,)13(,|$)/.test(capAt.f) && /(^|,)13(,|$)/.test(capPast.f), capAt.f + ' | ' + capPast.f);
@@ -207,6 +209,12 @@ console.log('engine.405 — Phase 5 key states (ran / did not run)');
   const noPop = LEDGER(); noPop.headers[0] = 'ID';
   const np = p5({ ledger: noPop });
   check('no POPID column on the ledger → absent (the record pass cannot run)', !has(np.S, 'paperLastCycleByPop'), JSON.stringify(np.S.paperLastCycleByPop));
+  ['First', 'Last'].forEach(col => {
+    // findColByName_ falls back to a prefix match, so 'Last' would find 'LastUpdated': both are renamed here
+    const nf = LEDGER(); nf.headers = nf.headers.map(h => h.indexOf(col) === 0 ? 'X' + h : h);
+    const r = p5({ ledger: nf });
+    check('no ' + col + ' column on the ledger (no name resolves) → absent, not {} (agy #1)', !has(r.S, 'paperLastCycleByPop'), JSON.stringify(r.S.paperLastCycleByPop));
+  });
 }
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

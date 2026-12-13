@@ -987,7 +987,7 @@ function toolCitizenLookup(input) {
 // never reaches a reader — a reader is a life in the world and is handed the city's numbers only. The dump and the sheet
 // keep the columns; the reporters' and the workers' sheet_read (workerWake.sheetRead) both come through here.
 // PopulationBasis goes with them: its unallocated rows read "tracked-outside-table".
-const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis'];
+const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis', 'ModelShortBy'];
 function crimeEngineColsOff(data) {
   if (!Array.isArray(data) || !data.length) return data;
   if ((data[0] || []).indexOf('ReportedIncidents') < 0) return data;   // before the engine writes the reported pair: as it was

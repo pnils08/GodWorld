@@ -1130,7 +1130,20 @@ function persistCareJusticeCensus_(ctx) {
 
   var sheet = requireTab_(ctx.ss, 'Care_Justice_Census');
   var width = CARE_JUSTICE_CENSUS_HEADERS.length;
+  // engine.400: the short-week column self-arms, append-only — the grid is widened when it ends before
+  // the column, and the header is written only into a blank last cell behind 22 headers that all match
+  // (any other mismatch still throws below, before a cell is touched).
+  var gridCols = sheet.getMaxColumns();
+  if (gridCols < width) sheet.insertColumnsAfter(gridCols, width - gridCols);
   var header = sheet.getRange(1, 1, 1, width).getValues()[0];
+  if (String(header[width - 1] === null || header[width - 1] === undefined ? '' : header[width - 1]) === '') {
+    var priorOk = true;
+    for (var ph = 0; ph < width - 1; ph++) if (header[ph] !== CARE_JUSTICE_CENSUS_HEADERS[ph]) priorOk = false;
+    if (priorOk) {
+      sheet.getRange(1, width).setValue(CARE_JUSTICE_CENSUS_HEADERS[width - 1]);
+      header[width - 1] = CARE_JUSTICE_CENSUS_HEADERS[width - 1];
+    }
+  }
   for (var h = 0; h < width; h++) {
     if (header[h] !== CARE_JUSTICE_CENSUS_HEADERS[h]) {
       throw new Error('Care_Justice_Census.' + CARE_JUSTICE_CENSUS_HEADERS[h] + ' header missing at column ' + (h + 1));

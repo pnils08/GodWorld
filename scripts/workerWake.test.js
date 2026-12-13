@@ -681,3 +681,19 @@ test('a tracker row in the lean pack holds no chain prose (NextScheduledAction, 
   }
   assert.match(text((await ww.FILLS['STAFF-DM-COMM'].build(118, { deps: d })).blocks, /^Your initiative/), /MilestoneNotes: C117: filing drafted/);
 });
+
+// engine.399 (builder 2026-12-12, "A," then "B"): the reported pair, never the engine's crime columns
+test('engine.399: highLow reads ReportedClearance over the hoods that have one and says how many; other columns still need every row', () => {
+  const rows = [{ N: 'A', ReportedClearance: '0.5', X: '1' }, { N: 'B', ReportedClearance: '', X: '' }, { N: 'C', ReportedClearance: '0.25', X: '3' }];
+  const out = ww.highLow(rows, ['ReportedClearance', 'X'], 'N', ['ReportedClearance']);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].Column, 'ReportedClearance (2 of 3 neighborhoods; blank where none were reported)');
+  assert.equal(out[0].Highest, '0.5 — A'); assert.equal(out[0].Lowest, '0.25 — C');
+});
+test('engine.399: both sheet_reads drop IncidentCount, ClearanceRate, ReportingRate once the tab has the reported pair, and not before', () => {
+  const { privateRowsOff } = require('./cron-desk-writer');
+  const after = privateRowsOff('Crime_Metrics', [['Neighborhood', 'ClearanceRate', 'IncidentCount', 'ReportedIncidents', 'ReportingRate', 'ReportedClearance'], ['T', 0.2, 10, 6, 0.62, 0.33]]);
+  assert.deepEqual(after, [['Neighborhood', 'ReportedIncidents', 'ReportedClearance'], ['T', 6, 0.33]]);
+  const before = [['Neighborhood', 'ClearanceRate', 'IncidentCount'], ['T', 0.2, 10]];
+  assert.deepEqual(privateRowsOff('Crime_Metrics', before), before);
+});

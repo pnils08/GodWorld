@@ -414,12 +414,14 @@ Object.assign(FILLS, {
       const p = totals(prev);
       sheetOf[prevCycle] = p.reported === sheetOf[Number(cycle)].reported ? p : Object.assign(p, { incidents: null, clearance: null });
     }
+    const cityReported = sheetOf[Number(cycle)].reported;
     const city = cyc.map((c) => {
       const r = census.find((x) => x.GeographicScope === 'city' && Number(x.Cycle) === c) || {};
       const t = sheetOf[c] || {};
       return { Cycle: c, 'Patrol strategy in force': movesUnread.length ? 'could not be read' : patrolInForce(moves, c), Arrests: r.TotalIntakes, 'In custody, start': r.OpeningOccupancy, 'In custody, end': r.ClosingOccupancy, Released: r.Exits,
         'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response,
-        'Clearance rate': !t.reported ? (t.clearance == null ? '' : t.clearance) : (t.incidents > 0 && isFinite(num(r.TotalIntakes)) ? round(num(r.TotalIntakes) / t.incidents, 2) : '') };
+        // engine.399: before the engine writes the reported pair, the column reads as it always has
+        [cityReported ? 'Clearance rate' : 'Average clearance rate']: !t.reported ? (t.clearance == null ? '' : t.clearance) : (t.incidents > 0 && isFinite(num(r.TotalIntakes)) ? round(num(r.TotalIntakes) / t.incidents, 2) : '') };
     });
     const unreadNotes = [].concat(movesUnread.length ? ['(the patrol strategy in force could not be read: the move record, ' + movesUnread.join('; ') + ')'] : [],
       prevFault ? ['(the previous Cycle\'s crime figures could not be read: ' + prevFault + ')'] : []);

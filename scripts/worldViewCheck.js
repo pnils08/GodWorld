@@ -643,6 +643,8 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         }
         if (Number(q?.c) > cycle) fail('future', `${where}.${field}`, `reflection C${q.c} is later than page C${cycle}`);
       }
+      // one answer, once (G-EC68): the same words from the same cycle never show twice on a card
+      { const once = new Set(); for (const [field, q] of quotes) { if (typeof q?.x !== 'string') continue; const k = Number(q.c) + '|' + q.x; if (once.has(k)) fail('saidTwice', `${where}.${field}`, `the same C${q.c} answer is on the card twice`); once.add(k); } }
       if (p.home !== undefined || p.hh !== undefined) {
         const home = households.get(l.HouseholdId);
         if (!home || p.hh !== l.HouseholdId || !p.home || !Array.isArray(p.home.with)) {

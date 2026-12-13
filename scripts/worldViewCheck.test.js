@@ -149,6 +149,13 @@ test('reflections reject altered, empty, overlong, wrong-person and wrong-cycle 
   rejects('reflection', f => { f.person.said = null; });
   rejects('future', f => { f.person.said.c = 119; f.sources.reflections[0].Cycle = '119'; });
 });
+test('one answer shows once: the same words from the same cycle twice on a card fail; the same words from another cycle pass', () => {
+  rejects('saidTwice', f => { f.sources.reflections.push({ ...f.sources.reflections[0], Timestamp: '2042-01-03T00:00:00Z' }); f.person.saidMore = [{ ...f.person.said }]; });
+  const f = fixture();
+  f.sources.reflections[1].ReflectionExcerpt = f.sources.reflections[0].ReflectionExcerpt;
+  f.person.saidMore = [{ ...f.person.said, c: 99 }];
+  assert.deepEqual(check(f), []);
+});
 test('business row and placement coverage cannot pass by filtering or duplication', () => {
   rejects('business', f => { f.hood.biz[0].n = 'SYNTHETIC invented business'; });
   rejects('business', f => { f.sources.businesses[0].Neighborhood = 'SYNTHETIC Elsewhere'; });

@@ -14,7 +14,7 @@ const {
 
 function testParseArgs() {
   const parsed = parseArgs(['node', 'script', '--output-dir', 'output/codex']);
-  assert.strictEqual(parsed.outputDir, path.join('/root/GodWorld', 'output', 'codex'));
+  assert.strictEqual(parsed.outputDir, path.join(path.resolve(__dirname, '..'), 'output', 'codex'));
   assert.throws(
     () => parseArgs(['node', 'script', '--output-dir', '../outside']),
     /inside the repository/

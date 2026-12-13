@@ -1245,19 +1245,22 @@ function buildCrimeReaderContext_(metricsMap, hotspots, cityWide, categoryCityWi
 //   work    0.20  unemployed share (demographics)        (1 − ratio) / 2
 //   health  0.15  sick share (demographics)              (1 − ratio) / 2
 //   street  0.15  RetailVitality (last cycle's map)      (ratio − 1) / 2
-//   housing 0.10  HousingPressure 0–10 (last cycle)      −(hp − median) / 20
+//   (housing — removed 2026-12-13, engine.403: the number is demand, not a cost of living there)
 //   mood    0.10  Sentiment (last cycle's map)           sentiment − median
 // QoL = 0.5 + Σ w·d ÷ √Σw² over the components the hood carries, banded 0.05–0.95 — the
 // composite keeps one measure's scale, so the readers' 0.35 / 0.45 / 0.65 / 0.75 bands stand. Canon enters through these: income tier and boom
 // set a hood's joblessness and street life (engine.135 / engine.239).
 // byHood[hood].safetyIndex keeps the crime-only reading for the readers that mean safety
 // alone (the unemployment envelope reads it — a composite with work in it would loop).
-var HOOD_QOL_WEIGHTS = { safety: 0.30, work: 0.20, health: 0.15, street: 0.15, housing: 0.10, mood: 0.10 };
+// engine.403 (ruled 2026-12-13): the hood's HousingPressure is housing demand — highest where a hood is wanted — and is
+// no part of its quality of life. The housing part (−(number − city median) / 20, weight 0.10) is gone; the five left
+// keep their weights, and ÷ √Σw² keeps the composite on one measure's scale.
+var HOOD_QOL_WEIGHTS = { safety: 0.30, work: 0.20, health: 0.15, street: 0.15, mood: 0.10 };
 
 function applyHoodLifeQuality_(context, demographics, nState, hoods) {
   var byHood = (context && context.byHood) || {};
   // A true median — zeros and negatives count (crimeMedian_ drops them: right for a crime index,
-  // wrong for HousingPressure, where 0 is most hoods, and for Sentiment, which goes negative).
+  // wrong for Sentiment, which goes negative).
   var med = function(arr) {
     var a = [];
     for (var i = 0; i < arr.length; i++) { var n = Number(arr[i]); if (isFinite(n)) a.push(n); }
@@ -1266,7 +1269,7 @@ function applyHoodLifeQuality_(context, demographics, nState, hoods) {
     var mid = Math.floor(a.length / 2);
     return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
   };
-  var un = {}, sk = {}, uL = [], sL = [], rL = [], hL = [], mL = [];
+  var un = {}, sk = {}, uL = [], sL = [], rL = [], mL = [];
   for (var i = 0; i < hoods.length; i++) {
     var h = hoods[i], d = demographics[h];
     if (d) {
@@ -1276,11 +1279,10 @@ function applyHoodLifeQuality_(context, demographics, nState, hoods) {
     var st = nState[h];
     if (st) {
       if (st.retailVitality !== null && isFinite(Number(st.retailVitality))) rL.push(Number(st.retailVitality));
-      if (st.housingPressure !== null && isFinite(Number(st.housingPressure))) hL.push(Number(st.housingPressure));
       if (st.sentiment !== null && isFinite(Number(st.sentiment))) mL.push(Number(st.sentiment));
     }
   }
-  var mU = med(uL), mS = med(sL), mR = med(rL), mH = med(hL), mM = med(mL);
+  var mU = med(uL), mS = med(sL), mR = med(rL), mM = med(mL);
   var band = function(x) { return Math.round(Math.max(0.05, Math.min(0.95, x)) * 100) / 100; };
   for (var hood in byHood) {
     if (!byHood.hasOwnProperty(hood)) continue;
@@ -1292,7 +1294,6 @@ function applyHoodLifeQuality_(context, demographics, nState, hoods) {
     if (sk.hasOwnProperty(hood) && mS) parts.health = (1 - sk[hood] / mS) / 2;
     var s2 = nState[hood] || {};
     if (mR && s2.retailVitality !== null && isFinite(Number(s2.retailVitality))) parts.street = (Number(s2.retailVitality) / mR - 1) / 2;
-    if (mH !== null && s2.housingPressure !== null && isFinite(Number(s2.housingPressure))) parts.housing = -(Number(s2.housingPressure) - mH) / 20;
     if (mM !== null && s2.sentiment !== null && isFinite(Number(s2.sentiment))) parts.mood = Number(s2.sentiment) - mM;
     // Weighted sum ÷ √Σw² (not ÷ Σw): averaging six measures would shrink the spread to ~0.44 of
     // one measure's and leave every hood inside the readers' 0.45 / 0.65 bands (bench C108: all 22

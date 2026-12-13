@@ -2158,7 +2158,7 @@ function generateCitizensEvents_(ctx) {
     var qol = nhContext.qualityOfLifeIndex || 0.5;
     var pool = [];
     // 2026-09-19: quality of life is the hood's own measurables against the city's middle
-    // (applyHoodLifeQuality_: safety, work, health, street, housing, mood). A low reading
+    // (applyHoodLifeQuality_: safety, work, health, street, mood — engine.403 took housing out). A low reading
     // speaks in its CAUSE — the weakest measurable — so a quiet hood short on work is not
     // handed patrol lines; a high reading speaks in its strongest. Safety keeps the old
     // disorder / calm lines.
@@ -2167,7 +2167,6 @@ function generateCitizensEvents_(ctx) {
       work: ["noticed more neighbors home on a weekday afternoon", "heard another neighbor was between jobs"],
       health: ["saw the clinic line stretch out the door", "checked on a neighbor who has been sick a while"],
       street: ["found another shop on the block keeping short hours", "made the trip across town for errands again"],
-      housing: ["heard the rent talk on the block turn anxious", "watched a neighbor pack up for somewhere cheaper"],
       mood: ["felt the neighborhood tension in small interactions", "noticed more people keeping to themselves lately"]
     };
     var HIGH = {
@@ -2175,7 +2174,6 @@ function generateCitizensEvents_(ctx) {
       work: ["noticed the morning rush of neighbors heading to work"],
       health: ["noticed the block looking healthier this season"],
       street: ["found the corner shops busy on a weeknight"],
-      housing: ["heard a neighbor say they are staying put — the rent is holding"],
       mood: ["noticed neighbors looking out for each other"]
     };
     var parts = nhContext.qolParts || null;
@@ -2187,7 +2185,7 @@ function generateCitizensEvents_(ctx) {
     };
     // engine.299: a QoL line's sign is the bank it was written in (LOW reads down, HIGH reads up — what the line
     // says), never the hood's band read back after selection; the dial follows the cause the line is about.
-    var QOL_CAUSE_DIAL = { safety: "composure", work: "drive", health: "composure", street: "outabout", housing: "composure", mood: "composure" };
+    var QOL_CAUSE_DIAL = { safety: "composure", work: "drive", health: "composure", street: "outabout", mood: "composure" };
     var add = function(bank, keys, tag, w) {
       var dir = bank === HIGH ? "up" : "down";
       for (var i = 0; i < keys.length; i++) {

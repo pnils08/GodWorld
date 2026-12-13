@@ -363,15 +363,16 @@ rngImpl = mulberry32(2026);
     for (const line of lifeByHood[home].split('\n')) {
       const m = /\[([^\]]+)\] (.*)$/.exec(line);
       if (!m) continue;
-      // a non-template line may carry the generator's ' near <venue>' suffix (generateCitizensEvents.js, chosenVenue)
+      // engine.356 cut A2 (30920d7bd, 2026-11-24, docs/plans/2026-11-21-a-moment-has-a-place.md): the flat 12% ' near <place>' tail is gone.
+      // The match still admits a suffixed line so a tail that comes back is counted (signSuffixed) and fails C2g3.
       const r = REACT[home].find(([txt]) => m[2] === txt || m[2].indexOf(txt + ' near ') === 0);
       if (!r) continue;
       signChecked++; if (m[2] !== r[0]) signSuffixed++;
       if (!new RegExp('^Neighborhood-Outabout-' + r[1] + '-[SML]$').test(m[1])) signMiss.push(m[1] + ' ' + m[2]);
     }
   }
-  assert('C2g3 every reaction line, venue-suffixed or not, is written with its own sign (Neighborhood-Outabout-Up|Down)',
-    signMiss.length === 0 && signChecked > 0 && signSuffixed > 0, signMiss.slice(0, 3).join(' | ') + ' checked ' + signChecked + ' suffixed ' + signSuffixed);
+  assert('C2g3 every reaction line is written with its own sign (Neighborhood-Outabout-Up|Down) and none carries the removed \' near <place>\' tail',
+    signMiss.length === 0 && signChecked > 0 && signSuffixed === 0, signMiss.slice(0, 3).join(' | ') + ' checked ' + signChecked + ' suffixed ' + signSuffixed);
   const retired = ['never reopened in', "where the block's energy went", 'another new spot opening up'].filter(t => inHoods(t).length);
   assert('C2g4 the storefront, block-energy and new-spot lines are gone', retired.length === 0, retired.join(','));
   const retailHits = [...new Set(inHoods('new shop that just opened').concat(inHoods('busy weekend market')))];
@@ -723,11 +724,16 @@ console.log('═══ C8 — engine.214 8a Cut B: the trajectory as dial-gated 
         }
       }
     }
-    const ss = memSS({
-      'Neighborhood_Map': memSheet('Neighborhood_Map', seedLoaderMapData()),
-      'LifeHistory_Log': memSheet('LifeHistory_Log', [['Timestamp', 'Cycle', 'POPID', 'Name', 'Event', 'Tag']])
-    });
-    tappedGen(makeCtx(95, rows, ss));
+    // A citizen draws into the pool only on its participation roll (generateCitizensEvents.js, chanceHit(chance)), so one
+    // seeded Cycle can leave a dial's extreme with no citizen at all (engine.356 cut A2 dropped a per-line roll and moved
+    // the stream: one Cycle at this seed left composure 95 unseen). Several Cycles, as tilt() runs 60, put every extreme in the pool.
+    for (let cy = 1; cy <= 8; cy++) {
+      const ss = memSS({
+        'Neighborhood_Map': memSheet('Neighborhood_Map', seedLoaderMapData()),
+        'LifeHistory_Log': memSheet('LifeHistory_Log', [['Timestamp', 'Cycle', 'POPID', 'Name', 'Event', 'Tag']])
+      });
+      tappedGen(makeCtx(94 + cy, rows, ss));
+    }
     delete global.__c8PoolTap;
     const both = Object.keys(seen).filter(rx => !(seen[rx].has(0.5) && seen[rx].has(1.5)));
     console.log('   post-T5 react entries checked: ' + reactEntries + '; multipliers seen ' + JSON.stringify(Object.fromEntries(Object.entries(seen).map(([k, v]) => [k, [...v].sort()]))));

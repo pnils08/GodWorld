@@ -1,0 +1,2765 @@
+[
+ {
+  "test": "lib/articleIntake.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 51 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/canonBlocklist.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 12 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/citizenDerivation.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 57 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/citizenDials.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | PASS — 28 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/citizenMemoryTool.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/citizenModel.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 15 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/citizenPage.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS — 73 passed, 0 failed | [citizenPage] engine.304: family usage not recorded for POP-00021 (cp-POP-00021-c114-morning): sheet down",
+  "fails": []
+ },
+ {
+  "test": "lib/contextScan.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 39 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/diagnosticLedger.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 29 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/discordLookups.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 72 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/districtMap.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 38 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/economicLookup.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 24 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/editionParser.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/employmentRoster.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 8 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/initiativePhaseContract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS  gavel: a legacy unstaged row (Baylight) is still the gavel's | ALL 304 PASS",
+  "fails": []
+ },
+ {
+  "test": "lib/jobStatementRows.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 85 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/mags.searchDisk.test.js",
+  "status": "FAIL",
+  "rc": 1,
+  "tail": " | Node.js v22.23.4",
+  "fails": [
+   "AssertionError [ERR_ASSERTION]: leaked sandbox path in live search: output/cron-compare/staged/lore_c119_ramon-vega-profile.staged.md:"
+  ]
+ },
+ {
+  "test": "lib/magsIdentity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 36 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/memoryFence.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 42 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/orKey.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "orKey: 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/pageLabels.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 57 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/reflectionClassifier.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | PASS — 71 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/reporterDialEvents.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | PASS — 29 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/sentBack.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/sessionLog.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/sheets.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 38 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/spotPick.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 24 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "lib/wakePerception.test.js",
+  "status": "FAIL",
+  "rc": 1,
+  "tail": "298 passed, 1 failed |   FAIL citizen-wake.js: the prompt opens on identityLine + stationLine",
+  "fails": [
+   "  FAIL citizen-wake.js: the prompt opens on identityLine + stationLine"
+  ]
+ },
+ {
+  "test": "phase01-config/godWorldEngine2.cycleCount.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 29/29 passed",
+  "fails": [
+   "  ok   match: no Engine_Errors row",
+   "  ok   match: engineErrorCount untouched"
+  ]
+ },
+ {
+  "test": "phase02-world-state/applyEditionCoverageEffects.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS 2b missing tab is clean | ALL PASS",
+  "fails": []
+ },
+ {
+  "test": "phase04-events/chaosCarsEngine.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "──────────────────────────────────────────────────────────── | ✓ all 103 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "phase05-citizens/applyBusinessDynamics.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 165 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "phase07-evening-media/buildContractSeeds.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS 13k the housing-motion ripple has a class rule on the HousingPressure scale and goes to the civic desk | ALL PASS",
+  "fails": []
+ },
+ {
+  "test": "phase09-digest/finalizeCycleState.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | ALL PASS",
+  "fails": []
+ },
+ {
+  "test": "phase10-persistence/saveChaosCars.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "──────────────────────────────────────────────────────────── | ✓ all 10 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/activityObservationsCarry.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 61 passed, 0 failed",
+  "fails": [
+   "  ok  F4: a blob stamped 108 for a Cycle-110 fire is stale — refused (no carried seeds), one CARRY_FORWARD_DIAG \"stale\" event, one Engine_Errors row naming it",
+   "  ok  F5: a present but unreadable blob is an Engine_Errors row + a \"malformed\" diagnostic, the Cycle continues with no seeds (no throw, no silent no-input)",
+   "  ok  288: a stale deck blob is refused with its own key named in the Engine_Errors row and the diagnostic",
+   "  ok  288 (codex F3): a payload with no cycle stamp is refused (\"unstamped\"), one Engine_Errors row, nothing opened",
+   "  ok  288 (codex F6): both keys missing after both lists were read (seedMix 3 in the history) → two Engine_Errors rows naming each key, two \"missing\" diagnostics, nothing opened"
+  ]
+ },
+ {
+  "test": "scripts/addInitiativeAuthorshipColumns.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  mint does not alter fixture LeadFaction | addInitiativeAuthorshipColumns: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/aimGuard.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 9 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/applyApprovalCeilingConfig.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17/17 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/applyGriefWorldConfig.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 14/14 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/applySportsSeasonTeamCompatibility.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "applySportsSeason team compatibility: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/applyTrackerUpdates.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/applyTrackerUpdates.gate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS  a vote with no amount is refused | ALL 34 PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/archiveCitizenExits.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 15 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/archiveCitizenRestore.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 7 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/archiveHeritageResolve.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 14 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/archiveLifeHistory.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 13 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/articleContamination.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  vacuum findings: 6 |   caldera findings: 11",
+  "fails": []
+ },
+ {
+  "test": "scripts/assembleDecisions.gavel.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/assembleDecisions.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 6 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditBayTribune.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 54 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditBayTribuneUnknowns.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 27 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditCanonDrift.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [T8] 25/25 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditFunctionCollisions.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 31 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditGenericCitizens.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 28 passed, 0 failed, 4 skipped",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditPhase5Headers.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 36 passed, 0 failed, 4 skipped",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditPlanTagDrift.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 31 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditRemainingHeaders.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 28 passed, 0 failed, 3 skipped",
+  "fails": [
+   "  ok   SCHEMAS includes 'Engine_Errors'",
+   "Test 4: Engine_Errors schema is the 5-col baseline",
+   "  ok   Engine_Errors writerCols includes 'Timestamp'",
+   "  ok   Engine_Errors writerCols includes 'Cycle'",
+   "  ok   Engine_Errors writerCols includes 'Phase'",
+   "  ok   Engine_Errors writerCols includes 'Error'",
+   "  ok   Engine_Errors writerCols includes 'Stack'"
+  ]
+ },
+ {
+  "test": "scripts/auditSheetHeaders.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 24 passed, 0 failed, 4 skipped",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditSimulationLedger.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 43 passed, 0 failed, 9 skipped",
+  "fails": []
+ },
+ {
+  "test": "scripts/auditWorldData.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 50 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/beatSliceKit.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "beatSliceKit.test: 48 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/beatSlices.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "[storylines] maria-keen: ENOENT: no such file or directory, open '/tmp/godworld-beat-slices-d5wuA9/output/desk_signal_c103.json' — record left as built | [storylines] maria-keen: ENOENT: no such file or directory, open '/tmp/godworld-beat-slices-d5wuA9/output/desk_signal_c103.json' — record left as ",
+  "fails": []
+ },
+ {
+  "test": "scripts/biasFold.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 25 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/biasReadback.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 18 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/bondTargetMatch.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ok  — H5 bond missing pop skipped | bondTargetMatch.test.js — all pass",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildAnthonySlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | buildAnthonySlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildArticleIndex.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildArticleIndex.test.js PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildCitizenBondGraph.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildCitizenBondGraph.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildCitizenCards.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [T6] 20/20 assertions passed",
+  "fails": [
+   "[T6] buildCitizenCards.js — Errors-gate contract",
+   "  PASS  clearStaleErrorGateDump removes a prior run's file",
+   "  PASS  clearStaleErrorGateDump is a no-op on a clean run start (no file)",
+   "  PASS  clearStaleErrorGateDump is guarded on unresolved cycle (never touches a ts-fallback path)"
+  ]
+ },
+ {
+  "test": "scripts/buildCivicDomainSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildCivicDomainSlice.test.js PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildCivicOfficeSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  role seat prewrite no longer falsely claims nobody lives there | ok civic office pack",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildEconomicSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | buildEconomicSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildEconomySlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "[seeds] business-desk: beat dump missing tab Story_Seed_Deck (output/beats/Story_Seed_Deck.jsonl): run scripts/dumpBeatTabs.js 117 — record left as built | [seeds] business-desk: beat dump missing tab Story_Seed_Deck (output/beats/Story_Seed_Deck.jsonl): run scripts/dumpBeatTabs.js 117 — record left",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildEveningSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | buildEveningSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildFoodSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "[seeds] mason-ortega: beat dump missing tab Story_Seed_Deck (output/beats/Story_Seed_Deck.jsonl): run scripts/dumpBeatTabs.js 117 — record left as built | [seeds] mason-ortega: beat dump missing tab Story_Seed_Deck (output/beats/Story_Seed_Deck.jsonl): run scripts/dumpBeatTabs.js 117 — record left a",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildHalSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | buildHalSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildJaxSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | buildJaxSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildLivesSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com] | buildLivesSlice.test.js OK",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildMarburySlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildMarburySlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildNiaSlice.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/buildPSlayerSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | buildPSlayerSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildPhotoIndex.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildPhotoIndex.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildPlayerIndex.seasonStats.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "To eliminate this warning, add \"type\": \"module\" to /root/GodWorld/package.json. | (Use `node --trace-warnings ...` to show where the warning was created)",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildSeasonFeelSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildSeasonFeelSlice.test.js ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildSimonSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildSimonSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildTanyaSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "buildTanyaSlice tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildVoicesSlice.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com] | buildVoicesSlice.test.js OK",
+  "fails": []
+ },
+ {
+  "test": "scripts/buildWorldSummary.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 330 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/businessOwnerDials.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 48 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/canvassDoors.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "# todo 0 | # duration_ms 108.290246",
+  "fails": []
+ },
+ {
+  "test": "scripts/careJusticeAccounting.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 55 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careJusticeCensus.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | careJusticeCensus: 129 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careJusticeService.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | careJusticeService: 42 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careVisitConfig.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | careVisitConfig: 15 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careVisitEngine.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | careVisitEngine: 30 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careVisitReaders.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | careVisitReaders: 18 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careerEngineReach.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 47 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careerStage.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 84 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/careerTextureSign.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "careerTextureSign.test.js: 669 assertions passed — 146 lines: 91 up, 18 down, 37 plain; by dial {\"composure\":[14,14],\"drive\":[19,4],\"sociability\":[9,0],\"outabout\":[36,0],\"openness\":[12,0],\"warmth\":[1,0]}",
+  "fails": []
+ },
+ {
+  "test": "scripts/carryForwardSaveGuard.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  10 KB blob: the next Cycle opens on 108 from the ring, not on 107 | 9 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/casinoLedger.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  unmatched after 3 cycles voids | casinoLedger: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/casinoLedgerEngine.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  engine.391: a win records no fact | casinoLedgerEngine: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/centralDate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "centralDate: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/chaosCarsCitizenDial.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | chaosCarsCitizenDial: 41 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/chaosTrauma.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | chaosTrauma: 26 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/checkLetterEligibility.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "[ES-2 step 1] 9/9 assertions passed |   ok  pipeline.70 page-stance backstop (+ one writer per line)",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizenArcSeed.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/citizenDialMultiCycle.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizenDials.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 90 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizenExitDefects.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 7 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizenReflectionWriteback.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | PASS — 40 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizenVoice.generate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "[voice] provider busy (429) — retry 2 in 15s | [tokens] call 2: model=m prompt=1 completion=1",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizenVoice.readMemo.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com] | citizenVoice.readMemo.test.js: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/citizensEventsFame.t3.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 19 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/cityDynamicsCarry.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 9 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/cityFeedWriter.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cityHallLedger.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  gavel phase from mayor only | cityHallLedger: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/cityRevenue.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 122 passed, 0 failed",
+  "fails": [
+   "  ok   10b.4 tax day with no treasury: no firm is charged, and Engine_Errors says so"
+  ]
+ },
+ {
+  "test": "scripts/cityTreasury.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | cityTreasury.test.js: 17 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civic47Authority.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civic47 authority: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/civic47Ballots.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civic47 ballots: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/civic47Brief.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/civic47Duty.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/civic47Journal.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true } | civic47 journal reconciliation: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/civic47ModelFitOffline.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civic47ModelFitOffline.test.js: PASS (15 scenarios; grounding, age/geography, dependencies, receipts)",
+  "fails": []
+ },
+ {
+  "test": "scripts/civic47OutcomeFeed.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true } | civic47 outcome feed: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/civic47Transit.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civic47 transit cohort: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicApprovalCeiling.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 150/150 passed",
+  "fails": [
+   "  ok  F5.3 a missing required header: flag stays false, logEngineError_ called once naming it (the Engine_Errors row is its job), nothing loaded",
+   "  ok  F5.4 ledger-schema headers: flag false, logEngineError_ called once, nothing loaded"
+  ]
+ },
+ {
+  "test": "scripts/civicApprovalState.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  T3.11 board state: 7 seated, 1 vacant, 6 available, every member an unnamed IND, no mayor, no factions | ALL 68 PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicAutonomyBaseline.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  C113 fold is of the C112 move week | civicAutonomyBaseline: all checks pass",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicFloor.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/civicInitiativeVote.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civicInitiativeVote: 17 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicMotion.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civicMotion: 17 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicMotionApproval.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civicMotionApproval: 11 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicPetitions.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ok beats dump treats Reflection_Intake as optional, including empty and present cases | civicPetitions: 14 tests passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicReviewFixes.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/civicSeat.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  persona fallback is CRC faction until IDENTITY lands | civicSeat: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicStageBoard.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "# todo 0 | # duration_ms 72.690574",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicStandUp.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civicStandUp: 43 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicStanding.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civicStanding: 30 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civicUpkeep.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "civicUpkeep: 40 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/civisJournal.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/clearFireRecordAfterRollback.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "clearFireRecordAfterRollback: 8 cases pass",
+  "fails": []
+ },
+ {
+  "test": "scripts/clubBooks.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 67 passed, 0 failed",
+  "fails": [
+   "  ok   no die drawn (ctx.rng throws if touched) and no Engine_Errors row",
+   "  ok   Oaks_Roster missing → one Engine_Errors row naming the tab",
+   "  ok   no logEngineError_ in scope → Logger carries \"club books unreadable for BIZ-00074: Oaks_Roster tab missing\", no throw, rows equal to the logged run"
+  ]
+ },
+ {
+  "test": "scripts/codedPoolDownSide.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 51 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/commuteFlowEngine.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17/17 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/compressLifeHistory.bond.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok   D2 applied=yes intent still queued on col 7 | engine101 bond write-back — all 16 pass",
+  "fails": []
+ },
+ {
+  "test": "scripts/compressLifeHistory.dial.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 87 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/conductEngine.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 84 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/constructionRippleTyping.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 19 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/contentLedgerBalance.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 10/10 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/contentLedgerCompose.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 143 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/contentLedgerLoader.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 46/46 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/contentTabReads.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "contentTabReads.test.js: 52 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/contestRoll.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 31 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/createInitiative.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  unparseable budget refuses loudly | createInitiative: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/crimeCarryForward.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 62 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/crisisNaming.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 64 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/cron-civic-agenda-wall.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-datawake-prompt.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-game.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-gate.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-number-gate.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-prep-route.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-tick.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-civic-week-carry.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-desk-writer.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-rhea-gate.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-undocked-run.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cron-work-wake.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronDeskFanoutHandoff.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronDeskFilings.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronDeskGaps.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronDeskRheaProof.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronDeskStoryTemplate.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronFeedback.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "cronFeedback tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/cronRheaPersonaGate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "cronRheaPersonaGate.test.js: PASS | [WARN] 2026-12-13T07:54:58.010Z page lines: 2/4 resolved; not in the page store: cp-POP-90003-c999-work, cp-POP-90004-c999-morning",
+  "fails": []
+ },
+ {
+  "test": "scripts/cronSaturdayRun.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/cronStance.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 32 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/cycleCheckpoint.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 51 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/cycleCheckpointWiring.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 125 passed, 0 failed",
+  "fails": [
+   "  ok   one Engine_Errors row names the sheet",
+   "  ok   one visible Engine_Errors row",
+   "  ok   resumed row in Engine_Errors",
+   "  ok   Engine_Errors row says NO RESUME TRIGGER",
+   "  ok   the throw is an Engine_Errors row, the trim still ran",
+   "  ok   with the tab missing the fire is still done, one log line, no Engine_Errors row from it"
+  ]
+ },
+ {
+  "test": "scripts/cycleModesOffLive.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | cycleModesOffLive: 7 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/cycleWeightSignalOrder.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS runCyclePhases_: medium-signal (12) | 2 entry points passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/deadBranchScan.offenders.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "engine.299 prose boundary: PASS | engine.299 known-identifier boundary: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/debtLean.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 88 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/deliver-articles.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com] | deliver-articles.test.js: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/dialGates.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/dialMoves.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 36 passed, 0 failed",
+  "fails": [
+   "  ok   A2 no Engine_Errors row at the seeded values",
+   "  ok   E2 two Engine_Errors rows, both under Phase9-DialTuning"
+  ]
+ },
+ {
+  "test": "scripts/dialWave2Seams.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 27 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/dialWrongReads.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 36 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/discordReflectionHeader.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/djDirect.schema-and-slot.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [engine.25 G-PR2] 9 / 9 assertions passed across 2 groups (1 skipped)",
+  "fails": []
+ },
+ {
+  "test": "scripts/docLoopStatus.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 43 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/downLinesEclPool.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "downLinesEclPool.test.js: 387 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/draftContentRows.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 60/60 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/draftEngineReview.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok   an audit for another Cycle is refused | 6 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/dumpBeatTabs.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 18 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/dumpChaosCascade.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 12 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/economicInputs.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  media: a Summer Cycle reads summer_optimism | 21 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/economicMoodCarry.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  fail-loud: out-of-range inertia throws | 14 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/economicPhaseOwnership.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS runCyclePhases_: expansion, two Cycles | 6 scenarios passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/educationLoop.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 180/180 passed",
+  "fails": [
+   "  ok   chance on with no School_Roll tab: nobody read or rolled, no tab made, Engine_Errors names it each Cycle"
+  ]
+ },
+ {
+  "test": "scripts/educationTextureSign.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "educationTextureSign.test.js: 837 assertions passed — adults 101 lines: 80 up, 4 down, 17 plain; by dial {\"drive\":[17,0],\"openness\":[22,0],\"outabout\":[29,1],\"composure\":[1,3],\"fandom\":[1,0],\"sociability\":[9,0],\"warmth\":[1,0]}; school lines 16: 13 up, 3 down; all youth lines 95, down 10",
+  "fails": []
+ },
+ {
+  "test": "scripts/emitFormatContractSections.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "──────────────────────────────────────────────────────────── | ✓ all 72 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/employerCondition.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "employerCondition.test.js: 47 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/employerSuccess.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 113 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/employmentEnvelope.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 26 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine299Graded.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 18 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine299ModeWriters.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "Seed: 388 future appends, historical dedupe and rerun verified | PASS: 2785 mode outputs, 524 rejected selections; seed writer exercised with fake Sheets only",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine302Marital.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | engine302Marital: 127 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine304FamilyLottery.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 67 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine32MultiCycle.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 21 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine339Births.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 11 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine381MoveMemory.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | engine381MoveMemory: 7 checks passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine391WhoTheNightSees.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 53 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine394QuestionOffTheNight.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 15 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine395ChaosDesk.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 35 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine399ReportedCrime.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | engine399ReportedCrime: 22 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine400CrimeTrueUp.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | engine400CrimeTrueUp: 39 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine402NewPlayerAtSalary.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engine94SheetContract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 30/30 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/engineAuditor.integration.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "75 passed, 0 failed |   citizenScoreboard SKIPPED: the ledger read failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/eveningOneVolume.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 18/18 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/eveningSameHouse.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 40/40 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/eveningSeedHoods.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 11 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/eveningSlate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 15/15 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/extractBondsFromWakes.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "extractBondsFromWakes.test.js — all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/fandomDial.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 48 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/fetchExecutionLog.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok   unTilde strips one leading ~ only | 11 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/fireGuard.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 114 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/fundDisbursement.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "fundDisbursement.test.js: 50 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/gameNightFans.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 26 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/gameNightMoments.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "gameNightMoments.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/generate-edition-pdf.section-normalize.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [engine.25 G-PR6] 17 / 17 assertions passed across 3 groups",
+  "fails": []
+ },
+ {
+  "test": "scripts/generate-edition-photos.source-boundary.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/generate-edition-photos.syncDropState.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/genericMicroVariety.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 3 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/gridironCardsAges.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ok no age, no ledger row, no BirthYear: skipped | 8 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/griefPeriod.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 38 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/homeSale.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  N31 a member's CHILD aim is not a HOME aim: no lift | homeSale.test.js: 46 passed, 0 failed",
+  "fails": [
+   "  ok  F1 write fails: household stays owned, NetWorth untouched, no line, no hook, saleFailed + Engine_Errors"
+  ]
+ },
+ {
+  "test": "scripts/homeSocialLineSign.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 48 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodAdmission.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 15 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodBlindDoors.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 24 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodBlindTables.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 26 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodBlindTexture.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 22 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodCrimeBandsBlank.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodEconomyCarry.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  209 seed: no blob → nothing published, no throw (first fire reads the constants) | 20 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodEconomyRelative.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 29 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodIdentityRemainder.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 38/38 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodIncome.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 77 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hoodTableCity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 60 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hospitalIncomePersistence.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS T8 a tab whose L–O headers are out of place is refused | 82 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/hospitalTalkback.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 79 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/householdEngine.t4.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 28 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/householdIntake.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 86 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/householdReconcile.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 116 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/illnessEnvelope.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 34 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/illnessInitiativeRelief.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "illnessInitiativeRelief.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestEdition.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 25 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.canon-drift.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [T7] 13/13 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.honorific-match.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [G-P-C97-1] 7/7 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.parser-sanity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [engine.26] 14 / 14 assertions passed across 4 groups",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.popid-aliases.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [T11] 13/13 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.program-guard.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ALL PASS | [programs] Community_Programs read failed (Unable to parse range: Community_Programs) — program guard off this run",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.prose-signals.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [S232] 15/15 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/ingestPublishedEntities.sentinel.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS  assertParserSanity STILL throws on a real unparsed content line (guard intact) | ALL 11 ASSERTIONS PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/initiativeSpend.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "initiativeSpend.test.js: 42 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/initiativeTrackerSnapshot.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "initiativeTrackerSnapshot.test.js ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/intakeExistingRowDoor.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok   every title is unique | intakeExistingRowDoor: 69 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/integrityWear.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 74 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/judicialLifecycle.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | judicialLifecycle: 157 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/lib.coverageAnchorRetirements.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [engine.25 G-PR8e] 40 / 40 assertions passed across 4 groups",
+  "fails": []
+ },
+ {
+  "test": "scripts/lib.editionParser.article-table.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [engine.25 G-PR7] 48 / 48 assertions passed across 4 groups",
+  "fails": []
+ },
+ {
+  "test": "scripts/lib.editionParser.byline.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS  no article has a prose \"By next cycle\" byline | ALL 5 ASSERTIONS PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/lifeHistoryRowFill.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok   the sign-up batch: bare stamp converted, blank hood filled, written name kept | 7 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/livedArticleShape.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "livedArticleShape.test.js ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/livedExperiencePacket.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "livedExperiencePacket.test.js: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/livedExperiencePacketV2.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "livedExperiencePacketV2.test.js: PASS | livedExperiencePacketV2 canon_recall manifest tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/livedPacketFreeAngle.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "livedPacketFreeAngle.test.js: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/loreTargetSelect.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "loreTargetSelect tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/loreWriter.openrouter.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "loreWriter openrouter tests: PASS | Error executing write_file: the arguments were not complete JSON -- call it again with the whole arguments",
+  "fails": [
+   "Error executing write_file: the arguments were not complete JSON -- call it again with the whole arguments"
+  ]
+ },
+ {
+  "test": "scripts/loreWriter.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com] | loreWriter tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/maneuverEngine.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 92 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/maraM1.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/mdStalenessDetector.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "mdStalenessDetector tests: 16/16 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/mediaPhaseOwnership.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS runCyclePhases_ | 2 entry points passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/mediaRoomIntake.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "mediaRoomIntake.test.js: 46/46 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/migrationRelocation.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 136 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/mintCanonBonds.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "mintCanonBonds.test.js — all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/mintEmployerPick.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 80 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/moltbookActivity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "moltbookActivity.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/moneyLineSign.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "moneyLineSign.test.js: 43 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/newsroom-fanout-beat-stale.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | newsroom-fanout-beat-stale tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/newsroom-fanout-stink.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | newsroom-fanout-stink tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/newsroomInterviewContract.extract-spoken.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "newsroomInterviewContract.extract-spoken.test.js — all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/newsroomInterviewContract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "newsroomInterviewContract own-life tests: PASS | newsroomInterviewContract infrastructure.21 tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/newsroomSourcing.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ◈ encrypted .env [www.dotenvx.com] | newsroomSourcing.test.js: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/newsroomWakePackages.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/nextChapter.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ok 20 — moveLedgerLine: the civic contract — one id per citizen per day, a status, the reason | nextChapter.test.js: 20 checks passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/notebookDailyInbox.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "notebookDailyInbox tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/notebooklmCanonSearch.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "notebooklmCanonSearch tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/notebooklmCanonSourcesValidate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "notebooklmCanonSourcesValidate tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/notebooklmDailyNews.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "Canon search skipped for \"Three\": down | notebooklmDailyNews tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/notebooklmDailyRouter.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "notebooklmDailyRouter tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/notebooklmHeadlessEval.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/notebooklmSourceInventory.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "notebooklmSourceInventory tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/occupationDialTags.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "occupationDialTags.test.js: 579 assertions passed — tab rows 89 up / 13 down / 7 plain; coded flavours 17 / 10 / 9; media work 16 / 2 / 4; paper-reader rows 7; newsroom lines 38 / 5 / 5",
+  "fails": []
+ },
+ {
+  "test": "scripts/ownerDoor.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 40 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/patternShockRelative.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 35 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/payFloorHold.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "payFloorHold.test.js: 15/15 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/perHoodDynamics.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 96 passed, 0 failed",
+  "fails": [
+   "  ok  wrapper: the ordinary Cycle publishes 22 hoods, one crime receipt (Dimond at 2), no Engine_Errors row",
+   "  ok  wrapper: an inherited-key label → false, one Engine_Errors row naming the label, S.cityDynamics and S.neighborhoodDynamics unset, zero ripple rows",
+   "  ok  wrapper: no Adjacent column with a two-spike hood → false, one Engine_Errors row, nothing published, zero ripple rows (no orphan receipt)",
+   "  ok  wrapper: an unlisted WeatherZone → false, one Engine_Errors row, nothing published"
+  ]
+ },
+ {
+  "test": "scripts/personaProviderBrief.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ok  — storeHasDoc_: a failed read is unknown, never absent | all passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/popIdAllocator.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 8 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/preMortemScan.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 10 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/preSaturdayCoverageSweep.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "preSaturdayCoverageSweep.test.js PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/preflightInputCheck.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 22 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/pressureTags.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 60 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/priorArcRequirement.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "priorArcRequirement tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/provocationBank.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 9 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/pulseFoldNormalize.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 6 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/rateEditionCoverage.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17/17 passed",
+  "fails": [
+   "  ok   unresolvable edition FAILS (does not write a bogus rating)"
+  ]
+ },
+ {
+  "test": "scripts/reconcileRheaDisposition.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/relocationTransfer249.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 12 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/repairContentLedgerCivicTags.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 14/14 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/reporterIdentity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "◇ injected env (33) from ../.config/godworld/.env // tip: ◈ encrypted .env [www.dotenvx.com] | reporterIdentity.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/reporterOwnPieces.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 9 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/resolveCitizen.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 13 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/retiredCareerMobility.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 10/10 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/retiredNoCoworkers.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 5/5 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/retireeBondsAndCare.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 11/11 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/retirementEventPath.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 13/13 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/retirementLife.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 41/41 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/runCycle.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/s344HumanSlots.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  tanya: boundary (json chase, empty W2) |   luis: near-pass Article on assignment; story doc still json/empty-W2",
+  "fails": []
+ },
+ {
+  "test": "scripts/saveToDrive.supersede.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | [engine.25 G-PR11] 17 / 17 assertions passed across 4 groups",
+  "fails": []
+ },
+ {
+  "test": "scripts/scanCitizenPages.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "scanCitizenPages.test.js (codex fold): PASS | scanCitizenPages store-budget test: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/schoolDrift.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 80 passed, 0 failed",
+  "fails": [
+   "  ok  the shortfall is in the row note and Engine_Errors, by amount",
+   "  ok  a hood with no rent reading: the family is not billed, stays public (no mark), and Engine_Errors names it"
+  ]
+ },
+ {
+  "test": "scripts/seatWake.inert.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/seatWake.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/seedSandboxFeeds.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 47 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sentimentRestingLevel.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 36 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sessionEndMechanical.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "sessionEndMechanical.test.js PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/simHolidayCalendar.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS engine.387: a quiet holiday given an empty list is not a thinner week — season, clear and perfect pools run | 18 tests passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsFeedContract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "sportsFeedContract.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsFeedParser.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  engine.206 cut 2: the real reader marks each accepted game row (folded ones too); the week's run is its last game row's | sportsFeedParser: 73 passed, 0 failed",
+  "fails": [
+   "  ok  203d: sportsFadeRate config — absent default, usable value, 0/1/text are Engine_Errors rows"
+  ]
+ },
+ {
+  "test": "scripts/sportsFeedTriggers.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  a moment off a game week carries no streak — the C114 \"A's on a W3\" came from a carried one | sportsFeedTriggers: 17 passed, 0 failed",
+  "fails": [
+   "  ok  the World_Config bar moves hot/cold with the headline; an unusable dial makes none and one Engine_Error"
+  ]
+ },
+ {
+  "test": "scripts/sportsFeedWriter.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "sportsFeedWriter.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsPlayedPhase.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 54/54 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsPreviewToken.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "sportsPreviewToken.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsRecordedWeights.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "Event proof: 55/128 matched seeds changed; 33 override atmosphere events | sportsRecordedWeights.test.js: 14 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsSeasonPhase.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "sportsSeasonPhase.test.js T7: all assertions passed | sportsSeasonPhase.test.js T7-reconciliation: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/sportsWeekCity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 140 passed, 0 failed",
+  "fails": [
+   "  ok  bar: 1, 31, 5.5, \"\", \"x\", true → null with one Engine_Errors row each (Phase2-SportsFeed)"
+  ]
+ },
+ {
+  "test": "scripts/sportsWeekRecord.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "ok 209: dials — World_Config values are read; an unusable one is an Engine_Errors row and no drift (null), never a throw | 61 passed; 0 failed",
+  "fails": [
+   "ok 209: dials — World_Config values are read; an unusable one is an Engine_Errors row and no drift (null), never a throw"
+  ]
+ },
+ {
+  "test": "scripts/sportsWorkspaceProjection.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "sportsWorkspaceProjection.test.js: all assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/stink-scanner.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | stink-scanner tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/storyHookCarryEnrichment.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 18 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/storyHookRouting.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 26 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/submissionBudget.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | submission-budget tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/syncSandboxFromLive.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "PASS live destination is rejected before any API access | 4 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/tabReferenceIntegrity.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "self-test: injected Ghost_X/Ghost_Y refs correctly flagged | PASS: 288 tab references across 78 engine files — all schema-documented or allowlisted (11 allowlisted, see header comments).",
+  "fails": []
+ },
+ {
+  "test": "scripts/testNeighborhoodLoop.js",
+  "status": "FAIL",
+  "rc": 1,
+  "tail": "  FAIL C2g3 every reaction line, venue-suffixed or not, is written with its own sign (Neighborhood-Outabout-Up|Down):  checked 2384 suffixed 0 |   FAIL C8f real path, post-T5: every react: entry weighs base share x its own dial, and each reaction is seen at both 0.5 and 1.5 (two-sided):  one-sided: ",
+  "fails": [
+   "  FAIL C2g3 every reaction line, venue-suffixed or not, is written with its own sign (Neighborhood-Outabout-Up|Down):  checked 2384 suffixed 0",
+   "  FAIL C8f real path, post-T5: every react: entry weighs base share x its own dial, and each reaction is seen at both 0.5 and 1.5 (two-sided):  one-sided: complain"
+  ]
+ },
+ {
+  "test": "scripts/testSubprocess.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "",
+  "fails": []
+ },
+ {
+  "test": "scripts/testSubprocess.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 6 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/tierLadderState.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 52/52 passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/transitCauses.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "transitCauses: 194 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedEclPool.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  pilot rows are exactly the undockedpilot-gated rows | undockedEclPool: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedEpisode.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "[test] stale lock /tmp/undocked-lock-test-3076171 (pid 2147483646 not running) — cleared | [test] stale lock /tmp/undocked-lock-test-3076171 (pid none not running) — cleared",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedEpisodeAdapter.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  an unlock is never a mishap | undockedEpisodeAdapter: ok",
+  "fails": [
+   "  ok  runner toolErrors not a fact field"
+  ]
+ },
+ {
+  "test": "scripts/undockedHealthcheck.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  missing dir -> null | undockedHealthcheck: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedHistory.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "undockedHistory tests: PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedMintAccount.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  bare key untouched | undockedMintAccount: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedMissionBrief.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  no the credits-only objective | undockedMissionBrief: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedShowGate.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  trailing blank cells are not columns | undockedShowGate: ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedShowRecord.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  an unreadable board leaves the board line out, never the nights | undockedShowRecord: all ok",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedStandings.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  p130: the nightly run holds only with a live pid in its lock | undockedStandings: ok (14)",
+  "fails": []
+ },
+ {
+  "test": "scripts/undockedStop.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  ok  the cron flight timeout adds the grace | undockedStop: ok (8)",
+  "fails": []
+ },
+ {
+  "test": "scripts/unlivedEcho.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 10 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/unlivedFold.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 26 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/validateEdition.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 41 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/validateEdition.councilBleed.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS  zero false-positive Council District/Faction issues from the period-less footer (got 0) | ALL 1 ASSERTIONS PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/validateEdition.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 49 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/validateIntakeDerivation.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 46 passed, 0 failed, 6 skipped",
+  "fails": [
+   "  ok   'FAIL' verdict literal",
+   "  skip verdict prints PASS or FAIL — live Sheets integration disabled (run npm test -- --live)"
+  ]
+ },
+ {
+  "test": "scripts/validateRosterNames.contract.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "════════════════════════════════════════════════════════════ | 24 passed, 0 failed",
+  "fails": []
+ },
+ {
+  "test": "scripts/validateTrackerUpdates.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS  project-file voice statement (no explicit initiative) resolves via attributeInitiative — NOT a missing-attribution false-flag | ALL 19 PASS",
+  "fails": []
+ },
+ {
+  "test": "scripts/wakeHealthPerception.test.js",
+  "status": "FAIL",
+  "rc": 1,
+  "tail": " | Node.js v22.23.4",
+  "fails": [
+   "    throw new Error('unexpected require in wakePerception: ' + p);",
+   "Error: unexpected require in wakePerception: ./nextChapter"
+  ]
+ },
+ {
+  "test": "scripts/wakeOwedMilestone.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | wakeOwedMilestone: 10 checks passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/weatherRippleTyping.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 15 passed, 0 failed",
+  "fails": [
+   "  ok  a storm files INFRASTRUCTURE_FAILURE (−10 × 6) on the storm-exposed hoods",
+   "  ok  a heat wave with no hoods files INFRASTRUCTURE_FAILURE citywide",
+   "  ok  storm and flood in one Cycle: one INFRASTRUCTURE_FAILURE and one NATURAL_DISASTER"
+  ]
+ },
+ {
+  "test": "scripts/workLines.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "workLines.test.js: 94 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "scripts/workerWake.test.js",
+  "status": "SKIPPED-SPEND-GUARD"
+ },
+ {
+  "test": "scripts/worldViewCardLead.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "# todo 0 | # duration_ms 62.709323",
+  "fails": []
+ },
+ {
+  "test": "scripts/worldViewCheck.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "# todo 0 | # duration_ms 1085.435753",
+  "fails": []
+ },
+ {
+  "test": "utilities/bondIdGuard.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | bondIdGuard.test.js: PASS",
+  "fails": []
+ },
+ {
+  "test": "utilities/chaosCarsConfig.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "──────────────────────────────────────────────────────────── | ✓ all 241 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "utilities/chaosCarsDecay.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "──────────────────────────────────────────────────────────── | ✓ all 25 assertions passed",
+  "fails": []
+ },
+ {
+  "test": "utilities/cycleModes.rng.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | cycleModes.rng.test.js: PASS",
+  "fails": []
+ },
+ {
+  "test": "utilities/neighborhoodPulseMap.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS Faith + Faith-Crisis mapped, crisis negative | neighborhoodPulseMap.test.js: all green",
+  "fails": []
+ },
+ {
+  "test": "utilities/rippleLedger.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": "  PASS scalar targetIds coerced | ALL PASS",
+  "fails": []
+ },
+ {
+  "test": "utilities/sheetCache.test.js",
+  "status": "PASS",
+  "rc": 0,
+  "tail": " | 17/17 passed",
+  "fails": []
+ }
+]

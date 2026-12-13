@@ -47,7 +47,10 @@ pointers:
 ## Open questions (one at a time, a picture each)
 
 - ~~Q1~~ **Ruled 2026-12-13: "Looks right"** — the named police-call size (V3): per hood and kind, Binomial(incidents, trackedShare × careJusticeExposureDial); C119 ≈ 0.36 a week citywide, ~19 a year (property ~7, violent ~4, disorder ~8).
-- **Q2 — what each kind does to a life.** Property, violent, disorder — shown as one picture after Q1.
+- ~~Q2~~ **Ruled 2026-12-13: "Approved"** as shown —
+  - property: something stolen; money out at the ticket scale (`cityFine_(Income, 'ticket')` = min(Income × fineRateTicket, fineCapTicket); followed incomes p10 $58k / median $94.5k / p90 $166k → $290 / $473 / $500) via `cityChargeNetWorth_` (savings, else borrowed); tag Setback (composure −5, the ticket's); no hook. No treasury row (a thief is not the city).
+  - violent: hurt, treated and sent home the same week — **no hospital stay, no Status change** (so no lifecycle death path, V6); a bigger composure knock (a new DIAL_MAP key, Design 4); a SAFETY story hook.
+  - disorder: a rough night on the block; tag Friction (composure −2, the warning's); no money, no hook.
 - **Q3 — the lines.** agy drafts each pool, rb checks, the owner approves word for word (as the ECL lines were).
 
 ## Tasks
@@ -55,7 +58,7 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Ground truth | rb | done 2026-12-13 — Opus agent map, load-bearing rows re-read |
-| 2 | Q1, Q2 with the owner | rb · owner | Q1 ruled 12-13; Q2 open |
+| 2 | Q1, Q2 with the owner | rb · owner | done 2026-12-13 — Q1 "Looks right", Q2 "Approved" |
 | 3 | Lines: agy drafts, owner approves word for word | rb · agy · owner | not started |
 | 4 | agy plan review, fold | rb · agy | not started |
 | 5 | Build on a branch from main (after engine.400 is live); node suites; agy diff review | rb | not started |
@@ -83,3 +86,4 @@ pointers:
 
 - 2026-12-13 (research-build) — Drafted from the Opus ground-truth map (G1–G66) while the engine.400 bench ran; Q1 to the owner.
 - 2026-12-13 (research-build) — Q1 ruled ("Looks right"); Q2 shown.
+- 2026-12-13 (research-build) — Q2 ruled ("Approved": property at the ticket scale, violent treated and sent home with no hospital stay, disorder a rough night). Lines to agy.

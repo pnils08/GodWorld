@@ -1002,7 +1002,7 @@
 - **careJusticeTrackedByHood_(ctx)**
 
 - **runCareJusticeDemand_(ctx)**
-  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.cycleId, S.neighborhoodDemographics, S.previousArrestCarry, S.previousCareVisitCarry, S.previousHospitalAdmitCarry, S.worldPopulation
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.crimeMetricsRowCells, S.cycleId, S.neighborhoodDemographics, S.previousArrestCarry, S.previousCareVisitCarry, S.previousHospitalAdmitCarry, S.worldPopulation
   Writes: S.careJusticeDemand
   Config: ctx.config.careJusticeExposureDial, ctx.config.cycleCount
 
@@ -4080,7 +4080,7 @@
 
 ### buildCyclePacket.js
 - **buildCyclePacket_(ctx)**
-  Reads: S.absoluteCycle, S.bondSummary, S.cityDynamics, S.cityEventDetails, S.civicLoad, S.civicLoadFactors, S.civicLoadScore, S.compressedLine, S.creationDayAnniversary, S.crimeMetrics, S.crowdHotspots, S.crowdMap, S.cycleId, S.cycleInMonth, S.cycleOfYear, S.cycleRef, S.cycleSummary, S.cycleWeight, S.cycleWeightReason, S.demographicDrift, S.demographicShifts, S.domainPresence, S.dominantDomain, S.economicSummary, S.eveningFood, S.eveningSafety, S.eveningTraffic, S.eventArcs, S.generationalEvents, S.generationalSummary, S.godWorldYear, S.holiday, S.holidayLabel, S.holidayNeighborhood, S.holidayPriority, S.hospitalTalkback, S.isCreationDay, S.isFirstFriday, S.mediaSummary, S.migrationBrief, S.migrationDrift, S.namedSpotlights, S.neighborhoodDynamics, S.neighborhoodEconomies, S.neighborhoodMigration, S.nightlife, S.patternFlag, S.season, S.shockDuration, S.shockFlag, S.shockReasons, S.shockScore, S.storyHooks, S.textureTriggers, S.transitMetrics, S.weather, S.weatherSummary, S.worldEvents, S.worldPopulation
+  Reads: S.absoluteCycle, S.bondSummary, S.careJusticeDemand, S.cityDynamics, S.cityEventDetails, S.civicLoad, S.civicLoadFactors, S.civicLoadScore, S.compressedLine, S.creationDayAnniversary, S.crimeMetrics, S.crowdHotspots, S.crowdMap, S.cycleId, S.cycleInMonth, S.cycleOfYear, S.cycleRef, S.cycleSummary, S.cycleWeight, S.cycleWeightReason, S.demographicDrift, S.demographicShifts, S.domainPresence, S.dominantDomain, S.economicSummary, S.eveningFood, S.eveningSafety, S.eveningTraffic, S.eventArcs, S.generationalEvents, S.generationalSummary, S.godWorldYear, S.holiday, S.holidayLabel, S.holidayNeighborhood, S.holidayPriority, S.hospitalTalkback, S.isCreationDay, S.isFirstFriday, S.mediaSummary, S.migrationBrief, S.migrationDrift, S.namedSpotlights, S.neighborhoodDynamics, S.neighborhoodEconomies, S.neighborhoodMigration, S.nightlife, S.patternFlag, S.season, S.shockDuration, S.shockFlag, S.shockReasons, S.shockScore, S.storyHooks, S.textureTriggers, S.transitMetrics, S.weather, S.weatherSummary, S.worldEvents, S.worldPopulation
   Writes: S.careJusticeWriteStatus, S.cyclePacket
 
 - **hospitalCapacity_(ctx)**
@@ -4814,7 +4814,8 @@
   Sheets: Crime_Metrics
 
 - **batchUpdateCrimeMetrics_(ctx, metricsMap)**
-  Reads: S.absoluteCycle
+  Reads: S.absoluteCycle, S.crimeMetricsRowCells
+  Writes: S.crimeMetricsRowCells
   Sheets: Crime_Metrics
 
 - **seedCrimeMetricsFromProfiles_(ctx, demographicsOpt)**
@@ -4955,7 +4956,7 @@
 - **normalizeSummarySnapshot_(S, ctx)**
 
 - **buildCycleContextPack_(S, ctx, cycleId)**
-  Reads: S.cityDynamics, S.crimeMetrics, S.cycleActiveCitizens, S.economicMood, S.grantsThisCycle, S.initiativeEvents, S.season, S.votesThisCycle, S.weather, S.worldEvents
+  Reads: S.careJusticeDemand, S.cityDynamics, S.crimeMetrics, S.cycleActiveCitizens, S.economicMood, S.grantsThisCycle, S.initiativeEvents, S.season, S.votesThisCycle, S.weather, S.worldEvents
 
 - **slimVotes_(votes)**
 

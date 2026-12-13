@@ -614,7 +614,20 @@ var PRESSURE_TEXT = {
   rent: ['rent took the biggest bite of the month again', 'did the math on the rent twice and it came out the same', 'the lease renewal letter sat on the table for three days'],
   debt: ['the card statement was the first thing read and the last thing forgotten', 'paid the minimum and looked away', 'borrowed against next month to close this one'],
   unemployed: ['another week of applications and no callback', 'checked the listings before coffee, nothing new', 'told a neighbor the job search was going fine'],
-  hood: ['noticed the corner had a different crowd after dark'],
+  // engine.403: the hood line fires on crime over its bar only. Ten lines approved word for word 2026-12-12 (agy draft
+  // 89e9444d9) beside the one kept. They live here, not on the line library: every fold reads a pressure line's cause off
+  // its exact text (pressureCauseOfText_ — compression, wake perception, backdates), and this object is that registry.
+  hood: ['noticed the corner had a different crowd after dark',
+    'left the porch light on past midnight when the street grew quiet',
+    'took the busier avenue home rather than cutting down the side lane',
+    'traded a quiet word with a neighbor by the mailboxes about keeping an eye out lately',
+    'brought the folding chairs in off the stoop before turning in for the night',
+    'stepped to the front window when unfamiliar voices carried down the block late',
+    'double-checked the back door latch before going to bed',
+    'finished the late-day errand early while the shopfronts were still bright and busy',
+    'skipped the usual evening stroll and stayed in with the radio on',
+    'saw the patio tables outside the café clear out earlier than usual',
+    'walked a visiting friend all the way to the transit stop instead of waving from the steps'],
   overwork: ['worked through another weekend and called it fine', 'could not switch off, even at the table', 'the third late night this week, and the ceiling again at four']
 };
 // engine.403 (ruled 2026-12-12): the hood line's one trigger is crime over its bar (runNeighborhoodEngine_), so the two

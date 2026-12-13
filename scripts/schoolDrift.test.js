@@ -74,7 +74,7 @@ console.log('engine.192 — a cause moves a hood, and it comes back when the cau
   const d = demo({});
   run(d, { crime: { Fruitvale: { propertyLevel: 80, violentLevel: 70 } }, nState: { Fruitvale: { housingPressure: 8, crimeIndex: 1.5 } } }, 20);
   const low = d.Fruitvale.education.quality;
-  check('20 Cycles of high crime + pressure: Fruitvale quality falls, the others hold', low < 7.5 - 1.0 && d.Temescal.education.quality >= 7.4, low + ' / ' + d.Temescal.education.quality);
+  check('20 Cycles of high crime (its housing number 8 counts for nothing): Fruitvale quality falls, the others hold', low < 7.5 - 1.0 && d.Temescal.education.quality >= 7.4, low + ' / ' + d.Temescal.education.quality);
   check('gradRate lags quality down (below 87.5, above the dropout bar)', d.Fruitvale.education.gradRate < 87.5 && d.Fruitvale.education.gradRate > 65, String(d.Fruitvale.education.gradRate));
   check('readiness lags too', d.Fruitvale.education.readiness < 58);
   run(d, {}, 60);
@@ -125,21 +125,27 @@ console.log('engine.396 — at the seeds the drift is the one main carries');
   let same = true, at = '';
   for (let i = 0; i < 60 && same; i++) {
     sb.driftNeighborhoodEducation_(ctxFor(LIVE_OPTS), a);
-    const cm = ctxFor(LIVE_OPTS); cm.config = {}; MAIN_DRIFT.driftNeighborhoodEducation_(cm, b);
+    // engine.403: main still carried the housing-number term; with every hood's number at 0 it is 0 there, so the
+    // drift today (which never reads the number) must equal main on the zeroed hoods, while running on the real ones.
+    const zero = JSON.parse(JSON.stringify(LIVE_OPTS)); HOODS.forEach(h => { zero.nState[h] = Object.assign({ crimeIndex: 0.7 }, zero.nState[h] || {}, { housingPressure: 0 }); });
+    const cm = ctxFor(zero); cm.config = {}; MAIN_DRIFT.driftNeighborhoodEducation_(cm, b);
     if (JSON.stringify(a) !== JSON.stringify(b)) { same = false; at = 'Cycle ' + (i + 1); }
   }
-  check('60 Cycles on live-shaped hoods, pressure 0–10, crime, an initiative: every cell equal to main', same, at);
+  check('60 Cycles on live-shaped hoods (housing number 0–10), crime, an initiative: every cell equal to main with the number at 0', same, at);
 })();
 
 console.log('engine.396 — the weights steer, and a missing one stops the drift by name');
 (function () {
   const q = (cfg, opts) => { const d = demo(LIVE); run(d, Object.assign({}, LIVE_OPTS, opts || {}, { config: cfg }), 10); return d; };
   const base = q({});
-  check('pressure weight 0: the pressure hood no longer falls for it', q({ schoolPressureWeight: 0 }).Fruitvale.education.quality > base.Fruitvale.education.quality, base.Fruitvale.education.quality + ' → ' + q({ schoolPressureWeight: 0 }).Fruitvale.education.quality);
-  check('pressure weight 0 is finite everywhere (divide by Infinity, not NaN)', HOODS.every(h => isFinite(q({ schoolPressureWeight: 0 })[h].education.quality)));
+  // engine.403 (ruled 2026-12-12): the housing number never moves a hood's schools.
+  const hi = q({}, { nState: Object.assign({}, LIVE_OPTS.nState, { Fruitvale: { housingPressure: 10, crimeIndex: 1.1 } }) });
+  const lo = q({}, { nState: Object.assign({}, LIVE_OPTS.nState, { Fruitvale: { housingPressure: 0, crimeIndex: 1.1 } }) });
+  check('engine.403 a hood at 10 on the housing number has the same schools as at 0 after 10 Cycles', JSON.stringify(hi) === JSON.stringify(lo), hi.Fruitvale.education.quality + ' vs ' + lo.Fruitvale.education.quality);
+  check('engine.403 the drift reads no schoolPressureWeight: a config without it runs', (() => { try { const c = ctxFor({}); delete c.config.schoolPressureWeight; sb.driftNeighborhoodEducation_(c, demo({})); return true; } catch (e) { return false; } })());
   check('funding weight 0: Rockridge loses its funding lift', q({ schoolFundingWeight: 0, schoolDriftStep: 1 }).Rockridge.education.quality <= q({ schoolDriftStep: 1 }).Rockridge.education.quality);
   check('initiative weight 0: the initiative hood loses its lift', q({ schoolInitiativeWeight: 0 }).Fruitvale.education.quality < base.Fruitvale.education.quality);
-  for (const k of ['schoolPressureWeight', 'schoolFundingWeight', 'schoolInitiativeWeight', 'schoolFundingFloor', 'schoolFullFundingPerChild']) {
+  for (const k of ['schoolFundingWeight', 'schoolInitiativeWeight', 'schoolFundingFloor', 'schoolFullFundingPerChild']) {
     let named = false; try { const c = ctxFor({}); delete c.config[k]; sb.driftNeighborhoodEducation_(c, demo({})); } catch (e) { named = /engine\.396/.test(e.message) && e.message.indexOf(k) >= 0; }
     check(k + ' missing stops the drift by name', named);
   }

@@ -129,12 +129,14 @@ function p4ctx(withCells, crimeOverride) {
   const K = require('./beatSliceKit');
   check('5a the readers\' list of engine columns equals the engine\'s (one list, two runtimes)',
     JSON.stringify(K.CRIME_ENGINE_COLS) === JSON.stringify(sb.CRIME_ENGINE_COLS));
-  check('5b reportedCrime reads the reported pair', JSON.stringify(K.reportedCrime({ ReportedIncidents: '4', ReportedClearance: '0.5', IncidentCount: '6' })) === '{"incidents":4,"clearance":0.5}');
-  check('5c a row from before the columns reads null for both — no number, no delta (the switch week)',
-    JSON.stringify(K.reportedCrime({ IncidentCount: '6', ClearanceRate: '0.3' })) === '{"incidents":null,"clearance":null}');
-  check('5d a blank reader clearance (none reported) reads null, never 0', K.reportedCrime({ ReportedIncidents: '0', ReportedClearance: '' }).clearance === null);
+  check('5b a row whose tab has the column reads the reported pair', JSON.stringify(K.reportedCrime({ ReportedIncidents: '4', ReportedClearance: '0.5', IncidentCount: '6' })) === '{"incidents":4,"clearance":0.5,"reported":true}');
+  check('5c a row from before the engine wrote the columns reads as readers had it, marked not reported (readers land with the engine)',
+    JSON.stringify(K.reportedCrime({ IncidentCount: '6', ClearanceRate: '0.3' })) === '{"incidents":6,"clearance":0.3,"reported":false}');
+  check('5d the switch is the column, never the cell: a blank reported cell (a failed write) reads null, never the full count',
+    JSON.stringify(K.reportedCrime({ ReportedIncidents: '', ReportedClearance: '', IncidentCount: '6', ClearanceRate: '0.3' })) === '{"incidents":null,"clearance":null,"reported":true}');
   const kept = K.withoutCrimeEngineCols({ Neighborhood: 'Temescal', IncidentCount: 6, ClearanceRate: 0.3, ReportingRate: 0.62, ReportedIncidents: 4, ReportedClearance: 0.5 });
   check('5e withoutCrimeEngineCols keeps every column but the engine\'s three', JSON.stringify(Object.keys(kept)) === '["Neighborhood","ReportedIncidents","ReportedClearance"]');
+  check('5f a row from before the columns keeps every column (nothing else to show yet)', Object.keys(K.withoutCrimeEngineCols({ Neighborhood: 'T', IncidentCount: 6 })).length === 2);
 }
 
 console.log('\nengine399ReportedCrime: ' + passed + ' passed, ' + failed + ' failed');

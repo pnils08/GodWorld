@@ -407,8 +407,8 @@ async function main() {
       responseTime: parseNum(crime.ResponseTimeAvg),
       // engine.399 (builder 2026-12-12, "A," then "B"): the incidents called in and arrests ÷ them; a blank clearance (none
       // reported) stays null, never 0% (agy F6)
-      clearanceRate: parseNum(crime.ReportedClearance, null),
-      incidents: parseNum(crime.ReportedIncidents, null)
+      clearanceRate: parseNum('ReportedIncidents' in crime ? crime.ReportedClearance : crime.ClearanceRate, null),
+      incidents: parseNum('ReportedIncidents' in crime ? crime.ReportedIncidents : crime.IncidentCount, null)
     };
   });
 

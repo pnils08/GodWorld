@@ -990,6 +990,7 @@ function toolCitizenLookup(input) {
 const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis'];
 function crimeEngineColsOff(data) {
   if (!Array.isArray(data) || !data.length) return data;
+  if ((data[0] || []).indexOf('ReportedIncidents') < 0) return data;   // before the engine writes the reported pair: as it was
   const { CRIME_ENGINE_COLS } = require('./beatSliceKit');
   const drop = new Set(CRIME_ENGINE_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
   return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;

@@ -853,6 +853,11 @@ try {
   ok('safety (engine.399): the switch week prints no incident delta and no clearance "was"; the response still compares',
     /^Fruitvale: 6 incidents, response 9\.7 min \(was 10\.5\), clearance 22%,/.test(swf), swf);
   ok('safety (engine.399): no reader line carries the engine\'s count or rate', !/\b11 incidents|\b12 incidents|clearance 11%/.test(JSON.stringify(sw.facts)));
+  // engine.399: before the engine writes the columns, the slice reads as it always has (readers land with the engine push)
+  const pre = safety.SEAT.build(CYCLE, { root: r6, beats: { Crime_Metrics: [{ Neighborhood: 'Fruitvale', IncidentCount: '12', ResponseTimeAvg: '9.7', ClearanceRate: '0.1', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30' }] }, profiles: prof6 });
+  const pref = (pre.facts.find(f => /^Fruitvale:/.test(f.text)) || {}).text || '';
+  ok('safety (engine.399): a dump from before the columns prints the count and rate as before, with last week\'s delta on the same basis',
+    /^Fruitvale: 12 incidents \(\+0 vs C\d+\), response 9\.7 min \(was 10\.5\), clearance 10%,/.test(pref), pref);
   // lifestyle: a night out in a named room outranks a crowd mood
   fsx2.writeFileSync(path.join(r6, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
   const ev = (pop, kind, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:' + kind, EventText: text, Neighborhood: 'Downtown' });

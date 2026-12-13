@@ -421,11 +421,14 @@ if (nmap.length) console.log('direction scale: ' + [5, 4, 3, 2, 1, 0, -1, -2, -3
 // direction scale above: how a street should look for its nightlife, retail, noise, mood or crime is the builder's.
 const NUM_MAP = ['Sentiment', 'NightlifeProfile', 'NoiseIndex', 'RetailVitality', 'EventAttractiveness', 'CrimeIndex', 'HousingPressure', 'MigrationFlow', 'MedianIncome', 'MedianRent', 'DemographicMarker', 'IncomeTier', 'EmployerCharacter', 'BoomIndex', 'District'];
 // engine.399 (builder 2026-12-12, "Probably the reported pair"): the card shows the incidents called in and arrests ÷ them
+// once the tab has them (NUM_CRIME_BEFORE for a dump from before the engine wrote the columns)
 const NUM_CRIME = ['ReportedIncidents', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ReportedClearance', 'Trend', 'Hotspot', 'PressureRatio'];
+const NUM_CRIME_BEFORE = ['IncidentCount', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'Trend', 'Hotspot', 'PressureRatio'];
 let crimeRows = []; try { crimeRows = rd('Crime_Metrics'); } catch (e) { console.warn('world-view: no Crime_Metrics in the dump; the street\'s numbers are shown without it'); }
 hoods.forEach(h => {
   const pick = (row, cols) => { const o = {}; if (row) cols.forEach(c => { const v = String(row[c] == null ? '' : row[c]).trim(); if (v) o[c] = v; }); return o; };
-  const m = pick(nmap.find(x => x.Neighborhood === h.name), NUM_MAP), c = pick(crimeRows.find(x => x.Neighborhood === h.name), NUM_CRIME);
+  const m = pick(nmap.find(x => x.Neighborhood === h.name), NUM_MAP), cr = crimeRows.find(x => x.Neighborhood === h.name),
+    c = pick(cr, cr && Object.prototype.hasOwnProperty.call(cr, 'ReportedIncidents') ? NUM_CRIME : NUM_CRIME_BEFORE);
   if (Object.keys(m).length || Object.keys(c).length) h.nums = { map: m, crime: c };
 });
 

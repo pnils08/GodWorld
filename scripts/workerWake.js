@@ -27,7 +27,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const pageLabels = require('../lib/pageLabels');   // pipeline.112: an office position as its holder is shown it
 const { rosterGridFromLedger } = require('../lib/employmentRoster');
-const { CRIME_ENGINE_COLS, reportedCrime, withoutCrimeEngineCols } = require('./beatSliceKit');   // engine.399: the reported pair only   // Employment_Roster is built off the ledger, not read from its March tab
+const { hasReportedCrime, reportedCrime, withoutCrimeEngineCols } = require('./beatSliceKit');   // engine.399: the reported pair once the tab has it   // Employment_Roster is built off the ledger, not read from its March tab
 
 function defaults(deps) {
   const d = deps || {};
@@ -398,21 +398,28 @@ Object.assign(FILLS, {
     const census = (await all('Care_Justice_Census')).filter((r) => r.System === 'judicial' && r.IntakeType === 'arrest');
     const cyc = [...new Set(census.map((r) => Number(r.Cycle)))].filter(isFinite).sort((a, b) => a - b);
     // The setting in force and each Cycle's figures in one table (builder 2026-11-14: "what he sets these at effect the sim"). The table states no link between them.
-    // engine.399: incidents are the reported count; a Cycle whose rows predate the column has none (blank, never 0 — agy F6).
-    // The clearance is that Cycle's arrests (the census city row) ÷ its reported incidents, worked out below.
-    const totals = (rows) => ({ incidents: rows.some((r) => reportedCrime(r).incidents != null) ? rows.reduce((a, r) => a + (reportedCrime(r).incidents || 0), 0) : null,
-      response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2) });
+    // engine.399: incidents are the reported count once the tab has it, and the clearance that Cycle's arrests (the census
+    // city row) ÷ them; a Cycle on the other basis than this one (the switch week's last Cycle) prints blank, never 0 (agy F6)
+    const totals = (rows) => {
+      const reported = rows.length > 0 && hasReportedCrime(rows[0]);
+      return { reported, incidents: rows.reduce((a, r) => a + (reportedCrime(r).incidents || 0), 0),
+        response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2),
+        clearance: reported ? null : round(rows.reduce((a, r) => a + (num(r.ClearanceRate) || 0), 0) / rows.length, 3) };
+    };
     const sheetOf = {}; sheetOf[Number(cycle)] = totals(crime);
     let prev = [], prevFault = '';   // an unreadable previous dump is said under the table, never read as no previous Cycle
     try { prev = readPrev('Crime_Metrics') || []; } catch (e) { prevFault = (e && e.message) || String(e); }
     const prevCycle = prev.length ? Number(prev[0].LastUpdated) : NaN;
-    if (prev.length && prevCycle === Number(cycle) - 1) sheetOf[prevCycle] = totals(prev);
+    if (prev.length && prevCycle === Number(cycle) - 1) {
+      const p = totals(prev);
+      sheetOf[prevCycle] = p.reported === sheetOf[Number(cycle)].reported ? p : Object.assign(p, { incidents: null, clearance: null });
+    }
     const city = cyc.map((c) => {
       const r = census.find((x) => x.GeographicScope === 'city' && Number(x.Cycle) === c) || {};
       const t = sheetOf[c] || {};
       return { Cycle: c, 'Patrol strategy in force': movesUnread.length ? 'could not be read' : patrolInForce(moves, c), Arrests: r.TotalIntakes, 'In custody, start': r.OpeningOccupancy, 'In custody, end': r.ClosingOccupancy, Released: r.Exits,
         'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response,
-        'Clearance rate': t.incidents > 0 && isFinite(num(r.TotalIntakes)) ? round(num(r.TotalIntakes) / t.incidents, 2) : '' };
+        'Clearance rate': !t.reported ? (t.clearance == null ? '' : t.clearance) : (t.incidents > 0 && isFinite(num(r.TotalIntakes)) ? round(num(r.TotalIntakes) / t.incidents, 2) : '') };
     });
     const unreadNotes = [].concat(movesUnread.length ? ['(the patrol strategy in force could not be read: the move record, ' + movesUnread.join('; ') + ')'] : [],
       prevFault ? ['(the previous Cycle\'s crime figures could not be read: ' + prevFault + ')'] : []);
@@ -461,13 +468,16 @@ Object.assign(FILLS, {
     await k.whole('Construction and architecture firms on the business ledger', 'Business_Ledger', null, (r) => /construction|architecture/i.test(r.Sector));
     await k.events('Business, economic and infrastructure events on the city\'s event ledger', ['BUSINESS', 'ECONOMIC', 'INFRASTRUCTURE']);   // builder 2026-11-16: "Business + economic + infrastructure"
   }),
-  'DA-01': made('charges custody arrests court', async (k) => {
+  'DA-01': made('charges custody arrests court', async (k, cycle, ctx) => {
     // builder 2026-11-16: in custody per neighborhood, "Yes". Arrest is the judicial system's one intake type, and the sheet
     // also writes it again as "all" with the same figures: ['arrest'] hands it once (agy 2026-11-17 #2.4: two identical tables)
     await k.census('Arrests and custody', 'judicial', ['arrest'], { care: true });
     await k.treasury('Fines the court paid to the city', (r) => /^COURT/.test(r.Counterparty || ''));
     await k.whole('Cases on the case ledger', 'Judicial_Ledger');
-    await k.whole('Clearance and incidents by neighborhood', 'Crime_Metrics', ['Neighborhood', 'ReportedIncidents', 'ReportedClearance', 'PropertyLevel', 'ViolentLevel', 'Trend']);   // engine.399: the reported pair
+    // engine.399: the reported pair once the tab has it
+    const crimeHead = (await defaults((ctx || {}).deps).sheets.getSheetAsObjects('Crime_Metrics'))[0];
+    const pair = hasReportedCrime(crimeHead) ? ['ReportedIncidents', 'ReportedClearance'] : ['IncidentCount', 'ClearanceRate'];
+    await k.whole('Clearance and incidents by neighborhood', 'Crime_Metrics', ['Neighborhood'].concat(pair, ['PropertyLevel', 'ViolentLevel', 'Trend']));
     // the stop is the police chief's, the case hers (builder 2026-11-16: "Patrol car calls + safety events")
     await k.chaos('Patrol car events, every Cycle on the sheet', ['cop_car']);
     await k.events('Safety events on the city\'s event ledger', ['SAFETY']);

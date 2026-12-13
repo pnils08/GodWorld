@@ -29,8 +29,8 @@ const SEAT = {
 function build(cycle, { root, beats, profiles }) {
   const rows = (beats.Crime_Metrics || []).map(r => ({
     hood: r.Neighborhood, property: K.num(r.PropertyCrimeIndex), violent: K.num(r.ViolentCrimeIndex), response: K.num(r.ResponseTimeAvg),
-    // engine.399: the incidents called in and arrests ÷ them (the reported pair), never the engine's own count / rate
-    clearance: K.reportedCrime(r).clearance, incidents: K.reportedCrime(r).incidents,
+    // engine.399: the incidents called in and arrests ÷ them (the reported pair) once the tab has them; before, as it was
+    clearance: K.reportedCrime(r).clearance, incidents: K.reportedCrime(r).incidents, reported: K.reportedCrime(r).reported,
     // engine.235: the engine's own read of the hood (Crime_Metrics K–M; blank before the first fire that arms them)
     trend: String(r.Trend || '').trim() || null, hotspot: K.num(r.Hotspot), pressure: K.num(r.PressureRatio)
   })).filter(r => r.hood && r.incidents != null)
@@ -40,15 +40,17 @@ function build(cycle, { root, beats, profiles }) {
   // unlabelled "(was …)" as if it were last week's
   const prevRaw = K.prevTabRows(root, 'Crime_Metrics');
   const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
-  // engine.399: last week's reported pair; a dump from before the columns reads null, so the switch week prints no delta
+  // engine.399: last week's pair on its own basis; incidents and clearance compare only on the same basis, so the switch
+  // week (this week reported, last week the full count) prints no incident delta and no clearance "was"
   const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), { incidents: K.reportedCrime(r).incidents, response: K.num(r.ResponseTimeAvg),
-    clearance: K.reportedCrime(r).clearance, violent: K.num(r.ViolentCrimeIndex) }]));
+    clearance: K.reportedCrime(r).clearance, reported: K.reportedCrime(r).reported, violent: K.num(r.ViolentCrimeIndex) }]));
   const src = 'output/beats/Crime_Metrics.jsonl @C' + cycle;
   const total = rows.reduce((a, r) => a + r.incidents, 0);
   const lead = rows[0];
   const slowest = rows.slice().sort((a, b) => (b.response || 0) - (a.response || 0))[0];
   const fmt = r => {
-    const pv = prevBy.get(K.hoodKey(r.hood));
+    const pv0 = prevBy.get(K.hoodKey(r.hood));
+    const pv = pv0 && pv0.reported !== r.reported ? Object.assign({}, pv0, { incidents: null, clearance: null }) : pv0;
     return r.hood + ': ' + r.incidents + (r.incidents === 1 ? ' incident' : ' incidents') + (pv && pv.incidents != null ? ' (' + (r.incidents - pv.incidents >= 0 ? '+' : '') + (r.incidents - pv.incidents) + ' vs C' + prev.vs + ')' : '') +
       // pipeline.131 Cut 6: response, clearance and the violent index say where they were last cycle when they moved, and
       // every hood carries its pressure against the city median (the engine keeps it for all 22; only the hotspot showed it)

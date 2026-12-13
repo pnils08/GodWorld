@@ -312,13 +312,14 @@ function loadTurfMetrics(audit, hoods) {
   const map = (audit && audit.snapshots && audit.snapshots.Neighborhood_Map) || [];
   const cityProp = avg(crime.map(r => num(r.PropertyCrimeIndex)));
   const cityViol = avg(crime.map(r => num(r.ViolentCrimeIndex)));
-  const cityInc = avg(crime.map(r => num(r.ReportedIncidents)));   // engine.399: the incidents called in
+  const inc = r => ('ReportedIncidents' in r) ? r.ReportedIncidents : r.IncidentCount;   // engine.399: the incidents called in, once the tab has them
+  const cityInc = avg(crime.map(r => num(inc(r))));
   for (const row of crime) {
     const hood = String(row.Neighborhood || '');
     if (!want.has(hood.toLowerCase())) continue;
     let text = hood + ' crime: property ' + row.PropertyCrimeIndex +
       ', violent ' + row.ViolentCrimeIndex +
-      ', incidents ' + row.ReportedIncidents + ' (cycle ' + row.LastUpdated + ')';
+      ', incidents ' + inc(row) + ' (cycle ' + row.LastUpdated + ')';
     if (cityProp != null && cityViol != null) {
       text += ' — city property ' + cityProp.toFixed(1) +
         ', violent ' + cityViol.toFixed(1) +

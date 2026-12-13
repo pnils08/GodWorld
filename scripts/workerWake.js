@@ -422,7 +422,7 @@ Object.assign(FILLS, {
 Object.assign(FILLS, {
   'PROJ-STABFUND': projectFill('INIT-001', 'stabilization fund households rent grants', async (k) => {
     await k.whole('Households the fund has paid a grant to', 'Household_Ledger', ['HouseholdId', 'Neighborhood', 'HousingType', 'MonthlyRent', 'HouseholdIncome', 'HouseholdSavings', 'LastGrantCycle', 'LastGrantInitiativeID', 'LastGrantAmount', 'Status'], (r) => String(r.LastGrantInitiativeID || '').trim() !== '');
-    await k.hoodMap('Housing pressure, rent and income on the neighborhood map', ['HousingPressure', 'MedianRent', 'MedianIncome', 'MigrationFlow', 'NeighborhoodTrajectory']);
+    await k.hoodMap('Housing demand, rent and income on the neighborhood map', ['HousingPressure', 'MedianRent', 'MedianIncome', 'MigrationFlow', 'NeighborhoodTrajectory']);
     await k.ripples('What initiatives set moving in the neighborhoods', ['initiative-implementation', 'initiative']);
   }),
   'PROJ-OARI': projectFill('INIT-002', 'crisis response mental health dispatch', async (k) => {

@@ -48,12 +48,28 @@ var CRIME_METRICS_HEADERS = [
   //                      the arrests are made; blank when nothing was reported
   'ReportedIncidents',
   'ReportingRate',
-  'ReportedClearance'
+  'ReportedClearance',
+  // engine.400 (builder 2026-12-10 "Split by kind"; 2026-12-12 the week's total unchanged, split by the
+  // three levels' shares): what the week was made of. Self-arming Q–X.
+  //   PropertyIncidents / ViolentIncidents / DisorderIncidents   IncidentCount's three whole numbers (the engine's own)
+  //   KindCarry          the split's three signed remainders "p,v,d" (sum 0), read back next Cycle so a
+  //                      small hood's violent share is not rounded to 0 every week
+  //   ReportedProperty / ReportedViolent / ReportedDisorder      ReportedIncidents' three (what a reader is shown)
+  //   ReportedKindCarry  that split's remainders
+  'PropertyIncidents',
+  'ViolentIncidents',
+  'DisorderIncidents',
+  'KindCarry',
+  'ReportedProperty',
+  'ReportedViolent',
+  'ReportedDisorder',
+  'ReportedKindCarry'
 ];
 
 // engine.399: the engine's columns no reader is handed (scripts/beatSliceKit.js CRIME_ENGINE_COLS is
 // the readers' copy of this list; scripts/beatSlices.test.js pins the two equal).
-var CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate'];
+var CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate',
+  'PropertyIncidents', 'ViolentIncidents', 'DisorderIncidents', 'KindCarry', 'ReportedKindCarry']; // engine.400: the full-count kinds and the carries
 
 var CRIME_METRICS_SHEET_NAME = 'Crime_Metrics';
 
@@ -193,6 +209,7 @@ function getCrimeMetrics_(ss) {
   var iPropertyLevel = idx('PropertyLevel');   // engine.212 — may be -1 on a tab the ensure has not armed yet
   var iViolentLevel = idx('ViolentLevel');
   var iQolLevel = idx('QolLevel');
+  var iKindCarry = idx('KindCarry'), iReportedKindCarry = idx('ReportedKindCarry'); // engine.400 — -1 before the ensure arms them
 
   var result = {};
 
@@ -222,7 +239,9 @@ function getCrimeMetrics_(ss) {
       lastUpdated: Number(row[iLastUpdated]) || 0,
       propertyLevel: levelOf(row, iPropertyLevel),
       violentLevel: levelOf(row, iViolentLevel),
-      qolLevel: levelOf(row, iQolLevel)
+      qolLevel: levelOf(row, iQolLevel),
+      kindCarry: iKindCarry >= 0 ? row[iKindCarry] : '',
+      reportedKindCarry: iReportedKindCarry >= 0 ? row[iReportedKindCarry] : ''
     };
   }
 
@@ -233,12 +252,14 @@ function getCrimeMetrics_(ss) {
 // column A — the ensure appends any missing header at the end, so the order here IS the tab's).
 function crimeMetricsRowData_(neighborhood, m, cycle) {
   var lv = function(v) { return (v === null || v === undefined || !isFinite(Number(v))) ? '' : Math.round(Number(v) * 100) / 100; };
+  var kc = function(o, k) { return (o && isFinite(Number(o[k]))) ? Number(o[k]) : ''; };
   return [
     neighborhood,
     m.propertyCrimeIndex || 0,
     m.violentCrimeIndex || 0,
-    m.responseTimeAvg || 8,
-    m.clearanceRate || 0.35,
+    // engine.400: a missing reading is written blank, never an invented 8 minutes / 35%
+    (m.responseTimeAvg === null || m.responseTimeAvg === undefined || !isFinite(Number(m.responseTimeAvg))) ? '' : m.responseTimeAvg,
+    (m.clearanceRate === null || m.clearanceRate === undefined || !isFinite(Number(m.clearanceRate))) ? '' : m.clearanceRate,
     m.incidentCount || 0,
     cycle,
     lv(m.propertyLevel),
@@ -247,120 +268,20 @@ function crimeMetricsRowData_(neighborhood, m, cycle) {
     m.trend || '',
     (m.hotspotScore === null || m.hotspotScore === undefined) ? '' : m.hotspotScore,
     lv(m.pressureRatio),
-    // engine.399: '' when a caller passes no reported fields (seedCrimeMetricsFromProfiles_); the
+    // engine.399: '' when a caller passes no reported fields; the
     // reader clearance is filled into this same array by Phase 4 before Phase 10 writes it
     (m.reportedIncidentCount === null || m.reportedIncidentCount === undefined || !isFinite(Number(m.reportedIncidentCount))) ? '' : Number(m.reportedIncidentCount),
     lv(m.reportingRate),
-    (m.reportedClearance === null || m.reportedClearance === undefined) ? '' : m.reportedClearance
+    (m.reportedClearance === null || m.reportedClearance === undefined) ? '' : m.reportedClearance,
+    // engine.400: the kinds — '' when a caller passes none
+    kc(m.kinds, 'property'), kc(m.kinds, 'violent'), kc(m.kinds, 'disorder'), m.kindCarry || '',
+    kc(m.reportedKinds, 'property'), kc(m.reportedKinds, 'violent'), kc(m.reportedKinds, 'disorder'), m.reportedKindCarry || ''
   ];
-}
-
-/**
- * Get crime metrics for a single neighborhood.
- *
- * @param {SpreadsheetApp.Spreadsheet} ss
- * @param {string} neighborhood
- * @return {Object|null} Metrics object or null
- */
-function getCrimeMetricsForNeighborhood_(ss, neighborhood) {
-  var all = getCrimeMetrics_(ss);
-  return all[neighborhood] || null;
-}
-
-/**
- * Get aggregate city-wide crime statistics.
- *
- * @param {SpreadsheetApp.Spreadsheet} ss
- * @return {Object} City-wide aggregates
- */
-function getCityWideCrimeStats_(ss) {
-  var metrics = getCrimeMetrics_(ss);
-  var neighborhoods = Object.keys(metrics);
-
-  if (neighborhoods.length === 0) {
-    return {
-      avgPropertyCrime: 50,
-      avgViolentCrime: 50,
-      avgResponseTime: 8,
-      avgClearanceRate: 0.35,
-      totalIncidents: 0,
-      neighborhoodCount: 0
-    };
-  }
-
-  var sumProperty = 0, sumViolent = 0, sumResponse = 0, sumClearance = 0, totalIncidents = 0;
-
-  for (var i = 0; i < neighborhoods.length; i++) {
-    var m = metrics[neighborhoods[i]];
-    sumProperty += m.propertyCrimeIndex;
-    sumViolent += m.violentCrimeIndex;
-    sumResponse += m.responseTimeAvg;
-    sumClearance += m.clearanceRate;
-    totalIncidents += m.incidentCount;
-  }
-
-  var n = neighborhoods.length;
-  return {
-    avgPropertyCrime: Math.round(sumProperty / n),
-    avgViolentCrime: Math.round(sumViolent / n),
-    avgResponseTime: Math.round((sumResponse / n) * 10) / 10,
-    avgClearanceRate: Math.round((sumClearance / n) * 100) / 100,
-    totalIncidents: totalIncidents,
-    neighborhoodCount: n
-  };
 }
 
 // ============================================================================
 // UPDATE FUNCTIONS
 // ============================================================================
-
-/**
- * Update crime metrics for a single neighborhood.
- * Uses write-intents pattern.
- *
- * @param {Object} ctx - Engine context
- * @param {string} neighborhood
- * @param {Object} metrics - New metrics values
- */
-function updateCrimeMetrics_(ctx, neighborhood, metrics) {
-  var ss = ctx.ss;
-  var sheet = ensureCrimeMetricsSchema_(ss);
-  var data = sheet.getDataRange().getValues();
-  var header = data[0];
-
-  var idx = function(name) { return header.indexOf(name); };
-  var iNeighborhood = idx('Neighborhood');
-
-  // Find existing row
-  var rowIndex = -1;
-  for (var r = 1; r < data.length; r++) {
-    if (String(data[r][iNeighborhood] || '').trim() === neighborhood) {
-      rowIndex = r + 1; // 1-indexed for sheet
-      break;
-    }
-  }
-
-  var cycle = (ctx.summary && ctx.summary.absoluteCycle) || 0;
-  var rowData = crimeMetricsRowData_(neighborhood, metrics, cycle); // engine.212: carries the level columns
-
-  if (rowIndex > 0) {
-    // Update existing row
-    if (typeof queueRangeIntent_ === 'function') {
-      queueRangeIntent_(ctx, CRIME_METRICS_SHEET_NAME, rowIndex, 1, [rowData],
-        'update crime metrics for ' + neighborhood, 'neighborhoods', 100);
-    } else {
-      sheet.getRange(rowIndex, 1, 1, rowData.length).setValues([rowData]);
-    }
-  } else {
-    // Append new row
-    if (typeof queueAppendIntent_ === 'function') {
-      queueAppendIntent_(ctx, CRIME_METRICS_SHEET_NAME, rowData,
-        'add crime metrics for ' + neighborhood, 'neighborhoods', 100);
-    } else {
-      sheet.appendRow(rowData);
-    }
-  }
-}
 
 /**
  * Batch update crime metrics for multiple neighborhoods.
@@ -437,70 +358,6 @@ function batchUpdateCrimeMetrics_(ctx, metricsMap) {
 }
 
 // ============================================================================
-// SEEDING AND INITIALIZATION
-// ============================================================================
-
-/**
- * Seed crime metrics from neighborhood profiles.
- * Call once to initialize the sheet.
- *
- * @param {Object} ctx - Engine context
- * @param {Object} demographicsOpt - Optional demographics data for weighting
- */
-function seedCrimeMetricsFromProfiles_(ctx, demographicsOpt) {
-  var demographics = demographicsOpt || {};
-  var metricsMap = {};
-  var neighborhoods = Object.keys(NEIGHBORHOOD_CRIME_PROFILES);
-
-  for (var i = 0; i < neighborhoods.length; i++) {
-    var hood = neighborhoods[i];
-    var profile = NEIGHBORHOOD_CRIME_PROFILES[hood];
-    var demo = demographics[hood] || {};
-
-    // Base indices (scale 0-100)
-    var baseProperty = 50 * profile.propertyCrimeMod;
-    var baseViolent = 50 * profile.violentCrimeMod;
-
-    // Adjust by demographics
-    var unemploymentRate = demo.unemployed ? (demo.unemployed / ((demo.adults || 1000) + (demo.seniors || 100))) : 0.08;
-    var youthRatio = demo.students ? (demo.students / ((demo.students || 100) + (demo.adults || 500) + (demo.seniors || 100))) : 0.2;
-
-    // Unemployment increases property crime
-    baseProperty += (unemploymentRate - 0.08) * 100;
-
-    // Youth population correlates with some crime types
-    baseViolent += (youthRatio - 0.2) * 30;
-
-    // Clamp values
-    baseProperty = Math.max(5, Math.min(95, Math.round(baseProperty)));
-    baseViolent = Math.max(5, Math.min(95, Math.round(baseViolent)));
-
-    // Response time (minutes) - affected by response modifier
-    var responseTime = Math.round((8 / profile.responseMod) * 10) / 10;
-
-    // Clearance rate (0-1) - baseline 0.35, modified by response efficiency
-    var clearanceRate = Math.min(0.7, Math.max(0.15, 0.35 * profile.responseMod));
-    clearanceRate = Math.round(clearanceRate * 100) / 100;
-
-    metricsMap[hood] = {
-      propertyCrimeIndex: baseProperty,
-      violentCrimeIndex: baseViolent,
-      responseTimeAvg: responseTime,
-      clearanceRate: clearanceRate,
-      incidentCount: profile.baseIncidents,
-      // engine.212: the one-time seed IS the opening level; the engine carries it from here
-      propertyLevel: baseProperty,
-      violentLevel: baseViolent,
-      qolLevel: Math.round(50 * (profile.qualityOfLifeMod || 0.9))
-    };
-  }
-
-  batchUpdateCrimeMetrics_(ctx, metricsMap);
-
-  return metricsMap;
-}
-
-// ============================================================================
 // CRIME EVENT DETECTION (for story signals)
 // ============================================================================
 
@@ -559,54 +416,4 @@ function calculateCrimeShifts_(prevMetrics, currMetrics) {
   }
 
   return shifts;
-}
-
-/**
- * Get high-crime neighborhoods (for event targeting).
- *
- * @param {SpreadsheetApp.Spreadsheet} ss
- * @param {string} crimeType - 'property' or 'violent'
- * @param {number} threshold - Index threshold (default 60)
- * @return {Array} Neighborhoods above threshold
- */
-function getHighCrimeNeighborhoods_(ss, crimeType, threshold) {
-  var metrics = getCrimeMetrics_(ss);
-  var thresh = threshold || 60;
-  var result = [];
-
-  var neighborhoods = Object.keys(metrics);
-  for (var i = 0; i < neighborhoods.length; i++) {
-    var hood = neighborhoods[i];
-    var m = metrics[hood];
-
-    var index = (crimeType === 'violent') ? m.violentCrimeIndex : m.propertyCrimeIndex;
-    if (index >= thresh) {
-      result.push({
-        neighborhood: hood,
-        index: index,
-        crimeType: crimeType
-      });
-    }
-  }
-
-  // Sort by index descending
-  result.sort(function(a, b) { return b.index - a.index; });
-
-  return result;
-}
-
-/**
- * Get the crime profile for a neighborhood.
- *
- * @param {string} neighborhood
- * @return {Object} Profile or default
- */
-function getCrimeProfile_(neighborhood) {
-  return NEIGHBORHOOD_CRIME_PROFILES[neighborhood] || {
-    propertyCrimeMod: 1.0,
-    violentCrimeMod: 1.0,
-    responseMod: 1.0,
-    baseIncidents: 5,
-    character: 'standard neighborhood'
-  };
 }

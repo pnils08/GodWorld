@@ -321,6 +321,8 @@ function runCareJusticeDemand_(ctx) {
       careVisits: visit.intakes, careVisitCarryIn: visitCarryIn, careVisitExpected: visit.expected,
       careVisitCarryOut: visit.carryOut,
       reportedIncidents: reportedKnown ? reported : null, reportedClearance: reportedClearance,
+      // engine.400: the hood's three kind shares this Cycle — the court prices its unnamed charges by them
+      kindShares: m.kindShares || null,
       trackedResidents: residentCount, tablePopulation: partsByHood[name],
       ratePopulation: ratePopulation, trackedShare: residentCount / ratePopulation
     };

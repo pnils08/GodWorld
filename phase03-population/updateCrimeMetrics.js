@@ -488,6 +488,57 @@ function crimeCityMeanResidents_(demographics, neighborhoods) {
   return sum / neighborhoods.length;
 }
 
+// engine.400 — the three kinds, in the order every "p,v,d" carry string is written.
+var CRIME_KINDS = ['property', 'violent', 'disorder'];
+
+// The three levels' shares of their sum; an unreadable or all-zero set is thirds.
+function crimeKindShares_(levelProperty, levelViolent, levelQoL) {
+  var l = [Number(levelProperty), Number(levelViolent), Number(levelQoL)], sum = 0;
+  for (var i = 0; i < 3; i++) { if (!isFinite(l[i]) || l[i] < 0) l[i] = 0; sum += l[i]; }
+  var out = {};
+  for (var k = 0; k < 3; k++) out[CRIME_KINDS[k]] = sum > 0 ? l[k] / sum : 1 / 3;
+  return out;
+}
+
+// "p,v,d" → three numbers; anything else (a blank cell, a hood with no row) is 0,0,0.
+function crimeKindCarryParse_(cell) {
+  var parts = String(cell === null || cell === undefined ? '' : cell).split(',');
+  if (parts.length !== 3) return [0, 0, 0];
+  var out = [];
+  for (var i = 0; i < 3; i++) { var n = Number(parts[i]); if (!isFinite(n)) return [0, 0, 0]; out.push(n); }
+  return out;
+}
+
+/**
+ * Split a whole count into the three kinds by `shares`, exact every Cycle: target = carry + share × count,
+ * the count's units handed out one at a time to the kind furthest under its target, carry' = target − given.
+ * The carries are signed and sum to 0, so given always sums to count (agy re-review 6: a floor-and-carry
+ * per kind does not). `caps` (optional, { property, violent, disorder }) bounds each kind — the reported
+ * split may not show more of a kind than there was. No rng draw.
+ * @return {{ kinds: {property, violent, disorder}, carry: String }}
+ */
+function crimeKindSplit_(count, shares, carryCell, caps) {
+  var n = Math.max(0, Math.round(Number(count) || 0));
+  var carry = crimeKindCarryParse_(carryCell);
+  var target = [], given = [0, 0, 0], cap = [];
+  for (var i = 0; i < 3; i++) {
+    target.push(carry[i] + (Number(shares[CRIME_KINDS[i]]) || 0) * n);
+    cap.push(caps ? Math.max(0, Number(caps[CRIME_KINDS[i]]) || 0) : Infinity);
+  }
+  for (var u = 0; u < n; u++) {
+    var best = -1;
+    for (var k = 0; k < 3; k++) {
+      if (given[k] >= cap[k]) continue;
+      if (best < 0 || (target[k] - given[k]) > (target[best] - given[best]) + 1e-9) best = k;
+    }
+    if (best < 0) throw new Error('crimeKindSplit_: ' + n + ' incidents do not fit the caps ' + cap.join(','));
+    given[best] += 1;
+  }
+  var kinds = {}, out = [];
+  for (var j = 0; j < 3; j++) { kinds[CRIME_KINDS[j]] = given[j]; out.push(Math.round((target[j] - given[j]) * 1000) / 1000); }
+  return { kinds: kinds, carry: out.join(',') };
+}
+
 function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context, events, advanced, rng) {
   // ---- the persistent level: last cycle's, or the seed for a hood with no row -------------------
   var seedProperty = 50 * profile.propertyCrimeMod;
@@ -586,6 +637,8 @@ function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context,
 
   // ---- TRANSIENT OVERLAY on this cycle's observed index (not carried) ---------------------------
   var ovProperty = 1, ovViolent = 1, ovQoL = 1;
+  // engine.400: the total is made of the property and violent levels; its three kinds (crimeKindSplit_,
+  // below) are that total read by the three levels' shares — the split adds no incident.
   var baseIncidents = (levelProperty + levelViolent) / 2 * CRIME_LEVEL.INCIDENTS_PER_POINT;
 
   var w = (context.weather || '').toString();
@@ -712,6 +765,18 @@ function calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context,
   out.incidentParts = { residentFactor: Math.round(residentFactor * 1000) / 1000,
     level: Math.round(incidentLevelPart * 100) / 100, events: Math.round(incidentEventPart * 100) / 100,
     noise: Math.round(incidentNoise * 100) / 100 };
+
+  // engine.400 (builder 2026-12-10 "Split by kind"; 2026-12-12: the week's total unchanged, split by the
+  // three levels' shares): property / violent / disorder (the quality-of-life level). The total above
+  // comes from the property and violent levels; the kinds are its reading by the three levels' shares.
+  out.kindShares = crimeKindShares_(levelProperty, levelViolent, levelQoL);
+  var kindSplit = crimeKindSplit_(trueIncidents, out.kindShares, prev ? prev.kindCarry : '', null);
+  out.kinds = kindSplit.kinds;
+  out.kindCarry = kindSplit.carry;
+  // the reported count's own three, never more of a kind than there was
+  var reportedSplit = crimeKindSplit_(reportedIncidents, out.kindShares, prev ? prev.reportedKindCarry : '', out.kinds);
+  out.reportedKinds = reportedSplit.kinds;
+  out.reportedKindCarry = reportedSplit.carry;
 
   out.enforcement = {
     neighborhoodShare: Math.round(enforcementShare * 100) / 100,

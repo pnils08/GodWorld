@@ -501,15 +501,24 @@ function judicialSettleFine_(ctx, row, c, cycle, cols, cfg, statusBefore) {
 
 // engine.271: what the city's court takes in this Cycle from everyone who is not a
 // tracked defendant — per hood, the cleared charges (S.careJusticeDemand
-// judicialIntakes) less the tracked arrests opened there this Cycle, each at the
-// minor fine on the hood's own median income. One incident is one charge
-// (2026-09-29), so the count is already the city's and nothing is scaled; the
-// incident count is scale-free in the hood table's size, so tying the table to
-// the city (pipeline.133) leaves it as it was.
+// judicialIntakes) less the tracked arrests opened there this Cycle, on the hood's
+// own median income. One incident is one charge (2026-09-29), so the count is
+// already the city's and nothing is scaled; the incident count is scale-free in
+// the hood table's size, so tying the table to the city (pipeline.133) leaves it
+// as it was.
+// engine.400 (builder 2026-12-10 "Fines by severity"; 2026-12-12 "A"): a charge is
+// fined by its kind — disorder at the minor fine, property at the serious, violent
+// at the grave — in the hood's kind shares (S.careJusticeDemand.hoods[h].kindShares,
+// from Phase 3). Money needs no whole-number split: other × Σ(share × fine). A hood
+// with no shares on its demand row is all minor, as before. A hood with charges
+// and no median income is named in `skipped`, never dropped without a word.
+var COURT_KIND_FINE_LEVEL_ = { disorder: 'minor', property: 'serious', violent: 'grave' };
+var COURT_KINDS_ = ['property', 'violent', 'disorder'];
+
 function cityCourtRevenue_(ctx, cfg, trackedIntakesByHood) {
   var S = ctx.summary || {};
   var demand = S.careJusticeDemand, hoodState = S.neighborhoodState || {};
-  var out = { amount: 0, cases: 0, unavailable: '' };
+  var out = { amount: 0, cases: 0, unavailable: '', skipped: [], byKind: { property: 0, violent: 0, disorder: 0 }, kinded: 0 };
   // No hood table this fire is not the same as no charges: say so, post nothing.
   if (!demand || !demand.hoods) { out.unavailable = 'S.careJusticeDemand missing'; return out; }
   var cyc = Number(S.absoluteCycle || S.cycleId);
@@ -521,12 +530,34 @@ function cityCourtRevenue_(ctx, cfg, trackedIntakesByHood) {
     if (!demand.hoods.hasOwnProperty(h)) continue;
     var cleared = Number(demand.hoods[h].judicialIntakes) || 0;
     var other = Math.max(0, cleared - (Number(trackedIntakesByHood && trackedIntakesByHood[h]) || 0));
+    if (!(other > 0)) continue;
     var median = hoodState[h] ? Number(hoodState[h].medianIncome) || 0 : 0;
-    if (!(other > 0) || !(median > 0)) continue;
-    out.amount += other * cityFine_(median, 'minor', cfg);
+    if (!(median > 0)) { out.skipped.push(h); continue; }
+    var shares = demand.hoods[h].kindShares;
+    if (shares) {
+      for (var k = 0; k < COURT_KINDS_.length; k++) {
+        var kind = COURT_KINDS_[k], share = Number(shares[kind]) || 0;
+        out.amount += other * share * cityFine_(median, COURT_KIND_FINE_LEVEL_[kind], cfg);
+        out.byKind[kind] += other * share;
+      }
+      out.kinded += other;
+    } else {
+      out.amount += other * cityFine_(median, 'minor', cfg);
+    }
     out.cases += other;
   }
+  out.amount = Math.round(out.amount);
   return out;
+}
+
+// The COURT treasury note: as it has read since engine.271 — "<N> cleared" at the first
+// character, where the safety kit reads the count (scripts/beatSliceKit.js) — plus any hood
+// whose charges took no fine. The kinds go to the run log, not the note (they are shares
+// of whole charges, in decimals).
+function cityCourtNote_(court) {
+  var note = court.cases + ' cleared charges, fined at the hood rate';
+  if (court.skipped.length) note += '; no fine taken in ' + court.skipped.join(', ') + ' (no median income on the map)';
+  return note;
 }
 
 function judicialSetStatus_(ctx, row, status, cycle, iStatus, iStart) {
@@ -706,10 +737,12 @@ function runJudicialLifecycle_(ctx) {
       if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-CourtRevenue', noDemand);
       else if (typeof Logger !== 'undefined') Logger.log(noDemand.message);
     }
-    postTreasuryRevenue_(ctx, 'COURT', court.amount, court.cases + ' cleared charges, fined at the hood rate');
+    postTreasuryRevenue_(ctx, 'COURT', court.amount, cityCourtNote_(court));
     if (typeof Logger !== 'undefined') {
       Logger.log('judicialLifecycle C' + cycle + ': court revenue ' + Math.round(court.amount) + ' from ' + court.cases +
-        ' cleared charges; named fines ' + fined.length + ' / ' + namedTotal);
+        ' cleared charges (by kind: property ' + Math.round(court.byKind.property * 10) / 10 + ', violent ' +
+        Math.round(court.byKind.violent * 10) / 10 + ', disorder ' + Math.round(court.byKind.disorder * 10) / 10 +
+        (court.skipped.length ? '; no median: ' + court.skipped.join(', ') : '') + '); named fines ' + fined.length + ' / ' + namedTotal);
     }
   }
 }

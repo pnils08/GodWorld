@@ -43,7 +43,8 @@ function num(v) {
 // The switch is the column, never the cell: a row whose tab has ReportedIncidents (a header, even with a blank cell — a
 // failed write shows blank) gives the reported pair and loses the engine's three; a row from before the engine wrote the
 // columns gives what readers had before (`reported: false`). Two rows compare only on the same basis.
-const CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate'];
+const CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate',
+  'PropertyIncidents', 'ViolentIncidents', 'DisorderIncidents', 'KindCarry', 'ReportedKindCarry']; // engine.400: the full-count kinds and the carries
 function hasReportedCrime(row) {
   return !!row && Object.prototype.hasOwnProperty.call(row, 'ReportedIncidents');
 }

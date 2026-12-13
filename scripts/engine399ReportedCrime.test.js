@@ -40,8 +40,8 @@ const range = intents.filter(i => i.kind === 'range'), append = intents.filter(i
 const cells = p3.summary.crimeMetricsRowCells;
 const iRI = H.indexOf('ReportedIncidents'), iRR = H.indexOf('ReportingRate'), iRC = H.indexOf('ReportedClearance');
 
-check('1a three columns at the end, in order: ReportedIncidents, ReportingRate, ReportedClearance',
-  H.length === 16 && iRI === 13 && iRR === 14 && iRC === 15);
+check('1a three columns at N–P, in order: ReportedIncidents, ReportingRate, ReportedClearance (engine.400 adds Q–X after them)',
+  H.length === 24 && iRI === 13 && iRR === 14 && iRC === 15);
 check('1b two existing hoods queue range rows, the new hood one append', range.length === 2 && append.length === 1);
 check('1c the array on S.crimeMetricsRowCells is the one the range intent holds (same reference)',
   range.every(i => cells[i.values[0][0]] === i.values[0]));
@@ -50,8 +50,8 @@ check('1e the row carries the reported count and rate, the reader clearance blan
   cells.Temescal[iRI] === 4 && cells.Temescal[iRR] === 0.62 && cells.Temescal[iRC] === '');
 check('1f IncidentCount and ClearanceRate keep the engine\'s own values',
   cells.Temescal[H.indexOf('IncidentCount')] === 6 && cells.Temescal[H.indexOf('ClearanceRate')] === 0.3);
-check('1g the engine-column list names exactly the three no reader is handed',
-  JSON.stringify(sb.CRIME_ENGINE_COLS) === JSON.stringify(['IncidentCount', 'ClearanceRate', 'ReportingRate']));
+check('1g the engine-column list starts with the three no reader is handed (engine.400 adds the full-count kinds and the carries)',
+  JSON.stringify(sb.CRIME_ENGINE_COLS.slice(0, 3)) === JSON.stringify(['IncidentCount', 'ClearanceRate', 'ReportingRate']) && sb.CRIME_ENGINE_COLS.length === 8);
 
 // ── Phase 4: arrests ÷ reported into the queued array ─────────────────────────────────────
 const svc = require('../phase04-events/careJusticeService.js');

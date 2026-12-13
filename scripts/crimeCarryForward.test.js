@@ -90,14 +90,14 @@ console.log('═══ 1 — first run seeds the level from last cycle\'s observ
   check('1c every hood carries all three level columns as finite numbers',
     NM.every(h => [r.written[h].propertyLevel, r.written[h].violentLevel, r.written[h].qolLevel].every(x => isFinite(x) && x > 0)));
   // engine.399: 13 → 16 on purpose (ReportedIncidents, ReportingRate, ReportedClearance at N–P)
-  check('1d the row data written to the tab carries 16 columns in CRIME_METRICS_HEADERS order (engine.235 K–M, engine.399 N–P)',
-    sb.CRIME_METRICS_HEADERS.length === 16 && sb.crimeMetricsRowData_('X', dt, 107).length === 16 && sb.crimeMetricsRowData_('X', dt, 107)[7] === dt.propertyLevel);
+  check('1d the row data written to the tab carries 24 columns in CRIME_METRICS_HEADERS order (engine.235 K–M, engine.399 N–P, engine.400 Q–X)',
+    sb.CRIME_METRICS_HEADERS.length === 24 && sb.crimeMetricsRowData_('X', dt, 107).length === 24 && sb.crimeMetricsRowData_('X', dt, 107)[7] === dt.propertyLevel);
   check('1d2 the reported pair lands at N–O, the reader clearance cell P is blank until Phase 4 fills it',
     (() => { const row = sb.crimeMetricsRowData_('X', dt, 107), H = sb.CRIME_METRICS_HEADERS;
       return row[H.indexOf('ReportedIncidents')] === dt.reportedIncidentCount && row[H.indexOf('ReportingRate')] === dt.reportingRate &&
         row[H.indexOf('ReportedClearance')] === '' && Number.isInteger(dt.reportedIncidentCount); })());
-  check('1d3 a caller with no reported fields writes blanks, never undefined (seedCrimeMetricsFromProfiles_)',
-    (() => { const row = sb.crimeMetricsRowData_('X', { propertyCrimeIndex: 40 }, 107); return row.length === 16 && row.slice(13).every(v => v === ''); })());
+  check('1d3 a caller with no reported fields writes blanks, never undefined — and (engine.400) a blank response time and clearance, never 8 / 0.35',
+    (() => { const row = sb.crimeMetricsRowData_('X', { propertyCrimeIndex: 40 }, 107); return row.length === 24 && row.slice(13).every(v => v === '') && row[3] === '' && row[4] === ''; })());
   check('1e a blank level cell reads null, never 0 (getCrimeMetrics_ contract)',
     (() => { const rows = [['Neighborhood', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'IncidentCount', 'LastUpdated', 'PropertyLevel', 'ViolentLevel', 'QolLevel'], ['H', 40, 30, 8, 0.3, 4, 106, '', '', '']];
       sb.getCrimeMetrics_ = undefined; load(sb, 'utilities/ensureCrimeMetrics.js');

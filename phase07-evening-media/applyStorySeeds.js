@@ -835,7 +835,8 @@ function applyStorySeeds_(ctx) {
     ));
   } else if (reportingGap >= 0.06 && trueIncidentCount > 5) {
     seeds.push(makeSeed(
-      "Underreporting pattern detected. Trust or fatigue? Community voices needed.",
+      // engine.399 (builder 2026-12-12, "Your words approved")
+      "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed.",
       'CIVIC', '', 2, 'qol'
     ));
   }

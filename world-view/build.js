@@ -40,11 +40,16 @@ function kindOf(tag, text) {
   if (/^(Retirement|Promotion|Graduation|PostCareer|Career-Hired|Business-Owner)/.test(t)) return ['m', 0];
   if (/^QoL/.test(t)) return /-Down-/.test(t) ? ['h', 6] : ['p', 6];
   if (/^(Household|Relationship|Alliance)/.test(t)) return ['t', 2];
-  if (/^(Strain|Friction|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];
+  if (/^(Strain|Friction|Stumble|Rivalry|BoundaryCompromised|Recovering)/.test(t)) return ['h', 3];   // Stumble: the pressure family's first-breach state, beside Friction and Strain
   // the legend's colors for the tags the engine writes most: a tie made or kept and a family line are "family and
   // ties"; a tie gone quiet or a falling-out is "a hard week". Color only: they lead no sooner than before.
   if (t === 'Bond' || t === 'ConnectionMaintained' || /-Family-Up-[A-Z]$/.test(t)) return ['t', 6];
   if (t === 'ConnectionWithdrawn' || t === 'TrustGuarded') return ['h', 6];
+  // infrastructure.22 K5: a bad week's own lines — a Setback (a ticket, a mail theft, a lost package: composure -5), a layoff
+  // (Career-Layoff, composure -5 and drive -2, the dial map's "Setback with a drive cost"), a settled casino loss
+  // (Casino-Loss-S|M|L), a venture closed (RoutineRetrenched) — take the hard color and lead nothing: rank 6, the rank a
+  // layoff and a ticket already had ("A layoff does not lead"; scripts/worldViewCardLead.test.js pins Setback at 6).
+  if (t === 'Setback' || t === 'Career-Layoff' || t === 'RoutineRetrenched' || /^Casino-Loss-[SML]$/.test(t)) return ['h', 6];
   if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
   if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];

@@ -701,7 +701,16 @@ function deriveBaylightOpenings_(ctx, currentCycle) {
   var cycleCol = findColumnIndex_(headers, ['Cycle', 'cycle']);
   var seasonTypeCol = findColumnIndex_(headers, ['SeasonType', 'seasontype']);
   var teamsCol = findColumnIndex_(headers, ['TeamsUsed', 'teamsused', 'Team', 'team']);
-  if (cycleCol === -1 || seasonTypeCol === -1 || teamsCol === -1) return opened;
+  if (cycleCol === -1 || seasonTypeCol === -1 || teamsCol === -1) {
+    // infrastructure.22: a missing column read as "no stadium has opened" with no word. All three exist live
+    // (Oakland_Sports_Feed: Cycle, SeasonType, TeamsUsed), so this never fires today. Return unchanged.
+    var noCols = new Error('deriveBaylightOpenings_: Oakland_Sports_Feed missing ' +
+      [cycleCol === -1 ? 'Cycle' : '', seasonTypeCol === -1 ? 'SeasonType' : '', teamsCol === -1 ? 'TeamsUsed' : '']
+        .filter(function(n) { return n; }).join(', ') + ' — no Baylight opening can be read');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase2-SportsSeason', noCols);
+    else Logger.log(noCols.message);
+    return opened;
+  }
 
   for (var i = 1; i < data.length; i++) {
     var row = data[i];

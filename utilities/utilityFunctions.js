@@ -260,6 +260,8 @@ function getSimSpreadsheetId_() {
     }
   } catch (e) {
     // PropertiesService not available (e.g., testing context)
+    // infrastructure.22: in Apps Script this falls back to the LIVE id without a word — say so. Fallback unchanged.
+    if (typeof Logger !== 'undefined') Logger.log('AIM-GUARD: getSimSpreadsheetId_ could not read SIM_SSID (' + (e && e.message) + ') — using the default (live) spreadsheet id');
   }
   return DEFAULT_SIM_SSID;
 }
@@ -287,7 +289,11 @@ function openSimSpreadsheet_() {
   try { container = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) { container = null; }
   if (container && container.getId && container.getId() !== targetId) {
     var allow = null;
-    try { allow = PropertiesService.getScriptProperties().getProperty('ALLOW_CROSS_TARGET'); } catch (e2) { allow = '1'; }
+    try { allow = PropertiesService.getScriptProperties().getProperty('ALLOW_CROSS_TARGET'); } catch (e2) {
+      allow = '1';
+      // infrastructure.22: the guard stood down here silently (unknown state does not block) — say so. Fallback unchanged.
+      if (typeof Logger !== 'undefined') Logger.log('AIM-GUARD: openSimSpreadsheet_ could not read ALLOW_CROSS_TARGET (' + (e2 && e2.message) + ') — not blocking; bound to ' + container.getId() + ', aimed at ' + targetId);
+    }
     if (allow !== '1') {
       throw new Error('AIM-GUARD: this script is bound to sheet ' + container.getId() +
         ' but is aimed at ' + targetId + '. Nothing was written. If this is a sandbox copy, ' +

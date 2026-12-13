@@ -241,7 +241,7 @@ try {
     .sort((a, b) => b.cycle - a.cycle)
     .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; if (nameOnRecord(id) !== String(c.name || '').trim()) { console.warn('world-view: the article index gives ' + id + ' the name "' + c.name + '", the ledger "' + nameOnRecord(id) + '"; not listed in the paper'); return; } seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
 } catch (e) { console.warn('world-view: the article index was not read (' + e.message + '); no "in the paper" lines'); }
-// This week against last (CHANGED=1; off until seen): what two rows of the dump — this week's tab and last week's
+// This week against last (on by default since 2026-12-13; CHANGED=0 leaves it out): what two rows of the dump — this week's tab and last week's
 // (output/beats/prev/, stamped the cycle before) — say changed for a person, before and after as the rows have them.
 // Home (Household_Ledger: the one active household listing them each week): its street (only when it is the ledger's
 // home this week), rented or owned. Not its HouseholdType: the reconcile re-derives it each cycle from the head's status
@@ -255,7 +255,7 @@ try {
 // Career-FieldChange or Advancement line, so a roster change with no line is an edit outside the engine); a row with
 // no row the other week (a new tie is on "People they know" as "On record since week …"); a tie's BondType (the
 // engine's Bond lines say it); who else is in the household.
-const CHANGED = process.env.CHANGED === '1', changedOf = new Map(), changedCount = { home: 0, tie: 0, said: 0 };
+const CHANGED = process.env.CHANGED !== '0', changedOf = new Map(), /* on by default (yes 2026-12-13, from its still, worded as shown); CHANGED=0 builds the page without it */ changedCount = { home: 0, tie: 0, said: 0 };
 const HOME_SAID = /^(Relocation|Sports-Moved|Wedding|Divorce|Birth|Death)|^(Home|LifeEvent-Home-(Up|Down)-L)$/;
 let changedPrev = null;
 if (CHANGED) {

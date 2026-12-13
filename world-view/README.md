@@ -120,7 +120,7 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 | A seat's week on the holder's own page | `SEATWEEK=0` turns it off | **ON by default (yes 12-13, from its still)** | §A seat's week |
 | Two people, one moment | `PAIR=1` | built: the played-catch pairs (C119 14, bench C120 21), evening; which shared moments are on the pavement is a tag rule that waits on a ruling | §Two people, one moment |
 | The slip on the wall | `SLIPS=0` turns it off | **ON by default (yes 12-13, from its still)** | §The slip on the wall |
-| This week against last | `CHANGED=1` | built: home street, rented / owned, a tie's status | §This week against last |
+| This week against last | `CHANGED=0` turns it off | **ON by default (yes 12-13, from its still, the words as shown: the sheet's own values).** Home street, rented / owned, a tie's status | §This week against last |
 | Hood variety | per street (`yes` on its hoods.js TECH entry) | **West Oakland, Baylight District and Brooklyn ON by default (each a yes 12-13, from its still).** `TECH=1` is the look-test for a street added later without a yes; `TECH=0` builds none; a proposal table for eight more | §Hood variety |
 
 Review (agy, 12-13; `output/antigravity/2026-12-13-review-wv-switches-diff.md` HOLD, 23 rows → folded → `…-rereview.md` HOLD, 10 rows → fixed in place; no third round). From the re-review: a night place over the road is a walk only for someone who crosses (on their own, not posted) — otherwise no walk and they are in (`life-people.js`, inside the night block); the `switch` rule also holds PAIR; the page-wide "no street wears it" failure is gone (each eligible street is held to wearing it; a week with none eligible passes); PAIR tests for the switch against the page and for code outside its blocks. Left open from it: the TECH rule does not recompute the new blocks' count or sizes (drawn dress, no fact rides on it); PAIR tests for a placed line and a pair split across two streets; with the day running a standing pair skips its look-around draws, so walkers that evening differ from the page without the switch.
@@ -194,7 +194,9 @@ The idea (§Next up, Ideas): city hall's "Worked this week" (work list N15) also
 - **Proof:** C119 and bench C120 off: `cmp` identical, page check PASS. On: page check PASS (C119 "seat week: 6 holder(s)", C120 0); headless load no page error; Denise Carter's three streets, East Oakland tapped, lands on East Oakland.
 - **Open:** the street link goes to the street, not to the initiative's notice on it; the words need a yes before the switch goes on.
 
-## This week against last on a person's page (2026-12-13; `CHANGED=1`, off until seen)
+## This week against last on a person's page (2026-12-13; on by default since the yes of 12-13, `CHANGED=0` builds without it)
+
+**12-13: approved from its still, worded as shown (rented / owned, active / dormant / resolved / severed as the sheet has them) — on by default.** Proof at the change: `CHANGED=0` byte-identical to the default page before, on C119 and C120; default page check PASS. Below, "`CHANGED=1`" / "the switch" is as written before this.
 
 The idea (§Next up, Ideas): a person's page says what changed for them since last week. The dump carries the week before in `output/beats/prev/` (every beat tab and its own `meta.json`; the ledger snapshot is this week only, so the ledger itself is never compared).
 

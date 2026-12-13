@@ -23,7 +23,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 
 **Goal:** each Cycle every hood's reported incidents, the reporting rate and the clearance a reader sees (arrests ÷ reported) are saved on Crime_Metrics; every reader path that shows incidents or clearance today shows the reported pair instead; the full count and the engine's clearance keep driving charges, arrests and next week's carry, and reach no reader.
 
-**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** world-view/build.js + world-view/template.html (`NUM_CRIME` and its labels, engine-sheet's infrastructure.19 told), phase07-evening-media/applyStorySeeds.js (the two reporting-gap seed lines), scripts/cron-desk-writer.js (`privateRowsOff`, the newsroom pipeline's file) and scripts/cityFeedWriter.js (`rowLine`, the daily news pipeline's file) — one column drop each.
+**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** world-view/build.js + world-view/template.html (`NUM_CRIME` and its labels, engine-sheet's infrastructure.19 told by note 2026-12-12: docs/for-claude-review/2026-12-12-rb-note-es-e399-flight-crime-card.md), phase07-evening-media/applyStorySeeds.js (the two reporting-gap seed lines), scripts/cron-desk-writer.js (`privateRowsOff`, the newsroom pipeline's file) and scripts/cityFeedWriter.js (`rowLine`, the daily news pipeline's file) — one column drop each.
 
 ## Ground truth (2026-12-12, at the line)
 
@@ -48,15 +48,16 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | Chief (worker wake) | whole tab; high/low per column; Citywide by Cycle: incidents total, mean clearance | whole tab less IncidentCount, ClearanceRate, ReportingRate; Citywide: reported total, arrests ÷ reported |
 | DA (worker wake) | Neighborhood, IncidentCount, ClearanceRate, … | ReportedIncidents, ReportedClearance |
 | Work-wake crime pack | IncidentCount, ClearanceRate | the reported pair (the pack is dead today — no wake runs it) |
-| Civic voice packets (+ voice workspaces) | incidents, clearanceRate per hood; totals, mean | the reported pair; city clearance = Σ arrests ÷ Σ reported |
+| Civic voice packets | incidents, clearanceRate per hood; totals, mean | the reported pair; city clearance = Σ arrests ÷ Σ reported |
 | Initiative packets | incidents | ReportedIncidents |
 | Civic office slice | incidents per hood, city mean | ReportedIncidents |
 | Cycle packet (Phase 10; read by desk packets, post-cycle review) | Incidents, ClearanceRate (city) | reported total, Σ arrests ÷ Σ reported |
 | Export artifacts | totalIncidents, avgClearanceRate | the same two as the cycle packet |
 | sheet_read — reporters and workers (`privateRowsOff`) | the raw row | the raw row less IncidentCount, ClearanceRate, ReportingRate |
 | City feed writer record_read (`rowLine`) | the raw row | the raw row less the same three |
-| Oakland week flight (world-view build + template) | Incidents, Clearance rate on each hood's card | the reported pair (Q3); `NUM_CRIME` + the label map, owned by this row, engine-sheet told |
+| Oakland week flight (world-view build + template) | Incidents, Clearance rate on each hood's card | the reported pair (Q3); `NUM_CRIME` + the label map, owned by this row, engine-sheet told by note |
 | Civis journal (Varek) | "recorded incidents rose / fell" on IncidentCount | unchanged — full count ("Stay full count", Q2) |
+| Voice workspaces crime table | `eveningCtx.crimeSnapshot` | unchanged — no writer anywhere (grep), a dead input |
 | Dashboard `/api/neighborhoods` | ClearanceRate | unchanged — the builder's own screen (visual-qa reads it) |
 | Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | the strong seed's words → "Calls to police ran low this week. Why aren't residents calling it in?" (Q4); the milder seed ("Underreporting pattern detected. Trust or fatigue? Community voices needed.") — Q5 |
 
@@ -74,7 +75,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 |---|------|-------|--------|
 | 1 | Builder's call on what the clearance rate means to a reader under A (Q1) | rb · builder | done — "B" 2026-12-12 |
 | 2 | Engine, Design 1–2: ensureCrimeMetrics.js, updateCrimeMetrics.js, careJusticeService.js; buildCyclePacket.js and exportCycleArtifacts.js city lines. Node harness: row data 16 cells (blank last; '' when a caller passes no reported fields — `seedCrimeMetricsFromProfiles_`), the quotient lands in the queued array for an update row and an appended hood, blank at 0 reported, over 1 kept, no `ss` in Phase 4 | rb | done on branch e399 `dd2d2e76c` (engine399ReportedCrime 21/0; crimeCarryForward 62/0 with two pins moved on purpose; careJusticeService 42/0) |
-| 3 | Readers per the table, Design 3–5; each changed line shown to the builder before it lands | rb | built on e399 `0b28a6f3d`; lines shown 2026-12-12. Lands after the first live Cycle that writes N–P (C121): a reader merged earlier would find no reported column and print nothing |
+| 3 | Readers per the table, Design 3–5; each changed line shown to the builder before it lands | rb | built on e399 `0b28a6f3d` + `fc63e8441`: each reader switches on the column (a row with ReportedIncidents → the reported pair and the drops; without → as today), so readers land with the engine push and no window opens; unplanted C119 slice byte-identical to main. Lines shown to the builder 2026-12-12 |
 | 4 | Offline A/B on the C119 dump with the three columns planted from the harness (safety slice and flight done 2026-12-12, `output` A/B in the session scratchpad: 22 hood lines switch, no delta on the switch week, week two deltas on the reported pair; beatSlices PASS with switch-week pins). Chief / DA packs, both sheet_reads, record_read, the work-wake pack: script written, blocked by the spend guard — the builder's unlock (no model call): each reader in the table differs only in its crime lines; every other slice and worker fill byte-identical; suites (beatSlices, workerWake under the spend unlock, newsroomWakePackages) | rb | not started |
 | 5 | Sandbox fire on the exact candidate after C120, live-synced: 22 rows carry the three columns; IncidentCount, ClearanceRate, census judicial intakes, COURT money identical to the base arm; 0 new Engine_Errors | rb | not started |
 | 6 | PROD; read C121 | rb | not started |
@@ -145,3 +146,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — agy plan review HOLD (F1–F6), every finding checked at the line and held; folded: drops in privateRowsOff + record_read, Phase 4 writes into the queued row array, blanks said never zero, G1 trued, G9–G10. Q3 (flight) and Q4 (storm seed) to the builder.
 - 2026-12-12 (research-build) — Q3 ruled "Probably the reported pair" (the flight switches); Q4 "New words approved" (strong storm seed). Q5, the milder seed's words, to the builder.
 - 2026-12-12 (research-build) — Built on branch e399 (worktree /root/GodWorld-e399): engine half `dd2d2e76c`, readers `0b28a6f3d`. Readers land after C121 (first Cycle with N–P). Guarded A/B waits on the unlock; Q5 open.
+- 2026-12-12 (research-build) — Advisor fold: checkpoint saves only after every producer (godWorldEngine2.js checkpointGate_ after Phase10-CommitLedger), so the Phase 4 fill rides the queued array into any resume; readers reworked to switch on the column and land with the engine (`fc63e8441`); voice workspaces' crime input has no writer (left); engine-sheet noted on the flight.

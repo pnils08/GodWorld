@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-12",
   "generator": "scripts/stubEngine.js",
-  "filesScanned": 181,
-  "functionsMapped": 1955,
+  "filesScanned": 183,
+  "functionsMapped": 1967,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -24,6 +24,7 @@
         "phase04-events/faithEventsEngine.js::runFaithEventsEngine_",
         "phase04-events/worldEventsEngine.js::worldEventsEngine_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_",
         "phase05-citizens/civicInitiativeEngine.js::applyNeighborhoodRipple_",
         "phase05-citizens/civicInitiativeEngine.js::checkMayoralVeto_",
@@ -478,6 +479,7 @@
         "phase04-events/faithEventsEngine.js::runFaithEventsEngine_",
         "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
         "phase04-events/generationalEventsEngine.js::runGenerationalEngine_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateGenericCitizens.js::generateGenericCitizens_",
@@ -706,6 +708,7 @@
         "phase05-citizens/bondEngine.js::updateExistingBonds_",
         "phase05-citizens/bondPersistence.js::purgeInactiveBonds_",
         "phase05-citizens/bondPersistence.js::saveRelationshipBonds_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",
         "phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_",
         "phase05-citizens/civicInitiativeEngine.js::applyCivicStageBaseline_",
@@ -796,6 +799,7 @@
         "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_",
         "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
         "phase05-citizens/applyBusinessDynamics.js::bizCoverageDeviation_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase06-analysis/applyShockMonitor.js::applyShockMonitor_",
         "phase07-evening-media/buildContractSeeds.js::buildContractSeeds_",
@@ -3031,8 +3035,10 @@
         "phase04-events/chaosCarsEngine.js::pickCareJusticeTarget_",
         "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
         "phase04-events/chaosCarsEngine.js::runChaosNamedPass_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
+        "phase09-digest/finalizeCycleState.js::compactArrestCarry_",
         "phase09-digest/finalizeCycleState.js::compactCareJusticeCarry_",
         "phase09-digest/finalizeCycleState.js::compactHospitalAdmitCarry_",
         "phase09-digest/finalizeCycleState.js::savePreviousCycleState_",
@@ -3041,6 +3047,12 @@
       ]
     },
     "previousArrestCarry": {
+      "writers": [],
+      "readers": [
+        "phase04-events/careJusticeService.js::runCareJusticeDemand_"
+      ]
+    },
+    "previousCareVisitCarry": {
       "writers": [],
       "readers": [
         "phase04-events/careJusticeService.js::runCareJusticeDemand_"
@@ -3594,6 +3606,37 @@
         "phase05-citizens/bondPersistence.js::saveRelationshipBonds_",
         "phase05-citizens/householdFormationEngine.js::processDivorces_",
         "phase05-citizens/updateCivicApprovalRatings.js::demotionGrudge_"
+      ]
+    },
+    "careVisitEclDraws": {
+      "writers": [
+        "phase05-citizens/careVisitEngine.js::careVisitLine_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::careVisitLine_"
+      ]
+    },
+    "careVisitResult": {
+      "writers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
+        "phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_"
+      ]
+    },
+    "careVisits": {
+      "writers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
+      ]
+    },
+    "careVisitSources": {
+      "writers": [],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
       ]
     },
     "undockedNextCast": {
@@ -4968,6 +5011,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine387Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine391Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine396Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine404Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",
@@ -5089,6 +5133,7 @@
         "phase04-events/generationalEventsEngine.js::applyMilestone_",
         "phase04-events/generationalEventsEngine.js::createChildRow_",
         "phase05-citizens/bondEngine.js::appendBondLifeLine_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/educationCareerEngine.js::stampPromotion_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
@@ -5123,6 +5168,7 @@
         "phase04-events/generationalEventsEngine.js::createChildRow_",
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/bondEngine.js::appendBondLifeLine_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",
         "phase05-citizens/citizenContextBuilder.js::diagnoseLedgerStructure",
         "phase05-citizens/citizenContextBuilder.js::getLifeHistory_",

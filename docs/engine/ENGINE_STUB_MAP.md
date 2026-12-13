@@ -178,6 +178,9 @@
 - **ensureEngine254Config_(ss)**
   Sheets: World_Config
 
+- **ensureEngine404Config_(ss)**
+  Sheets: World_Config
+
 - **ensureEngine176Config_(ss)**
   Sheets: World_Config
 
@@ -385,6 +388,8 @@
 - **seedCarriedHospitalAdmitCarry_(ctx, S)**
 
 - **seedCarriedArrestCarry_(ctx, S)**
+
+- **seedCarriedCareVisitCarry_(ctx, S)**
 
 - **seedCarriedCareJusticeCarry_(ctx, S, key, field, label)**
 
@@ -997,7 +1002,7 @@
 - **careJusticeTrackedByHood_(ctx)**
 
 - **runCareJusticeDemand_(ctx)**
-  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.cycleId, S.neighborhoodDemographics, S.previousArrestCarry, S.previousHospitalAdmitCarry, S.worldPopulation
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.cycleId, S.neighborhoodDemographics, S.previousArrestCarry, S.previousCareVisitCarry, S.previousHospitalAdmitCarry, S.worldPopulation
   Writes: S.careJusticeDemand
   Config: ctx.config.careJusticeExposureDial, ctx.config.cycleCount
 
@@ -1680,6 +1685,22 @@
 
 - **upgradeBondSheetSchema_(ctx)**
   Sheets: Relationship_Bonds
+
+### careVisitEngine.js
+- **careVisitEligibleIndex_(ctx)**
+
+- **careVisitWordedKinds_(S)**
+
+- **careVisitLine_(ctx, rng, kind)**
+  Reads: S.careVisitEclDraws
+  Writes: S.careVisitEclDraws
+
+- **runCareVisitPass_(ctx)**
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.careVisitResult, S.careVisitSources, S.careVisits, S.cycle, S.cycleId, S.season
+  Writes: S.careVisitResult, S.careVisits
+  Config: ctx.config.cycleCount
+  Sheets: LifeHistory_Log
+  RNG: ctx.rng / safeRand_(ctx)
 
 ### casinoLedgerEngine.js
 - **casinoClamp_(n, lo, hi)**
@@ -4007,6 +4028,9 @@
   Reads: S.careJusticeDemand
 
 - **compactArrestCarry_(S)**
+  Reads: S.careJusticeDemand
+
+- **compactCareVisitCarry_(S)**
 
 - **compactCareJusticeCarry_(S, field)**
   Reads: S.careJusticeDemand
@@ -4078,7 +4102,7 @@
   Sheets: Hospital_Ledger
 
 - **persistCareJusticeCensus_(ctx)**
-  Reads: S.absoluteCycle, S.careJusticeDemand, S.careJusticeWriteStatus, S.cycleId, S.hospitalEvents, S.judicialEvents
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.careJusticeWriteStatus, S.careVisitResult, S.cycleId, S.hospitalEvents, S.judicialEvents
   Sheets: Hospital_Ledger
 
 - **persistJudicialLedger_(ctx)**
@@ -4372,6 +4396,8 @@
 
 - **careJusticeBlank_(row)**
 
+- **careJusticeVisitRows_(cycle, scopes, visits, blankCovered)**
+
 - **validateCareJusticeCensus_(rows)**
 
 - **careJusticeCensusRowValues_(row)**
@@ -4412,6 +4438,15 @@
 - **careJusticeMethodVersion_(row)**
 
 - **careJusticeHospitalStrain_(input)**
+
+### careVisitConfig.js
+- **careVisitKindByKey_(key, kinds)**
+
+- **careVisitKindEligible_(kind, season, lifeState)**
+
+- **careVisitKindFor_(rng, kinds, season, lifeState)**
+
+- **careVisitPlaceFor_(biz, hood)**
 
 ### chaosCarsConfig.js
 - **validateOutcome(outcomeText)**
@@ -5325,5 +5360,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 181
-**Functions mapped:** 1955
+**Files scanned:** 183
+**Functions mapped:** 1967

@@ -835,4 +835,8 @@ test('the night part (NIGHTPART): each person\'s night lines as written, where t
   failsWith(/^nightpart .*no night line/, f => { f.build.data.nightPart = 1; f.person.nt = { l: ['SYNTHETIC invented night'] }; f.second = structuredClone(f.build); });
   // on, and a person with night lines carries none
   failsWith(/^nightpart /, f => { nights(f); delete f.person.nt; f.second = structuredClone(f.build); });
+  // the switch as built against the page: on and data.nightPart lost (with every nt) fails; off and carrying it fails
+  { const f = fixture(); nights(f); f.build.NIGHTPART = true; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^switch "NIGHTPART": built with NIGHTPART=1 and the page carries no data\.nightPart/, f => { nights(f); f.build.NIGHTPART = true; delete f.build.data.nightPart; delete f.person.nt; f.second = structuredClone(f.build); });
+  failsWith(/^switch "NIGHTPART": built without NIGHTPART and the page carries data\.nightPart/, f => { nights(f); f.build.NIGHTPART = false; f.second = structuredClone(f.build); });
 });

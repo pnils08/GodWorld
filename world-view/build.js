@@ -1198,7 +1198,7 @@ if (MONEY) {
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
-Object.assign(module.exports, { TECH, SLIPS, MONEY }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
+Object.assign(module.exports, { TECH, SLIPS, MONEY, NIGHTPART }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
 if (require.main === module) {
 const tpl = gate(fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8'), 'TECH', TECH); // (TECH's one line in the template: kept only with the switch)
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');

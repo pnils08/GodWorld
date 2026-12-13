@@ -440,7 +440,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
   // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
-  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
+  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money'], ['NIGHTPART', 'nightPart']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
   if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {})) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
     const why = Array.isArray(te?.why) ? te.why : [];
     if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');

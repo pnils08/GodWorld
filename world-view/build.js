@@ -1186,7 +1186,7 @@ if (MONEY) {
     const rows = treasuryRows.filter(t => ws(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPop(t.Note) }));
     const o = {}; if (rows.length) o.rows = rows;
     const left = ws(r.BudgetRemaining), of = ws(r.BudgetTotal);
-    if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+    if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0 && Number(left) >= 0 && Number(left) <= Number(of)) { o.left = Number(left); o.of = Number(of); } // (only a figure inside its budget: none below 0, none above the total)
     if (o.rows || o.left != null) mo[id] = o;
   });
   data.money = mo;
@@ -1198,7 +1198,7 @@ if (MONEY) {
 const gate = (src, tag, on) => on ? src.split('/*' + tag + '{*/').join('').split('/*}' + tag + '*/').join('') : src.replace(new RegExp('/\\*' + tag + '\\{\\*/[\\s\\S]*?/\\*\\}' + tag + '\\*/', 'g'), '');
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
 module.exports = { gate, SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead, TECH_FURN };
-Object.assign(module.exports, { TECH, SLIPS }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
+Object.assign(module.exports, { TECH, SLIPS, MONEY }); // the switches as built: the check fails a page whose data lacks what its switch adds, or carries it without the switch
 if (require.main === module) {
 const tpl = gate(fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8'), 'TECH', TECH); // (TECH's one line in the template: kept only with the switch)
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');

@@ -732,6 +732,18 @@ test('follow the money: the treasury rows that name the initiative, and what is 
   failsWith(/^imoney "INIT-SYN": the page holds/, f => mk(f, { treasury: [ap, { Cycle: '115', Entry: 'RENEWAL', Amount: '-5', Counterparty: 'INIT-SYN', BalanceAfter: '95', Note: 'SYNTHETIC renewal' }] })); // a second row of the week left off
   failsWith(/^imoney "INIT-SYN": the rows give it money to show, the page shows none/, f => { mk(f); f.build.data.money = {}; f.second = structuredClone(f.build); });
   failsWith(/^imoney "INIT-NONE": no initiative notice on the page has this id/, f => { mk(f); f.build.data.money['INIT-NONE'] = { left: 1, of: 1 }; f.second = structuredClone(f.build); });
+  // what is left only inside its budget: below 0 or above the total, no figure (the week's row still shown)
+  for (const bad of ['-500', '3000000']) {
+    const mkBad = (f, money) => { mk(f, { money }); f.sources.initiatives[0].BudgetRemaining = bad; return f; };
+    assert.deepEqual(check(mkBad(fixture(), { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }] })), []);
+    failsWith(/^imoney "INIT-SYN": the page holds/, f => mkBad(f, { rows: [{ amt: -2500000, cp: 'INIT-SYN', note: 'funded in full' }], left: Number(bad), of: 2500000 }));
+  }
+  // the notices it hangs on come from the tracker, not the page: an initiative with no notice on the page is still owed its money
+  failsWith(/^imoney "INIT-SYN": the rows give it money to show, the page shows none/, f => { mk(f); f.hood.notes = []; f.build.data.money = {}; f.second = structuredClone(f.build); });
+  // the switch as built against the page
+  { const f = mk(fixture()); f.build.MONEY = true; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^switch "MONEY": built with MONEY=1 and the page carries no data\.money/, f => { mk(f, { noMoney: true }); f.build.MONEY = true; f.second = structuredClone(f.build); });
+  failsWith(/^switch "MONEY": built without MONEY and the page carries data\.money/, f => { mk(f); f.build.MONEY = false; f.second = structuredClone(f.build); });
 });
 test('follow the money: with the switch off the page carries none of its code', () => {
   const { gate } = require('../world-view/build.js');

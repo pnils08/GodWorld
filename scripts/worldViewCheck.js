@@ -297,14 +297,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const wsp = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), noPopM = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
       const tab = sources.treasury || [], now = tab.filter(r => String(r.Cycle) === String(build.CYCLE));
       const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(wsp(r.Entry)) && wsp(r.Counterparty)).map(r => wsp(r.Counterparty)));
-      const noted = new Set(); for (const h of build.data.hoods || []) for (const nt of h?.notes || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id); for (const nt of build.data.notesElsewhere || []) if (nt?.k === 'i' && nt.id) noted.add(nt.id);
+      // the initiatives with a notice, from the tracker (the notices rule's own filter: a Name and a Status, not failed; it proves each is on the page)
+      const noted = new Set(); for (const r of sources.initiatives || []) { const st = wsp(r.Status).toLowerCase(); if (wsp(r.Name) && st && st !== 'failed' && wsp(r.InitiativeID)) noted.add(wsp(r.InitiativeID)); }
       const want = {};
       for (const r of sources.initiatives || []) {
         const id = wsp(r.InitiativeID); if (!id || !noted.has(id)) continue;
         const rows = now.filter(t => wsp(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPopM(t.Note) }));
         const o = {}; if (rows.length) o.rows = rows;
         const left = wsp(r.BudgetRemaining), of = wsp(r.BudgetTotal);
-        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0) { o.left = Number(left); o.of = Number(of); }
+        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0 && Number(left) >= 0 && Number(left) <= Number(of)) { o.left = Number(left); o.of = Number(of); }
         if (o.rows || o.left != null) want[id] = o;
       }
       for (const [id, got] of Object.entries(imoney)) {
@@ -439,7 +440,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
   // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
-  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
+  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
   if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {})) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
     const why = Array.isArray(te?.why) ? te.why : [];
     if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');

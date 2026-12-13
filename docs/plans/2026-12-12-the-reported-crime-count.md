@@ -17,13 +17,13 @@ pointers:
 
 # The Reported Crime Count Plan
 
-**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"**
+**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"**
 
 Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no change to the arrest base; the 2026-09-29 rarity stands). A cron is a life in the world; never hand it Civis's method (2026-12-10, memory untracked-crime-is-the-city-not-a-gap).
 
 **Goal:** each Cycle every hood's reported incidents, the reporting rate and the clearance a reader sees (arrests ÷ reported) are saved on Crime_Metrics; every reader path that shows incidents or clearance today shows the reported pair instead; the full count and the engine's clearance keep driving charges, arrests and next week's carry, and reach no reader.
 
-**Rows:** engine.399 · **Owner:** research-build · **Files owned by this row outside the engine:** scripts/cron-desk-writer.js (one entry in `SHEET_READ_DROP_COLS`, the newsroom pipeline's file).
+**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** scripts/cron-desk-writer.js (one entry in `SHEET_READ_DROP_COLS`, the newsroom pipeline's file).
 
 ## Ground truth (2026-12-12, at the line)
 
@@ -52,7 +52,7 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | Cycle packet (Phase 10; read by desk packets, post-cycle review) | Incidents, ClearanceRate (city) | reported total, Σ arrests ÷ Σ reported |
 | Export artifacts | totalIncidents, avgClearanceRate | the same two as the cycle packet |
 | sheet_read (every desk with the tool) | the raw row | the raw row less IncidentCount, ClearanceRate, ReportingRate |
-| Civis journal (Varek) | "recorded incidents rose / fell" on IncidentCount | Q2 |
+| Civis journal (Varek) | "recorded incidents rose / fell" on IncidentCount | unchanged — full count ("Stay full count", Q2) |
 | Dashboard `/api/neighborhoods` | ClearanceRate | unchanged — the builder's own screen (visual-qa reads it) |
 | Reporting-gap story seed | "gap between reported and actual incidents" | held — never fired C101–C119 (crime-readers plan) |
 
@@ -90,8 +90,8 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 ## Open questions
 
 - ~~Q1~~ **Ruled 2026-12-12: "B"** (readers see arrests ÷ reported). Was: arrests come from the full count, so a reader who multiplies the reported count by the clearance rate gets fewer arrests than the week shows (C119: 84 × 0.22 ≈ 18 against 30). Leave the rate as it is, or show readers arrests over reported?
-- Q2: Varek's Civis journal says whether "recorded incidents" rose or fell. Civis is his company and holds the full count. Keep it on the full count, or the reported count like everyone else?
-- engine.376 (the cleared-case count behind the clearance rate): the count is the census's per-hood arrests, saved every Cycle, and it is B's numerator. Proposed: close engine.376 into this row.
+- ~~Q2~~ **Ruled 2026-12-12: "Stay full count".** Was: Varek's Civis journal says whether "recorded incidents" rose or fell. Civis is his company and holds the full count. Keep it on the full count, or the reported count like everyone else?
+- ~~engine.376~~ **Ruled 2026-12-12: "Yes"** — closed into this row: the cleared-case count is the census's per-hood arrests, saved every Cycle, B's numerator.
 
 ## Reviews reconciled
 
@@ -104,3 +104,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — Created; builder chose A (readers see the reported count only). Q1 on the clearance rate put to him.
 - 2026-12-12 (research-build) — Q1 ruled "B": the clearance rate a reader sees is arrests divided by the reported count. Design next: hood-level series C110–C119, every raw path to the row.
 - 2026-12-12 (research-build) — Design written: three new columns (reported incidents, reporting rate, reader clearance from Phase 4), one kit helper, sheet_read and the chief's table drop the engine's three. Hood series C110–C119 checked (G6). Q2 (Civis journal) open.
+- 2026-12-12 (research-build) — Q2 ruled "Stay full count" (Civis journal unchanged); engine.376 closed into this row ("Yes"). agy plan review in flight.

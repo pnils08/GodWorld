@@ -42,8 +42,8 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Full run on main (runner), triage list | rb | running 2026-12-13 |
-| 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | not started |
+| 1 | Full run on main (runner), triage list | rb | done 2026-12-13 — 357 pass, 4 fail (lib/mags.searchDisk, lib/wakePerception, scripts/testNeighborhoodLoop, scripts/wakeHealthPerception), 38 skipped because their code reaches a paid client (maraM1 among them: unverified, not run) |
+| 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | 5 dispatched 2026-12-13: wakePerception pair (K1), neighborhood loop (K2), mags search leak, the five untracked-file tests (K4), card tag classes (K5) |
 | 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | not started |
 | 4 | Re-run the full suite on main; close | rb | not started |
 
@@ -60,3 +60,4 @@ pointers:
 ## Changelog
 
 - 2026-12-13 (research-build) — Opened on the builder's word; runner written (skips paid-client code); first full run on main.
+- 2026-12-13 (research-build) — Full run on main: 357 pass, 4 fail, 38 skipped (paid-client reach). Five agents dispatched, one cluster each, own worktrees.

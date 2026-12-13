@@ -70,3 +70,18 @@ test('a bad week\'s own lines take the hard color: a ticket, a layoff, a lost be
   assert.deepEqual(kindOf('Health', 'slept badly for a few nights running'), ['p', 6]);
   assert.deepEqual(kindOf('Care-Visit|care_visit|kind:migraine'), ['p', 6]);
 });
+
+test('a graded -Down- line in the Work / Media families takes the hard color at the family\'s own rank (infrastructure.22)', () => {
+  // the rank-4 family (Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver) and the rank-9 family (Advancement|Media|Undocked-Audience|Reputation|Business-Gain)
+  for (const t of ['Work-Drive-Down-S', 'Education-Composure-Down-S', 'Community-Composure-Down-M', 'Faith-Warmth-Down-S', 'Cultural-Drive-Down-L']) assert.deepEqual(kindOf(t, 'a line'), ['h', 4], t);
+  for (const t of ['Media-Composure-Down-S', 'Media-Sociability-Down-S', 'Media-Warmth-Down-S', 'Reputation-Sociability-Down-S', 'Undocked-Audience-Fandom-Down-S']) assert.deepEqual(kindOf(t, 'a line'), ['h', 9], t);
+  // the -Up- and bare forms are as they were
+  for (const t of ['Work-Drive-Up-M', 'Education-Drive-Up-S', 'Community-Warmth-Up-S', 'BoundaryKept', 'Maneuver-Climb', 'Maneuver-Hold']) assert.deepEqual(kindOf(t, 'a line'), ['p', 4], t);
+  for (const t of ['Media-Sociability-Up-S', 'Media-Warmth-Up-S', 'Media', 'Reputation', 'Advancement', 'Undocked-Audience', 'Business-Gain']) assert.deepEqual(kindOf(t, 'a line'), ['p', 9], t);
+  // the color moved, the order did not: a hard Media line still leads after an ordinary day's line, and a hard Work line sits at rank 4
+  assert.equal(lead([['Media-Composure-Down-S', 'a hard media line'], ['Neighborhood-Sociability-Up-M', 'a quiet afternoon']]), 'a quiet afternoon');
+  assert.equal(lead([['Neighborhood-Sociability-Up-M', 'a quiet afternoon'], ['Work-Drive-Down-S', 'a hard work line']]), 'a hard work line');
+  assert.equal(rank('Media-Composure-Down-S'), rank('Media-Composure-Up-S')); assert.equal(rank('Work-Drive-Down-S'), rank('Work-Drive-Up-S'));
+  // a bookkeeping line in these families keeps its quiet color
+  assert.deepEqual(kindOf('Advancement-Drive-Down-S', 'Updated to Tier 3'), ['p', 9]);
+});

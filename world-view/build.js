@@ -50,8 +50,10 @@ function kindOf(tag, text) {
   // (Casino-Loss-S|M|L), a venture closed (RoutineRetrenched) — take the hard color and lead nothing: rank 6, the rank a
   // layoff and a ticket already had ("A layoff does not lead"; scripts/worldViewCardLead.test.js pins Setback at 6).
   if (t === 'Setback' || t === 'Career-Layoff' || t === 'RoutineRetrenched' || /^Casino-Loss-[SML]$/.test(t)) return ['h', 6];
-  if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return ['p', 4];
-  if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return ['p', 9];
+  // infrastructure.22: these two families keep their rank, but a graded -Down- line in them (Media-Composure-Down-S,
+  // Work-Drive-Down-S) lowered the citizen's dial: it takes the hard color at the family's own rank, as PostCareer and QoL do.
+  if (/^(Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver)/.test(t)) return /-Down-[A-Z]$/.test(t) ? ['h', 4] : ['p', 4];
+  if (/^(Advancement|Media|Undocked-Audience|Reputation|Business-Gain)/.test(t)) return /-Down-[A-Z]$/.test(t) ? ['h', 9] : ['p', 9];
   if (/^Sports/.test(t)) return ['s', 5];
   if (/-Down-/.test(t)) return ['h', 6];
   return ['p', 6];

@@ -85,12 +85,15 @@ const ledgerEarly = new Map(fs.readFileSync(path.join(__dirname, '..', 'output',
 // week's lines, the printed pieces and the death notice still name them. Who they were is read off that row
 // (scripts/dumpLedger.js writes it beside the ledger snapshot, same stamp). An exit of an earlier cycle is not read:
 // that person is off the page as before. A missing or older file reads as nobody gone.
+// isGoneRow: the one test of an archive row, here and in scripts/worldViewCheck.js (exported) — an exit stamped this
+// cycle as a whole number ("120", not "120.0" or blank) on a whole citizen id.
+const isGoneRow = (o, cycle) => !!o && /^\d+$/.test(String(o.ExitCycle == null ? '' : o.ExitCycle).trim()) && Number(o.ExitCycle) === Number(cycle) && /^POP-\d{5}$/.test(String(o.POPID || ''));
 const goneNow = new Map();
 try {
   const am = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'citizen_archive_snapshot.meta.json'), 'utf8'));
-  if (String(am.cycle) !== CYCLE) console.warn('world-view: the citizen archive snapshot is C' + am.cycle + ', the week C' + CYCLE + '; nobody read as gone this week');
+  if (Number(am.cycle) !== Number(CYCLE)) console.warn('world-view: the citizen archive snapshot is C' + am.cycle + ', the week C' + CYCLE + '; nobody read as gone this week');
   else fs.readFileSync(path.join(__dirname, '..', 'output', 'citizen_archive_snapshot.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
-    .forEach(o => { if (String(o.ExitCycle).trim() === CYCLE && o.POPID && !ledgerEarly.has(o.POPID)) goneNow.set(o.POPID, o); });
+    .forEach(o => { if (isGoneRow(o, CYCLE) && !ledgerEarly.has(o.POPID)) goneNow.set(o.POPID, o); });
 } catch (e) { console.warn('world-view: no citizen archive snapshot (' + e.message + '); nobody read as gone this week'); }
 const rowName = L => (L ? (L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim()) : '');
 // the name on record: the ledger's, else the archive row of someone who left this cycle
@@ -189,7 +192,7 @@ const nightAt = new Map(), nightOf = new Map(), paidOf = new Map();
 lifeAll.forEach(r => {
   const tags = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== CYCLE || tags.indexOf('source:prevEvening') < 0 || !r.POPID) return;
   const bid = (tags.find(t => t.indexOf('biz:') === 0) || '').slice(4).trim(); if (!bid) return;
-  if (!nightAt.has(bid)) nightAt.set(bid, []); nightAt.get(bid).push({ id: r.POPID, n: r.Name || nameOfEarly(r.POPID), x: String(r.EventText || '').trim() });
+  if (!nightAt.has(bid)) nightAt.set(bid, []); nightAt.get(bid).push({ id: r.POPID, n: r.Name || nameOnRecord(r.POPID), x: String(r.EventText || '').trim() });
   if (!nightOf.has(r.POPID)) nightOf.set(r.POPID, bid);
 });
 let treasuryRows = []; try { treasuryRows = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { console.warn('world-view: no City_Treasury in the dump; no city money shown'); }
@@ -255,11 +258,11 @@ const notShown = [];
 notShownEarly.forEach(id => notShown.push({ n: id, role: '', why: 'no name on the ledger or on their lines' }));
 loose.forEach((rows, id) => {
   if (placed.has(id)) return;
-  const L = ledger.get(id), home = L && String(L.Neighborhood || '').trim(), name = nameOf(id);
+  const L = ledger.get(id), G = L ? null : goneNow.get(id), home = L && String(L.Neighborhood || '').trim(), name = nameOnRecord(id);
   if (!name) return;
   rows.sort((a, b) => a[0] - b[0]);
   if (home && byHood[home]) byHood[home].people[id] = { id, n: name, c: rows.length, pr: rows[0][0], k: rows[0][1], x: rows[0][2], all: rows, noPlace: 1 };
-  else notShown.push({ n: name, role: L && L.RoleType ? String(L.RoleType).trim() : '', why: 'no neighborhood on this week\'s lines' });
+  else notShown.push({ n: name, role: (L || G) && (L || G).RoleType ? String((L || G).RoleType).trim() : '', why: 'no neighborhood on this week\'s lines' });
 });
 
 // A business's own ledger figures, and the tracked citizens the ledger says work there (EmployerBizId).
@@ -276,7 +279,7 @@ ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)
 // dial bars use — fandom, ambition, drive). The reading is the page's; the dial is the ledger's (DialState.base).
 const FUN_BAR = 60;
 function funOf(L) { try { const d = JSON.parse(L.DialState || '{}').base || {}; return Number(d.sociability) >= FUN_BAR; } catch (_) { return false; } }
-function looks(id) { const L = ledger.get(id), o = {}; if (L) { const g = String(L.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : ''; o.ab = band(L.BirthYear); if (funOf(L)) o.fun = 1; } return o; }
+function looks(id) { const L = ledger.get(id), R = L || goneNow.get(id), o = {}; if (R) { const g = String(R.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : ''; o.ab = band(R.BirthYear); if (L && funOf(L)) o.fun = 1; } return o; }
 const insideOf = new Map();
 lifeAll.forEach((r, i) => {
   const m = momentOf(r); if (!m.pl || !(bizById.has(m.pl) || households.has(m.pl) || /^PRG-/.test(m.pl)) || !r.POPID) return; // a business, a household, a community program
@@ -364,7 +367,7 @@ let offices = null;
   // and note as written; an INIT-<n> counterparty carries the initiative's name, a citizen in a note their name.
   let money = []; try { money = rd('City_Treasury').filter(r => String(r.Cycle) === CYCLE); } catch (e) { /* said above */ }
   if (money.length) o.money = { rows: money.map(r => { const m = { amt: Number(r.Amount) || 0, cp: String(r.Counterparty || '').trim(), note: String(r.Note || '').replace(/,?\s*POP-\d+/g, '').trim() };
-      const pid = /POP-\d+/.exec(String(r.Note || '')); if (pid) { m.id = pid[0]; const L = ledgerEarly.get(pid[0]); if (L) m.n = L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim(); }
+      const pid = /POP-\d+/.exec(String(r.Note || '')); if (pid) { m.id = pid[0]; const nm = nameOnRecord(pid[0]); if (nm) m.n = nm; }
       const ini = inits.find(x => String(x.InitiativeID || '').trim() === m.cp); if (ini && String(ini.Name || '').trim()) m.init = String(ini.Name).trim(); return m; }),
     bal: Number(money[money.length - 1].BalanceAfter) || 0 };
   if (o.elected.length || o.council.length || o.appointed.length) offices = o; }
@@ -802,7 +805,7 @@ hoods.forEach(h => { h.chaos = []; });
   let h = null;
   if (r.scope === 'neighborhood') { ev.to = r.id; h = hoods.find(x => x.name === r.id); }
   else if (r.scope === 'business') { const row = bizById.get(r.id); if (row) { ev.to = row.Name; h = hoods.find(x => x.name === row.Neighborhood); const bi = h ? h.biz.findIndex(x => x.id === r.id) : -1; if (bi >= 0) ev.b = bi; } }
-  else if (r.scope === 'citizen') { ev.to = nameOf(r.id) || r.id; h = hoods.find(x => x.people.some(p => p.id === r.id)); if (h) ev.p = r.id; else { const L = ledger.get(r.id); h = L && hoods.find(x => x.name === String(L.Neighborhood || '').trim()); } }
+  else if (r.scope === 'citizen') { ev.to = nameOnRecord(r.id) || r.id; h = hoods.find(x => x.people.some(p => p.id === r.id)); if (h) ev.p = r.id; else { const L = ledger.get(r.id); h = L && hoods.find(x => x.name === String(L.Neighborhood || '').trim()); } }
   else if (r.scope === 'port') { ev.to = r.id; h = hoods.find(x => x.biz.some(b => b.n === r.id)); const pi = h ? h.biz.findIndex(b => b.n === r.id) : -1; if (pi >= 0) ev.b = pi; }
   else ev.to = r.id;
   if (r.v === 'bart_train') {
@@ -1024,7 +1027,7 @@ const data = {
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
 
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');

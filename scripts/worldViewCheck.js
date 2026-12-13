@@ -139,10 +139,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   // GONE: someone the fire of this cycle took off the ledger (Citizen_Archive, ExitCycle = this cycle) can still have
   // lines, printed pieces and a notice this week. Their identity is that archive row — only that row: an exit of
   // another cycle, a row whose id is still on the ledger, or an archive snapshot of another cycle proves nobody.
+  // isGoneRow is the build's own test of a row (world-view/build.js), restated here so a loosened one fails
+  const isGoneRow = (o, c) => !!o && /^\d+$/.test(String(o.ExitCycle == null ? '' : o.ExitCycle).trim()) && Number(o.ExitCycle) === Number(c) && /^POP-\d{5}$/.test(String(o.POPID || ''));
   const gone = new Map();
   if ((sources.archive || []).length) {
     if (Number(sources.archiveMeta?.cycle) !== cycle) fail('cycle', 'archiveMeta.cycle', `must match build cycle ${build.CYCLE}`);
-    else for (const r of sources.archive) if (r && Number(r.ExitCycle) === cycle && /^POP-\d{5}$/.test(String(r.POPID || '')) && !ledger.has(r.POPID)) gone.set(r.POPID, r);
+    else for (const r of sources.archive) if (isGoneRow(r, cycle) && !ledger.has(r.POPID)) {
+      if (gone.has(r.POPID)) fail('source', 'Citizen_Archive', `two rows have ${r.POPID} leaving in C${cycle}`);
+      gone.set(r.POPID, r);
+    }
   }
   const businesses = index(sources.businesses, 'BIZ_ID', 'Business_Ledger');
   // CLUB (2026-11-28): with the cards file, a club's lockers are its Players-active cards, one each, the page lines
@@ -472,9 +477,9 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
           if (!Array.isArray(members) || members.some(m => typeof m !== 'string') || !members.includes(id)) {
             fail('home', where, 'household Members is malformed or does not include this person');
           } else {
-            const missing = members.filter(m => !ledger.has(m));
+            const missing = members.filter(m => !ledger.has(m) && !gone.has(m));
             if (missing.length) fail('home', where, `unresolved member ids: ${missing.join(', ')}`);
-            const expected = members.filter(m => m !== id).map(m => ledger.has(m) ? nameOf(ledger.get(m)) : null);
+            const expected = members.filter(m => m !== id && !gone.has(m)).map(m => ledger.has(m) ? nameOf(ledger.get(m)) : null);
             if (!equal(p.home.with.slice().sort(), expected.slice().sort())) fail('home', where, 'with names do not match household members');
           }
           if (p.home.type !== (home.HouseholdType || '') || p.home.housing !== (home.HousingType || '')) fail('home', where, 'household type/housing mismatch');
@@ -521,7 +526,8 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   // a per-street cap can also omit someone who appears on a different street.
   const omitted = new Set(), omissionEntries = new Set();
   for (const p of arr(build.data?.notShown, 'data.notShown')) {
-    const candidates = Array.from(byPerson.keys()).filter(id => ledger.has(id) && nameOf(ledger.get(id)) === p?.n);
+    const rowOf = id => ledger.get(id) || gone.get(id);
+    const candidates = Array.from(byPerson.keys()).filter(id => rowOf(id) && nameOf(rowOf(id)) === p?.n);
     const unseen = candidates.filter(id => !shownPeople.has(id));
     const matches = unseen.length ? unseen : candidates;
     if (matches.length !== 1 || !p?.why || typeof p.why !== 'string') {
@@ -532,7 +538,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (omissionEntries.has(entry)) fail('notShown', id, 'duplicate omission');
     omissionEntries.add(entry);
     omitted.add(id);
-    if (p.role && p.role !== String(ledger.get(id).RoleType || '').trim()) fail('notShown', id, 'role does not match snapshot');
+    if (p.role && p.role !== String(rowOf(id).RoleType || '').trim()) fail('notShown', id, 'role does not match snapshot');
   }
   for (const id of byPerson.keys()) {
     if (!shownPeople.has(id) && !omitted.has(id)) fail('missing-person', id, 'current events have neither a person nor a notShown entry');

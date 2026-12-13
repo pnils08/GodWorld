@@ -595,6 +595,27 @@ test('someone the fire took off the ledger this cycle is proven by their Citizen
   bad('role', { RoleType: 'SYNTHETIC other role' });                       // who they were is still the row's own
   bad('sex', { Gender: 'female' });
   rejects('gone', f => { f.person.gone = 'deceased'; });                   // someone on the ledger is not gone
+  bad('band', { BirthYear: 2020 });
+  for (const k of ['hh', 'home', 'emp', 'fmr', 'runs', 'bio', 'tier']) bad('gone', {}, { [k]: k === 'tier' ? 4 : k === 'home' ? { type: '', housing: '', with: [] } : k === 'runs' ? [] : 'SYNTHETIC' });
+  assert.deepEqual(check(withGone(fixture(), { ArchiveReason: '' }, { gone: 'gone' })), []);   // a row with no reason: said as gone, nothing made up
+  bad('identity', { ExitCycle: '115.0' });                                 // the build reads only a whole cycle number; so does the check
+  bad('identity', { ExitCycle: '' });
+  bad('source', {}, {}, f => { f.sources.archive.push(structuredClone(f.sources.archive[0])); });   // two rows, one exit
+  // (agy 12-13 #2) gone with only lines that name no street, or past a street's cap: recorded, not shown — by the archive row
+  const unplaced = (role) => { const f = fixture(); const n = 'SYNTHETIC Citizen Gone';
+    f.sources.life.push({ POPID: 'POP-90003', Name: n, Neighborhood: '', Cycle: '115', EventText: 'SYNTHETIC last line.' });
+    f.sources.archive = [{ POPID: 'POP-90003', Name: n, ExitCycle: '115', ArchiveReason: 'traded-away', RoleType: 'SYNTHETIC gone role' }]; f.sources.archiveMeta = { cycle: 115 };
+    f.build.data.notShown.push({ n, role, why: 'no neighborhood on this week\'s lines' }); f.second = structuredClone(f.build); return check(f); };
+  assert.deepEqual(unplaced('SYNTHETIC gone role'), []);
+  assert.ok(unplaced('SYNTHETIC other role').some(s => s.startsWith('notShown ')));
+  // (agy 12-13 #7) the fire leaves a gone member's id in Household_Ledger.Members: the one still there is not failed for it,
+  // and is not said to live with them
+  const mate = (withNames) => { const f = fixture();
+    f.sources.households[0].Members = '["POP-90001","POP-90002","POP-90003"]';
+    f.sources.archive = [{ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', ExitCycle: '115', ArchiveReason: 'deceased' }]; f.sources.archiveMeta = { cycle: 115 };
+    f.person.home.with = withNames; f.second = structuredClone(f.build); return check(f); };
+  assert.deepEqual(mate(['SYNTHETIC Citizen Two']), []);
+  assert.ok(mate(['SYNTHETIC Citizen Two', 'SYNTHETIC Citizen Gone']).some(s => s.startsWith('home ')));
   // an archive row whose id is back on the ledger proves nobody gone: the ledger row is the person
   const back = withGone(fixture()); back.sources.ledger.push({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', Neighborhood: back.hood.name, BirthYear: 2000, Gender: 'male', RoleType: 'SYNTHETIC gone role' });
   assert.ok(check(back).some(s => s.startsWith('gone ')));

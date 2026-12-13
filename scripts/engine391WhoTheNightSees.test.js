@@ -452,13 +452,22 @@ console.log('engine.68 pool: a retired player at the fame bar is still seen');
     check('a retired citizen with a "' + cat + '" fame row at the bar is seen on an ordinary week, with his id (' + seen.length + ' sightings)',
       seen.length > 0 && seen.every(x => x.pop === 'POP-90040'));
   });
+  // agy review 2026-12-13 #4: the Status cell as it can be spelled, and a sports-figure on a championship week.
+  ['retired', 'RETIRED', ' Retired '].forEach(st => {
+    const seen = seenOf([row(st)], at('athlete'), OFF, undefined, 'Hal Brandt');
+    check('an athlete at the bar with Status "' + st + '" is seen, with his id (' + seen.length + ' sightings)',
+      seen.length > 0 && seen.every(x => x.pop === 'POP-90040'));
+  });
+  const champFig = seenOf([row('Retired')], at('sports-figure'), CHAMP, undefined, 'Hal Brandt');
+  check('a retired sports-figure at the bar is seen on a championship week, with his id (' + champFig.length + ' sightings)',
+    champFig.length > 0 && champFig.every(x => x.pop === 'POP-90040'));
   ['artist', 'journalist', 'musician', 'local figure', ''].forEach(cat => {
     const seen = seenOf([row('Retired')], at(cat), OFF, undefined, 'Hal Brandt');
     check('a retired citizen with a "' + cat + '" fame row is not added by this path (' + seen.length + ' sightings)', seen.length === 0);
   });
   const below = seenOf([row('Retired')], {}, OFF, undefined, 'Hal Brandt');
   check('a retired athlete below the bar (not in the fame map) is not seen on an ordinary week', below.length === 0, below.length);
-  ['deceased', 'Traded', 'hospitalized', 'detained', ''].forEach(st => {
+  ['deceased', 'Traded', 'hospitalized', 'detained', '', 'inactive', 'pending', 'recovering', 'injured', 'critical', 'serious-condition'].forEach(st => {
     const seen = seenOf([row(st)], at('athlete'), OFF, undefined, 'Hal Brandt');
     check('an athlete at the bar with Status "' + st + '" is not seen (' + seen.length + ' sightings)', seen.length === 0);
   });

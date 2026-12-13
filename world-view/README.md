@@ -118,7 +118,7 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 | Who was seen | — | read, not built: the sighting row carries the seen person only in its sentence; needs an engine change (keep the id on the sighting and tag the line) | §Who was seen |
 | Follow the money down the street | `MONEY=0` turns it off | **ON by default (yes 12-13, from its still)** | §Follow the money down the street |
 | A seat's week on the holder's own page | `SEATWEEK=0` turns it off | **ON by default (yes 12-13, from its still)** | §A seat's week |
-| Two people, one moment | `PAIR=1` | built: the played-catch pairs (C119 14, bench C120 21), evening; which shared moments are on the pavement is a tag rule that waits on a ruling | §Two people, one moment |
+| Two people, one moment | `PAIR=0` turns it off | **ON by default (yes 12-13, from its still): the played-catch pairs only** (C119 14, bench C120 21; evening) — `act:game`, no `at:`, no `dial:fandom`. Ruled with the limit stated: the dial is not a place tag; an engine place tag would replace the rule | §Two people, one moment |
 | The slip on the wall | `SLIPS=0` turns it off | **ON by default (yes 12-13, from its still)** | §The slip on the wall |
 | This week against last | `CHANGED=0` turns it off | **ON by default (yes 12-13, from its still, the words as shown: the sheet's own values).** Home street, rented / owned, a tie's status | §This week against last |
 | Hood variety | per street (`yes` on its hoods.js TECH entry) | **West Oakland, Baylight District and Brooklyn ON by default (each a yes 12-13, from its still).** `TECH=1` is the look-test for a street added later without a yes; `TECH=0` builds none; a proposal table for eight more | §Hood variety |
@@ -215,6 +215,8 @@ The idea (§Next up, Ideas): a person's page says what changed for them since la
 - **Open:** the words need a yes before the switch goes on. The page elsewhere says "owns" / "rents" and words a tie through `tieWords`; these lines print the rows' words raw (rented, owned, active, dormant, resolved, severed). Any move line of theirs this week (`Relocation`, `Sports-Moved`; `build.js` `HOME_SAID`) also holds back a `Home:` line though the move's words may not say rented or owned (review 12-13 #13): the page says less, not something untrue; left as it is.
 
 ## Two people, one moment (2026-12-13; `PAIR=1`, off until a yes)
+
+**12-13: approved from its still — on by default, the played-catch pairs only.** Proof at the change: `PAIR=0` byte-identical to the default page before, on C119 and C120; default page check PASS. Below, "`PAIR=1`" / "the switch" is as written before this.
 
 The idea (§Next up, Ideas): a shared line (`shared:both`) is on both records; on the street the two stand together at that part of the day instead of each alone.
 

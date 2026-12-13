@@ -86,12 +86,12 @@ function momentOf(r) {
   // bc: the engine's bond:called — the tie itself called for this moment (engine.356); wk: its with:<kind>
   return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
-// Two people, one moment (PAIR=1; off until a yes). A moment the engine wrote on both records
+// Two people, one moment (on by default since 2026-12-13; PAIR=0 leaves it out). A moment the engine wrote on both records
 // (shared:both, each row naming the other by WithPopId) that names no place and whose tags put it on the pavement:
 // act:game with no at:<kind> (at:school, at:field ... is a place of that kind, not the street) and not a fandom line
 // (dial:fandom: the engine's "took ... to the game", at a game). The pair is worked out per street in the hood loop
 // (pairsFor). ps = the line is such a moment; ix = its place in the log (the engine's order).
-const PAIR = process.env.PAIR === '1';
+const PAIR = process.env.PAIR !== '0'; // on by default (yes 2026-12-13, from its still: the played-catch pairs only, by the rule below); PAIR=0 builds the page without it
 const pairIx = PAIR ? new Map(lifeAll.map((r, i) => [r, i])) : null;
 const onPavement = r => { const t = String(r.EventTag || '').split('|'); return t.indexOf('act:game') >= 0 && !t.some(x => x.indexOf('at:') === 0) && !t.some(x => x.indexOf('dial:fandom') === 0); };
 function dayOf(r) { const m = momentOf(r); if (m.w < 0) return null; if (PAIR && m.sh && m.wi && !m.pl && onPavement(r)) { m.ps = 1; m.ix = pairIx.get(r); } return m; }

@@ -1804,6 +1804,9 @@ function runCareerEngine_(ctx) {
     if (iEmployerBizId < 0) return;
     var iTags = idx('SkillTags');
     if (iTags < 0) { Logger.log('v2.7 rehire matcher skipped: SkillTags column missing'); return; }
+    // infrastructure.22: a hire's new pay is written to Income unguarded below; a missing column made
+    // row[-1] = ... a silent loss. Refused by name before any hire moves.
+    if (iIncome < 0) throw new Error('runCareerEngine_ rehire matcher: Simulation_Ledger missing Income');
     var iRoleM = idx('RoleType'); // engine.170: the hire's job follows the employer's field
 
     var bizSheet = ctx.ss ? ctx.ss.getSheetByName('Business_Ledger') : null;

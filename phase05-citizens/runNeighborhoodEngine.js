@@ -333,6 +333,11 @@ function runNeighborhoodEngine_(ctx) {
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState'); // engine.32 T5 — Out-and-About dial -> neighborhood-event frequency
   var iStatus = idx('Status'); // engine.67 step 4 (S325) — engine had NO status read; the gone drew neighborhood drift
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpdated < 0) {
+    throw new Error('runNeighborhoodEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpdated < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // engine.99 Cohort 2 — core-sim hoods from Neighborhood_Map CoreSimRank (ADR-0016)
   var neighborhoods = getCoreSimNeighborhoods_(ctx);

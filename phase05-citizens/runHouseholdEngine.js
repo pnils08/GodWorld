@@ -264,6 +264,11 @@ function runHouseholdEngine_(ctx) {
   var iMarital = idx('MaritalStatus');     // engine.32 T4 — circumstance-gated family pools
   var iNumChildren = idx('NumChildren');   // engine.32 T4
   var iStatus = idx('Status');             // engine.52 C2 — hospital-strain circumstance pool
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runHouseholdEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WORLD CONTEXT

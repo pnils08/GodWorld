@@ -270,6 +270,11 @@ function runAsUniversePipeline_(ctx) {
   var iLife = idx('LifeHistory');
   var iLastUpd = idx('LastUpdated');
   var iNeighborhood = idx('Neighborhood');
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runAsUniversePipeline_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WORLD CONTEXT

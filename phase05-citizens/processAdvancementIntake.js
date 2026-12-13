@@ -853,7 +853,10 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   var lStatus = findColByName_(ledgerHeaders, 'Status');
   var lLifeHistory = findColByName_(ledgerHeaders, 'LifeHistory');
   var lCreatedAt = findColByName_(ledgerHeaders, 'CreatedAt');
-  var lLastUpdated = findColByName_(ledgerHeaders, 'Last Updated');
+  // infrastructure.22: the live column is 'LastUpdated' — 'Last Updated' never matched (-1), so an intake edit or a minted
+  // citizen never got a stamp; stamped in the ledger's in-world form like every other LastUpdated writer.
+  var lLastUpdated = findColByName_(ledgerHeaders, 'LastUpdated');
+  var luStampIntake = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : now;
   var lUsageCol = findColByName_(ledgerHeaders, 'UsageCount');
   // S184 (Phase 4.1.b) — 7 lifecycle/demographic ledger columns for derivation
   var lEducationLevel = findColByName_(ledgerHeaders, 'EducationLevel');
@@ -1115,7 +1118,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lIncome >= 0 && Number(incomeBefore) !== Number(ledgerRows[existingRow][lIncome])) {
         moved.push('Income ' + (incomeBefore || 0) + ' -> ' + ledgerRows[existingRow][lIncome]);
       }
-      if (lLastUpdated >= 0) ledgerRows[existingRow][lLastUpdated] = now;
+      if (lLastUpdated >= 0) ledgerRows[existingRow][lLastUpdated] = luStampIntake;
       ctx.ledger.dirty = true;
       if (logSheet) {
         logSheet.appendRow([now, popId, (first + ' ' + last).trim(), 'Advancement',
@@ -1259,7 +1262,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lStatus >= 0) newRow[lStatus] = 'Active';
       if (lLifeHistory >= 0) newRow[lLifeHistory] = 'Promoted to Tier ' + tier + ' in Cycle ' + cycle + '. ' + notes;
       if (lCreatedAt >= 0) newRow[lCreatedAt] = now;
-      if (lLastUpdated >= 0) newRow[lLastUpdated] = now;
+      if (lLastUpdated >= 0) newRow[lLastUpdated] = luStampIntake;
       if (lUsageCol >= 0) newRow[lUsageCol] = 0;
       // S184 (Phase 4.1.b) — 7 derived fields + BirthYear + Neighborhood
       if (lBirthYear >= 0 && !newRow[lBirthYear]) newRow[lBirthYear] = birthYear;

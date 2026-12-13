@@ -159,6 +159,11 @@ function runRelationshipEngine_(ctx) {
   var iNeighborhood = idx('Neighborhood');
   var iDialState = idx('DialState'); // engine.32 T5 — Sociability dial -> social-event frequency
   var iStatus = idx('Status'); // engine.67 step 3 (S325) — gone citizens don't socialize
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpdated < 0) {
+    throw new Error('runRelationshipEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpdated < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // PULL GODWORLD STATE

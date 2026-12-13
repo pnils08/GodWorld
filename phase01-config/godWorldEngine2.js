@@ -2025,6 +2025,8 @@ function updateNamedCitizens_(ctx) {
   var iStatus = idx('Status');
   var iLast = idx('LastUpdated');
   var stamp = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
+  // infrastructure.22: a missing column made row[-1] = ... a silent loss; refuse by name instead.
+  if (iLast < 0) throw new Error('updateNamedCitizens_: Simulation_Ledger missing LastUpdated');
 
   var updated = 0;
   for (var i = 0; i < rows.length; i++) {
@@ -2033,7 +2035,8 @@ function updateNamedCitizens_(ctx) {
     var mode = row[iClock] || 'ENGINE';
     var status = row[iStatus] || 'Active';
 
-    if (status === 'Deceased') continue;
+    // infrastructure.22: the ledger writes 'deceased' lowercase; the capital-D test re-stamped every dead row each fire
+    if (String(status).trim().toLowerCase() === 'deceased') continue;
     if (mode !== 'ENGINE') continue;
 
     row[iLast] = stamp;

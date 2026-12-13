@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**SANDBOX 1004 BOOKED (2026-12-12 19:03, research-build):** engine.404 small visits — base = PROD stage 129 (@264); a = base C120; b = + 15 files at `b994ebeea` (13 changed, 2 new), dial 0, C120; c = cand, dial 0.001 + the 50 approved lines on the bench ECL, C120; d = cand, C121 on c's state. Synced arms from a fresh live sync (`output/research-build/2026-12-12-e404-bench/run.sh`). Ends with the bench at stage 129, resynced and cleared; this line is replaced then. A PROD push from either lane while this runs moves the base under it — re-read this file first.
+**Bench (2026-12-12 19:03 – 19:37, research-build, engine.404 — done, SANDBOX 1004 FREE):** a = PROD stage 129, b = + 15 files at `b994ebeea` dial 0, c = cand dial 0.001 + 50 lines on the bench ECL, d = cand C121 on c's state — all PASS, 0 new Engine_Errors (`output/research-build/2026-12-12-e404-bench/RESULTS.md`). Bench code restored to **stage 129**, data resynced to live C119, fire record cleared. Not on PROD yet.
 
 **PROD push waiting (2026-12-12 19:28, engine-sheet):** stage 130 = stage 129 + 1 file at `90abdd1ba` (`phase05-citizens/migrationTrackingEngine.js`, engine.403 move lines; ruled, sandbox-proven 18:37–19:01, the 38 approved rows on the live Event_Content_Ledger since 19:26). **Held until research-build's engine.404 bench above ends** so its base does not move; pushed right after. engine.404's 15 files do not include this file — its PROD push then rebases on `output/engine-sheet/2026-12-12-e403-lines/stage130.sha256`.
 

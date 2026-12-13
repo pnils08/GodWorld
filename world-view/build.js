@@ -86,7 +86,7 @@ function momentOf(r) {
   // bc: the engine's bond:called — the tie itself called for this moment (engine.356); wk: its with:<kind>
   return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
-// Two people, one moment (PAIR=1; off until the builder's yes). A moment the engine wrote on both records
+// Two people, one moment (PAIR=1; off until a yes). A moment the engine wrote on both records
 // (shared:both, each row naming the other by WithPopId) that names no place and whose tags put it on the pavement:
 // act:game with no at:<kind> (at:school, at:field ... is a place of that kind, not the street) and not a fandom line
 // (dial:fandom: the engine's "took ... to the game", at a game). The pair is worked out per street in the hood loop
@@ -212,14 +212,14 @@ lifeAll.forEach(r => {
   if (!nightAt.has(bid)) nightAt.set(bid, []); nightAt.get(bid).push({ id: r.POPID, n: r.Name || nameOnRecord(r.POPID), x: String(r.EventText || '').trim() });
   if (!nightOf.has(r.POPID)) nightOf.set(r.POPID, bid);
 });
-// The night as a fourth part of the day (NIGHTPART=1; off until the builder's yes). Every night line of the cycle
+// The night as a fourth part of the day (on by default since 2026-12-13; NIGHTPART=0 leaves it out). Every night line of the cycle
 // (source:prevEvening: the engine's lines about the evening before, phase01-config/loadPreviousEvening.js — "last
 // night" in the row's own words), in the log's order, with the place it names (biz:<id>, else the PlaceId cell, else
 // its first place:<id> tag) and its evening:<kind>. Who is where at night is worked out per street in the hood loop
 // (ntFor): at the first place on their street a night line names; else at home if a line is a night in (the engine's
 // own test, evening:watched / evening:watchedSports, phase05-citizens/generateCitizensEvents.js applyGriefPoolWeights_);
 // else not out.
-const NIGHTPART = process.env.NIGHTPART === '1';
+const NIGHTPART = process.env.NIGHTPART !== '0'; // on by default (yes 2026-12-13, from its still); NIGHTPART=0 builds the page without it
 const nightLinesOf = new Map();
 if (NIGHTPART) lifeAll.forEach(r => {
   const tags = String(r.EventTag || '').split('|'); if (tags.indexOf('source:prevEvening') < 0 || !r.POPID) return;

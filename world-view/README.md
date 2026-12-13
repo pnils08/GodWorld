@@ -114,7 +114,7 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 
 | Idea | Switch | State | Its section |
 |---|---|---|---|
-| The night as a fourth part of the day | `NIGHTPART=1` | built | §The night, a fourth part of the day |
+| The night as a fourth part of the day | `NIGHTPART=0` turns it off | **ON by default (yes 12-13, from its still).** A pass opens on last night | §The night, a fourth part of the day |
 | Who was seen | — | read, not built: the sighting row carries the seen person only in its sentence; needs an engine change (keep the id on the sighting and tag the line) | §Who was seen |
 | Follow the money down the street | `MONEY=1` | built | §Follow the money down the street |
 | A seat's week on the holder's own page | `SEATWEEK=1` | built | §A seat's week |
@@ -564,7 +564,9 @@ Builder 2026-11-25, on the rules put to him: "go on a and b".
 - Checked (headless, a scratch dump carrying the sandbox week of stage 86, since the live C117 week has no timed rows): 679 people with a day, 1,169 lines matched by the check. West Oakland stepped 600 s: 136 people, 96 with a day, 19 with a place of it on the street, 8 with one on their side, 1 seen standing at one (the card line as written); nobody seen brought along. No page error. On the live week the page is unchanged and the check passes.
 - Open: most timed moments name a person and no place (706 of 1,169), and the road-side rule leaves few walkable; a day is seen rarely on the street.
 
-### The night, a fourth part of the day (2026-12-13; `NIGHTPART=1`, off until a yes)
+### The night, a fourth part of the day (2026-12-13; on by default since the yes of 12-13, `NIGHTPART=0` builds without it)
+
+**12-13: approved from its still — on by default.** Proof at the change: `NIGHTPART=0` byte-identical to the default page before, on C119 and C120; default page check PASS. Below, "`NIGHTPART=1`" / "the switch" is as written before this.
 
 The idea from §Next up: lit windows for the ones who stayed in, the named place busy for the ones who went out.
 

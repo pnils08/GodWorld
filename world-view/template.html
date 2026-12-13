@@ -2960,7 +2960,11 @@ function startVisit(d) {
   // a seat's week (SEATWEEK): what their seat worked this week, as city hall lists it, and the streets the initiative
   // names, each a way to that street
   if (d.sw) { section(body, 'Worked this week'); var sw = mk('ul', null, 'ties'); d.sw.forEach(function (m) { var li = mk('li'), top = mk('div'), at = mk('div', null, 'pmeta'); top.appendChild(mk('span', m.t + '  ', 'quiet')); top.appendChild(mk('span', m.i)); li.appendChild(top); m.s.forEach(function (sn, si) { if (si) at.appendChild(document.createTextNode(', ')); var hk = -1; DATA.hoods.forEach(function (hh, k) { if (hh.name === sn) hk = k; }); if (hk < 0) { at.appendChild(mk('span', sn)); return; } var sb = mk('button', sn, 'link'); sb.type = 'button'; sb.addEventListener('click', function () { go(hk, 0); }); at.appendChild(sb); }); if (m.s.length) li.appendChild(at); sw.appendChild(li); }); body.appendChild(sw); }
-/*SEATWEEK>*/
+/*SEATWEEK>*//*<CHANGED*/
+  // this week against last (CHANGED): what this week's row and last week's say changed for them, before and after as the
+  // rows have them; the other person of a tie opens their page when they are on a street
+  if (d.chg) { section(body, 'Since last week'); var cu = mk('ul'); d.chg.forEach(function (c) { var li = mk('li'), dot = mk('i'), at = c.n ? c.x.indexOf(c.n) : -1, ent = c.id && BYID[c.id]; dot.style.background = KIND.p; li.appendChild(dot); var sp = mk('span'); if (at < 0 || !ent) sp.textContent = c.x; else { sp.appendChild(document.createTextNode(c.x.slice(0, at))); var cb = mk('button', c.n, 'link'); cb.type = 'button'; cb.addEventListener('click', function () { go(ent.h, 0, ent.d); }); sp.appendChild(cb); sp.appendChild(document.createTextNode(c.x.slice(at + c.n.length))); } li.appendChild(sp); cu.appendChild(li); }); body.appendChild(cu); }
+/*CHANGED>*/
   if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
   if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
   if (d.paper) { section(body, 'In the paper'); var au = mk('ul'); d.paper.forEach(function (a) { var li = mk('li'); li.appendChild(mk('span', 'Week ' + a.c + '  ', 'quiet')); li.appendChild(mk('span', '\u201C' + a.t + '\u201D')); if (a.by) li.appendChild(mk('span', '  ' + a.by, 'quiet')); au.appendChild(li); }); body.appendChild(au); }

@@ -208,6 +208,55 @@ try {
     .sort((a, b) => b.cycle - a.cycle)
     .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; if (nameOnRecord(id) !== String(c.name || '').trim()) { console.warn('world-view: the article index gives ' + id + ' the name "' + c.name + '", the ledger "' + nameOnRecord(id) + '"; not listed in the paper'); return; } seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
 } catch (e) { console.warn('world-view: the article index was not read (' + e.message + '); no "in the paper" lines'); }
+// This week against last (CHANGED=1; off until seen): what two rows of the dump — this week's tab and last week's
+// (output/beats/prev/, stamped the cycle before) — say changed for a person, before and after as the rows have them.
+// Home (Household_Ledger: the one active household listing them each week): its street (only when it is the ledger's
+// home this week), rented or owned. Not its HouseholdType: the reconcile re-derives it each cycle from the head's status
+// and income (householdFormationEngine.js), so one-member homes flip single / solo / family with nobody coming or going.
+// Work (Employment_Roster, one row a person each week, the ledger's EmployerBizId this week): the business. A tie
+// (Relationship_Bonds, the same BondId and pair both weeks): its Status. A change the engine already says in a line
+// of theirs this week is not said again: a move, a wedding, a divorce, a birth or a death (home); a hire, a layoff,
+// a change of field, a retirement, becoming an owner, a trade (work); "had not really talked to …" / "picked things
+// back up with …" (ConnectionWithdrawn / ConnectionMaintained) naming the other by id (a tie gone dormant / active).
+// Not said: a row with no row the other week (a new tie is on "People they know" as "On record since week …"), a
+// tie's BondType (the engine's Bond lines say it), who else is in the household.
+const CHANGED = process.env.CHANGED === '1', changedOf = new Map(), changedCount = { home: 0, work: 0, tie: 0, said: 0 };
+const HOME_SAID = /^(Relocation|Sports-Moved|Wedding|Divorce|Birth|Death)/, WORK_SAID = /^(Career-(Hired|Layoff|FieldChange)|Retirement|Business-Owner|Sports-Moved)/;
+let changedPrev = null;
+if (CHANGED) {
+  try { changedPrev = JSON.parse(fs.readFileSync(BEATS + 'prev' + path.sep + 'meta.json', 'utf8')); } catch (e) { changedPrev = null; }
+  if (!changedPrev || Number(changedPrev.cycle) !== Number(CYCLE) - 1) { console.warn('world-view: output/beats/prev/ is not the week before (' + (changedPrev && changedPrev.cycle) + '); nothing is said changed'); changedPrev = null; }
+}
+if (changedPrev) {
+  const t = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), heads = new Map();
+  lifeAll.forEach(r => { if (!heads.has(r.POPID)) heads.set(r.POPID, []); heads.get(r.POPID).push({ h: String(r.EventTag || '').split('|')[0], wi: momentOf(r).wi }); });
+  const said = (id, re) => (heads.get(id) || []).some(x => re.test(x.h));
+  const add = (id, e) => { if (!changedOf.has(id)) changedOf.set(id, []); changedOf.get(id).push(e); };
+  const was = (a, b) => a + ' last week, ' + b + ' this week.';
+  const homeOf = rows => { const m = new Map(); rows.filter(h => t(h.Status).toLowerCase() === 'active').forEach(h => { let mem = []; try { mem = JSON.parse(h.Members || '[]'); } catch (e) { mem = []; } (Array.isArray(mem) ? mem : []).forEach(id => m.set(id, m.has(id) ? null : h)); }); return m; };
+  const hNow = homeOf([...households.values()]), hPrev = homeOf(rd('prev/Household_Ledger'));
+  hNow.forEach((b, id) => { const a = hPrev.get(id), L = ledger.get(id); if (!a || !b || !L) return;
+    const lines = [];
+    if (t(a.Neighborhood) && t(b.Neighborhood) && t(a.Neighborhood) !== t(b.Neighborhood) && t(b.Neighborhood) === t(L.Neighborhood)) lines.push('Home street: ' + was(t(a.Neighborhood), t(b.Neighborhood)));
+    if (t(a.HousingType) && t(b.HousingType) && t(a.HousingType) !== t(b.HousingType)) lines.push('Home: ' + was(t(a.HousingType), t(b.HousingType)));
+    if (!lines.length) return; if (said(id, HOME_SAID)) { changedCount.said += lines.length; return; }
+    lines.forEach(x => { add(id, { x }); changedCount.home++; }); });
+  const rosterOf = rows => { const m = new Map(); rows.forEach(r => { const id = t(r.POP_ID); if (id) m.set(id, m.has(id) ? null : t(r.BIZ_ID)); }); return m; };
+  let rNow = new Map(), rPrev = new Map(), bizPrev = new Map();
+  try { rNow = rosterOf(rd('Employment_Roster')); rPrev = rosterOf(rd('prev/Employment_Roster')); bizPrev = new Map(rd('prev/Business_Ledger').map(x => [x.BIZ_ID, x])); } catch (e) { console.warn('world-view: no Employment_Roster for both weeks; no work said changed'); }
+  rNow.forEach((b, id) => { const a = rPrev.get(id), L = ledger.get(id); if (!a || !b || a === b || !L || t(L.EmployerBizId) !== b) return;
+    const an = t((bizPrev.get(a) || bizById.get(a) || {}).Name), bn = t((bizById.get(b) || {}).Name); if (!an || !bn) return;
+    if (said(id, WORK_SAID)) { changedCount.said++; return; }
+    add(id, { x: 'Work: ' + was(an, bn) }); changedCount.work++; });
+  let bNow = [], bPrev = new Map();
+  try { bNow = rd('Relationship_Bonds'); bPrev = new Map(rd('prev/Relationship_Bonds').map(r => [t(r.BondId), r])); } catch (e) { console.warn('world-view: no Relationship_Bonds for both weeks; no tie said changed'); }
+  bNow.forEach(r => { const o = bPrev.get(t(r.BondId)); if (!o || t(o.CitizenA) !== t(r.CitizenA) || t(o.CitizenB) !== t(r.CitizenB)) return;
+    const a = t(o.Status).toLowerCase(), b = t(r.Status).toLowerCase(), A = t(r.CitizenA), B = t(r.CitizenB); if (!a || !b || a === b || !/^POP-\d+$/.test(A) || !/^POP-\d+$/.test(B) || A === B) return;
+    const tag = b === 'dormant' ? 'ConnectionWithdrawn' : b === 'active' ? 'ConnectionMaintained' : '';
+    [[A, B], [B, A]].forEach(([me, other]) => { const n = nameOnRecord(other); if (!n) return;
+      if (tag && (heads.get(me) || []).some(x => x.h === tag && x.wi === other)) { changedCount.said++; return; }
+      add(me, { x: 'Tie with ' + n + ': ' + was(a, b), id: other, n }); changedCount.tie++; }); });
+}
 function who(id) {
   const L = ledger.get(id), G = L ? null : goneNow.get(id), o = {};
   if (L || G) {
@@ -238,6 +287,7 @@ function who(id) {
   if (paperOf.has(id)) o.paper = paperOf.get(id);
   if (nightOf.has(id)) o.ln = nightOf.get(id);
   if (seatWeekOf.has(id)) o.sw = seatWeekOf.get(id);
+  if (changedOf.has(id)) o.chg = changedOf.get(id);
   const s = said.get(id);
   if (s) { o.said = saidOne(s[0]); if (s.length > 1) o.saidMore = s.slice(1, 4).map(saidOne); }
   return o;
@@ -1033,7 +1083,7 @@ const data = {
 hoods.forEach(h => { const st = STYLE[h.name]; data.style[h.name] = LOOK || !st || !st.look ? st : Object.assign({}, st, { look: undefined }); });
 
 // Required as a module (a check script, a test): the data and the pieces that made it, nothing written.
-module.exports = { SEATWEEK, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
+module.exports = { SEATWEEK, CHANGED, isGoneRow, NUM_MAP, NUM_CRIME, data, hoods, canonProblems: missing, layout, placeType, kindOf, band, SIM_YEAR, CYCLE, STYLE, chaosRows, RAIL, talksRead };
 if (require.main === module) {
 const tpl = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 const places = fs.readFileSync(path.join(__dirname, 'places.js'), 'utf8');
@@ -1061,7 +1111,7 @@ const roomKindSrc = '// ---- room-kind.js ----\n' + fs.readFileSync(path.join(__
 // A switch's page code sits in template.html between /*<NAME*/ and /*NAME>*/; with the switch off the block goes, markers
 // and all, and the page is the page without it byte for byte.
 const blocks = (t, on) => Object.keys(on).reduce((x, k) => x.replace(new RegExp('/\\*<' + k + '\\*/([\\s\\S]*?)/\\*' + k + '>\\*/', 'g'), (m, body) => (on[k] ? body : '')), t);
-const out = blocks(tpl, { SEATWEEK }).replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
+const out = blocks(tpl, { SEATWEEK, CHANGED }).replace('/*__LIFE__*/', () => roomKindSrc + lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => dataText);
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
 // written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
 fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);
@@ -1083,6 +1133,7 @@ console.log('rail line on:', hoods.filter(h => h.lay.places.some(p => p.type ===
 console.log('homes: ' + hoods.reduce((a, h) => a + h.homes.length, 0) + ' active households on parcels (' + hoods.reduce((a, h) => a + h.homes.filter(x => x.own).length, 0) + ' owned); '
   + hoods.filter(h => h.homes.length).map(h => { const res = new Set(((h.block || {}).parcels || []).map(p => p.id)), onRes = h.homes.filter(x => res.has(x.lot)).length; return h.name + ' ' + h.homes.length + (h.block ? ' (' + onRes + ' on its ' + Math.round(h.block.L) + ' m residential block)' : ''); }).join(', ')
   + (homesElsewhere.length ? '; ' + homesElsewhere.length + ' household(s) in a neighborhood with no street this week, not shown' : ''));
+if (CHANGED) { const on = hoods.reduce((a, h) => a + h.people.filter(p => p.chg).length, 0); console.log('changed since last week' + (changedPrev ? ': ' + changedCount.home + ' home, ' + changedCount.work + ' work, ' + changedCount.tie + ' tie line(s) for anyone on record (' + on + ' people on a street carry one); ' + changedCount.said + ' left unsaid, the engine says them in a line this week' : ': not read (output/beats/prev/ is not the week before)')); }
 console.log('staff: ' + hoods.reduce((a, h) => a + h.people.filter(p => p.wk != null).length, 0) + ' people are shown on the street of the business the roster has them working at');
 console.log('notices: ' + faithRows.length + ' faith event(s), ' + sportRows.length + ' sports row(s), ' + livedRows.length + ' lived event(s), ' + initRows.filter(r => ws(r.Status).toLowerCase() !== 'failed').length + ' initiative(s) not failed, ' + progRows.length + ' program(s), ' + cultRows.length + ' cultural figure(s), ' + transitRows.filter(r => stationBase[ws(r.Station)]).length + ' station row(s), ' + worldRows.length + ' world event(s), ' + textureRows.length + ' street texture(s) — ' + hoods.filter(h => h.notes.length).map(h => h.name + ': ' + h.notes.map(nt => nt.n + (nt.k === 's' ? ' ' + nt.type + (nt.week ? ' ' + nt.week : '') : nt.list ? ' (' + nt.list.length + ')' : nt.k === 't' ? (nt.line ? ' (at the line)' : ' (no line drawn)') : nt.hh ? ' (at their home)' : nt.b != null ? ' (at its building)' : ' (on the pavement)')).join(', ')).join('; ') + (notesElsewhere.length ? '; not on a street: ' + notesElsewhere.map(nt => nt.n + ' → ' + (nt.hood || 'no neighborhood')).join(', ') : ''));
 console.log('chaos cars:', chaosRead == null ? 'no world summary for C' + CYCLE + ' (none drawn)' : chaosRead.length + ' this week — ' + hoods.filter(h => h.chaos.length).map(h => h.name + ': ' + h.chaos.map(c => c.n + ' (' + c.o + (c.to && c.to !== h.name ? ' → ' + c.to : '') + ')').join(', ')).join('; ') + (chaosElsewhere.length ? '; not on a street: ' + chaosElsewhere.map(c => c.n + ' → ' + c.to).join(', ') : ''));

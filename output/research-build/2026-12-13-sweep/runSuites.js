@@ -26,10 +26,19 @@ function reachesPaid(file, depth, seen) {
   }
   return (memo[file] = false);
 }
+// The guard's own verdict decides (2026-12-13: the local check above knew one provider; the guard knows them all and
+// a test this runner ran past it is a guard routed around). Ask .claude/hooks/spend-scan.js about `node <test>` exactly
+// as the hook would see the command; anything it would refuse is skipped.
+const HOOK = '/root/GodWorld/.claude/hooks/spend-scan.js';
+function guardRefuses(rel) {
+  const payload = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'node ' + rel }, cwd: ROOT });
+  const s = spawnSync('node', [HOOK], { input: payload, encoding: 'utf8' });
+  return s.status !== 0;
+}
 const res = [];
 for (const t of tests.sort()) {
   const rel = path.relative(ROOT, t);
-  if (reachesPaid(t, 0, new Set()) || /cron-|workerWake|cityFeedWriter/.test(rel)) { res.push({ test: rel, status: 'SKIPPED-SPEND-GUARD' }); continue; }
+  if (guardRefuses(rel) || reachesPaid(t, 0, new Set()) || /cron-|workerWake|cityFeedWriter/.test(rel)) { res.push({ test: rel, status: 'SKIPPED-SPEND-GUARD' }); continue; }
   const r = spawnSync('node', [t], { cwd: ROOT, timeout: 180000, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const out = (r.stdout || '') + (r.stderr || '');
   const fails = out.split('\n').filter(l => /FAIL|not ok|Error|AssertionError|✗/.test(l)).slice(0, 8).map(l => l.slice(0, 300));

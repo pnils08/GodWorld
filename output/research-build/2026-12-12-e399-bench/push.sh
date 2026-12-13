@@ -1,22 +1,22 @@
 #!/bin/bash
 # engine.399 bench (research-build, 2026-12-12). From engine-sheet's engine.403 Friction push.sh. BENCH ONLY (SANDBOX 1004).
 #   bash push.sh base|cand [--dry-run]
-#   base = a fresh PROD pull (must equal stage132.sha256), pushed as is.
+#   base = a fresh PROD pull (must equal stage133.sha256), pushed as is.
 #   cand = PROD + the six Apps Script files engine.399 changes at $COMMIT (branch e399, main merged in). PROD must equal main in each.
 set -euo pipefail
 MODE=${1:?base|cand|cand2}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
-WT=/root/GodWorld-e399; COMMIT=5c82cd11b; MAINREF=main
+WT=/root/GodWorld-e399; COMMIT=07f6c793d; MAINREF=main
 NEWFILE=__none__
 PROD_ID=1hL59VnByrXfWdz6EKZZQ1ss8DH1PFfDT9vVDvmjqHY_pwLyTB_N1iKW5
 BENCH_ID=1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2
 BENCH_DEP=AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC
 OUT=/root/GodWorld/output/research-build/2026-12-12-e399-bench
-STAGE=$OUT/stage132.sha256
+STAGE=$OUT/stage133.sha256
 MAN=$OUT/bench-pushed-$MODE.sha256
 case $MODE in
-  base) DESC="bench = PROD stage 132 (engine.399 bench base / restore), 2026-12-12" ;;
-  cand) DESC="bench = stage 132 + engine.399 the reported crime count (6 files at $COMMIT)" ;;
+  base) DESC="bench = PROD stage 133 (engine.399 bench base / restore), 2026-12-12" ;;
+  cand) DESC="bench = stage 133 + engine.399 the reported crime count (6 files at $COMMIT)" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" != base ] && FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
@@ -26,8 +26,8 @@ W=/tmp/claude-0/-root-GodWorld/44f4ce3f-b84f-44ad-907d-942722bc2f35/scratchpad/e
 tree() { ( cd "$1" && find . -type f ! -name .clasp.json | sort | xargs sha256sum ); }
 ( cd "$W/stage" && printf '{"scriptId":"%s","rootDir":""}' "$PROD_ID" > .clasp.json && "$CLASP" pull >/dev/null )
 tree "$W/stage" > "$OUT/prod-pull-$MODE.sha256"
-diff -q "$OUT/prod-pull-$MODE.sha256" "$STAGE" >/dev/null || { echo "PROD pull != stage132.sha256 — stop"; exit 1; }
-echo "PROD pull = stage 132 ($(wc -l < "$STAGE") files)"
+diff -q "$OUT/prod-pull-$MODE.sha256" "$STAGE" >/dev/null || { echo "PROD pull != stage133.sha256 — stop"; exit 1; }
+echo "PROD pull = stage 133 ($(wc -l < "$STAGE") files)"
 for f in $FILES; do
   [ "$f" = "$NEWFILE" ] && { [ -f "$W/stage/$f" ] && { echo "$f already in PROD — stop"; exit 1; }; continue; }
   [ -f "$W/stage/$f" ] || { echo "$f not in the PROD tree — stop"; exit 1; }
@@ -37,10 +37,10 @@ done
 for f in $FILES; do mkdir -p "$W/stage/$(dirname $f)"; git -C $WT show "$COMMIT:$f" > "$W/stage/$f"; done
 tree "$W/stage" > "$MAN"
 WANTLIST=$(awk '{print $2}' "$STAGE")
-[ "$(echo "$WANTLIST" | sort)" = "$(awk '{print $2}' "$MAN" | sort)" ] || { echo "file list != stage132 — stop"; exit 1; }
+[ "$(echo "$WANTLIST" | sort)" = "$(awk '{print $2}' "$MAN" | sort)" ] || { echo "file list != stage133 — stop"; exit 1; }
 DIFFS=$( { diff <(sort -k2 "$STAGE") <(sort -k2 "$MAN") || true; } | grep '^>' | awk '{print $3}' | sed 's|^\./||' | sort | tr '\n' ' ' || true)
 [ "$(echo $DIFFS)" = "$(echo $FILES)" ] || { echo "differing files [$DIFFS] != [$FILES] — stop"; exit 1; }
-echo "staged differs from stage132 in exactly $(echo $FILES | wc -w) files: [$DIFFS]"
+echo "staged differs from stage133 in exactly $(echo $FILES | wc -w) files: [$DIFFS]"
 has() { grep -qF "$1" "$W/stage/$2"; }
 if [ "$MODE" = cand ]; then
   has "'ReportedIncidents'" utilities/ensureCrimeMetrics.js && has "crimeMetricsRowCells" utilities/ensureCrimeMetrics.js && has "crimeMetricsRowCells" phase04-events/careJusticeService.js && has "Calls to police ran low this week" phase07-evening-media/applyStorySeeds.js || { echo "cand marker missing — stop"; exit 1; }

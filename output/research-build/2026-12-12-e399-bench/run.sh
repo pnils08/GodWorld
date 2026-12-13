@@ -1,9 +1,9 @@
 #!/bin/bash
-# engine.399 bench (plan Task 5), SANDBOX 1004, base = PROD stage 132. Three C120 fires, each from a fresh live sync:
+# engine.399 bench (plan Task 5), SANDBOX 1004, base = PROD stage 133. Three C120 fires, each from a fresh live sync:
 #   a = base                                   (the comparison)
-#   b = cand (6 files at 5c82cd11b)            (22 rows carry the three columns; the engine's own columns, census, money = a)
+#   b = cand (6 files at 07f6c793d)            (22 rows carry the three columns; the engine's own columns, census, money = a)
 #   c = cand, one hood's Crime_Metrics row taken off the bench tab first   (P1: the Phase 4 fill reaches an APPENDED row)
-# Then the bench goes back to stage 132, resynced, cleared.
+# Then the bench goes back to stage 133, resynced, cleared.
 set -uo pipefail
 D=/root/GodWorld/output/research-build/2026-12-12-e399-bench; L=$D/logs
 echo "RUN START $(date)"

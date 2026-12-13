@@ -21,9 +21,11 @@ ok(parseContentConditions_('employer>=BIZ-00001') === null, 'an employer term ta
 ok(parseContentConditions_('employr=BIZ-00001') === null, 'an unknown field still fails the row');
 
 // ── the generator's own evaluator (cut out by text: if the block moves, this fails loudly) ─────
+// engine.398: the checker is top level now (shared with the victim pass), from the dial ramp to its end marker.
 const gce = R('phase05-citizens/generateCitizensEvents.js');
-const a = gce.indexOf('  function evalContentConditions_(terms, scopes) {'), b = gce.indexOf('  // Injection-time guarantee:');
-ok(a > 0 && b > a, 'evaluator found');
+const a = gce.indexOf('\nvar CONTENT_DIAL_RAMP = 10;\n'), b = gce.indexOf('// ── end of the shared condition checker (engine.398) ──');
+ok(a > 0 && b > a && gce.slice(a, b).indexOf('function evalContentConditions_(terms, scopes) {') > 0, 'evaluator found');
+ok(gce.indexOf('  function evalContentConditions_(') < 0 && gce.indexOf('  function contentDialTermShare_(') < 0, 'no nested copy left in the generator');
 const evalC = eval('(function(){' + gce.slice(a, b) + '; return evalContentConditions_; })()');
 const at = (biz, life) => ({ employer: biz, lifestate: life || 'working', wealth: 9, hood: 'Rockridge' });
 ok(evalC(terms, at('BIZ-00001')) === true, 'works at the first office: draws');

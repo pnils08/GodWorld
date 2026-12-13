@@ -47,6 +47,16 @@ test('the color says what the leading line is', () => {
   assert.equal(kind('Relocation-Drive-Up-M'), 'v'); assert.equal(kind('Sports-Win'), 's'); assert.equal(kind('Business-Owner'), 'm');
 });
 
+test('engine.398: a crime victim\'s line is a hard line — hurt leads as a small ambulance call, robbed or a rough night at Friction\'s place', () => {
+  assert.deepEqual(kindOf('Crime-Hurt|crime_victim|violent', 'got shoved against a storefront'), ['h', -5]);
+  assert.deepEqual(kindOf('Setback|crime_victim|property', 'came back to a broken car window'), ['h', 3]);
+  assert.deepEqual(kindOf('Friction|crime_victim|disorder', 'listened to a loud fight break out'), ['h', 3]);
+  assert.equal(rank('Crime-Hurt|crime_victim|violent'), rank('Care-Visit|chaos_cars|ambulance|chaosOutcome:minor_injury'));
+  assert.equal(rank('Setback|crime_victim|property'), rank('Friction'));
+  const week = [['Daily-Sociability-Up-M', 'spent the afternoon out'], ['Work-Drive-Up-M', 'stayed late']];
+  assert.equal(lead(week.concat([['Crime-Hurt|crime_victim|violent', 'took a stray elbow outside a late show']])), 'took a stray elbow outside a late show');
+});
+
 test('a retiree\'s everyday line is an ordinary day; ties and family lines take the ties color without leading sooner', () => {
   assert.deepEqual(kindOf('PostCareer-Drive-Up-S|source:retirement'), ['p', 6]);
   assert.deepEqual(kindOf('PostCareer-Sociability-Down-S'), ['h', 6]);
@@ -69,4 +79,19 @@ test('a bad week\'s own lines take the hard color: a ticket, a layoff, a lost be
   for (const t of ['Casino-Win-S', 'Casino-Win-L', 'Career-Hired']) assert.notEqual(kind(t), 'h', t);
   assert.deepEqual(kindOf('Health', 'slept badly for a few nights running'), ['p', 6]);
   assert.deepEqual(kindOf('Care-Visit|care_visit|kind:migraine'), ['p', 6]);
+});
+
+test('a graded -Down- line in the Work / Media families takes the hard color at the family\'s own rank (infrastructure.22)', () => {
+  // the rank-4 family (Work|Faith|Education|Cultural|Community|BoundaryKept|Maneuver) and the rank-9 family (Advancement|Media|Undocked-Audience|Reputation|Business-Gain)
+  for (const t of ['Work-Drive-Down-S', 'Education-Composure-Down-S', 'Community-Composure-Down-M', 'Faith-Warmth-Down-S', 'Cultural-Drive-Down-L']) assert.deepEqual(kindOf(t, 'a line'), ['h', 4], t);
+  for (const t of ['Media-Composure-Down-S', 'Media-Sociability-Down-S', 'Media-Warmth-Down-S', 'Reputation-Sociability-Down-S', 'Undocked-Audience-Fandom-Down-S']) assert.deepEqual(kindOf(t, 'a line'), ['h', 9], t);
+  // the -Up- and bare forms are as they were
+  for (const t of ['Work-Drive-Up-M', 'Education-Drive-Up-S', 'Community-Warmth-Up-S', 'BoundaryKept', 'Maneuver-Climb', 'Maneuver-Hold']) assert.deepEqual(kindOf(t, 'a line'), ['p', 4], t);
+  for (const t of ['Media-Sociability-Up-S', 'Media-Warmth-Up-S', 'Media', 'Reputation', 'Advancement', 'Undocked-Audience', 'Business-Gain']) assert.deepEqual(kindOf(t, 'a line'), ['p', 9], t);
+  // the color moved, the order did not: a hard Media line still leads after an ordinary day's line, and a hard Work line sits at rank 4
+  assert.equal(lead([['Media-Composure-Down-S', 'a hard media line'], ['Neighborhood-Sociability-Up-M', 'a quiet afternoon']]), 'a quiet afternoon');
+  assert.equal(lead([['Neighborhood-Sociability-Up-M', 'a quiet afternoon'], ['Work-Drive-Down-S', 'a hard work line']]), 'a hard work line');
+  assert.equal(rank('Media-Composure-Down-S'), rank('Media-Composure-Up-S')); assert.equal(rank('Work-Drive-Down-S'), rank('Work-Drive-Up-S'));
+  // a bookkeeping line in these families keeps its quiet color
+  assert.deepEqual(kindOf('Advancement-Drive-Down-S', 'Updated to Tier 3'), ['p', 9]);
 });

@@ -2588,7 +2588,34 @@ function enterPlace(b, part) {
   if (BAR) { F.tvWall(-HWID + 0.13, 2.75, -2.9, 1.3, 'W', 130); if (POOL) { F.pool(-3.0, -LEN + 2.4); F.rug(-3.0, -LEN + 2.4, 3.2, 4.2, 355); F.bx(0.9, 0.05, 0.06, -4.98, 1.5, -LEN + 2.4, 0x3a2416, PI / 2); for (var cu = 0; cu < 3; cu++) F.bx(0.025, 1.3, 0.025, -5.0, 0.95, -LEN + 2.1 + cu * 0.3, 0xb08a58); }
     for (var ct = 0; ct < TR; ct++) { var cz2 = -3.3 - ct * STEP; F.tall(-0.6, cz2, 0x6b4a30); F.stool(-0.6, cz2 - 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.stool(-0.6, cz2 + 0.62, F.hsl(hue + 10, 0.4, 0.22)); F.cy(0.03, 0.08, -0.5, 1.06, cz2 + 0.1, 0x9aa3aa); } // a row of tall tables down the middle, a stool either side
     for (var bt = 0; bt < Math.min(3, Math.floor((LEN - DANCE - 6) / 3.2)); bt++) F.picture('W', -HWID + 0.12, 1.15, -5.5 - bt * 2.6, 0.6, 0.45, hue + bt * 80); }
-  if (TRADE) F.trade(TRADE, HWID, LEN, hue, seatC);
+/*SLIPS{*/  // the slip on the wall (build.js data.slips; SLIPS=1): in a bar, a cork board with one slip pinned
+  // for each slip still open of the people a line puts in the room in this part, on the far wall beside the name.
+  // Unlettered: the words are in the panel.
+  // Its own seeded stream, so nothing else in the room moves.
+  var slipsHere = [], slipsN = 0;
+  if (BAR && DATA.slips) who.guests.concat(who.staff).forEach(function (o) { var L = DATA.slips[o.id]; if (L && L.length) { slipsHere.push({ o: o, x: L }); slipsN += L.length; } });
+  if (slipsN) {
+    var sr = rng(hash(b.id + '|slips')), SBW = 1.7, SBH = 1.06, SBX = 2.8, SBY = 1.72, SN = Math.min(slipsN, 12);
+    var sbM = new THREE.MeshBasicMaterial({ map: canvasTex(384, 244, function (g2, cw, ch) {
+      g2.fillStyle = '#7a5c3a'; g2.fillRect(0, 0, cw, ch);
+      for (var cg = 0; cg < 900; cg++) { g2.fillStyle = sr() < 0.5 ? 'rgba(60,40,22,.35)' : 'rgba(150,115,75,.3)'; g2.fillRect(sr() * cw, sr() * ch, 2, 2); } // the cork's grain
+      var cols = SN > 8 ? 4 : SN > 3 ? 3 : SN, rowsN = Math.ceil(SN / cols), sw = Math.min(78, (cw - 24) / cols - 14), sh = Math.min(96, (ch - 24) / rowsN - 12);
+      for (var si = 0; si < SN; si++) {
+        var cx2 = 12 + (cw - 24) * ((si % cols) + 0.5) / cols, cy2 = 12 + (ch - 24) * (Math.floor(si / cols) + 0.5) / rowsN;
+        g2.save(); g2.translate(cx2 + (sr() - 0.5) * 8, cy2 + (sr() - 0.5) * 6); g2.rotate((sr() - 0.5) * 0.22);
+        g2.fillStyle = 'rgba(0,0,0,.28)'; g2.fillRect(-sw / 2 + 3, -sh / 2 + 4, sw, sh); // its shadow
+        g2.fillStyle = sr() < 0.5 ? '#ece6d4' : '#e6dcc0'; g2.fillRect(-sw / 2, -sh / 2, sw, sh);
+        g2.fillStyle = '#b8402f'; g2.fillRect(-sw / 2, -sh / 2, sw, 7); // the slip's printed band
+        g2.fillStyle = 'rgba(40,36,44,.55)'; for (var rl = 0; rl < 5; rl++) g2.fillRect(-sw / 2 + 7, -sh / 2 + 18 + rl * (sh - 30) / 5, (sw - 14) * (rl === 4 ? 0.45 : 0.6 + sr() * 0.4), 3); // ruled, not written
+        g2.fillStyle = '#c8302a'; g2.beginPath(); g2.arc(0, -sh / 2 + 14, 4, 0, 6.3); g2.fill(); // the pin
+        g2.restore();
+      }
+    }), color: 0xcccccc }); sbM.userData.own = true;
+    var sboard = new THREE.Mesh(new THREE.PlaneGeometry(SBW, SBH), sbM); sboard.position.set(SBX, Y + SBY, -LEN + 0.13); root.add(sboard);
+    var sfM = new THREE.MeshBasicMaterial({ color: 0x3a2c22 }); sfM.userData.own = true; var sframe = new THREE.Mesh(new THREE.PlaneGeometry(SBW + 0.1, SBH + 0.1), sfM); sframe.position.set(SBX, Y + SBY, -LEN + 0.11); root.add(sframe); // its frame (a plane: no footprint in the room's walkways)
+    spots.push({ k: 'slips', x: SBX, y: Y + SBY, z: -LEN + 0.15 });
+  }
+/*}SLIPS*/  if (TRADE) F.trade(TRADE, HWID, LEN, hue, seatC);
   else if (COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH) { // any other trade: a place to wait under the windows, a rug, pictures, green
     for (var wc = 0; wc < Math.min(5, Math.floor((LEN - 3.4) / 0.8)); wc++) F.chair(-4.6, -2.0 - wc * 0.8, 1.5 * PI, 0x3a2c22, seatC);
     F.rug(-2.0, -LEN + 1.9, 4.6, 3.2, 355); F.corner(-2.6, -LEN + 0.75, F.hsl(hue + 150, 0.25, 0.3)); F.floorLamp(-4.5, -LEN + 0.7); F.plant(1.6, -LEN + 0.7, true); F.picture('N', 2.6, 2.0, -LEN + 0.12, 1.1, 0.8, hue);
@@ -2653,7 +2680,15 @@ function insidePanel(who, behind) {
     here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works && b.hostWord) bx.appendChild(mk('span', ' · ' + b.hostWord, 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); if (l.bc) bx.appendChild(mk('div', calledNote(l), 'pmeta')); }); ul.appendChild(li); });
     body.appendChild(ul);
   } else section(body, 'No line of week ' + DATA.cycle + ' names this place');
-  if (b.hostTitle && who.rest.length) {
+/*SLIPS{*/  if (I.kind === 'bar' && DATA.slips) { // the slip on the wall: the open slips of the people in the room, each line as their own page words it
+    var sh2 = here.filter(function (o) { return (DATA.slips[o.id] || []).length; }), sn2 = 0; sh2.forEach(function (o) { sn2 += DATA.slips[o.id].length; });
+    if (sn2) {
+      section(body, 'Open slips on the board (' + sn2 + ')'); var slu = mk('ul'); slu.id = 'slipsList';
+      sh2.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); DATA.slips[o.id].forEach(function (x) { bx.appendChild(mk('div', x, 'said')); }); slu.appendChild(li); });
+      body.appendChild(slu); body.appendChild(mk('p', 'Slips still open on the casino ledger, of the people in the room. The board is drawn: a slip is pinned for each, nothing on it is written.', 'pmeta'));
+    }
+  }
+/*}SLIPS*/  if (b.hostTitle && who.rest.length) {
     section(body, b.kind === 'home' ? 'Also live here' : 'Also work here');
     var sl = mk('ul'); who.rest.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
     body.appendChild(mk('p', 'No line of theirs names this place ' + (I.w >= 0 ? PART_HERE[I.w].toLowerCase() : 'this week') + ', so they are not in the room.', 'pmeta'));
@@ -2701,7 +2736,7 @@ function clubRoster() {
 function insidePick(px, py) { // a tap on a locker or on the board
   var I = inside, w = window.innerWidth, h = window.innerHeight, best = null, bd = 1e9;
   (I.spots || []).forEach(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); if (IV.z > 1) return; var dx = (IV.x * 0.5 + 0.5) * w - px, dy = (-IV.y * 0.5 + 0.5) * h - py, d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; best = sp; } });
-  if (best && bd < 70) { if (best.k === 'board') clubRoster(); else clubLocker(best.i); }
+  if (best && bd < 70) { /*SLIPS{*/if (best.k === 'slips') { var sle = $('slipsList'); if (sle) sle.scrollIntoView({ block: 'start' }); return; } /*}SLIPS*/if (best.k === 'board') clubRoster(); else clubLocker(best.i); }
 }
 function insideStep(dt) {
   var I = inside, w = window.innerWidth, h = window.innerHeight, wide = w > 720, i;
@@ -2851,8 +2886,11 @@ function startNote(a, one) {
     section(body, 'Where it stands'); ul = mk('ul');
     add(nt.st.charAt(0).toUpperCase() + nt.st.slice(1) + (nt.vote ? ' (vote in week ' + nt.vote + ')' : ''), '#6fd3ff');
     if (nt.ph) add('Phase: ' + words_(nt.ph), '#6fd3ff'); if (nt.stage) add('Stage: ' + nt.stage.toLowerCase(), '#6fd3ff'); if (nt.dom) add('Domain: ' + nt.dom.toLowerCase(), '#6fd3ff'); if (nt.bud) add('Budget ' + money(nt.bud), '#6fd3ff'); if (nt.hoods) add('Affects ' + nt.hoods, '#6fd3ff');
-    body.appendChild(ul);
-    if (nt.b != null) { var ip = mk('p', null, 'pmeta'), ib = mk('button', 'Open ' + W.H.biz[nt.b].n, 'link'); ib.type = 'button'; ib.addEventListener('click', function () { startBiz(nt.b); }); ip.appendChild(ib); body.appendChild(ip); }
+/*MONEY{*/    var imo = DATA.money && DATA.money[nt.id]; // follow the money (build.js data.money; MONEY=1): what is left of its budget, the tracker's own figures, where the treasury funded it
+    if (imo && imo.left != null) add('Left in its budget: ' + money(imo.left) + ' of ' + money(imo.of), '#6fd3ff');
+/*}MONEY*/    body.appendChild(ul);
+/*MONEY{*/    if (imo && imo.rows) { section(body, 'City money this week'); var imu = mk('ul'); imo.rows.forEach(function (m) { var li = mk('li'); li.appendChild(mk('span', (m.amt < 0 ? 'Out ' : 'In ') + money(Math.abs(m.amt)) + '  ', 'quiet')); li.appendChild(mk('span', nt.n + ': ' + m.note)); imu.appendChild(li); }); body.appendChild(imu); } // each row as city hall words it
+/*}MONEY*/    if (nt.b != null) { var ip = mk('p', null, 'pmeta'), ib = mk('button', 'Open ' + W.H.biz[nt.b].n, 'link'); ib.type = 'button'; ib.addEventListener('click', function () { startBiz(nt.b); }); ip.appendChild(ib); body.appendChild(ip); }
   } else {
     lines.push([words_(nt.type), nt.season ? words_(nt.season) : '', W.H.name + (nt.b != null && a.at ? ', at ' + W.H.biz[nt.b].n : '')].filter(Boolean).join(' \u00B7 '));
     if (nt.lands && nt.lands !== W.H.name) lines.push('The sports feed files this one to ' + nt.lands + '.');
@@ -3031,7 +3069,15 @@ function startVisit(d) {
   d.all.forEach(function (a) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND[a[0]] || KIND.p; li.appendChild(dot); li.appendChild(mk('span', a[1])); ul.appendChild(li); }); body.appendChild(ul);
   // their day, in the order the engine timed it; each line whole
   /*N3{if (d.nt) { section(body, 'Last night'); var nl0 = mk('ul'); d.nt.l.forEach(function (x) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', x)); nl0.appendChild(li); }); body.appendChild(nl0); }
-  }N3*/if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
+  }N3*/if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }/*<SEATWEEK*/
+  // a seat's week (SEATWEEK): what their seat worked this week, as city hall lists it, and the streets the initiative
+  // names, each a way to that street
+  if (d.sw) { section(body, 'Worked this week'); var sw = mk('ul', null, 'ties'); d.sw.forEach(function (m) { var li = mk('li'), top = mk('div'), at = mk('div', null, 'pmeta'); top.appendChild(mk('span', m.t + '  ', 'quiet')); top.appendChild(mk('span', m.i)); li.appendChild(top); m.s.forEach(function (sn, si) { if (si) at.appendChild(document.createTextNode(', ')); var hk = -1; DATA.hoods.forEach(function (hh, k) { if (hh.name === sn) hk = k; }); if (hk < 0) { at.appendChild(mk('span', sn)); return; } var sb = mk('button', sn, 'link'); sb.type = 'button'; sb.addEventListener('click', function () { go(hk, 0); }); at.appendChild(sb); }); if (m.s.length) li.appendChild(at); sw.appendChild(li); }); body.appendChild(sw); }
+/*SEATWEEK>*//*<CHANGED*/
+  // this week against last (CHANGED): what this week's row and last week's say changed for them, before and after as the
+  // rows have them; the other person of a tie opens their page when they are on a street
+  if (d.chg) { section(body, 'Since last week'); var cu = mk('ul'); d.chg.forEach(function (c) { var li = mk('li'), dot = mk('i'), at = c.n ? c.x.indexOf(c.n) : -1, ent = c.id && BYID[c.id]; dot.style.background = KIND.p; li.appendChild(dot); var sp = mk('span'); if (at < 0 || !ent) sp.textContent = c.x; else { sp.appendChild(document.createTextNode(c.x.slice(0, at))); var cb = mk('button', c.n, 'link'); cb.type = 'button'; cb.addEventListener('click', function () { go(ent.h, 0, ent.d); }); sp.appendChild(cb); sp.appendChild(document.createTextNode(c.x.slice(at + c.n.length))); } li.appendChild(sp); cu.appendChild(li); }); body.appendChild(cu); }
+/*CHANGED>*/
   if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
   if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
   if (d.paper) { section(body, 'In the paper'); var au = mk('ul'); d.paper.forEach(function (a) { var li = mk('li'); li.appendChild(mk('span', 'Week ' + a.c + '  ', 'quiet')); li.appendChild(mk('span', '\u201C' + a.t + '\u201D')); if (a.by) li.appendChild(mk('span', '  ' + a.by, 'quiet')); au.appendChild(li); }); body.appendChild(au); }

@@ -80,6 +80,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.381 | Moves without drama: A + week count LIVE @257, C on main. Read C120 Sun 2026-12-13: 0 new errors, count = the moves; few planners, few moves (engine.403) | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 | engine.295 | Club books + owner's loss LIVE stage 126 @261 with the two Oaks cells. Read C120 Sun 2026-12-13 (tax day). Then loss lines (Task 6) | live-observing | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
 | pipeline.133 | One city: the hood table counts every resident. LIVE stage 127 @262. Read C120 Sun 2026-12-13; then how the desks cover it, 4 weeks | live-observing | research-build | [[../plans/2026-12-12-the-hood-table-counts-every-resident]] |
+| engine.404 | Small visits to care: seen and home the same week, city count + named few. LIVE stage 131 @266 + 50 lines. Read C120 Sun 2026-12-13 | live-observing | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -93,7 +94,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.404 | Small visits to care: seen and home the same week, city count + named few. all calls ruled, 50 lines approved; built and reviewed on e404-visits. Next: bench | in-progress | research-build | [[../plans/2026-12-12-small-visits-to-care]] · `output/research-build/2026-12-12-next-ground/hospital-small-to-large.md` |
 | engine.403 | Housing demand: entry-only + wordings @264, move lines @265 LIVE. Read C120 Sun 2026-12-13: few moves, each with an approved line. Readers' words left | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 
 ## 4. Queue — ruled, not started (ready)

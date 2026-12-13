@@ -1,0 +1,44 @@
+START Sat Dec 12 20:24:19 CST 2026
+PROD pull = stage 130 (168 files)
+staged differs from stage130 in exactly 15 files
+marker ok (cand)
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e404-bench/bench-pushed-130-cand.sha256
+PUSHED_AT 1797128695 Sat Dec 12 20:24:55 CST 2026
+== arm g (cand, C120) Sat Dec 12 20:24:55 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+Oakland_Sports_Feed C120: 0 rows
+  A's: sandbox has a C120 row, skipped
+  Oaks: sandbox has a C120 row, skipped
+appended 1 to Edition_Coverage_Ratings; marked rows on the tab now 1
+READ BACK ok careVisitPerResident = 0.001 (row 367)
+PREFLIGHT loader: rows 1533 -> 1583; skipped 1 -> 1; every pool exact: true
+READ BACK rows 1535-1584: exact; loader on the tab: skipped 1; every pool exact: true
+SNAP g-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire g C120 start Sat Dec 12 20:30:39 CST 2026 (344s since the version cut)
+fire g C120 rc=0 end Sat Dec 12 20:34:00 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 187,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 183756,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP g-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 120 LifeHistory_Log 32850 Engine_Errors 10 Engine_Run_Log 6
+== arm g done Sat Dec 12 20:34:56 CST 2026
+ARMS rc=0
+restore push rc=0 bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e404-bench/bench-pushed-130-base.sha256 PUSHED_AT 1797129335 Sat Dec 12 20:35:35 CST 2026 
+final sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+DONE Sat Dec 12 20:36:26 CST 2026

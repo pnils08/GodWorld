@@ -11,7 +11,7 @@ const runLog = label => {
   let j = ''; for (const k of Object.keys(last)) if (/^RecordJSON/.test(k)) j += String(last[k] || '');
   try { const o = JSON.parse(j.replace(/^~/, '')); return o.lines || o.log || []; } catch (e) { return []; }
 };
-for (const arm of ['a', 'b', 'c', 'd']) {
+for (const arm of (process.argv[2] ? process.argv[2].split(',') : ['a', 'b', 'c', 'd'])) {
   const post = arm + '-post', pre = arm + '-pre';
   if (!snap(post)) { console.log('arm ' + arm + ': no post snapshot'); continue; }
   const fire = fs.existsSync(D + '/logs/fire-' + arm + '.out') ? fs.readFileSync(D + '/logs/fire-' + arm + '.out', 'utf8') : '';

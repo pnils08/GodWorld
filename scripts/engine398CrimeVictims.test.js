@@ -457,5 +457,21 @@ console.log('readers: the Lives desk and the citizen wake know a violent victim\
   check('R2 the wake keeps a Crime-Hurt line as salient (it survives six newer everyday lines)', /\[Crime-Hurt\]/.test(Array.isArray(tail) ? tail.join('\n') : String(tail)), JSON.stringify(tail));
 }
 
+{
+  const fsx = require('fs'), osx = require('os'), px = require('path');
+  const safety = require('./buildSafetySlice');
+  const root = fsx.mkdtempSync(px.join(osx.tmpdir(), 'e398-safety-'));
+  const beats = { Crime_Metrics: [{ Neighborhood: 'Temescal', PropertyCrimeIndex: 40, ViolentCrimeIndex: 30, ResponseTimeAvg: 9, ClearanceRate: 0.3, IncidentCount: 6, ReportedIncidents: 4, ReportedClearance: 0.25 }],
+    LifeHistory_Log: [
+      { Timestamp: 'Y3C16', POPID: 'POP-77001', Name: 'Test Victim', EventTag: 'Crime-Hurt|crime_victim|violent', EventText: 'took a stray elbow outside a late show, had a cut lip checked, and still felt shaken at breakfast', Neighborhood: 'Temescal', Cycle: '120' },
+      { Timestamp: 'Y3C16', POPID: 'POP-77002', Name: 'Test Neighbor', EventTag: 'Friction|crime_victim|disorder', EventText: 'listened to a loud fight break out below their window and made tea long after the voices finally moved on', Neighborhood: 'Temescal', Cycle: '120' },
+      { Timestamp: 'Y3C16', POPID: 'POP-77003', Name: 'Test Bystander', EventTag: 'Friction|source:neighborhood', EventText: 'listened to a loud fight break out below their window', Neighborhood: 'Temescal', Cycle: '120' }] };
+  const profiles = new Map([['POP-77001', { popid: 'POP-77001', name: 'Test Victim' }], ['POP-77002', { popid: 'POP-77002', name: 'Test Neighbor' }], ['POP-77003', { popid: 'POP-77003', name: 'Test Bystander' }]]);
+  const log0 = console.log; console.log = () => {};
+  let r; try { r = safety.buildSafetySlice(120, { root, beats, profiles }); } finally { console.log = log0; fsx.rmSync(root, { recursive: true }); }
+  const ids = (r.citizens || []).map(c => c.popid);
+  check('R3 the safety desk lists a crime victim by the row\'s tag (violent and disorder), not an ordinary Friction line with the same words', ids.includes('POP-77001') && ids.includes('POP-77002') && !ids.includes('POP-77003'), JSON.stringify(ids));
+}
+
 console.log('\nengine398CrimeVictims: ' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

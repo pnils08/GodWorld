@@ -503,6 +503,50 @@ function clubStreakScopes_(weeks, seasonByTeam) {
   };
 }
 
+// engine.398: the library's condition checker, lifted out of generateCitizensEvents_ unchanged so the victim pass
+// (crimeVictimEngine.js) checks a row's Conditions with the same rules the generator draws by. Apps Script shares one
+// global scope; the generator calls these exactly as it did when they were nested (contentDialShare_ stays inside).
+// engine.349 Task 14: a dial term (warmth>=60) is a share of the row's Weight, not a cliff —
+// nothing 10 points short of the number, half at it, whole 10 points past (the loader marks
+// the term `soft`).
+var CONTENT_DIAL_RAMP = 10;
+function contentDialTermShare_(t, av) {
+  var up = (t.op === ">=" || t.op === ">");
+  var s = (up ? (av - (t.v - CONTENT_DIAL_RAMP)) : ((t.v + CONTENT_DIAL_RAMP) - av)) / (2 * CONTENT_DIAL_RAMP);
+  return s < 0 ? 0 : (s > 1 ? 1 : s);
+}
+
+function evalContentConditions_(terms, scopes) {
+  if (!terms || !terms.length) return true;
+  for (var i = 0; i < terms.length; i++) {
+    var t = terms[i];
+    if (t.op === "flag") { if (!scopes[t.f]) return false; continue; }
+    var actual = scopes[t.f];
+    if (actual === null || actual === undefined || actual === "") return false; // missing data narrows, never widens
+    if (typeof t.v === "number") {
+      var av = Number(actual);
+      if (isNaN(av)) return false;
+      if (t.soft) { if (!(contentDialTermShare_(t, av) > 0)) return false; continue; } // engine.349 Task 14
+      if (t.op === "<=") { if (!(av <= t.v)) return false; }
+      else if (t.op === ">=") { if (!(av >= t.v)) return false; }
+      else if (t.op === "<") { if (!(av < t.v)) return false; }
+      else if (t.op === ">") { if (!(av > t.v)) return false; }
+      else if (t.op === "=") { if (av !== t.v) return false; }
+      else if (t.op === "!=") { if (av === t.v) return false; }
+      else return false;
+    } else {
+      // engine.350: a value may list alternatives with | — "=" matches any one, "!=" none of them
+      var as = String(actual).toLowerCase(), alts = String(t.v).toLowerCase().split("|"), hit = false;
+      for (var ai = 0; ai < alts.length; ai++) { if (alts[ai].trim() === as) { hit = true; break; } }
+      if (t.op === "=") { if (!hit) return false; }
+      else if (t.op === "!=") { if (hit) return false; }
+      else return false;
+    }
+  }
+  return true;
+}
+// ── end of the shared condition checker (engine.398) ──
+
 function generateCitizensEvents_(ctx) {
   // Phase 42 §5.6: SL read/mutate via shared ctx.ledger; commit at Phase 10.
   if (!ctx.ledger) {
@@ -1343,6 +1387,9 @@ function generateCitizensEvents_(ctx) {
     if (has("source:communityLife")) return "Neighborhood";
     if (has("source:civicRole")) return "Civic Perception"; // engine.286: paired with the loader whitelist; civicRole.* pools are skipped by this generator
     if (has("source:casino")) return "Casino"; // engine.373: paired with the loader whitelist; casino.* pools are skipped by this generator
+    // engine.398: paired with the loader whitelist; crime.victim.* pools are skipped by this generator. The route is the one
+    // the victim pass writes for the line's kind (crimeVictimEngine.js CRIME_VICTIM_TAG), read off its ecl:kind: tag.
+    if (has("source:crimeVictim")) return has("ecl:kind:violent") ? "Crime-Hurt" : (has("ecl:kind:property") ? "Setback" : "Friction");
     if (has("source:lifeEvent")) return has("kind:home") ? "Household" : "Career"; // engine.286 Task 2: paired with the loader whitelist; lifeEvent.* pools are skipped by this generator
     return "Daily";
   }
@@ -1726,45 +1773,9 @@ function generateCitizensEvents_(ctx) {
     return out;
   }
 
-  function evalContentConditions_(terms, scopes) {
-    if (!terms || !terms.length) return true;
-    for (var i = 0; i < terms.length; i++) {
-      var t = terms[i];
-      if (t.op === "flag") { if (!scopes[t.f]) return false; continue; }
-      var actual = scopes[t.f];
-      if (actual === null || actual === undefined || actual === "") return false; // missing data narrows, never widens
-      if (typeof t.v === "number") {
-        var av = Number(actual);
-        if (isNaN(av)) return false;
-        if (t.soft) { if (!(contentDialTermShare_(t, av) > 0)) return false; continue; } // engine.349 Task 14
-        if (t.op === "<=") { if (!(av <= t.v)) return false; }
-        else if (t.op === ">=") { if (!(av >= t.v)) return false; }
-        else if (t.op === "<") { if (!(av < t.v)) return false; }
-        else if (t.op === ">") { if (!(av > t.v)) return false; }
-        else if (t.op === "=") { if (av !== t.v) return false; }
-        else if (t.op === "!=") { if (av === t.v) return false; }
-        else return false;
-      } else {
-        // engine.350: a value may list alternatives with | — "=" matches any one, "!=" none of them
-        var as = String(actual).toLowerCase(), alts = String(t.v).toLowerCase().split("|"), hit = false;
-        for (var ai = 0; ai < alts.length; ai++) { if (alts[ai].trim() === as) { hit = true; break; } }
-        if (t.op === "=") { if (!hit) return false; }
-        else if (t.op === "!=") { if (hit) return false; }
-        else return false;
-      }
-    }
-    return true;
-  }
-
   // engine.349 Task 14: a dial term (warmth>=60) is a share of the row's Weight, not a cliff —
   // nothing 10 points short of the number, half at it, whole 10 points past (the loader marks
   // the term `soft`). contentDialShare_ is the product over a row's dial terms, 1 with none.
-  var CONTENT_DIAL_RAMP = 10;
-  function contentDialTermShare_(t, av) {
-    var up = (t.op === ">=" || t.op === ">");
-    var s = (up ? (av - (t.v - CONTENT_DIAL_RAMP)) : ((t.v + CONTENT_DIAL_RAMP) - av)) / (2 * CONTENT_DIAL_RAMP);
-    return s < 0 ? 0 : (s > 1 ? 1 : s);
-  }
   function contentDialShare_(terms, scopes) {
     var share = 1;
     if (!terms) return share;
@@ -4423,6 +4434,7 @@ function generateCitizensEvents_(ctx) {
         if (clk.indexOf('scandal.') === 0) continue; // engine.391: owned by the scandal roll (citizenScandal.js)
         if (clk.indexOf('chaos.') === 0 || clk.indexOf('chaosScene.') === 0) continue; // engine.395: owned by the chaos cars (chaosCarsEngine.js chaosEclPick_)
         if (clk.indexOf('careVisit.') === 0) continue; // engine.404: owned by the small-visit pass (careVisitEngine.js careVisitLine_)
+        if (clk.indexOf('crime.victim.') === 0) continue; // engine.398: owned by the victim pass (crimeVictimEngine.js crimeVictimLine_)
         var clLines = contentLedger.lines[clk];
         for (var cli = 0; cli < clLines.length; cli++) {
           var clEntry = clLines[cli];

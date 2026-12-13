@@ -6,7 +6,8 @@
  * people followed by name are among them — the named ambulance's shape: per hood
  * Binomial(visits, trackedShare × careJusticeExposureDial) — and writes each one line on their page
  * and one row on their log. The ambulance's small calls of the Cycle (S.careVisitSources) are visits
- * too; their chaos row is their record and this pass only counts them.
+ * too; their chaos row is their record and this pass only counts them. engine.398: a violent crime's
+ * victim, seen at a clinic, comes in the same way (source 'crime-victim'); each source is counted apart.
  *
  * A visit is NOT a stay. This file writes no Status, HealthCause, StatusStartCycle, receipt,
  * S.hospitalEvents entry, Hospital_Ledger row, story hook, ripple, Chaos_Cars row or chaos exposure.
@@ -100,20 +101,25 @@ function runCareVisitPass_(ctx) {
     byHood[hoods[b]] = { modelled: modelled, tracked: 0 };
   }
 
-  // 1. The ambulance's small calls of this Cycle. Counted, never drawn, never written again.
+  // 1. The visits other passes already wrote this Cycle — the ambulance's small calls, and (engine.398) a
+  // violent crime's victim seen at a clinic. Counted, never drawn, never written again. Each keeps its own
+  // source (an entry with none is the ambulance's, as every entry was before engine.398).
   var sources = S.careVisitSources || [];
   var fromAmbulance = 0;
+  var bySource = {};
   for (var a = 0; a < sources.length; a++) {
     var src = sources[a] || {};
     var srcPop = String(src.popId || '').trim();
     var srcHood = String(src.hood || '').trim();
-    if (!srcPop || seen[srcPop]) { dropped.push('ambulance:' + (srcPop || '?') + ':repeat'); continue; }
-    if (!byHood.hasOwnProperty(srcHood)) { dropped.push('ambulance:' + srcPop + ':hood-not-on-table'); continue; }
+    var srcName = String(src.source || '').trim() || 'ambulance';
+    if (!srcPop || seen[srcPop]) { dropped.push(srcName + ':' + (srcPop || '?') + ':repeat'); continue; }
+    if (!byHood.hasOwnProperty(srcHood)) { dropped.push(srcName + ':' + srcPop + ':hood-not-on-table'); continue; }
     seen[srcPop] = true;
     byHood[srcHood].tracked++;
-    fromAmbulance++;
+    bySource[srcName] = (bySource[srcName] || 0) + 1;
+    if (srcName === 'ambulance') fromAmbulance++;
     visits.push({ popId: srcPop, name: String(src.name || ''), hood: srcHood, kind: '', kindLabel: '',
-      place: '', placeName: '', source: 'ambulance' });
+      place: '', placeName: '', source: srcName });
   }
 
   // 2. Walk-in visits: drawn only when the city has a modelled visit and a kind has approved words.
@@ -197,10 +203,16 @@ function runCareVisitPass_(ctx) {
   }
 
   S.careVisits = visits;
+  // `ambulance` is the ambulance's calls only; bySource counts every source that brought a visit in.
   S.careVisitResult = { status: 'ok', cycle: cycle, modelled: cityModelled, expected: expected,
-    named: named, ambulance: fromAmbulance, drew: drew, dropped: dropped, byHood: byHood };
+    named: named, ambulance: fromAmbulance, bySource: bySource, drew: drew, dropped: dropped, byHood: byHood };
+  var otherSources = '';
+  var sourceNames = Object.keys(bySource).sort();
+  for (var sn = 0; sn < sourceNames.length; sn++) {
+    if (sourceNames[sn] !== 'ambulance') otherSources += ' ' + sourceNames[sn] + '=' + bySource[sourceNames[sn]];
+  }
   Logger.log('careVisitNamed C' + cycle + ' dial=' + dial + ' visits=' + cityModelled + ' expected=' + expected +
-    ' named=' + named + ' ambulance=' + fromAmbulance + ' dropped=' + dropped.length +
+    ' named=' + named + ' ambulance=' + fromAmbulance + otherSources + ' dropped=' + dropped.length +
     (dropped.length ? ' (' + dropped.join(', ') + ')' : '') + ' [' + names.join(' ') + ']');
   return S.careVisitResult;
 }

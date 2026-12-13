@@ -416,6 +416,7 @@ function runConductEngine_(ctx) {
 
     conductEvents.push({
       citizen: ((row[iFirst] || '') + " " + (row[iLast] || '')).trim(),
+      popId: row[iPopID], // engine.398 (agy F3): the victim pass leaves this week's offender out by id, never by name
       neighborhood: neighborhood,
       event: pick,
       tag: eventTag,

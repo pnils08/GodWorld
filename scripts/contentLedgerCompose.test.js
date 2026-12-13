@@ -242,6 +242,32 @@ console.log('═══ Routing: ledger line primary tag');
     taggedLine !== null && /\[QoL-Composure-Up-S\]/.test(taggedLine), taggedLine || 'never drawn in 200 seeds');
 }
 
+console.log('═══ engine.398: the crime victim pools never reach the everyday generator');
+{
+  // the 24 approved rows as the pool module writes them, each at Weight 5000 so a leak could not hide
+  const CV = require('./crimeVictimEclPool');
+  const ALL24 = Object.keys(CV.LINES).reduce((a, k) => a.concat(CV.LINES[k]), []);
+  const heavy = CV.toSheetValues().map(r => { const c = r.slice(); c[4] = '5000'; return c; });
+  const BASE = [LEDGER_HDR, ['line', 'test.qol', '', 'noticed the block feeling looked-after', '80', '', 'source:qol,dial:composure:up', '', '']];
+  let hits = 0, same = true, loaded = -1, skipped = -1;
+  for (let s = 1; s <= 60; s++) {
+    const rows = () => [makeRow('POP-V0'), makeRow('POP-V1', { status: 'retired' }), makeRow('POP-V2', { wealth: 2, hood: 'Fruitvale' })];
+    const a = makeCtx(rows(), mulberry32(s * 7907), BASE.concat(heavy));
+    const cl = a.summary.contentLedger;
+    loaded = Object.keys(cl.lines).filter(k => k.indexOf('crime.victim.') === 0).reduce((n, k) => n + cl.lines[k].length, 0);
+    skipped = cl.skipped;
+    generateCitizensEvents_(a);
+    const b = makeCtx(rows(), mulberry32(s * 7907), BASE);
+    generateCitizensEvents_(b);
+    const la = emittedLines(a), lb = emittedLines(b);
+    if (la.join('||') !== lb.join('||')) same = false;
+    for (const l of la) for (const t of ALL24) if (l.indexOf(t) >= 0) hits++;
+  }
+  assert('the 24 rows load (source:crimeVictim is whitelisted) and none is skipped', loaded === 24 && skipped === 0, 'loaded=' + loaded + ' skipped=' + skipped);
+  assert('the generator draws none of the 24 lines (Weight 5000 each, 60 seeds x 3 citizens)', hits === 0, 'hits=' + hits);
+  assert('with the 24 rows on the tab the everyday lines are byte-identical to a tab without them', same);
+}
+
 console.log('═══ engine.94 B.2a: memory rows route through the dial vocabulary');
 {
   // First tag source:continuity (the loader whitelist); the memory: tag picks the

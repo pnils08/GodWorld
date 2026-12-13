@@ -33,6 +33,9 @@ function kindOf(tag, text) {
   // engine.404: a small ambulance call's line now carries Care-Visit (it was Health); it leads the card as it did.
   // A walk-in small visit (Care-Visit|care_visit|…) is an everyday line and leads nothing, like a cold.
   if (t === 'Sports-Injured' || ((t === 'Health' || t === 'Care-Visit') && /\|chaos_cars\|/.test(g))) return ['h', -5];
+  // engine.398: a victim of one of the week's crimes is a hard line — hurt (violent) leads as a small ambulance call does;
+  // robbed (property) or a rough night (disorder) at Friction's place
+  if (/\|crime_victim\|/.test(g)) return /\|crime_victim\|violent(\||$)/.test(g) ? ['h', -5] : ['h', 3];
   if (/^(Relocation|Sports-Moved)/.test(t)) return ['v', -4];
   // a retiree's everyday line (PostCareer-<dial>-Up|Down-<size>, the retirement pools) is an ordinary day, not the
   // turning point; the retirement itself and the post-career events (PostCareer-Travel …) are

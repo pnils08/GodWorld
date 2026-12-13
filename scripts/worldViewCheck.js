@@ -45,6 +45,10 @@ function readSources(root) {
     articles: (() => { try { return fs.readFileSync(path.join(root, 'archive/ARTICLE_INDEX.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } })(),
     treasury: fs.existsSync(path.join(beats, 'City_Treasury.jsonl')) ? readRows(path.join(beats, 'City_Treasury.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
+    // the cold half of the ledger snapshot (scripts/dumpLedger.js, same stamp): the rows of everyone who has left.
+    // Absent in a test's private tree and before the first exit: nobody is read as gone.
+    archive: fs.existsSync(path.join(root, 'output/citizen_archive_snapshot.jsonl')) ? readRows(path.join(root, 'output/citizen_archive_snapshot.jsonl')) : [],
+    archiveMeta: fs.existsSync(path.join(root, 'output/citizen_archive_snapshot.meta.json')) ? readJson(path.join(root, 'output/citizen_archive_snapshot.meta.json')) : null,
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
     style: require(path.join(root, 'world-view/hoods.js')),
     // the engine's own list of stations by neighborhood (the page draws a rail line where it names one)
@@ -132,6 +136,14 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   const simYear = engine.year(cycle);
   if (build.SIM_YEAR !== simYear) fail('year', 'SIM_YEAR', `expected engine year ${simYear}, got ${build.SIM_YEAR}`);
   const ledger = index(sources.ledger, 'POPID', 'Simulation_Ledger');
+  // GONE: someone the fire of this cycle took off the ledger (Citizen_Archive, ExitCycle = this cycle) can still have
+  // lines, printed pieces and a notice this week. Their identity is that archive row — only that row: an exit of
+  // another cycle, a row whose id is still on the ledger, or an archive snapshot of another cycle proves nobody.
+  const gone = new Map();
+  if ((sources.archive || []).length) {
+    if (Number(sources.archiveMeta?.cycle) !== cycle) fail('cycle', 'archiveMeta.cycle', `must match build cycle ${build.CYCLE}`);
+    else for (const r of sources.archive) if (r && Number(r.ExitCycle) === cycle && /^POP-\d{5}$/.test(String(r.POPID || '')) && !ledger.has(r.POPID)) gone.set(r.POPID, r);
+  }
   const businesses = index(sources.businesses, 'BIZ_ID', 'Business_Ledger');
   // CLUB (2026-11-28): with the cards file, a club's lockers are its Players-active cards, one each, the page lines
   // from that card, the name and role the ledger's when the card resolved to a person; inactive and coach entries
@@ -402,7 +414,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       if (!p || typeof p.n !== 'string' || !p.n) { fail('identity', h.name, 'person has no name'); continue; }
       const where = `${h.name}/${p.n}`;
       const id = p.id;
-      if (typeof id !== 'string' || !/^POP-\d{5}$/.test(id) || !ledger.has(id)) {
+      if (typeof id !== 'string' || !/^POP-\d{5}$/.test(id) || (!ledger.has(id) && !gone.has(id))) {
         fail('identity', where, 'missing or unknown POPID'); continue;
       }
       if (shownPeople.has(id)) fail('identity', where, `${id} is drawn on a second street; one body stands on one`);
@@ -419,9 +431,14 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
           fail('event', `${where}.${field}`, `no verbatim C${cycle} LifeHistory_Log row for ${id}: ${JSON.stringify(text)}`);
         }
       }
-      const l = ledger.get(id);
+      const l = ledger.get(id) || gone.get(id);
       if (!l || nameOf(l) !== p.n) { fail('identity', where, `no matching citizen snapshot name for ${id}`); continue; }
-      const residence = String(l.Neighborhood || '').trim();
+      // gone this cycle: the page says so with the archive row's own reason, and carries nothing the ledger alone
+      // gives (a home, a household, work, a business they run, their history) — the ledger no longer has them
+      const wantGone = gone.has(id) ? (String(l.ArchiveReason || '').trim() || 'gone') : undefined;
+      if (p.gone !== wantGone) fail('gone', where, wantGone ? `Citizen_Archive has them leaving this cycle (${wantGone}), the page says ${JSON.stringify(p.gone)}` : `the page says ${JSON.stringify(p.gone)}; no Citizen_Archive row has them leaving this cycle`);
+      if (wantGone) for (const k of ['lives', 'hh', 'home', 'emp', 'fmr', 'runs', 'hist', 'bio', 'tier']) if (p[k] !== undefined) fail('gone', where, `carries ${k}, a ledger field, with no ledger row`);
+      const residence = wantGone ? '' : String(l.Neighborhood || '').trim();
       if ((p.lives || '') !== residence) fail('lives', where, 'does not match snapshot Neighborhood');
       if (p.noPlace !== undefined && p.noPlace !== 1 && p.noPlace !== true) fail('noPlace', where, 'expected 1 or true when present');
       if (p.noPlace) {
@@ -520,6 +537,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   for (const id of byPerson.keys()) {
     if (!shownPeople.has(id) && !omitted.has(id)) fail('missing-person', id, 'current events have neither a person nor a notShown entry');
   }
+  if (gone.size) reports.push(`GONE ${gone.size} left the ledger this cycle (Citizen_Archive): ${Array.from(gone.values()).filter(r => shownPeople.has(r.POPID)).map(r => nameOf(r) + ' (' + (String(r.ArchiveReason || '').trim() || 'gone') + ')').join(', ') || 'none'} on a street with this week's lines`);
   const knownUnplaced = new Set();
   for (const b of arr(build.data?.unplacedBiz, 'data.unplacedBiz')) {
     const matches = Array.from(businesses.values()).filter(source => source.Name === b?.n && source.Neighborhood === b?.hood);

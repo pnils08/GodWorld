@@ -565,3 +565,37 @@ test('in the paper is a printed piece that names them, headline and byline as th
 test('an article index id attached to another name is not that person in the paper', () => {
   failsWith(/^paper .*0 printed piece\(s\) name them, 1 on the page/, f => { f.sources.articles = [{ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id, name: 'SYNTHETIC Someone Else' }] }]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
 });
+
+// GONE (2026-12-13, the C120 rehearsal): the fire archives a traded player or someone who died in the same cycle
+// their last lines are written, and the ledger snapshot (dumped after the fire) no longer has them.
+test('someone the fire took off the ledger this cycle is proven by their Citizen_Archive row, and only by that row', () => {
+  const withGone = (f, arch = {}, page = {}) => {
+    const n = 'SYNTHETIC Citizen Gone', x = 'SYNTHETIC last line.';
+    const p = Object.assign({ id: 'POP-90003', n, x, all: [['p', x]], g: 'm', ab: 'adult', role: 'SYNTHETIC gone role', gone: 'deceased' }, page);
+    for (const k of Object.keys(p)) if (p[k] === undefined) delete p[k];
+    f.hood.people.push(p);
+    f.sources.life.push({ POPID: 'POP-90003', Name: n, Neighborhood: f.hood.name, Cycle: '115', EventText: x });
+    f.sources.archive = [Object.assign({ POPID: 'POP-90003', Name: n, ExitCycle: '115', ArchiveReason: 'deceased', BirthYear: 2000, Gender: 'male', RoleType: ' SYNTHETIC gone role ', Neighborhood: f.hood.name }, arch)];
+    f.sources.archiveMeta = { cycle: 115 };
+    f.second = structuredClone(f.build);
+    return f;
+  };
+  assert.deepEqual(check(withGone(fixture())), []);
+  assert.deepEqual(check(withGone(fixture(), { ArchiveReason: 'traded-away' }, { gone: 'traded-away' })), []);
+  const bad = (code, arch, page, more) => { const f = withGone(fixture(), arch, page); if (more) more(f); const got = check(f);
+    assert.ok(got.some(s => s.startsWith(code + ' ')), `expected ${code}, got ${JSON.stringify(got)}`); };
+  bad('identity', { ExitCycle: '114' });                                   // left in an earlier cycle: not this week's person
+  bad('identity', {}, {}, f => { f.sources.archive = []; });               // no archive row at all (the page before this rule)
+  bad('identity', { Name: 'SYNTHETIC Someone Else' });                     // the row is another name
+  bad('cycle', {}, {}, f => { f.sources.archiveMeta = { cycle: 114 }; });  // last week's archive snapshot proves nobody
+  bad('gone', {}, { gone: undefined });                                    // gone on the record, the page does not say so
+  bad('gone', {}, { gone: 'traded-away' });                                // the page gives another reason than the row
+  bad('gone', {}, { lives: 'SYNTHETIC District' });                        // a home with no ledger row
+  bad('gone', {}, { hist: ['SYNTHETIC old line'] });
+  bad('role', { RoleType: 'SYNTHETIC other role' });                       // who they were is still the row's own
+  bad('sex', { Gender: 'female' });
+  rejects('gone', f => { f.person.gone = 'deceased'; });                   // someone on the ledger is not gone
+  // an archive row whose id is back on the ledger proves nobody gone: the ledger row is the person
+  const back = withGone(fixture()); back.sources.ledger.push({ POPID: 'POP-90003', Name: 'SYNTHETIC Citizen Gone', Neighborhood: back.hood.name, BirthYear: 2000, Gender: 'male', RoleType: 'SYNTHETIC gone role' });
+  assert.ok(check(back).some(s => s.startsWith('gone ')));
+});

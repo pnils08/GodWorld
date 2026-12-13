@@ -80,6 +80,21 @@ function momentOf(r) {
 }
 function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
 const ledgerEarly = new Map(fs.readFileSync(path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.POPID, o]; }));
+// Someone who left the ledger in this cycle's fire (died, traded away): the engine moved their row to Citizen_Archive
+// with ExitCycle = this cycle, and the ledger snapshot (dumped after the fire) no longer has them — while this
+// week's lines, the printed pieces and the death notice still name them. Who they were is read off that row
+// (scripts/dumpLedger.js writes it beside the ledger snapshot, same stamp). An exit of an earlier cycle is not read:
+// that person is off the page as before. A missing or older file reads as nobody gone.
+const goneNow = new Map();
+try {
+  const am = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'citizen_archive_snapshot.meta.json'), 'utf8'));
+  if (String(am.cycle) !== CYCLE) console.warn('world-view: the citizen archive snapshot is C' + am.cycle + ', the week C' + CYCLE + '; nobody read as gone this week');
+  else fs.readFileSync(path.join(__dirname, '..', 'output', 'citizen_archive_snapshot.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
+    .forEach(o => { if (String(o.ExitCycle).trim() === CYCLE && o.POPID && !ledgerEarly.has(o.POPID)) goneNow.set(o.POPID, o); });
+} catch (e) { console.warn('world-view: no citizen archive snapshot (' + e.message + '); nobody read as gone this week'); }
+const rowName = L => (L ? (L.Name || ((L.First || '') + ' ' + (L.Last || '')).trim()) : '');
+// the name on record: the ledger's, else the archive row of someone who left this cycle
+const nameOnRecord = id => rowName(ledgerEarly.get(id)) || rowName(goneNow.get(id));
 const byHood = {};
 // One body (work list T1; builder 2026-11-28: "they appear only where there walking body is at"): someone whose
 // lines this week name more than one street — a mover, on the street they left and the one they came to — stands
@@ -188,14 +203,17 @@ try {
   fs.readFileSync(path.join(__dirname, '..', 'archive', 'ARTICLE_INDEX.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
     .filter(a => a.published === true && (a.cycle === +CYCLE || a.cycle === +CYCLE - 1) && String(a.title || '').trim())
     .sort((a, b) => b.cycle - a.cycle)
-    .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; if (nameOfEarly(id) !== String(c.name || '').trim()) { console.warn('world-view: the article index gives ' + id + ' the name "' + c.name + '", the ledger "' + nameOfEarly(id) + '"; not listed in the paper'); return; } seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
+    .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; if (nameOnRecord(id) !== String(c.name || '').trim()) { console.warn('world-view: the article index gives ' + id + ' the name "' + c.name + '", the ledger "' + nameOnRecord(id) + '"; not listed in the paper'); return; } seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
 } catch (e) { console.warn('world-view: the article index was not read (' + e.message + '); no "in the paper" lines'); }
 function who(id) {
-  const L = ledger.get(id), o = {};
-  if (L) {
-    const g = String(L.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : '';
-    o.ab = band(L.BirthYear); if (L.RoleType) o.role = String(L.RoleType).trim();
+  const L = ledger.get(id), G = L ? null : goneNow.get(id), o = {};
+  if (L || G) {
+    const R = L || G, g = String(R.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : '';
+    o.ab = band(R.BirthYear); if (R.RoleType) o.role = String(R.RoleType).trim();
   }
+  // gone this cycle: the archive row's reason, as written (deceased, traded-away). No home, work or history fields:
+  // those are the ledger's, and the ledger no longer has them.
+  if (G) o.gone = String(G.ArchiveReason || '').trim() || 'gone';
   if (L) {
     o.tier = Number(L.Tier) || 4; if (L.Famous) o.fame = 1;
     if (L.CitizenBio) o.bio = String(L.CitizenBio).trim();
@@ -226,7 +244,7 @@ const loose = new Map();
 lifeAll.filter(r => !r.Neighborhood).forEach(r => { const [k, pr] = kindOf(r.EventTag, r.EventText); if (!loose.has(r.POPID)) loose.set(r.POPID, []); loose.get(r.POPID).push([pr, k, r.EventText, dayOf(r)]); });
 const placed = new Set();
 // a person whose rows carry no Name takes the ledger's; with no name anywhere they cannot be shown
-Object.keys(byHood).forEach(name => { const h = byHood[name]; Object.keys(h.people).forEach(id => { const p = h.people[id]; if (!p.n) p.n = nameOf(id); if (!p.n) { delete h.people[id]; notShownEarly.push(id); } }); });
+Object.keys(byHood).forEach(name => { const h = byHood[name]; Object.keys(h.people).forEach(id => { const p = h.people[id]; if (!p.n) p.n = nameOnRecord(id); if (!p.n) { delete h.people[id]; notShownEarly.push(id); } }); });
 Object.keys(byHood).forEach(name => Object.values(byHood[name].people).forEach(p => {
   placed.add(p.id); p.all = p.all.concat(loose.get(p.id) || []).sort((a, b) => a[0] - b[0]);
   p.pr = p.all[0][0]; p.k = p.all[0][1]; p.x = p.all[0][2]; p.c = p.all.length;

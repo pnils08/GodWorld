@@ -110,6 +110,17 @@ Ideas, not built and not approved — each needs the builder's pick. All read ro
 - **The slip on the wall.** Go inside a bar on game night and the open slips of the people in the room are on a board.
 - **This week against last.** The dump carries both cycles: a card could say what changed for a person since last week (new job, new street, a tie made or lost).
 
+## Someone who left this week (2026-12-13, the C120 rehearsal)
+
+Found by building the page on a bench C120 week before the live fire (kit: `output/engine-sheet/2026-12-13-wv-c120-rehearsal/`). The fire archives a traded-away player or someone who died in the same cycle their last lines are written: the row moves to `Citizen_Archive` (`ExitCycle` = the cycle) and the ledger snapshot, dumped after the fire, no longer has it. The bench C120 week: nine such rows (eight traded-away, one death), five of them with C120 lines. The page drew all five and its check failed on each (`identity`, `missing-person`, `paper`, `tie`: 21 failures) — Step 5.57 would have read NOT ready and last week's page would have stayed up. Archive exits before this, by the bench tab: C106 54, C107 1, C109 1, C114 2, C116 1, C117 1; whether any of those had a line in its own exit week was not read.
+
+- **Read now:** `build.js` `goneNow` and `worldViewCheck.js` `gone` — the `output/citizen_archive_snapshot.jsonl` row (written by `dumpLedger.js` in Step 5.56, same stamp as the ledger snapshot) of an id that is off the ledger with `ExitCycle` = this cycle. That row gives the name (and so the printed pieces that name them: "In the paper"), the figure (sex, age band) and the role. The person carries `gone` = the row's `ArchiveReason` as written (`deceased`, `traded-away`). Nothing the ledger alone gives is carried: no home, household, work, history, bio.
+- **Not read:** an exit of an earlier cycle; an archive row whose id is back on the ledger; an archive snapshot stamped another cycle (the check fails `cycle archiveMeta.cycle`, the build says so and reads nobody as gone).
+- **Check rule `gone`:** `gone` on the page iff that row exists, the reason the row's own, no ledger field on the person; sex, band and role still the row's. Failing cases in `worldViewCheck.test.js` (an older exit, no row, another name, a stale snapshot, a missing or wrong reason, a home, a ledger person marked gone).
+- **Unchanged, and open (his call, asked 12-13):** they are still drawn walking their street for the week and their page still says "The ledger has no home for them." The template does not read `gone` yet. Proposed: no body on the street; the page kept, opened from the notice and from Find; the line says they died or were traded away.
+- **Proof:** bench C120 week — page check 21 failures → PASS, `GONE` line names the five. Live C119 week — the page is byte-identical built by the code before and after; PASS. Suites 46/46 (one new, failing on the check before) + 6/6.
+- **Seen and left:** a traded player's only C120 lines are the engine's media-usage note ("Intake at Tier 4. Media usage C119 (mentioned): …"), shown as written.
+
 ## Builder rulings (2026-11-10)
 
 - Layout latitude: "The landmass doesn't need to be a 1 for 1 with real Oakland, who you set the hood parcel and where landmarks appear is your call based on fit." Where a street runs and where a set piece stands are drawing choices; names and character still come from canon.

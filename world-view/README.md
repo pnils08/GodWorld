@@ -110,15 +110,20 @@ Remaining work, in order. Each is checked the same way as today's: a check rule 
 
 **Added 12-13 (the next idea after the seven): hood variety.** The streets more unlike each other again; West Oakland as the instance — more of 2042's new tech buildings, tech gadgets on the street. Built as the street look was: behind a switch (`TECH=1`), read off the street's canon phrase and the sheet's own label, shown in before / after stills for a yes.
 
-Ideas, not built and not approved — each needs the builder's pick. All read rows the engine already writes; none invents anything.
+Where each stands (12-13, all on main, every switch off; the page with none set is byte for byte the page before them, on live C119 and the bench C120 week; page check PASS with all on; stills kept at `/root/wv-ideas-stills-2026-12-13/`). A switch goes on by a yes to its still and its words — nothing below is on the published page.
 
-- **The night as a fourth part of the day.** 127 night lines a week say what someone did last night: 29 stayed in and watched a named show, 23 went out, 20 felt the crowd. Lit windows for the ones who stayed in, the named place busy for the ones who went out.
-- **Who was seen.** A sighting line names a famous person and a place ("saw Vladimir Gonzalez at Dillon Clinic"). The famous person's own page could say where they were seen and by whom; fame-weighted sightings and scandal lines first land C120.
-- **Follow the money down the street.** City hall's treasury rows already name an initiative and a ticketed citizen. An initiative's street could show what the city spent on it this week and what is left.
-- **A seat's week on the councillor's own page.** "Worked this week" is on city hall; the same row could sit on Rose Delgado's page, with the streets her initiative touches as links.
-- **Two people, one moment.** A shared line (`shared:both`) is on both records; on the street they could be standing together at that part of the day instead of each alone.
-- **The slip on the wall.** Go inside a bar on game night and the open slips of the people in the room are on a board.
-- **This week against last.** The dump carries both cycles: a card could say what changed for a person since last week (new job, new street, a tie made or lost).
+| Idea | Switch | State | Its section |
+|---|---|---|---|
+| The night as a fourth part of the day | `NIGHTPART=1` | built | §The night, a fourth part of the day |
+| Who was seen | — | read, not built: the sighting row carries the seen person only in its sentence; needs an engine change (keep the id on the sighting and tag the line) | §Who was seen |
+| Follow the money down the street | `MONEY=1` | built | §Follow the money down the street |
+| A seat's week on the holder's own page | `SEATWEEK=1` | built | §A seat's week |
+| Two people, one moment | `PAIR=1` | in build (branch `wv-pair`) | — |
+| The slip on the wall | `SLIPS=1` | built | §The slip on the wall |
+| This week against last | `CHANGED=1` | built: home street, rented / owned, a tie's status | §This week against last |
+| Hood variety | `TECH=1` | built: West Oakland, Baylight District, Brooklyn; a proposal table for eight more | §Hood variety |
+
+Three block styles carry the switches' page code and sit side by side: `/*NAME{*/ … /*}NAME*/` (`gate`: SLIPS, MONEY), `/*<NAME*/ … /*NAME>*/` (`blocks`: SEATWEEK, CHANGED), `/*N3{ … }N3*/` (NIGHTPART, also in `life-people.js`). The page check reads the same env vars as the build: run both with the same switches.
 
 ## Someone who left this week (2026-12-13, the C120 rehearsal)
 

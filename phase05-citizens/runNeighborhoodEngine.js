@@ -333,6 +333,11 @@ function runNeighborhoodEngine_(ctx) {
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState'); // engine.32 T5 — Out-and-About dial -> neighborhood-event frequency
   var iStatus = idx('Status'); // engine.67 step 4 (S325) — engine had NO status read; the gone drew neighborhood drift
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpdated < 0) {
+    throw new Error('runNeighborhoodEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpdated < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // engine.99 Cohort 2 — core-sim hoods from Neighborhood_Map CoreSimRank (ADR-0016)
   var neighborhoods = getCoreSimNeighborhoods_(ctx);
@@ -533,7 +538,7 @@ function runNeighborhoodEngine_(ctx) {
       if (iNeighborhood >= 0) {
         row[iNeighborhood] = neighborhood;
       }
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
       assignmentsCount++;
     }
 
@@ -705,7 +710,7 @@ function runNeighborhoodEngine_(ctx) {
         var tintTag = emitPressureTag_(ctx, row, iLife, String(row[iPopID] || ''), 'hood', pressureText_('hood', cycle + r),
           { name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(), hood: neighborhood });
         if (tintTag) {
-          row[iLastUpdated] = ctx.now;
+          row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
           neighborhoodDriftEvents.push({ citizen: (row[iFirst] + " " + row[iLast]).trim(), neighborhood: neighborhood, event: pressureText_('hood', cycle + r), tag: tintTag });
           globalEvents++;
           S.eventsGenerated = (S.eventsGenerated || 0) + 1;
@@ -740,7 +745,7 @@ function runNeighborhoodEngine_(ctx) {
       var line = stamp + " — [" + eventTag + "] " + entry;
 
       row[iLife] = existing ? existing + "\n" + line : line;
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = stamp;  // infrastructure.22: in-world, not wall-clock
 
       // Log to LifeHistory_Log
       queueAppendIntent_(

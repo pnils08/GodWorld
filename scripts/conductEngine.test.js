@@ -125,6 +125,26 @@ console.log('═══ T7 Section 1 — inert pre-deploy + eligibility gates');
   assert('1.3 non-T3/4 -> skipped', (t5ctx.summary.conductEvents || []).length === 0);
 }
 
+console.log('═══ infrastructure.22 — LastUpdated carries the in-world stamp, never the wall clock');
+{
+  const iLU = HEADERS.indexOf('LastUpdated'), iLife = HEADERS.indexOf('LifeHistory');
+  let lu = null;
+  for (let i = 0; i < 200 && !lu; i++) {
+    rngImpl = mulberry32(i + 7);
+    const c = makeCtx([makeRow('POP-LU' + i, dialState({ integrity: 10 }))]);
+    c.config.cycleCount = 120;   // the stub inWorldStamp_ above reads it: 'C120'; ctx.now stays new Date(0)
+    runConductEngine_(c);
+    if ((c.summary.conductEvents || []).length) lu = { ctx: c, row: c.ledger.rows[0] };
+  }
+  assert('i22.1 a conduct event fired (fixture)', !!lu);
+  if (lu) {
+    const cell = lu.row[iLU], last = String(lu.row[iLife]).split('\n').pop();
+    assert('i22.2 LastUpdated is inWorldStamp_(ctx), not ctx.now', cell === inWorldStamp_(lu.ctx) && cell === 'C120', JSON.stringify(cell));
+    assert('i22.3 LastUpdated is a string, never a Date', typeof cell === 'string' && Object.prototype.toString.call(cell) !== '[object Date]');
+    assert('i22.4 the cell carries the stamp of the life line it rides with', last.indexOf(cell + ' — [') === 0, last);
+  }
+}
+
 console.log('═══ engine.391 — a charge or a slip is a fact a scandal can carry');
 {
   const run391 = new Function(src + fs.readFileSync(path.resolve(__dirname, '../phase07-evening-media/citizenScandal.js'), 'utf8') + '\nreturn runConductEngine_;')();

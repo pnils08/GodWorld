@@ -3456,7 +3456,7 @@ function generateCitizensEvents_(ctx) {
     var oLine = stamp + " — [" + leadTag + "] " + oText;
     var oExisting = oRow[iLife] ? oRow[iLife].toString() : "";
     oRow[iLife] = oExisting ? oExisting + "\n" + oLine : oLine;
-    oRow[iLastU] = ctx.now;
+    oRow[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
     if (lifeLog) logRows.push([ctx.now, oRow[iPopID], who.name, [leadTag].concat(oTags).join("|"), oText, oHood, cycle].concat(lifeLogEdgeCells_(oTags)));
     S.citizenEvents = S.citizenEvents || [];
     S.citizenEvents.push({ popId: String(oRow[iPopID]), citizenName: who.name, text: oText, tag: leadTag, neighborhood: oHood });
@@ -3620,7 +3620,7 @@ function generateCitizensEvents_(ctx) {
         var hmRow = rows[hhIdx[hmi]];
         var hmExisting = hmRow[iLife] ? String(hmRow[iLife]) : "";
         hmRow[iLife] = hmExisting ? hmExisting + "\n" + hhLine : hhLine;
-        hmRow[iLastU] = ctx.now;
+        hmRow[iLastU] = hhStamp;  // infrastructure.22: in-world, not wall-clock
         rows[hhIdx[hmi]] = hmRow;
         var hmPop = String(hmRow[iPopID]);
         var hmHood = iNeighborhood >= 0 ? (hmRow[iNeighborhood] || "") : "";
@@ -5031,7 +5031,7 @@ function generateCitizensEvents_(ctx) {
     }
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastU] = ctx.now;
+    row[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     if (lifeLog) {
       logRows.push([

@@ -270,6 +270,11 @@ function runAsUniversePipeline_(ctx) {
   var iLife = idx('LifeHistory');
   var iLastUpd = idx('LastUpdated');
   var iNeighborhood = idx('Neighborhood');
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runAsUniversePipeline_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WORLD CONTEXT
@@ -541,7 +546,7 @@ function runAsUniversePipeline_(ctx) {
     // 1. ACTIVE UNI — GAME CLOCK (no random events)
     // ═══════════════════════════════════════════════════════════════════════
     if (status === "active" && clock === "GAME") {
-      row[iLastUpd] = ctx.now;
+      row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
       rows[r] = row;
       continue;
     }
@@ -552,7 +557,7 @@ function runAsUniversePipeline_(ctx) {
     if (status === "retired" && clock === "GAME") {
 
       row[iClock] = "ENGINE";
-      row[iLastUpd] = ctx.now;
+      row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
 
       var baseNote = "Transitioned from active simulation to post-career life.";
       var existing = row[iLife] ? row[iLife].toString() : "";
@@ -686,7 +691,7 @@ function runAsUniversePipeline_(ctx) {
 
         var existing = row[iLife] ? row[iLife].toString() : "";
         row[iLife] = existing ? existing + "\n" + line : line;
-        row[iLastUpd] = ctx.now;
+        row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
         logRows.push([
           ctx.now,

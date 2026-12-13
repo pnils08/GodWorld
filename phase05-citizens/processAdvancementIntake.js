@@ -853,7 +853,10 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   var lStatus = findColByName_(ledgerHeaders, 'Status');
   var lLifeHistory = findColByName_(ledgerHeaders, 'LifeHistory');
   var lCreatedAt = findColByName_(ledgerHeaders, 'CreatedAt');
-  var lLastUpdated = findColByName_(ledgerHeaders, 'Last Updated');
+  // infrastructure.22: the live column is 'LastUpdated' — 'Last Updated' never matched (-1), so an intake edit or a minted
+  // citizen never got a stamp; stamped in the ledger's in-world form like every other LastUpdated writer.
+  var lLastUpdated = findColByName_(ledgerHeaders, 'LastUpdated');
+  var luStampIntake = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : now;
   var lUsageCol = findColByName_(ledgerHeaders, 'UsageCount');
   // S184 (Phase 4.1.b) — 7 lifecycle/demographic ledger columns for derivation
   var lEducationLevel = findColByName_(ledgerHeaders, 'EducationLevel');
@@ -1115,7 +1118,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lIncome >= 0 && Number(incomeBefore) !== Number(ledgerRows[existingRow][lIncome])) {
         moved.push('Income ' + (incomeBefore || 0) + ' -> ' + ledgerRows[existingRow][lIncome]);
       }
-      if (lLastUpdated >= 0) ledgerRows[existingRow][lLastUpdated] = now;
+      if (lLastUpdated >= 0) ledgerRows[existingRow][lLastUpdated] = luStampIntake;
       ctx.ledger.dirty = true;
       if (logSheet) {
         logSheet.appendRow([now, popId, (first + ' ' + last).trim(), 'Advancement',
@@ -1259,7 +1262,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lStatus >= 0) newRow[lStatus] = 'Active';
       if (lLifeHistory >= 0) newRow[lLifeHistory] = 'Promoted to Tier ' + tier + ' in Cycle ' + cycle + '. ' + notes;
       if (lCreatedAt >= 0) newRow[lCreatedAt] = now;
-      if (lLastUpdated >= 0) newRow[lLastUpdated] = now;
+      if (lLastUpdated >= 0) newRow[lLastUpdated] = luStampIntake;
       if (lUsageCol >= 0) newRow[lUsageCol] = 0;
       // S184 (Phase 4.1.b) — 7 derived fields + BirthYear + Neighborhood
       if (lBirthYear >= 0 && !newRow[lBirthYear]) newRow[lBirthYear] = birthYear;
@@ -1642,6 +1645,7 @@ function applyTierLadderState_(ctx, cycle) {
       iUse = h.indexOf('UsageCount'), iStat = h.indexOf('Status'),
       iFirst = h.indexOf('First'), iLast = h.indexOf('Last'), iLife = h.indexOf('LifeHistory'),
       iLastU = h.indexOf('LastUpdated'), iNb = h.indexOf('Neighborhood'), iFamous = h.indexOf('Famous');
+  var luStamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: LastUpdated in the in-world form the life lines carry (was a bare 'C' + cycle)
   if (iPop < 0 || iTier < 0 || iUse < 0 || iFirst < 0 || iLast < 0) return results;
   if (iFamous < 0) { Logger.log('applyTierLadderState_: Simulation_Ledger has no Famous column — engine.118 fame skipped this cycle (add the header)'); results.fameColumnMissing = true; }
 
@@ -1669,11 +1673,11 @@ function applyTierLadderState_(ctx, cycle) {
       }
       if (famous && (Number(frow[iTier]) || 4) > 1) {
         frow[iTier] = 1; // the floor, forever
-        if (iLastU >= 0) frow[iLastU] = 'C' + cycle;
+        if (iLastU >= 0) frow[iLastU] = luStamp;
         results.fameFloored++;
       }
       if (famous) {
-        if (iLastU >= 0 && results.lines.length && results.lines[results.lines.length - 1] === fpop + ':famed:' + fcell) frow[iLastU] = 'C' + cycle;
+        if (iLastU >= 0 && results.lines.length && results.lines[results.lines.length - 1] === fpop + ':famed:' + fcell) frow[iLastU] = luStamp;
         rows[f] = frow; ctx.ledger.dirty = true;
         // cut 3b: the famous sub-roster follows the marker
         var iRole118 = h.indexOf('RoleType');
@@ -1714,7 +1718,7 @@ function applyTierLadderState_(ctx, cycle) {
       ' — the work keeps making the Saturday paper (' + rec.published + ' published)' :
       ' — the city keeps saying the name (' + earned + ' citations on record)');
     if (iLife >= 0) row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + line;
-    if (iLastU >= 0) row[iLastU] = 'C' + cycle;
+    if (iLastU >= 0) row[iLastU] = luStamp;
     rows[r] = row;
     ctx.ledger.dirty = true;
     results.promoted++;
@@ -1832,7 +1836,7 @@ function decayMediaAttention_(ctx, cycle) {
         var demLine = ((typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle)) + " — [Media-Sociability-Down-M] The spotlight moved on — back to Tier " + (tier9 + 1) + ' life, quieter and no less lived';
         row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + demLine;
       }
-      if (iLastU >= 0) row[iLastU] = 'C' + cycle;
+      if (iLastU >= 0) row[iLastU] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world form, as the line above (was a bare 'C' + cycle)
       ctx.ledger.rows[r] = row;
       demotions++;
       if (typeof queueAppendIntent_ === 'function') {

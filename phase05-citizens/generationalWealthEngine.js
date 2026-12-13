@@ -1299,6 +1299,7 @@ function applyOwnerDraw_(ctx, cycle) {
     if (key0 && !rowByName[key0]) rowByName[key0] = row0;
   }
   var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
+  var luStamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: LastUpdated in-world, not wall-clock
   // engine.157 (closing the engine.156 seam): heritage treatment needs an ACTIVE
   // line, not just a LineageId — heritageTierByPop_ skips dormant lines. With no
   // Heritage_Ledger sheet (Node harness) the map is null and LineageId alone rules.
@@ -1373,7 +1374,7 @@ function applyOwnerDraw_(ctx, cycle) {
         var hk = heritageWeek.rows.indexOf(orw);
         if (hk < 0) { heritageWeek.rows.push(orw); heritageWeek.total.push(0); hk = heritageWeek.rows.length - 1; }
         heritageWeek.total[hk] += term;
-        if (iLastUpd >= 0) orw[iLastUpd] = ctx.now;
+        if (iLastUpd >= 0) orw[iLastUpd] = luStamp;
         ctx.ledger.dirty = true;
         var gName = ((iFirst >= 0 ? orw[iFirst] : '') + ' ' + (iLast >= 0 ? orw[iLast] : '')).trim();
         if (term > 0) {
@@ -1437,7 +1438,7 @@ function applyOwnerDraw_(ctx, cycle) {
     var was = Number(orw2[iIncome]) || 0;
     if (draw === was) continue;
     orw2[iIncome] = draw;
-    if (iLastUpd >= 0) orw2[iLastUpd] = ctx.now;
+    if (iLastUpd >= 0) orw2[iLastUpd] = luStamp;
     out.paid++;
     ctx.ledger.dirty = true;
     if (iLife >= 0 && (was <= 0 || Math.abs(draw - was) / was >= 0.10)) {
@@ -2920,6 +2921,9 @@ function executeOwnerMove_(ctx, plan, household, memberRows, destHood, cycle) {
   var header = ctx.ledger.headers;
   var iPop = header.indexOf('POPID'), iNW = header.indexOf('NetWorth'),
       iLife = header.indexOf('LifeHistory'), iBirth = header.indexOf('BirthYear');
+  // infrastructure.22: the trade-up down payment is written to NetWorth unguarded; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before the sale moves anything.
+  if (iNW < 0) throw new Error('executeOwnerMove_: Simulation_Ledger missing NetWorth');
   var ids = [];
   for (var m = 0; m < memberRows.length; m++) ids.push(String(memberRows[m][iPop] || '').trim());
   var fromHood = String(household.neighborhood || '').trim();
@@ -3232,6 +3236,11 @@ function updateHeritage_(ss, ctx, cycle) {
       hLastOpen = hIdx('LastBizOpenedCycle');
   if (hTen < 0 || hTierTen < 0 || hPeak < 0 || hStat < 0 || hDorm < 0 || hEmpty < 0 || hLow < 0 || hLastOpen < 0) {
     throw new Error('updateHeritage_ engine.156: Heritage_Ledger is missing a standing/tenure column after the schema arm');
+  }
+  // infrastructure.22: founding, business and tier lines write the ledger's LifeHistory and NetWorth unguarded; a
+  // missing column made row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iNW < 0) {
+    throw new Error('updateHeritage_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iNW < 0 ? 'NetWorth' : ''].filter(String).join(', '));
   }
 
   var lines = {}; // linId -> row array (existing from hv, new built here)

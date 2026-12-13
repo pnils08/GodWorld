@@ -17,13 +17,13 @@ pointers:
 
 # The Reported Crime Count Plan
 
-**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"**
+**Builder's words (2026-12-10):** "Save it" (the reported count, asked who should see it; grok research §Builder ruling). **(2026-12-12),** asked what the police chief and the crime desk see — A the reported count only, B both side by side, C the full count for everyone and the reported count for the chief only: **"A,"** · asked what the clearance rate means to a reader under A (C119: 84 reported × 0.22 ≈ 18 against 30 arrests) — A leave the rate as it is, B show readers arrests divided by the reported count (≈ 0.36): **"B"** · Varek's Civis journal, full or reported: **"Stay full count"** · close engine.376 (the cleared-case count) into this row: **"Yes"** · the Oakland week flight, reported pair or full count: **"Probably the reported pair"** · the storm-week seed, keep / stop / new words ("Calls to police ran low this week. Why aren't residents calling it in?"): **"New words approved"**
 
 Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no change to the arrest base; the 2026-09-29 rarity stands). A cron is a life in the world; never hand it Civis's method (2026-12-10, memory untracked-crime-is-the-city-not-a-gap).
 
 **Goal:** each Cycle every hood's reported incidents, the reporting rate and the clearance a reader sees (arrests ÷ reported) are saved on Crime_Metrics; every reader path that shows incidents or clearance today shows the reported pair instead; the full count and the engine's clearance keep driving charges, arrests and next week's carry, and reach no reader.
 
-**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** scripts/cron-desk-writer.js (`privateRowsOff`, the newsroom pipeline's file) and scripts/cityFeedWriter.js (`rowLine`, the daily news pipeline's file) — one column drop each.
+**Rows:** engine.399 (engine.376 closed into it 2026-12-12) · **Owner:** research-build · **Files owned by this row outside the engine:** world-view/build.js + world-view/template.html (`NUM_CRIME` and its labels, engine-sheet's infrastructure.19 told), phase07-evening-media/applyStorySeeds.js (the two reporting-gap seed lines), scripts/cron-desk-writer.js (`privateRowsOff`, the newsroom pipeline's file) and scripts/cityFeedWriter.js (`rowLine`, the daily news pipeline's file) — one column drop each.
 
 ## Ground truth (2026-12-12, at the line)
 
@@ -55,10 +55,10 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 | Export artifacts | totalIncidents, avgClearanceRate | the same two as the cycle packet |
 | sheet_read — reporters and workers (`privateRowsOff`) | the raw row | the raw row less IncidentCount, ClearanceRate, ReportingRate |
 | City feed writer record_read (`rowLine`) | the raw row | the raw row less the same three |
-| Oakland week flight (world-view build + template) | Incidents, Clearance rate on each hood's card | Q3 |
+| Oakland week flight (world-view build + template) | Incidents, Clearance rate on each hood's card | the reported pair (Q3); `NUM_CRIME` + the label map, owned by this row, engine-sheet told |
 | Civis journal (Varek) | "recorded incidents rose / fell" on IncidentCount | unchanged — full count ("Stay full count", Q2) |
 | Dashboard `/api/neighborhoods` | ClearanceRate | unchanged — the builder's own screen (visual-qa reads it) |
-| Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | Q4 |
+| Reporting-gap story seed | "Significant gap between reported and actual incidents" — fires on a storm week (agy F4; gap 0.62 − 0.46 = 0.16 ≥ 0.12) | the strong seed's words → "Calls to police ran low this week. Why aren't residents calling it in?" (Q4); the milder seed ("Underreporting pattern detected. Trust or fatigue? Community voices needed.") — Q5 |
 
 ## Design (engineering calls)
 
@@ -97,8 +97,9 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 
 - ~~Q1~~ **Ruled 2026-12-12: "B"** (readers see arrests ÷ reported). Was: arrests come from the full count, so a reader who multiplies the reported count by the clearance rate gets fewer arrests than the week shows (C119: 84 × 0.22 ≈ 18 against 30). Leave the rate as it is, or show readers arrests over reported?
 - ~~Q2~~ **Ruled 2026-12-12: "Stay full count".** Was: Varek's Civis journal says whether "recorded incidents" rose or fell. Civis is his company and holds the full count. Keep it on the full count, or the reported count like everyone else?
-- Q3: The Oakland week flight shows each neighborhood's incidents and clearance rate on its card. Show the reported pair there too, or the full count (it is a page for people, like your dashboard)? The flight is engine-sheet's job (infrastructure.19); a change rides there.
-- Q4: The underreporting story seed fires on a storm week with the words "Significant gap between reported and actual incidents. Why aren't residents calling it in?" (and a milder one). Under A no desk is handed an "actual" count. Keep the seed as it is, stop it, or new words for your approval?
+- ~~Q3~~ **Ruled 2026-12-12: "Probably the reported pair".** Was: The Oakland week flight shows each neighborhood's incidents and clearance rate on its card. Show the reported pair there too, or the full count (it is a page for people, like your dashboard)? The flight is engine-sheet's job (infrastructure.19); a change rides there.
+- ~~Q4~~ **Ruled 2026-12-12: "New words approved"** — "Calls to police ran low this week. Why aren't residents calling it in?" Was: The underreporting story seed fires on a storm week with the words "Significant gap between reported and actual incidents. Why aren't residents calling it in?" (and a milder one). Under A no desk is handed an "actual" count. Keep the seed as it is, stop it, or new words for your approval?
+- Q5: The milder storm seed reads "Underreporting pattern detected. Trust or fatigue? Community voices needed." Draft: "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed."
 - ~~engine.376~~ **Ruled 2026-12-12: "Yes"** — closed into this row: the cleared-case count is the census's per-hood arrests, saved every Cycle, B's numerator.
 
 ## Reviews reconciled
@@ -142,3 +143,4 @@ Bound rulings: arrests stay drawn from all crime ("All crime", 2026-12-10, no ch
 - 2026-12-12 (research-build) — Design written: three new columns (reported incidents, reporting rate, reader clearance from Phase 4), one kit helper, sheet_read and the chief's table drop the engine's three. Hood series C110–C119 checked (G6). Q2 (Civis journal) open.
 - 2026-12-12 (research-build) — Q2 ruled "Stay full count" (Civis journal unchanged); engine.376 closed into this row ("Yes"). agy plan review in flight.
 - 2026-12-12 (research-build) — agy plan review HOLD (F1–F6), every finding checked at the line and held; folded: drops in privateRowsOff + record_read, Phase 4 writes into the queued row array, blanks said never zero, G1 trued, G9–G10. Q3 (flight) and Q4 (storm seed) to the builder.
+- 2026-12-12 (research-build) — Q3 ruled "Probably the reported pair" (the flight switches); Q4 "New words approved" (strong storm seed). Q5, the milder seed's words, to the builder.

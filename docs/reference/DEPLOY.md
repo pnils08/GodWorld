@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-12 22:32, engine-sheet):** engine.403 crime pool — one arm, m = PROD stage 133 (@268) + 1 file at `511877f44` (branch e403-crimepool, `utilities/citizenDialMap.js`: the hood Friction pool draws no rent line), one C120 fire from a fresh live sync (`output/engine-sheet/2026-12-12-e403-crimepool/run.sh`). About 15 minutes. Ends with the bench at stage 133, resynced and cleared; this line is replaced then. A PROD push from either lane while this runs moves the base under it — re-read this file first.
+
 **Current (2026-12-12 22:19, engine-sheet):** PROD = **stage 133 @268** (stage 132 + engine.403, 1 file at `73b5f1f26`: `phase05-citizens/runNeighborhoodEngine.js` — the housing number no longer tints a resident's hood line to Friction; manifest `output/engine-sheet/2026-12-12-e403-friction/stage133.sha256` = the bench's arm k tree; landed on main by fast-forward `cda2567b6`; DEPLOY_HISTORY §PROD stage 133). **A push based on stage 132 now has a stale base — rebase on `stage133.sha256`.** First live fire C120 Sun 2026-12-13.
 
 **SANDBOX 1004 BOOKED (2026-12-12 22:27, research-build):** engine.399 the reported crime count — a = PROD stage 133 (@268), b = stage 133 + 6 files at `07f6c793d` (branch e399), c = b with one hood's Crime_Metrics row taken off the bench tab (the append path), each one C120 fire from a fresh live sync (`output/research-build/2026-12-12-e399-bench/run.sh`). About 40 minutes. Ends with the bench at stage 133, resynced and cleared; this line is replaced then. A PROD push from either lane while this runs moves the base under it — re-read this file first.

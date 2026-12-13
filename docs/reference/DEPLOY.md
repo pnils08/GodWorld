@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**SANDBOX 1004 BOOKED (2026-12-12 20:51, engine-sheet):** engine.403 crisis sign — f = PROD stage 131 (@266), g = stage 131 + 1 file at `3c92d3c30` (branch e403-crisis, `phase03-population/generateCrisisBuckets.js`: the housing number is out of the crisis channels), each one C120 fire from a fresh live sync (`output/engine-sheet/2026-12-12-e403-crisis/run.sh`). About 25 minutes. Ends with the bench at stage 131, resynced and cleared; this line is replaced then. A PROD push from either lane while this runs moves the base under it — re-read this file first.
+
 **Bench (2026-12-12 20:24 – 20:36, research-build, engine.404 rebased — done, SANDBOX 1004 FREE):** g = PROD stage 130 + the 15 engine.404 files at `79d96441e`, dial 0.001 + 50 lines, C120 — PASS, 0 new Engine_Errors, same week as the stage 129 arm c (416 visits, 1 walk-in + 1 small call, hospital 308 / 614 / 613). Bench restored to **stage 130**, resynced, cleared.
 
 **Bench (2026-12-12 19:03 – 19:37, research-build, engine.404 — done, SANDBOX 1004 FREE):** a = PROD stage 129, b = + 15 files at `b994ebeea` dial 0, c = cand dial 0.001 + 50 lines on the bench ECL, d = cand C121 on c's state — all PASS, 0 new Engine_Errors (`output/research-build/2026-12-12-e404-bench/RESULTS.md`). Bench code restored to **stage 129**, data resynced to live C119, fire record cleared. Not on PROD yet.

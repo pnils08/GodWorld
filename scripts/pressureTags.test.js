@@ -102,6 +102,20 @@ assert('casino win text routes positive', M.nudgesForEvent_('Casino', 1, 'the wi
 assert('Promotion still reshapes (+8 drive)', M.nudgesForEvent_('Promotion', 1, 'x').drive === 8);
 assert('Divorce still reshapes (-8 family)', M.nudgesForEvent_('Divorce', 1, 'x').family === -8);
 assert('text pool deterministic', M.pressureText_('rent', 7) === M.pressureText_('rent', 7) && M.pressureText_('hood', 0).length > 10);
+// engine.403 (ruled 2026-12-12): the hood line fires on crime only, so no rent line is drawn for it; the two retired
+// rent lines already on citizens' lives keep their cause (same dial fold, same run count).
+{
+  const drawn = new Set(); for (let seed = 0; seed < 400; seed++) drawn.add(M.pressureText_('hood', seed));
+  assert('engine.403 the hood pool draws no rent line', [...drawn].every(t => !/\brent\b/i.test(t)) && drawn.size >= 1, JSON.stringify([...drawn]));
+  const retired = M.PRESSURE_TEXT_RETIRED.hood;
+  assert('engine.403 the two retired rent lines are never drawn', retired.length === 2 && retired.every(t => !drawn.has(t)));
+  assert('engine.403 a retired line already on a life is still cause hood: Friction folds outabout -1 as before',
+    retired.every(t => M.pressureCauseOfText_(t) === 'hood' && M.nudgesForEvent_('Friction', 1, t).outabout === -1),
+    JSON.stringify(retired.map(t => [M.pressureCauseOfText_(t), M.nudgesForEvent_('Friction', 1, t)])));
+  const life = [117, 118, 119].map(c => 'C' + c + ' — [Friction] ' + retired[c % 2]).join('\n');
+  assert('engine.403 a run of retired lines still counts as a hood run', M.pressureRun_(life, 120, 'hood') === M.pressureRun_(life.split(retired[0]).join(M.pressureText_('hood', 0)).split(retired[1]).join(M.pressureText_('hood', 0)), 120, 'hood') && M.pressureRun_(life, 120, 'hood') > 0,
+    String(M.pressureRun_(life, 120, 'hood')));
+}
 
 // engine.201 W1f: synthetic rows carry their actual DialState across fresh contexts.
 {

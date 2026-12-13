@@ -289,6 +289,11 @@ function pressureCauseOfText_(text) {
       if (!PRESSURE_TEXT.hasOwnProperty(cause)) continue;
       for (var i = 0; i < PRESSURE_TEXT[cause].length; i++) pressureCauseByText_[PRESSURE_TEXT[cause][i]] = cause;
     }
+    // engine.403: lines no longer drawn are still on citizens' lives — they keep their cause (dial fold, run count).
+    for (var rc in PRESSURE_TEXT_RETIRED) {
+      if (!PRESSURE_TEXT_RETIRED.hasOwnProperty(rc)) continue;
+      for (var ri = 0; ri < PRESSURE_TEXT_RETIRED[rc].length; ri++) pressureCauseByText_[PRESSURE_TEXT_RETIRED[rc][ri]] = rc;
+    }
   }
   var t = String(text == null ? '' : text).trim();
   return pressureCauseByText_.hasOwnProperty(t) ? pressureCauseByText_[t] : null;
@@ -609,8 +614,13 @@ var PRESSURE_TEXT = {
   rent: ['rent took the biggest bite of the month again', 'did the math on the rent twice and it came out the same', 'the lease renewal letter sat on the table for three days'],
   debt: ['the card statement was the first thing read and the last thing forgotten', 'paid the minimum and looked away', 'borrowed against next month to close this one'],
   unemployed: ['another week of applications and no callback', 'checked the listings before coffee, nothing new', 'told a neighbor the job search was going fine'],
-  hood: ['heard the rent talk on the block turn sharp', 'noticed the corner had a different crowd after dark', 'the for-rent signs outnumbered the welcome mats this month'],
+  hood: ['noticed the corner had a different crowd after dark'],
   overwork: ['worked through another weekend and called it fine', 'could not switch off, even at the table', 'the third late night this week, and the ceiling again at four']
+};
+// engine.403 (ruled 2026-12-12): the hood line's one trigger is crime over its bar (runNeighborhoodEngine_), so the two
+// rent lines are out of the draw. They stay here so a line already written to a life is still read as cause 'hood'.
+var PRESSURE_TEXT_RETIRED = {
+  hood: ['heard the rent talk on the block turn sharp', 'the for-rent signs outnumbered the welcome mats this month']
 };
 function pressureText_(cause, seed) {
   var pool = PRESSURE_TEXT[cause] || PRESSURE_TEXT.rent;
@@ -622,7 +632,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     emitPressureTag_: emitPressureTag_, pressureState_: pressureState_, pressureAbsCycle_: pressureAbsCycle_,
     pressureBar_: pressureBar_, pressureText_: pressureText_, pressureRun_: pressureRun_, pressureRunFromState_: pressureRunFromState_, PRESSURE_SLOT: PRESSURE_SLOT, PRESSURE_ADAPT: PRESSURE_ADAPT, PRESSURE_LOOKBACK: PRESSURE_LOOKBACK, PRESSURE_NO_ADAPT: PRESSURE_NO_ADAPT,
-    DIAL_MAP: DIAL_MAP, CONTENT_RULES: CONTENT_RULES, STRUCTURAL: STRUCTURAL, PRESSURE_CAUSE_FX: PRESSURE_CAUSE_FX, pressureCauseOfText_: pressureCauseOfText_,
+    DIAL_MAP: DIAL_MAP, CONTENT_RULES: CONTENT_RULES, STRUCTURAL: STRUCTURAL, PRESSURE_CAUSE_FX: PRESSURE_CAUSE_FX, pressureCauseOfText_: pressureCauseOfText_, PRESSURE_TEXT_RETIRED: PRESSURE_TEXT_RETIRED,
     EDITION_RE: EDITION_RE, CALENDAR_SUFFIXES: CALENDAR_SUFFIXES, DEFAULT_AMBIENT: DEFAULT_AMBIENT,
     baseTag_: baseTag_, gradedNudges_: gradedNudges_, gradedParts_: gradedParts_, gradedTag_: gradedTag_,
     GRADED_RE: GRADED_RE, GRADED_DIALS: GRADED_DIALS, BAND_DELTA: BAND_DELTA, nudgesForEvent_: nudgesForEvent_,

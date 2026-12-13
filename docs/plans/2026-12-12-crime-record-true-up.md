@@ -50,15 +50,16 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 2. **Kinds (ruling "Split by kind").** Phase 3 splits each hood's incident count into three whole numbers by the three levels' shares (largest remainder, no new rng draw), saved as three columns at the end of the row. Readers get the split of the reported count (engine.399 A), from the same shares.
 3. **Fines by severity.** Each hood's unnamed cleared charges are split by the same shares into kinds; each kind is fined at its severity (Q2 is the kind → severity table). A hood with charges and no median income is named in the court row's `unavailable`, not skipped. The treasury note says what the charges were.
 4. **Short weeks.** A marker on the census row when tracked exceeded the model — a new column, not a fourth Completeness value (G10's checks key on the three).
+6. **Lower-severity crimes happen now and then (ruled 2026-12-12, Q1).** Draft, for agy to attack and one picture to the owner before the build. Today a test on a citizen above the door (everyone, G4) resolves on one roll into a kept boundary or an ordinary slip (2026-09-13 ruling 3: the slip is non-criminal, integrity −1). Proposal: a share of that slip band is a petty crime instead — `Transgression-Petty`, the petty pool's line, Design 1's count and clearance draw — the share a World_Config dial (0 = today), cut from the same roll so no draw is added or moved. Serious and Grave stay behind the door. Open at the line: (a) the petty pool mixes crimes with non-crimes ("took credit for a coworker's idea", "lied about plans") — only a line that is a crime may count as an incident (Q4, each line shown); (b) `Transgression-Petty` is integrity −4 against the slip's −1 (citizenDialMap.js:156, :270): more petty crimes pull the cohort toward the door, the cascade the conduct header's counterweight exists to stop — the share must be read against G5's drift; (c) rate at the cap of 3 resolved tests a Cycle and 10 slips in 12 Cycles: a share of one half is about one petty crime every two to three Cycles citywide.
 5. **Cleanup.** The four dead helpers out (the engine.399 test that calls `seedCrimeMetricsFromProfiles_` re-pinned on `crimeMetricsRowData_`); the two stale "inert" comments trued; the 0 → 0.35 / 0 → 8 substitutions in `crimeMetricsRowData_` removed.
 
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Q1 to the builder (G4: the door is shut for everyone) | rb · builder | open |
+| 1 | Q1 to the builder (G4: the door is shut for everyone) | rb · builder | done — ruled 2026-12-12: lower-severity crimes happen now and then (Design 6) |
 | 2 | Wiring cards: `runConductEngine_`, `S.judicialEvents`, `cityCourtRevenue_`, Crime_Metrics readers after engine.399; Q2, Q3 to the builder one at a time | rb | not started |
-| 3 | agy plan review; fold | rb · agy | not started |
+| 3 | agy plan review; fold | rb · agy | sent 2026-12-12 (`docs/for-claude-review/2026-12-12-rb-brief-agy-e400-plan.md`) |
 | 4 | Build on a branch cut from e399 after engine.399 is on PROD; node suites | rb | not started |
 | 5 | Sandbox: base vs candidate, incident totals / arrests / census identical where no citizen crime fires; a planted bench-only low-integrity citizen for the Count-it path | rb | not started |
 | 6 | PROD; read the next live Cycle | rb | not started |
@@ -80,8 +81,9 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 
 ## Open questions
 
-- **Q1 (builder).** No followed citizen can commit a crime today: the door opens under integrity 30, the lowest anyone has is about 40, and none was committed in the last twelve weeks. "Count it" would be wired and silent. Leave the door where it is, or should a followed citizen's crime be something that happens now and then?
+- ~~Q1~~ **Ruled 2026-12-12:** lower-severity crimes by followed citizens happen now and then (Design 6). Was: No followed citizen can commit a crime today: the door opens under integrity 30, the lowest anyone has is about 40, and none was committed in the last twelve weeks. "Count it" would be wired and silent. Leave the door where it is, or should a followed citizen's crime be something that happens now and then?
 - **Q2 (builder, after Q1).** Which severity each kind is fined at — property, violent, disorder against minor, serious, grave.
+- **Q4 (builder).** Which petty lines are crimes and count as an incident — each line shown.
 - **Q3 (builder, after Q2).** Which kind each of a citizen's three crime levels (petty, serious, grave) counts as.
 
 ## Reviews reconciled
@@ -93,3 +95,4 @@ Bound rulings: readers see the reported pair only (engine.399, 2026-12-12); a cr
 ## Changelog
 
 - 2026-12-12 (research-build) — Created at pickup while engine.399 waits on the sandbox. Code read at the line; live read: the crime door is shut for every citizen (G4). Q1 to the builder.
+- 2026-12-12 (research-build) — Q1 ruled: lower-severity crimes happen now and then. Design 6 drafted (a share of the ordinary slip band becomes a petty crime, dial on World_Config); Q4 added (which petty lines are crimes). agy plan review sent.

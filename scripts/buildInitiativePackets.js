@@ -386,7 +386,7 @@ function buildNeighborhoodContext(nhoodData, crimeData, neighborhoods) {
       propertyCrime: parseNum(crime.PropertyCrimeIndex),
       violentCrime: parseNum(crime.ViolentCrimeIndex),
       responseTime: parseNum(crime.ResponseTimeAvg),
-      incidents: parseNum(crime.IncidentCount)
+      incidents: parseNum(crime.ReportedIncidents)   // engine.399: the incidents called in
     };
   });
 }

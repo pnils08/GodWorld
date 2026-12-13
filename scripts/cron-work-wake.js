@@ -137,7 +137,9 @@ const NODE_BUILDERS = {
     const mine = cycle != null ? rows.filter((r) => Number(r.LastUpdated) === Number(cycle)) : rows;
     if (!mine.length) return null;
     const hot = mine.slice().sort((a, b) => (Number(b.ViolentCrimeIndex) || 0) - (Number(a.ViolentCrimeIndex) || 0)).slice(0, 5);
-    return 'Crime picture this cycle:\n' + hot.map((r) => `${r.Neighborhood} — violent index ${r.ViolentCrimeIndex}, ${r.IncidentCount} incidents, clearance ${r.ClearanceRate}.`).join('\n');
+    // engine.399: the incidents called in and arrests ÷ them; no clearance clause when none were reported
+    return 'Crime picture this cycle:\n' + hot.map((r) => `${r.Neighborhood} — violent index ${r.ViolentCrimeIndex}, ${r.ReportedIncidents} incidents` +
+      (String(r.ReportedClearance == null ? '' : r.ReportedClearance).trim() !== '' ? `, clearance ${r.ReportedClearance}` : '') + '.').join('\n');
   },
   // pipeline.110 — every public feed row of the Cycle that names him, its note whole, his own stat segment
   // (lib/wakePerception loadOwnFeedLines). It used to hand him ONE row cut to 220 characters, and when the Cycle

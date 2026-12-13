@@ -69,6 +69,16 @@ function safe(val, def) {
   return val;
 }
 
+function cityReportedClearance(hoods) {
+  let arrests = 0, reported = 0;
+  for (const n of hoods) {
+    if (!(n.incidents > 0) || n.clearanceRate == null) continue;
+    arrests += Math.round(n.clearanceRate * n.incidents);
+    reported += n.incidents;
+  }
+  return reported > 0 ? Math.round(arrests / reported * 100) / 100 : null;
+}
+
 function parseNum(val, def) {
   const n = parseFloat(val);
   return isNaN(n) ? (def !== undefined ? def : 0) : n;
@@ -395,8 +405,10 @@ async function main() {
       propertyCrime: parseNum(crime.PropertyCrimeIndex),
       violentCrime: parseNum(crime.ViolentCrimeIndex),
       responseTime: parseNum(crime.ResponseTimeAvg),
-      clearanceRate: parseNum(crime.ClearanceRate),
-      incidents: parseNum(crime.IncidentCount)
+      // engine.399 (builder 2026-12-12, "A," then "B"): the incidents called in and arrests ÷ them; a blank clearance (none
+      // reported) stays null, never 0% (agy F6)
+      clearanceRate: parseNum(crime.ReportedClearance, null),
+      incidents: parseNum(crime.ReportedIncidents, null)
     };
   });
 
@@ -807,7 +819,9 @@ async function main() {
       cityWide: {
         totalIncidents: neighborhoodData.reduce((s, n) => s + n.incidents, 0),
         avgResponseTime: +(neighborhoodData.reduce((s, n) => s + n.responseTime, 0) / neighborhoodData.length).toFixed(1),
-        avgClearanceRate: +(neighborhoodData.reduce((s, n) => s + n.clearanceRate, 0) / neighborhoodData.length).toFixed(3),
+        // engine.399: the city's arrests ÷ the city's reported incidents (a hood's arrests = its rate × its reported count,
+        // whole), not a mean of 22 hood rates
+        avgClearanceRate: cityReportedClearance(neighborhoodData),
         highCrimeNeighborhoods: neighborhoodData
           .filter(n => n.violentCrime > 60)
           .map(n => ({ neighborhood: n.neighborhood, violentCrime: n.violentCrime, incidents: n.incidents }))

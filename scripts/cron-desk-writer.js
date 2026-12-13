@@ -988,6 +988,12 @@ function toolCitizenLookup(input) {
 // keep the columns; the reporters' and the workers' sheet_read (workerWake.sheetRead) both come through here.
 // PopulationBasis goes with them: its unallocated rows read "tracked-outside-table".
 const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis'];
+function crimeEngineColsOff(data) {
+  if (!Array.isArray(data) || !data.length) return data;
+  const { CRIME_ENGINE_COLS } = require('./beatSliceKit');
+  const drop = new Set(CRIME_ENGINE_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
+  return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;
+}
 function censusSplitOff(data) {
   if (!Array.isArray(data) || !data.length) return data;
   const drop = new Set(CENSUS_SPLIT_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
@@ -997,6 +1003,9 @@ function censusSplitOff(data) {
 // Care_Justice_Census; any other tab as read.
 function privateRowsOff(tab, data) {
   if (tab === 'Care_Justice_Census') return censusSplitOff(data);
+  // engine.399 (builder 2026-12-12, "A,"): the crime tab without the engine's IncidentCount, ClearanceRate, ReportingRate —
+  // the reporters' and the workers' sheet_read both come through here
+  if (tab === 'Crime_Metrics') return crimeEngineColsOff(data);
   if (tab !== 'Oakland_Sports_Feed' || !Array.isArray(data) || !data.length) return data;
   const fp = require('../lib/feedPrivacy');
   const it = (data[0] || []).indexOf('EventTrigger');

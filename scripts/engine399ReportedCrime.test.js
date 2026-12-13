@@ -124,5 +124,18 @@ function p4ctx(withCells, crimeOverride) {
     HOODS.every(h => a.hoods[h].judicialIntakes === b.hoods[h].judicialIntakes && a.hoods[h].charges === b.hoods[h].charges));
 }
 
+// ── Readers' shared helper (scripts/beatSliceKit.js) ─────────────────────────────────────
+{
+  const K = require('./beatSliceKit');
+  check('5a the readers\' list of engine columns equals the engine\'s (one list, two runtimes)',
+    JSON.stringify(K.CRIME_ENGINE_COLS) === JSON.stringify(sb.CRIME_ENGINE_COLS));
+  check('5b reportedCrime reads the reported pair', JSON.stringify(K.reportedCrime({ ReportedIncidents: '4', ReportedClearance: '0.5', IncidentCount: '6' })) === '{"incidents":4,"clearance":0.5}');
+  check('5c a row from before the columns reads null for both — no number, no delta (the switch week)',
+    JSON.stringify(K.reportedCrime({ IncidentCount: '6', ClearanceRate: '0.3' })) === '{"incidents":null,"clearance":null}');
+  check('5d a blank reader clearance (none reported) reads null, never 0', K.reportedCrime({ ReportedIncidents: '0', ReportedClearance: '' }).clearance === null);
+  const kept = K.withoutCrimeEngineCols({ Neighborhood: 'Temescal', IncidentCount: 6, ClearanceRate: 0.3, ReportingRate: 0.62, ReportedIncidents: 4, ReportedClearance: 0.5 });
+  check('5e withoutCrimeEngineCols keeps every column but the engine\'s three', JSON.stringify(Object.keys(kept)) === '["Neighborhood","ReportedIncidents","ReportedClearance"]');
+}
+
 console.log('\nengine399ReportedCrime: ' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

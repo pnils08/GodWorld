@@ -36,6 +36,19 @@ function num(v) {
   const n = Number(String(v).replace(/,/g, ''));
   return Number.isFinite(n) ? n : null;
 }
+// engine.399 (builder 2026-12-12, "A," then "B"): a crime reader is shown the incidents called in and arrests ÷ those
+// incidents (Crime_Metrics ReportedIncidents / ReportedClearance), never the engine's IncidentCount, ClearanceRate or
+// ReportingRate (reported ÷ rate gives the full count back). utilities/ensureCrimeMetrics.js holds the engine's copy of
+// the list; beatSlices.test.js pins them equal. A row from before the columns existed reads null — no number, no delta.
+const CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate'];
+function reportedCrime(row) {
+  return { incidents: num(row && row.ReportedIncidents), clearance: num(row && row.ReportedClearance) };
+}
+function withoutCrimeEngineCols(row) {
+  const out = {};
+  for (const k of Object.keys(row || {})) if (CRIME_ENGINE_COLS.indexOf(k) < 0) out[k] = row[k];
+  return out;
+}
 function hoodKey(h) {
   return String(h || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
@@ -1279,6 +1292,7 @@ module.exports = {
   STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86
+  CRIME_ENGINE_COLS, reportedCrime, withoutCrimeEngineCols, // engine.399
   num, hoodKey, fmtInt, loadJson, loadText, extractSection, arg,
   chaosTable, chaosFacts, chaosTargetWords, CHAOS_SAFETY, CHAOS_HEALTH, // pipeline.131 Cut 3
   avgPayText, employerLine, employerFacts, initiativeRecordLines, // pipeline.131 Cut 3

@@ -26,7 +26,8 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const pageLabels = require('../lib/pageLabels');   // pipeline.112: an office position as its holder is shown it
-const { rosterGridFromLedger } = require('../lib/employmentRoster');   // Employment_Roster is built off the ledger, not read from its March tab
+const { rosterGridFromLedger } = require('../lib/employmentRoster');
+const { CRIME_ENGINE_COLS, reportedCrime, withoutCrimeEngineCols } = require('./beatSliceKit');   // engine.399: the reported pair only   // Employment_Roster is built off the ledger, not read from its March tab
 
 function defaults(deps) {
   const d = deps || {};
@@ -66,11 +67,16 @@ const round = (x, p) => (isFinite(x) ? Number(x.toFixed(p)) : '');
 
 // The high and low of each numeric column, with who holds them (builder 2026-11-14: "Agree on the idea for #1") —
 // nobody ranks 22 rows by eye. Ties are all named.
-function highLow(rows, cols, nameCol) {
-  return cols.filter((c) => rows.length && rows.every((r) => isFinite(num(r[c])))).map((c) => {
-    const v = rows.map((r) => num(r[c])), hi = Math.max(...v), lo = Math.min(...v);
-    const at = (x) => rows.filter((r) => num(r[c]) === x).map((r) => r[nameCol]).join(', ');
-    return { Column: c, Highest: hi + ' — ' + at(hi), Lowest: lo + ' — ' + at(lo) };
+// engine.399 (agy F6): a column named in `partial` (ReportedClearance — blank where nothing was reported) is read over the
+// rows that hold a number, and says how many; every other column still needs a number on every row, as before.
+function highLow(rows, cols, nameCol, partial) {
+  const part = new Set(partial || []);
+  return cols.filter((c) => rows.length && (part.has(c) ? rows.some((r) => isFinite(num(r[c]))) : rows.every((r) => isFinite(num(r[c]))))).map((c) => {
+    const held = rows.filter((r) => isFinite(num(r[c])));
+    const v = held.map((r) => num(r[c])), hi = Math.max(...v), lo = Math.min(...v);
+    const at = (x) => held.filter((r) => num(r[c]) === x).map((r) => r[nameCol]).join(', ');
+    const label = held.length < rows.length ? c + ' (' + held.length + ' of ' + rows.length + ' neighborhoods; blank where none were reported)' : c;
+    return { Column: label, Highest: hi + ' — ' + at(hi), Lowest: lo + ' — ' + at(lo) };
   });
 }
 
@@ -379,19 +385,23 @@ Object.assign(FILLS, {
     const { sheets, readPrev, root } = defaults(ctx.deps);
     const cache = ctx.cache || {};
     const all = (tab) => (cache[tab] = cache[tab] || sheets.getSheetAsObjects(tab));
-    const crime = await all('Crime_Metrics');
+    // engine.399 (builder 2026-12-12, "A," then "B"): the engine's IncidentCount, ClearanceRate and ReportingRate are off his
+    // table; he reads the incidents called in (ReportedIncidents) and arrests ÷ them (ReportedClearance)
+    const crime = (await all('Crime_Metrics')).map(withoutCrimeEngineCols);
     if (!crime.length) throw new Error('Crime_Metrics returned no rows');
     const cols = Object.keys(crime[0]);   // the sheet as it stands, a blank column included: what is missing is his to notice
     k.blocks.push({ title: 'Crime by neighborhood, Cycle ' + cycle, text: table(crime, cols) });
-    k.blocks.push({ title: 'The high and low of each column, Cycle ' + cycle, text: table(highLow(crime, cols.filter((c) => c !== 'LastUpdated' && c !== 'Neighborhood'), 'Neighborhood'), ['Column', 'Highest', 'Lowest']) });
+    k.blocks.push({ title: 'The high and low of each column, Cycle ' + cycle, text: table(highLow(crime, cols.filter((c) => c !== 'LastUpdated' && c !== 'Neighborhood'), 'Neighborhood', ['ReportedClearance']), ['Column', 'Highest', 'Lowest']) });
 
     const movesUnread = [];   // a move record that cannot be read leaves the setting in force unknown, never the default
     const moves = loadMoves(root, movesUnread);
     const census = (await all('Care_Justice_Census')).filter((r) => r.System === 'judicial' && r.IntakeType === 'arrest');
     const cyc = [...new Set(census.map((r) => Number(r.Cycle)))].filter(isFinite).sort((a, b) => a - b);
     // The setting in force and each Cycle's figures in one table (builder 2026-11-14: "what he sets these at effect the sim"). The table states no link between them.
-    const totals = (rows) => ({ incidents: rows.reduce((a, r) => a + (num(r.IncidentCount) || 0), 0),
-      response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2), clearance: round(rows.reduce((a, r) => a + (num(r.ClearanceRate) || 0), 0) / rows.length, 3) });
+    // engine.399: incidents are the reported count; a Cycle whose rows predate the column has none (blank, never 0 — agy F6).
+    // The clearance is that Cycle's arrests (the census city row) ÷ its reported incidents, worked out below.
+    const totals = (rows) => ({ incidents: rows.some((r) => reportedCrime(r).incidents != null) ? rows.reduce((a, r) => a + (reportedCrime(r).incidents || 0), 0) : null,
+      response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2) });
     const sheetOf = {}; sheetOf[Number(cycle)] = totals(crime);
     let prev = [], prevFault = '';   // an unreadable previous dump is said under the table, never read as no previous Cycle
     try { prev = readPrev('Crime_Metrics') || []; } catch (e) { prevFault = (e && e.message) || String(e); }
@@ -401,7 +411,8 @@ Object.assign(FILLS, {
       const r = census.find((x) => x.GeographicScope === 'city' && Number(x.Cycle) === c) || {};
       const t = sheetOf[c] || {};
       return { Cycle: c, 'Patrol strategy in force': movesUnread.length ? 'could not be read' : patrolInForce(moves, c), Arrests: r.TotalIntakes, 'In custody, start': r.OpeningOccupancy, 'In custody, end': r.ClosingOccupancy, Released: r.Exits,
-        'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response, 'Average clearance rate': t.clearance == null ? '' : t.clearance };
+        'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response,
+        'Clearance rate': t.incidents > 0 && isFinite(num(r.TotalIntakes)) ? round(num(r.TotalIntakes) / t.incidents, 2) : '' };
     });
     const unreadNotes = [].concat(movesUnread.length ? ['(the patrol strategy in force could not be read: the move record, ' + movesUnread.join('; ') + ')'] : [],
       prevFault ? ['(the previous Cycle\'s crime figures could not be read: ' + prevFault + ')'] : []);
@@ -456,7 +467,7 @@ Object.assign(FILLS, {
     await k.census('Arrests and custody', 'judicial', ['arrest'], { care: true });
     await k.treasury('Fines the court paid to the city', (r) => /^COURT/.test(r.Counterparty || ''));
     await k.whole('Cases on the case ledger', 'Judicial_Ledger');
-    await k.whole('Clearance and incidents by neighborhood', 'Crime_Metrics', ['Neighborhood', 'IncidentCount', 'ClearanceRate', 'PropertyLevel', 'ViolentLevel', 'Trend']);
+    await k.whole('Clearance and incidents by neighborhood', 'Crime_Metrics', ['Neighborhood', 'ReportedIncidents', 'ReportedClearance', 'PropertyLevel', 'ViolentLevel', 'Trend']);   // engine.399: the reported pair
     // the stop is the police chief's, the case hers (builder 2026-11-16: "Patrol car calls + safety events")
     await k.chaos('Patrol car events, every Cycle on the sheet', ['cop_car']);
     await k.events('Safety events on the city\'s event ledger', ['SAFETY']);

@@ -829,7 +829,8 @@ function applyStorySeeds_(ctx) {
   // rate (0.62) — the old absolute < 0.65 sat above the base and would have fired almost every cycle.
   if (reportingGap >= 0.12 && trueIncidentCount > 10) {
     seeds.push(makeSeed(
-      "Significant gap between reported and actual incidents. Why aren't residents calling it in?",
+      // engine.399 (builder 2026-12-12, "New words approved"): no desk is handed an "actual" count
+      "Calls to police ran low this week. Why aren't residents calling it in?",
       'CIVIC', '', 3, 'qol'
     ));
   } else if (reportingGap >= 0.06 && trueIncidentCount > 5) {

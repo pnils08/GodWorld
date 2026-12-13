@@ -49,8 +49,9 @@ function writeDump(dir, cycle) {
       { Cycle: String(cycle), Station: '', RidershipVolume: '', OnTimePerformance: '', TrafficIndex: '38', Corridor: 'Test Avenue', Notes: 'light traffic' }
     ],
     Crime_Metrics: [
-      { Neighborhood: 'Fruitvale', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', ResponseTimeAvg: '8.1', ClearanceRate: '0.2', IncidentCount: '9', LastUpdated: String(cycle) },
-      { Neighborhood: 'Rockridge', PropertyCrimeIndex: '20', ViolentCrimeIndex: '10', ResponseTimeAvg: '12.4', ClearanceRate: '0.4', IncidentCount: '3', LastUpdated: String(cycle) }
+      // engine.399: the engine's IncidentCount / ClearanceRate differ from the reported pair, so a reader that prints them is caught
+      { Neighborhood: 'Fruitvale', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', ResponseTimeAvg: '8.1', ClearanceRate: '0.13', IncidentCount: '14', LastUpdated: String(cycle), ReportedIncidents: '9', ReportingRate: '0.64', ReportedClearance: '0.2' },
+      { Neighborhood: 'Rockridge', PropertyCrimeIndex: '20', ViolentCrimeIndex: '10', ResponseTimeAvg: '12.4', ClearanceRate: '0.24', IncidentCount: '5', LastUpdated: String(cycle), ReportedIncidents: '3', ReportingRate: '0.6', ReportedClearance: '0.4' }
     ],
     Neighborhood_Demographics: [
       { Neighborhood: 'Rockridge', Students: '223', Adults: '2000', Seniors: '300', Unemployed: '50', Sick: '60', SchoolQualityIndex: '9', GraduationRate: '95', CollegeReadinessRate: '78', TeacherQuality: '9', Funding: '15000' },
@@ -831,7 +832,8 @@ try {
   const prof6 = new Map([['POP-91001', { POPID: 'POP-91001', Name: 'Pin Diner', RoleType: 'Cook', Neighborhood: 'Downtown', Status: 'Active' }],
     ['POP-91002', { POPID: 'POP-91002', Name: 'Pin Crowd', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
   // safety: only last cycle's dump is a baseline; clearance compared on the rounded percent
-  const crime = (inc, resp, clr) => ({ Neighborhood: 'Fruitvale', IncidentCount: String(inc), ResponseTimeAvg: String(resp), ClearanceRate: String(clr), PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', PressureRatio: '1.1' });
+  const crime = (inc, resp, clr) => ({ Neighborhood: 'Fruitvale', IncidentCount: String(inc + 5), ResponseTimeAvg: String(resp), ClearanceRate: String(clr / 2), PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', PressureRatio: '1.1',
+    ReportedIncidents: String(inc), ReportingRate: '0.6', ReportedClearance: String(clr) });   // engine.399: readers print the reported pair
   const sbeats = { Crime_Metrics: [crime(6, 9.7, 0.224)] };
   writeJsonl(path.join(p6, 'Crime_Metrics.jsonl'), [crime(7, 10.5, 0.221)]);
   fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
@@ -843,6 +845,14 @@ try {
   fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 3 }));
   const sn = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
   ok('safety: a dump from another Cycle is no baseline (no "was", no delta)', !sn.facts.some(f => /\(was |vs C/.test(f.text)));
+  // engine.399: the switch week — last Cycle's dump predates the reported columns, so no incident delta and no clearance "was"
+  writeJsonl(path.join(p6, 'Crime_Metrics.jsonl'), [{ Neighborhood: 'Fruitvale', IncidentCount: '12', ResponseTimeAvg: '10.5', ClearanceRate: '0.1', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30' }]);
+  fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  const sw = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
+  const swf = (sw.facts.find(f => /^Fruitvale:/.test(f.text)) || {}).text || '';
+  ok('safety (engine.399): the switch week prints no incident delta and no clearance "was"; the response still compares',
+    /^Fruitvale: 6 incidents, response 9\.7 min \(was 10\.5\), clearance 22%,/.test(swf), swf);
+  ok('safety (engine.399): no reader line carries the engine\'s count or rate', !/\b11 incidents|\b12 incidents|clearance 11%/.test(JSON.stringify(sw.facts)));
   // lifestyle: a night out in a named room outranks a crowd mood
   fsx2.writeFileSync(path.join(r6, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
   const ev = (pop, kind, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:' + kind, EventText: text, Neighborhood: 'Downtown' });

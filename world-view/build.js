@@ -420,7 +420,8 @@ if (nmap.length) console.log('direction scale: ' + [5, 4, 3, 2, 1, 0, -1, -2, -3
 // Shown as the engine holds them, behind the top line (add-list 1 and 10). Nothing is drawn from them except the
 // direction scale above: how a street should look for its nightlife, retail, noise, mood or crime is the builder's.
 const NUM_MAP = ['Sentiment', 'NightlifeProfile', 'NoiseIndex', 'RetailVitality', 'EventAttractiveness', 'CrimeIndex', 'HousingPressure', 'MigrationFlow', 'MedianIncome', 'MedianRent', 'DemographicMarker', 'IncomeTier', 'EmployerCharacter', 'BoomIndex', 'District'];
-const NUM_CRIME = ['IncidentCount', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'Trend', 'Hotspot', 'PressureRatio'];
+// engine.399 (builder 2026-12-12, "Probably the reported pair"): the card shows the incidents called in and arrests ÷ them
+const NUM_CRIME = ['ReportedIncidents', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ReportedClearance', 'Trend', 'Hotspot', 'PressureRatio'];
 let crimeRows = []; try { crimeRows = rd('Crime_Metrics'); } catch (e) { console.warn('world-view: no Crime_Metrics in the dump; the street\'s numbers are shown without it'); }
 hoods.forEach(h => {
   const pick = (row, cols) => { const o = {}; if (row) cols.forEach(c => { const v = String(row[c] == null ? '' : row[c]).trim(); if (v) o[c] = v; }); return o; };

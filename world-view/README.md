@@ -117,7 +117,7 @@ Where each stands (12-13, all on main, every switch off; the page with none set 
 | The night as a fourth part of the day | `NIGHTPART=0` turns it off | **ON by default (yes 12-13, from its still).** A pass opens on last night | §The night, a fourth part of the day |
 | Who was seen | — | read, not built: the sighting row carries the seen person only in its sentence; needs an engine change (keep the id on the sighting and tag the line) | §Who was seen |
 | Follow the money down the street | `MONEY=0` turns it off | **ON by default (yes 12-13, from its still)** | §Follow the money down the street |
-| A seat's week on the holder's own page | `SEATWEEK=1` | built | §A seat's week |
+| A seat's week on the holder's own page | `SEATWEEK=0` turns it off | **ON by default (yes 12-13, from its still)** | §A seat's week |
 | Two people, one moment | `PAIR=1` | built: the played-catch pairs (C119 14, bench C120 21), evening; which shared moments are on the pavement is a tag rule that waits on a ruling | §Two people, one moment |
 | The slip on the wall | `SLIPS=1` | built | §The slip on the wall |
 | This week against last | `CHANGED=1` | built: home street, rented / owned, a tie's status | §This week against last |
@@ -178,7 +178,9 @@ The idea (§Next up, Ideas): the famous person's own page says where they were s
 - **What would make it buildable:** the sighting keeping its entry's `pop`, the carry keeping it, and the line tagging it (e.g. `seen:POP-…`); an engine change, not the page's.
 - **Scandal lines** (`Scandal-Composure-Down-<band>`, `phase07-evening-media/citizenScandal.js:123`; bench C120: 1, C119: 0) are on the scandal citizen's own record with no seer and no place: a different kind, already shown as an ordinary line on their page.
 
-## A seat's week on the holder's own page (2026-12-13; `SEATWEEK=1`, off until seen)
+## A seat's week on the holder's own page (2026-12-13; on by default since the yes of 12-13, `SEATWEEK=0` builds without it)
+
+**12-13: approved from its still — on by default.** Proof at the change: `SEATWEEK=0` byte-identical to the default page before, on C119 and C120; default page check PASS. Below, "`SEATWEEK=1`" / "the switch" is as written before this.
 
 The idea (§Next up, Ideas): city hall's "Worked this week" (work list N15) also on the seat holder's own page, with the streets the initiative touches as links.
 

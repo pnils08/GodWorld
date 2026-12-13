@@ -424,9 +424,9 @@ bizById.forEach((b, id) => {
 // whose Sector is the municipal government. Elected citywide seats first (the mayor leading), the council by
 // district, then every other seat. Title, holder and id are the row's own; nothing else of the row is shown.
 let offices = null;
-// A seat's week on the holder's own page (SEATWEEK=1; off until seen): the same pairs as "Worked this week" below, under
+// A seat's week on the holder's own page (on by default since 2026-12-13; SEATWEEK=0 leaves it out): the same pairs as "Worked this week" below, under
 // the holder's POPID — the seat, the initiative's name, and the streets its AffectedNeighborhoods names, as written.
-const SEATWEEK = process.env.SEATWEEK === '1', seatWeekOf = new Map();
+const SEATWEEK = process.env.SEATWEEK !== '0', seatWeekOf = new Map(); // on by default (yes 2026-12-13, from its still); SEATWEEK=0 builds the page without it
 { let rows = []; try { rows = rd('Civic_Office_Ledger'); } catch (e) { console.warn('world-view: no Civic_Office_Ledger in the dump; city hall lists no seats'); }
   const act = rows.filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
   const seat = r => { const o = { t: String(r.Title).trim(), n: String(r.Holder).trim() }; if (/^POP-\d+$/.test(String(r.PopId || '').trim())) o.id = String(r.PopId).trim(); return o; };

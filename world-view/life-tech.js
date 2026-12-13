@@ -64,7 +64,7 @@
   function glazing(k) {
     if (GLAZE) return GLAZE;
     var map = k.canvasTex(64, 128, function (g, w, h) { var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8fa7bd'); gr.addColorStop(0.45, '#4d6276'); gr.addColorStop(1, '#232c36'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, h * 0.1, w, h * 0.05); });
-    var em = k.canvasTex(64, 128, function (g, w, h) { g.fillStyle = '#ffd9a0'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff6e4'; g.fillRect(0, h * 0.08, w, h * 0.1); var gr = g.createLinearGradient(0, h * 0.5, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gr; g.fillRect(0, h * 0.5, w, h * 0.5); });
+    var em = k.canvasTex(64, 128, function (g, w, h) { g.fillStyle = '#9c7a52'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8cfa0'; g.fillRect(0, h * 0.08, w, h * 0.08); var gr = g.createLinearGradient(0, h * 0.5, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gr; g.fillRect(0, h * 0.5, w, h * 0.5); });
     return (GLAZE = [map, em]);
   }
   // many boxes, one geometry: each box's uv scaled to whole bays and floors, a shade of its own in the vertex colour

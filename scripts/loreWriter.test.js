@@ -5,12 +5,6 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-// Self-contained: read this checkout, never the live tree; quarantine writes go to a scratch folder.
-const scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lorewriter-test-'));
-process.env.LOREWRITER_ROOT = path.resolve(__dirname, '..');
-process.env.LOREWRITER_QUARANTINE_DIR = path.join(scratchRoot, 'lore-quarantine');
-fs.mkdirSync(process.env.LOREWRITER_QUARANTINE_DIR, { recursive: true });
-process.on('exit', () => fs.rmSync(scratchRoot, { recursive: true, force: true }));
 const { slugify, FALLBACK_MIN_CHARS, clampToQuarantine, QUARANTINE_DIR } = require('./loreWriter');
 
 // slugify: filesystem-safe, lowercase, truncated, never empty.

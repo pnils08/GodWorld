@@ -17,9 +17,7 @@ const orKey = require('../lib/orKey'); // infrastructure.21 Task 3: the wake cla
 // -----------------------------------------------------------------------------
 // CONFIGURATION
 // -----------------------------------------------------------------------------
-// LOREWRITER_ROOT points the writer's reads at another checkout (the test suite uses it so a clean checkout is self-contained);
-// unset, it is the live tree exactly as before.
-const GODWORLD_ROOT = process.env.LOREWRITER_ROOT ? path.resolve(process.env.LOREWRITER_ROOT) : '/root/GodWorld';
+const GODWORLD_ROOT = '/root/GodWorld';
 const DEFAULT_QUARANTINE_DIR = path.join(GODWORLD_ROOT, 'output', 'lore-quarantine');
 // infrastructure.21 Task 13: LOREWRITER_QUARANTINE_DIR points a dry proof at a scratch folder, so its piece never
 // reaches /lore-ingest. Set by whoever runs the writer, never by the model; the clamp below holds inside it.

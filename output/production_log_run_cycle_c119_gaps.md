@@ -464,3 +464,14 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **So:** a legend-by-role whose `Status` is `deceased`, `traded-away`, `hospitalized`, `critical` or `detained` at Phase 7 could be drawn as a sighting ("saw <name> at <venue> last night" on a resident's record the Cycle after). Whether a death or trade in Phases 4–5 leaves such a row on the ledger at Phase 7 of the same fire was not traced (the archive runs in Phase 11).
 - **On the ledger now** (snapshot, 1,085 rows): 9 citizens meet the rule — 4 active, 5 retired, none in another status. No such sighting is on record.
 - **Not built here.** infrastructure.19 keeps the seen citizen's id on the sighting and tags the sighter's line; it does not change who the night can see. With the tag's ledger-name test an archived citizen gets no tag. The smallest fix agy gives: `pStat === "retired" || (pStat === "active" && /\blegend\b/i.test(pRole))`. It changes the pool, so the draw moves on a playoff week: a bench read of its own.
+
+### G-EC67 [engine] A fame row that was never sighted never fades — LOW (engine-sheet, infrastructure.19 retired-player read, 2026-12-13)
+- **Read:** `decayCulturalFame_` (`phase07-evening-media/culturalLedger.js:361-382`) skips a row whose `LastSeenCycle` is blank or 0 (`if (!last || …) continue`). Only a sighting writes `LastSeenCycle` (`:657`, `:708`); a paper mention adds fame and does not reset it (the comment at `:358-360`).
+- **On live now:** three citizen-linked rows at the bar with a blank `LastSeenCycle` — POP-00008, POP-00011, POP-00153, each at 25. They hold 25 with no sighting and no fade.
+- **Not built.** Whether a paper mention should stop the fade, and whether a never-sighted row should fade, are world calls not yet made.
+
+### G-EC68 [page] A citizen's "In their words" can show the same answer twice — LOW (engine-sheet, infrastructure.19 who-was-seen stills)
+- **Seen:** the Oakland-week page for Dax Monroe (bench C120 week) prints one week-113 answer twice, one under the other (`/root/wv-ideas-stills-2026-12-13/seen-fixture-c120-dax-monroe.png`). Not traced: two intake rows with the same text, or one row read twice.
+
+### G-EC69 [docs] The saved ledger copy is the last fire's ledger, not today's — LOW (engine-sheet, 2026-12-13)
+- **Seen:** `output/simulation_ledger_snapshot.jsonl` (written 2026-12-06 at the C119 fire) has POP-00001 as Active; the live sheet has Retired. A status changed between fires is not in the file until the next fire. A read of "who is retired now" from the file was wrong by one citizen; the live sheet was right. For a current value read the live sheet (`.claude/TERMINAL.md` §Fact sources already says so; the one-row pointer to the file is as of the last fire).

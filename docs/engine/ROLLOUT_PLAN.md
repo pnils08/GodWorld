@@ -98,12 +98,13 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
 | engine.403 | Housing demand: entry-only, move lines, labels; off crisis signs, Friction, debt, schools, QoL. All LIVE @274. Read C120 Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| infrastructure.22 | Broken code sweep: stages 141–142 LIVE, suite on main 349/0. Left: media-seen line to PROD after the live C120, then close | in-progress | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
+| pipeline.134 | Storyline loop slim: live part kept, 97 legacy rows removed (saved). Next: dead engine types on the next bench; dashboard panel waits | in-progress | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.22 | Broken code sweep (builder 12-13 "use as many agents as needed"): every failing suite triaged and fixed; bugs found fixed or filed. After engine.398 | ready | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Seven ideas on by default (each a yes 12-13, README §Next up). Next: C120 read at the publish; who-was-seen needs an engine tag | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

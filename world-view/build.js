@@ -1262,8 +1262,12 @@ const out = tplOn.replace('/*__LIFE__*/', () => roomKindSrc + gate(lifeSrc, 'PAI
 if (/N3\{|\}N3/.test(out.replace(dataText, ''))) { console.error('world-view: a night-part marker is left on the page'); process.exit(1); }
 if (/\/\*\}?PAIR\{?\*\//.test(out.replace(dataText, ''))) { console.error('world-view: a two-people marker is left on the page'); process.exit(1); } // (the life files are gated on their own: they go in after the template's gates)
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
-// written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
-fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);
+// written beside the page and renamed over it: a write cut off part-way leaves last week's page whole.
+// A dest that is not a regular file (/dev/null, a pipe) is written straight through: renaming over
+// /dev/null replaced the device with a plain file on 2026-12-13 and git's repack read junk from it.
+const destStat = (() => { try { return fs.statSync(dest); } catch (e) { return null; } })();
+if (destStat && !destStat.isFile()) fs.writeFileSync(dest, out);
+else { fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest); }
 console.log('hoods', hoods.length, 'people shown', hoods.reduce((s, h) => s + h.people.length, 0), 'of', hoods.reduce((s, h) => s + h.total, 0),
   'lines', hoods.reduce((s, h) => s + h.lines, 0), 'parcels', hoods.reduce((s, h) => s + h.lay.parcels.length, 0), 'bytes', out.length);
 const everyone = hoods.reduce((a, h) => a.concat(h.people), []);

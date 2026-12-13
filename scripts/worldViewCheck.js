@@ -441,7 +441,9 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
   // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
   for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money'], ['NIGHTPART', 'nightPart'], ['PAIR', 'pair']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
-  if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {})) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
+  // a street counts for hood variety when its entry is there and, on a page built by default (build.TECH_ONLY_YES), carries `yes`
+  const techCounts = te => !!te && (!build.TECH_ONLY_YES || !!te.yes);
+  if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {}).filter(e => techCounts(e[1]))) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
     const why = Array.isArray(te?.why) ? te.why : [];
     if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');
     for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', n, `tech phrase absent from canon: ${w}`);
@@ -482,9 +484,10 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (tk && !build.data?.tech) fail('tech', h.name, 'hood variety on a page built without it');
     const te = sources.style?.TECH?.[h.name], row = te || tk ? arr(sources.nmap || [], 'Neighborhood_Map').find(r => r.Neighborhood === h.name && String(r.Cycle) === String(build.CYCLE)) : null;
     // with the switch, every street the rule gives it wears it (build.js layout: an entry, a label TECH_GADGETS has, a BoomIndex above 0)
-    if (!tk && build.data?.tech && te && row && TECH_GADGETS[String(row.BoomExposure ?? '').trim()] && Number(row.BoomIndex) > 0) fail('tech', h.name, 'an entry, the sheet\'s label and a BoomIndex above 0, and the street does not wear it');
+    if (!tk && build.data?.tech && techCounts(te) && row && TECH_GADGETS[String(row.BoomExposure ?? '').trim()] && Number(row.BoomIndex) > 0) fail('tech', h.name, 'an entry, the sheet\'s label and a BoomIndex above 0, and the street does not wear it');
     if (tk) {
       if (!te) fail('tech', h.name, 'hood variety on a street with no canon entry for it');
+      else if (!techCounts(te)) fail('tech', h.name, 'hood variety on a street whose entry has no yes, on a page built by default');
       const why = Array.isArray(tk.why) ? tk.why : [];
       if (!why.length) fail('tech', h.name, 'hood variety with no canon phrase');
       for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', h.name, `tech phrase absent from canon: ${w}`);

@@ -84,8 +84,10 @@ module.exports = {
 //   bridge    a covered bridge between two of the new blocks
 //   fins      lit fins up the corners of a tower and a lit line along its top
 //   gardens   planted beds and a lit edge on the roofs of new-build housing
+// `yes: true` on an entry = that street's look was shown and approved: it is on the page by default. An entry without
+// it is built only with TECH=1 (a look-test); TECH=0 builds none.
 module.exports.TECH = {
-  'West Oakland': { why: ['warehouses and rail yards that became the first campuses', 'Twenty years on it is built-out and expensive'], blocks: true, pavilions: true, bridge: true },
+  'West Oakland': { why: ['warehouses and rail yards that became the first campuses', 'Twenty years on it is built-out and expensive'], blocks: true, pavilions: true, bridge: true, yes: true }, // yes 2026-12-13, from its still: on the page by default
   'Baylight District': { why: ["Oakland's flagship new-build neighborhood", 'state-of-the-art living built around the game'], fins: true },
   'Brooklyn': { why: ['The newest mid-rise housing in the city after Baylight', 'Where people move when they want the new stock without the crowd'], gardens: true }
 };

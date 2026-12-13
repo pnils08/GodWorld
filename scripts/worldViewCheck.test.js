@@ -233,6 +233,11 @@ test('hood variety hangs off canon phrases and the sheet\'s BoomExposure, and is
   failsWith(/^switch "TECH": built without TECH and the page carries data\.tech/, f => { withTech(f); f.build.TECH = false; f.second = structuredClone(f.build); });
   { const f = fixture(); withTech(f); f.build.TECH = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => /^(tech|switch) /.test(x)), []); }
   rejects('tech', f => { withTech(f); delete f.sources.style.TECH[f.hood.name]; });                      // a street with no canon entry
+  // built by default (no TECH=1): only a street whose entry carries `yes` wears it, and that one must
+  rejects('tech', f => { withTech(f); f.build.TECH_ONLY_YES = true; });                                  // dressed, and its entry has no yes
+  { const f = fixture(); withTech(f); f.build.TECH_ONLY_YES = true; f.sources.style.TECH[f.hood.name].yes = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); }
+  rejects('tech', f => { withTech(f); f.build.TECH_ONLY_YES = true; f.sources.style.TECH[f.hood.name].yes = true; delete f.hood.lay.tech; }); // approved, and left bare
+  { const f = fixture(); entry(f); f.build.data.tech = 1; f.build.TECH_ONLY_YES = true; f.second = structuredClone(f.build); assert.deepEqual(check(f).filter(x => x.startsWith('tech ')), []); } // not approved, bare: right
   rejects('tech', f => { withTech(f); f.hood.lay.tech.why = ['SYNTHETIC phrase not in the file']; });
   rejects('tech', f => { withTech(f); f.sources.nmap[0].BoomExposure = 'anchor'; });                      // read off another label than the sheet's
   rejects('tech', f => { withTech(f); f.hood.lay.tech.furn.push('pillar'); });                            // a piece the label does not give

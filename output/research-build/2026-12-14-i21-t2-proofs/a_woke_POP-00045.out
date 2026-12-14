@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+[
+  {
+    "pop": "POP-00045",
+    "name": "Eric Clove",
+    "quote": "Honestly, Tanya, I can't give you that one. I don't have a memory of that evening — not the throw, not the light going, nothing I could describe to you in good faith. It's in some record as having happened, but if I don't actually remember it, I'm not going to invent the details for you. That's the whole point of my job, in a way.\n\nWhat I can tell you is that Kelvon's a close friend, and if we did spend an evening like that, it would have been the good kind — no clock, somebody finally saying \"one more\" and then not being able to see the ball. But I'd rather you not print that as if I'd told you it happened. I keep receipts for a pack of gum; I'm not going to fudge a memory.",
+    "disp": "casually interested in the teams; somewhat curious; somewhat warm",
+    "recorded": false,
+    "fallback": null
+  }
+]

@@ -327,6 +327,147 @@ LIFE.rooms = function (K) {
   P.lectern = function (x, z) { bx(0.5, 1.05, 0.4, x, 0.525, z, 0x4a3626); bx(0.62, 0.05, 0.5, x, 1.09, z, WOOD); bx(0.4, 0.03, 0.3, x, 1.13, z, CREAM); };
   P.candle = function (x, z) { cy(0.11, 0.03, x, 0.015, z, BRASS); cy(0.018, 1.2, x, 0.6, z, BRASS); cy(0.07, 0.02, x, 1.21, z, BRASS); cy(0.03, 0.22, x, 1.33, z, CREAM); halo(x, 1.5, z, 0.34, 0xffb060); };
 
+  // ---------- a trade's own room (a street's own look; template.html picks the trade off the row's own words) ----------
+  // The room keeps its counter, its till and the places people stand. What changes is what stands down the window
+  // wall (x = -HW) and across the far end (z = -LEN), where the general room has waiting chairs and a sofa: both
+  // strips are clear of every standing place. Furniture only: a chair is empty until someone's own line fills it.
+  P.trade = function (kind, HW, LEN, hue, seatC) {
+    var W = -HW, N = -LEN, PI = Math.PI, CX = -0.6, i, x, z, WH = 0x8f9694, PAPER = 0xb5af9f, MET = 0x5a5e66, GLASS = 0x34474f; // the lamps are strong: a trade's whites and steels are mid greys, or they burn out
+    // // CX: the clear lane down the middle (a bar's tall tables stand in it)
+    function waitRow(n) { for (var c = 0; c < Math.min(n, Math.floor((LEN - 3.4) / 0.8)); c++) P.chair(-4.6, -2.0 - c * 0.8, 1.5 * PI, 0x3a2c22, seatC); }
+    function legs(x0, z0, w, d, h, c) { [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { bx(0.05, h, 0.05, x0 + q[0] * (w / 2 - 0.05), h / 2, z0 + q[1] * (d / 2 - 0.05), c || DARK); }); }
+    function underName(x0) { return x0 > -2.6 && x0 < 1.4; } // the name board hangs on the far wall, from 1.6 up
+    if (kind === 'barber' || kind === 'salon') {
+      // three chairs before three mirrors across the far end, a shelf of bottles under each; the pole by the counter's end
+      [-1.9, 0.0, 1.9].forEach(function (x0, k) { // across the part of the far wall the doorway looks at
+        bx(0.86, 0.92, 0.04, x0, 1.1, N + 0.13, 0x2a2420); bx(0.76, 0.82, 0.02, x0, 1.1, N + 0.16, GLASS); bx(0.1, 0.5, 0.01, x0 - 0.2, 1.15, N + 0.175, 0x55707c); bx(1.1, 0.04, 0.26, x0, 0.6, N + 0.25, WOOD);
+        for (var q = 0; q < 5; q++) cy(0.028, 0.1 + (q % 3) * 0.03, x0 - 0.4 + q * 0.2, 0.68 + (q % 3) * 0.015, N + 0.24, hsl(hue + q * 67, 0.45, 0.42));
+        var a = at(x0, N + 1.2, 0), lea = hsl(hue + 170 + k * 8, 0.42, 0.24);
+        a.c(0.27, 0.04, 0, 0.02, 0, MET); a.c(0.06, 0.4, 0, 0.24, 0, MET); a.b(0.54, 0.13, 0.52, 0, 0.5, 0, lea); a.b(0.5, 0.62, 0.1, 0, 0.86, 0.25, lea); a.b(0.26, 0.15, 0.08, 0, 1.26, 0.27, lea);
+        a.b(0.06, 0.05, 0.44, -0.3, 0.68, 0, MET); a.b(0.06, 0.05, 0.44, 0.3, 0.68, 0, MET); a.b(0.38, 0.03, 0.2, 0, 0.2, -0.4, MET);
+      });
+      if (kind === 'barber') { // the pole is a barber's: a salon has none
+        cy(0.085, 0.06, 2.8, 1.05, N + 0.22, MET); cy(0.085, 0.06, 2.8, 1.87, N + 0.22, MET); cy(0.065, 0.76, 2.8, 1.46, N + 0.22, PAPER);
+        for (i = 0; i < 6; i++) cy(0.068, 0.055, 2.8, 1.14 + i * 0.125, N + 0.22, i % 2 ? 0x2f4f9a : 0xb3261e);
+      } else P.plant(2.75, N + 0.5, false);
+      waitRow(4); P.plant(-4.55, N + 0.7, true); bx(0.5, 0.42, 0.5, -4.6, 0.21, -5.9, 0x3a2c22); bx(0.3, 0.03, 0.22, -4.6, 0.44, -5.9, PAPER);
+      // down the middle: a bench to wait on and a low table of magazines
+      P.bench(CX, -3.6, 1.9, PI / 2, hsl(hue + 170, 0.3, 0.26)); bx(0.6, 0.4, 0.6, CX, 0.2, -5.3, 0x3a2c22); bx(0.3, 0.02, 0.22, CX - 0.1, 0.41, -5.25, PAPER); bx(0.3, 0.02, 0.22, CX + 0.12, 0.43, -5.4, hsl(hue + 60, 0.4, 0.5));
+    } else if (kind === 'laundry') {
+      // machines along the far wall, a second tier clear of the name; more under the windows; the folding table down the middle
+      var machine = function (x0, z0, yaw, y) { var a = at(x0, z0, yaw); a.b(0.68, 0.86, 0.64, 0, y, 0, WH); a.b(0.46, 0.46, 0.02, 0, y - 0.05, -0.325, 0x5a5e66); a.b(0.36, 0.36, 0.02, 0, y - 0.05, -0.335, 0x1f2a33); a.b(0.62, 0.08, 0.02, 0, y + 0.36, -0.325, 0x3c3f46); a.g(0.06, 0.03, 0.01, 0.2, y + 0.36, -0.34, 0x7fd08a); };
+      for (x = -4.7; x < 2.7; x += 0.74) { machine(x, N + 0.42, PI, 0.43); if (!underName(x)) machine(x, N + 0.42, PI, 1.31); }
+      for (z = -2.0; z > N + 1.4; z -= 0.74) machine(W + 0.42, z, 1.5 * PI, 0.43);
+      bx(0.9, 0.05, 2.6, CX, 0.88, -4.3, 0x8a877c); legs(CX, -4.3, 0.9, 2.6, 0.86, MET);
+      for (i = 0; i < 5; i++) { var fh = 0.05 + Math.floor(R() * 4) * 0.045; bx(0.34, fh, 0.26, CX + (i % 2 ? 0.2 : -0.2), 0.905 + fh / 2, -3.3 - i * 0.42, hsl(R() * 360, 0.35, 0.55)); }
+      bx(0.5, 0.26, 0.38, CX, 1.035, -5.35, PAPER); for (i = 0; i < 4; i++) ball(0.11, CX - 0.12 + (i % 2) * 0.24, 1.2, -5.43 + Math.floor(i / 2) * 0.16, hsl(R() * 360, 0.4, 0.5));
+      bx(0.5, 0.3, 0.38, CX, 0.15, -6.1, 0x2f5d8a);
+    } else if (kind === 'school' || kind === 'music') {
+      var mus = kind === 'music', seat = function (x0, z0) { P.chair(x0, z0, 0, 0x3a2c22, seatC); };
+      if (mus) { // a piano by the far wall, guitars on it, chairs and music stands down the middle
+        bx(1.5, 1.15, 0.55, 1.75, 0.575, N + 0.42, 0x17130f); bx(1.5, 0.06, 0.3, 1.75, 0.72, N + 0.82, 0x17130f); bx(1.34, 0.025, 0.2, 1.75, 0.765, N + 0.84, PAPER);
+        for (i = 0; i < 11; i++) if (i % 7 !== 2 && i % 7 !== 6) bx(0.05, 0.03, 0.12, 1.15 + i * 0.12, 0.785, N + 0.8, 0x111111);
+        P.bench(1.75, N + 1.4, 0.9, 0, 0x17130f);
+        [-1.9, -1.1, -0.3].forEach(function (x0, k) { var c = hsl(28 + k * 9, 0.55, 0.22 + k * 0.04); bx(0.36, 0.42, 0.09, x0, 0.4, N + 0.2, c); bx(0.27, 0.22, 0.09, x0, 0.71, N + 0.2, c); bx(0.1, 0.1, 0.02, x0, 0.45, N + 0.25, 0x17130f); bx(0.05, 0.6, 0.04, x0, 1.11, N + 0.2, 0x3a2c22); bx(0.08, 0.16, 0.04, x0, 1.47, N + 0.2, 0x17130f); bx(0.3, 0.03, 0.3, x0, 0.16, N + 0.24, DARK); });
+        for (z = -3.4; z > N + 2.6; z -= 1.4) [-0.45, 0.45].forEach(function (dx) { seat(CX + dx, z); cy(0.14, 0.02, CX + dx, 0.01, z - 0.6, DARK); cy(0.012, 1.05, CX + dx, 0.53, z - 0.6, DARK); bx(0.38, 0.27, 0.02, CX + dx, 1.16, z - 0.6, DARK); bx(0.3, 0.2, 0.01, CX + dx, 1.16, z - 0.585, PAPER); });
+        waitRow(3);
+      } else { // a board on the far wall, a row of desks before it, more in pairs down the middle; low shelves of books under the windows
+        var desk = function (x0, z0) { bx(0.72, 0.04, 0.46, x0, 0.68, z0, 0xb89468); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { bx(0.03, 0.66, 0.03, x0 + q[0] * 0.32, 0.33, z0 + q[1] * 0.19, MET); }); bx(0.2, 0.03, 0.26, x0 - 0.14, 0.715, z0, hsl(R() * 360, 0.4, 0.45)); cy(0.035, 0.09, x0 + 0.24, 0.745, z0 - 0.1, hsl(R() * 360, 0.4, 0.5)); seat(x0, z0 + 0.5); };
+        P.board(2.1, 1.7, N + 0.14, 1.5, 1.15, 'white'); bx(1.4, 0.04, 0.08, 2.1, 1.08, N + 0.18, MET);
+        [-3.5, -2.5, -1.5, -0.5, 0.5].forEach(function (x0) { desk(x0, N + 1.05); });
+        for (z = -3.2; z > N + 2.7; z -= 1.3) { desk(CX - 0.42, z); desk(CX + 0.42, z); }
+        for (z = -2.9, i = 0; z > N + 1.6; z -= 2.6, i++) { P.bookcase(W + 0.32, z, 1.5 * PI, 1.5, 0.95); if (!i) { cy(0.07, 0.04, W + 0.34, 0.99, z, 0x3a2c22); cy(0.012, 0.16, W + 0.34, 1.08, z, BRASS); ball(0.16, W + 0.34, 1.26, z, 0x3d6f9a); } }
+      }
+    } else if (kind === 'nursery') {
+      // a big rug with low tables and small stools on it, blocks in a heap, cubbies under the windows and along the far wall
+      P.rug(CX, -4.4, 2.3, 3.6, hue + 200); var TOY = [0, 45, 130, 210, 300];
+      [-3.5, -5.3].forEach(function (z0, k) { cy(0.42, 0.04, CX, 0.46, z0, hsl(TOY[k + 1], 0.45, 0.4)); cy(0.05, 0.44, CX, 0.22, z0, MET); [[-0.6, 0], [0.6, 0], [0, -0.6], [0, 0.6]].forEach(function (q, j) { bx(0.26, 0.26, 0.26, CX + q[0], 0.13, z0 + q[1], hsl(TOY[(j + k) % 5], 0.5, 0.4)); }); bx(0.2, 0.02, 0.26, CX - 0.1, 0.49, z0, PAPER); cy(0.04, 0.08, CX + 0.2, 0.52, z0 + 0.1, hsl(TOY[k + 2], 0.5, 0.45)); });
+      for (i = 0; i < 9; i++) bx(0.16, 0.16, 0.16, 1.5 + (i % 3) * 0.19 + (i > 5 ? 0.1 : 0), 0.08 + Math.floor(i / 3) * 0.16, N + 0.9 + (i % 2) * 0.1, hsl(TOY[i % 5], 0.55, 0.42), i * 0.4);
+      ball(0.16, 2.3, 0.16, N + 1.2, hsl(TOY[0], 0.55, 0.45)); ball(0.12, 1.2, 0.12, N + 1.4, hsl(TOY[3], 0.55, 0.45));
+      for (x = -2.2; x < 1.0; x += 0.8) { bx(0.74, 0.9, 0.34, x, 0.45, N + 0.3, 0x6b4a30); bx(0.66, 0.36, 0.02, x, 0.66, N + 0.48, hsl(TOY[Math.round(x * 2 + 9) % 5], 0.45, 0.36)); bx(0.66, 0.36, 0.02, x, 0.24, N + 0.48, hsl(TOY[Math.round(x * 2 + 11) % 5], 0.45, 0.36)); }
+      for (z = -2.9; z > N + 1.6; z -= 2.6) P.bookcase(W + 0.32, z, 1.5 * PI, 1.5, 0.95);
+    } else if (kind === 'gallery') {
+      // pictures round the walls, lit; plinths down the middle with a piece on each; a bench to look from
+      P.picture('N', -3.85, 1.75, N + 0.12, 1.8, 1.25, hue + 40); P.picture('N', 2.05, 1.65, N + 0.12, 1.1, 1.4, hue + 200); P.picture('N', -1.6, 0.95, N + 0.12, 0.7, 0.9, hue + 110); P.picture('N', 0.4, 0.95, N + 0.12, 0.9, 0.9, hue + 280);
+      [-3.85, 2.05].forEach(function (x0) { bx(0.1, 0.1, 0.16, x0, 3.2, N + 0.9, DARK); lit(0.07, 0.03, 0.07, x0, 3.14, N + 0.86, 0xfff0d0); halo(x0, 3.1, N + 0.86, 0.5); });
+      for (z = -2.9; z > N + 1; z -= 2.6) P.picture('W', W + 0.12, 1.0, z, 0.7, 0.6, hue + z * 37);
+      for (z = -3.3, i = 0; z > N + 2.3; z -= 1.9, i++) {
+        bx(0.55, 1.0, 0.55, CX, 0.5, z, 0x9a968c); var c1 = hsl(hue + 150 + i * 80, 0.6, 0.45), c2 = hsl(hue + 30 + i * 80, 0.55, 0.5);
+        if (i % 3 === 0) { ball(0.2, CX, 1.3, z, c1, 1.5); ball(0.1, CX + 0.08, 1.68, z, c2); }
+        else if (i % 3 === 1) { bx(0.3, 0.3, 0.3, CX, 1.15, z, c1, 0.5); bx(0.22, 0.22, 0.22, CX, 1.41, z, c2, 1.1); bx(0.14, 0.14, 0.14, CX, 1.59, z, c1, 0.2); }
+        else { cy(0.05, 0.7, CX, 1.35, z, c2); ball(0.15, CX, 1.78, z, c1); cy(0.16, 0.04, CX, 1.02, z, DARK); }
+      }
+      P.bench(-3.85, N + 1.35, 1.8, 0, 0x2a2420); cy(0.32, 0.1, 1.7, 0.05, N + 1.1, DARK); ball(0.36, 1.7, 0.5, N + 1.1, hsl(hue + 200, 0.5, 0.4), 1.2); ball(0.2, 1.82, 1.02, N + 1.1, hsl(hue + 20, 0.6, 0.5));
+    } else if (kind === 'climb') {
+      // the far wall is the climbing wall: panels, holds all over it, mats at its foot; a boulder block down the middle
+      bx(2.5, 3.3, 0.14, -3.8, 1.65, N + 0.17, 0x3b4046); bx(1.5, 3.3, 0.14, 1.95, 1.65, N + 0.17, 0x41464c); bx(3.6, 1.5, 0.14, -0.6, 0.75, N + 0.17, 0x464b52);
+      var HC = [0, 45, 130, 210, 300];
+      for (i = 0; i < 90; i++) { x = -4.95 + R() * 7.55; var hy = 0.25 + R() * 2.95; if (underName(x) && hy > 1.45) continue; ball(0.05 + R() * 0.05, x, hy, N + 0.26, hsl(HC[i % 5], 0.7, 0.5), 0.8); }
+      bx(7.7, 0.26, 1.45, -1.25, 0.13, N + 0.98, 0x2f5d8a);
+      bx(1.1, 1.9, 1.4, CX, 0.95, -4.6, 0x4a4f55); bx(0.8, 0.5, 1.0, CX, 2.1, -4.6, 0x3f444a); bx(1.9, 0.12, 2.4, CX, 0.06, -4.6, 0xc9552a);
+      for (i = 0; i < 26; i++) { var sd = i % 3, hz = -5.2 + R() * 1.2, hy2 = 0.3 + R() * 1.5; if (sd === 0) ball(0.06 + R() * 0.04, CX + 0.57, hy2, hz, hsl(HC[i % 5], 0.7, 0.5), 0.8); else if (sd === 1) ball(0.06 + R() * 0.04, CX - 0.57, hy2, hz, hsl(HC[i % 5], 0.7, 0.5), 0.8); else ball(0.06 + R() * 0.04, CX - 0.45 + R() * 0.9, hy2, -3.88, hsl(HC[i % 5], 0.7, 0.5), 0.8); }
+      P.bench(-4.7, -3.2, 2.4, PI / 2); cy(0.16, 0.3, -4.6, 0.15, -5.0, 0x2c2a30); cy(0.14, 0.02, -4.6, 0.31, -5.0, PAPER); P.cooler(-4.7, -6.0);
+    } else if (kind === 'gym') {
+      // a mirror and a rack of dumbbells on the far wall, plates on a tree, big balls under the name; two benches with their bars down the middle
+      bx(2.6, 1.8, 0.04, -3.75, 1.55, N + 0.13, 0x2a2420); bx(2.5, 1.7, 0.02, -3.75, 1.55, N + 0.16, GLASS);
+      [0.42, 0.82].forEach(function (sy, k) { bx(2.4, 0.05, 0.42, -0.6, sy, N + 0.42, DARK); for (var d = 0; d < 6; d++) { var r2 = 0.06 + (k ? d : d + 6) * 0.005, dx2 = -1.6 + d * 0.4; ball(r2, dx2, sy + 0.03 + r2, N + 0.32, 0x17181b); ball(r2, dx2, sy + 0.03 + r2, N + 0.54, 0x17181b); bx(0.03, 0.03, 0.2, dx2, sy + 0.03 + r2, N + 0.43, 0x7c8086); } });
+      bx(0.06, 0.9, 0.06, -1.78, 0.45, N + 0.42, MET); bx(0.06, 0.9, 0.06, 0.58, 0.45, N + 0.42, MET);
+      cy(0.03, 1.0, 2.3, 0.5, N + 0.5, MET); for (i = 0; i < 6; i++) cy(0.22 - i * 0.015, 0.05, 2.3, 0.1 + i * 0.06, N + 0.5, i % 2 ? 0x8a2f2f : 0x17181b);
+      [-3.2, -2.45, 1.35].forEach(function (x0, k) { ball(0.3 - k * 0.02, x0, 0.3 - k * 0.02, N + 0.55, hsl(hue + 120 + k * 90, 0.5, 0.45)); });
+      [-3.5, -5.9].forEach(function (z0) { if (z0 < N + 2.6) return;
+        bx(0.32, 0.1, 1.2, CX, 0.46, z0, 0x1f2a33); bx(0.26, 0.4, 0.06, CX, 0.2, z0 - 0.45, MET); bx(0.26, 0.4, 0.06, CX, 0.2, z0 + 0.45, MET);
+        [-0.5, 0.5].forEach(function (dx) { bx(0.05, 1.12, 0.05, CX + dx, 0.56, z0 - 0.5, MET); bx(0.05, 0.42, 0.42, CX + dx * 1.46, 1.1, z0 - 0.5, 0x17181b); bx(0.04, 0.3, 0.3, CX + dx * 1.58, 1.1, z0 - 0.5, 0x8a2f2f); });
+        bx(1.7, 0.035, 0.035, CX, 1.1, z0 - 0.5, 0x7c8086); });
+      bx(0.75, 0.03, 1.8, CX, 0.015, -4.7, hsl(hue + 200, 0.35, 0.35));
+      P.bench(-4.7, -3.0, 2.2, PI / 2); P.cooler(-4.7, -1.5); for (i = 0; i < 4; i++) { ball(0.11 + i * 0.012, -4.7, 0.11 + i * 0.012, -4.9 - i * 0.42, 0x17181b); bx(0.14, 0.03, 0.03, -4.7, 0.27 + i * 0.024, -4.9 - i * 0.42, 0x17181b); }
+    } else if (kind === 'garage') {
+      // a car up on the lift down the middle; a bench and its tool board, a tool chest, drums and tyres across the far end
+      var car = hsl(hue + 180, 0.5, 0.24), cz0 = Math.max(-4.9, N + 4.5), tyre = function (x0, z0, n) { for (var t = 0; t < n; t++) { cy(0.33, 0.2, x0, 0.1 + t * 0.21, z0, 0x17181b); } cy(0.17, 0.02, x0, n * 0.21, z0, 0x5a5e66); };
+      [-0.95, 0.95].forEach(function (dx) { bx(0.14, 2.4, 0.16, CX + dx, 1.2, cz0, 0x2f5d8a); bx(0.4, 0.04, 0.5, CX + dx, 0.02, cz0, 0x2f5d8a); });
+      bx(1.9, 0.06, 0.1, CX, 1.02, cz0 - 0.9, DARK); bx(1.9, 0.06, 0.1, CX, 1.02, cz0 + 0.9, DARK);
+      bx(1.5, 0.46, 3.5, CX, 1.36, cz0, car); bx(1.34, 0.42, 1.7, CX, 1.79, cz0 - 0.25, 0x1f2a33); bx(1.38, 0.05, 1.5, CX, 2.02, cz0 - 0.25, car); bx(1.4, 0.1, 0.1, CX, 1.2, cz0 + 1.76, 0x5a5e66); bx(1.4, 0.1, 0.1, CX, 1.2, cz0 - 1.76, 0x5a5e66);
+      [[-1, 1.15], [1, 1.15], [-1, -1.15], [1, -1.15]].forEach(function (q) { bx(0.2, 0.58, 0.58, CX + q[0] * 0.7, 1.12, cz0 + q[1], 0x17181b); bx(0.22, 0.26, 0.26, CX + q[0] * 0.7, 1.12, cz0 + q[1], 0x6c7178); });
+      lit(0.26, 0.1, 0.02, CX - 0.5, 1.42, cz0 + 1.76, 0xfff0c0); lit(0.26, 0.1, 0.02, CX + 0.5, 1.42, cz0 + 1.76, 0xfff0c0);
+      bx(2.2, 0.06, 0.7, -3.75, 0.9, N + 0.47, WOOD); legs(-3.75, N + 0.47, 2.2, 0.7, 0.88, 0x3c3f46); bx(2.1, 0.03, 0.6, -3.75, 0.3, N + 0.47, 0x3c3f46); bx(0.2, 0.18, 0.16, -4.5, 1.02, N + 0.5, MET);
+      bx(2.2, 1.0, 0.03, -3.75, 1.75, N + 0.13, 0x8a6f4a); for (i = 0; i < 9; i++) bx(0.04 + (i % 3) * 0.03, 0.22 + (i % 4) * 0.08, 0.02, -4.65 + i * 0.22, 1.75 + (i % 2 ? 0.12 : -0.1), N + 0.15, i % 3 ? 0x2c2a30 : 0x8a2f2f);
+      bx(0.9, 1.0, 0.5, 1.95, 0.5, N + 0.4, 0xb3261e); for (i = 0; i < 5; i++) bx(0.84, 0.02, 0.02, 1.95, 0.2 + i * 0.18, N + 0.66, 0x25222c); bx(0.94, 0.05, 0.54, 1.95, 1.02, N + 0.4, 0x25222c);
+      cy(0.29, 0.88, -2.1, 0.44, N + 0.45, 0x2f5d8a); cy(0.29, 0.88, -1.45, 0.44, N + 0.45, 0xb3261e); cy(0.3, 0.03, -2.1, 0.6, N + 0.45, 0x1f3f5e);
+      tyre(-0.5, N + 0.5, 4); tyre(0.25, N + 0.5, 3); tyre(1.0, N + 0.5, 5); tyre(-4.7, -2.3, 4); tyre(-4.7, -3.1, 2); bx(0.5, 0.16, 0.9, -4.6, 0.08, -4.6, 0xb3261e); bx(0.04, 0.5, 0.04, -4.6, 0.36, -4.2, 0x25222c);
+    } else if (kind === 'rowing') {
+      // the club's lounge at the far end, as the general room has it; oars on the far wall, a shell hung from the beams, two rowing machines down the middle
+      P.rug(-2.0, N + 1.9, 4.6, 3.2, 355); P.corner(-2.6, N + 0.75, hsl(hue + 150, 0.25, 0.3)); P.floorLamp(-4.5, N + 0.7);
+      [-4.9, -4.55, -4.2, 1.6, 1.95, 2.3, 2.65].forEach(function (x0, k) { bx(0.04, 2.4, 0.04, x0, 1.3, N + 0.13, 0x6b4a30); bx(0.17, 0.52, 0.03, x0, 2.74, N + 0.14, hsl(hue + 180, 0.55, 0.28)); bx(0.17, 0.1, 0.035, x0, 2.9, N + 0.14, PAPER); });
+      var sl = LEN - 3.2, sz = -1.4 - sl / 2;
+      bx(0.32, 0.18, sl, 1.3, 2.98, sz, 0x6b4526); bx(0.33, 0.05, sl * 0.9, 1.3, 3.06, sz, 0x3a2416); bx(0.2, 0.13, 0.7, 1.3, 2.98, sz - sl / 2 - 0.35, 0x6b4526); bx(0.2, 0.13, 0.7, 1.3, 2.98, sz + sl / 2 + 0.35, 0x6b4526);
+      [-1, 1].forEach(function (k) { bx(1.3, 0.02, 0.04, 1.3, 3.08, sz + k * sl * 0.2, MET); bx(0.02, 0.3, 0.02, 1.3, 3.2, sz + k * sl * 0.35, DARK); });
+      [-3.4, -5.9].forEach(function (z0) { if (z0 < N + 3.6) return;
+        bx(0.1, 0.07, 2.1, CX, 0.3, z0, MET); bx(0.4, 0.28, 0.06, CX, 0.14, z0 + 1.0, DARK); bx(0.4, 0.28, 0.06, CX, 0.14, z0 - 0.9, DARK); bx(0.3, 0.06, 0.26, CX, 0.39, z0 + 0.45, DARK);
+        bx(0.14, 0.62, 0.62, CX, 0.52, z0 - 0.95, 0x2c2a30); bx(0.16, 0.36, 0.36, CX, 0.52, z0 - 0.95, 0x5a5e66); bx(0.03, 0.55, 0.03, CX, 0.9, z0 - 0.6, DARK); lit(0.2, 0.14, 0.02, CX, 1.18, z0 - 0.58, 0x86b7d6); bx(0.42, 0.03, 0.03, CX, 0.62, z0 - 0.45, 0x17181b); bx(0.34, 0.22, 0.03, CX, 0.42, z0 - 0.35, 0x3c3f46); });
+      waitRow(3);
+    } else if (kind === 'kayak') {
+      // kayaks on end against the far wall, paddles racked under the name, more boats on a rack down the middle, vests under the windows
+      [-4.75, -4.1, -3.45, -2.8, 1.7, 2.35].forEach(function (x0, k) { ball(0.27, x0, 1.3, N + 0.36, hsl(k * 67 + 10, 0.65, 0.46), 4.6); bx(0.22, 0.5, 0.03, x0, 1.3, N + 0.62, 0x17181b); });
+      for (i = 0; i < 4; i++) { var py = 0.55 + i * 0.28, pc = hsl(i * 90 + 30, 0.6, 0.5); bx(2.1, 0.03, 0.03, -0.6, py, N + 0.14, 0x25222c); bx(0.38, 0.15, 0.02, -1.75, py, N + 0.14, pc); bx(0.38, 0.15, 0.02, 0.55, py, N + 0.14, pc); }
+      var kz = Math.max(-4.8, N + 4.4);
+      [[-0.4, -1.5], [0.4, -1.5], [-0.4, 1.5], [0.4, 1.5]].forEach(function (q) { bx(0.06, 1.55, 0.06, CX + q[0], 0.775, kz + q[1], MET); });
+      [0.5, 1.15].forEach(function (ky, k) { [-1.5, 1.5].forEach(function (dz) { bx(0.9, 0.05, 0.06, CX, ky - 0.16, kz + dz, MET); }); var kc = hsl(k ? 200 : 20, 0.65, 0.46);
+        bx(0.52, 0.26, 3.0, CX, ky, kz, kc); bx(0.36, 0.2, 0.5, CX, ky, kz - 1.75, kc); bx(0.36, 0.2, 0.5, CX, ky, kz + 1.75, kc); bx(0.18, 0.14, 0.36, CX, ky, kz - 2.15, kc); bx(0.18, 0.14, 0.36, CX, ky, kz + 2.15, kc); bx(0.34, 0.02, 0.8, CX, ky + 0.135, kz, 0x17181b); });
+      bx(0.03, 0.03, 3.2, W + 0.26, 1.02, -3.6, MET); for (i = 0; i < 6; i++) { bx(0.16, 0.5, 0.38, W + 0.3, 0.75, -2.2 - i * 0.55, i % 3 ? 0xe8601c : 0xe9c21c); bx(0.17, 0.05, 0.39, W + 0.3, 0.75, -2.2 - i * 0.55, 0x25222c); }
+      P.bench(-4.6, -6.4, 1.6, PI / 2);
+    } else if (kind === 'print') {
+      // the press down the middle, paper at both ends of it; rolls and pallets of paper across the far end, proofs on the wall, flat files under the windows
+      var pz = Math.max(-4.4, N + 4.4), INK = [0x1f9ad6, 0xd61f8a, 0xe9c21c, 0x17181b];
+      bx(1.1, 1.15, 2.6, CX, 0.575, pz, 0x3c4a52); bx(0.9, 0.42, 1.0, CX, 1.36, pz - 0.5, 0x2c343a); bx(0.9, 0.12, 0.12, CX, 1.22, pz + 0.3, MET); bx(0.9, 0.12, 0.12, CX, 1.22, pz + 0.6, MET);
+      bx(0.9, 0.04, 0.8, CX, 0.98, pz + 1.7, 0x7c8086); legs(CX, pz + 1.7, 0.9, 0.8, 0.96, MET); bx(0.6, 0.14, 0.45, CX, 1.07, pz + 1.7, PAPER);
+      bx(0.9, 0.04, 0.8, CX, 0.7, pz - 1.7, 0x7c8086); legs(CX, pz - 1.7, 0.9, 0.8, 0.68, MET); bx(0.6, 0.22, 0.45, CX, 0.83, pz - 1.7, PAPER);
+      lit(0.02, 0.18, 0.3, CX + 0.56, 1.0, pz + 0.9, 0x86b7d6); INK.forEach(function (c, k) { bx(0.02, 0.14, 0.14, CX + 0.56, 0.62, pz + 0.3 - k * 0.22, c); bx(0.02, 0.14, 0.14, CX - 0.56, 0.62, pz + 0.3 - k * 0.22, c); });
+      [-4.6, -3.85].forEach(function (x0, k) { cy(0.33, 0.8, x0, 0.4, N + 0.5, PAPER); cy(0.06, 0.82, x0, 0.41, N + 0.5, 0x6b4a30); if (!k) { cy(0.33, 0.8, x0, 1.21, N + 0.5, 0xa39d8e); cy(0.06, 0.82, x0, 1.22, N + 0.5, 0x6b4a30); } });
+      [-2.75, 1.95].forEach(function (x0, k) { bx(1.0, 0.12, 0.8, x0, 0.06, N + 0.6, WOOD); bx(0.9, 0.5 + k * 0.3, 0.7, x0, 0.37 + k * 0.15, N + 0.6, PAPER); bx(0.92, 0.03, 0.72, x0, 0.4 + k * 0.1, N + 0.6, 0x8a877c); });
+      [-1.7, -0.6, 0.5].forEach(function (x0, k) { P.picture('N', x0, 0.95, N + 0.12, 0.7, 0.9, hue + k * 110); });
+      bx(1.0, 0.9, 0.7, -4.55, 0.45, -2.6, 0x4a4d54); for (i = 0; i < 5; i++) bx(0.02, 0.02, 0.6, -4.04, 0.15 + i * 0.16, -2.6, 0x25222c); bx(1.1, 0.05, 0.9, -4.5, 0.9, -4.6, 0x8a877c); legs(-4.5, -4.6, 1.1, 0.9, 0.88, MET); bx(0.7, 0.02, 0.5, -4.5, 0.935, -4.6, PAPER); bx(0.04, 0.06, 0.8, -4.1, 0.96, -4.6, 0x8a2f2f);
+    }
+  };
+
   // ---------- outdoors ----------
   P.floodlight = function (x, z) { cy(0.09, 8, x, 4, z, 0x3c3f46); bx(1.5, 0.5, 0.2, x, 8.1, z, 0x2c2a30); for (var i = 0; i < 3; i++) lit(0.36, 0.34, 0.04, x - 0.5 + i * 0.5, 8.1, z + (z < -6 ? 0.12 : -0.12), 0xbdb49a); halo(x, 8.1, z, 3.2, 0xffe9c0); };
   P.tree = function (x, z, k) { cy(0.14 * k, 2.0 * k, x, 1.0 * k, z, 0x2a1f18); ball(1.25 * k, x, 2.9 * k, z, hsl(110 + R() * 25, 0.3, 0.12 + R() * 0.05), 1.15); ball(0.9 * k, x + 0.6 * k, 2.3 * k, z + 0.3 * k, hsl(110 + R() * 25, 0.3, 0.1 + R() * 0.05)); };
@@ -347,3 +488,4 @@ LIFE.rooms = function (K) {
   };
   return P;
 };
+LIFE.rooms.TRADES = { barber: 1, salon: 1, laundry: 1, school: 1, nursery: 1, music: 1, gallery: 1, climb: 1, gym: 1, garage: 1, rowing: 1, kayak: 1, print: 1 }; // the trades P.trade can furnish

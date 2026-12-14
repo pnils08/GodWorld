@@ -9,7 +9,7 @@
  * Priority order:
  * 1) World_Config override (sportsState_Oakland) — Maker still rules
  * 2) Oakland_Sports_Feed entries for current cycle — SeasonType, TeamsUsed, etc.
- * 3) No data → "unknown" (never guess)
+ * 3) No feed rows this Cycle → "off-season" (no sports atmosphere; never guessed)
  *
  * v3.0 Changes:
  * - Removed deriveCanonSafeSeasonFromMonth_() — no SimMonth dependency
@@ -354,7 +354,9 @@ function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
     // engine.372 (agy review F1): the event library's run terms read the week's LAST game row, WeekRecord typed or
     // not — a trailing game row with a blank WeekRecord (live C110 A's, C116 Oaks) is still the last game played.
     // Its own field: streak / streakRun above (the headline, hotCold, game night) are unchanged.
-    if (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0) {
+    // engine.394 (agy F1): a question row typed game-result is the builder's word to one citizen, not a game played
+    var citizenOnlyRow = (typeof isCitizenOnlyFeedEntry_ === 'function') && isCitizenOnlyFeedEntry_(entries[i]);
+    if (!citizenOnlyRow && (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0)) {
       lastGame[team] = parseSportsStreak_(entries[i].streak);
     }
     // engine.387: the phase of the games the feed marked — an unmarked game row neither plays nor sets it
@@ -699,7 +701,16 @@ function deriveBaylightOpenings_(ctx, currentCycle) {
   var cycleCol = findColumnIndex_(headers, ['Cycle', 'cycle']);
   var seasonTypeCol = findColumnIndex_(headers, ['SeasonType', 'seasontype']);
   var teamsCol = findColumnIndex_(headers, ['TeamsUsed', 'teamsused', 'Team', 'team']);
-  if (cycleCol === -1 || seasonTypeCol === -1 || teamsCol === -1) return opened;
+  if (cycleCol === -1 || seasonTypeCol === -1 || teamsCol === -1) {
+    // infrastructure.22: a missing column read as "no stadium has opened" with no word. All three exist live
+    // (Oakland_Sports_Feed: Cycle, SeasonType, TeamsUsed), so this never fires today. Return unchanged.
+    var noCols = new Error('deriveBaylightOpenings_: Oakland_Sports_Feed missing ' +
+      [cycleCol === -1 ? 'Cycle' : '', seasonTypeCol === -1 ? 'SeasonType' : '', teamsCol === -1 ? 'TeamsUsed' : '']
+        .filter(function(n) { return n; }).join(', ') + ' — no Baylight opening can be read');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase2-SportsSeason', noCols);
+    else Logger.log(noCols.message);
+    return opened;
+  }
 
   for (var i = 1; i < data.length; i++) {
     var row = data[i];

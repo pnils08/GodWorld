@@ -1,0 +1,178 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ override existing { override: true }
+{
+ "label": "e396t4c-d",
+ "expect": 119,
+ "at": "2026-12-11T10:35:52.670Z",
+ "pre": {
+  "bench": 119,
+  "live": 119,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "wallS": 138,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 135473,
+  "persistErrors": [],
+  "carryForward": [
+   {
+    "key": "PREV_EVENING_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_EVENING_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CYCLE_STATE_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CYCLE_STATE_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOOD_ECON_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOOD_ECON_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ACTIVITY_OBS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ACTIVITY_OBS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_STORY_SEEDS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_STORY_SEEDS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CONTRACT_SEEDS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CONTRACT_SEEDS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CITY_DYN_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_CITY_DYN_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_RELOC_FLOW_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_RELOC_FLOW_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ARREST_CARRY_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_ARREST_CARRY_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_FRANCHISE_WEIGHT_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "PREV_FRANCHISE_WEIGHT_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "ghost-skipped",
+    "stamped": 120,
+    "cycleId": 120
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 119,
+    "cycleId": 120
+   }
+  ]
+ },
+ "post": {
+  "bench": 120,
+  "live": 119,
+  "ee": 11,
+  "rileyLast": 120,
+  "checkpoint": null
+ },
+ "newEE": [
+  "[120,\"Phase5-MissedK8\",\"engine.396: schoolMissedK8Chance is 1 but the School_Roll tab is not on the sheet — no child was read or rolled this Cycle; the tab is made by setup, never by t\"]"
+ ],
+ "verdict": "PASS-WITH-NEW-EE (read them)"
+}

@@ -122,6 +122,7 @@ function isArrayChaos_(x) {
  *    role               'agent' (own conduct → integrity tag) | 'victim'/'subject' (composure/warmth).
  *                       Documentation of intent; the actual dial is the lifeHistoryTag→DIAL_MAP delta.
  *    coverageContribution  (OARI only) true = evidence for the C95 D2 expansion coverage anchor
+ *    rippleMagnitude    engine.395: optional ripple tag for a narrative-seeded hit (default 0.05, the solo-major tag)
  *    narrativeSeed      one-line desk-packet seed (Chaos_Cars col K); present on high-severity
  *    scopes             (optional) restrict the outcome to these of the vehicle's scopes;
  *                       absent = every scope the vehicle has (citizen still needs a tag)
@@ -204,7 +205,9 @@ var VEHICLE_CONFIGS = [
     name: 'ambulance', displayName: 'Ambulance',
     scopes: ['citizen', 'neighborhood'], baseFrequencyWeight: 0.9, namedCallsField: 'hospitalIntakes',
     textureOutcomes: [
-      { outcome: 'minor_injury',       weight: 0.55, severity: 'low',  lifeHistoryTag: 'Health',       role: 'victim' },
+      // engine.404 (ruled 2026-12-12): a small ambulance call is a small visit to care, not an illness —
+      // its line carries [Care-Visit] (composure -2, as [Health] did) and it counts in the hood's visits.
+      { outcome: 'minor_injury',       weight: 0.55, severity: 'low',  lifeHistoryTag: 'Care-Visit',   role: 'victim' },
       { outcome: 'medical_emergency',  weight: 0.25, severity: 'high', lifeHistoryTag: 'Critical',     role: 'victim',
         narrativeSeed: 'Lights and sirens at the curb — a medical emergency the neighbors will retell.' },
       { outcome: 'workplace_accident', weight: 0.20, severity: 'high', lifeHistoryTag: 'Hospitalized', role: 'victim',
@@ -283,7 +286,10 @@ var VEHICLE_CONFIGS = [
     scopes: ['neighborhood'], baseFrequencyWeight: 0.5,
     textureOutcomes: [
       { outcome: 'summer_morale_boost',  weight: 0.45, severity: 'low' },
-      { outcome: 'block_party_catalyst', weight: 0.30, severity: 'low' },
+      // engine.395 Task 3c (builder 2026-12-10: "Ice-cream block party"): a culture texture lead — the scene from the
+      // chaosScene pool (this line, approved 12-10, is its fallback), ripple at 0.02 so it lands under the 0.05 major bar
+      { outcome: 'block_party_catalyst', weight: 0.30, severity: 'low', rippleMagnitude: 0.02,
+        narrativeSeed: 'A block party opens around the ice-cream chime, with coolers up and chalk across the asphalt.' },
       { outcome: 'noise_complaint',      weight: 0.25, severity: 'low' }
     ],
     metricImpacts: [

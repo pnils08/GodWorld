@@ -60,6 +60,10 @@ const FIXTURE = {
 };
 const HOODS = Object.keys(FIXTURE);
 const popOf = d => d.students + d.adults + d.seniors;
+// pipeline.133: the hood table is tied to the city after the hood loop (k = city ÷ table). The
+// city figure here is the fixture's own table, so k = 1 (migration 0, rng 0.6 fires no dice) and
+// these cases read the envelope alone; the tie has its own suite (hoodTableCity.test.js).
+const TABLE_POP = HOODS.reduce((t, h) => t + popOf(FIXTURE[h]), 0);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // VM sandbox
@@ -87,6 +91,7 @@ assert('updateNeighborhoodDemographics_ loaded', typeof updateNeighborhoodDemogr
 // Config — the engine.102 W2b keys + the engine.133 D6 keys (plan defaults)
 // ═══════════════════════════════════════════════════════════════════════════
 const CONFIG = {
+  schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, // engine.396 Task 2a: read at the top of the Phase-3 hood step
   illnessCalmStep: 0.0004, illnessStepUp: 0.0002, illnessStepDown: 0.0002, illnessCap: 0.15,
   illnessSupportThreshold: 0.08, illnessSupportCycles: 3, illnessFallbackRate: 0.05,
   employmentFloor: 0.80, employmentAttractor: 0.90, employmentStep: 0.0003, employmentFallbackRate: 0.91,
@@ -194,7 +199,7 @@ function runHoods(cycles, cityRate, extraS) {
     const ctx = {
       ss: {}, config: Object.assign({}, CONFIG), rng: () => 0.6,
       summary: Object.assign({
-        cycleId: 200 + c, demographicDrift: { illnessRate: cityRate, employmentRate: 0.9015, migration: 0 }, worldPopulation: { totalPopulation: 450000 },
+        cycleId: 200 + c, demographicDrift: { illnessRate: cityRate, employmentRate: 0.9015, migration: 0 }, worldPopulation: { totalPopulation: TABLE_POP },
         neighborhoodState: hoodState(), weatherEvents: [], holiday: 'none', isFirstFriday: false, isCreationDay: false,
       }, extraS || {}),
     };
@@ -239,7 +244,7 @@ assert('B2 the richest hood (Rockridge/Jack London) runs below the poorest (KONO
   let demo = cloneDemo(); let written = null;
   sandbox.getNeighborhoodDemographics_ = () => demo;
   sandbox.batchUpdateNeighborhoodDemographics_ = (ss, map) => { written = map; };
-  const ctx = { ss: {}, config: Object.assign({}, CONFIG), rng: () => 0.6, summary: { cycleId: 200, worldPopulation: { totalPopulation: 450000 }, demographicDrift: { illnessRate: CITY, employmentRate: 0.9015, migration: 0 }, worldPopulation: { totalPopulation: 450000 }, neighborhoodState: hoodState(), weatherEvents: [] } };
+  const ctx = { ss: {}, config: Object.assign({}, CONFIG), rng: () => 0.6, summary: { cycleId: 200, worldPopulation: { totalPopulation: TABLE_POP }, demographicDrift: { illnessRate: CITY, employmentRate: 0.9015, migration: 0 }, worldPopulation: { totalPopulation: TABLE_POP }, neighborhoodState: hoodState(), weatherEvents: [] } };
   updateNeighborhoodDemographics_(ctx);
   let ok = true, worst = '';
   for (const h of HOODS) { const step = Math.abs(written[h].sick - FIXTURE[h].sick); const gap = Math.abs(popOf(FIXTURE[h]) * CITY - FIXTURE[h].sick); if (step > Math.max(3, Math.ceil(gap * 0.25 * 2.2)) ) { ok = false; worst += h + ':' + step + ' '; } }

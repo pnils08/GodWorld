@@ -1,0 +1,114 @@
+[
+  {
+    "pop": "POP-00048",
+    "ask": "PACKET_JSON\n{\"v\":\"LEP/2\",\"wake\":\"W2\",\"actor\":{\"id\":\"POP-00048\",\"name\":\"Carlos Presti\",\"role\":\"Corporate Accountant\",\"desk\":null},\"task\":{\"goal\":\"Answer one reporter question in your own first-person voice from your simulated life\",\"reporter\":\"Tanya Cruz\",\"question\":\"You had dinner with Iris Baron at Miso Metro. What did the two of you talk about? Speak from your life. If the question assumes something that has not happened to you, say so plainly. Do not add a concrete example, object, event, or rumor that is not in the Packet.\"},\"signal\":{\"kind\":\"neighborhood-signal\",\"hood\":\"Downtown\",\"focus\":\"a resident's week in Downtown\",\"src\":\"simulation_ledger LifeHistory\"},\"exposure\":{\"basis\":[\"lived-event\"],\"self\":\"Carlos Presti — Corporate Accountant\",\"evidence\":[{\"id\":\"EV-proof000048\",\"src\":\"simulation_ledger LifeHistory\",\"text\":\"Carlos Presti stayed after school with Imie Calero to finish the project due in the morning.\"},{\"id\":\"EV-proof100048\",\"src\":\"simulation_ledger LifeHistory\",\"text\":\"Carlos Presti had dinner with Iris Baron at Miso Metro.\"}],\"editorialTarget\":false},\"known\":[{\"t\":\"FACT\",\"text\":\"Current cycle: C120\",\"src\":\"proof\",\"id\":\"F-proofcycle\"},{\"t\":\"FACT\",\"text\":\"Carlos Presti stayed after school with Imie Calero to finish the project due in the morning.\",\"src\":\"simulation_ledger LifeHistory\",\"id\":\"F-proof000048\"},{\"t\":\"FACT\",\"text\":\"Carlos Presti had dinner with Iris Baron at Miso Metro.\",\"src\":\"simulation_ledger LifeHistory\",\"id\":\"F-proof100048\"}],\"limits\":{\"quoteEligible\":true,\"assert\":[\"FACT already supplied\",\"your own feeling\",\"your own intention\"],\"classify\":[\"FACT\",\"OBSERVATION\",\"INTERPRETATION\",\"INTENTION\",\"LEAD\"],\"never\":[\"invent a named person\",\"invent a public event\",\"invent a date\",\"invent a count\",\"turn suspicion into observation\"],\"rule\":\"Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle's city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain.\"},\"output\":{\"contract\":\"CITIZEN_INTERVIEW/1\",\"format\":\"json-only\",\"schema\":{\"answer\":\"the word quote or the word abstain, nothing else — what you say goes in quote\",\"quote\":\"your exact first-person response; null on abstain\",\"fact_ids\":[\"one or more supplied fact ids that prompted the response\"],\"basis\":\"lived-context|direct-reaction|null\",\"unverifiedLead\":[\"concrete follow-up lead that must not be printed as fact\"],\"abstain_reason\":\"no_lived_basis|ineligible|contract_conflict|other|null\"},\"rule\":\"Write the actual quote. The backend preserves quote exactly and never composes, paraphrases, or completes it.\"}}\nEND_PACKET\nReturn only the output format requested by packet.output.",
+    "packetContract": "LEP/2",
+    "inputPacket": {
+      "v": "LEP/2",
+      "wake": "W2",
+      "actor": {
+        "id": "POP-00048",
+        "name": "Carlos Presti",
+        "role": "Corporate Accountant",
+        "desk": null
+      },
+      "task": {
+        "goal": "Answer one reporter question in your own first-person voice from your simulated life",
+        "reporter": "Tanya Cruz",
+        "question": "You had dinner with Iris Baron at Miso Metro. What did the two of you talk about? Speak from your life. If the question assumes something that has not happened to you, say so plainly. Do not add a concrete example, object, event, or rumor that is not in the Packet."
+      },
+      "signal": {
+        "kind": "neighborhood-signal",
+        "hood": "Downtown",
+        "focus": "a resident's week in Downtown",
+        "src": "simulation_ledger LifeHistory"
+      },
+      "exposure": {
+        "basis": [
+          "lived-event"
+        ],
+        "self": "Carlos Presti — Corporate Accountant",
+        "evidence": [
+          {
+            "id": "EV-proof000048",
+            "src": "simulation_ledger LifeHistory",
+            "text": "Carlos Presti stayed after school with Imie Calero to finish the project due in the morning."
+          },
+          {
+            "id": "EV-proof100048",
+            "src": "simulation_ledger LifeHistory",
+            "text": "Carlos Presti had dinner with Iris Baron at Miso Metro."
+          }
+        ],
+        "editorialTarget": false
+      },
+      "known": [
+        {
+          "t": "FACT",
+          "text": "Current cycle: C120",
+          "src": "proof",
+          "id": "F-proofcycle"
+        },
+        {
+          "t": "FACT",
+          "text": "Carlos Presti stayed after school with Imie Calero to finish the project due in the morning.",
+          "src": "simulation_ledger LifeHistory",
+          "id": "F-proof000048"
+        },
+        {
+          "t": "FACT",
+          "text": "Carlos Presti had dinner with Iris Baron at Miso Metro.",
+          "src": "simulation_ledger LifeHistory",
+          "id": "F-proof100048"
+        }
+      ],
+      "limits": {
+        "quoteEligible": true,
+        "assert": [
+          "FACT already supplied",
+          "your own feeling",
+          "your own intention"
+        ],
+        "classify": [
+          "FACT",
+          "OBSERVATION",
+          "INTERPRETATION",
+          "INTENTION",
+          "LEAD"
+        ],
+        "never": [
+          "invent a named person",
+          "invent a public event",
+          "invent a date",
+          "invent a count",
+          "turn suspicion into observation"
+        ],
+        "rule": "Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle's city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain."
+      },
+      "output": {
+        "contract": "CITIZEN_INTERVIEW/1",
+        "format": "json-only",
+        "schema": {
+          "answer": "the word quote or the word abstain, nothing else — what you say goes in quote",
+          "quote": "your exact first-person response; null on abstain",
+          "fact_ids": [
+            "one or more supplied fact ids that prompted the response"
+          ],
+          "basis": "lived-context|direct-reaction|null",
+          "unverifiedLead": [
+            "concrete follow-up lead that must not be printed as fact"
+          ],
+          "abstain_reason": "no_lived_basis|ineligible|contract_conflict|other|null"
+        },
+        "rule": "Write the actual quote. The backend preserves quote exactly and never composes, paraphrases, or completes it."
+      }
+    },
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": true,
+    "ownLife": false,
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

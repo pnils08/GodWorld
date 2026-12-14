@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[
+  {
+    "pop": "POP-00020",
+    "name": "Elena Vásquez",
+    "quote": "{\"answer\":\"quote\",\"quote\":\"It was a good night. I was up at Warehouse Nine Brewing, standing right by the bar, nodding along to the DJ's set. I don't usually just stand and listen, but the set was the kind of thing that made me stay put. Partway through I stopped to watch a game replay on the bar tv, leaning against the counter, and honestly that pulled me in too. I came in tired from the week and left feeling like I'd actually been somewhere.\",\"fact_ids\":[\"F-proof000020\",\"F-proof100020\"],\"basis\":\"lived-context\",\"unverifiedLead\":null,\"abstain_reason\":null}",
+    "disp": "driven, hard to sit still; draws people in, deep with them; a real fan, plans around games; fairly steady; somewhat inclined to go out",
+    "recorded": false,
+    "fallback": null
+  }
+]

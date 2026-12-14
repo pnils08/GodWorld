@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ enable debugging { debug: true }
+[
+  {
+    "pop": "POP-01027",
+    "name": "Austin Reaves",
+    "quote": "{\"answer\":\"quote\",\"quote\":\"Honestly, it says they weren't giving me anything easy. I needed nineteen shots to get my nineteen, and they kept me off the stripe all night — that's a team that decided I wasn't getting cheap points, and I didn't make them pay for it. I've got to be better at attacking closeouts and drawing contact instead of settling. It's not an excuse, it's just what happened. We had them at halftime and couldn't close, and that's on all of us.\",\"fact_ids\":[\"F-0da0ab19776e\",\"F-041643ae4eb5\",\"F-aff0824549b9\"],\"basis\":\"lived-context\",\"unverifiedLead\":[],\"abstain_reason\":null}",
+    "disp": "driven, hard to sit still; draws people in, deep with them; steady, hard to shake; a real fan, plans around games",
+    "recorded": false,
+    "fallback": null
+  }
+]

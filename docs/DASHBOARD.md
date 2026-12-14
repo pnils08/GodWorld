@@ -67,7 +67,7 @@ The built frontend contains nine views (the Chicago view was retired 2026-09-06,
 | Newsroom | Journal preview, desk packet status, Mara scores, file/index counts, reporter roster, and process summary |
 | Council | Live `Civic_Office_Ledger` council and mayor rows |
 | Tracker | Editorial initiative tracker merged with recent civic desk outcomes, civic documents, and related articles |
-| Intel | Latest desk-packet hooks, arcs, and storylines; any of these collections may legitimately be empty |
+| Intel | Latest desk-packet hooks and arcs; either collection may legitimately be empty (the storylines panel was retired 2026-12-13, pipeline.134 — the Tracker tab carries initiatives with their stage and articles) |
 | Sports | Exact-Cycle A's/Oaks workspace, live rosters and state, local non-canon Notebook inbox, preview, and gated confirmation |
 | City | Neighborhood cards from `Neighborhood_Map`, enriched from demographics and crime data |
 | Search | Full-text article search across the aggregated Edition/archive/civic-document corpus |
@@ -130,7 +130,6 @@ upstream artifact is fresh.
 | `GET /api/articles/index` | `output/article-index.json`; filters: `cycle`, `desk`, `author`, `classification`, `q`, `limit` |
 | `GET /api/hooks` | Latest desk-packet hooks; filters: `desk`, `domain`, `priority` |
 | `GET /api/arcs` | Latest desk-packet arcs; filters: `domain`, `phase` |
-| `GET /api/storylines` | Latest desk-packet storylines; filters: `status`, `priority`, `neighborhood` |
 | `GET /api/scores` | `output/edition_scores.json` |
 | `GET /api/mara` | Legacy `output/mara_directive_c<N>.txt` history and latest text |
 | `GET /api/roster` | `schemas/bay_tribune_roster.json` |
@@ -168,7 +167,7 @@ routes with valid required parameters:
   their expected shapes;
 - the live citizens, council, neighborhoods, weather, culture, transit, faith,
   domains, and sports routes reported live-Sheet sources;
-- `/api/arcs` and `/api/storylines` returned valid empty collections;
+- `/api/arcs` returned a valid empty collection (`/api/storylines` since retired, pipeline.134);
 - `/api/health` reported latest local ledger archive `cycle-75` and latest main
   Edition `cycle_pulse_edition_101.txt`; these are different artifacts and must
   not be treated as one current-Cycle signal;
@@ -255,8 +254,8 @@ separate script changes if those consumers should use protected data.
 - The latest ledger archive reported by health is much older than the latest
   Edition. Use the endpoint's named fields and provenance; do not infer a
   canonical Cycle from their maximum or equality.
-- Current latest desk packets contain hooks but no arcs or storylines, so Intel
-  renders those two sections empty.
+- Current latest desk packets contain hooks but no arcs, so Intel renders the
+  arcs section empty.
 - `citizen_archive.json` currently contributes zero citizens to the Newsroom
   summary. Citizen detail still returns live ledger data and Edition
   appearances, but archive/voice-card enrichment depends on that local

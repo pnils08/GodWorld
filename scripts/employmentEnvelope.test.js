@@ -50,6 +50,10 @@ const F = {
   'Baylight District': [ 27,  163,  14,   9, 5,  1.0, 140000, 2813],
 };
 const HOODS = Object.keys(F);
+// pipeline.133: the hood table is tied to the city after the hood loop (k = city ÷ table). The
+// city figure here is the fixture's own table, so k = 1 (migration 0, rng 0.6 fires no dice) and
+// these cases read the envelope alone; the tie has its own suite (hoodTableCity.test.js).
+const TABLE_POP = HOODS.reduce((t, h) => t + F[h][0] + F[h][1] + F[h][2], 0);
 
 const sandbox = {
   Logger: { log: () => {} }, Math, JSON, Object, Array, String, Number, Date, isNaN, isFinite, parseInt, parseFloat, console,
@@ -68,6 +72,7 @@ assert('updateNeighborhoodDemographics_ loaded', typeof updateNeighborhoodDemogr
 assert('buildHoodEmploymentWeights_ exists', typeof sandbox.buildHoodEmploymentWeights_ === 'function');
 
 const CONFIG = {
+  schoolQuarterCycles: 13, schoolQuarterOffset: 0, publicSchoolYearlyCostPerChild: 0, schoolPressureWeight: 0.2, schoolFundingWeight: 2, schoolInitiativeWeight: 10, schoolFundingFloor: 1, schoolFullFundingPerChild: 0, // engine.396 Task 2a: read at the top of the Phase-3 hood step
   illnessCalmStep: 0.0004, illnessStepUp: 0.0002, illnessStepDown: 0.0002, illnessCap: 0.15,
   illnessSupportThreshold: 0.08, illnessSupportCycles: 3, illnessFallbackRate: 0.05,
   illnessBaseline: 0.035, illnessAttractorPull: 0.12, illnessEventStrain: 0.015, illnessHoodWeightMin: 0.5, illnessHoodWeightMax: 2.0,
@@ -155,7 +160,7 @@ function runHoods(cycles, cityEmp, opts) {
   sandbox.batchUpdateNeighborhoodDemographics_ = (ss, map) => { written = map; };
   for (let c = 0; c < cycles; c++) {
     const ctx = { ss: {}, config: Object.assign({}, CONFIG), rng: () => 0.6, summary: Object.assign({
-      cycleId: 200 + c, demographicDrift: { illnessRate: 0.04, employmentRate: cityEmp, migration: 0 }, worldPopulation: { totalPopulation: 450000 },
+      cycleId: 200 + c, demographicDrift: { illnessRate: 0.04, employmentRate: cityEmp, migration: 0 }, worldPopulation: { totalPopulation: TABLE_POP },
       neighborhoodState: hoodState(opts.profile !== false), hoodEmployerDepth: opts.depth === false ? undefined : depth(),
       weatherEvents: [], holiday: 'none', isFirstFriday: false, isCreationDay: false }, opts.S || {}) };
     updateNeighborhoodDemographics_(ctx); demo = written;
@@ -185,7 +190,7 @@ assert('B2 employer depth matters: Downtown below Adams Point at the same tier b
 {
   let demo = cloneDemo(); let written = null;
   sandbox.getNeighborhoodDemographics_ = () => demo; sandbox.batchUpdateNeighborhoodDemographics_ = (ss, map) => { written = map; };
-  const ctx = { ss: {}, config: Object.assign({}, CONFIG), rng: () => 0.6, summary: { cycleId: 200, worldPopulation: { totalPopulation: 450000 }, demographicDrift: { illnessRate: 0.04, employmentRate: CITY_EMP, migration: 0 }, worldPopulation: { totalPopulation: 450000 }, neighborhoodState: hoodState(true), hoodEmployerDepth: depth(), weatherEvents: [] } };
+  const ctx = { ss: {}, config: Object.assign({}, CONFIG), rng: () => 0.6, summary: { cycleId: 200, worldPopulation: { totalPopulation: TABLE_POP }, demographicDrift: { illnessRate: 0.04, employmentRate: CITY_EMP, migration: 0 }, worldPopulation: { totalPopulation: TABLE_POP }, neighborhoodState: hoodState(true), hoodEmployerDepth: depth(), weatherEvents: [] } };
   // engine.134 Task 7: the ctx publication was an orphaned write and is gone;
   // the target weights are recomputed from the same inputs the engine reads.
   const W = sandbox.buildHoodEmploymentWeights_(ctx, ctx.summary, cloneDemo()).byHood;

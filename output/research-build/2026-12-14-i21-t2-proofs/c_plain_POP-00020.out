@@ -1,0 +1,14 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com]
+{
+  "popId": "POP-00020",
+  "name": "Elena Vásquez",
+  "nh": "Jack London",
+  "occ": "Waterfront Urban Planner",
+  "disposition": "driven, hard to sit still; draws people in, deep with them; a real fan, plans around games; fairly steady; somewhat inclined to go out",
+  "text": "This week has been a good one. Our block put on a street-long dinner — the kind of thing that reminds you why you live here. One of our neighbors gave a toast that actually named us, and that meant something. People came out with folding tables and their own dishes, and the whole street stayed out late.\n\nI've also been at Warehouse Nine a couple of times, standing at the bar, nodding along to the DJ and watching the game on the TV whenever it came on. I've been following the Oaks closely. The win over Minnesota was the real thing — they took control and never let it go. Trevor Henderson off the bench for 25 points and 13 boards was the story to me, but that kid has been quiet all year waiting for minutes. You could see what this team is becoming.\n\nWork has been steady. You look at a street, a block, a set of storefronts, and you see ten different futures fighting over the same curb. This week I spent time with Celo on a school project and then had dinner with him at Estuary Oyster House, which is about as Jack London as an evening gets.\n\nThe Green & Gold was loud as usual. Laughter all over the sidewalk. I like this neighborhood — the parts that are messy, the parts that argue, the parts that keep showing up for each other. It's been a full week. I'd like more of them like it.",
+  "usage": {
+    "completion": 401,
+    "maxTokens": 260,
+    "finish": "stop"
+  }
+}

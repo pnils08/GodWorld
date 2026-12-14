@@ -1,7 +1,7 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S830 | Day 250 | Canon C119 | PROD @249 (stage 114; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
+**PIN:** S860 | Day 252 | Canon C120 | PROD @282 (stage 147; history: DEPLOY_HISTORY §PROD) | next live fire C121 Sun 2026-12-20
 
-**NEXT[research-build]:** pipeline.131 → Cut 6 reads Thu 12-10 (06:15 angle, 18:15 write); then Cut 9, 7, 8. grok reviews vs code, in order: sports, chaos cars/seeds, schools, crime, world-view. engine.387 → readers after Cut 6; Task 9 after C120. engine.386 → readers Mon. Hold: engine.350; IA worker.
+**NEXT[research-build]:** infrastructure.21 → Task 2 cut 1 on main 12-14 00:45 (live reads in its §2 row); then cut 2 (the report model slot out, D9) and cut 3 (Vinnie, D12). pipeline.114 → Jax Wed 12-16.
 
-**NEXT[engine-sheet]:** engine.388 / 389 (e388b, e389b on stage 112) → merge stage 113, bench after C121; show the hold release first. pipeline.110 / 127 wait on his word. Hold engine.116.
+**NEXT[engine-sheet]:** engine.403 → read C120 (Ramone rent Friction on arrival; gap log G-EC47), close. engine.373 → bet life lines absent at C120 though 14 settled: check the writer. engine.397 → bench. pipeline.110 → read 12-14. infrastructure.19 → first seen lines at C121.

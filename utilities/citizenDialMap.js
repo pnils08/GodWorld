@@ -126,8 +126,15 @@ var DIAL_MAP = {
 
   // --- Health / Composure ---
   'Health':             { composure: -2 },
+  // engine.404 (ruled 2026-12-12): a small visit to care — treated and home the same week — takes the
+  // same small dip as a cold on the page. Its line is [Care-Visit], never [Health]: it does not raise
+  // natural-death odds or count toward the three that stop the health roll (generationalEventsEngine).
+  'Care-Visit':         { composure: -2 },
   'Critical':           { composure: -8, outabout: -1 },  // engine.201 ruling 2: health limits getting out
   'Hospitalized':       { composure: -6, outabout: -1 },
+  // engine.398 (ruled 2026-12-13): hurt in one of the week's violent crimes, treated and sent home the same week —
+  // the ladder's step above Setback, a hospital stay's size without the stay's name (no Status, no illness mark).
+  'Crime-Hurt':         { composure: -6, outabout: -1 },
   'Setback':            { composure: -5 },
   // engine.350 Task 8: a settled bet by its size against a week of the bettor's pay (casinoLedgerEngine
   // casinoBetSize_). Small is what any bet gave before (the CONTENT_RULES word-match on a bare [Casino],
@@ -293,6 +300,11 @@ function pressureCauseOfText_(text) {
     for (var cause in PRESSURE_TEXT) {
       if (!PRESSURE_TEXT.hasOwnProperty(cause)) continue;
       for (var i = 0; i < PRESSURE_TEXT[cause].length; i++) pressureCauseByText_[PRESSURE_TEXT[cause][i]] = cause;
+    }
+    // engine.403: lines no longer drawn are still on citizens' lives — they keep their cause (dial fold, run count).
+    for (var rc in PRESSURE_TEXT_RETIRED) {
+      if (!PRESSURE_TEXT_RETIRED.hasOwnProperty(rc)) continue;
+      for (var ri = 0; ri < PRESSURE_TEXT_RETIRED[rc].length; ri++) pressureCauseByText_[PRESSURE_TEXT_RETIRED[rc][ri]] = rc;
     }
   }
   var t = String(text == null ? '' : text).trim();
@@ -614,8 +626,26 @@ var PRESSURE_TEXT = {
   rent: ['rent took the biggest bite of the month again', 'did the math on the rent twice and it came out the same', 'the lease renewal letter sat on the table for three days'],
   debt: ['the card statement was the first thing read and the last thing forgotten', 'paid the minimum and looked away', 'borrowed against next month to close this one'],
   unemployed: ['another week of applications and no callback', 'checked the listings before coffee, nothing new', 'told a neighbor the job search was going fine'],
-  hood: ['heard the rent talk on the block turn sharp', 'noticed the corner had a different crowd after dark', 'the for-rent signs outnumbered the welcome mats this month'],
+  // engine.403: the hood line fires on crime over its bar only. Ten lines approved word for word 2026-12-12 (agy draft
+  // 89e9444d9) beside the one kept. They live here, not on the line library: every fold reads a pressure line's cause off
+  // its exact text (pressureCauseOfText_ — compression, wake perception, backdates), and this object is that registry.
+  hood: ['noticed the corner had a different crowd after dark',
+    'left the porch light on past midnight when the street grew quiet',
+    'took the busier avenue home rather than cutting down the side lane',
+    'traded a quiet word with a neighbor by the mailboxes about keeping an eye out lately',
+    'brought the folding chairs in off the stoop before turning in for the night',
+    'stepped to the front window when unfamiliar voices carried down the block late',
+    'double-checked the back door latch before going to bed',
+    'finished the late-day errand early while the shopfronts were still bright and busy',
+    'skipped the usual evening stroll and stayed in with the radio on',
+    'saw the patio tables outside the café clear out earlier than usual',
+    'walked a visiting friend all the way to the transit stop instead of waving from the steps'],
   overwork: ['worked through another weekend and called it fine', 'could not switch off, even at the table', 'the third late night this week, and the ceiling again at four']
+};
+// engine.403 (ruled 2026-12-12): the hood line's one trigger is crime over its bar (runNeighborhoodEngine_), so the two
+// rent lines are out of the draw. They stay here so a line already written to a life is still read as cause 'hood'.
+var PRESSURE_TEXT_RETIRED = {
+  hood: ['heard the rent talk on the block turn sharp', 'the for-rent signs outnumbered the welcome mats this month']
 };
 function pressureText_(cause, seed) {
   var pool = PRESSURE_TEXT[cause] || PRESSURE_TEXT.rent;
@@ -627,7 +657,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     emitPressureTag_: emitPressureTag_, pressureState_: pressureState_, pressureAbsCycle_: pressureAbsCycle_,
     pressureBar_: pressureBar_, pressureText_: pressureText_, pressureRun_: pressureRun_, pressureRunFromState_: pressureRunFromState_, PRESSURE_SLOT: PRESSURE_SLOT, PRESSURE_ADAPT: PRESSURE_ADAPT, PRESSURE_LOOKBACK: PRESSURE_LOOKBACK, PRESSURE_NO_ADAPT: PRESSURE_NO_ADAPT,
-    DIAL_MAP: DIAL_MAP, CONTENT_RULES: CONTENT_RULES, STRUCTURAL: STRUCTURAL, PRESSURE_CAUSE_FX: PRESSURE_CAUSE_FX, pressureCauseOfText_: pressureCauseOfText_,
+    DIAL_MAP: DIAL_MAP, CONTENT_RULES: CONTENT_RULES, STRUCTURAL: STRUCTURAL, PRESSURE_CAUSE_FX: PRESSURE_CAUSE_FX, pressureCauseOfText_: pressureCauseOfText_, PRESSURE_TEXT_RETIRED: PRESSURE_TEXT_RETIRED,
     EDITION_RE: EDITION_RE, CALENDAR_SUFFIXES: CALENDAR_SUFFIXES, DEFAULT_AMBIENT: DEFAULT_AMBIENT,
     baseTag_: baseTag_, gradedNudges_: gradedNudges_, gradedParts_: gradedParts_, gradedTag_: gradedTag_,
     GRADED_RE: GRADED_RE, GRADED_DIALS: GRADED_DIALS, BAND_DELTA: BAND_DELTA, nudgesForEvent_: nudgesForEvent_,

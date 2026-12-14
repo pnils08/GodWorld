@@ -63,6 +63,7 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:curiosity': 1, 'source:communityLife': 1,
   'source:civicRole': 1,   // engine.286 Task 6: civicRole.* pools, drawn only by runCivicRoleEngine_
   'source:casino': 1,      // engine.373: casino.* pools, drawn only by the casino (casinoLedgerEngine casinoEclText_)
+  'source:chaos': 1,       // engine.395 Task 6: chaos.* / chaosScene.* pools, drawn only by the chaos cars (chaosCarsEngine chaosEclPick_)
   'source:lifeEvent': 1,   // engine.286 Task 2: lifeEvent.* pools, drawn only by the promotion die (runCareerEngine) and the home die (generationalWealthEngine)
   // Live engine sources whose Daily fold is BY DESIGN (primaryFromTags
   // fall-through is the deliberate ambient route for these — see the S280
@@ -76,7 +77,13 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:undocked': 1,
   // engine.391: scandal.* pools, drawn only by the scandal roll (citizenScandal.js, the shared ECL urn); the
   // Phase-5 generator skips the prefix (generateCitizensEvents.js), so no citizen without a fact draws one.
-  'source:scandal': 1
+  'source:scandal': 1,
+  // engine.404: careVisit.* pools, drawn only by the small-visit pass (careVisitEngine.js careVisitLine_); the
+  // Phase-5 generator skips the prefix (generateCitizensEvents.js), so the lines reach only a person seen that week.
+  'source:careVisit': 1,
+  // engine.398: crime.victim.* pools, drawn only by the victim pass (crimeVictimEngine.js crimeVictimLine_); the
+  // Phase-5 generator skips the prefix (generateCitizensEvents.js), so the lines reach only a victim of the week's crime.
+  'source:crimeVictim': 1
 };
 
 // Conditions micro-DSL (S289 resolver table — vocab locked to code enums).

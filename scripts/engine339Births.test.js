@@ -41,7 +41,7 @@ const couple = (ageA, ageB) => [
 
 function rollsFor(rows) {
   const ctx = { config: { cycleCount: CYC, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
-      griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128" }, // engine.369: read at the top of the phase
+      griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", graduationFourYearAt: 8 }, // engine.369: read at the top of the phase
     summary: { cycleId: CYC, season: 'fall', month: 11 }, rng: () => 0.999,
     ledger: { headers: H.slice(), rows, dirty: false }, ss: null };
   const rolled = [];
@@ -79,6 +79,48 @@ check('a spouse off camera (no POPID on the ledger) blocks nothing', () => {
   const rows = couple(30, 33).slice(0, 1);
   rows[0][H.indexOf('SpouseId')] = '';
   assert.deepStrictEqual(rollsFor(rows), ['POP-90001']);
+});
+
+// engine.286 N31 Task 2: a stated CHILD aim weights checkBirth_ by the climb odds, before the floor; the
+// same one draw. Real path for the aim: Phase5-Maneuver over the couple's rows with a Reflection_Intake row.
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'phase05-citizens/maneuverEngine.js'), 'utf8'), sb, { filename: 'phase05-citizens/maneuverEngine.js' });
+const MCFG = { maneuverClimbBar: 60, maneuverRetreatDebt: 6, maneuverStandingMargin: 5, maneuverClimbOdds: 1.5, maneuverRetreatOdds: 0.5, maneuverDriveWeight: 0.7 };
+function birthAt(intake, x, debt, dial) {
+  const rows = couple(30, 33);
+  const HM = H.concat(['DebtLevel', 'DialState']);
+  rows.forEach(r => r.push(debt || 0, dial === undefined ? '{"base":{}}' : dial)); // the aim needs a DialState with a base to be kept
+  const grid = [['ts', 'popId', 'cycle', 'wake', 'event', 'snippet', 'applied', 'affect']].concat(intake);
+  let draws = 0;
+  const ctx = { config: Object.assign({ cycleCount: CYC }, MCFG), summary: { cycleId: CYC }, now: 't',
+    ledger: { headers: HM, rows, dirty: false },
+    ss: { getSheetByName: (n) => n === 'Reflection_Intake' ? { getDataRange: () => ({ getValues: () => grid }) } : null },
+    rng: () => { draws++; return x; } };
+  sb.runManeuverEngine_(ctx);
+  // age 30, no child yet, couple household, month 11: c = 0.003 + 0.002 = 0.005 before the aim
+  const out = sb.checkBirth_(ctx, 'POP-90001', 30, '', { month: 11, season: 'fall' }, true, 'married', 'couple');
+  return { born: !!out, draws, ctx };
+}
+const childRow = (pop, w) => ['t', pop, CYC, 'morning', 'Household', 'snip', 'no', 'Hopeful', '', '', '', w];
+check('N31 no aim: the chance is 0.005 (0.0049 births, 0.0051 does not), one draw', () => {
+  assert.ok(birthAt([], 0.0049).born); const miss = birthAt([], 0.0051); assert.ok(!miss.born); assert.strictEqual(miss.draws, 1);
+});
+check('N31 CHILD aim: 0.005 → 0.0075 (0.0074 births, 0.0076 does not), still one draw on a miss', () => {
+  assert.ok(birthAt([childRow('POP-90001', 'CHILD')], 0.0074).born);
+  const miss = birthAt([childRow('POP-90001', 'CHILD')], 0.0076); assert.ok(!miss.born); assert.strictEqual(miss.draws, 1);
+  assert.strictEqual(miss.ctx.summary.maneuver.counts.aim.sites.child.applied, 1);
+});
+check('N31 the aim is the citizen\'s own: the spouse\'s CHILD aim does not weight this roll', () => {
+  assert.ok(!birthAt([childRow('POP-90002', 'CHILD')], 0.0051).born);
+});
+check('N31 a debt-held retreat blocks the CHILD aim: the chance stays 0.005', () => {
+  assert.ok(!birthAt([childRow('POP-90001', 'CHILD')], 0.0051, 7).born);
+  assert.strictEqual(birthAt([childRow('POP-90001', 'CHILD')], 0.0051, 7).ctx.summary.maneuver.counts.aim.sites.child.blocked, 1);
+});
+check('N31 review 2: a citizen with no DialState base aiming CHILD is not weighted this fire (0.0051 misses, no site count)', () => {
+  for (const d of ['', '{"streak":{}}']) {
+    const r = birthAt([childRow('POP-90001', 'CHILD')], 0.0051, 0, d);
+    assert.ok(!r.born); assert.strictEqual(r.ctx.summary.maneuver.counts.aim, undefined); assert.strictEqual(r.ctx.summary.maneuver.aimRows, undefined);
+  }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

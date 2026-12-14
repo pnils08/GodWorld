@@ -4,6 +4,16 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+// infrastructure.22: the ledger snapshot is refreshed from live each week, and the E102 fixture's athlete (Jose Colon,
+// POP-00599) was traded and archived at C120 — the invented-voice check skips a name it cannot resolve. The test reads the
+// live snapshot plus his row as it stood (Catcher, Oakland A's, Active), so the check runs on the case it was written for.
+const COLON = { Name: 'Jose Colon', POPID: 'POP-00599', First: 'Jose', Last: 'Colon', ClockMode: 'GAME', Tier: '3', RoleType: "Catcher, Oakland A's", Status: 'Active', Neighborhood: 'Chinatown' };
+const liveSnap = path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl');
+const liveRows = fs.existsSync(liveSnap) ? fs.readFileSync(liveSnap, 'utf8').split(/\r?\n/).filter(Boolean) : [];
+const fixture = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'contam-')), 'ledger.jsonl');
+fs.writeFileSync(fixture, liveRows.filter(l => JSON.parse(l).POPID !== COLON.POPID).concat(JSON.stringify(COLON)).join('\n') + '\n');
+process.env.GODWORLD_LEDGER_SNAPSHOT = fixture;
 const { scan, scanFile } = require('./articleContamination');
 
 const vacuum = fs.readFileSync(

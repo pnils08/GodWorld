@@ -430,7 +430,7 @@ function runCivicRoleEngine_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
     var finalLine = stamp + " — [" + tag + "] " + text;
     row[iLife] = existing ? existing + "\n" + finalLine : finalLine;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     queueAppendIntent_(
       ctx,

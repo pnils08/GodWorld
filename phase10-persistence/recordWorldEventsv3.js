@@ -71,8 +71,9 @@
 function recordWorldEventsv3_(ctx) {
   var rng = safeRand_(ctx);
 
-  var sheet = ctx.ss.getSheetByName('WorldEvents_V3_Ledger');
-  if (!sheet) return;
+  // infrastructure.22: a missing tab was a silent return. The tab exists live, so this never throws today; if it
+  // goes, safePhaseCall_ logs it by name.
+  var sheet = requireTab_(ctx.ss, 'WorldEvents_V3_Ledger');
 
   var events = ctx.summary.worldEvents || [];
   if (!events.length) return;

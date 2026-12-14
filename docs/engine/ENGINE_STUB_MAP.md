@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-10 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-13 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -104,6 +104,9 @@
 - **ensureEngine192Config_(ss)**
   Sheets: World_Config
 
+- **ensureEngine396Config_(ss)**
+  Sheets: World_Config
+
 - **ensureEngine286Config_(ss)**
   Sheets: World_Config
 
@@ -120,9 +123,6 @@
   Sheets: World_Config
 
 - **ensureEngine369Config_(ss)**
-  Sheets: World_Config
-
-- **ensureEngine390Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine95Config_(ss)**
@@ -147,9 +147,6 @@
   Sheets: World_Config
 
 - **ensureEngine391Config_(ss)**
-  Sheets: World_Config
-
-- **ensureEngine393Config_(ss)**
   Sheets: World_Config
 
 - **civicStandStart_(ctx)**
@@ -179,6 +176,9 @@
   Sheets: World_Config
 
 - **ensureEngine254Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine404Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine176Config_(ss)**
@@ -265,7 +265,7 @@
 - **runWorldCycle(opts)**
 
 - **runWorldCycleLocked_(ss, fire)**
-  Reads: S.auditIssues, S.careRule, S.citizenEvents, S.cityEvents, S.contractSeeds, S.domainPresence, S.engineErrorCount, S.eveningSports, S.mediaEffects, S.mediaIntake, S.nightlife, S.nightlifeVolume, S.rippleEvents, S.storyHooks, S.storylineHealth, S.undockedFeedEntries
+  Reads: S.auditIssues, S.citizenEvents, S.cityEvents, S.contractSeeds, S.domainPresence, S.engineErrorCount, S.eveningSports, S.mediaEffects, S.mediaIntake, S.nightlife, S.nightlifeVolume, S.rippleEvents, S.storyHooks, S.storylineHealth, S.undockedFeedEntries
   Writes: S.transitStorySignals, S.validationReport
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -323,8 +323,9 @@
 - **replayCycle(cycleId)**
 
 - **runCyclePhases_(ctx)**
-  Reads: S.careRule, S.citizenEvents, S.cityEvents, S.compressedLine, S.contractSeeds, S.cycleSummary, S.domainPresence, S.eveningSports, S.mediaEffects, S.nightlife, S.nightlifeVolume, S.rippleEvents, S.storyHooks, S.storylineHealth, S.undockedFeedEntries
+  Reads: S.citizenEvents, S.cityEvents, S.compressedLine, S.contractSeeds, S.cycleSummary, S.domainPresence, S.eveningSports, S.mediaEffects, S.nightlife, S.nightlifeVolume, S.rippleEvents, S.storyHooks, S.storylineHealth, S.undockedFeedEntries
   Writes: S.transitStorySignals, S.validationReport
+  RNG: ctx.rng / safeRand_(ctx)
 
 ### initSimulationLedger.js
 - **initSimulationLedger_(ctx)**
@@ -389,6 +390,8 @@
 
 - **seedCarriedArrestCarry_(ctx, S)**
 
+- **seedCarriedCareVisitCarry_(ctx, S)**
+
 - **seedCarriedCareJusticeCarry_(ctx, S, key, field, label)**
 
 - **seedCarriedCityDynamics_(ctx, S)**
@@ -451,7 +454,7 @@
 
 - **applyInitiativeImplementationEffects_(ctx)**
   Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.schoolStandingLift, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
@@ -486,6 +489,10 @@
 - **cityChargeNetWorth_(row, iNW, iDebt, amount)**
 
 - **postTreasuryRevenue_(ctx, counterparty, amount, note, allowZero)**
+  Reads: S.treasury
+  Sheets: City_Treasury
+
+- **postTreasuryExpense_(ctx, counterparty, amount, note, allowZero)**
   Reads: S.treasury
   Sheets: City_Treasury
 
@@ -670,10 +677,6 @@
 - **parseContentConditions_(raw)**
 
 - **contentLedgerHashStep_(h, s)**
-
-- **contentLedgerPoolRowKey_(poolKey)**
-
-- **contentLedgerPoolWeightOf_(poolWeights, poolKey)**
 
 - **loadEventContentLedger_(ctx)**
   Reads: S.contentLedger
@@ -889,6 +892,15 @@
 
 - **crimeCityMeanResidents_(demographics, neighborhoods)**
 
+- **crimeKindShares_(levelProperty, levelViolent, levelQoL)**
+
+- **crimeKindCarryParse_(cell)**
+
+- **crimeKindSplit_(count, shares, carryCell, caps)**
+
+- **crimeAddCitizenIncident_(ctx, hood, kind, cleared)**
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.crimeMetricsRowCells, S.cycleId
+
 - **calculateNeighborhoodCrime_(neighborhood, profile, demo, prev, context, events, advanced, rng)**
 
 - **calculateCityWideFromMap_(metricsMap)**
@@ -930,10 +942,12 @@
 
 ### updateNeighborhoodDemographics.js
 - **updateNeighborhoodDemographics_(ctx)**
-  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
+  Reads: S.cycleId, S.demographicDrift, S.demographicDriftFactors, S.holiday, S.initiativeHealthRelief, S.isCreationDay, S.isFirstFriday, S.neighborhoodDemographics, S.neighborhoodEmploymentWeights, S.neighborhoodIllnessWeights, S.previousRelocationFlow, S.sportsAtmosphereEnabled, S.sportsSeason, S.worldPopulation
   Writes: S.demographicShifts, S.demographicShiftsCount, S.neighborhoodDemographics
   Config: ctx.config.cycleCount, ctx.config.employmentFallbackRate, ctx.config.illnessFallbackRate
   RNG: ctx.rng / safeRand_(ctx)
+
+- **tieHoodTableToCity_(demographics, previous, cityPopulation)**
 
 - **relocationTransfer249_(prevFlow, appliedMigration, shareWeights)**
 
@@ -949,8 +963,20 @@
 
 - **schoolDriftConfig_(ctx)**
 
+- **schoolMoneyDial_(ctx, key, min, max, integerOnly)**
+
+- **schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle)**
+  Reads: S.cycleOfYear
+
+- **schoolRentRatios_(ctx)**
+  Reads: S.neighborhoodState
+
+- **postPublicSchools_(ctx, demographics, cycle)**
+  Reads: S.publicSchools, S.treasury
+  Writes: S.publicSchools
+
 - **driftNeighborhoodEducation_(ctx, demographics)**
-  Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState
+  Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState, S.schoolStandingLift
   Writes: S.schoolDrift
 
 ## Phase 4: Events (`phase04-events/`)
@@ -986,13 +1012,24 @@
 - **careJusticeTrackedByHood_(ctx)**
 
 - **runCareJusticeDemand_(ctx)**
-  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.cycleId, S.neighborhoodDemographics, S.previousArrestCarry, S.previousHospitalAdmitCarry, S.worldPopulation
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.crimeMetrics, S.crimeMetricsRowCells, S.cycleId, S.neighborhoodDemographics, S.previousArrestCarry, S.previousCareVisitCarry, S.previousHospitalAdmitCarry, S.worldPopulation
   Writes: S.careJusticeDemand
   Config: ctx.config.careJusticeExposureDial, ctx.config.cycleCount
 
 - **careJusticeOtherResident_(demand, trackedIntakesByHood, everyHood)**
 
 ### chaosCarsEngine.js
+- **chaosDesk_(vehicleName, scope)**
+
+- **chaosMoodNegative_(scope, outcome)**
+
+- **chaosEclPick_(ctx, rng, family, vehicleName, outcomeName, fallback)**
+  Reads: S.chaosEclDraws
+  Writes: S.chaosEclDraws
+
+- **chaosHitAgain_(S, cycle, hood, outcomeName)**
+  Reads: S.previousCycleState
+
 - **chaosTicketFine_(ctx, row, cycle, cfg)**
 
 - **chaosChargeGravity_(outcome)**
@@ -1065,8 +1102,8 @@
 - **pickTargetByScope_(rng, ctx, scope, vehicle)**
 
 - **runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label)**
-  Reads: S.chaosCarsEvents, S.chaosTransit, S.contractSeeds, S.hospitalEvents, S.judicialEvents, S.storySeeds, S.tier1ChaosEvents
-  Writes: S.chaosCarsEvents, S.chaosTransit, S.hospitalEvents, S.judicialEvents, S.tier1ChaosEvents
+  Reads: S.chaosCarsEvents, S.chaosHitsThisCycle, S.chaosTransit, S.contractSeeds, S.hospitalEvents, S.judicialEvents, S.storySeeds, S.tier1ChaosEvents
+  Writes: S.chaosCarsEvents, S.chaosHitsThisCycle, S.chaosTransit, S.hospitalEvents, S.judicialEvents, S.tier1ChaosEvents
 
 - **chaosLog1p_(x)**
 
@@ -1088,7 +1125,7 @@
   Writes: S.chaosCarsEvents, S.chaosShip
   Config: ctx.config.chaosShipChancePerCycle
 
-- **chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting)**
+- **chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting, rng)**
   Reads: S.worldEvents
   Writes: S.worldEvents
 
@@ -1131,7 +1168,7 @@
 - **mulberry32GameMode_(seed)**
 
 - **generateGameModeMicroEvents_(ctx)**
-  Reads: S.careRule, S.cityDynamics, S.cycleId, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.worldEvents
+  Reads: S.cityDynamics, S.cycleId, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.gameModeMicroEventDetails, S.gameModeMicroEvents
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: LifeHistory_Log
@@ -1139,7 +1176,7 @@
 
 ### generateGenericCitizenMicroEvent.js
 - **generateGenericCitizenMicroEvents_(ctx)**
-  Reads: S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.microEvents, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
+  Reads: S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.microEvents, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.microEvents
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: LifeHistory_Log
@@ -1162,7 +1199,7 @@
 
 - **runGenerationalEngine_(ctx)**
   Reads: S.cycleId, S.generationalEvents, S.holiday, S.holidayPriority, S.hospitalEvents, S.isCreationDay, S.isFirstFriday, S.month, S.season, S.sportsSeason, S.storyHooks, S.weatherEvents
-  Writes: S.generationalEvents, S.hospitalEvents, S.retireeCatchUp, S.storyHooks
+  Writes: S.generationalEvents, S.hospitalEvents, S.storyHooks
   Config: ctx.config.cycleCount
   Sheets: Household_Ledger
 
@@ -1172,7 +1209,10 @@
 
 - **graduationTradeTrack_(skillTags)**
 
-- **graduationCredential_(current, schoolQuality, skillTags)**
+- **graduationFourYearAt_(ctx)**
+  Config: ctx.config.graduationFourYearAt
+
+- **graduationCredential_(current, schoolQuality, skillTags, fourYearAt)**
 
 - **hasGraduated_(lifeHistory)**
 
@@ -1195,17 +1235,6 @@
 - **pensionShareFor_(ctx, clockMode)**
 
 - **applyRetirementLife_(ctx, row, tier, ix)**
-
-- **retireeCatchUpDials_(ctx)**
-
-- **retireeOldTitle_(title)**
-
-- **retireeCatchUpLine_(title)**
-
-- **retireeLoggedRetirements_(ctx)**
-  Sheets: LifeHistory_Log
-
-- **runRetireeCatchUp_(ctx, dials, ix, cycle, cal)**
 
 - **checkDeath_(ctx, popId, age, lifeHistory, tier, cal)**
 
@@ -1300,6 +1329,12 @@
 
 - **bizOwnerDials_(ctx, keyPersonnelCell)**
 
+- **bizFmtPts_(x)**
+
+- **bizFmtMoney_(x)**
+
+- **bizWeekFactors_(cycle, before, d, cfg, spot)**
+
 - **bizDriftOne_(cfg, biz, prevState, inputs, cycle)**
   Reads: S.weather
 
@@ -1327,10 +1362,14 @@
   Sheets: Business_Archive, Business_Ledger
 
 ### applyBusinessDynamics.test.js
+- **gitShowOrNull(hash, rel)**
+
+- **skipNoGit(hash, what)**
+
 - **assert(label, cond, detail)**
 
 - **ctxWith(o)**
-  Reads: S.businessClosures, S.businessDeclines, S.businessDynamicsState, S.businessTax, S.initiativeNeighborhoodEffects, S.sportsWeekBars, S.worldEvents
+  Reads: S.businessClosures, S.businessDeclines, S.businessDynamicsState, S.businessTax, S.initiativeNeighborhoodEffects, S.sportsWeek, S.sportsWeekBars, S.worldEvents
   Sheets: Business_Ledger, Civic_Office_Ledger, Initiative_Tracker
 
 ### applyGameNightMoments.js
@@ -1372,7 +1411,7 @@
 - **sportsStaffTeams_(employerBizId, roleType)**
 
 - **applyGameNightMoments_(ctx)**
-  Reads: S.careRule, S.cycleId, S.sportsFeedEntries, S.sportsWeek
+  Reads: S.cycleId, S.sportsFeedEntries, S.sportsWeek
   Writes: S.sportsWeekReach
   Config: ctx.config.cycleCount
   Sheets: LifeHistory_Log
@@ -1402,7 +1441,7 @@
   Writes: S.pendingConfrontations, S.relationshipBonds
 
 - **ensureBondEngineData_(ctx)**
-  Reads: S.careRule, S.citizenEvents, S.cycleActiveCitizens, S.eventArcs, S.storySeeds, S.worldEvents
+  Reads: S.citizenEvents, S.cycleActiveCitizens, S.eventArcs, S.storySeeds, S.worldEvents
   Writes: S.cycleActiveCitizens
   Sheets: Simulation_Ledger
   RNG: ctx.rng / safeRand_(ctx)
@@ -1657,6 +1696,22 @@
 - **upgradeBondSheetSchema_(ctx)**
   Sheets: Relationship_Bonds
 
+### careVisitEngine.js
+- **careVisitEligibleIndex_(ctx)**
+
+- **careVisitWordedKinds_(S)**
+
+- **careVisitLine_(ctx, rng, kind)**
+  Reads: S.careVisitEclDraws
+  Writes: S.careVisitEclDraws
+
+- **runCareVisitPass_(ctx)**
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.careVisitResult, S.careVisitSources, S.careVisits, S.cycle, S.cycleId, S.season
+  Writes: S.careVisitResult, S.careVisits
+  Config: ctx.config.cycleCount
+  Sheets: LifeHistory_Log
+  RNG: ctx.rng / safeRand_(ctx)
+
 ### casinoLedgerEngine.js
 - **casinoClamp_(n, lo, hi)**
 
@@ -1771,9 +1826,6 @@
   Config: ctx.config.cycleCount
   Sheets: Generic_Citizens, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
-
-- **placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state, age)**
-  Reads: S.careerSignals
 
 - **selectFloorWaveRows_(ctx, gVals, gNeigh, gStat, gSex, gEmergedCycle, cycle, rng, gBirthYear, gAge)**
   Config: ctx.config.hoodCitizenFloor, ctx.config.hoodFloorPromotePerCycle
@@ -2052,6 +2104,25 @@
 
 - **getCivicStallDials_(ctx)**
 
+### crimeVictimEngine.js
+- **crimeVictimPoolLines_(S, kind)**
+  Reads: S.contentLedger
+
+- **crimeVictimScopes_(row, cols, simYear, hood)**
+
+- **crimeVictimLine_(rng, S, kind, lines, scopes)**
+  Reads: S.crimeVictimDraws
+  Writes: S.crimeVictimDraws
+
+- **crimeVictimMoney_(ctx, row, cols)**
+
+- **runCrimeVictimPass_(ctx)**
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.careVisitSources, S.conductEvents, S.crimeMetrics, S.crimeVictimDraws, S.crimeVictimResult, S.crimeVictims, S.cycle, S.cycleId, S.storyHooks
+  Writes: S.careVisitSources, S.crimeVictimResult, S.crimeVictims, S.storyHooks
+  Config: ctx.config.cycleCount
+  Sheets: LifeHistory_Log
+  RNG: ctx.rng / safeRand_(ctx)
+
 ### educationCareerEngine.js
 - **canonicalEducationWrite_(v)**
 
@@ -2083,7 +2154,20 @@
   Reads: S.storyHooks
   Writes: S.storyHooks
 
-- **updateMinorSchoolQuality_(ss, ctx, cycle)**
+- **schoolDial_(ctx, key, min, max)**
+
+- **settleDials_(ctx)**
+
+- **privateSchoolHouseholds_(ss, ctx)**
+  Sheets: Household_Ledger
+
+- **readSchoolRoll_(ss)**
+
+- **hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt)**
+
+- **missedK8Pass_(ss, ctx, cycle, rng, chance)**
+
+- **updateMinorSchoolQuality_(ss, ctx, cycle, rng)**
   Reads: S.heritage
   Sheets: Neighborhood_Demographics
 
@@ -2161,9 +2245,13 @@
 
 - **clubStreakScopes_(weeks, seasonByTeam)**
 
+- **contentDialTermShare_(t, av)**
+
+- **evalContentConditions_(terms, scopes)**
+
 - **generateCitizensEvents_(ctx)**
-  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.careRule, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.engine393, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
-  Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.engine393, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
+  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
+  Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
   Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
   Sheets: Business_Ledger, Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
   RNG: ctx.rng / safeRand_(ctx)
@@ -2174,7 +2262,7 @@
 - **mulberry32CivicMode_(seed)**
 
 - **generateCivicModeEvents_(ctx)**
-  Reads: S.careRule, S.cityDynamics, S.civicLoad, S.crimeMetrics, S.cycleId, S.engine299, S.eventArcs, S.eventsGenerated, S.grantsThisCycle, S.holiday, S.holidayLabel, S.holidayPriority, S.initiativeEvents, S.sportsSeason, S.votesThisCycle, S.weather
+  Reads: S.cityDynamics, S.civicLoad, S.crimeMetrics, S.cycleId, S.engine299, S.eventArcs, S.eventsGenerated, S.grantsThisCycle, S.holiday, S.holidayLabel, S.holidayPriority, S.initiativeEvents, S.sportsSeason, S.votesThisCycle, S.weather
   Writes: S.civicModeEventDetails, S.civicModeEvents, S.engine299, S.eventsGenerated
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: LifeHistory_Log
@@ -2206,7 +2294,7 @@
 - **mulberry32MediaMode_(seed)**
 
 - **generateMediaModeEvents_(ctx)**
-  Reads: S.careRule, S.cityDynamics, S.civicLoad, S.crimeMetrics, S.cycleId, S.engine299, S.eventArcs, S.eventsGenerated, S.grantsThisCycle, S.holiday, S.holidayLabel, S.holidayPriority, S.sportsSeason, S.sportsSeasonByTeam, S.votesThisCycle, S.weather
+  Reads: S.cityDynamics, S.civicLoad, S.crimeMetrics, S.cycleId, S.engine299, S.eventArcs, S.eventsGenerated, S.grantsThisCycle, S.holiday, S.holidayLabel, S.holidayPriority, S.sportsSeason, S.sportsSeasonByTeam, S.votesThisCycle, S.weather
   Writes: S.engine299, S.eventsGenerated, S.mediaModeEventDetails, S.mediaModeEvents
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: LifeHistory_Log
@@ -2282,13 +2370,19 @@
 - **resolveOwnerRow_(entry, rowByPop, rowByName)**
 
 - **businessProfit_(rev, empCount, avgSalary)**
+  Reads: S.sportsWeek
+
+- **clubBooks_(bizId)**
+
+- **clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows)**
+
+- **clubRunningCosts_(ctx, bizId)**
+
+- **clubProfit_(rev, payroll, runningCosts)**
 
 - **applyOwnerDraw_(ctx, cycle)**
   Config: ctx.config.ownerDrawShare
   Sheets: Business_Ledger, Heritage_Ledger, LifeHistory_Log
-
-- **endUnemploymentBenefits_(ctx, cycle, drawRows)**
-  Sheets: LifeHistory_Log
 
 - **calculateIncomeFromBand_(incomeBand, tier, rng)**
 
@@ -2334,6 +2428,16 @@
 
 - **homeAnnualTax_(ctx, price)**
   Config: ctx.config.propertyTaxRate
+
+- **ensureSchoolPathColumn_(sheet, header)**
+
+- **schoolPathPlan_(households)**
+
+- **collectPrivateSchool_(ss, ctx, cycle)**
+  Sheets: Household_Ledger
+
+- **S_privateSchoolPublish_(ctx, cycle, results, plan)**
+  Writes: S.privateSchools
 
 - **collectPropertyTax_(ss, ctx, cycle)**
   Reads: S.businessTax, S.careJusticeDemand, S.storyHooks, S.treasury
@@ -2444,7 +2548,7 @@
 
 - **ensureFundGrantColumns_(sheet, header)**
 
-- **planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf, outOfWorkOf)**
+- **planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf)**
 
 - **applyFundDisbursement_(ctx, cycle)**
 
@@ -2452,7 +2556,7 @@
   Reads: S.canonHoods, S.initiativeDisbursement
   Sheets: Household_Ledger, Initiative_Tracker, LifeHistory_Log
 
-- **detectHouseholdStress_(ss, households, outOfWork)**
+- **detectHouseholdStress_(ss, households)**
 
 - **dissolveStressedHouseholds_(ctx, stressedHouseholds, cycle, rng)**
   Sheets: Household_Ledger
@@ -2506,8 +2610,12 @@
 - **judicialSettleFine_(ctx, row, c, cycle, cols, cfg, statusBefore)**
   Sheets: LifeHistory_Log
 
+- **courtKindSharesOk_(shares)**
+
 - **cityCourtRevenue_(ctx, cfg, trackedIntakesByHood)**
   Reads: S.absoluteCycle, S.careJusticeDemand, S.cycleId, S.neighborhoodState
+
+- **cityCourtNote_(court)**
 
 - **judicialSetStatus_(ctx, row, status, cycle, iStatus, iStart)**
 
@@ -2549,8 +2657,41 @@
 - **maneuverLines_(ctx)**
   Sheets: Heritage_Ledger
 
+- **maneuverAimWord_(v)**
+
+- **maneuverAimOfIntakeRow_(vrow)**
+
+- **maneuverReadIntakeAims_(values)**
+
+- **maneuverPickAim_(words, hhId, isGame, counts)**
+
+- **maneuverAimSameWord_(a, b)**
+
+- **maneuverPeekAims_(ctx)**
+  Sheets: Reflection_Intake
+
+- **maneuverAimKind_(word, hhId)**
+
+- **maneuverAimEligible_(kind, isGame)**
+
+- **maneuverAimCols_(header)**
+
+- **maneuverAimNow_(kind, row, cols, households)**
+
+- **maneuverAimReached_(aim, row, cols, households)**
+
+- **maneuverAimTally_(counts)**
+
+- **maneuverAimStep_(standing, peek, row, cols, hhId, households, isGame, cycle, counts)**
+
+- **maneuverPutAim_(dialObj, aim)**
+
+- **maneuverAimRuled_(result, peek)**
+
+- **maneuverAimOnEntry_(entry, aim, block, counts, cycle)**
+
 - **runManeuverEngine_(ctx)**
-  Reads: S.careRule, S.cycleId, S.maneuver
+  Reads: S.cycleId, S.maneuver
   Writes: S.maneuver
   Config: ctx.config.cycleCount
   Sheets: LifeHistory_Log
@@ -2558,10 +2699,38 @@
 - **maneuverPostureOf_(ctx, popId)**
   Reads: S.maneuver
 
+- **maneuverClimbOdds_(ctx)**
+
+- **maneuverAimHit_(ctx, popId, kind, site)**
+  Reads: S.maneuver
+
+- **maneuverAimCount_(ctx, site, hit)**
+  Reads: S.maneuver
+
+- **maneuverAimFactor_(ctx, popId, kind, site)**
+
+- **maneuverAtClimb_(ctx, popId, kind, site)**
+
 - **maneuverFactor_(ctx, popId, goalFilter)**
+
+- **maneuverPartnerNarrows_(popId, person, bonds)**
+
+- **maneuverPartnerHit_(ctx, popId, otherPop, bonds)**
+  Reads: S.maneuver
+
+- **maneuverPartnerAimFor_(ctx, popId, otherPop, bonds)**
+
+- **maneuverPairAimFactor_(ctx, popA, popB, bonds, site)**
 
 - **maneuverWillingCrossField_(ctx, popId)**
   Config: ctx.config.maneuverClimbBar
+
+- **maneuverAimRowFacts_(ctx, header, row)**
+  Reads: S.cycleId
+  Config: ctx.config.cycleCount
+
+- **maneuverStoreAimAtDrain_(ctx, header, row, c, pending)**
+  Reads: S.maneuver
 
 ### migrationTrackingEngine.js
 - **processMigrationTracking_(ctx)**
@@ -2569,9 +2738,6 @@
   Config: ctx.config.cycleCount
 
 - **assessDisplacementRisk_(ctx, cycle)**
-
-- **buildNeighborhoodPressureMap_(ss)**
-  Sheets: Neighborhood_Map
 
 - **buildHouseholdHousingMap_(ss)**
   Sheets: Household_Ledger
@@ -2587,7 +2753,17 @@
   Reads: S.neighborhoodTrajectory
   Sheets: Neighborhood_Map
 
-- **scoreHoodFit_(unitIncome, hood)**
+- **scoreHoodFit_(unitIncome, hood, livesThere)**
+
+- **moveWhy_(fromParts, toParts)**
+
+- **moveLineStream_(cycle)**
+
+- **moveLine_(ctx, cycle, dir, why, fromHood, toHood)**
+  Reads: S.moveLines
+  Writes: S.moveLines
+
+- **bestHoodForMoney_(hoods, hoodNames, income, wealthLevel, admissionState, skipHood)**
 
 - **relocationCap_(ctx, unitCount)**
   Config: ctx.config.relocationMaxShare
@@ -2597,6 +2773,8 @@
   Writes: S.storyHooks
   Sheets: Faith_Organizations, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
+
+- **migrationWeekHook_(count, cycle)**
 
 - **updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerReceipt)**
   Sheets: Household_Ledger
@@ -2648,6 +2826,14 @@
 
 - **isEmergenceUsage_(usageType)**
 
+- **parseRosterSalary_(v)**
+
+- **readRosterSalaries_(ss)**
+
+- **rosterSalaryFor_(book, first, last)**
+
+- **placeBySalary_(hoods, admissionState, income, netWorth)**
+
 - **normalizeCitizenName_(name)**
 
 - **splitUsageName_(rawName)**
@@ -2657,8 +2843,8 @@
 - **buildNameIndex_(rows, firstCol, lastCol, filterFn, startRow)**
 
 - **processMediaUsage_(ctx, now, cycle)**
-  Reads: S.paperFameByPop
-  Writes: S.paperFameByPop
+  Reads: S.paperFameByPop, S.paperLastCycleByPop
+  Writes: S.paperFameByPop, S.paperLastCycleByPop
   Sheets: Citizen_Media_Usage, Generic_Citizens, LifeHistory_Log
 
 - **lifeLogRowNormalizer_(ctx)**
@@ -2669,7 +2855,7 @@
   Sheets: LifeHistory_Log
 
 - **processAdvancementRowsBody_(ctx, now, cycle, log)**
-  Reads: S.careerSignals
+  Reads: S.careerSignals, S.neighborhoodState
   Sheets: Advancement_Intake1, Business_Ledger, Generic_Citizens
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -2819,9 +3005,7 @@
 
 - **latestCareerMoveIsLayoff_(lifeHistory)**
 
-- **runUnemployedCatchUp_(ctx, cycle, logRows)**
-
-- **careerRecordLayoff_(ctx, row, cols, cycle, text, logRows, payBefore)**
+- **careerRecordLayoff_(ctx, row, cols, cycle, text, logRows)**
 
 - **applyCustodyDismissals_(ctx, cycle, S, logRows)**
   Reads: S.careerSignals, S.eventsGenerated
@@ -2860,8 +3044,8 @@
 - **careerTextureTag_(text)**
 
 - **runCareerEngine_(ctx)**
-  Reads: S.absoluteCycle, S.businessDeclines, S.careRule, S.careerSignals, S.cityDynamics, S.civicOpenSlots, S.cycleId, S.demographicDrift, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.weatherMood, S.worldEvents
-  Writes: S.careerEvents, S.careerSignals, S.engine299, S.eventsGenerated, S.unemployedCatchUp
+  Reads: S.absoluteCycle, S.businessDeclines, S.careerSignals, S.cityDynamics, S.civicOpenSlots, S.cycleId, S.demographicDrift, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.weatherMood, S.worldEvents
+  Writes: S.careerEvents, S.careerSignals, S.engine299, S.eventsGenerated
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: Business_Ledger, Initiative_Tracker, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
@@ -2906,8 +3090,13 @@
   RNG: ctx.rng / safeRand_(ctx)
 
 ### runConductEngine.js
+- **conductCountCrime_(ctx, row, cols, eventTag, pick, neighborhood, cycle, courtRead)**
+  Reads: S.crimeMetrics, S.judicialEvents
+  Writes: S.judicialEvents
+  RNG: ctx.rng / safeRand_(ctx)
+
 - **runConductEngine_(ctx)**
-  Reads: S.absoluteCycle, S.careRule, S.conductEvents, S.crimeMetrics, S.cycleId, S.economicMood, S.eventsGenerated, S.neighborhoodState, S.storyHooks
+  Reads: S.absoluteCycle, S.conductEvents, S.crimeMetrics, S.cycleId, S.economicMood, S.eventsGenerated, S.neighborhoodState, S.storyHooks
   Writes: S.conductEvents, S.eventsGenerated, S.storyHooks
   Config: ctx.config.cycleCount
   Sheets: LifeHistory_Log
@@ -2917,7 +3106,7 @@
 - **educationTextureTag_(text)**
 
 - **runEducationEngine_(ctx)**
-  Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
+  Reads: S.absoluteCycle, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
   Writes: S.educationEvents, S.engine299, S.eventsGenerated
   Config: ctx.config.cycleCount
   Sheets: LifeHistory_Log
@@ -2927,7 +3116,7 @@
 - **householdLineTag_(text)**
 
 - **runHouseholdEngine_(ctx)**
-  Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsFeedEntries, S.sportsSeason, S.sportsWeek, S.weather, S.weatherMood, S.worldEvents
+  Reads: S.absoluteCycle, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsFeedEntries, S.sportsSeason, S.sportsWeek, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.householdEvents
   Config: ctx.config.cycleCount
   Sheets: LifeHistory_Log
@@ -2941,7 +3130,7 @@
   Reads: S.neighborhoodState
 
 - **runNeighborhoodEngine_(ctx)**
-  Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodState, S.season, S.weather, S.weatherMood, S.worldEvents
+  Reads: S.absoluteCycle, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodState, S.season, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.neighborhoodAssignments, S.neighborhoodDriftEvents
   Config: ctx.config.cycleCount
   Sheets: LifeHistory_Log
@@ -2953,7 +3142,7 @@
 - **relationshipLineTag_(kind, text)**
 
 - **runRelationshipEngine_(ctx)**
-  Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleActiveCitizens, S.cycleId, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.worldEvents
+  Reads: S.absoluteCycle, S.cityDynamics, S.cycleActiveCitizens, S.cycleId, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.worldEvents
   Writes: S.cycleActiveCitizens, S.engine299, S.eventsGenerated
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
@@ -3494,7 +3683,7 @@
 - **culturalFamePendingFinal_(acc, paperBy, pc)**
 
 - **decayCulturalFame_(ctx)**
-  Reads: S.cycleId
+  Reads: S.cycleId, S.paperLastCycleByPop
   Config: ctx.config.cycleCount
 
 - **culturalStatusByPop_(ctx)**
@@ -3622,9 +3811,6 @@
 
 - **logCulturalMention_(ss, cycle, journalist, entityName, cal)**
   Sheets: Cultural_Ledger
-
-- **flagCitizenForTierReview_(ss, citizenName, cycle, usageType)**
-  Sheets: Advancement_Intake1
 
 - **upgradeMediaIntakeSheets()**
 
@@ -3754,7 +3940,7 @@
 - **bondEngine_(ctx)**
 
 - **v3Integration_(ctx)**
-  Reads: S.cycleId, S.domainPresence, S.economicRipples, S.eventArcs, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.season, S.sportsSeason, S.textureTriggers
+  Reads: S.cycleId, S.domainPresence, S.economicRipples, S.eventArcs, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.relationshipBonds, S.season, S.sportsSeason, S.textureTriggers, S.v3ModulesRan
   Writes: S.cycleId, S.eventArcs, S.v3CalendarContext, S.v3IntegrationComplete, S.v3ModulesRan
   Config: ctx.config.cycleCount
 
@@ -3844,7 +4030,7 @@
 - **compactChaosTransit_(ct)**
 
 - **finalizeCycleState_(ctx)**
-  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
+  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosHitsThisCycle, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
   Writes: S.cycleFinalState, S.cycleFinalizedAt, S.previousCycleState
   Config: ctx.config.cycleCount
 
@@ -3881,6 +4067,9 @@
   Reads: S.careJusticeDemand
 
 - **compactArrestCarry_(S)**
+  Reads: S.careJusticeDemand
+
+- **compactCareVisitCarry_(S)**
 
 - **compactCareJusticeCarry_(S, field)**
   Reads: S.careJusticeDemand
@@ -3930,7 +4119,7 @@
 
 ### buildCyclePacket.js
 - **buildCyclePacket_(ctx)**
-  Reads: S.absoluteCycle, S.bondSummary, S.cityDynamics, S.cityEventDetails, S.civicLoad, S.civicLoadFactors, S.civicLoadScore, S.compressedLine, S.creationDayAnniversary, S.crimeMetrics, S.crowdHotspots, S.crowdMap, S.cycleId, S.cycleInMonth, S.cycleOfYear, S.cycleRef, S.cycleSummary, S.cycleWeight, S.cycleWeightReason, S.demographicDrift, S.demographicShifts, S.domainPresence, S.dominantDomain, S.economicSummary, S.eveningFood, S.eveningSafety, S.eveningTraffic, S.eventArcs, S.generationalEvents, S.generationalSummary, S.godWorldYear, S.holiday, S.holidayLabel, S.holidayNeighborhood, S.holidayPriority, S.hospitalTalkback, S.isCreationDay, S.isFirstFriday, S.mediaSummary, S.migrationBrief, S.migrationDrift, S.namedSpotlights, S.neighborhoodDynamics, S.neighborhoodEconomies, S.neighborhoodMigration, S.nightlife, S.patternFlag, S.season, S.shockDuration, S.shockFlag, S.shockReasons, S.shockScore, S.storyHooks, S.textureTriggers, S.transitMetrics, S.weather, S.weatherSummary, S.worldEvents, S.worldPopulation
+  Reads: S.absoluteCycle, S.bondSummary, S.careJusticeDemand, S.cityDynamics, S.cityEventDetails, S.civicLoad, S.civicLoadFactors, S.civicLoadScore, S.compressedLine, S.creationDayAnniversary, S.crimeMetrics, S.crowdHotspots, S.crowdMap, S.cycleId, S.cycleInMonth, S.cycleOfYear, S.cycleRef, S.cycleSummary, S.cycleWeight, S.cycleWeightReason, S.demographicDrift, S.demographicShifts, S.domainPresence, S.dominantDomain, S.economicSummary, S.eveningFood, S.eveningSafety, S.eveningTraffic, S.eventArcs, S.generationalEvents, S.generationalSummary, S.godWorldYear, S.holiday, S.holidayLabel, S.holidayNeighborhood, S.holidayPriority, S.hospitalTalkback, S.isCreationDay, S.isFirstFriday, S.mediaSummary, S.migrationBrief, S.migrationDrift, S.namedSpotlights, S.neighborhoodDynamics, S.neighborhoodEconomies, S.neighborhoodMigration, S.nightlife, S.patternFlag, S.season, S.shockDuration, S.shockFlag, S.shockReasons, S.shockScore, S.storyHooks, S.textureTriggers, S.transitMetrics, S.weather, S.weatherSummary, S.worldEvents, S.worldPopulation
   Writes: S.careJusticeWriteStatus, S.cyclePacket
 
 - **hospitalCapacity_(ctx)**
@@ -3952,7 +4141,7 @@
   Sheets: Hospital_Ledger
 
 - **persistCareJusticeCensus_(ctx)**
-  Reads: S.absoluteCycle, S.careJusticeDemand, S.careJusticeWriteStatus, S.cycleId, S.hospitalEvents, S.judicialEvents
+  Reads: S.absoluteCycle, S.careJusticeDemand, S.careJusticeWriteStatus, S.careVisitResult, S.cycleId, S.hospitalEvents, S.judicialEvents
   Sheets: Hospital_Ledger
 
 - **persistJudicialLedger_(ctx)**
@@ -4246,6 +4435,8 @@
 
 - **careJusticeBlank_(row)**
 
+- **careJusticeVisitRows_(cycle, scopes, visits, blankCovered)**
+
 - **validateCareJusticeCensus_(rows)**
 
 - **careJusticeCensusRowValues_(row)**
@@ -4283,16 +4474,18 @@
 
 - **careJusticeWhole_(v)**
 
+- **careJusticeMethodVersion_(row)**
+
 - **careJusticeHospitalStrain_(input)**
 
-### careRule.js
-- **careGroupOf_(status, careRule)**
+### careVisitConfig.js
+- **careVisitKindByKey_(key, kinds)**
 
-- **inCareThisCycle_(status, careRule)**
+- **careVisitKindEligible_(kind, season, lifeState)**
 
-- **loadCareRule_(ctx)**
-  Writes: S.careRule
-  Config: ctx.config.careLinePoolsOn
+- **careVisitKindFor_(rng, kinds, season, lifeState)**
+
+- **careVisitPlaceFor_(biz, hood)**
 
 ### chaosCarsConfig.js
 - **validateOutcome(outcomeText)**
@@ -4502,7 +4695,7 @@
 - **nudgeBondIntensity_(bonds, totals, fromPop, toPop, delta, cycle)**
 
 - **compressLifeHistory_(ctx, options)**
-  Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.pendingCascades, S.pressureCounts, S.relationshipBonds
+  Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.lifeHistoryCompression, S.maneuver, S.pendingCascades, S.pressureCounts, S.relationshipBonds
   Writes: S.lifeHistoryCompression
   Config: ctx.config.integrityWearFloor, ctx.config.integrityWearRate
   Sheets: Dial_Pulse, Reflection_Intake
@@ -4651,25 +4844,12 @@
 
 - **crimeMetricsRowData_(neighborhood, m, cycle)**
 
-- **getCrimeMetricsForNeighborhood_(ss, neighborhood)**
-
-- **getCityWideCrimeStats_(ss)**
-
-- **updateCrimeMetrics_(ctx, neighborhood, metrics)**
-  Reads: S.absoluteCycle
-  Sheets: Crime_Metrics
-
 - **batchUpdateCrimeMetrics_(ctx, metricsMap)**
-  Reads: S.absoluteCycle
+  Reads: S.absoluteCycle, S.crimeMetricsRowCells
+  Writes: S.crimeMetricsRowCells
   Sheets: Crime_Metrics
-
-- **seedCrimeMetricsFromProfiles_(ctx, demographicsOpt)**
 
 - **calculateCrimeShifts_(prevMetrics, currMetrics)**
-
-- **getHighCrimeNeighborhoods_(ss, crimeType, threshold)**
-
-- **getCrimeProfile_(neighborhood)**
 
 ### ensureCultureLedger.js
 - **ensureCulturalLedger_(ctx)**
@@ -4801,7 +4981,7 @@
 - **normalizeSummarySnapshot_(S, ctx)**
 
 - **buildCycleContextPack_(S, ctx, cycleId)**
-  Reads: S.cityDynamics, S.crimeMetrics, S.cycleActiveCitizens, S.economicMood, S.grantsThisCycle, S.initiativeEvents, S.season, S.votesThisCycle, S.weather, S.worldEvents
+  Reads: S.careJusticeDemand, S.cityDynamics, S.crimeMetrics, S.cycleActiveCitizens, S.economicMood, S.grantsThisCycle, S.initiativeEvents, S.season, S.votesThisCycle, S.weather, S.worldEvents
 
 - **slimVotes_(votes)**
 
@@ -5000,6 +5180,10 @@
   Sheets: Initiative_Tracker
 
 ### setupSportsFeedValidation.js
+- **isCitizenOnlyFeedEntry_(e)**
+
+- **publicSportsFeedEntries_(entries)**
+
 - **setupSportsFeedValidation()**
   Sheets: Oakland_Sports_Feed
 
@@ -5096,39 +5280,6 @@
 ### tier1EssenceEvents.js
 _No top-level function declarations found (helper/constants file)._
 
-### unemployment.js
-- **isUnemployedStatus_(status)**
-
-- **unemployedSinceOf_(cell)**
-
-- **outOfWork_(status, sinceCell)**
-
-- **unemploymentDials_(ctx)**
-
-- **unemployedCatchUpDials_(ctx)**
-
-- **unemploymentCols_(header)**
-
-- **requireUnemploymentCols_(ux, who)**
-
-- **unemployedSkillTag_(role)**
-
-- **beginUnemployment_(row, ux, cycle, payBefore, dials)**
-
-- **endUnemployment_(row, ux)**
-
-- **unemployedWageBase_(row, ux, header, popId, stage)**
-
-- **restoreStatusFor_(prior, row, ux)**
-
-- **unemployedPensionBase_(row, ux)**
-
-- **outOfWorkPopIds_(header, rows)**
-
-- **householdOutOfWork_(membersRaw, head, set)**
-
-- **beginNoSeatArrival_(ctx, row, header, cycle, payBefore, dials, age)**
-
 ### utilityFunctions.js
 - **pickRandom_(arr, rng)**
 
@@ -5191,11 +5342,9 @@ _No top-level function declarations found (helper/constants file)._
 
 - **retiredLife_(roleType, status)**
 
-- **outOfWorkLine_(statusLower, unemployedSince)**
+- **workLineFits_(employerBizId, roleType, status, age)**
 
-- **workLineFits_(employerBizId, roleType, status, age, unemployedSince)**
-
-- **worksAtAll_(employerBizId, roleType, status, age, unemployedSince)**
+- **worksAtAll_(employerBizId, roleType, status, age)**
 
 - **hasJobOfRecord_(employerBizId)**
 
@@ -5237,5 +5386,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 183
-**Functions mapped:** 1918
+**Files scanned:** 184
+**Functions mapped:** 1974

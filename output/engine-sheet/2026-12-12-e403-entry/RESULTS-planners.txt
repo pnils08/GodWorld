@@ -1,0 +1,62 @@
+a120 planning before the fire: 22
+   POP-00258 Brian Adams | Jack London | income 85286 | hh rent 4046 hhIncome 133286 owned | after: Jack London intent 'staying' moved false
+   POP-00310 Arnie Carter | Fruitvale | income 0 | hh rent 2450 hhIncome 48000 rented | after: Fruitvale intent 'staying' moved false
+   POP-00334 Solis Walmart | Downtown | income 69866 | hh rent 3006 hhIncome 117866 rented | after: Downtown intent 'staying' moved false
+   POP-00336 Marmol Lemon | Uptown | income 0 | hh rent 2405 hhIncome 48000 rented | after: Uptown intent 'staying' moved false
+   POP-00359 Soira Flesher | Downtown | income 59160 | hh rent undefined hhIncome undefined undefined | after: Downtown intent 'staying' moved false
+   POP-00366 Alicia Hernandez | Uptown | income 0 | hh rent 2405 hhIncome 48000 rented | after: Uptown intent 'staying' moved false
+   POP-00437 Amelia Kim | Uptown | income 63124 | hh rent 4035 hhIncome 111124 owned | after: Uptown intent 'staying' moved false
+   POP-00440 Xing Patel | Jack London | income 0 | hh rent 2956 hhIncome 171500 rented | after: Jack London intent 'staying' moved false
+   POP-00442 Daire Green | Fruitvale | income 0 | hh rent 2450 hhIncome 48000 rented | after: Fruitvale intent 'staying' moved false
+   POP-00457 Chole Kim | Fruitvale | income 40551 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00465 April Nelson | Uptown | income 0 | hh rent undefined hhIncome undefined undefined | after: Uptown intent 'staying' moved false
+   POP-00471 Anna Baker | Jack London | income 112279 | hh rent 2968 hhIncome 112279 rented | after: Jack London intent 'staying' moved false
+   POP-00473 Destiny Ochoa | Fruitvale | income 0 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00488 Rupert Ochoa | Fruitvale | income 41398 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00689 Warchester Nathan | Downtown | income 131387 | hh rent 3094 hhIncome 179387 owned | after: Downtown intent 'staying' moved false
+   POP-00733 Dorothy Rios | Fruitvale | income 0 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00756 Ramon Solano | Fruitvale | income 139743 | hh rent 2450 hhIncome 139743 rented | after: Fruitvale intent 'staying' moved false
+   POP-00824 Padma Hong | Jack London | income 0 | hh rent undefined hhIncome undefined undefined | after: Jack London intent 'staying' moved false
+   POP-00831 Yvette Hwang | Uptown | income 0 | hh rent undefined hhIncome undefined undefined | after: Uptown intent 'staying' moved false
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+   POP-01074 Denise Simmons | Fruitvale | income 94526 | hh rent 2465 hhIncome 94526 rented | after: Fruitvale intent 'staying' moved false
+   POP-01259 Ellis Shaw | Lake Merritt | income 95896 | hh rent 4644 hhIncome 96000 rented | after: Lake Merritt intent 'staying' moved false
+a121 planning before the fire: 2
+   POP-00772 Beverly Hayes | West Oakland | income 58000 | hh rent 3691 hhIncome 106000 rented | after: West Oakland intent 'staying' moved false
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+a122 planning before the fire: 1
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+a123 planning before the fire: 2
+   POP-00817 Habiba Ward | West Oakland | income 33430 | hh rent 3625 hhIncome 33430 rented | after: West Oakland intent 'planning-to-leave' moved false
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+b120 planning before the fire: 22
+   POP-00258 Brian Adams | Jack London | income 85286 | hh rent 4046 hhIncome 133286 owned | after: Jack London intent 'staying' moved false
+   POP-00310 Arnie Carter | Fruitvale | income 0 | hh rent 2450 hhIncome 48000 rented | after: Fruitvale intent 'staying' moved false
+   POP-00334 Solis Walmart | Downtown | income 69866 | hh rent 3006 hhIncome 117866 rented | after: Downtown intent 'staying' moved false
+   POP-00336 Marmol Lemon | Uptown | income 0 | hh rent 2405 hhIncome 48000 rented | after: Uptown intent 'staying' moved false
+   POP-00359 Soira Flesher | Downtown | income 59160 | hh rent undefined hhIncome undefined undefined | after: Downtown intent 'staying' moved false
+   POP-00366 Alicia Hernandez | Uptown | income 0 | hh rent 2405 hhIncome 48000 rented | after: Uptown intent 'staying' moved false
+   POP-00437 Amelia Kim | Uptown | income 63124 | hh rent 4035 hhIncome 111124 owned | after: Uptown intent 'staying' moved false
+   POP-00440 Xing Patel | Jack London | income 0 | hh rent 2956 hhIncome 171500 rented | after: Jack London intent 'staying' moved false
+   POP-00442 Daire Green | Fruitvale | income 0 | hh rent 2450 hhIncome 48000 rented | after: Fruitvale intent 'staying' moved false
+   POP-00457 Chole Kim | Fruitvale | income 40551 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00465 April Nelson | Uptown | income 0 | hh rent undefined hhIncome undefined undefined | after: Uptown intent 'staying' moved false
+   POP-00471 Anna Baker | Jack London | income 112279 | hh rent 2968 hhIncome 112279 rented | after: Jack London intent 'staying' moved false
+   POP-00473 Destiny Ochoa | Fruitvale | income 0 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00488 Rupert Ochoa | Fruitvale | income 41398 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00689 Warchester Nathan | Downtown | income 131387 | hh rent 3094 hhIncome 179387 owned | after: Downtown intent 'staying' moved false
+   POP-00733 Dorothy Rios | Fruitvale | income 0 | hh rent undefined hhIncome undefined undefined | after: Fruitvale intent 'staying' moved false
+   POP-00756 Ramon Solano | Fruitvale | income 139743 | hh rent 2450 hhIncome 139743 rented | after: Fruitvale intent 'staying' moved false
+   POP-00824 Padma Hong | Jack London | income 0 | hh rent undefined hhIncome undefined undefined | after: Jack London intent 'staying' moved false
+   POP-00831 Yvette Hwang | Uptown | income 0 | hh rent undefined hhIncome undefined undefined | after: Uptown intent 'staying' moved false
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+   POP-01074 Denise Simmons | Fruitvale | income 94526 | hh rent 2465 hhIncome 94526 rented | after: Fruitvale intent 'staying' moved false
+   POP-01259 Ellis Shaw | Lake Merritt | income 95896 | hh rent 4644 hhIncome 96000 rented | after: Lake Merritt intent 'staying' moved false
+b121 planning before the fire: 3
+   POP-00772 Beverly Hayes | West Oakland | income 58000 | hh rent 3691 hhIncome 106000 rented | after: West Oakland intent 'staying' moved false
+   POP-00787 Robert Hayes | West Oakland | income 59600 | hh rent 3691 hhIncome 107600 rented | after: West Oakland intent 'staying' moved false
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+b122 planning before the fire: 1
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false
+b123 planning before the fire: 1
+   POP-01062 Marisol Rivera | Rockridge | income 97792 | hh rent 4040 hhIncome 97792 rented | after: Rockridge intent 'planning-to-leave' moved false

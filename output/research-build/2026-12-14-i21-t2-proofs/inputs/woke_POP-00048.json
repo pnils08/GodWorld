@@ -1,0 +1,17 @@
+[
+  {
+    "pop": "POP-00048",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You had dinner with Iris Baron at Miso Metro. What did the two of you talk about?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You had dinner with Iris Baron at Miso Metro. What did the two of you talk about?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

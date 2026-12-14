@@ -136,8 +136,8 @@ function loadHealthEntries(cycle, root = ROOT, profiles = null) {
   const cityLine = (md.match(/^- \*\*Population:\*\*.*$/m) || [])[0] || '';
   const illness = (cityLine.match(/Illness rate\s+([\d.]+)%/) || [])[1];
   // engine.298 — the summary's hospital segment is the city census in the care
-  // trail's words ("37 admissions, 75 in care at the close (0 tracked), 75 beds
-  // occupied"); no load %, the census is not on the tracked capacity's scale.
+  // trail's words ("37 admissions, 75 in care at the close, 75 beds occupied");
+  // no load %, the census is not on the hospital base capacity's scale.
   const hospital = cityLine.match(/Hospital:\s*(\d+)\s+admissions?,\s*(\d+)\s+in care at the close/i);
   if (illness) {
     const census = hospital

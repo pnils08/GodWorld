@@ -1,0 +1,62 @@
+{
+ "label": "b123-post",
+ "cycle": 123,
+ "logRows": 3556,
+ "u8": 3,
+ "authEs1210": 3,
+ "byPool": {
+  "unemployed.sociability": 1,
+  "unemployed.outabout": 1,
+  "unemployed.warmth": 1
+ },
+ "R4": {
+  "bad": []
+ },
+ "R5": {
+  "hits": []
+ },
+ "R6": {
+  "linesOnUnemployed": 105,
+  "unemployedRows": 30,
+  "hits": [],
+  "bond": []
+ },
+ "R7": {
+  "bad": []
+ },
+ "rows": [
+  {
+   "pop": "POP-01135",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 49,
+   "married": "single",
+   "kids": 0,
+   "tag": "Neighborhood-Sociability-Up-S",
+   "text": "asked around at the corner store and came home with the name of someone hiring"
+  },
+  {
+   "pop": "POP-01218",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 34,
+   "married": "single",
+   "kids": 0,
+   "tag": "Background-Outabout-Down-S",
+   "text": "stayed in all week so the money would not go anywhere"
+  },
+  {
+   "pop": "POP-01243",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 52,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Warmth-Up-S",
+   "text": "spent a free afternoon helping an older neighbor fix a loose porch step"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
  * premium LLM ventriloquizing them all. The citizen speaks from the same perception the wake
  * crons assemble — dials → disposition, real LifeHistory tail, co-residents, bonds, sports,
  * neighborhood texture, fenced own-page memory — via lib/wakePerception (Task 5 extraction),
- * generated on a cheap OpenRouter call (DeepSeek, same model/params family as the wake).
+ * spoken on the citizen's own model through the wake's own call (lib/citizenVoiceCall, infrastructure.21 Task 2).
  * Same mechanism, many mouths; this is also the doorway to agent-to-agent conversation
  * (citizen-loop-deepening Task 6 reuses exactly this assembly).
  *
@@ -126,6 +126,7 @@ const { matchBondTargets_ } = require('./bondTargetMatch'); // engine.130 — PR
 const { buildPool, coResidents, loadLifeArc, loadSportsSlice, loadNeighborhoodTexture,
   loadBonds, loadFamily, loadHealthState, loadOwnPageReadback, dialTrajectory, renderStanding, loadOwnFeedLines, stationLine } = require('/root/GodWorld/lib/wakePerception'); // loadHealthState engine.101
 const showRecord = require('./undockedShowRecord'); // pipeline.95 — an UNDOCKED pilot knows they flew health slice; renderStanding engine.147
+const { speak } = require('../lib/citizenVoiceCall'); // infrastructure.21 Task 2 cut 1 — a citizen speaks on their own model
 
 const ARGV = process.argv.slice(2);
 const DRY = ARGV.includes('--dry-run');
@@ -142,8 +143,17 @@ const RECORD = ARGV.includes('--record');
 // read-only so a bounded interview cannot write PRESS state.
 const EVIDENCE_BOUND = ARGV.includes('--evidence-bound');
 const arg = (k, d) => { const m = ARGV.find((a) => a.startsWith(`--${k}=`)); return m ? m.split('=')[1] : d; };
-const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash-0731';
-const MODEL = arg('model', DEFAULT_MODEL);
+const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash-0731';   // the reporter's morning with no angle model (below), as before
+// infrastructure.21 Task 2 cut 1 (D10): every citizen answer is spoken on the citizen's own model (lib/citizenModel through
+// lib/citizenVoiceCall speak). --model is an explicit override only (a trial); a batch entry's `model` (the desk's
+// `report` slot, cron-desk-run.js) is no longer read for a citizen's answer — cut 2 (D9) takes it out of the packages.
+const MODEL = arg('model', null);
+// The class billed: --cls from the caller, else W2 (a citizen answering). The class only bills; it steers nothing.
+// --reporter-morning (fold 3): the desk's no-seat-file reporter morning (cron-desk-run.js, beside its --cls=W3) is the
+// reporter planning, not a citizen speaking — it stays on the seat's angle model (--model) through generate() below, as
+// before (D10). A --seat-file morning is the same. Without either flag every answer is a citizen's, through speak.
+const CLS = arg('cls', null) || 'W2';
+const REPORTER_MORNING = REPORTER_WAKE || ARGV.includes('--reporter-morning');
 
 // Tension register — same file, cap, and expiry as citizen-wake.js (B2 index; the page is
 // the durable surface). PRESS quotes participate in the same open-question lifecycle.
@@ -177,8 +187,8 @@ async function readStdin() {
   return buf.trim();
 }
 
-// timeoutMs: the caller's limit on the whole call, its busy retries and their waits included (a council door-knock
-// passes one, so a hung door cannot hold the civic run); none given = no limit, as every caller before had.
+// The reporter's morning only (REPORTER_MORNING, above): one model, no second, no memory search.
+// timeoutMs: the caller's limit on the whole call, its busy retries and their waits included; none given = no limit.
 async function generate(system, user, maxTokens, temperature, model, timeoutMs) {
   const selectedModel = model || DEFAULT_MODEL;
   // A provider that is busy (429) or down (5xx) refuses before anything is generated, so a retry can double nothing.
@@ -215,6 +225,39 @@ async function generate(system, user, maxTokens, temperature, model, timeoutMs) 
   console.error(`[tokens] call ${usageTotals.calls}: model=${selectedModel} prompt=${u.prompt_tokens || '?'} completion=${u.completion_tokens || '?'}`);
   lastCall = { completion: Number(u.completion_tokens) || 0, maxTokens, finish: j.choices?.[0]?.finish_reason || null }; // pipeline.75 cap-hit
   return String(j.choices?.[0]?.message?.content || '').trim();
+}
+
+// infrastructure.21 Task 2 cut 1 (D5, D6, D10): a citizen's answer on their own model, through the wake's call
+// (lib/citizenVoiceCall speak): reasoning room for the families that must reason, the second model on a failure, one
+// deadline for a door (D4/D7). Logs to stderr — stdout is the JSON the desk parses. Feeds usageTotals / lastCall and the
+// [tokens] line, which names the model that answered (D11). o: { maxTokens, temperature, memory, timeoutMs, model }
+async function speakAnswer(c, system, user, o) {
+  const r = await speak({ popId: c.popId, system, user, maxTokens: o.maxTokens, temperature: o.temperature, memory: !!o.memory,
+    ...(o.timeoutMs ? { deadlineMs: o.timeoutMs } : {}), ...(o.model ? { models: [o.model, o.model] } : {}),
+    cls: CLS, log: (m) => console.error(m) });
+  usageTotals.calls += 1;
+  usageTotals.prompt += Number(r.usage.prompt) || 0;
+  usageTotals.completion += Number(r.usage.completion) || 0;
+  console.error(`[tokens] call ${usageTotals.calls}: model=${r.model} prompt=${r.usage.prompt || '?'} completion=${r.usage.completion || '?'}` +
+    (r.searches.length ? ` searches=${r.searches.length}` : ''));
+  lastCall = { completion: Number(r.usage.completion) || 0, maxTokens: o.maxTokens, finish: r.finish || null }; // a cap hit is read off finish (D3)
+  return r;
+}
+
+// Which call answers (voiceOne's branch, fold 3): the reporter's morning (--reporter-morning / --seat-file) on generate()
+// with the angle model (--model, else DEFAULT_MODEL), as before; every other answer is the citizen's, through speak —
+// the woke branch D5 (memory on, 480, 0.85), evidence-bound D6 (0.25, memory off), a plain ask D10 (memory on, the
+// caller's cap). o: { woke, evidenceBound, maxTokens, timeoutMs, model } -> { text, model }
+async function answerFor(c, system, user, o) {
+  if (REPORTER_MORNING) {
+    const m = o.model || DEFAULT_MODEL;
+    return { text: await generate(system, user, o.maxTokens, o.evidenceBound ? 0.25 : 0.85, m, o.timeoutMs), model: m };
+  }
+  const speakOpts = o.woke ? { maxTokens: WAKE_QUESTION_TOKENS, temperature: 0.85, memory: true }
+    : o.evidenceBound ? { maxTokens: o.maxTokens, temperature: 0.25, memory: false }
+    : { maxTokens: o.maxTokens, temperature: 0.85, memory: true };
+  const r = await speakAnswer(c, system, user, Object.assign({ timeoutMs: o.timeoutMs, model: o.model }, speakOpts));
+  return { text: r.text, model: r.model };
 }
 
 /* Voice one citizen. Returns {popId,name,nh,occ,disposition,text,recorded}.
@@ -286,7 +329,7 @@ async function wakeForInterview(c, ownWake, cycle) {
 }
 
 async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preText, preKind, preScore, preMax, pageKey, evidenceBound,
-  interviewMode, livedContextAllowed, ownLife, ownWake, model, daypart, timeoutMs }) {
+  interviewMode, livedContextAllowed, ownLife, ownWake, model, daypart, timeoutMs, askClock }) {
   // daypart: the label the answer is recorded under (default PRESS; a council door-knock records CANVASS — agy canvass #1)
   const label = daypart || 'PRESS';
   const c = pool.find((p) => p.popId === popId);
@@ -380,9 +423,19 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
   // preText (Phase 2 layer 5, reporter self-record): record a SUPPLIED line
   // (e.g. "filed: <headline>") through the exact page+intake write-block, with
   // NO DeepSeek generation — the author-side mirror of the quote pre-pass.
-  const text = preText != null ? String(preText) :
-    woke ? await generate(system, user, WAKE_QUESTION_TOKENS, 0.85, DEFAULT_MODEL, timeoutMs)   // the citizen's own wake model and temperature
-      : await generate(system, user, maxTokens, evidenceBound ? 0.25 : 0.85, model, timeoutMs);
+  // infrastructure.21 Task 2 cut 1: D5 the woke branch wakes as the cron does (memory search on, 480, 0.85); D6 the
+  // evidence-bound branch keeps 0.25 and the JSON envelope, memory search off (the packet bounds the answer); D10 a plain
+  // ask (no packet) is the citizen speaking too, with their memory search, at the caller's cap. `model` overrides the
+  // citizen's pair (a trial); timeoutMs is a door's limit on the whole call (D4/D7).
+  let spokenModel = null;
+  let text;
+  if (preText != null) text = String(preText);
+  else {
+    // askClock (a --batch ask): the speak deadline is set now, after the reads — start() throws when the share is too small
+    const limit = askClock ? askClock.start() : timeoutMs;
+    try { ({ text, model: spokenModel } = await answerFor(c, system, user, { woke: !!woke, evidenceBound, maxTokens, timeoutMs: limit, model })); }
+    finally { if (askClock) askClock.end(); }
+  }
   if (!text) { const e = new Error('empty generation'); e.code = 3; throw e; }
 
   // S389 — unwrap the evidence-mode envelope BEFORE anything records it. `text` stays
@@ -394,18 +447,19 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
   if (record && said.abstain) {
     console.error(`[record] abstain (${said.reason}) — no page doc, no classify, no intake row`);
   } else if (record) {
-    recorded = await recordSaid(c, said, { ask, cycle, daypart: label, bondPairs, preText, preKind, preScore, preMax, pageKey });
+    recorded = await recordSaid(c, said, { ask, cycle, daypart: label, bondPairs, preText, preKind, preScore, preMax, pageKey, model: spokenModel });
   }
 
-  return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text, recorded, spoken: said.spoken, abstain: !!said.abstain, bondPairs };
+  return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text, recorded, spoken: said.spoken, abstain: !!said.abstain, bondPairs, model: spokenModel };
 }
 
 // The wake write block (citizen-wake.js steps 1–4 pattern), under the caller's label (PRESS unless named). Page + gated
 // intake ONLY — no dials, no LifeHistory, no markRecalled, no rotation state. Split out of voiceOne (pipeline.110 Task 11
 // cut 2) so a council door-knock can record an answer it already heard, after the councilmember's wake lands
 // (agy canvass #4); voiceOne's own record path runs exactly these lines. -> true
+// o.model (D11): the model that spoke the answer rides the page doc (not Reflection_Intake: its 11 columns are positional).
 async function recordSaid(c, said, o) {
-  const { ask, cycle, bondPairs, preText, preKind, preScore, preMax, pageKey } = o || {};
+  const { ask, cycle, bondPairs, preText, preKind, preScore, preMax, pageKey, model } = o || {};
   const label = (o && o.daypart) || 'PRESS';
   const tensionState = loadTensionState();
   const openTensions = openTensionsFor(tensionState, c.popId, cycle);
@@ -436,7 +490,8 @@ async function recordSaid(c, said, o) {
     // plan Task 2: a grade carries its score and its max in metadata
     extra: { affect: cls.affect || null, event: cls.event || null, ask: String(ask).slice(0, 120), kind: selfKind || null,
       score: graded && Number.isInteger(Number(preScore)) && preScore != null ? Number(preScore) : null,
-      scoreMax: graded && Number.isInteger(Number(preMax)) && preMax != null ? Number(preMax) : null },
+      scoreMax: graded && Number.isInteger(Number(preMax)) && preMax != null ? Number(preMax) : null,
+      ...(model ? { model } : {}) },
   });
   if (appended.error) throw new Error('appendReflection_: ' + appended.error);
   console.error(`[record] page ${ptr.tag} <- ${label} doc ${appended.id || '?'}`);
@@ -491,15 +546,75 @@ async function runBatch(batchPath, cycle) {
   }
   if (!Array.isArray(entries)) { console.error('citizenVoice: batch file must be a JSON array'); process.exit(1); }
 
+  const startedAt = Date.now() - Math.round(process.uptime() * 1000);   // the batch clock is the process's (agy 12-13 #1): the desk's limit counts from spawn
   const pool = await buildPool({ shapedMin: 0, lifeMinChars: 0 });
+  const out = await voiceBatch(entries, { pool, cycle, startedAt });
+  console.error(`[tokens] batch total: ${usageTotals.calls} calls, prompt=${usageTotals.prompt}, completion=${usageTotals.completion}`);
+  console.log(JSON.stringify(out, null, 2));
+}
+
+// infrastructure.21 Task 2 cut 1 fold 2, re-cut on agy's diff review (2026-12-13 #1): the desk runs a whole --batch under a
+// 600 s kill (cron-desk-run.js runCitizenQuotePass and the quote pre-pass, execFileSync timeout 600000), and a kill loses
+// every answer (stdout is printed once, at the end). The batch has a 480 s wall counted from the process's start (pool
+// build included). An ask's speak deadline is set when its voice is about to start — after its reads — as its share of
+// what is left once the time outside speak is held back: min(120 s, (wall − now − R × (asks after it + 1)) ÷ (asks after
+// it + 1)), where R, the reserve, is the most an ask spends outside speak (its reads before, its record after):
+// max(30 s, the mean of the asks done so far). With every ask's reads + record inside R the batch ends by the wall; one
+// ask over R overruns by its excess and the next asks' shares shrink. A share under 20 s is not spoken — its reads are
+// done, nothing is recorded; a call-failed entry, said on stderr with its POPID.
+const BATCH_WALL_MS = 480000, BATCH_ASK_MAX_MS = 120000, BATCH_ASK_MIN_MS = 20000, BATCH_RESERVE_MIN_MS = 30000;
+// the reserve: max(30 s, the mean time outside speak of the asks done so far)
+function batchReserve(outside) {
+  const done = (outside || []).filter((x) => Number.isFinite(x));
+  return Math.max(BATCH_RESERVE_MIN_MS, done.length ? done.reduce((a, b) => a + b, 0) / done.length : 0);
+}
+// the speak share at speak start: leftMs to the wall, reserveMs, asksAfter (asks after this one)
+function batchSpeakShare(leftMs, reserveMs, asksAfter) {
+  const n = Math.max(0, asksAfter) + 1;
+  return Math.min(BATCH_ASK_MAX_MS, (leftMs - reserveMs * n) / n);
+}
+function notSpoken(shareMs) {
+  const e = new Error('no time left in the batch (' + (Math.max(0, shareMs) / 1000).toFixed(1) + ' s for the voice)');
+  e.notSpoken = true;
+  return e;
+}
+// entries -> the batch's result lines. o: { pool, cycle, startedAt?, voiceOne?, now? } (the last two: tests)
+async function voiceBatch(entries, o) {
+  const voice = o.voiceOne || voiceOne;
+  const now = o.now || Date.now;
+  const wallEnd = (o.startedAt != null ? o.startedAt : now()) + BATCH_WALL_MS;
+  const outside = [];   // each finished ask's time outside speak (reads + record)
   const out = [];
-  for (const entry of entries) {
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
     const pop = String(entry.pop || '').toUpperCase();
     const base = { pop, name: null, quote: null, disp: null, recorded: false, fallback: null };
     if (!pop || !entry.ask) { out.push({ ...base, fallback: 'call-failed: missing pop/ask' }); continue; }
+    // before the reads: with R held back for each ask left (this one included), is there one minimum share for its voice?
+    // If not the ask is not started — no reads, nothing recorded (a tail of asks past the wall would each read first).
+    const asksLeft = entries.length - i;
+    const ahead = (wallEnd - now() - batchReserve(outside) * asksLeft) / asksLeft;
+    if (!(ahead >= BATCH_ASK_MIN_MS)) {
+      out.push({ ...base, fallback: 'call-failed: ' + notSpoken(ahead).message });
+      console.error(`[batch] ${pop} fallback: not started — ${notSpoken(ahead).message}`);
+      continue;
+    }
+    const askStart = now();
+    let speakStart = null, speakMs = 0;
+    // voiceOne calls start() just before the voice (after the reads) and end() when it returns or throws
+    const askClock = {
+      start: () => {
+        speakStart = now();
+        const share = batchSpeakShare(wallEnd - speakStart, batchReserve(outside), entries.length - i - 1);
+        if (!(share >= BATCH_ASK_MIN_MS)) throw notSpoken(share);
+        return Math.floor(share);
+      },
+      end: () => { if (speakStart != null) speakMs = now() - speakStart; },
+    };
     try {
-      const r = await voiceOne(pool, pop, entry.ask, {
-        cycle,
+      const r = await voice(o.pool, pop, entry.ask, {
+        askClock,   // the ask's speak deadline (speak's deadlineMs; generate's limit on the reporter morning), set at speak start
+        cycle: o.cycle,
         maxTokens: Number(entry.maxTokens) || 260,
         record: !!entry.record && !DRY,
         dry: DRY,
@@ -508,16 +623,19 @@ async function runBatch(batchPath, cycle) {
         livedContextAllowed: !!entry.livedContextAllowed,
         ownLife: !!entry.ownLife,
         ownWake: entry.ownWake || null,
-        model: entry.model || MODEL,
+        model: MODEL,   // D10: the --model override only; entry.model (the desk's report slot) is not read
       });
       out.push({ ...base, name: r.name, quote: r.text, disp: r.disposition, recorded: r.recorded });
+      // D11: the model that answered rides the batch's result line — on stderr; stdout stays the JSON the desk parses
+      console.error(`[batch] ${pop} answered on ${r.model || '-'}${r.recorded ? ' (recorded)' : ''}`);
     } catch (e) {
       out.push({ ...base, fallback: e.code === 2 ? 'no-dials' : 'call-failed: ' + e.message });
-      console.error(`[batch] ${pop} fallback: ${e.code === 2 ? 'no-dials' : e.message}`);
+      console.error(`[batch] ${pop} fallback: ${e.code === 2 ? 'no-dials' : (e.notSpoken ? 'not spoken — ' : '') + e.message}`);
+    } finally {
+      outside.push(now() - askStart - speakMs);
     }
   }
-  console.error(`[tokens] batch total: ${usageTotals.calls} calls, prompt=${usageTotals.prompt}, completion=${usageTotals.completion}`);
-  console.log(JSON.stringify(out, null, 2));
+  return out;
 }
 
 if (require.main === module) { installReadMemo(); (async () => {
@@ -573,4 +691,6 @@ if (require.main === module) { installReadMemo(); (async () => {
 
 // pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
 function clearRunCache() { RUN_CACHE.clear(); showNights = null; require('/root/GodWorld/lib/wakePerception').clearLifeLogMemo(); }
-module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };
+module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS,
+  speakAnswer, answerFor, usageTotals, lastCallOf: () => lastCall,
+  voiceBatch, batchReserve, batchSpeakShare, BATCH_WALL_MS, BATCH_ASK_MAX_MS, BATCH_ASK_MIN_MS, BATCH_RESERVE_MIN_MS };   // infrastructure.21 Task 2 cut 1: the answer call, its accounting and the batch deadline (suites)

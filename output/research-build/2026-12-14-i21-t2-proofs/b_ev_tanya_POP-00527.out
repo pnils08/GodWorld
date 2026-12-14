@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[
+  {
+    "pop": "POP-00527",
+    "name": "Mike Paulson",
+    "quote": "{\"answer\":\"quote\",\"quote\":\"I don't read it as a matchup problem. Chicago knows how to play us — Trepagnier knows our sets, and they've got size that bothers us. But the real issue is the fourth quarter. We had the lead after three and we let it slip. That's a closing problem, plain and simple. We're 11-3, and that's a good start, but good teams close. We haven't yet, not against them.\",\"fact_ids\":[\"F-aff0824549b9\",\"F-041643ae4eb5\",\"F-e590b2bfd440\"],\"basis\":\"lived-context\",\"unverifiedLead\":[],\"abstain_reason\":null}",
+    "disp": "can't switch off, working themselves thin; draws people in, deep with them; steady, hard to shake; a real fan, plans around games; somewhat family-minded; fairly principled",
+    "recorded": false,
+    "fallback": null
+  }
+]

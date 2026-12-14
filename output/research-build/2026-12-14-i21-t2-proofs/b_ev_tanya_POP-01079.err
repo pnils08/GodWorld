@@ -1,0 +1,3 @@
+[tokens] call 1: model=deepseek/deepseek-v4.1-flash-1017 prompt=2888 completion=209
+[batch] POP-01079 answered on deepseek/deepseek-v4.1-flash-1017
+[tokens] batch total: 1 calls, prompt=2888, completion=209

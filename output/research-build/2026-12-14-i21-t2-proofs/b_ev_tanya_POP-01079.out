@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[
+  {
+    "pop": "POP-01079",
+    "name": "Dillon Brooks",
+    "quote": "{\"answer\":\"quote\",\"quote\":\"Eleven and three, that's who we are right now — we've been closing games, and I'll take that start every time. But Chicago, that one sits with me. We had them at the half and then the fourth got away from us, 28-19, and that's the part I keep chewing on. Closing isn't something you talk about, it's something you prove when the building's loud and the legs are tired. Stanley and Coach going back to that building, that game meant something to them, and we didn't hold up our end. So I'm not gonna sit here and tell you we've figured out who we are in the last five minutes. We haven't. That's the work.\",\"fact_ids\":[\"F-e590b2bfd440\",\"F-041643ae4eb5\",\"F-aff0824549b9\"],\"basis\":\"lived-context\",\"unverifiedLead\":null,\"abstain_reason\":null}",
+    "disp": "steady, hard to shake; a real fan, plans around games; somewhat sociable",
+    "recorded": false,
+    "fallback": null
+  }
+]

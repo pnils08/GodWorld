@@ -43,7 +43,7 @@ function make(employer) {
     HealthCause: 'SYNTHETIC TEST CAUSE', TraitProfile: '', DialState: '' };
   const ctx = { config: { cycleCount: 8002, griefDurationCycles: 3, griefHolidayDurationCycles: 5,
     griefParticipationMultiplier: 0.8, griefPublicActivityMultiplier: 0.75,
-    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials engine.369: read at the top of the phase
+    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", graduationFourYearAt: 8, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.369: read at the top of the phase
     summary: { cycleId: 8002 }, now: 'synthetic', rng: () => 0.6,
     ledger: { headers: H.slice(), rows: [H.map(name => values[name])], dirty: false }, logRows: [],
     ss: { getSheetByName: name => name === 'Business_Ledger' ?
@@ -781,7 +781,8 @@ check('6b headcount reconcile firing: zero-income victim draws nothing, positive
     const run = custody([a, b], { cases: [], biz: [['BIZ-999999', 'SYNTHETIC TEST EMPLOYER', 'Construction', 100000, 1, '', '']] });
     assert.strictEqual(run.get(0, 'EmployerBizId'), '', 'lowest earner fired');
     assert(/\[Career-Layoff\] Lost their job when SYNTHETIC TEST EMPLOYER cut 1 position$/.test(run.get(0, 'LifeHistory')));
-    assert.strictEqual(run.get(0, 'LastUpdated'), 'synthetic');
+    assert.strictEqual(run.get(0, 'LastUpdated'), sb.inWorldStamp_(run.ctx), 'the in-world stamp, not ctx.now (infrastructure.22)');
+    assert.notStrictEqual(run.get(0, 'LastUpdated'), run.ctx.now);
     assert.strictEqual(run.get(1, 'EmployerBizId'), 'BIZ-999999');
     assert.strictEqual(run.ctx.summary.careerSignals.headcountWriteBack.fired, 1);
     assert.strictEqual(run.ctx.summary.careerSignals.businessDeltas['BIZ-999999'].lost, 1);

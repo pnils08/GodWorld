@@ -47,4 +47,31 @@ t('two seats share only with different write models', () => { assert.deepStrictE
 t('a free seat gets no entry', () => { assert.deepStrictEqual(C.seatsFor('a', 'p-slayer', pk), ['a']); for (const s of C.FREE_SEATS) assert.deepStrictEqual(C.seatsFor(s, 'a', pk), []); });
 t('the hook and seed decks are not readable', () => { assert.ok(!C.RECORD_TABS.includes('Story_Hook_Deck')); assert.ok(!C.RECORD_TABS.includes('Story_Seed_Deck')); assert.ok(/No such record/.test(C.recordRead({ tab: 'Story_Seed_Deck', match: 'x' }))); });
 t('the row shape matches the header', () => { const row = C.toRow('faith', 117, 1, { rows: [1], event: 'E.', history: [], questions: ['Q?'], names: ['Temple Beth Or'] }, facts, ['elliot-graye']); assert.deepStrictEqual(Object.keys(row), C.HEADER); assert.strictEqual(row.StoryAngle, 'Q?'); });
+// p133: the census read hands the city's numbers only — the tracked / other-resident columns never reach the writer.
+t('p133: a census record read carries no tracked / other-resident split', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-cityfeed-'));
+  fs.mkdirSync(path.join(root, 'output', 'beats'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'output', 'beats', 'Care_Justice_Census.jsonl'), JSON.stringify({ Cycle: '119', System: 'hospital', GeographicScope: 'city', IntakeType: 'all', PopulationBasis: 'covered-sum',
+    TotalIntakes: '36', TrackedIntakes: '2', OtherResidentIntakes: '34', OpeningOccupancy: '68', ClosingOccupancy: '69', TrackedOccupancy: '1', OtherResidentOccupancy: '68', BedsOccupied: '68', Exits: '35' }) + '\n' +
+    JSON.stringify({ Cycle: '119', System: 'hospital', GeographicScope: 'unallocated', IntakeType: 'all', PopulationBasis: 'tracked-outside-table', TotalIntakes: '0', TrackedIntakes: '0', ClosingOccupancy: '0', TrackedOccupancy: '0' }) + '\n');
+  const out = C.recordRead({ tab: 'Care_Justice_Census', match: 'cycle: 119' }, root);
+  assert.strictEqual(out, 'Care_Justice_Census row 2 | Cycle: 119 | System: hospital | GeographicScope: city | IntakeType: all | TotalIntakes: 36 | OpeningOccupancy: 68 | ClosingOccupancy: 69 | BedsOccupied: 68 | Exits: 35\n' +
+    'Care_Justice_Census row 3 | Cycle: 119 | System: hospital | GeographicScope: unallocated | IntakeType: all | TotalIntakes: 0 | ClosingOccupancy: 0');
+  assert.ok(!/tracked|other ?resident/i.test(out));
+  fs.rmSync(root, { recursive: true, force: true });
+});
+// engine.399 (builder 2026-12-12, "A,"): once the tab has the reported pair, record_read drops the engine's three columns;
+// before, the row reads as it always has
+t('engine.399: a Crime_Metrics record read drops IncidentCount, ClearanceRate, ReportingRate once ReportedIncidents exists, and not before', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-cityfeed-crime-'));
+  fs.mkdirSync(path.join(root, 'output', 'beats'), { recursive: true });
+  const f = path.join(root, 'output', 'beats', 'Crime_Metrics.jsonl');
+  fs.writeFileSync(f, JSON.stringify({ Neighborhood: 'Temescal', ClearanceRate: '0.19', IncidentCount: '10', LastUpdated: '120', ReportedIncidents: '6', ReportingRate: '0.62', ReportedClearance: '0.33' }) + '\n');
+  assert.strictEqual(C.recordRead({ tab: 'Crime_Metrics', match: 'Temescal' }, root), 'Crime_Metrics row 2 | Neighborhood: Temescal | LastUpdated: 120 | ReportedIncidents: 6 | ReportedClearance: 0.33');
+  fs.writeFileSync(f, JSON.stringify({ Neighborhood: 'Temescal', ClearanceRate: '0.19', IncidentCount: '10', LastUpdated: '119' }) + '\n');
+  assert.strictEqual(C.recordRead({ tab: 'Crime_Metrics', match: 'Temescal' }, root), 'Crime_Metrics row 2 | Neighborhood: Temescal | ClearanceRate: 0.19 | IncidentCount: 10 | LastUpdated: 119');
+  fs.rmSync(root, { recursive: true, force: true });
+});
 console.log('cityFeedWriter.test.js — ' + n + ' passed');

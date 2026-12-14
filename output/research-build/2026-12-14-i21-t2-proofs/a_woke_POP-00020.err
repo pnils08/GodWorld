@@ -1,0 +1,3 @@
+[tokens] call 1: model=minimax/minimax-m3.1-flash prompt=3956 completion=263 searches=1
+[batch] POP-00020 answered on minimax/minimax-m3.1-flash
+[tokens] batch total: 1 calls, prompt=3956, completion=263

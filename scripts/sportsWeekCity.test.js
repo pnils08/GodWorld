@@ -795,7 +795,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   };
   const world = () => {
     const cul = tab([CH].concat([
-      crow('CUL-E1', 'Muralist Synthia Arden', 'POP-99101', 40, 100),   // r2: paper +5 −2, quiet since C100 (fade −1), two sightings
+      crow('CUL-E1', 'Muralist Synthia Arden', 'POP-99101', 40, 100),   // r2: paper +5 −2, sighted C100 but named C112 (engine.405: no fade), two sightings
       crow('CUL-E2', 'Synthor Bell', 'POP-99102', 99, 112),              // r3: paper +5, a sighting → 105 → the cap
       crow('CUL-E3', 'Synthetic Famous', 'POP-99104', 20, 112),          // r4: held as Famous → the 25 floor
       crow('CUL-E4', 'Synthetic Low', 'POP-99105', 1, 112)               // r5: paper −2 → clamp 0
@@ -842,8 +842,8 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   const ap = appendsOf(w.ctx);
   const apBy = name => ap.filter(r => r[C('Name') - 1] === name);
   check('engine.312: nothing writes FameScore before the flush (Phase 5 and the ladder only accumulate)', noFameYet);
-  check('engine.312: one FameScore intent per touched row — r2 40 +5 −2 −1 fade +2 sightings = 44; r3 99 +5 +1 → 100 (cap); r4 20 → 25 (famous floor); r5 1 −2 → 0',
-    byRow(w.ctx) === '2:44,3:100,4:25,5:0' && fameCells(w.ctx).length === 4, byRow(w.ctx));
+  check('engine.312: one FameScore intent per touched row — r2 40 +5 −2 +2 sightings = 45 (engine.405: named C112, no fade); r3 99 +5 +1 → 100 (cap); r4 20 → 25 (famous floor); r5 1 −2 → 0',
+    byRow(w.ctx) === '2:45,3:100,4:25,5:0' && fameCells(w.ctx).length === 4, byRow(w.ctx));
   check('engine.312: credits counted — 4 rows credited, 1 with no row (Newstar), 1 unresolved (the ambiguous twin); own work / family / off-list / media-room add nothing',
     pm.paperFame === 4 && pm.paperFameNoRow === 1 && pm.paperFameUnresolved === 1, JSON.stringify(pm));
   check('engine.312: the whole-tab record (Processed or not) — Newstar 5 + 1 = 6, Rostered 5, Arden +3 (media-room 0)',
@@ -893,8 +893,8 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   fsb.processMediaUsage_(f.ctx, 'C113', 113);
   try { fsb.decayCulturalFame_(f.ctx); throw new Error('synthetic Famous-phase failure'); } catch (e) { /* safePhaseCall_ logs and moves on */ }
   fsb.flushCulturalFame_(f.ctx);
-  check('engine.312 (R2.1 d): a Famous-phase throw → the flush still writes the paper (r2 40 +3 −1 = 42, r3 → 100, r5 → 0)',
-    byRow(f.ctx) === '2:42,3:100,5:0', byRow(f.ctx));
+  check('engine.312 (R2.1 d): a Famous-phase throw → the flush still writes the paper (r2 40 +3 = 43 — engine.405: named C112, no fade; the fade\'s own case is in paperMentionFade.test.js; r3 → 100, r5 → 0)',
+    byRow(f.ctx) === '2:43,3:100,5:0', byRow(f.ctx));
   const src2 = fs.readFileSync(path.join(ROOT, 'phase01-config/godWorldEngine2.js'), 'utf8');
   // engine.391 D3: Phase7-Scandal sits between them (its fame hit lands in the same flush); nothing else may
   const order = src2.match(/safePhaseCall_\(ctx, 'Phase7-Famous'[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-Scandal', function\(\) \{ rollCitizenScandals_\(ctx\); \}\);\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-FameFlush', function\(\) \{ flushCulturalFame_\(ctx\); \}\);/g) || [];
@@ -997,8 +997,8 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     fsb.safePhaseCall_(t.ctx, 'Phase5-Advancement', () => fsb.processMediaUsage_(t.ctx, 'C113', 113));
     fsb.safePhaseCall_(t.ctx, 'Phase7-Famous', () => { fsb.decayCulturalFame_(t.ctx); throw new Error('synthetic Famous failure'); });
     const ok = fsb.safePhaseCall_(t.ctx, 'Phase7-FameFlush', () => fsb.flushCulturalFame_(t.ctx));
-    check('engine.312 (R2.1 d, real safePhaseCall_): Famous throws and is logged; Phase7-FameFlush still persists the paper (r2 42, r3 100, r5 0)',
-      ok === true && errs.length === 1 && /Phase7-Famous: synthetic/.test(errs[0]) && byRow(t.ctx) === '2:42,3:100,5:0', JSON.stringify(errs) + ' ' + byRow(t.ctx));
+    check('engine.312 (R2.1 d, real safePhaseCall_): Famous throws and is logged; Phase7-FameFlush still persists the paper (r2 43 — engine.405: named C112, no fade; r3 100, r5 0)',
+      ok === true && errs.length === 1 && /Phase7-Famous: synthetic/.test(errs[0]) && byRow(t.ctx) === '2:43,3:100,5:0', JSON.stringify(errs) + ' ' + byRow(t.ctx));
   }
   // §4: the manual operator path writes direct — existing cells, and a pending CREATE appended and read back
   {

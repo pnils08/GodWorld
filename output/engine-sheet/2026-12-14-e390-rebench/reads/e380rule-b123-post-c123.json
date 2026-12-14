@@ -1,0 +1,33 @@
+{
+ "label": "b123-post",
+ "cycle": 123,
+ "simYear": 2042,
+ "logRows": 3556,
+ "workLines": 26,
+ "kept": {
+  "biz+title": 9
+ },
+ "violations": [
+  {
+   "pop": "POP-01207",
+   "cls": "none+title/Retired",
+   "tag": "PostCareer-Sociability-Up-S",
+   "auth": "auth:library-s325",
+   "t": "called an old coworker just to catch up and talked for an hour"
+  }
+ ],
+ "shared": [],
+ "bond": 16,
+ "careerState": {
+  "rows": 0,
+  "byEmployerKind": {},
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer ENGINE/biz": 23,
+  "drawer CIVIC/biz": 1,
+  "drawer MEDIA/biz": 2
+ }
+}

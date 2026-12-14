@@ -1,0 +1,57 @@
+G START Sat Dec 12 14:17:38 CST 2026
+PROD pull = stage 127 (168 files)
+staged differs from stage127 in exactly 6 files: [phase04-events/generationalEventsEngine.js phase05-citizens/bondEngine.js phase05-citizens/generationalWealthEngine.js phase05-citizens/maneuverEngine
+marker ok (cand)
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e286-bench/bench-pushed-127-cand.sha256
+PUSHED_AT 1797106707 Sat Dec 12 14:18:27 CST 2026
+== arm g (cand, C120) Sat Dec 12 14:18:27 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 2 positive
+  Lila Mezran byline-landed sandbox-generic_c119_lila-mezran-1
+  Rachel Torres byline-landed sandbox-generic_c119_rachel-torres-2
+  Angela Reyes byline-published sandbox-generic_c119_angela-reyes-3
+  Rachel Torres byline-published sandbox-generic_c119_rachel-torres-4
+  Ines Sorensen byline-published sandbox-generic_c119_ines-sorensen-5
+  Tamsin Pruitt byline-published sandbox-generic_c119_tamsin-pruitt-6
+  Anthony Raines byline-published sandbox-generic_c119_anthony-raines-7
+  Elliot Marbury byline-published sandbox-generic_c119_elliot-marbury-8
+  Hal Richmond byline-published sandbox-generic_c119_hal-richmond-9
+  P Slayer byline-published sandbox-generic_c119_p-slayer-10
+  Nia Rook byline-published sandbox-generic_c119_nia-rook-11
+Oakland_Sports_Feed C120: 0 rows
+  A's: sandbox has a C120 row, skipped
+  Oaks: sandbox has a C120 row, skipped
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 11 to Citizen_Media_Usage; marked rows on the tab now 11
+READ BACK ok 72 rows (waims)
+SNAP g-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire g C120 start Sat Dec 12 14:24:06 CST 2026 (339s since the version cut)
+fire g C120 rc=0 end Sat Dec 12 14:27:49 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 210,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 205988,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP g-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 120 LifeHistory_Log 32885 Engine_Errors 10 Engine_Run_Log 6
+== arm g done Sat Dec 12 14:28:44 CST 2026
+ARMS rc=0
+restore push rc=0 bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e286-bench/bench-pushed-127-base.sha256 PUSHED_AT 1797107375 Sat Dec 12 14:29:35 CST 2026 
+final sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+G DONE Sat Dec 12 14:30:21 CST 2026

@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+[
+  {
+    "pop": "POP-01023",
+    "name": "Adash Stanley",
+    "quote": "{\"answer\":\"quote\",\"quote\":\"Chicago was different because we didn't close it the way we have at home. We had the lead at the half, then they took it after three and won that fourth. I had my history in that building, but that didn't make the night easier. We scored enough to be in control, and then we didn't finish the possessions the way we needed to. At home, the fourth has felt like we're the ones dictating what happens. In Chicago, they dictated it. That's the difference.\",\"fact_ids\":[\"F-ec89b3deeaf8\",\"F-041643ae4eb5\",\"F-aff0824549b9\",\"F-0da0ab19776e\"],\"basis\":\"lived-context\",\"unverifiedLead\":[],\"abstain_reason\":null}",
+    "disp": "driven, hard to sit still; unshakable, calm under anything; a real fan, plans around games; somewhat sociable; somewhat warm",
+    "recorded": false,
+    "fallback": null
+  }
+]

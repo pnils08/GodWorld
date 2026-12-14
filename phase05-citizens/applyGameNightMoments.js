@@ -504,7 +504,7 @@ function applyGameNightMoments_(ctx) {
     var row = rows[ri];
     var line = stamp + ' — [' + tag + '] ' + text;
     row[iLife] = row[iLife] ? row[iLife] + '\n' + line : line;
-    if (iLastU >= 0) row[iLastU] = ctx.now;
+    if (iLastU >= 0) row[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
     logRows.push([ctx.now, row[iPop], ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(), logTag, text,
       (iNbhd >= 0 ? (row[iNbhd] || '') : ''), cycle]);
     touched[String(row[iPop])] = true;

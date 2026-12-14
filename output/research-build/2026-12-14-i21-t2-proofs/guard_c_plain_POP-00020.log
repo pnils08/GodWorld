@@ -1,0 +1,19 @@
+2026-12-14T06:58:40.545Z	3778922	guard	loaded	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/scripts/citizenVoice.js --pop=POP-00020 --ask=The Tribune is asking people around Oakland about their week. What has this week been like for you? | allow=/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/output/research-build/2026-12-14-i21-t2-proofs
+2026-12-14T06:58:42.065Z	3778922	net	allowed	POST https://oauth2.googleapis.com/token
+2026-12-14T06:58:42.172Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:58:42.972Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Heritage_Ledger
+2026-12-14T06:58:43.163Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Household_Ledger
+2026-12-14T06:58:43.627Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:58:43.628Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Oakland_Sports_Feed
+2026-12-14T06:58:43.631Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/LifeHistory_Log
+2026-12-14T06:58:43.633Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Relationship_Bonds
+2026-12-14T06:58:43.636Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Generic_Citizens
+2026-12-14T06:58:44.325Z	3778922	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Neighborhood_Map
+2026-12-14T06:58:44.960Z	3778922	net	allowed	POST https://api.supermemory.ai/v3/documents/list
+2026-12-14T06:58:45.972Z	3778922	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:58:46.024Z	3778922	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:58:47.034Z	3778922	net	allowed	POST https://api.supermemory.ai/v3/search
+2026-12-14T06:58:47.037Z	3778922	net	allowed	POST https://api.supermemory.ai/v3/documents/list
+2026-12-14T06:58:47.731Z	3778922	net	allowed	POST https://api.supermemory.ai/v3/search
+2026-12-14T06:58:47.733Z	3778922	net	allowed	POST https://api.supermemory.ai/v3/documents/list
+2026-12-14T06:58:47.861Z	3778922	net	allowed	POST https://openrouter.ai/api/v1/chat/completions

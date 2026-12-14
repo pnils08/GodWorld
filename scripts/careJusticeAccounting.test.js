@@ -62,8 +62,8 @@ function clean(label, rows) {
   assert('G: known none is an explicit 0 on the typed row',
     find(rows, 'hospital', 'neighborhood', 'Fruitvale', 'heat').TotalIntakes === 0);
   assert('every row carries its own Completeness', rows.every(r => r.Completeness === 'complete'));
-  assert('row values follow the 22 headers',
-    acct.careJusticeCensusRowValues_(rows[0]).length === 22 && acct.CARE_JUSTICE_CENSUS_HEADERS.length === 22);
+  assert('row values follow the 23 headers (engine.400: ModelShortBy at the end)',
+    acct.careJusticeCensusRowValues_(rows[0]).length === 23 && acct.CARE_JUSTICE_CENSUS_HEADERS.length === 23);
   assert('coverage: city = hood table + remainder', find(rows, 'hospital', 'city', '', 'all').CoveredPopulation === 100000);
   assert('unallocated row names no neighbourhood',
     find(rows, 'hospital', 'unallocated', '', 'all').PopulationBasis === 'tracked-outside-table');

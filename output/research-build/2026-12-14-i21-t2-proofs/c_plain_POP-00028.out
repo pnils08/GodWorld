@@ -1,0 +1,14 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+{
+  "popId": "POP-00028",
+  "name": "Manfred Owens",
+  "nh": "Jack London",
+  "occ": "Booky",
+  "disposition": "casually interested in the teams",
+  "text": "It’s been a pretty ordinary week, honestly. Work’s been work, and I’ve been trying to keep my head down and handle the usual stuff.\n\nEarlier in the week I felt a little relief because my brother cancelled his visit. I hate to say it, but with everything going on, having one less thing to manage was a good feeling. Then I helped organize the clothing drive donations, and I ended up recognizing a coat we had donated a couple years ago. That was a strange little moment — kind of nice, kind of depressing, like you can see exactly where your stuff went.\n\nLater in the week I got out around the neighborhood more than usual. The estuary promenade was busier than a normal evening, which I noticed right away. I also took part in some community learning stuff, which was fine, low-key. And I read that flyer about the Fruitvale Transit Hub delays — I just shook my head at the timeline. It feels like every time you think something might get easier, there’s another schedule telling you it won’t.\n\nOn the sports side, I mostly checked in when I could. The A’s spring training stuff is interesting, especially with Seymour coming back after that huge season, but it’",
+  "usage": {
+    "completion": 260,
+    "maxTokens": 260,
+    "finish": "length"
+  }
+}

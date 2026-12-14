@@ -182,5 +182,181 @@ console.log('the consumers — the solo door and relocation read the factor thro
   assert('the three Maneuver tags are in the dial map', /Maneuver-Climb/.test(tags) && /Maneuver-Retreat/.test(tags) && /Maneuver-Hold/.test(tags));
 }
 
+// ── engine.286 N31: the aim (Task 1) ───────────────────────────────────────────
+// Reflection_Intake rows: A ts | B popId | C cycle | D wake | E event | F snippet | G applied | H affect | I person | J tension | K resolves | L aim
+const RI_HEAD = ['ts', 'popId', 'cycle', 'wake', 'event', 'snippet', 'applied', 'affect']; // the live header stops at H
+function ri(pop, aim, o) { o = o || {}; const r = ['t', pop, 120, 'morning', o.event === undefined ? 'Career' : o.event, 'snip', o.applied || 'no', o.affect === undefined ? 'Hopeful' : o.affect, o.person || '', '', '']; if (aim !== undefined) r.push(aim); return r; }
+function ssWith(intake, hh, hl) {
+  const base = ss(hh, hl);
+  return { getSheetByName: (n) => n === 'Reflection_Intake' ? (intake === null ? null : { getDataRange: () => ({ getValues: () => intake }) }) : base.getSheetByName(n) };
+}
+function aimCtx(rows, intake, cycle, hh) { const c = ctxFor(rows); c.ledger.headers = H2; c.config.cycleCount = cycle || 106; c.summary.cycleId = cycle || 106; c.ss = ssWith(intake, hh); return c; }
+const H2 = H.concat(['MaritalStatus', 'SpouseId', 'NumChildren', 'LastPromotionCycle']);
+function row2(o) { return H2.map(h => o[h] === undefined ? '' : o[h]); }
+function aimSeed() {
+  return [
+    row2({ POPID: 'POP-1', Status: 'Active', ClockMode: 'ENGINE', BirthYear: 2005, DebtLevel: 1, DialState: dial({ drive: 50, openness: 50 }), MaritalStatus: 'single', NumChildren: 0, EmployerBizId: 'BIZ-1', LastPromotionCycle: 90 }),           // hold, no household
+    row2({ POPID: 'POP-2', Status: 'Active', ClockMode: 'ENGINE', BirthYear: 2000, DebtLevel: 2, HouseholdId: 'HH-R', DialState: dial({ drive: 50, openness: 50 }), MaritalStatus: 'married', SpouseId: 'POP-9', NumChildren: 1 }), // hold, renting
+    row2({ POPID: 'POP-3', Status: 'Active', ClockMode: 'ENGINE', BirthYear: 1990, DebtLevel: 7, HouseholdId: 'HH-R', DialState: dial({ drive: 78, openness: 70 }) }),   // debt retreat, renting
+    row2({ POPID: 'POP-4', Status: 'Active', ClockMode: 'ENGINE', BirthYear: 1985, DebtLevel: 0, HouseholdId: 'HH-L', LineageId: 'LIN-1', DialState: dial({ drive: 85, openness: 60 }) }), // standing retreat
+    row2({ POPID: 'POP-5', Status: 'Active', ClockMode: 'ENGINE', BirthYear: 1995, DebtLevel: 0, HouseholdId: 'HH-R', DialState: dial({ drive: 80, openness: 70 }), MaritalStatus: 'single' }), // climb, goal home
+    row2({ POPID: 'POP-6', Status: 'Active', ClockMode: 'GAME', BirthYear: 1998, DebtLevel: 0, DialState: dial({ drive: 90, openness: 90 }), MaritalStatus: 'single' }), // GAME
+    row2({ POPID: 'POP-7', Status: 'Active', ClockMode: 'ENGINE', BirthYear: 2030, DebtLevel: 0, DialState: dial({ drive: 50, openness: 50 }) }), // minor
+    row2({ POPID: 'POP-8', Status: 'Deceased', ClockMode: 'ENGINE', BirthYear: 1950, DebtLevel: 0, DialState: dial({ drive: 50, openness: 50 }) }) // deceased
+  ];
+}
+const HH2 = [['HouseholdId', 'HeadOfHousehold', 'Members', 'HousingType', 'Status'],
+  ['HH-R', 'POP-3', '["POP-3","POP-2","POP-5"]', 'rented', 'active'], ['HH-L', 'POP-4', '["POP-4"]', 'owned', 'active'], ['HH-O', 'POP-2', '["POP-2"]', 'owned', 'active']];
+const aimOf = (rows, i) => { const d = JSON.parse(rows[i][H2.indexOf('DialState')] || '{}'); return d.maneuver ? d.maneuver.aim : undefined; };
+
+console.log('the aim — reading the closed word');
+{
+  assert('aim word: closed list, case / space / _ / - tolerant, anything else ""',
+    M.maneuverAimWord_(' home ') === 'HOME' && M.maneuverAimWord_('Let Go') === 'LETGO' && M.maneuverAimWord_('let_go') === 'LETGO' &&
+    M.maneuverAimWord_('partner') === 'PARTNER' && M.maneuverAimWord_('house') === '' && M.maneuverAimWord_('') === '' && M.maneuverAimWord_(null) === '' && M.maneuverAimWord_(undefined) === '');
+  assert('HOME resolves to establish without a household, home with one', M.maneuverAimKind_('HOME', '') === 'establish' && M.maneuverAimKind_('HOME', 'HH-1') === 'home');
+}
+
+console.log('the aim — short sheet (behaviour 5)');
+{
+  const peek = (ssObj) => M.maneuverPeekAims_({ ss: ssObj });
+  let threw = false, out = [];
+  try {
+    out.push(peek(null));                                                       // no spreadsheet
+    out.push(peek({ getSheetByName: () => null }));                             // tab missing
+    out.push(peek(ssWith([])));                                                 // empty grid
+    out.push(peek(ssWith([[]])));                                               // header only, empty
+    out.push(peek(ssWith([RI_HEAD])));                                          // header only
+    out.push(peek(ssWith([RI_HEAD, ['t', 'POP-1', 120], ['t'], []])));          // rows shorter than H
+    out.push(peek(ssWith([RI_HEAD, ri('POP-1').slice(0, 8), ri('POP-1')])));   // A–H rows; A–K rows (no col L)
+    out.push(peek({ getSheetByName: () => ({ getDataRange: () => ({ getValues: () => null }) }) })); // a null grid
+  } catch (e) { threw = e.message; }
+  assert('5 peek: no aim and no throw on a missing ss / missing tab / empty / header-only / short rows / narrow grid / null grid', !threw && out.every(o => JSON.stringify(o) === '{}'), threw || JSON.stringify(out));
+  const rows = aimSeed();
+  let threw2 = false;
+  try { M.runManeuverEngine_(aimCtx(rows, [RI_HEAD, ['t', 'POP-1'], ri('POP-2').slice(0, 9)])); } catch (e) { threw2 = e.message; }
+  assert('5 the phase runs over a short intake grid without a throw and reads no aim', !threw2 && aimOf(rows, 0) === undefined && aimOf(rows, 1) === undefined, threw2);
+}
+
+console.log('the aim — no aim is byte-equal (behaviour 1)');
+{
+  const runOn = (intake) => { appends = []; const rows = aimSeed(); const out = M.runManeuverEngine_(aimCtx(rows, intake, 106, HH2)); return JSON.stringify({ out, rows, appends }); };
+  const noTab = runOn(null);
+  const noAimRows = runOn([RI_HEAD, ri('POP-1').slice(0, 8), ri('POP-2'), ri('POP-5', ''), ri('POP-3', 'NONE'), ri('POP-6', 'none'), ri('POP-4', 'garbage'), ri('POP-1', 'HOME', { applied: 'yes' }), ri('POP-2', 'CHILD', { event: '', affect: '' })]);
+  assert('1 a fire with intake rows carrying no aim (short, blank L, NONE, off-list, applied, no event/affect) equals a fire with no intake tab: result, rows, log intents', noTab === noAimRows);
+  const o = JSON.parse(noTab).out;
+  assert('1 ...and S.maneuver.counts carries no aim tally when nothing aimed', o.counts.aim === undefined && Object.keys(o.counts).sort().join() === 'climb,hold,lines,retreat,skipped');
+  assert('1 ...and no byPop entry carries an aim field', Object.values(o.byPop).every(e => !('aim' in e) && !('aimBlock' in e)));
+}
+
+console.log('the aim — taking it, blocking it, the factor');
+{
+  appends = [];
+  const rows = aimSeed();
+  const ctx = aimCtx(rows, [RI_HEAD,
+    ri('POP-1', 'HOME'),                       // hold, no household → establish
+    ri('POP-2', 'HOME'), ri('POP-2', 'NONE'), // older HOME, newer NONE: HOME stands
+    ri('POP-3', 'HOME'),                       // debt retreat → blocked
+    ri('POP-4', 'PARTNER'),                    // standing retreat → blocked
+    ri('POP-5', 'HOME'),                       // climb, goal home: no stacking
+    ri('POP-6', 'PARTNER', { person: 'pop-77' }), // GAME: PARTNER is his
+    ri('POP-7', 'CHILD'), ri('POP-8', 'WORK')  // minor, deceased
+  ], 106, HH2);
+  const out = M.runManeuverEngine_(ctx);
+  const bp = out.byPop;
+  assert('3 NONE is not a clear: older HOME with a newer NONE leaves HOME', bp['POP-2'].aim === 'home' && aimOf(rows, 1).g === 'home');
+  assert('HOME without a household takes the establish kind', bp['POP-1'].aim === 'establish' && aimOf(rows, 0).g === 'establish' && aimOf(rows, 0).c === 106 && aimOf(rows, 0).n === '');
+  assert('DialState.maneuver.aim {g, t, c, n} on a hold citizen; no posture stamp, no line', JSON.stringify(aimOf(rows, 1)) === JSON.stringify({ g: 'home', t: '', c: 106, n: 'HH-R' }) &&
+    JSON.parse(rows[1][H2.indexOf('DialState')]).maneuver.p === undefined && rows[1][H2.indexOf('LifeHistory')] === '');
+  assert('establish aim → the solo door factor 1.5 at hold', M.maneuverFactor_(ctx, 'POP-1', 'establish') === 1.5 && M.maneuverFactor_(ctx, 'POP-1', 'home') === 1);
+  assert('home aim at hold → the home factor 1.5 (was 1)', M.maneuverFactor_(ctx, 'POP-2', 'home') === 1.5);
+  assert('6 debt retreat blocks the aim: entry marked, home factor stays 0.5', bp['POP-3'].aimBlock === 'debt' && M.maneuverFactor_(ctx, 'POP-3', 'home') === 0.5);
+  assert('6 standing retreat blocks the aim: the partner factor stays 1', bp['POP-4'].aimBlock === 'standing' && M.maneuverAimFactor_(ctx, 'POP-4', 'partner', 't') === 1);
+  assert('8 no stacking: a climber at goal home aiming HOME reads 1.5, not 2.25', bp['POP-5'].posture === 'climb' && M.maneuverFactor_(ctx, 'POP-5', 'home') === 1.5);
+  assert('2 no leak: the casino / relocation call (no goal filter) reads 1 for an aimed citizen at hold', M.maneuverFactor_(ctx, 'POP-2', null) === 1 && M.maneuverFactor_(ctx, 'POP-1', null) === 1);
+  assert('2 ...and the posture they read is unchanged (hold)', M.maneuverPostureOf_(ctx, 'POP-2').posture === 'hold');
+  assert('9 GAME: an aim-only PARTNER entry — the named person kept, no posture, no posture line, not counted as a posture',
+    bp['POP-6'].aimOnly === true && bp['POP-6'].aim === 'partner' && bp['POP-6'].aimT === 'POP-77' && bp['POP-6'].posture === undefined &&
+    rows[5][H2.indexOf('LifeHistory')] === '' && JSON.parse(rows[5][H2.indexOf('DialState')]).maneuver.p === undefined &&
+    out.counts.climb + out.counts.hold + out.counts.retreat === 5, JSON.stringify(out.counts));
+  assert('9 GAME: the aim-only entry is invisible to the posture readers (casino, movers, field change)', M.maneuverPostureOf_(ctx, 'POP-6') === null &&
+    M.maneuverFactor_(ctx, 'POP-6', null) === 1 && !M.maneuverWillingCrossField_(ctx, 'POP-6') && !M.maneuverAtClimb_(ctx, 'POP-6', 'work'));
+  assert('9 GAME: the partner factor reaches him', M.maneuverAimFactor_(ctx, 'POP-6', 'partner', 't') === 1.5);
+  const oG = M.runManeuverEngine_(aimCtx(rows, [RI_HEAD, ri('POP-6', 'WORK')], 107, HH2));
+  assert('9 GAME: his WORK word is not his aim (ignored, does not replace PARTNER)', oG.counts.aim.ignored === 1 && aimOf(rows, 5).g === 'partner' && oG.byPop['POP-6'].aim === 'partner');
+  const rS = aimSeed();
+  const oS = M.runManeuverEngine_(aimCtx(rS, [RI_HEAD, ri('POP-6', 'PARTNER', { person: 'POP-77' }), ri('POP-6', 'WORK')], 106, HH2));
+  assert('9 GAME: a newer WORK in the same batch does not shadow his older PARTNER', oS.byPop['POP-6'].aim === 'partner' && aimOf(rS, 5).t === 'POP-77' && oS.counts.aim.ignored === 1, JSON.stringify(oS.counts.aim));
+  const rG = aimSeed();
+  const oG2 = M.runManeuverEngine_(aimCtx(rG, [RI_HEAD, ri('POP-6', 'WORK'), ri('POP-6', 'HOME')], 106, HH2));
+  assert('9 GAME: HOME without a household → an aim-only establish entry', oG2.byPop['POP-6'].aimOnly && oG2.byPop['POP-6'].aim === 'establish' && M.maneuverFactor_({ config: CFG, summary: { maneuver: oG2 } }, 'POP-6', 'establish') === 1.5);
+  assert('9 a minor and the deceased never carry an aim', !bp['POP-7'] && !bp['POP-8'] && aimOf(rows, 6) === undefined && aimOf(rows, 7) === undefined);
+  const a = out.counts.aim;
+  assert('11 counts: aimed 6, blocked 2, by kind', a.aimed === 6 && a.blocked === 2 && a.byKind.home === 3 && a.byKind.establish === 1 && a.byKind.partner === 2 && a.set === 6, JSON.stringify(a));
+  assert('11 counts per call site (applied / blocked), read by the asserts above', a.sites['factor.home'].applied >= 2 && a.sites['factor.home'].blocked >= 1 && a.sites['factor.establish'].applied === 1, JSON.stringify(a.sites));
+}
+
+console.log('the aim — it stands, and it clears');
+{
+  const rows = aimSeed();
+  M.runManeuverEngine_(aimCtx(rows, [RI_HEAD, ri('POP-1', 'WORK'), ri('POP-2', 'CHILD'), ri('POP-5', 'PARTNER', { person: 'POP-1' })], 106, HH2));
+  assert('taken: WORK n = LastPromotionCycle|employer, CHILD n = NumChildren, PARTNER t = the named person',
+    aimOf(rows, 0).n === '90|BIZ-1' && aimOf(rows, 1).n === 1 && aimOf(rows, 4).t === 'POP-1' && aimOf(rows, 4).n === 'single');
+  // next fire, the rows applied: the aims stand
+  const o2 = M.runManeuverEngine_(aimCtx(rows, [RI_HEAD, ri('POP-1', 'WORK', { applied: 'yes' })], 107, HH2));
+  assert('an aim stands across fires with no new word', o2.byPop['POP-1'].aim === 'work' && o2.byPop['POP-2'].aim === 'child' && aimOf(rows, 0).c === 106);
+  // reached: a child came; LETGO; a newer different aim replaces
+  rows[1][H2.indexOf('NumChildren')] = 2;
+  const o3 = M.runManeuverEngine_(aimCtx(rows, [RI_HEAD, ri('POP-1', 'LETGO'), ri('POP-5', 'MONEY')], 108, HH2));
+  assert('reached: a new child clears CHILD', aimOf(rows, 1) === undefined && !('aim' in o3.byPop['POP-2']) && o3.counts.aim.reached === 1);
+  assert('LETGO clears', aimOf(rows, 0) === undefined && o3.counts.aim.letGo === 1);
+  assert('a newer different aim replaces (PARTNER → MONEY, stored only)', aimOf(rows, 4).g === 'money' && o3.counts.aim.replaced === 1);
+  // a promotion reaches WORK; a layoff (employer blanked) does not
+  const r4 = aimSeed();
+  M.runManeuverEngine_(aimCtx(r4, [RI_HEAD, ri('POP-1', 'WORK')], 106, HH2));
+  r4[0][H2.indexOf('EmployerBizId')] = '';
+  M.runManeuverEngine_(aimCtx(r4, [RI_HEAD], 107, HH2));
+  assert('a layoff is not reaching WORK', aimOf(r4, 0) && aimOf(r4, 0).g === 'work');
+  r4[0][H2.indexOf('LastPromotionCycle')] = 107;
+  M.runManeuverEngine_(aimCtx(r4, [RI_HEAD], 108, HH2));
+  assert('a promotion reaches WORK', aimOf(r4, 0) === undefined);
+  // already so: a married citizen's PARTNER is not taken
+  const r5 = aimSeed();
+  const o5 = M.runManeuverEngine_(aimCtx(r5, [RI_HEAD, ri('POP-2', 'PARTNER')], 106, HH2));
+  assert('a married citizen\'s PARTNER is moot — not taken', aimOf(r5, 1) === undefined && o5.counts.aim.moot === 1 && !('aim' in o5.byPop['POP-2']));
+  // the aim rides the posture rebuild (G24) and the push clear
+  const r6 = aimSeed();
+  M.runManeuverEngine_(aimCtx(r6, [RI_HEAD, ri('POP-2', 'HOME')], 106, HH2));
+  const d6 = JSON.parse(r6[1][H2.indexOf('DialState')]); d6.base.drive = 90; d6.base.openness = 90; r6[1][H2.indexOf('DialState')] = JSON.stringify(d6);
+  M.runManeuverEngine_(aimCtx(r6, [RI_HEAD], 107, HH2));
+  const m6 = JSON.parse(r6[1][H2.indexOf('DialState')]).maneuver;
+  assert('G24: hold → climb rebuilds {p, g, a, c} and carries the aim', m6.p === 'climb' && m6.aim && m6.aim.g === 'home' && m6.aim.c === 106);
+}
+
+console.log('the aim — PARTNER on a pair (Task 3)');
+{
+  const bd = (a, b, type, status) => ({ citizenA: a, citizenB: b, bondType: type, status: status || 'active' });
+  const bonds = [bd('POP-1', 'POP-2', 'friendship'), bd('POP-1', 'POP-3', 'romantic'), bd('POP-1', 'POP-9', 'professional'), bd('POP-4', 'POP-5', 'romantic')];
+  const byPop = {
+    'POP-1': { posture: 'hold', goal: 'establish', aim: 'partner', aimT: 'POP-2', aimBlock: '' },   // named, and a friendship joins them
+    'POP-4': { posture: 'hold', goal: 'establish', aim: 'partner', aimT: 'POP-9', aimBlock: '' },   // named, no romantic/friendship bond with POP-9
+    'POP-6': { posture: 'hold', goal: 'establish', aim: 'partner', aimBlock: '' },                  // no one named
+    'POP-7': { posture: 'retreat', goal: 'home', reason: 'debt', aim: 'partner', aimBlock: 'debt' }, // blocked
+    'POP-8': { aimOnly: true, aim: 'partner', aimBlock: '' }                                          // GAME, aim-only
+  };
+  const ctx = { config: CFG, summary: { maneuver: { byPop, counts: {} } } };
+  const f = (a, b) => M.maneuverPairAimFactor_(ctx, a, b, bonds, 'partner.t');
+  assert('a named person with a friendship / romance narrows the aim to that pair', f('POP-1', 'POP-2') === 1.5 && f('POP-1', 'POP-3') === 1);
+  assert('a named person with no friendship / romance bond does not narrow: every such bond of the citizen', f('POP-4', 'POP-5') === 1.5);
+  assert('no one named: every romance / friendship of the citizen', f('POP-6', 'POP-10') === 1.5);
+  assert('the pair takes the larger of its two factors (either order)', f('POP-5', 'POP-4') === 1.5 && f('POP-7', 'POP-6') === 1.5);
+  assert('blocked by a debt retreat: 1; a pair with no aim: 1', f('POP-7', 'POP-10') === 1 && f('POP-10', 'POP-11') === 1);
+  assert('a GAME citizen\'s aim-only PARTNER reaches his pair', f('POP-8', 'POP-12') === 1.5);
+  assert('a severed friendship does not narrow', M.maneuverPartnerNarrows_('POP-1', 'POP-2', [bd('POP-1', 'POP-2', 'friendship', 'severed')]) === false);
+  assert('the site counts applied and blocked', ctx.summary.maneuver.counts.aim.sites['partner.t'].applied >= 5 && ctx.summary.maneuver.counts.aim.sites['partner.t'].blocked >= 1);
+  assert('§10: a Generic_Citizens courtship (GC: endpoint) is never weighted', f('POP-6', 'GC:Rosa Lane') === 1 && f('GC:Rosa Lane', 'POP-1') === 1);
+  assert('phase not run: the pair factor is 1', M.maneuverPairAimFactor_({ config: CFG, summary: {} }, 'POP-1', 'POP-2', bonds, 'x') === 1);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

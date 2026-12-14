@@ -5,8 +5,8 @@
  *   conversation — bonded pair, ripple-triggered (engine.48 Task 6 spec verbatim)
  *   interview    — reporter street interview of a citizen named in the freshest edition
  *   debate       — 2-3 voices with distinct stances on an initiative near its vote / shared tension
- * Participants assemble wake-parity perception (lib/wakePerception), speak on cheap DeepSeek
- * turns, and carry the exchange afterward: each citizen's OWN lines land on their OWN page
+ * Participants assemble wake-parity perception (lib/wakePerception), speak each turn on their own
+ * model through the wake's call (lib/citizenVoiceCall — infrastructure.21 Task 2 D8), and carry the exchange afterward: each citizen's OWN lines land on their OWN page
  * plus one gated Reflection_Intake row. Transcripts persist to output/exchanges/ where /sift
  * reads them as source candidates. The session /interview skill is untouched — this is its
  * cheap 24/7 sibling.
@@ -80,19 +80,22 @@ function openTensionsFor(state, popId, cycle) {
 }
 
 const usageTotals = { calls: 0, prompt: 0, completion: 0 };
-async function generate(system, messages, maxTokens) {
-  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W2'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
-    body: JSON.stringify({ user: require('../lib/orKey').tagFor('W2'), model: 'deepseek/deepseek-v4-flash-0731', reasoning: { enabled: false }, max_tokens: maxTokens || 260, temperature: 0.85, messages: [{ role: 'system', content: system }, ...messages] }),
-  });
-  const j = await r.json();
-  if (j.error) throw new Error('exchange: ' + (j.error.message || JSON.stringify(j.error)));
-  const u = j.usage || {};
+// infrastructure.21 Task 2 cut 1 (D8, builder 2026-12-04): each citizen turn on the speaker's own model (lib/citizenModel),
+// reasoning room on the families that must reason, the second model on a failure, the memory search on and bound to the
+// speaker — the wake's call (lib/citizenVoiceCall speak), handed the running turns as a messages list (copied, never
+// changed). The street interview's reporter (`_journalist`) is not a citizen: a reporter model, no memory search (agy B2).
+// A turn that fails on both models throws: the exchange ends as before (citizen-exchange ERR, nothing recorded).
+const { speak } = require('../lib/citizenVoiceCall');
+const REPORTER_TURN_MODEL = 'deepseek/deepseek-v4.1-flash-1017';   // the non-citizen seats' family (Task 4); was the July DeepSeek for every turn
+const isCitizenSpeaker = (s) => /^POP-\d+$/i.test(String((s && s.id) || ''));
+async function speakTurn(s, system, messages, maxTokens, deps) {
+  const citizen = isCitizenSpeaker(s);
+  const r = await ((deps && deps.speak) || speak)({ popId: s.id, system, messages, maxTokens: maxTokens || 260, temperature: 0.85,
+    memory: citizen, cls: 'W2', log: (deps && deps.log) || logLine, ...(citizen ? {} : { models: [REPORTER_TURN_MODEL, REPORTER_TURN_MODEL] }) });
   usageTotals.calls += 1;
-  usageTotals.prompt += Number(u.prompt_tokens) || 0;
-  usageTotals.completion += Number(u.completion_tokens) || 0;
-  return String(j.choices?.[0]?.message?.content || '').trim();
+  usageTotals.prompt += Number(r.usage && r.usage.prompt) || 0;
+  usageTotals.completion += Number(r.usage && r.usage.completion) || 0;
+  return r;
 }
 
 // The office sheet is read once a run: an office holder opens as the daily wake opens them (title from the sheet, not
@@ -141,7 +144,7 @@ async function assembleParticipant(pool, popId, cycle, contextHint) {
 
 /* Alternating turns. Each speaker sees the running transcript from its own POV: own lines as
  * assistant turns, everyone else's as user turns (speaker-labelled when 3+ participants). */
-async function runExchange(speakers, totalTurns, maxTokens) {
+async function runExchange(speakers, totalTurns, maxTokens, deps) {
   const transcript = []; // {popId, name, text}
   for (let t = 0; t < totalTurns; t++) {
     const s = speakers[t % speakers.length];
@@ -158,9 +161,11 @@ async function runExchange(speakers, totalTurns, maxTokens) {
     if (!messages.length) messages.push({ role: 'user', content: s.opener || '(You speak first.)' });
     // Strict user/assistant alternation — a list can otherwise open on the speaker's own line.
     if (messages[0].role === 'assistant') messages.unshift({ role: 'user', content: s.opener || '(The conversation begins.)' });
-    const text = await generate(s.system + '\n\n' + s.frame, messages, maxTokens);
+    const r = await speakTurn(s, s.system + '\n\n' + s.frame, messages, maxTokens, deps);
+    const text = String(r.text || '').trim();
     if (!text) throw new Error(`empty generation for ${s.id} at turn ${t + 1}`);
-    transcript.push({ popId: s.id, name: s.name, text });
+    ((deps && deps.log) || logLine)(`turn ${t + 1}: ${s.id} voiced by ${r.model}; memory searches: ${(r.searches || []).length}`);   // D11
+    transcript.push({ popId: s.id, name: s.name, text, model: r.model });
   }
   return transcript;
 }
@@ -168,7 +173,8 @@ async function runExchange(speakers, totalTurns, maxTokens) {
 /* Wake write block (citizen-wake steps 1-4) on a participant's OWN lines.
  * bondTarget (engine.101): POPID of the bond counterpart this exchange was with,
  * '' when the format has no bond counterpart (interview/debate) — rides intake col I. */
-async function recordParticipant(c, ownText, daypart, cycle, tensionState, bondTarget) {
+// model (D11): the model(s) that voiced the citizen's turns ride the page doc, as the wake's model does.
+async function recordParticipant(c, ownText, daypart, cycle, tensionState, bondTarget, model) {
   // engine.130 — CONVO keeps its structural counterpart (the person the exchange was WITH);
   // INTERVIEW/DEBATE had none and always wrote '', dropping any bonded citizen named in the
   // citizen's own lines. Fall back to the engine.101 name-match (first hit, wake semantics).
@@ -186,7 +192,7 @@ async function recordParticipant(c, ownText, daypart, cycle, tensionState, bondT
   if (ptr.error) throw new Error('ensurePagePointer_: ' + ptr.error);
   const day = PAGE_DAY_KEY ? page.pageDayOf(new Date()) : null;
   const appended = await page.appendReflection_(c.popId, ownText, {
-    cycle, daypart, day, extra: { affect: cls.affect || null, event: cls.event || null },
+    cycle, daypart, day, extra: { affect: cls.affect || null, event: cls.event || null, model: model || null },
   });
   if (appended.error) throw new Error('appendReflection_: ' + appended.error);
   logLine(`[record] ${c.popId} page ${ptr.tag} <- ${daypart} doc ${appended.id || '?'}`);
@@ -216,6 +222,11 @@ async function recordParticipant(c, ownText, daypart, cycle, tensionState, bondT
   } else {
     logLine(`[record] ${c.popId} classifier off-vocab/err, intake skipped: ${cls.raw}`);
   }
+}
+
+// the model(s) a participant's turns were voiced on, for their page doc (D11): one name, or each in turn order
+function modelsOf(transcript, popId) {
+  return [...new Set(transcript.filter((t) => t.popId === popId).map((t) => t.model).filter(Boolean))].join(', ') || null;
 }
 
 function writeArtifact(cycle, format, header, transcript) {
@@ -279,7 +290,7 @@ async function formatConversation(pool, cycle, forcedPops) {
   for (const p of [pa, pb]) {
     const other = p === pa ? pb : pa;
     const own = transcript.filter((t) => t.popId === p.c.popId).map((t) => t.text).join('\n');
-    await recordParticipant(p.c, own, 'CONVO', cycle, tensionState, other.c.popId); // engine.101 — a bonded conversation IS the interaction
+    await recordParticipant(p.c, own, 'CONVO', cycle, tensionState, other.c.popId, modelsOf(transcript, p.c.popId)); // engine.101 — a bonded conversation IS the interaction
   }
   saveJson(TENSION_FILE, tensionState);
   if (rippleKey) { delete rippleState[rippleKey]; saveJson(RIPPLE_FILE, rippleState); logLine(`ripple consumed: ${rippleKey}`); }
@@ -334,7 +345,7 @@ async function formatInterview(pool, cycle, forcedPops, state) {
   if (DRY) { printDry(speakers, transcript); return { dry: true }; }
   const tensionState = loadJson(TENSION_FILE, {});
   const own = transcript.filter((t) => t.popId === p.c.popId).map((t) => t.text).join('\n');
-  await recordParticipant(p.c, own, 'INTERVIEW', cycle, tensionState); // journalist side: NO writes
+  await recordParticipant(p.c, own, 'INTERVIEW', cycle, tensionState, '', modelsOf(transcript, p.c.popId)); // journalist side: NO writes
   saveJson(TENSION_FILE, tensionState);
   state.interviewed = state.interviewed || {};
   (state.interviewed['c' + ed.n] = state.interviewed['c' + ed.n] || []).push(p.c.popId);
@@ -419,7 +430,7 @@ async function formatDebate(pool, cycle, forcedPops, state) {
   const tensionState2 = loadJson(TENSION_FILE, {});
   for (const a of assembled) {
     const own = transcript.filter((t) => t.popId === a.p.c.popId).map((t) => t.text).join('\n');
-    await recordParticipant(a.p.c, own, 'DEBATE', cycle, tensionState2);
+    await recordParticipant(a.p.c, own, 'DEBATE', cycle, tensionState2, '', modelsOf(transcript, a.p.c.popId));
   }
   saveJson(TENSION_FILE, tensionState2);
   if (topic.id) { state.debated = [...(state.debated || []), topic.id]; }
@@ -431,7 +442,8 @@ async function formatDebate(pool, cycle, forcedPops, state) {
 }
 
 // ── Trigger router + cadence ───────────────────────────────────────────────────────────────
-(async () => {
+// infrastructure.21 Task 2 cut 1: the run is the entry point's only (the turn loop is importable for its suite).
+if (require.main === module) (async () => {
   const cycle = Number(arg('cycle', null)) || (() => { try { return getCurrentCycle(); } catch (e) { return null; } })();
   const forcedFormat = arg('format', null);
   const forcedPops = String(arg('pops', '') || '').toUpperCase().split(',').map((s) => s.trim()).filter(Boolean);
@@ -471,3 +483,5 @@ async function formatDebate(pool, cycle, forcedPops, state) {
   }
   process.exit(0);
 })().catch((e) => { console.error('citizen-exchange ERR: ' + e.message); process.exit(1); });
+
+module.exports = { runExchange, speakTurn, modelsOf, REPORTER_TURN_MODEL, usageTotals };

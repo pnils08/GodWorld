@@ -1,0 +1,27 @@
+# Re-review: fold of married citizens share one household (`120dd0eda..9a67671b2`, engine.406)
+
+Checks run (read-only on `/root/GodWorld-e406`):
+- `node --check` on `phase05-citizens/householdFormationEngine.js` and `scripts/engine406SpouseHousehold.test.js` -> clean.
+- All 8 suites loading `householdFormationEngine.js`: `engine406SpouseHousehold.test.js` (**42/42**), `householdReconcile.test.js` (**116/116**), `engine302Marital.test.js` (**127/127**), `engine304FamilyLottery.test.js` (**67/67**), `fundDisbursement.test.js` (**50 assertions passed**), `homeSale.test.js` (**46/46**), `maneuverEngine.test.js` (**92/92**), `compressLifeHistory.dial.test.js` (**87/87**).
+- Node reproductions of prior findings #1–#4 against `9a67671b2`:
+  - Case A (`Alice Lee` ↔ `Bob Kim` + `Carol Lee` in `Temescal`): `HH-1` members `["POP-1","POP-2"]`, `Carol` stays in active `HH-3`.
+  - Case B (`Active` `Alice` in `HH-0120-F001` ↔ `Traded` `Bob` in `HH-AAA`): neither moves (`Alice` in `HH-0120-F001`, `Bob` in `HH-AAA`).
+  - Case C (`Dan` with shared `Mia` + `Eva` with shared `Mia` and exclusive `Leo`): single `family` row `HH-0200-F001`, `Members = ["POP-30","POP-31","POP-33","POP-32"]` (deduplicated), `HouseholdIncome = 122000`, `HouseholdSavings = 51200`, both children housed.
+  - Case D (`Pat` forms `[POP-0, POP-1]`, then `POP-2` joins `POP-1`): `formed: 1, adopted: 1`, single row `HH-0200-F001` updated to `Members = ["POP-0","POP-1","POP-2"]`, `HouseholdIncome = 210000`, `HouseholdSavings = 500000`, `0` hooks.
+- Guard-removal mutant runs against `scripts/engine406SpouseHousehold.test.js` (`42` assertions):
+  - `S2` (drop reciprocity at `:762`) -> **40 passed, 2 failed** (`the pair is not in HH-P1`, `HH-P1 holds POP-20 alone`).
+  - `S5` (drop name-pass `SpouseId` skip at `:780`) -> **37 passed, 5 failed** (`Carol Lee stays in HH-3`, `HH-3 still active with Carol`, plus 3 `S6` failures where the name pass paired same-surname `Ann`/`Ben Moss`).
+  - `S6` (revert `marriedAlive` to `alive` at `:753`) -> **39 passed, 3 failed** (`traded`/`pending`/`inactive` spouse moved).
+  - `S7` (disable `if (fr)` at `:486`) -> **41 passed, 1 failed** (`row Members carry the joiner`).
+  - `S8` (disable `onSpouse` children block at `:496`) -> **40 passed, 2 failed** (`the child is housed with both`, `type family`).
+  - `S9` (drop `memberCount <= 1` absorb guard at `:729`) -> **41 passed, 1 failed** (`no move`).
+  - `S10` (drop `HouseholdSavings` on solo row at `:462`) -> **41 passed, 1 failed** (`solo savings = NetWorth`).
+
+| # | Severity | file:line | The input | What happens | The smallest fix |
+|---|---|---|---|---|---|
+| 1 | NOTE | `phase05-citizens/householdFormationEngine.js:482-533,752-780`, `scripts/engine406SpouseHousehold.test.js:170-263` | Folded inputs for prior #1–#5 (Case A–D reproductions and `S2`/`S5`–`S10` guard-removal mutants) | All five folded items close cleanly: #1 (`:780`) keeps `Carol Lee` in `HH-3`; #2 (`:752-753`) leaves `traded`/`pending`/`inactive` spouses unpaired; #3 (`:482-494,533`) updates the newly appended row in `Household_Ledger` so same-Cycle income/savings/stress/dissolve see the joiner; #4 (`:496-502,511`) brings `onSpouse`'s unhoused children into the row; #5 (`S2`, `S5`–`S10`) fails for the stated guard on every mutant. | None |
+| 2 | NOTE | `phase05-citizens/householdFormationEngine.js:421,485-491,532-533` | Same-pass join into `formedRows[joinHid]` after intermediate `appendRow` calls (e.g. a `solo` row at `:468`) or missing `HouseholdSavings` column | Clean on row indexing and cell writes: `formedRows[hhId].row` is captured from `sheet.getLastRow()` immediately after `sheet.appendRow(rowOut)` (`:532-533`), so later `appendRow` calls cannot shift `fr.row`; `setCell` guards `ci >= 0`; `onSpouse` can enter `formedRows` only as a founder's `onKids` (`:511` already set `HouseholdType = 'family'`). Minor note: if `joiners` brings `onKids` who happen to hold a stale `Income` or `fr` had `HouseholdType = 'couple'`, `fr.income += ownInc` ignores `onKids` income (matching `:511-514`), and `Family_Relationships` keeps the founder's original row (matching guard 1 `:428-433`). | None |
+| 3 | NOTE | `phase05-citizens/householdFormationEngine.js:496-502,511-514,557-562` | Second spouse's children: shared child on both `cz.childrenIds` and `onSpouse.childrenIds`, or child on `onSpouse` alone | Clean: `onKids.indexOf(skPop) < 0` (`:500`) deduplicates shared children (`Case C`: `POP-33` written once); `skPop !== pop` prevents self-inclusion; `(age >= 18 \|\| onSpouse) && onKids.length` (`:511`) sets `HouseholdType = 'family'` and adds `onKids` to `members`, `netWorthOf(members)`, and `Family_Relationships` (`:557`). | None |
+| 4 | NOTE | `phase05-citizens/householdFormationEngine.js:780` | Married citizen whose `SpouseId` names an archived/off-ledger spouse (`POP-999`), vs a couple with blank `SpouseId` (`Hayes`), vs a one-way `SpouseId` (`A -> B`, `B` blank) sharing `Last + Neighborhood` | Not a regression for archived/off-ledger spouses: skipping `spousePopOf_(pr[iSpouseRec])` prevents the name pass from falsely merging a citizen whose tracked `SpouseId` is off-ledger with an unrelated same-surname married neighbor. Blank-`SpouseId` pairs (`Hayes`, Plan N3) still join via the name pass. Only an asymmetric one-way `SpouseId` (`A -> B`, `B` blank) in the same `Last + Neighborhood` is now placed by neither pass, consistent with `S2` ("one-way SpouseId pairs nothing"). | None |
+
+PASS

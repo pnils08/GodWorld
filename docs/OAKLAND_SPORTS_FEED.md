@@ -111,17 +111,17 @@ has a current-Cycle row. Old team state does not speak by itself.
 | E | `NamesUsed` | On game rows, a name matching an Active citizen's `First Last` (any case) gets one game-night moment; split on `, | ; /`. On a `question` row (K) every living citizen named is asked — on a club or not (engine.338) | Use ledger names |
 | F | `Notes` | Newsroom only (handoff, desk packets, slices) — except on a `question` row (K), where this cell IS the question: written word for word to each named citizen as a `[Question]` life line (engine.338); blank asks nothing | Your voice; facts in the structured columns |
 | G | `Stats` | Newsroom only; does not touch roster stat columns | Use dashboard stat capture to change roster stats |
-| H | `Team Record` | Base of the team's city sports sentiment (win % term) | `W-L`; series records like `3-1` parse; required on `game-result` in the dashboard |
+| H | `Team Record` | Sets the casino's odds on the next game (the latest readable record this Cycle); the carried record for the engine's own triggers; newsroom. Does not enter city sports mood (§How the feed moves city mood) | `W-L`; series records like `3-1` parse; required on `game-result` in the dashboard |
 | I | `StoryAngle` | Leads the sports media line and desk slices | Your headline instinct |
 | J | `PlayerMood` | engine.331: on a game row each named player's game-night line ends with a clause for this mood (every dropdown word has its own three). On a game row with no `Streak` it sets the night for fans and households (`confident`/`dominant`/`locked-in`/`electric` win, `frustrated`/`uncertain` loss, the rest neutral). Also the citizen wake text and the newsroom. Makes no trigger | Dropdown; an off-list mood adds nothing |
 | K | `EventTrigger` | engine.331: a MOMENT on this row, this Cycle only — every A's / Oaks row's word counts, and a blank, `-` or `none` row is no moment (nothing carries). 39 dropdown words, each a sports story hook: in-season good and bad nights, and off-season / front-office moves for both clubs. `awards`, `draft`, `spring-training`, `blockbuster-trade`, `call-up` read as `award`, `draft-night`, `camp-opens`, `traded`, `debut`. The engine adds its own: `hot-streak` / `cold-streak` when the week is hot / cold (row M), `championship` when a game row of the week has SeasonType `championship`. Typed `hot-streak` / `cold-streak` and off-list words make nothing (one log line each per Cycle). `S.sportsFeedEntries[i].eventTrigger` carries the canonical word. **`question` (engine.338, builder 2026-11-07/08)** is the one dropdown word that is not a story: the builder's question to the citizen(s) in NamesUsed (E), the Notes cell (F) verbatim. Exempt from the team gate (TeamsUsed may be blank — a MUBA legend is asked like an A's player); the row writes no game-night texture, only the `[Question]` line under a bare `Question` log tag; no dial (only the answer moves him); no story hook and no sports seed (`feedMoments_` drops it — the Tribune hears the answer). His next owed wake carries the question and his answer routes to Advancement_Intake1 (the cron half, engine.338 Task 3) | Use the dropdown |
-| L | `HomeNeighborhood` | That hood counts as a game day for transit (this Cycle's rows) and gets the team's game-day crowd in the evening crowd map (a blank row keeps the last hood for the crowd) | One of the 22 map hoods — the dropdown reads Neighborhood_Map. Plan ruling: comes off the tab once Task 3 moves transit to the stadium zone |
+| L | `HomeNeighborhood` | Not read by the engine (engine.204/205): game-day transit and the game-day crowd go to the club's own venue on a home week, nowhere on an away week. Read by the newsroom slices, the world summary and the world-view map | One of the 22 map hoods — the dropdown reads Neighborhood_Map |
 | M | `Streak` | The week's run = the Streak on its last accepted game row. A run at World_Config `sportsStreakHeadline` (5) that the week's result agrees with makes the team hot or cold (engine.331, one decision): the business headline, the `hot-streak` / `cold-streak` hook, and the streak / skid lines for players, fans and households on game night. A row's W or L sets that night win or loss; casino settlement when there is no `WeekRecord` | `W<n>` / `L<n>`, on the game row |
-| N | `FanSentiment` | City sports sentiment: electric/euphoric +0.02, high/confident/excited +0.01, uncertain/anxious −0.005, low/apathetic/disappointed −0.01, frustrated/angry/hostile −0.02, neutral/moderate 0 | Dropdown |
-| O | `FranchiseStability` | Parsed, result unread (retail term nothing consumes) — newsroom only | Dropdown; wiring is Tasks 3–4 |
-| P | `EconomicFootprint` | ±a little game-day crowd in the team's hood (traffic term); its retail term is unread | Dropdown |
-| Q | `CommunityInvestment` | Parsed, result unread (community term nothing consumes) — newsroom only | Dropdown; wiring is Tasks 3–4 |
-| R | `MediaProfile` | Scales team sentiment: local ×0.8, regional ×1.0, national/international ×1.5 | Dropdown |
+| N | `FanSentiment` | Newsroom and the sentiment log line. Does not enter city sports mood (§How the feed moves city mood) | Dropdown |
+| O | `FranchiseStability` | Newsroom only; the engine does not read it | Dropdown |
+| P | `EconomicFootprint` | Newsroom only; the engine does not read it | Dropdown |
+| Q | `CommunityInvestment` | Newsroom only; the engine does not read it | Dropdown |
+| R | `MediaProfile` | Newsroom and the sentiment log line. Does not enter city sports mood (§How the feed moves city mood) | Dropdown |
 | S | `WeekRecord` | The franchise's games this Cycle in order; the casino settles on the first game; handoff `Week:` line | `H:W H:L A:W`; `none` with `season-state`; one per franchise per Cycle |
 
 ### EventTrigger audit (2026-09-19)
@@ -303,7 +303,7 @@ summary). Built by `feedRowDelivery` in `scripts/sportsSubstrate.js`.
 | `scripts/buildWorldSummary.js` | Emits current and two prior Cycles with story, record, streak, mood, sentiment, and neighborhood context | Reads the live Sheet when run |
 | `scripts/buildDeskPackets.js` | Builds exact-Cycle A's/Oaks sports digests for newsroom packets | Historical Oakland rows are no longer substituted when the Cycle is empty |
 | `lib/wakePerception.js` | Gives citizens a latest-Cycle A's perception slice | A's-only; does not provide Oaks parity |
-| `phase10-persistence/compileHandoff.js` | Adds exact-Cycle A's/Oaks feed data to handoff text | Reads all twenty feed columns; roster canon-reference parity remains separate work |
+| `phase10-persistence/compileHandoff.js` | Adds exact-Cycle A's/Oaks feed data to handoff text | Reads all nineteen feed columns; roster canon-reference parity remains separate work |
 | `scripts/preflightInputCheck.js` | Checks current-Cycle required/recommended presence | Does not validate full enums, formats, or roster identity |
 | `dashboard/sportsRoutes.js` | Projects live feed and roster reads, local Notebook artifacts, deterministic previews, and the feature-gated verified append route | Append stays disabled until HTTPS/private-bind/security configuration, review, deployment approval, and live proof |
 
@@ -395,7 +395,7 @@ replacement Sheet schema:
 - edit team state separately, with inherited values visible;
 - preview newsroom, city, neighborhood, named-player, and watching-citizen
   effects;
-- inspect the exact twenty-column compatibility row;
+- inspect the exact nineteen-column compatibility row;
 - keep Notebook Daily items permanently `NOT CANON` and attach provenance only;
 - review current-season stat diffs without collapsing the A's duplicate `SO`
   headers;

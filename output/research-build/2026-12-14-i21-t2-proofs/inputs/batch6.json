@@ -1,0 +1,92 @@
+[
+  {
+    "pop": "POP-00045",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You played catch with Kelvon Ochoa until it got too dark to see the ball. What was that evening like?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You played catch with Kelvon Ochoa until it got too dark to see the ball. What was that evening like?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  },
+  {
+    "pop": "POP-00028",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You found the estuary promenade busier than usual one evening. What did you notice out there?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You found the estuary promenade busier than usual one evening. What did you notice out there?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  },
+  {
+    "pop": "POP-00048",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You had dinner with Iris Baron at Miso Metro. What did the two of you talk about?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You had dinner with Iris Baron at Miso Metro. What did the two of you talk about?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  },
+  {
+    "pop": "POP-00002",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You saw an OARI team quietly de-escalate something on your corner. What did you see?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You saw an OARI team quietly de-escalate something on your corner. What did you see?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  },
+  {
+    "pop": "POP-00023",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You drove the church van for the senior trip. What was the ride like?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You drove the church van for the senior trip. What was the ride like?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  },
+  {
+    "pop": "POP-00020",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

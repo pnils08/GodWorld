@@ -1,0 +1,132 @@
+######## C120
+
+=== arm a120
+planning-to-leave rows: before fire 22, after 2
+DisplacementRisk spread after: {"0":1062,"1":13,"5":2}
+moved at C120: 15 rows, reasons {"opportunity":14,"cost":1}
+   [Relocation-Composure-Up-M] POP-00019 moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00023 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold the house in West Oakland to rent up
+   [Relocation-Drive-Up-M] POP-01030 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold the house in West Oakland to rent up
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00468 moved from Laurel to Downtown — moving up from Laurel
+   [Relocation-Drive-Up-M] POP-00533 moved from Downtown to Piedmont Ave — moving up from Downtown
+   [Relocation-Composure-Down-M] POP-00787 moved from West Oakland to East Oakland — moving for a better fit between household income and housing costs
+   [Relocation-Drive-Up-M] POP-00872 moved from Downtown to Piedmont Ave — moving up from Downtown
+   [Relocation-Drive-Up-M] POP-00921 moved from Downtown to Piedmont Ave — moving up from Downtown
+   [Relocation-Drive-Up-M] POP-00908 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00923 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Composure-Up-M] POP-01026 moved from Uptown to KONO — leaving Uptown for a better fit
+   [Relocation-Drive-Up-M] POP-01099 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01164 moved from East Oakland to Jack London — moving up from East Oakland
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":11,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 15 moved: 12 to a richer neighborhood, 3 to a cheaper one (Rockridge 1, Uptown 1, West Oakland 1)
+premise lines reaching the deck/seeds/events this fire: hooks 5, seeds 5, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b120
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C120: 0 rows, reasons {}
+hooks C120 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+######## C121
+
+=== arm a121
+planning-to-leave rows: before fire 2, after 1
+DisplacementRisk spread after: {"0":1066,"1":11}
+moved at C121: 6 rows, reasons {"opportunity":6}
+   [Relocation-Drive-Up-M] POP-00033 moved from Laurel to Rockridge — moving up from Laurel
+   [Relocation-Drive-Up-M] POP-00345 moved from West Oakland to Rockridge — moving up from West Oakland — sold up and bought in Rockridge
+   [Relocation-Drive-Up-M] POP-00672 moved from West Oakland to Rockridge — moving up from West Oakland — sold up and bought in Rockridge
+   [Relocation-Drive-Up-M] POP-00815 moved from KONO to Baylight District — moving up from KONO — sold the house in KONO to rent up
+   [Relocation-Drive-Up-M] POP-01079 moved from West Oakland to Rockridge — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01174 moved from Fruitvale to Baylight District — moving up from Fruitvale
+hooks C121 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":6,"NEIGHBORHOOD_RISING":1,"CITIZEN_RELOCATED":5,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Grand Lake housing pressure at 8.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 6 moved: 6 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 6, seeds 6, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b121
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C121: 0 rows, reasons {}
+hooks C121 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+######## C122
+
+=== arm a122
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1069,"1":9}
+moved at C122: 16 rows, reasons {"opportunity":16}
+   [Relocation-Drive-Up-M] POP-00025 moved from Laurel to Rockridge — moving up from Laurel
+   [Relocation-Drive-Up-M] POP-00037 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00201 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-01034 moved from Piedmont Ave to Rockridge — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00133 moved from West Oakland to Rockridge — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00146 moved from West Oakland to Rockridge — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00154 moved from Piedmont Ave to Lake Merritt — moving up from Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00645 moved from Adams Point to Baylight District — moving up from Adams Point
+   [Relocation-Drive-Up-M] POP-00798 moved from Adams Point to Baylight District — moving up from Adams Point
+   [Relocation-Drive-Up-M] POP-01262 moved from Adams Point to Baylight District — moving up from Adams Point
+   [Relocation-Drive-Up-M] POP-00747 moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up
+   [Relocation-Drive-Up-M] POP-00750 moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up
+   [Relocation-Drive-Up-M] POP-00974 moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up
+   [Relocation-Drive-Up-M] POP-01144 moved from Chinatown to Downtown — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-01154 moved from East Oakland to Downtown — moving up from East Oakland
+   [Relocation-Drive-Up-M] POP-01180 moved from Eastlake to Baylight District — moving up from Eastlake
+hooks C122 by type (housing / migration): {"NEIGHBORHOOD_BOOM":6,"HOUSING_PRESSURE_HIGH":6,"CITIZEN_RELOCATED":9,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Grand Lake housing pressure at 8/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 16 moved: 16 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 6, seeds 6, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b122
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C122: 0 rows, reasons {}
+hooks C122 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+######## C123
+
+=== arm a123
+planning-to-leave rows: before fire 1, after 1
+DisplacementRisk spread after: {"0":1071,"1":10}
+moved at C123: 5 rows, reasons {"opportunity":5}
+   [Relocation-Drive-Up-M] POP-00344 moved from Downtown to Lake Merritt — moving up from Downtown
+   [Relocation-Drive-Up-M] POP-00624 moved from Downtown to Lake Merritt — moving up from Downtown
+   [Relocation-Drive-Up-M] POP-00466 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold up and bought in Lake Merritt
+   [Relocation-Drive-Up-M] POP-01175 moved from Grand Lake to West Oakland — moving up from Grand Lake
+   [Relocation-Composure-Up-M] POP-01180 moved from Baylight District to Chinatown — leaving Baylight District for a better fit
+hooks C123 by type (housing / migration): {"NEIGHBORHOOD_BOOM":5,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_COOLING":2,"CITIZEN_RELOCATED":4,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 5 moved: 4 to a richer neighborhood, 1 to a cheaper one (Baylight District 1)
+premise lines reaching the deck/seeds/events this fire: hooks 5, seeds 5, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b123
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C123: 0 rows, reasons {}
+hooks C123 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0

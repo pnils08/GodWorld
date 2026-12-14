@@ -39,7 +39,7 @@ global.baseTag_ = M.baseTag_;
 global.simYearOf_ = (ctx) => ctx.summary.simYear;
 const FOLD = require('../utilities/compressLifeHistory.js');
 const SRC = ['../phase02-world-state/loadNeighborhoodState.js', '../phase05-citizens/generationalWealthEngine.js'].map(read).join('\n');
-const E = new Function(CAL + '\n' + SRC + '\nreturn { processMoneyLoop_, trackHomeOwnership_, debtLean_, debtDrag_, debtConfig_, ' +
+const E = new Function(CAL + '\n' + SRC + '\nreturn { creditFactorFor_, processMoneyLoop_, trackHomeOwnership_, debtLean_, debtDrag_, debtConfig_, ' +
   'noteDebtDefault_, debtDefaultMarked_, DEBT_TOP, DEBT_DEFAULT_RESET, DEBT_PAYOFF_COST, DEBT_DRAG, ENGINE276_KEYS, ' +
   'HOME_PRICE_TO_RENT, HOME_ELIGIBLE_NW };')();
 
@@ -196,8 +196,12 @@ console.log('═══ 4 — the loop: lean');
 
   // credit
   r = [row('POP-A', { nw: 0, debt: 2, sav: 0, hood: 'Tight' })];
-  ctx = makeCtx(r, [0.024]); E.processMoneyLoop_(ctx, CY);
-  assert('4.11 a tight-credit hood raises the rise chance (0.02 × 1.25)', debtOf(r[0]) === 3);
+  // engine.403: 'Tight' is a falling hood (momentum 0 → × 1.2); its housing number 10 no longer adds (was × 1.25 at the cap).
+  ctx = makeCtx(r, [0.023]); E.processMoneyLoop_(ctx, CY);
+  assert('4.11 a tight-credit (falling) hood raises the rise chance (0.02 × 1.2)', debtOf(r[0]) === 3);
+  r = [row('POP-A', { nw: 0, debt: 2, sav: 0, hood: 'Tight' })];
+  ctx = makeCtx(r, [0.0245]); E.processMoneyLoop_(ctx, CY);
+  assert('4.11b engine.403 the housing number adds nothing: a roll the old × 1.25 caught (0.0245 < 0.025) now misses (≥ 0.024)', debtOf(r[0]) === 2);
 
   // a rent-burdened household row with an empty savings cell (the second bench: a household formed that Cycle)
   var hh = [['HouseholdId', 'HouseholdIncome', 'MonthlyRent', 'HouseholdSavings', 'SuperCouple', 'Status'], ['HH-1', 24000, 1500, 0, '', 'active']];
@@ -432,6 +436,16 @@ console.log('═══ 12 — World_Config self-arm');
   var eng = read('../phase01-config/godWorldEngine2.js');
   var iEnsure = eng.indexOf('ensureEngine276Config_(ss);'), iLoad = eng.indexOf("safePhaseCall_(ctx, 'Phase1-LoadConfig'");
   assert('12.5 the self-arm runs before Phase1-LoadConfig', iEnsure > 0 && iLoad > iEnsure);
+})();
+
+// engine.403 (ruled 2026-12-12): the housing number never counts against a hood's residents in the debt cost.
+(function () {
+  const st = (mom, hp) => ({ H: { trajectoryMomentum: mom, housingPressure: hp } });
+  assert('engine.403 a hood at 10 on the housing number costs what it would at 0 (momentum 10: 0.80)',
+    E.creditFactorFor_(st(10, 10), 'H') === E.creditFactorFor_(st(10, 0), 'H') && Math.abs(E.creditFactorFor_(st(10, 10), 'H') - 0.8) < 1e-9,
+    E.creditFactorFor_(st(10, 10), 'H') + ' vs ' + E.creditFactorFor_(st(10, 0), 'H'));
+  assert('engine.403 momentum still moves it: a falling hood costs more, a steady one is 1',
+    Math.abs(E.creditFactorFor_(st(0, 9), 'H') - 1.2) < 1e-9 && E.creditFactorFor_(st(5, 9), 'H') === 1 && E.creditFactorFor_({}, 'H') === 1);
 })();
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

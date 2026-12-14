@@ -37,7 +37,9 @@ const ok = (c, n, d) => { if (c) { passed++; console.log('  ok   ' + n); } else 
   ok(/counted the register twice before closing up, just in case",\s*\["source:nbhdState", "state:watchful", "act:shift"\]/.test(g), 'A: the register line still carries act:shift (the tag the gate reads)');
   ok(/if \(mediaEvent && mediaEvent\.text && \(\(\/\\bcoworkers\?\\b\/i\.test\(mediaEvent\.text\) && !coworkers409\) \|\| \(\/\\bto work\\b\/i\.test\(mediaEvent\.text\) && !works409\)\)\) mediaEvent = null;/.test(g), 'B: the game-week coworker / to-work lines are dropped without the workplace / work');
   const m = R('phase07-evening-media/mediaFeedbackEngine.js');
-  ok(/"wore team colors to work for the big game"/.test(m) && /"discussed playoff scenarios with coworkers"/.test(m) && /"discussed the game with coworkers"/.test(m), 'B: the three lines the gate matches are the media pools\' words');
+  // engine.393 (on main 12-14) took the game-week lines out of the coded media pools into the line library, where each
+  // carries lifestate=working (+ an employer class); the gate here stays as the backstop for any coded line left
+  ok(!/"wore team colors to work for the big game"/.test(m) && !/"discussed the game with coworkers"/.test(m), 'B: the coded media pools no longer carry the game-week work lines (engine.393 moved them to the library)');
   ok(/\bto work\b/i.test('wore team colors to work for the big game') && /\bcoworkers?\b/i.test('discussed the game with coworkers'), 'B: the patterns match those words');
 }
 

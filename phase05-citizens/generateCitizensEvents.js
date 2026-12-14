@@ -3934,8 +3934,16 @@ function generateCitizensEvents_(ctx) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }
 
+    // engine.409 (ruled 2026-12-14: work lines only for workers): who has work at all (worksAtAll_: a job, or their own
+    // business) and who has a workplace with coworkers (workLineFits_). Minors are skipped above.
+    var empCell409 = iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", unempCell409 = iUnempSince390 >= 0 ? row[iUnempSince390] : "";
+    var works409 = worksAtAll_(empCell409, occupation, status, null, unempCell409);
+    var coworkers409 = workLineFits_(empCell409, occupation, status, null, unempCell409);
+
     // engine.33 T6: neighborhood-state flavor (prev cycle's Neighborhood_Map)
     var nbhdStatePool = neighborhoodStatePool_(neighborhood);
+    // engine.409: the crime carry's 'counted the register twice before closing up' (act:shift) is a working citizen's line
+    if (!works409) nbhdStatePool = nbhdStatePool.filter(function (e) { return (e.tags || []).indexOf('act:shift') < 0; });
     for (var nsi = 0; nsi < nbhdStatePool.length; nsi++) {
       pool.push(makeEntry(nbhdStatePool[nsi].text, mergeTags(nbhdStatePool[nsi].tags, calendarTags), nbhdStatePool[nsi].weight, false));
     }
@@ -4323,6 +4331,8 @@ function generateCitizensEvents_(ctx) {
 
     if (typeof getMediaInfluencedEvent_ === "function" && chanceHit(0.2)) {
       var mediaEvent = getMediaInfluencedEvent_(ctx);
+      // engine.409: the game-week lines 'discussed … with coworkers' need a workplace; 'wore team colors to work' needs work
+      if (mediaEvent && mediaEvent.text && ((/\bcoworkers?\b/i.test(mediaEvent.text) && !coworkers409) || (/\bto work\b/i.test(mediaEvent.text) && !works409))) mediaEvent = null;
       if (mediaEvent && mediaEvent.text) {
         // engine.350: the line takes the sign of the news climate it was drawn from (mediaFeedbackEngine's own tag)
         var mediaSign = MEDIA_POOL_SIGN_[mediaEvent.tag];

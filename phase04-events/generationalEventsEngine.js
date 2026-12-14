@@ -257,6 +257,14 @@ function runGenerationalEngine_(ctx) {
   // engine.369 Cut 2 — the cells a retirement moves.
   var iIncomeRet = idx("Income"), iEmpRet = idx("EmployerBizId"), iFormerEmp = idx("FormerEmployerBizId");
   var iRoleRet = idx("RoleType"), iStageRet = idx("CareerStage");
+  // engine.409 (ruled 2026-12-14: work lines only for workers): 'a workplace accident' is an injury cause only for a
+  // citizen who works (worksAtAll_), read before an admission overwrites Status
+  var iSince409g = idx("UnemployedSinceCycle");
+  var works409g = function (rw, ageNow) {
+    if (typeof worksAtAll_ !== 'function') return true;
+    return worksAtAll_(iEmpRet >= 0 ? rw[iEmpRet] : '', iRoleRet >= 0 ? rw[iRoleRet] : '', iStatus >= 0 ? rw[iStatus] : '',
+      (typeof ageNow === 'number' && ageNow > 0) ? ageNow : null, iSince409g >= 0 ? rw[iSince409g] : '');
+  };
   var iSpouseG = idx("SpouseId");   // engine.339 — a spouse on the ledger is a parent too; both inside the window
   // infrastructure.22: Status, LifeHistory and LastUpdated are written unguarded below (and in applyMilestone_);
   // a missing column made row[-1] = ... a silent loss. Refused by name before any row moves.
@@ -489,7 +497,7 @@ function runGenerationalEngine_(ctx) {
         if (!healthCause) {
           var causeClass102 = (status === 'injured') ? 'injured' :
                               (status === 'serious-condition') ? 'serious-condition' : 'hospitalized';
-          healthCause = buildAdmissionCause_(ctx, causeClass102, null, calendarContext);
+          healthCause = buildAdmissionCause_(ctx, causeClass102, null, calendarContext, works409g(row, age));
           if (iHealthCause >= 0) row[iHealthCause] = healthCause;
         }
 
@@ -765,6 +773,7 @@ function runGenerationalEngine_(ctx) {
       ));
 
       if (admitStatus) {
+        var works409Admit = works409g(row, age); // engine.409: read before the admission overwrites Status
         row[iStatus] = admitStatus;
         if (iStatusStart >= 0) row[iStatusStart] = cycle;
 
@@ -772,7 +781,7 @@ function runGenerationalEngine_(ctx) {
         // leaving it blank for the operator queue (criterion 5; the queue flow
         // was retired 2026-09-09 with healthCauseIntake.js — causes are
         // engine-written, period).
-        var cause102 = buildAdmissionCause_(ctx, admitStatus, healthResult2, calendarContext);
+        var cause102 = buildAdmissionCause_(ctx, admitStatus, healthResult2, calendarContext, works409Admit);
         if (iHealthCause >= 0 && !row[iHealthCause]) row[iHealthCause] = cause102;
 
         // engine.52 B1 — new admissions land in ctx.summary alongside
@@ -1813,9 +1822,12 @@ function checkHealthEvent_(ctx, popId, age, lifeHistory, cal, neighborhood) {
 // engine.102 W4 (Task 7) — deterministic admission cause from what the engine
 // already knows drove the event: severity, season, and whether the citizen's
 // hood is in epidemic. Causes-then-numbers: the dose context IS the cause.
-function buildAdmissionCause_(ctx, admitStatus, healthResult, cal) {
+function buildAdmissionCause_(ctx, admitStatus, healthResult, cal, works) {
   if (admitStatus === 'injured') {
-    return pick_(ctx, [
+    // engine.409: 'a workplace accident' only for a citizen who works (works === false keeps it off; absent = as before)
+    return pick_(ctx, works === false ? [
+      'a fall at home', 'a bicycle accident', 'an accident that required treatment'
+    ] : [
       'a fall at home', 'a workplace accident', 'a bicycle accident',
       'an accident that required treatment'
     ]);

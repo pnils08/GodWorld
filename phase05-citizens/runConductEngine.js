@@ -343,6 +343,9 @@ function runConductEngine_(ctx) {
     var fits380 = workLineFits_(cEmp380, cRole380, row[iStatus], cAge380, cSince390), works380 = worksAtAll_(cEmp380, cRole380, row[iStatus], cAge380, cSince390);
     var slipPoolC = workLinePool_(slipPool, fits380, works380), pettyPoolC = workLinePool_(pettyPool, fits380, works380);
     var seriousPoolC = workLinePool_(seriousPool, fits380, works380), gravePoolC = workLinePool_(gravePool, fits380, works380);
+    // engine.409 (ruled 2026-12-14: work lines only for workers): 'had every chance to take credit for someone's work' needs
+    // a workplace — the one resist line that does
+    var resistPoolC = fits380 ? resistPool : resistPool.filter(function (t) { return !/someone's work/.test(t); });
 
     var resolveRoll = cRng();
     var committed = resolveRoll < commitP;
@@ -350,7 +353,7 @@ function runConductEngine_(ctx) {
 
     if (!committed && resolveRoll < reach) {
       eventTag = "Resisted";
-      pick = resistPool[Math.floor(cRng() * resistPool.length)];
+      pick = resistPoolC[Math.floor(cRng() * resistPoolC.length)];
     } else if (!committed) {
       // engine.201 Wave 2 (ruling 3): short of the crime door a citizen meets ordinary temptations.
       // Integrity sets the odds — a principled citizen rarely slips, a slippery one often.
@@ -362,7 +365,7 @@ function runConductEngine_(ctx) {
         pick = slipPoolC[Math.floor(cRng() * slipPoolC.length)];
       } else {
         eventTag = "BoundaryKept";
-        pick = resistPool[Math.floor(cRng() * resistPool.length)];
+        pick = resistPoolC[Math.floor(cRng() * resistPoolC.length)];
       }
     } else {
       // Severity ladder — lower integrity -> deeper severity; low composure shifts further down.

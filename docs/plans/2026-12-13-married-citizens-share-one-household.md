@@ -36,7 +36,7 @@ pointers:
 | 1 | Reconcile step 1 pairs by reciprocal SpouseId first (both alive, both married, each SpouseId's first `POP-` token names the other, different households or one unassigned); absorb the side holding ≤1 member into the other, same target order as the name pass; then the name pass. Expected at C121: Bethany → F009 (F010 emptied, dissolved, no hook), Amber → F008 (F011 emptied). Tests in `householdReconcile.test.js` incl. the four-Ramone case | es | done `120dd0eda` + fold |
 | 2 | `formCriteriaHouseholds_`: a married citizen whose reciprocal spouse is on the ledger forms one couple row with both (income = both members' Income, no generic spouse); if the spouse is already housed, form nothing — Task 1 joins them at the next reconcile | es | done `120dd0eda` + fold |
 | 3 | A row formed this Cycle carries HouseholdSavings = members' NetWorth sum and HouseholdIncome = members' Income (+ the generic spouse where `updateHouseholdIncomes_` adds one), the same figures the income pass writes from the next Cycle | es | done `120dd0eda` |
-| 4 | Bench on SANDBOX 1004, live C120 synced, base vs candidate, C121: the Ramones in two rows, F010 / F011 dissolved with no hook, 0 new Engine_Errors, tab diff traced; then PROD | es | not started |
+| 4 | Bench on SANDBOX 1004, live C120 synced, base vs candidate, C121: the Ramones in two rows, F010 / F011 dissolved with no hook, 0 new Engine_Errors, tab diff traced; then PROD | es | done — PASS, LIVE PROD stage 149 @284 |
 
 ## Acceptance
 
@@ -83,6 +83,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-14 (engine-sheet, S861) — **LIVE: PROD stage 149 @284** (00:51) = stage 148 + 1 file at `c48fed0c8`. Bench a / b C121 PASS (`output/engine-sheet/2026-12-13-e406-bench/RESULTS-read.txt`): the Ramones in two rows, F010 / F011 dissolved, no hook; 8 C121 formations carry savings. Read C121 Sun 2026-12-20 (Acceptance 1).
 - 2026-12-13 (engine-sheet, S861) — agy re-review of the fold: PASS (mutants on every guard fail their case). Review closed; Task 4 bench after engine.369's (SANDBOX 1004 booked 20:00).
 - 2026-12-13 (engine-sheet, S861) — Tasks 1–3 built on `e406-spouse-household` (`120dd0eda`), agy diff review HOLD folded (`9a67671b2`): name pass skips spouse-linked rows, departed spouses unpaired, same-pass joins written to the row, the second spouse's children come. Suite 42/42. Bench (Task 4) after engine.369's.
 - 2026-12-13 (engine-sheet, S861) — Created from the engine.403 C120 read (G-EC47).

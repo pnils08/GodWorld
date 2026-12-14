@@ -27,7 +27,10 @@ chk('a: four rows', new Set(R4.map(p => hid(A, p))).size === 4);
 chk('b: Amber with Brazen in F008', hid(B, 'POP-01264') === 'HH-0120-F008' && hid(B, 'POP-01261') === 'HH-0120-F008');
 chk('b: Bethany with Terrance in F009', hid(B, 'POP-01263') === 'HH-0120-F009' && hid(B, 'POP-01262') === 'HH-0120-F009');
 const f8 = B.hh['HH-0120-F008'], f9 = B.hh['HH-0120-F009'];
-const inc = p => Number(B.sl[p].Income) || 0, nw = p => Number(B.sl[p].NetWorth) || 0;
+// the income pass runs early in Phase 5 and reads NetWorth as the Cycle found it; later phases grow NetWorth (fixed after
+// the first read, which compared end-of-Cycle values: 7,000,353 → 7,000,715 by the close) — compare with b's pre snapshot
+const preSl = Object.fromEntries(obj(T('b-pre', 'Simulation_Ledger')).map(r => [s(r.POPID), r]));
+const inc = p => Number(preSl[p].Income) || 0, nw = p => Number(preSl[p].NetWorth) || 0;
 chk('b: F008 couple, members, income both, savings sum', f8 && f8.HouseholdType === 'couple' && JSON.parse(f8.Members).sort().join() === 'POP-01261,POP-01264' && Number(f8.HouseholdIncome) === inc('POP-01261') + inc('POP-01264') && Number(f8.HouseholdSavings) === nw('POP-01261') + nw('POP-01264'), f8 && [f8.HouseholdIncome, f8.HouseholdSavings].join('/'));
 chk('b: F009 couple, members, income both, savings sum', f9 && f9.HouseholdType === 'couple' && JSON.parse(f9.Members).sort().join() === 'POP-01262,POP-01263' && Number(f9.HouseholdIncome) === inc('POP-01262') + inc('POP-01263') && Number(f9.HouseholdSavings) === nw('POP-01262') + nw('POP-01263'), f9 && [f9.HouseholdIncome, f9.HouseholdSavings].join('/'));
 ['F010', 'F011'].forEach(f => { const r = B.hh['HH-0120-' + f]; chk('b: HH-0120-' + f + ' dissolved, empty', r && s(r.Status) === 'dissolved' && s(r.Members) === '[]'); });

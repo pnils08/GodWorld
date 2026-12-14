@@ -35,16 +35,17 @@ const C = { popId: 'POP-00042' };
 
 test('D5 / D10: an answer is spoken on the citizen\'s own model, billed W2, with the memory search offered; the reporter\'s report slot is not read', async () => {
   const h = stubHttps([OK('I saw it myself.')]);
+  const savedClass = process.env.GODWORLD_OR_CLASS; delete process.env.GODWORLD_OR_CLASS;   // a test shell's TEST override would mask the class
   try {
     const { r, out, errs } = await capture(() => cv.speakAnswer(C, 'S', 'U', { maxTokens: 480, temperature: 0.85, memory: true }));
     assert.equal(h.sent[0].model, citizenModel.modelsFor('POP-00042')[0]);
-    assert.match(h.sent[0].user, /^godworld-(W2|TEST)$/);
+    assert.equal(h.sent[0].user, 'godworld-W2');
     assert.equal(h.sent[0].max_tokens, 480); assert.equal(h.sent[0].temperature, 0.85);
     assert.equal(h.sent[0].tools[0].function.name, 'search_my_memory');
     assert.equal(r.text, 'I saw it myself.');
     assert.equal(out.join(''), '', 'nothing on stdout — it is the JSON the desk parses');
     assert.ok(errs.some((l) => l.startsWith('[tokens] call ') && l.includes('model=' + r.model) && l.includes('prompt=11 completion=9')), 'the [tokens] line names the model (D11)');
-  } finally { h.restore(); }
+  } finally { h.restore(); if (savedClass != null) process.env.GODWORLD_OR_CLASS = savedClass; }
 });
 
 test('D6: the evidence-bound answer keeps 0.25 and has no memory search; lastCall is fed, its cap read off finish', async () => {

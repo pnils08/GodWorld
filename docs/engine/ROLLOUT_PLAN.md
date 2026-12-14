@@ -8,6 +8,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.393 | Line library with weight: LIVE @287 (stage 152), switch 0. Waits on his word: care-pool weights, and the go for the 72-row live write + switch on | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.407 | Club owners paid from owning the club (the Ramones, the A's). Waits on his finance page from the game screen; the owner-list fix held until then | needs-info | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |
 | civic.47 | Civic autonomy: the rest overtaken by the council rebuild (12-11). Open: district seats hear big city events; a citizen reacts to a passed motion | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
@@ -105,7 +106,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.393 | Line library with weight: built on e393, agy-reviewed, A/B identical. Bench now (engine.390 LIVE @286 12-14), then PROD switch 0 | ready | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

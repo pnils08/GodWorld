@@ -431,6 +431,12 @@ assert.ok(gate.skipped.every(row => row.reason === 'no-active-wake-package'));
 
 assert.throws(() => packagesApi.routeFor(jax, 'publish'), /unknown wake stage/);
 assert.throws(() => packagesApi.routeFor(jax, 'report'), /has no package model/);   // D9: report stays a wake stage, with no model
+// D9: the validator refuses a report slot (or any models key outside angle / write), naming D9
+assert.throws(() => packagesApi.validatePackage(jax.persona, Object.assign({}, jax, { models: Object.assign({}, jax.models, { report: { provider: 'openrouter', model: 'deepseek/deepseek-v4.1-flash-1017' } }) })),
+  /models\.report is not allowed \(infrastructure\.21 D9/);
+assert.throws(() => packagesApi.validatePackage(jax.persona, Object.assign({}, jax, { models: Object.assign({}, jax.models, { publish: { provider: 'openrouter', model: 'x/y' } }) })),
+  /models\.publish is not allowed/);
+assert.doesNotThrow(() => packagesApi.validatePackage(jax.persona, jax), 'angle + write alone is a valid package');
 assert.throws(() => packagesApi.validatePackage('bad', { active: true }), /invalid wake package/);
 // pipeline.89 — gate 'off': optional, only the value 'off'. Ines's seat, and Tamsin's.
 {

@@ -48,6 +48,14 @@ function validatePackage(key, value) {
       errors.push('models.' + stage + ' requires an explicit OpenRouter model');
     }
   }
+  // D9: no model slot outside the model stages — a report slot is dead config (the citizen answers on their own model)
+  const named = value && value.models && typeof value.models === 'object' ? Object.keys(value.models) : [];
+  for (const k of named) {
+    if (!MODEL_STAGES.includes(k)) {
+      errors.push('models.' + k + ' is not allowed (infrastructure.21 D9: a package names models for ' + MODEL_STAGES.join(' and ') +
+        ' only; the report answer is spoken on the citizen\'s own model)');
+    }
+  }
   // pipeline.75 — a seat whose form is short by design (a Lives notice, a Voices pair) sets its own
   // thin floor; absent, cron-desk-run's 150-word default applies.
   if (value && value.thinFloor !== undefined && !(Number.isInteger(value.thinFloor) && value.thinFloor > 0)) {

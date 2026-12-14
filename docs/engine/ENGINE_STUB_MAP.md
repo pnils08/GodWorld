@@ -3812,9 +3812,6 @@
 - **logCulturalMention_(ss, cycle, journalist, entityName, cal)**
   Sheets: Cultural_Ledger
 
-- **flagCitizenForTierReview_(ss, citizenName, cycle, usageType)**
-  Sheets: Advancement_Intake1
-
 - **upgradeMediaIntakeSheets()**
 
 - **upgradeSheetWithCalendarColumns_(ss, sheetName, expectedOriginalCols)**
@@ -5390,4 +5387,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 184
-**Functions mapped:** 1975
+**Functions mapped:** 1974

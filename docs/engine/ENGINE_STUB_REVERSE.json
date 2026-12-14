@@ -2,7 +2,7 @@
   "generated": "2026-12-13",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 184,
-  "functionsMapped": 1975,
+  "functionsMapped": 1974,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -5708,7 +5708,6 @@
       "readers": [
         "phase05-citizens/processAdvancementIntake.js::checkFamilyMatchPromotions_",
         "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
-        "phase07-evening-media/mediaRoomIntake.js::flagCitizenForTierReview_",
         "phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_",
         "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_"
       ]

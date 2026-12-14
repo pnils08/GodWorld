@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 184 · **Functions mapped:** 1975 · **S.* fields:** 417 · **Sheets:** 65
+**Files scanned:** 184 · **Functions mapped:** 1974 · **S.* fields:** 417 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -453,7 +453,7 @@ Sheet detection: `getSheetByName`, `queue*Intent_`, known sheet-name string + wr
 | Sheet | Writers | Readers | #W | #R |
 |---|---|---|---:|---:|
 | `_CycleCheckpoint` | _(none)_ | `phase10-persistence/cycleCheckpoint.js::getCheckpointSheet_` | 0 | 1 |
-| `Advancement_Intake1` | _(none)_ | `phase05-citizens/processAdvancementIntake.js::checkFamilyMatchPromotions_`, `phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_`, `phase07-evening-media/mediaRoomIntake.js::flagCitizenForTierReview_`, `phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_`, `phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_` | 0 | 5 |
+| `Advancement_Intake1` | _(none)_ | `phase05-citizens/processAdvancementIntake.js::checkFamilyMatchPromotions_`, `phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_`, `phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_`, `phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_` | 0 | 4 |
 | `Business_Archive` | _(none)_ | `phase05-citizens/applyBusinessDynamics.js::archiveClosedBusinesses_` | 0 | 1 |
 | `Business_Ledger` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase05-citizens/applyBusinessDynamics.test.js::ctxWith`, `phase05-citizens/civicInitiativeEngine.js::civicStandUp_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_`, …(+3 more) | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_`, `phase03-population/applyDemographicDrift.js::businessDistressShare_`, `phase04-events/chaosCarsEngine.js::loadBusinessRows_`, `phase04-events/chaosCarsEngine.test.js::makeCtx`, `phase04-events/chaosCarsEngine.test.js::reset`, …(+23 more) | 8 | 28 |
 | `Care_Justice_Census` | _(none)_ | `phase03-population/applyDemographicDrift.js::readHospitalCensusTail_` | 0 | 1 |

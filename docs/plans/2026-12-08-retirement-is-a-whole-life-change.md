@@ -275,6 +275,8 @@ For his eye, not a question: the moment a retiree has a pension, their household
 
 ## Changelog
 
+- 2026-12-13 (engine-sheet, S861) — **Task 3 LIVE: PROD stage 148 @283** (22:07) = stage 147 + the 3 files at `4c64f968b` (main merged twice: stage 146 `5dc1a9aa5`, stage 147 `b544289cf`). Bench a / b C121 + b2 C122 PASS, 0 new errors; counts 43 / 25 / 36 / 28 / 33 / 3 = the live C120 prediction; 134 cells. The pass runs at the C121 live fire, Sun 2026-12-20. `output/engine-sheet/2026-12-13-e369-task3-s146/RESULTS.md`.
+
 - 2026-12-10 (engine-sheet, S828) — re-bench on stage 113 PASS: @329 = stage 113 + 3 files at `d7b465f73`; C121 counts = prediction, 200/200 cells, ruled pensions held, 0 new Engine_Errors. PROD candidate; ships after the C120 read, before C121. `output/engine-sheet/2026-12-10-e369-task3-s113/RESULTS.md`.
 
 - 2026-12-10 (engine-sheet, S828) — engine.391 merged to main (`ca539ce6c`), PROD next as stage 113; it also edits `engine94SheetContract.js`. Task 3's PROD candidate is stage 113 + the 3 files: merge main into `e369-task3`, re-bench on the stage-113 manifest before the C121 fire.

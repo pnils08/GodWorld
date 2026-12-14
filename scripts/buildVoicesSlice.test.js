@@ -151,6 +151,40 @@ try {
     } finally { fs.rmSync(bare, { recursive: true, force: true }); }
   }
   assert.deepStrictEqual(V.SEAT.tabs, []);
+
+  // pipeline.131 Cut 8 (builder 2026-12-08 "Yes, workplace only"): one line per picked citizen — the employer's name,
+  // sector, hood; never a staff count or pay; Active + resolving only; once per citizen however many pages.
+  {
+    const biz = new Map([
+      ['BIZ-00001', { BIZ_ID: 'BIZ-00001', Name: 'Laurel Fix-It', Sector: 'Retail', Neighborhood: 'Laurel', Employee_Count: 6, Avg_Salary: 52000 }],
+      ['BIZ-00002', { BIZ_ID: 'BIZ-00002', Name: 'Highland Hospital', Sector: 'Healthcare', Neighborhood: '', Employee_Count: 800, Avg_Salary: 91000 }]
+    ]);
+    const wp = new Map([
+      ['POP-90001', { ...profiles.get('POP-90001'), Status: 'Active', EmployerBizId: 'BIZ-00001' }],
+      ['POP-90005', { ...profiles.get('POP-90005'), Status: 'Active', EmployerBizId: 'BIZ-00002' }],
+      ['POP-90003', { ...profiles.get('POP-90003'), Status: 'Retired', EmployerBizId: 'BIZ-00001' }],
+      ['POP-90006', { ...profiles.get('POP-90006'), Status: 'Active', EmployerBizId: 'SELF_EMPLOYED' }],
+      ['POP-90007', { ...profiles.get('POP-90007'), Status: 'Active', EmployerBizId: 'BIZ-09999' }]
+    ]);
+    const picked = [{ popid: 'POP-90001' }, { popid: 'POP-90001' }, { popid: 'POP-90005' }, { popid: 'POP-90003' }, { popid: 'POP-90006' }, { popid: 'POP-90007' }, { popid: 'POP-99999' }];
+    const lines = V.workForPages(picked, { profiles: wp, idx: biz });
+    assert.deepStrictEqual(lines.map(l => l.text), ['Test Tech works at Laurel Fix-It (Retail, Laurel).', 'Test Worker works at Highland Hospital (Healthcare).']);
+    assert.ok(lines.every(l => l.t === 'FACT' && /^Simulation_Ledger POP-\d+ EmployerBizId → Business_Ledger BIZ-\d+$/.test(l.src)));
+    assert.ok(!/\d/.test(lines.map(l => l.text).join(' ')), 'no count, no pay — her contract');
+    assert.deepStrictEqual(V.workForPages([], { profiles: wp, idx: biz }), []);
+    // No dump on disk (this root has no output/beats): no line, never a throw.
+    assert.deepStrictEqual(V.workForPages(picked, { root, profiles: wp }), []);
+    // A bad line in the dump costs that line only (agy Cut 8 §5), never every card.
+    const K = require('./beatSliceKit');
+    const badRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'voices-badbiz-'));
+    try {
+      fs.mkdirSync(path.join(badRoot, 'output', 'beats'), { recursive: true });
+      fs.writeFileSync(path.join(badRoot, 'output', 'beats', 'Business_Ledger.jsonl'),
+        JSON.stringify(biz.get('BIZ-00001')) + '\n{not json\n' + JSON.stringify(biz.get('BIZ-00002')) + '\n');
+      assert.equal(K.loadBizIndex(badRoot).size, 2);
+      assert.equal(V.workForPages(picked, { root: badRoot, profiles: wp }).length, 2);
+    } finally { fs.rmSync(badRoot, { recursive: true, force: true }); }
+  }
 } finally {
   fs.rmSync(root, { recursive: true, force: true });
 }

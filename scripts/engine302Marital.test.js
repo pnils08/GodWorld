@@ -360,7 +360,7 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   const at59 = gcWorld({ ageA: 69, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(at59.ctx);
   // engine.369 Cut 3 (agy F1; builder 2026-12-08 "I'd have them be retired, unless the citizen is on ledger already and working")
-  const dial = w => { w.ctx.config = Object.assign({}, w.ctx.config, { pensionShare: 0.4, pensionShareMediaCivic: 0.6 }); return w; };
+  const dial = w => { w.ctx.config = Object.assign({}, w.ctx.config, { pensionShare: 0.4, pensionShareMediaCivic: 0.6, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128" }); return w; };
   const gc66 = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 66, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   dial(gc66); B.processGCCourtship_(gc66.ctx);
   const c66 = k => gc66.rows[1] && gc66.rows[1][gc66.LH.indexOf(k)];

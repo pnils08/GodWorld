@@ -73,6 +73,8 @@ Builder: "Points, we can set an over / under on points, you can code 'the house'
 
 ## Changelog
 
+- 2026-12-13 (engine-sheet, S861) — C120 read: the 'bet lines absent' note (C120 close) read LifeHistory_Log; the casino engine writes the line to the citizen's own ledger cell only (`casinoLedgerEngine.js:1072,1327` and the settle path), as Acceptance 1 states. Live cells at C120 (Y3C16): 30 `[Casino-Bet]`, 9 `[Casino-Loss-*]`, 5 `[Casino-Win-*]` = 30 placed, 14 settled on Casino_Ledger; C119 (Y3C15): 14 bet, 6 lost, 5 won, 52 void. Acceptance 1, 2, 4 met on live; 3 (one owed casino wake read) at C121.
+
 - 2026-12-12 (engine-sheet) — Acceptance 4 read on C119's interviews: one bettor asked about a bet (Leighton, business desk); he owned it, stake and pick as the ledger has them. No denial. Detail in the C119 gap log.
 
 - 2026-12-01 — Row claimed on the builder's word; read of current code and the Brim case recorded above. [research/build]

@@ -57,7 +57,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.115 | Engine out of the sim's mouth. C120: 0 life lines with build words (57 regex hits all in-world). Read C121 Sun 2026-12-20: the desk signal | live-observing | engine-sheet | [[../plans/2026-11-22-engine-out-of-the-sims-mouth]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.359 | Births on the record: LIVE stage 75. C118–C120: 0 births. Read C121 Sun 2026-12-20: milestone rows named, a birth's two rows, scoreboard once | live-observing | engine-sheet | [[../plans/2026-11-23-births-on-the-record]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.371 | Campus lines LIVE stage 91. C118–C119: 0 old college strings; no new line drawn yet (fallbacks). Organic: the first one drawn | live-observing | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| engine.373 | A bet is a life event. C120: 14 settled (sports 4 won / 5 lost, UNDOCKED 1 / 4), 30 placed; bet life lines not found. Read C121 Sun 2026-12-20 | live-observing | engine-sheet | [[../plans/2026-12-01-a-bet-is-a-life-event]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| engine.373 | A bet is a life event: lines on the cells, C120 read PASS 12-13. Read C121 Sun 2026-12-20: one owed casino wake | live-observing | engine-sheet | [[../plans/2026-12-01-a-bet-is-a-life-event]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.270 | Uncovered storyline reaches its beat: C119 Carmen's and Maria's slices carry the three; Maria passed. Read Sat 2026-12-12: Articles at the close | live-observing | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | governance.59 | Organic: the first blocked codex call. Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check) | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
 | engine.309 | Organic: off-heritage ownership waits on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
@@ -84,6 +84,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.400 | Crime record true-up LIVE @273. C120: court 28 cleared charges fined 321,916; kinds not read at the close. Read C121 Sun 2026-12-20 | live-observing | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
 | engine.398 | Crime has victims LIVE @275. C120: incidents p46/v33/d56, expected 0.36 named, 0 named. Read C121 Sun 2026-12-20: the first named victim | live-observing | research-build | [[../plans/2026-12-13-crime-has-victims]] |
 | pipeline.134 | Storyline loop slim: all tasks done, LIVE stage 147; C120 registry PASS. Read Sat 2026-12-19: Saturday upsert clean, then close | live-observing | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
+| pipeline.131 | Reporters get what the sheets hold: all 9 cuts live (Cut 8 merged 12-13). Read Wed 2026-12-16: Ines' first write with Cut 8, then close | live-observing | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -94,7 +95,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
-| pipeline.131 | Reporters get what the sheets hold: Cuts 1-7 and 9 live (Cut 7 merged 12-11). Next Cut 8 Mon 2026-12-14 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
@@ -103,6 +103,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.407 | Club owners are paid from owning the club: the Ramones (A's) draw from the A's books, not a salary. Opened 12-13 on his word; read the owner draw first | ready | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
+| engine.408 | An owner family with the wealth owns its home: the Ramones rent in Lake Merritt. Opened 12-13 on his word; read the home-purchase path first | ready | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

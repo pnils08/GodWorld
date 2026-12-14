@@ -22,12 +22,14 @@ function stubHttps(replies) {
   return { sent, restore: () => { https.request = real; } };
 }
 const OK = (text, finish) => ({ body: { choices: [{ message: { role: 'assistant', content: text }, finish_reason: finish || 'stop' }], usage: { prompt_tokens: 11, completion_tokens: 9 } } });
+// citizenVoice prints its stdout (the desk's JSON) with console.log; node:test writes its own report through
+// process.stdout, so the spy is on console.log, not the stream.
 function capture(fn) {
   const out = [], errs = [];
-  const w = process.stdout.write, e = console.error;
-  process.stdout.write = (s) => { out.push(String(s)); return true; };
+  const l = console.log, e = console.error;
+  console.log = (...a) => out.push(a.join(' '));
   console.error = (...a) => errs.push(a.join(' '));
-  return Promise.resolve().then(fn).finally(() => { process.stdout.write = w; console.error = e; }).then((r) => ({ r, out, errs }));
+  return Promise.resolve().then(fn).finally(() => { console.log = l; console.error = e; }).then((r) => ({ r, out, errs }));
 }
 const C = { popId: 'POP-00042' };
 

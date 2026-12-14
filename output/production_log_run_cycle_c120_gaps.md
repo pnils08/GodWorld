@@ -296,6 +296,7 @@
 - The archive sweep ran at this close for three rows (engine.405, engine.379, engine.402), so the ROLLOUT lint would pass.
 
 ### C120 reads (engine-sheet, 2026-12-13)
+- engine.403 PASS, closed: hood rent lines 28 → 0, hood tint 0, QoL housing 0, 1 move worded up, HOUSING_DEMAND_HIGH ×5 ruled words. G-EC47: the Ramone rent lines are not the number — four one-member households formed for two on-ledger married couples (SpouseId unread by formCriteriaHouseholds_), 48,000 stand-in spouse, rent 4,644, no savings; new row on his word.
 - engine.254: Phase10-CareJusticeCensus 6,693 ms (C119 5,220) — not flat; re-dated.
 - engine.405 PASS: Engine_Errors 0 rows for C120; the 12 rows' FameScore C119 → C120: none lower (POP-00597 22→24, -00599 2→4, -00019 27→32, -00527 33→39, eight equal). Closed.
 - engine.379 PASS: two "has left the city … press note logged" log lines; two lines under POP-00081; queue clear of Mesa. Closed.

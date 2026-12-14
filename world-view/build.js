@@ -69,7 +69,19 @@ if (!(Number(CYCLE) > 0)) { throw new Error('world-view: output/beats/meta.json 
 // A `Question` line is words put to one citizen, private to them (engine.338: applyGameNightMoments.js writes the
 // question as the line) — it is not something they did, and is on no card, page, room or count here.
 const isEvent = r => String(r.Cycle) === CYCLE && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || '');
-const lifeAll = rd('LifeHistory_Log').filter(isEvent);
+// A line under someone who left the city in an earlier cycle (engine.379: a press note logged to an archived citizen's
+// record — Carmen Mesa, C120) is on their record, not in this week's city: not on the page, here and in the check.
+const awayBefore = (() => {
+  try {
+    const dir = path.join(__dirname, '..', 'output');
+    const onLedger = new Set(fs.readFileSync(path.join(dir, 'simulation_ledger_snapshot.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).POPID));
+    const out = new Set();
+    fs.readFileSync(path.join(dir, 'citizen_archive_snapshot.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
+      .forEach(o => { const x = String(o.ExitCycle == null ? '' : o.ExitCycle).trim(); if (/^\d+$/.test(x) && Number(x) < Number(CYCLE) && o.POPID && !onLedger.has(o.POPID)) out.add(o.POPID); });
+    return out;
+  } catch (e) { return new Set(); }
+})();
+const lifeAll = rd('LifeHistory_Log').filter(isEvent).filter(r => !awayBefore.has(r.POPID));
 const life = lifeAll.filter(r => r.Neighborhood);
 const biz = rd('Business_Ledger');
 const demo = rd('Neighborhood_Demographics');

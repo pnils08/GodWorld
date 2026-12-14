@@ -87,22 +87,9 @@ const BLIGHT = [
   { id: 'unnamed-bartender', re: /the bartender, a woman/i },
 ];
 
-// Builder 2026-12-14: no one in this city is broke, no citizen is struggling; rents do not rise (2026-12-12) and no one is
-// displaced. The C120 daily show and the Voices arts piece carried real-world Oakland's gentrification story — rents
-// climbing, priced out, pushed out, eviction — in the reporter's prose and in citizens' quotes. The engine records none
-// of it, so nothing grounds it: the piece is held wherever the words sit (prose or quote). "Pushed / forced / squeezed out"
-// and "displaced" need a home word in the same clause so a sports line ("pushed out of the rotation") stays clean.
-const HOME = '(?:home|house|apartment|flat|neighbo(?:u)?rhood|block|city|oakland|town|street|area|community|building|studio|gallery|shop|storefront|lease|rent)';
-const DISPLACEMENT = [
-  { id: 'priced-out', re: /\bpriced[- ]out\b/i },
-  { id: 'pushed-out', re: new RegExp('\\b(?:pushed|forced|squeezed|driven|run)\\s+out\\b[^.!?\\n]{0,50}\\b' + HOME + 's?\\b|\\b' + HOME + 's?\\b[^.!?\\n]{0,50}\\b(?:pushed|forced|squeezed|driven)\\s+out\\b', 'i') },
-  { id: 'displacement', re: new RegExp('\\bdisplace(?:d|ment|s)?\\b[^.!?\\n]{0,60}\\b' + HOME + 's?\\b|\\b' + HOME + 's?\\b[^.!?\\n]{0,60}\\bdisplace(?:d|ment|s)?\\b|\\b(?:cascading|wave of|mass) displacement\\b', 'i') },
-  { id: 'gentrification', re: /\bgentrif\w*/i },
-  { id: 'eviction', re: /\bevict(?:ed|ion|ions|ing|s)?\b/i },
-  { id: 'rent-rising', re: /\brents?\b[^.!?\n]{0,40}\b(?:ris(?:e|es|ing)|rose|climb\w*|skyrocket\w*|soar\w*|spik\w*|hik\w*|increas\w*|jump\w*|went up|going up|goes up|keeps? going up|astronomical|through the roof)\b|\b(?:rising|climbing|skyrocketing|soaring|spiking|astronomical|crushing)\s+rents?\b|\brent (?:hike|increase|spike)s?\b/i },
-  { id: 'cant-afford', re: /\bcan(?:no|['’])?t afford to (?:live|stay|keep|rent|own)\b|\bcannot afford to (?:live|stay)\b|\bcost of living\b|\bpaycheck to paycheck\b|\bmake ends meet\b/i },
-  { id: 'broke', re: /\b(?:i['’]m|we['’]re|i am|we are|they['’]re|they are|he['’]s|she['’]s|everyone['’]s|everybody['’]s)\s+(?:flat\s+|dead\s+|so\s+)?broke\b|\bflat broke\b/i },
-];
+// Builder 2026-12-14: the real-world gentrification frame (priced / pushed out, displacement, eviction, rents rising,
+// can't afford, broke) — one list shared with the daily show's pack and the citizen wakes (lib/displacementFrame.js).
+const { DISPLACEMENT, displacementIn } = require('../lib/displacementFrame');
 
 function proseOnly(text) {
   return String(text || '')
@@ -274,13 +261,6 @@ function scan(text, opts) {
 
 function scanFile(file, opts) {
   return scan(fs.readFileSync(file, 'utf8'), opts);
-}
-
-// Builder 2026-12-14: the same gentrification frame, as a test on one passage (the daily show's pack drops a passage that
-// carries it before the hosts see it). Returns the ids of the patterns it carries.
-function displacementIn(text) {
-  const t = String(text || '');
-  return DISPLACEMENT.filter((p) => p.re.test(t)).map((p) => p.id);
 }
 
 module.exports = { scan, scanFile, proseOnly, LATTICE, displacementIn };

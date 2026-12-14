@@ -92,7 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.408 | An owner family with the wealth owns its home: the Ramones rent in Lake Merritt. Ruled 12-14: savings count, still the weekly chance | in-progress | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
+| engine.408 | An owner family with the wealth owns its home: the Ramones rent in Lake Merritt. Ruled 12-14: savings count, still the weekly chance | in-progress | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |

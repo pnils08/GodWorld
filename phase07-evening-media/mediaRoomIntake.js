@@ -646,20 +646,7 @@ function setupArticleValidation_(sheet) {
   sheet.setColumnWidth(6, 150);
 }
 
-function setupStorylineValidation_(sheet) {
-  // v2.1: Added holiday-related storyline types
-  var types = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['arc', 'question', 'thread', 'mystery', 'developing', 'seasonal', 'festival', 'sports'])
-    .build();
-  sheet.getRange('A2:A100').setDataValidation(types);
-
-  var priorities = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['urgent', 'high', 'normal', 'low', 'background'])
-    .build();
-  sheet.getRange('E2:E100').setDataValidation(priorities);
-
-  sheet.setColumnWidth(2, 300);
-}
+// setupStorylineValidation_ — removed pipeline.134 (2026-12-13): no caller; the Storyline_Tracker tab it set up is gone.
 
 function setupUsageValidation_(sheet) {
   var types = SpreadsheetApp.newDataValidation()

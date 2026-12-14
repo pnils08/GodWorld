@@ -45,7 +45,7 @@ pointers:
 | 1 | Full run on main (runner), triage list | rb | done 2026-12-13 — 357 pass, 4 fail (lib/mags.searchDisk, lib/wakePerception, scripts/testNeighborhoodLoop, scripts/wakeHealthPerception), 38 skipped because their code reaches a paid client (maraM1 among them: unverified, not run) |
 | 2 | Agents fix by cluster in worktrees; rb verifies each diff | rb · agents | done 2026-12-13 — all five back, verified at the line, landed (below) |
 | 3 | Engine-substrate fixes benched after engine.398 frees the sandbox | rb | first candidate LIVE 06:23 — stage 141 @276 (22 files at `e3c698c84`); second candidate LIVE 09:56 — stage 142 @277 (12 files at `92c206134`; bench: outcome tabs identical, 0 new Engine_Errors) |
-| 4 | Re-run the full suite on main; close | rb | suite done 2026-12-13 12:5x — 349 pass, 0 fail, 51 guard-skipped (`output/research-build/2026-12-13-sweep/main-suites-3.json`); close after the media-seen PROD push (after the live C120) |
+| 4 | Re-run the full suite on main; close | rb | done 2026-12-13 — media-seen LIVE stage 147 @282 (re-based on stage 146, i22d bench); suite on main 351 pass, 0 fail, 51 guard-skipped (`main-suites-5.json`) |
 
 ## Results (2026-12-13)
 
@@ -99,6 +99,7 @@ pointers:
 
 | Review | Lane | File | Result |
 |---|---|---|---|
+| Diff review, media-seen re-base + pipeline.134 Task 4 | agy | `output/antigravity/2026-12-13-review-i22d-diff.md` | SHIP; 2 NOTE checked at the line, not folded (no output change; the candidate was on the bench): unused `p` in `inferSeedFormat_`; a manual run with no LifeHistory_Log tab counts a line it did not log |
 
 ## Changelog
 
@@ -119,3 +120,5 @@ pointers:
 - 2026-12-13 (research-build) — Media-seen candidate (ca9ea7160, 2 files) bench PASS: 5 featured citizens got the approved line, fame identical. PROD after the live C120 (prod-push.sh ready, dry run clean).
 - 2026-12-13 (research-build) — Task 4: full suite on main after stages 141–142 — 349 pass, 0 fail, 51 guard-skipped. Left: the media-seen PROD push after the live C120, then close.
 - 2026-12-13 (research-build) — /dev/null was a regular file 06:23–13:11 (a world-view build renamed over it; git gc read its junk). Device restored, build.js guarded (`3f458f75e`); suite re-run after: 349 / 0 / 51 (main-suites-4.json), fsck clean.
+- 2026-12-13 (research-build) — Media-seen re-based: engine-sheet's stages 143–146 changed `processAdvancementIntake.js`; merged clean, re-benched with pipeline.134 Task 4 (i22d: three C121 fires on a six-row bench plant; arm a re-fired as a2 — it had trusted carry-forward props left by the previous bench). a2 vs b: only the three lines (Amara Osei featured, Harry Hayward profiled, Austin Reaves featured once for two rows) and their dial folds. LIVE stage 147 @282.
+- 2026-12-13 (research-build) — Three suites that broke on main after C120, each TEST/ENV: workLines (infrastructure.19 added an argument after the one it reads, `b3e07c821`), hoodTableCity (the dump is the city-sized table since C120; control rebuilt on the pre-133 shape, `484682c65`), articleContamination (the E102 athlete was archived at C120; fixture snapshot, `d340b30ea`). Suite 351 / 0 / 51. Closed.

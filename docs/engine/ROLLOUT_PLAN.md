@@ -82,6 +82,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.399 | The reported crime count LIVE @269. C120: 135 charges, 83 reported, reported clearance 0.34. Read C121 Sun 2026-12-20: the readers | live-observing | research-build | [[../plans/2026-12-12-the-reported-crime-count]] |
 | engine.400 | Crime record true-up LIVE @273. C120: court 28 cleared charges fined 321,916; kinds not read at the close. Read C121 Sun 2026-12-20 | live-observing | research-build | [[../plans/2026-12-12-crime-record-true-up]] |
 | engine.398 | Crime has victims LIVE @275. C120: incidents p46/v33/d56, expected 0.36 named, 0 named. Read C121 Sun 2026-12-20: the first named victim | live-observing | research-build | [[../plans/2026-12-13-crime-has-victims]] |
+| pipeline.134 | Storyline loop slim: all tasks done, LIVE stage 147; C120 registry PASS. Read Sat 2026-12-19: Saturday upsert clean, then close | live-observing | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -96,8 +97,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 | engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| infrastructure.22 | Broken code sweep: stages 141–142 LIVE, suite on main 349/0. Left: media-seen line to PROD after the live C120, then close | in-progress | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
-| pipeline.134 | Storyline loop slim: live part kept, 97 legacy rows removed (saved). Next: dead engine types on the next bench; dashboard panel waits | in-progress | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -105,6 +104,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 | engine.406 | Married citizens both on the ledger share one household; the engine joins the Ramones' four split rows. Live before C121, after engine.369 | ready | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
+| infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

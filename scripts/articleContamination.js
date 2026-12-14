@@ -276,4 +276,11 @@ function scanFile(file, opts) {
   return scan(fs.readFileSync(file, 'utf8'), opts);
 }
 
-module.exports = { scan, scanFile, proseOnly, LATTICE };
+// Builder 2026-12-14: the same gentrification frame, as a test on one passage (the daily show's pack drops a passage that
+// carries it before the hosts see it). Returns the ids of the patterns it carries.
+function displacementIn(text) {
+  const t = String(text || '');
+  return DISPLACEMENT.filter((p) => p.re.test(t)).map((p) => p.id);
+}
+
+module.exports = { scan, scanFile, proseOnly, LATTICE, displacementIn };

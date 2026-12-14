@@ -21,7 +21,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction; POP-00972 his call first | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | engine.408 | Savings count toward a home, still the weekly chance: LIVE @285 (stage 150). Read C121 Sun 2026-12-20: the savings count and the buyers | live-observing | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
 | engine.406 | Married citizens both on the ledger share one household: LIVE @284 (stage 149). Read C121 Sun 2026-12-20: the Ramones in two rows | live-observing | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |

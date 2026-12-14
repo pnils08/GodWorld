@@ -468,7 +468,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
   }
   const households = index(sources.households, 'HouseholdId', 'Household_Ledger');
-  const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || ''));
+  // a line under someone who left the city in an earlier cycle is on their record, not in this week's city (world-view/build.js awayBefore)
+  const awayBefore = new Set((sources.archive || []).filter(r => /^\d+$/.test(String(r.ExitCycle == null ? '' : r.ExitCycle).trim()) && Number(r.ExitCycle) < cycle && r.POPID && !ledger.has(r.POPID)).map(r => r.POPID));
+  const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || '') && !awayBefore.has(r.POPID));
+  const awayLines = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && awayBefore.has(r.POPID)).length;
+  if (awayLines) reports.push(`AWAY ${awayLines} line(s) this cycle under people who left the city earlier — on their record, not on the page`);
   const reflections = arr(sources.reflections, 'Reflection_Intake');
   const byPerson = new Map(), byReflection = new Map(), shownPeople = new Set();
   for (const row of life) {
@@ -643,6 +647,8 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         }
         if (Number(q?.c) > cycle) fail('future', `${where}.${field}`, `reflection C${q.c} is later than page C${cycle}`);
       }
+      // one answer, once (G-EC68): the same words from the same cycle never show twice on a card
+      { const once = new Set(); for (const [field, q] of quotes) { if (typeof q?.x !== 'string') continue; const k = Number(q.c) + '|' + q.x; if (once.has(k)) fail('saidTwice', `${where}.${field}`, `the same C${q.c} answer is on the card twice`); once.add(k); } }
       if (p.home !== undefined || p.hh !== undefined) {
         const home = households.get(l.HouseholdId);
         if (!home || p.hh !== l.HouseholdId || !p.home || !Array.isArray(p.home.with)) {

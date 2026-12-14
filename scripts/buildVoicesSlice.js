@@ -187,6 +187,30 @@ function pagesForPicks(pops, { root = K.ROOT, profiles, everyPage = lives.EVERY_
   return out;
 }
 
+// pipeline.131 Cut 8 (builder 2026-12-08: "Yes, workplace only"): for each citizen her pick resolved to a page, one plain
+// line of where they work — the employer's name, sector and hood, never a staff count or pay (her contract: "never a count,
+// never a statistic", media-extension.md:166). Only an Active row whose EmployerBizId resolves on Business_Ledger (the kit's
+// workOf rule); SELF_EMPLOYED / UNTRACKED / blank / Retired get no line. Fail-soft: no dump, no line. The W3 Packet only —
+// the roster at W1 stays as it was.
+function workForPages(pages, { root = K.ROOT, profiles, idx } = {}) {
+  const prof = profiles || K.loadProfiles(root);
+  const biz = idx || K.loadBizIndex(root);
+  const out = [];
+  const seen = new Set();
+  for (const f of pages || []) {
+    const pop = String(f && f.popid || '').toUpperCase();
+    if (!pop || seen.has(pop)) continue;
+    seen.add(pop);
+    const row = prof.get(pop);
+    const w = K.workOf(row, biz);
+    if (!w) continue;
+    const where = [w.sector, w.hood].filter(Boolean).join(', ');
+    out.push({ t: 'FACT', text: String(row.Name || '').trim() + ' works at ' + w.name + (where ? ' (' + where + ')' : '') + '.',
+      src: 'Simulation_Ledger ' + pop + ' EmployerBizId → Business_Ledger ' + w.bizId });
+  }
+  return out;
+}
+
 // Her memory of who she has run: written when a piece is filed, from the pages her picks resolved to.
 function recordRan(pagesFound, cycle, root = K.ROOT) {
   const covered = readCovered(root);
@@ -231,4 +255,4 @@ function main() {
 }
 if (require.main === module) main();
 module.exports = { SEAT, sitsOutWhenEmpty, loadSlice, buildVoicesSlice: buildSlice, writeVoicesSlice: W.write, loadVoicesSlice: loadSlice,
-  pagesForPicks, recordRan, ROSTER_SRC, isVoicesSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment, slicePaths: W.paths, isMedia, coveredPath };
+  pagesForPicks, workForPages, recordRan, ROSTER_SRC, isVoicesSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment, slicePaths: W.paths, isMedia, coveredPath };

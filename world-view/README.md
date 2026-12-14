@@ -767,6 +767,7 @@ Cap: 140 people per neighborhood (`CAP`; the busiest street has 124, so nobody i
 - Not yet: a citizen's own Supermemory page (`SMPageId`) in the person view. (The overview map is built, 2026-11-15: §The overview map.)
 - The sim holds no street address: a citizen has `Neighborhood` + `HouseholdId`; a household has `HousingType`, `MonthlyRent`.
 - Reflections: only rows with Cycle at or before the dumped cycle are used (the tab holds 12 rows stamped C119 — left out, not repaired), and a reporter's `filed:` / `graded:` receipts are not treated as something said. Newest usable rows are week 114; a card says which week the words are from.
+- One answer, once (2026-12-13, gap G-EC68): the intake tab can hold a person's same words twice in one Cycle; the page keeps the newest of them and the next different answer takes the place. Check rule `saidTwice`. The same words in another Cycle are another answer.
 - 36 shown people have no sex on the ledger; their card leaves it out.
 
 ## Reviews reconciled

@@ -157,9 +157,7 @@ function storyHookEngine_(ctx) {
       'seasonal': 'human_interest',
       'relationship': 'community',
       'archetype': 'human_interest',
-      'storyline-dormant': 'human_interest',
-      'storyline-priority': 'civic',
-      'storyline-mystery': 'shock_event',
+      // pipeline.134: storyline-dormant / -priority / -mystery out (no producer since engine.141)
       'initiative-passed': 'civic',
       'initiative-failed': 'civic',
       'initiative-swing': 'civic_opinion',

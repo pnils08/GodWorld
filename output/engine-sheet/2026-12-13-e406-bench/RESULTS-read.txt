@@ -1,0 +1,20 @@
+a: POP-01261 HH-0120-F008, POP-01262 HH-0120-F009, POP-01263 HH-0120-F010, POP-01264 HH-0120-F011
+b: POP-01261 HH-0120-F008, POP-01262 HH-0120-F009, POP-01263 HH-0120-F009, POP-01264 HH-0120-F008
+b HH-0120-F008: couple | ["POP-01261","POP-01264"] | 112027 | 10200450 | active | 
+b HH-0120-F009: couple | ["POP-01262","POP-01263"] | 84500 | 34012000503 | active | 
+b HH-0120-F010: couple | [] | 48000 |  | dissolved | 121
+b HH-0120-F011: couple | [] | 48000 |  | dissolved | 121
+ok   a: four rows
+ok   b: Amber with Brazen in F008
+ok   b: Bethany with Terrance in F009
+ok   b: F008 couple, members, income both, savings sum — 112027/10200450
+ok   b: F009 couple, members, income both, savings sum — 84500/34012000503
+ok   b: HH-0120-F010 dissolved, empty
+ok   b: HH-0120-F011 dissolved, empty
+ok   b: no dissolution / rent-burden hook in Lake Merritt at C121 — 
+ok   b: no rent line on the four at C121 — 
+ok   both arms: the Hayes pair in one row — HH-0120-F004/HH-0120-F004 ; HH-0120-F004/HH-0120-F004
+ok   Engine_Errors equal across arms — 10/10
+ghost-skipped in fire-a: 13
+ghost-skipped in fire-b: 13
+READ PASS

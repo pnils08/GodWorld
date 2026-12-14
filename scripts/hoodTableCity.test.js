@@ -118,7 +118,15 @@ if (fs.existsSync(DUMP)) {
   const shifts = shiftsOf(prev, real);
   assert('B a pure rescale yields 0 shifts from calculateDemographicShifts_', shifts.length === 0, JSON.stringify(shifts.slice(0, 3)));
   // Without the snapshot's k, the same week reads as every hood booming — the guard is load-bearing.
-  const unscaled = shiftsOf(pick5(before), real);
+  // The tracked dump is refreshed from live each week; since the first fire on pipeline.133 (C120) it IS the city-sized
+  // table, so k against a recent city figure is ≈1 and no restatement happens to guard. The control is built on the
+  // pre-133 shape instead: the same hoods at one ninth (the old table's ~11% of the city), tied to the city.
+  const old = {}; for (const h of Object.keys(before)) { old[h] = Object.assign({}, before[h]); COLS.forEach(c => { old[h][c] = Math.round(before[h][c] / 9); }); }
+  const oldBefore = clone(old), oldPrev = pick5(old);
+  const oldRes = tie(old, oldPrev, CITY_C119);
+  assert('B (control) the pre-133 shape restates by a large k', oldRes.k > 5, oldRes.k.toFixed(3));
+  assert('B (control) with its snapshot taking k, the restatement is no shift', shiftsOf(oldPrev, old).length === 0);
+  const unscaled = shiftsOf(pick5(oldBefore), old);
   assert('B (control) the unscaled snapshot reads the restatement as shifts', unscaled.length > 0, String(unscaled.length));
 
   // C. The week after: k ≈ 1.002 on a city-size table.

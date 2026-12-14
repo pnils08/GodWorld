@@ -451,7 +451,9 @@ function ensureEngine275Config_(ss) {
 
 var ENGINE369_CONFIG_SEEDS = [
   ['pensionShare', 0.40, 'engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)', 0, 1, false],
-  ['pensionShareMediaCivic', 0.60, 'engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)', 0, 1, false]
+  ['pensionShareMediaCivic', 0.60, 'engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)', 0, 1, false],
+  ['retireeCatchUpCycle', 121, 'engine.369 Task 3: the one Cycle at which every Retired citizen is brought onto retirement terms (quiet line, former employer, title, pension). 0 = never. Runs at this Cycle only', 0, 100000, true],
+  ['retireeKeepsJob', 'POP-00128,POP-00129,POP-00755', 'engine.369 Task 3: Retired citizens who still hold a job and keep their employer and title at the catch-up (builder 2026-12-08 Bubic, Rushing; 2026-12-09 Vermeer)', 'string', /^POP-\d+(\s*,\s*POP-\d+)*$/]
 ];
 
 function ensureEngine369Config_(ss) {

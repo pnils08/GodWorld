@@ -395,7 +395,10 @@ async function main() {
   }
 
   console.log(out.join('\n'));
-  process.exit(critical.length > 0 ? 1 : 0);
+  // Drain stdout before exiting: into a pipe (the run-cycle runner), process.exit() cut the report after the commit list
+  // (C120: 372 lines, no CRITICAL / RECOMMENDATION section on disk; the exit code was right).
+  const scanExit = critical.length > 0 ? 1 : 0;
+  process.stdout.write('', () => process.exit(scanExit));
 }
 
 if (require.main === module) {

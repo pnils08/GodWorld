@@ -1,0 +1,15 @@
+ok   a: no catch-up line — 
+ok   a: 0 Retired lines at C121 — 0
+ok   b: exactly one catch-up line — C121 {"retired":43,"lines":25,"employers":36,"titles":28,"pensions":33,"kept":3,"archiveRead":true}
+ok   b: the line is for C121 — C121 {"retired":43,"lines":25,"employers":36,"titles":28,"pensions":33,"kept":3,"archiveRead":true}
+ok   b: counts = live prediction — {"retired":43,"lines":25,"employers":36,"titles":28,"pensions":33,"kept":3,"archiveRead":true} vs {"retired":43,"lines":25,"employers":36,"titles":28,"pensions":33,"kept":3,"archiveRead":true}
+ok   b: Retired lines at C121 = predicted count — 25 vs 25
+ok   b: one line per predicted citizen, words exact — 
+ok   b: predicted cells hold at the end of C121 — 134 cells, 0 off
+ok   b2: no catch-up line at C122 — 1
+ok   b2: 0 Retired lines at C122 — 0
+ok   Engine_Errors: b and b2 add none over a — 10/10/10
+ghost-skipped in fire-a: 13
+ghost-skipped in fire-b: 13
+ghost-skipped in fire-b2: 0
+READ PASS

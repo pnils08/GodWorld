@@ -3351,7 +3351,8 @@ async function runWrite(assign) {
     const input = JSON.parse(JSON.stringify(angle.inputPacket));
     if (input.task && input.task.creativeBrief) input.task.creativeBrief.facts = [];   // the roster stays at W1
     input.known = (input.known || [])
-      .concat(pages.map(f => ({ t: 'FACT', text: f.text.replace(/\s+/g, ' ').trim(), src: f.src })));
+      .concat(pages.map(f => ({ t: 'FACT', text: f.text.replace(/\s+/g, ' ').trim(), src: f.src })))
+      .concat(voices.workForPages(pages));   // pipeline.131 Cut 8: where each picked citizen works — name only, no count
     voicesPicked = { angleInput: input, pages };
     log('Voices: ' + new Set(pages.map(f => f.popid)).size + ' picked citizen(s), ' + pages.length + ' page(s) whole into the Packet');
   }

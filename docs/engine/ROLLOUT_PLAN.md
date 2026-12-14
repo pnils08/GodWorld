@@ -103,7 +103,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.406 | Married citizens both on the ledger share one household; the engine joins the Ramones' four split rows. Live before C121, after engine.369 | ready | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
+| engine.406 | Married citizens both on the ledger share one household; the engine joins the Ramones' four split rows. Live before C121, after engine.369 | ready | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 

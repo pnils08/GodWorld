@@ -62,5 +62,20 @@ const ok = (c, n, d) => { if (c) { passed++; console.log('  ok   ' + n); } else 
   ok(/if \(!\(hk409r \? hhWorks409\[hk409r\] : works409\(row\)\)\) \{/.test(h), 'F: the household rule reads any member at work, else the citizen');
 }
 
+// agy e409 #2: a no-job title is no job — real calls on the shared rule
+{
+  const sb = { Logger: { log() {} }, console }; vm.createContext(sb);
+  vm.runInContext(R('utilities/workLines.js'), sb, { filename: 'workLines' });
+  ok(sb.workLineFits_('', 'student', 'Active', 20, '') === false && sb.worksAtAll_('', 'Student', 'Active', 20, '') === false, 'no-job title: an adult student with no employer has no work line');
+  ok(sb.workLineFits_('', 'Waterfront Resident', 'Active', 40, '') === false, 'no-job title: a resident');
+  ok(sb.workLineFits_('', 'Former MUBA player, Hall of Famer', 'Active', 55, '') === true, 'R11 stands: an Active Hall of Famer keeps the lines (Status trusted over the title)');
+  ok(sb.workLineFits_('', 'Barista', 'Active', 30, '') === true && sb.workLineFits_('BIZ-00001', 'student', 'Active', 20, '') === true, 'a titled adult with a job title keeps R2a; a student with an employer keeps the job');
+}
+// agy e409 #1: the household map skips members gone from the city
+{
+  const h = R('phase05-citizens/runHouseholdEngine.js');
+  ok(/if \(st409 === 'traded' \|\| st409 === 'pending' \|\| st409 === 'inactive'\) continue;/.test(h), 'F: a traded / pending / inactive member does not count as working for the house');
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

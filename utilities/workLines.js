@@ -81,8 +81,15 @@ function workLineFits_(employerBizId, roleType, status, age, unemployedSince) {
   if (c === 'self') return false;                       // R1: own work, no boss / coworkers / shift / paycheck
   if (retiredLife_(roleType, status)) return false;
   if (typeof age === 'number' && isFinite(age) && age < 18) return false; // R4: a teen's job lines need a job
-  return String(roleType == null ? '' : roleType).trim() !== '';    // R2a: the titled blank-employer adult
+  var rt409 = String(roleType == null ? '' : roleType).trim();
+  // engine.409 (agy e409 #2): a title that names no job — 'student', '… resident' (from the intake mint's own list,
+  // processAdvancementIntake.js MINT_NO_EMPLOYMENT_ROLE) — is no job; 49 Active 'student' adults with no employer drew
+  // boss / coworker / shift lines before this. The list's 'retired' / 'hall of famer' stay out: R11 (engine.380) trusts
+  // Status Active over a Former / Retired title (the three Hall of Famers keep their lines)
+  if (NO_JOB_TITLE_409_.test(rt409)) return false;
+  return rt409 !== '';    // R2a: the titled blank-employer adult
 }
+var NO_JOB_TITLE_409_ = /^student$|\bresident$/i;
 
 // R9: anyone who works — a work line's citizens and the self-employed.
 function worksAtAll_(employerBizId, roleType, status, age, unemployedSince) {

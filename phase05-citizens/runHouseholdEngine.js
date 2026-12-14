@@ -279,6 +279,8 @@ function runHouseholdEngine_(ctx) {
   var hhWorks409 = {};
   if (iHH409 >= 0) for (var w409 = 0; w409 < rows.length; w409++) {
     var hk409 = String(rows[w409][iHH409] || '').trim();
+    var st409 = iStatus >= 0 ? String(rows[w409][iStatus] || '').trim().toLowerCase() : '';
+    if (st409 === 'traded' || st409 === 'pending' || st409 === 'inactive') continue; // agy e409 #1: a member gone from the city does not work for the house
     if (hk409 && !hhWorks409[hk409] && works409(rows[w409])) hhWorks409[hk409] = true;
   }
   var WORK_SHIFT_LINE_409 = /juggled shifts|between work and/;

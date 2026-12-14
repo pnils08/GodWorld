@@ -123,8 +123,9 @@ console.log('\nengine.243 — crisis naming, the end of a crisis, and city memor
     sb.crisisArcName_('Temescal', ['retail vitality 3.1 (city 8.4)']) === 'The Temescal Retail Slide');
   check('sentiment alone is a hard stretch',
     sb.crisisArcName_('Brooklyn', ['sentiment 0.08 (city 0.36)']) === 'The Brooklyn Hard Stretch');
-  check('housing pressure names the squeeze',
-    sb.crisisArcName_('Eastlake', ['housing pressure 9.10 (city 3.10)']) === 'The Eastlake Housing Squeeze');
+  // engine.403 (ruled 2026-12-12): the housing number is demand, never a crisis sign — its name went with the channel.
+  check('a housing-number line names nothing (the channel and its name are gone)',
+    sb.crisisArcName_('Eastlake', ['housing pressure 9.10 (city 3.10)']) === '');
   check('unrecognised evidence yields NO name rather than an invented one',
     sb.crisisArcName_('Downtown', ['something the detector never emits']) === '');
   check('no name means the summary is left exactly as written',
@@ -208,6 +209,8 @@ console.log('\nengine.243 — crisis naming, the end of a crisis, and city memor
   const sb = sandbox();
   // exactly the bench state: CRISIS-110-ROCKRIDG carried in with NO name, detected
   // on hospitalizations + housing pressure (hospital is the dominant channel).
+  // Since engine.403 the housing number is no channel; an arc carried from before
+  // still holds the old phrase in its summary and must be named off the hospital line.
   const prev = { crisisArcs: [{
     arcId: 'CRISIS-110-ROCKRIDG', type: 'crisis', phase: 'early', tension: 5,
     neighborhood: 'Rockridge', domainTag: 'HEALTH', domain: 'HEALTH',
@@ -238,13 +241,17 @@ console.log('\nengine.243 — crisis naming, the end of a crisis, and city memor
     citizens: [], consecutiveBad: 0, consecutiveGood: 1, cycleCreated: 110,
     phaseStartCycle: 111, source: 'DETECTED'
   }], crisisMemory: [], hospitalEvents: [] };
-  // housing pressure is live in Rockridge this cycle but was NOT necessarily what
-  // the arc was detected on — the bench named it "Housing Squeeze" off exactly
-  // this, and got lucky. A live channel is never a naming source for a legacy arc.
-  const r = runCycle(sb, 113, { prev, bad: { 'Rockridge': { housingPressure: 9.5 } } });
+  // One channel is live in Rockridge this cycle but was NOT necessarily what the
+  // arc was detected on — the bench named it "Housing Squeeze" off exactly this,
+  // and got lucky. A live channel is never a naming source for a legacy arc.
+  // (engine.403: the housing number is no longer a channel, so the live channel
+  // here is crime; the housing number rides along at 9.5 and must count for nothing.)
+  const r = runCycle(sb, 113, { prev, bad: { 'Rockridge': { crimeIndex: 1.15, housingPressure: 9.5 } } });
   const arc = r.S.eventArcs[0];
   check('a live channel at recovery time never names a legacy arc',
-    arc.name.indexOf('Housing Squeeze') < 0, arc.name);
+    arc.name.indexOf('Crime Spike') < 0 && arc.name.indexOf('Housing Squeeze') < 0, arc.name);
+  check('the one live sign on the recovery line is crime, not the housing number',
+    /crime index/.test(arc.summary) && !/housing/.test(arc.summary), arc.summary);
   check('a legacy arc with no recoverable evidence is named from its domain',
     arc.name === 'The Rockridge Health Crisis', arc.name);
   check('the coarse name is marked as domain-precision, not a channel claim',
@@ -323,6 +330,33 @@ console.log('\nengine.243 — crisis naming, the end of a crisis, and city memor
   // no prose-to-person path left to fake a citizen. Guard that none returns.
   check('buildDeskPackets carries no prose name harvester',
     src.indexOf('function findKnownNamesInText_') < 0 && src.indexOf('getCitizenNamesFromDeskData') < 0);
+}
+
+// ── 8c. engine.403: housing demand is never a crisis sign ─────────────────
+{
+  const sb = sandbox();
+  // The C119 map's shape: four hoods pinned at 10 by growth, one at 8.5, the rest low.
+  const DEMAND = { 'Downtown': { housingPressure: 10 }, 'Fruitvale': { housingPressure: 10 },
+    'Jack London': { housingPressure: 10 }, 'Uptown': { housingPressure: 10 }, 'West Oakland': { housingPressure: 8.5 } };
+  ['Downtown', 'Fruitvale', 'Jack London', 'Uptown', 'West Oakland'].forEach(h => { if (NM.indexOf(h) < 0) throw new Error('fixture hood missing: ' + h); });
+  const quiet = runCycle(sb, 120, { bad: DEMAND });
+  check('four hoods at 10 with nothing else wrong: no crisis anywhere',
+    quiet.S.eventArcs.length === 0, JSON.stringify(quiet.S.eventArcs.map(a => a.summary)));
+  // The C114 Downtown week, replayed: a transit disruption and the hood at 10.
+  // Until engine.403 those were two channels and "The Downtown Transit Snarl" opened.
+  const transit = { disruptionOngoing: true, affectedHoods: ['Downtown'] };
+  const c114 = runCycle(sb, 114, { bad: DEMAND, transitState: transit });
+  check('a transit disruption in a hood at 10 is one sign, not a crisis',
+    c114.S.eventArcs.length === 0, JSON.stringify(c114.S.eventArcs.map(a => a.summary)));
+  check('no line anywhere cites the housing number',
+    JSON.stringify([c114.S.eventArcs, c114.S.worldEvents, c114.intents, c114.ripples]).indexOf('housing pressure') < 0);
+  // Two real signs still open a crisis in the same hood, and the housing number stays out of its words.
+  const real = runCycle(sb, 114, { bad: Object.assign({}, DEMAND, { 'Downtown': { housingPressure: 10, crimeIndex: 1.15 } }), transitState: transit });
+  check('transit disruption + a crime spike in the same hood still opens a crisis',
+    real.S.eventArcs.length === 1 && real.S.eventArcs[0].neighborhood === 'Downtown', JSON.stringify(real.S.eventArcs.map(a => a.summary)));
+  check('its summary carries the two real signs and not the housing number',
+    real.S.eventArcs.length === 1 && /transit disruption/.test(real.S.eventArcs[0].summary) && /crime/.test(real.S.eventArcs[0].summary) && !/housing/.test(real.S.eventArcs[0].summary),
+    real.S.eventArcs.length ? real.S.eventArcs[0].summary : 'no arc');
 }
 
 // ── 9. no dice were added ──────────────────────────────────────────────────

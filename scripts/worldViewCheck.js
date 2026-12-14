@@ -7,6 +7,7 @@
 // Explicitly listed businesses outside the street map are known-unplaced.
 // Missing placements on rendered streets still fail; no alias mapping is guessed.
 const fs = require('node:fs');
+const CITIZEN_ONLY = require('../utilities/setupSportsFeedValidation.js').EVENT_TRIGGER_CITIZEN_ONLY;
 const path = require('node:path');
 const vm = require('node:vm');
 const { isDeepStrictEqual: equal } = require('node:util');
@@ -36,7 +37,18 @@ function readSources(root) {
     reflections: readRows(path.join(beats, 'Reflection_Intake.jsonl')),
     businesses: readRows(path.join(beats, 'Business_Ledger.jsonl')),
     households: readRows(path.join(beats, 'Household_Ledger.jsonl')),
+    // the show's applied nights under this root (the run's own tree; a test's private tree has none)
+    undockedNights: (() => { try { return require('./undockedShowRecord.js').loadNights({ root: path.join(root, 'output', 'spacemolt-show') }); } catch (e) { return undefined; } })(),
+    casino: fs.existsSync(path.join(beats, 'Casino_Ledger.jsonl')) ? readRows(path.join(beats, 'Casino_Ledger.jsonl')) : [],
+    offices: fs.existsSync(path.join(beats, 'Civic_Office_Ledger.jsonl')) ? readRows(path.join(beats, 'Civic_Office_Ledger.jsonl')) : [],
+    hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
+    articles: (() => { try { return fs.readFileSync(path.join(root, 'archive/ARTICLE_INDEX.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } })(),
+    treasury: fs.existsSync(path.join(beats, 'City_Treasury.jsonl')) ? readRows(path.join(beats, 'City_Treasury.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
+    // the cold half of the ledger snapshot (scripts/dumpLedger.js, same stamp): the rows of everyone who has left.
+    // Absent in a test's private tree and before the first exit: nobody is read as gone.
+    archive: fs.existsSync(path.join(root, 'output/citizen_archive_snapshot.jsonl')) ? readRows(path.join(root, 'output/citizen_archive_snapshot.jsonl')) : [],
+    archiveMeta: fs.existsSync(path.join(root, 'output/citizen_archive_snapshot.meta.json')) ? readJson(path.join(root, 'output/citizen_archive_snapshot.meta.json')) : null,
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
     style: require(path.join(root, 'world-view/hoods.js')),
     // the engine's own list of stations by neighborhood (the page draws a rail line where it names one)
@@ -70,6 +82,9 @@ function readSources(root) {
     // check asks it, not the summary's table
     chaosCars: (() => { try { const m = readJson(path.join(beats, 'meta.json')); if (!m.rows || !('Chaos_Cars' in m.rows)) return undefined;
       return readRows(path.join(beats, 'Chaos_Cars.jsonl')).filter(r => String(r.CycleId) === String(m.cycle)); } catch (e) { return null; } })(),
+    // last week's rows (output/beats/prev/, the dump's other cycle): what "Since last week" (CHANGED) is read against
+    prev: (() => { try { const d = path.join(beats, 'prev'), rows = f => readRows(path.join(d, f + '.jsonl'));
+      return { meta: readJson(path.join(d, 'meta.json')), households: rows('Household_Ledger'), roster: rows('Employment_Roster'), bonds: rows('Relationship_Bonds'), businesses: rows('Business_Ledger') }; } catch (e) { return null; } })(),
     worldSummary: (() => { try { return fs.readFileSync(path.join(root, 'output', `world_summary_c${readJson(path.join(beats, 'meta.json')).cycle}.md`), 'utf8'); } catch (e) { return null; } })(),
   };
 }
@@ -94,6 +109,16 @@ const normalize = text => String(text || '').replace(/\s+/g, ' ').trim();
 const sexOf = value => ({ m: 'm', male: 'm', f: 'f', female: 'f' })[String(value || '').trim().toLowerCase()] || '';
 const validCycle = value => /^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
 
+// A trade's own room: the word the ledger row must carry (in its Sector or its Name) for the room to be drawn. Every
+// trade the furniture file can furnish has a line here; one without a line fails every business given that room.
+const ROOM_KIND = require('../world-view/room-kind.js'), ROOM_TRADES = ROOM_KIND.trades();
+// Hood variety (TECH=1; world-view/life-tech.js): what may stand on a street's pavement, by the sheet's own
+// Neighborhood_Map.BoomExposure, stated a second time here (build.js TECH_FURN) so a loosened table fails the check.
+const TECH_GADGETS = { born: ['robot', 'drone', 'sensor', 'dock', 'kiosk'], anchor: ['pillar', 'canopy', 'edge'], 'new-build': ['charger', 'locker'] };
+const TECH_DRESS = ['blocks', 'pavilions', 'bridge', 'fins', 'gardens'];
+const ROOM_WORDS = { laundry: /\blaundr/i, barber: /\bbarbers?\b/i, salon: /\bsalon\b|\bbraids?\b/i, school: /\bschool\b|\beducation\b|\btutoring\b|\bcollege\b/i,
+  nursery: /preschool|childcare|nursery/i, music: /\bmusic\b/i, gallery: /\bgallery\b/i, climb: /\bclimbing\b/i, gym: /\bgym\b|\bathletic club\b/i,
+  garage: /\bauto\b|\btires?\b|\btransmission\b/i, rowing: /\browing\b/i, kayak: /\bkayaks?\b|\bpaddle\b/i, print: /\bprint/i };
 function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   const failures = [];
   const fail = (code, where, message) => failures.push(`${code} ${JSON.stringify(where)}: ${String(message).replace(/[\r\n]+/g, ' ')}`);
@@ -118,6 +143,19 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   const simYear = engine.year(cycle);
   if (build.SIM_YEAR !== simYear) fail('year', 'SIM_YEAR', `expected engine year ${simYear}, got ${build.SIM_YEAR}`);
   const ledger = index(sources.ledger, 'POPID', 'Simulation_Ledger');
+  // GONE: someone the fire of this cycle took off the ledger (Citizen_Archive, ExitCycle = this cycle) can still have
+  // lines, printed pieces and a notice this week. Their identity is that archive row — only that row: an exit of
+  // another cycle, a row whose id is still on the ledger, or an archive snapshot of another cycle proves nobody.
+  // isGoneRow is the build's own test of a row (world-view/build.js), restated here so a loosened one fails
+  const isGoneRow = (o, c) => !!o && /^\d+$/.test(String(o.ExitCycle == null ? '' : o.ExitCycle).trim()) && Number(o.ExitCycle) === Number(c) && /^POP-\d{5}$/.test(String(o.POPID || ''));
+  const gone = new Map();
+  if ((sources.archive || []).length) {
+    if (Number(sources.archiveMeta?.cycle) !== cycle) fail('cycle', 'archiveMeta.cycle', `must match build cycle ${build.CYCLE}`);
+    else for (const r of sources.archive) if (isGoneRow(r, cycle) && !ledger.has(r.POPID)) {
+      if (gone.has(r.POPID)) fail('source', 'Citizen_Archive', `two rows have ${r.POPID} leaving in C${cycle}`);
+      gone.set(r.POPID, r);
+    }
+  }
   const businesses = index(sources.businesses, 'BIZ_ID', 'Business_Ledger');
   // CLUB (2026-11-28): with the cards file, a club's lockers are its Players-active cards, one each, the page lines
   // from that card, the name and role the ledger's when the card resolved to a person; inactive and coach entries
@@ -162,19 +200,221 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
   // A street's night out (work list I8): shown only when the street's own sheet row says the week is one (FirstFriday
-  // TRUE, or a Holiday its Scenes carry), at the weight its Scenes give. A look-test build (NIGHT=) is reported.
+  // TRUE, or the row's Holiday), at the weight its Scenes give (0: said in the top line, nothing drawn). A look-test build (NIGHT=) is reported.
   {
     const rows = readRows(path.join(process.env.BEATS ? path.resolve(process.env.BEATS) : path.join(__dirname, '..', 'output', 'beats'), 'Neighborhood_Map.jsonl')).filter(r => String(r.Cycle) === String(build.data.cycle)), on = [];
     build.data.hoods.forEach(h => {
       const n = h.night; if (!n) return;
       if (n.test) { on.push(h.name + ' (look-test)'); return; }
       const row = rows.find(r => r.Neighborhood === h.name), sc = {}; String((row || {}).Scenes || '').split(',').forEach(t => { const m = t.trim().match(/^([A-Za-z]+):(\d+)$/); if (m) sc[m[1]] = +m[2]; });
-      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n && sc[n.n] > 0);
+      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n);
       if (!ok) fail('night', h.name, `drawn as on ${n.n}; the sheet row does not say so`);
       else if (n.w !== (sc[n.n] || 0)) fail('night', h.name, `${n.n} weight ${n.w}, the sheet's Scenes give ${sc[n.n] || 0}`);
+      else if (n.also !== undefined && !(n.n === 'FirstFriday' && String(row.Holiday || '').trim() && String(row.Holiday).trim() !== 'none' && !(sc[String(row.Holiday).trim()] > 0))) fail('night', h.name, `also says ${n.also}; the sheet row has no undressed holiday beside the First Friday`);
       else on.push(`${h.name} ${n.label} ${n.w}`);
     });
     if (on.length) reports.push('a night out: ' + on.join(', '));
+  }
+  // Last night at a place: a business's `night` list is the cycle's night lines (source:prevEvening) whose tag names it
+  // (biz:<id>), person and words as the row has them, each once; a person's `ln` is the business their first such line names.
+  // Paid to the city: a person's `paid` lines are the cycle's City_Treasury rows whose Note names them.
+  {
+    const cyc = String(build.data.cycle), nights = new Map(), first = new Map();
+    for (const r of (sources.life || [])) { const tags = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || tags.indexOf('source:prevEvening') < 0) continue;
+      const bid = (tags.find(t => t.indexOf('biz:') === 0) || '').slice(4).trim(); if (!bid) continue; if (!nights.has(bid)) nights.set(bid, []); nights.get(bid).push(r); if (!first.has(r.POPID)) first.set(r.POPID, bid); }
+    const tres = (sources.treasury || []).filter(r => String(r.Cycle) === cyc), money = n => '$' + Math.round(n).toLocaleString('en-US'), noPop = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+    const seen = new Set();
+    build.data.hoods.forEach(h => {
+      (h.biz || []).forEach(b => { if (!b) return; const want = (nights.get(b.id) || []).slice(), got = b.night || []; if (want.length) seen.add(b.id);
+        if (got.length !== want.length) fail('night', `${h.name}/${b.id}`, `${want.length} night lines name this business, ${got.length} on its panel`);
+        for (const g of got) { const i = want.findIndex(r => r.POPID === g.id && String(r.EventText).trim() === g.x); if (i < 0) fail('night', `${h.name}/${b.id}`, `no night line of this cycle names this business for ${g.id}: ${String(g.x).slice(0, 60)}`); else want.splice(i, 1); } });
+      (h.people || []).forEach(p => { if ((p.ln || '') !== (first.get(p.id) || '')) fail('night', `${h.name}/${p.id}`, `their night line names ${first.get(p.id) || 'no business'}, the page has ${p.ln || 'none'}`);
+        const owe = tres.filter(r => Number(r.Amount) > 0 && (/POP-\d+/.exec(String(r.Note || '')) || [])[0] === p.id).map(r => 'Paid the city ' + money(Number(r.Amount)) + ': ' + noPop(r.Note) + ', week ' + cyc + '.');
+        if (JSON.stringify(p.paid || []) !== JSON.stringify(owe)) fail('paid', `${h.name}/${p.id}`, `City_Treasury gives ${owe.length} line(s) naming them, the page has ${JSON.stringify(p.paid || []).slice(0, 90)}`); });
+    });
+    // In the paper: a person's `paper` lines are the printed pieces (published: true) of this cycle or the one before
+    // that name them in the article index — cycle, headline and byline as the index has them, each piece once.
+    const printed = (sources.articles || []).filter(a => a && a.published === true && (a.cycle === +cyc || a.cycle === +cyc - 1) && String(a.title || '').trim());
+    let inPaper = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      const want = printed.filter(a => (a.citizens || []).some(c => c && c.popid === p.id && String(c.name || '').trim() === p.n)), got = p.paper || [], left = want.slice(); if (got.length) inPaper++;
+      if (got.length !== want.length) fail('paper', `${h.name}/${p.id}`, `${want.length} printed piece(s) name them, ${got.length} on the page`);
+      for (const g of got) { const i = left.findIndex(a => a.cycle === g.c && String(a.title).trim() === g.t && String(a.byline || '').trim() === (g.by || '')); if (i < 0) fail('paper', `${h.name}/${p.id}`, `no printed piece names them with this headline: ${String(g.t).slice(0, 60)}`); else left.splice(i, 1); }
+    }));
+    if (inPaper) reports.push('in the paper: ' + inPaper + ' people');
+    if (seen.size) reports.push('last night: ' + seen.size + ' businesses named');
+    // City hall: `worked` is each seat an Initiative_Tracker row names as working it this cycle (LastWorkCycle, LastWorkSeat:
+    // civic-office-council-d<N> the District N seat, civic-office-mayor the mayor), holder from the offices row; `money`
+    // is the cycle's City_Treasury rows in order, amount, counterparty and note (less a citizen's id) as written.
+    const act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active');
+    const wantW = []; for (const r of (sources.initiatives || [])) { if (String(r.LastWorkCycle || '').trim() !== cyc || !String(r.Name || '').trim()) continue;
+      for (const sid of String(r.LastWorkSeat || '').split(',').map(x => x.trim())) { const d = /^civic-office-council-d(\d+)$/.exec(sid);
+        const row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && String(a.Type || '').trim().toLowerCase() === 'elected') : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title || '').trim())) : null;
+        if (row) wantW.push({ t: d ? 'District ' + d[1] : String(row.Title).trim(), n: String(row.Holder).trim(), init: String(r.Name).trim() }); } }
+    build.data.hoods.forEach(h => (h.biz || []).forEach(b => { if (!b || !b.offices) return;
+      const got = b.offices.worked || [], left = wantW.slice();
+      if (got.length !== left.length) fail('worked', h.name, `${left.length} seat-and-initiative pairs worked this cycle on Initiative_Tracker, ${got.length} at ${b.n}`);
+      for (const g of got) { if (/civic-office|proj-/.test(JSON.stringify(g))) fail('worked', h.name, 'a seat id is printed'); const i = left.findIndex(w => w.t === g.t && w.n === g.n && w.init === g.init); if (i < 0) fail('worked', h.name, `no initiative row of this cycle says ${g.t} ${g.n} worked ${g.init}`); else left.splice(i, 1); }
+      const m = b.offices.money, rows = (m && m.rows) || [];
+      if (rows.length !== tres.length) fail('money', h.name, `${tres.length} City_Treasury rows this cycle, ${rows.length} at ${b.n}`);
+      else tres.forEach((r, i) => { const g = rows[i]; if (g.amt !== (Number(r.Amount) || 0) || g.cp !== String(r.Counterparty || '').trim() || g.note !== noPop(r.Note)) fail('money', h.name, `row ${i + 1} is not the treasury's: ${JSON.stringify(g).slice(0, 100)}`);
+        const ini = (sources.initiatives || []).find(x => String(x.InitiativeID || '').trim() === g.cp); if ((g.init || '') !== ((ini && String(ini.Name || '').trim()) || '')) fail('money', h.name, `row ${i + 1} names an initiative the tracker does not give that id`); });
+      if (tres.length && (!m || m.bal !== (Number(tres[tres.length - 1].BalanceAfter) || 0))) fail('money', h.name, 'the balance is not the last row\'s BalanceAfter');
+      reports.push('city hall: ' + got.length + ' seat(s) at work, ' + rows.length + ' treasury row(s)');
+    }));
+  }
+  // City hall's seats are the active Civic_Office_Ledger rows, each once, title and holder as the row has them;
+  // the game notice's count is the distinct people with an open sports slip on that club.
+  {
+    const act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+    const halls = []; build.data.hoods.forEach(h => (h.biz || []).forEach(b => { if (b && b.offices) halls.push([h.name, b]); }));
+    for (const [hn, b] of halls) {
+      const shown = [].concat(b.offices.elected || [], b.offices.council || [], b.offices.appointed || []), left = act.slice();
+      if (shown.length !== act.length) fail('offices', hn, `${act.length} active seats on Civic_Office_Ledger, ${shown.length} listed at ${b.n}`);
+      for (const m of shown) {
+        const i = left.findIndex(r => String(r.Holder).trim() === m.n && (m.id || '') === (/^POP-\d+$/.test(String(r.PopId || '').trim()) ? String(r.PopId).trim() : '') && (String(r.Title).trim() === m.t || (/^D\d+$/i.test(String(r.District || '').trim()) && m.t === 'District ' + String(r.District).replace(/\D/g, ''))));
+        if (i < 0) fail('offices', hn, `no active seat says ${m.t}: ${m.n}`); else left.splice(i, 1);
+      }
+    }
+    if (halls.length) reports.push('city hall: ' + act.length + ' active seats listed');
+    const bets = build.data.bets;
+    if (bets !== undefined) for (const club of ['oaks', 'as']) {
+      const ids = new Set((sources.casino || []).filter(r => String(r.Status).trim() === 'open' && Number(r.Stake) > 0 && /^POP-\d+$/.test(String(r.POPID || '').trim()) && String(r.MarketId || '').indexOf('sports:') === 0 && (String(r.MarketId).indexOf('oaks') >= 0 ? 'oaks' : 'as') === club).map(r => String(r.POPID).trim()));
+      const B = bets[club] || {};
+      if (B.all !== ids.size) fail('bets', club, `${ids.size} people have an open slip on the club, the notice says ${B.all}`);
+      build.data.hoods.forEach(h => { const n = (h.people || []).filter(p => ids.has(p.id)).length; if (((B.hoods || {})[h.name] || 0) !== n) fail('bets', club, `${n} of them are shown on ${h.name}, the notice says ${(B.hoods || {})[h.name] || 0}`); });
+    }
+  }
+  // MONEY (follow the money down the street, 2026-12-13; build.js data.money, only with MONEY=1): for an initiative with a
+  // notice, the City_Treasury rows of this cycle whose Counterparty is its InitiativeID, in the tab's order, amount and
+  // note as city hall has them; and what is left (BudgetRemaining of BudgetTotal, the tracker row's own numbers) only
+  // where the tab carries an APPROPRIATION or PREFUNDED row for that id. Every initiative with a notice and such a row
+  // or such funding is there; nothing else is.
+  const imoney = build.data?.money;
+  if (imoney !== undefined) {
+    if (!imoney || typeof imoney !== 'object' || Array.isArray(imoney)) fail('imoney', 'data.money', 'expected an object');
+    else {
+      const wsp = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), noPopM = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
+      const tab = sources.treasury || [], now = tab.filter(r => String(r.Cycle) === String(build.CYCLE));
+      const funded = new Set(tab.filter(r => /^(APPROPRIATION|PREFUNDED)$/.test(wsp(r.Entry)) && wsp(r.Counterparty)).map(r => wsp(r.Counterparty)));
+      // the initiatives with a notice, from the tracker (the notices rule's own filter: a Name and a Status, not failed; it proves each is on the page)
+      const noted = new Set(); for (const r of sources.initiatives || []) { const st = wsp(r.Status).toLowerCase(); if (wsp(r.Name) && st && st !== 'failed' && wsp(r.InitiativeID)) noted.add(wsp(r.InitiativeID)); }
+      const want = {};
+      for (const r of sources.initiatives || []) {
+        const id = wsp(r.InitiativeID); if (!id || !noted.has(id)) continue;
+        const rows = now.filter(t => wsp(t.Counterparty) === id).map(t => ({ amt: Number(t.Amount) || 0, cp: id, note: noPopM(t.Note) }));
+        const o = {}; if (rows.length) o.rows = rows;
+        const left = wsp(r.BudgetRemaining), of = wsp(r.BudgetTotal);
+        if (funded.has(id) && left !== '' && isFinite(Number(left)) && of !== '' && Number(of) > 0 && Number(left) >= 0 && Number(left) <= Number(of)) { o.left = Number(left); o.of = Number(of); }
+        if (o.rows || o.left != null) want[id] = o;
+      }
+      for (const [id, got] of Object.entries(imoney)) {
+        if (!want[id]) { fail('imoney', id, noted.has(id) ? 'no treasury row of this cycle names it and the treasury never funded it' : 'no initiative notice on the page has this id'); continue; }
+        if (!equal(got, want[id])) fail('imoney', id, `the page holds ${JSON.stringify(got).slice(0, 140)}, the rows give ${JSON.stringify(want[id]).slice(0, 140)}`);
+      }
+      for (const id of Object.keys(want)) if (!imoney[id]) fail('imoney', id, 'the rows give it money to show, the page shows none');
+      reports.push(`MONEY ${Object.keys(imoney).length} initiative notice(s) carry city money: ${Object.keys(imoney).map(id => id + (imoney[id].rows ? ' ' + imoney[id].rows.length + ' row(s)' : '') + (imoney[id].left != null ? ' left' : '')).join(', ')}`);
+    }
+  }
+  // A seat's week (SEATWEEK): a person's `sw` is each pair "Worked this week" is made of whose seat row carries their POPID
+  // — the seat (District N / Mayor), the initiative's Name, and the streets its AffectedNeighborhoods names, in the
+  // tracker's order; nobody else carries one. With the switch off nobody carries one at all.
+  {
+    const cyc = String(build.data.cycle), act = (sources.offices || []).filter(r => String(r.Status || '').trim().toLowerCase() === 'active' && String(r.Title || '').trim() && String(r.Holder || '').trim());
+    const want = new Map();
+    for (const r of (sources.initiatives || [])) { if (String(r.LastWorkCycle || '').trim() !== cyc || !String(r.Name || '').trim()) continue;
+      for (const sid of String(r.LastWorkSeat || '').split(',').map(x => x.trim())) { const d = /^civic-office-council-d(\d+)$/.exec(sid);
+        const row = d ? act.find(a => String(a.District || '').trim().toUpperCase() === 'D' + d[1] && String(a.Type || '').trim().toLowerCase() === 'elected') : sid === 'civic-office-mayor' ? act.find(a => /^mayor$/i.test(String(a.Title || '').trim())) : null;
+        const id = row && String(row.PopId || '').trim(); if (!row || !/^POP-\d+$/.test(id)) continue;
+        if (!want.has(id)) want.set(id, []);
+        want.get(id).push({ t: d ? 'District ' + d[1] : String(row.Title).trim(), i: String(r.Name).trim(), s: String(r.AffectedNeighborhoods || '').split(/\s*[,;]\s*/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean) }); } }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (!build.SEATWEEK) { if (p.sw !== undefined) fail('seatweek', p.id, 'carries a seat\'s week with the switch off'); return; }
+      if (p.sw !== undefined && /civic-office|proj-/.test(JSON.stringify(p.sw))) fail('seatweek', p.id, 'a seat id is printed');
+      if (!equal(p.sw || null, want.get(p.id) || null)) fail('seatweek', p.id, `the page says ${JSON.stringify(p.sw || null).slice(0, 160)}; the tracker and the offices record say ${JSON.stringify(want.get(p.id) || null).slice(0, 160)}`);
+      if (p.sw) n++;
+    }));
+    if (build.SEATWEEK) reports.push('seat week: ' + n + ' holder(s) on a street with their seat\'s work this week (' + want.size + ' holder(s) worked)');
+  }
+  // Who was seen (SEEN, 2026-12-13; build.js data.seen, only with SEEN=1): data.seen[<id>] is, for someone on a street,
+  // every LifeHistory_Log row of this cycle tagged evening:sawFamous whose seen:<POPID> tag is theirs — never the
+  // sentence — grouped by place in the log's order: { at: the Business_Ledger Name of the business the row names by id
+  // (biz:, else PlaceId, else place:) } or { st: its nh: street } when it names no business on the ledger, and by: the
+  // sighters ({ id: POPID, n: the row's Name, else the name on record }) in the log's order, once each. A seen id with no
+  // ledger or gone-this-cycle row, or the sighter's own id, gives nothing; nobody else carries a sighting.
+  {
+    const seen = build.data?.seen;
+    if (seen !== undefined) {
+      if (!seen || typeof seen !== 'object' || Array.isArray(seen)) fail('seen', 'data.seen', 'expected an object');
+      else {
+        const cyc = String(build.CYCLE), onStreet = new Set();
+        for (const h of build.data.hoods || []) for (const p of h?.people || []) if (p?.id) onStreet.add(p.id);
+        const recName = id => { const row = ledger.get(id) || gone.get(id); return row ? nameOf(row).trim() : ''; };
+        const want = new Map();
+        for (const r of sources.life || []) {
+          if (String(r.Cycle) !== cyc || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+          const tags = String(r.EventTag || '').split('|').map(t => t.trim());
+          if (!tags.includes('evening:sawFamous')) continue;
+          const val = pre => { for (const t of tags) if (t.startsWith(pre)) return t.slice(pre.length).trim(); return ''; };
+          const who = val('seen:'), by = String(r.POPID || '').trim();
+          if (!/^POP-\d+$/.test(who) || !by || who === by || !recName(who) || !onStreet.has(who)) continue;
+          const n = String(r.Name || '').trim() || recName(by); if (!n) continue;
+          const bid = val('biz:') || String(r.PlaceId || '').trim() || val('place:'), B = bid ? businesses.get(bid) : null, st = val('nh:');
+          const key = B ? 'b:' + bid : st ? 's:' + st : null; if (!key) continue;
+          if (!want.has(who)) want.set(who, new Map());
+          const places = want.get(who);
+          if (!places.has(key)) places.set(key, B ? { at: String(B.Name || '').trim(), by: [] } : { st, by: [] });
+          const e = places.get(key); if (!e.by.some(x => x.id === by)) e.by.push({ id: by, n });
+        }
+        for (const [id, got] of Object.entries(seen)) {
+          if (!onStreet.has(id)) { fail('seen', id, 'shown as seen, and they are on no street of the page'); continue; }
+          if (!want.has(id)) { fail('seen', id, 'shown as seen, and no row of this cycle tags them seen'); continue; }
+          const w = Array.from(want.get(id).values());
+          if (!equal(got, w)) fail('seen', id, `the page says ${JSON.stringify(got).slice(0, 200)}; the rows say ${JSON.stringify(w).slice(0, 200)}`);
+        }
+        for (const id of want.keys()) if (!seen[id]) fail('seen', id, 'rows of this cycle tag them seen; the page shows none');
+        reports.push(`SEEN ${want.size} person(s) on a street tagged seen last night: ${Array.from(want).map(([id, m]) => recName(id) + ' (' + Array.from(m.values()).map(e => (e.at || e.st) + ' by ' + e.by.length).join(', ') + ')').join('; ') || 'none'}`);
+      }
+    }
+  }
+  // This week against last (CHANGED): a person's `chg` is, in order, what two rows say changed — their one active
+  // household's street (when it is the ledger's home this week) and HousingType, each bond row of the same BondId and
+  // pair whose Status moved — "<field>: <last week> last week, <this week> this week." as the rows write them; none when
+  // a line of theirs this week already says it (a move, wedding, divorce, birth or death, a home bought or sold;
+  // ConnectionWithdrawn / ConnectionMaintained naming the other by id); none for or about someone who left the ledger
+  // this week; none at all when prev/ is not the week before. Nobody carries a work line.
+  {
+    const t = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), cyc = String(build.data.cycle), P = sources.prev, want = new Map();
+    const fresh = P && Number(P.meta && P.meta.cycle) === Number(cyc) - 1;
+    if (build.CHANGED && fresh) {
+      const heads = new Map();
+      for (const r of (sources.life || [])) { if (String(r.Cycle) !== cyc || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+        const tags = String(r.EventTag || '').split('|'), cp = tags.find(x => x.indexOf('contactPopId:') === 0);
+        if (!heads.has(r.POPID)) heads.set(r.POPID, []); heads.get(r.POPID).push({ h: tags[0], wi: t(r.WithPopId) || (cp ? t(cp.slice(13)) : '') }); }
+      const said = (id, re) => (heads.get(id) || []).some(x => re.test(x.h)), add = (id, e) => { if (!want.has(id)) want.set(id, []); want.get(id).push(e); };
+      const was = (a, b) => a + ' last week, ' + b + ' this week.';
+      const homeOf = rows => { const m = new Map(); for (const h of (rows || [])) { if (t(h.Status).toLowerCase() !== 'active') continue; let mem = []; try { mem = JSON.parse(h.Members || '[]'); } catch (e) { mem = []; } for (const id of (Array.isArray(mem) ? mem : [])) m.set(id, m.has(id) ? null : h); } return m; };
+      const hPrev = homeOf(P.households);
+      homeOf(sources.households).forEach((b, id) => { const a = hPrev.get(id), L = ledger.get(id); if (!a || !b || !L || gone.has(id)) return; const x = [];
+        if (t(a.Neighborhood) && t(b.Neighborhood) && t(a.Neighborhood) !== t(b.Neighborhood) && t(b.Neighborhood) === t(L.Neighborhood)) x.push('Home street: ' + was(t(a.Neighborhood), t(b.Neighborhood)));
+        if (t(a.HousingType) && t(b.HousingType) && t(a.HousingType) !== t(b.HousingType)) x.push('Home: ' + was(t(a.HousingType), t(b.HousingType)));
+        if (x.length && !said(id, /^(Relocation|Sports-Moved|Wedding|Divorce|Birth|Death)|^(Home|LifeEvent-Home-(Up|Down)-L)$/)) x.forEach(s => add(id, { x: s })); });
+      const bPrev = new Map((P.bonds || []).map(r => [t(r.BondId), r])), nm = id => nameOf(ledger.get(id) || gone.get(id) || {});
+      for (const r of (sources.bonds || [])) { const o = bPrev.get(t(r.BondId)); if (!o || t(o.CitizenA) !== t(r.CitizenA) || t(o.CitizenB) !== t(r.CitizenB)) continue;
+        const a = t(o.Status).toLowerCase(), b = t(r.Status).toLowerCase(), A = t(r.CitizenA), B = t(r.CitizenB); if (!a || !b || a === b || !/^POP-\d+$/.test(A) || !/^POP-\d+$/.test(B) || A === B) continue;
+        if (gone.has(A) || gone.has(B)) continue;   // someone who left the ledger this week: their exit is what is said
+        const tag = b === 'dormant' ? 'ConnectionWithdrawn' : b === 'active' ? 'ConnectionMaintained' : '';
+        for (const [me, other] of [[A, B], [B, A]]) { const n = nm(other); if (!n) continue; if (tag && (heads.get(me) || []).some(x => x.h === tag && x.wi === other)) continue; add(me, { x: 'Tie with ' + n + ': ' + was(a, b), id: other, n }); } }
+    }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (p.chg !== undefined && !build.CHANGED) { fail('changed', p.id, 'carries a change since last week with the switch off'); return; }
+      if (!build.CHANGED) return;
+      if (!equal(p.chg || null, want.get(p.id) || null)) fail('changed', p.id, `the page says ${JSON.stringify(p.chg || null).slice(0, 160)}; last week's and this week's rows say ${JSON.stringify(want.get(p.id) || null).slice(0, 160)}`);
+      if (p.chg) n++;
+    }));
+    if (build.CHANGED) reports.push(fresh ? 'since last week: ' + n + ' people on a street with a change two rows prove' : 'since last week: not read, output/beats/prev/ is not the week before (' + (P && P.meta ? P.meta.cycle : 'none') + ')');
   }
   // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
   // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
@@ -210,7 +450,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   // this week, by the show's own reader; named and given a role as the ledger has them; the line is that reader's own.
   {
     const u = build.data?.undocked; let U = null, nights = null;
-    try { U = require('./undockedShowRecord.js'); nights = U.loadNights().filter(n => n.cycle <= Number(build.data.cycle)); } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
+    try { U = require('./undockedShowRecord.js'); nights = (Array.isArray(sources.undockedNights) ? sources.undockedNights : U.loadNights()).filter(n => n.cycle <= Number(build.data.cycle)); /* sources.undockedNights: a test's own nights; the run reads the show's record */ } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
     if (nights) {
       const n = nights[nights.length - 1];
       if (!n) { if (u) fail('undocked', u.id, 'a pilot is shown and the show has no applied night'); }
@@ -228,7 +468,11 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
   }
   const households = index(sources.households, 'HouseholdId', 'Household_Ledger');
-  const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^CareerState/.test(r.EventTag || ''));
+  // a line under someone who left the city in an earlier cycle is on their record, not in this week's city (world-view/build.js awayBefore)
+  const awayBefore = new Set((sources.archive || []).filter(r => /^\d+$/.test(String(r.ExitCycle == null ? '' : r.ExitCycle).trim()) && Number(r.ExitCycle) < cycle && r.POPID && !ledger.has(r.POPID)).map(r => r.POPID));
+  const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || '') && !awayBefore.has(r.POPID));
+  const awayLines = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && awayBefore.has(r.POPID)).length;
+  if (awayLines) reports.push(`AWAY ${awayLines} line(s) this cycle under people who left the city earlier — on their record, not on the page`);
   const reflections = arr(sources.reflections, 'Reflection_Intake');
   const byPerson = new Map(), byReflection = new Map(), shownPeople = new Set();
   for (const row of life) {
@@ -240,6 +484,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     byReflection.get(row.POPID).push(row);
   }
   for (const issue of arr(build.canonProblems, 'canonProblems')) fail('canon', 'build', issue);
+  // a switch on and the page without what it adds, or off and with it: the build's own switch (exported) against its data
+  for (const [sw, key] of [['TECH', 'tech'], ['SLIPS', 'slips'], ['MONEY', 'money'], ['NIGHTPART', 'nightPart'], ['PAIR', 'pair'], ['SEEN', 'seen']]) if (typeof build[sw] === 'boolean' && build[sw] !== (build.data?.[key] !== undefined)) fail('switch', sw, build[sw] ? `built with ${sw}=1 and the page carries no data.${key}` : `built without ${sw} and the page carries data.${key}`);
+  // a street counts for hood variety when its entry is there and, on a page built by default (build.TECH_ONLY_YES), carries `yes`
+  const techCounts = te => !!te && (!build.TECH_ONLY_YES || !!te.yes);
+  if (build.data?.tech) for (const [n, te] of Object.entries(sources.style?.TECH || {}).filter(e => techCounts(e[1]))) { // every hood-variety entry hangs off phrases of the canon file (with the switch: an idea left off never fails the page)
+    const why = Array.isArray(te?.why) ? te.why : [];
+    if (!why.length) fail('tech', n, 'a tech entry with no canon phrase');
+    for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', n, `tech phrase absent from canon: ${w}`);
+  }
   if (typeof sources.canon !== 'string' || !sources.canon.trim()) fail('canon', 'INSTITUTIONS.md', 'missing canon text');
   const hoods = arr(build.data?.hoods, 'data.hoods');
   if (!hoods.length) fail('shape', 'data.hoods', 'no neighborhoods rendered');
@@ -253,10 +506,54 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (!st || typeof st.q !== 'string' || !st.q || !sources.canon?.includes(st.q)) {
       fail('canon', h.name, 'missing drawing entry or phrase absent from INSTITUTIONS.md');
     }
-    if (!equal(build.data?.style?.[h.name], st)) fail('canon', h.name, 'rendered style differs from hoods.js');
+    // a page built without the look carries none of it: its style is hoods.js less the look (build.js)
+    const stOnPage = build.data?.look || !st?.look ? st : { ...st, look: undefined };
+    if (!equal(build.data?.style?.[h.name], stOnPage)) fail('canon', h.name, 'rendered style differs from hoods.js');
+    if (!build.data?.look && build.data?.style?.[h.name]?.look) fail('look', h.name, 'a street look on a page built without the look');
     for (const key of st?.set || []) {
       const landmark = sources.style?.LANDMARKS?.[key];
       if (landmark && !sources.canon?.includes(landmark)) fail('canon', h.name, `landmark absent from canon: ${landmark}`);
+    }
+    // The street's own dress (hoods.js look; not drawn on a page built with LOOK=0): every entry names at least one
+    // phrase of the canon file, and each is in it. New-build walls and pavement furniture are on a page only when the
+    // look is on.
+    if (st?.look) {
+      const why = Array.isArray(st.look.why) ? st.look.why : [];
+      if (!why.length) fail('look', h.name, 'a look with no canon phrase');
+      for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('look', h.name, `look phrase absent from canon: ${w}`);
+    }
+    // Hood variety (TECH=1): a street wears it only where hoods.js TECH has an entry for it, every phrase of which is in
+    // canon, and the sheet's BoomExposure for the cycle names its pavement pieces (TECH_GADGETS) with a BoomIndex above
+    // 0. A page built without the switch carries none of it.
+    const tk = h.lay?.tech;
+    if (tk && !build.data?.tech) fail('tech', h.name, 'hood variety on a page built without it');
+    const te = sources.style?.TECH?.[h.name], row = te || tk ? arr(sources.nmap || [], 'Neighborhood_Map').find(r => r.Neighborhood === h.name && String(r.Cycle) === String(build.CYCLE)) : null;
+    // with the switch, every street the rule gives it wears it (build.js layout: an entry, a label TECH_GADGETS has, a BoomIndex above 0)
+    if (!tk && build.data?.tech && techCounts(te) && row && TECH_GADGETS[String(row.BoomExposure ?? '').trim()] && Number(row.BoomIndex) > 0) fail('tech', h.name, 'an entry, the sheet\'s label and a BoomIndex above 0, and the street does not wear it');
+    if (tk) {
+      if (!te) fail('tech', h.name, 'hood variety on a street with no canon entry for it');
+      else if (!techCounts(te)) fail('tech', h.name, 'hood variety on a street whose entry has no yes, on a page built by default');
+      const why = Array.isArray(tk.why) ? tk.why : [];
+      if (!why.length) fail('tech', h.name, 'hood variety with no canon phrase');
+      for (const w of why) if (typeof w !== 'string' || !w || !sources.canon?.includes(w)) fail('tech', h.name, `tech phrase absent from canon: ${w}`);
+      if (te && !equal(why, te.why)) fail('tech', h.name, 'tech phrases differ from hoods.js');
+      const exp = String(row?.BoomExposure ?? '').trim();
+      if (!row) fail('tech', h.name, 'hood variety with no Neighborhood_Map row for the cycle');
+      else {
+        if (tk.exp !== exp) fail('tech', h.name, `read as BoomExposure "${tk.exp}", the sheet has "${exp}"`);
+        if (!TECH_GADGETS[exp] || !equal(tk.furn, TECH_GADGETS[exp])) fail('tech', h.name, `pavement pieces ${JSON.stringify(tk.furn)} are not the ones for BoomExposure "${exp}"`);
+        if (!(Number(row.BoomIndex) > 0)) fail('tech', h.name, `hood variety with BoomIndex "${row.BoomIndex ?? ''}"`);
+        else if (tk.boom !== Math.min(1, Number(row.BoomIndex))) fail('tech', h.name, `boom ${tk.boom} is not the sheet's BoomIndex ${row.BoomIndex} (held to 1 at most)`);
+      }
+      for (const k of TECH_DRESS) if ((k === 'blocks' ? tk.blocks?.length : tk[k]) && !te?.[k]) fail('tech', h.name, `${k} drawn and hoods.js TECH does not give them`);
+      // and every dress the entry gives is on the page (the new blocks a list, which may be empty: the share BoomIndex builds, clear of the rail and big places)
+      for (const k of TECH_DRESS) if (te?.[k] && !(k === 'blocks' ? Array.isArray(tk.blocks) : tk[k] === 1)) fail('tech', h.name, `hoods.js TECH gives ${k} and the page has none`);
+      for (const q of tk.blocks || []) if (!(q.x >= 16) || q.s === h.lay.water || ![-1, 1].includes(q.s)) fail('tech', h.name, `a new block at ${q.s}/${q.z} stands on the street's own ground or on the water side`);
+      reports.push(`TECH ${h.name}: ${exp}, ${why.length} canon phrase(s) — ${(tk.blocks || []).length} new blocks; ${TECH_DRESS.filter(k => k !== 'blocks' && tk[k]).join(', ') || 'no dress'}; ${tk.furn.join(', ')}`);
+    }
+    if (!build.data?.look) {
+      if (h.lay?.furn) fail('look', h.name, 'pavement furniture on a page built without the look');
+      for (const p of h.lay?.parcels || []) if (p.wall === 'flats') fail('look', p.id, 'a new-build wall on a page built without the look');
     }
     const biz = arr(h.biz, `${h.name}.biz`);
     for (const b of biz) {
@@ -266,6 +563,15 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const source = businesses.get(b.id);
       if (!source || source.Neighborhood !== h.name || source.Name !== b.n || source.Sector !== b.s) {
         fail('business', `${h.name}/${b.id}`, 'name, sector or neighborhood does not match Business_Ledger');
+      }
+      // The room a business is given (room-kind.js; a trade's own room): the kind on the page is the one the ledger
+      // row's own words give, and a trade's room needs that trade's word in the row — stated here a second time, on
+      // its own, so a loosened read in room-kind.js fails here. None of it on a page built without the rooms.
+      if (!build.data?.rooms) { if (b.rk) fail('room', b.id, 'a room kind on a page built without the rooms'); }
+      else if (source) {
+        const want = ROOM_KIND(source.Name, source.Sector, true, ROOM_TRADES).kind, word = ROOM_WORDS[b.rk];
+        if (b.rk !== want) fail('room', b.id, `room kind ${b.rk} is not what the row's own words give (${want})`);
+        else if (ROOM_TRADES[b.rk] && !(word && word.test(`${source.Sector} ${source.Name}`))) fail('room', b.id, `a ${b.rk} room with no such word in the row`);
       }
     }
     const placements = [
@@ -293,9 +599,10 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       if (!p || typeof p.n !== 'string' || !p.n) { fail('identity', h.name, 'person has no name'); continue; }
       const where = `${h.name}/${p.n}`;
       const id = p.id;
-      if (typeof id !== 'string' || !/^POP-\d{5}$/.test(id) || !ledger.has(id)) {
+      if (typeof id !== 'string' || !/^POP-\d{5}$/.test(id) || (!ledger.has(id) && !gone.has(id))) {
         fail('identity', where, 'missing or unknown POPID'); continue;
       }
+      if (shownPeople.has(id)) fail('identity', where, `${id} is drawn on a second street; one body stands on one`);
       shownPeople.add(id);
       const rows = byPerson.get(id) || [];
       if (!rows.length) fail('identity', where, `no current event rows for ${id}`);
@@ -309,9 +616,14 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
           fail('event', `${where}.${field}`, `no verbatim C${cycle} LifeHistory_Log row for ${id}: ${JSON.stringify(text)}`);
         }
       }
-      const l = ledger.get(id);
+      const l = ledger.get(id) || gone.get(id);
       if (!l || nameOf(l) !== p.n) { fail('identity', where, `no matching citizen snapshot name for ${id}`); continue; }
-      const residence = String(l.Neighborhood || '').trim();
+      // gone this cycle: the page says so with the archive row's own reason, and carries nothing the ledger alone
+      // gives (a home, a household, work, a business they run, their history) — the ledger no longer has them
+      const wantGone = gone.has(id) ? (String(l.ArchiveReason || '').trim() || 'gone') : undefined;
+      if (p.gone !== wantGone) fail('gone', where, wantGone ? `Citizen_Archive has them leaving this cycle (${wantGone}), the page says ${JSON.stringify(p.gone)}` : `the page says ${JSON.stringify(p.gone)}; no Citizen_Archive row has them leaving this cycle`);
+      if (wantGone) for (const k of ['lives', 'hh', 'home', 'emp', 'fmr', 'runs', 'hist', 'bio', 'tier']) if (p[k] !== undefined) fail('gone', where, `carries ${k}, a ledger field, with no ledger row`);
+      const residence = wantGone ? '' : String(l.Neighborhood || '').trim();
       if ((p.lives || '') !== residence) fail('lives', where, 'does not match snapshot Neighborhood');
       if (p.noPlace !== undefined && p.noPlace !== 1 && p.noPlace !== true) fail('noPlace', where, 'expected 1 or true when present');
       if (p.noPlace) {
@@ -335,6 +647,8 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         }
         if (Number(q?.c) > cycle) fail('future', `${where}.${field}`, `reflection C${q.c} is later than page C${cycle}`);
       }
+      // one answer, once (G-EC68): the same words from the same cycle never show twice on a card
+      { const once = new Set(); for (const [field, q] of quotes) { if (typeof q?.x !== 'string') continue; const k = Number(q.c) + '|' + q.x; if (once.has(k)) fail('saidTwice', `${where}.${field}`, `the same C${q.c} answer is on the card twice`); once.add(k); } }
       if (p.home !== undefined || p.hh !== undefined) {
         const home = households.get(l.HouseholdId);
         if (!home || p.hh !== l.HouseholdId || !p.home || !Array.isArray(p.home.with)) {
@@ -345,12 +659,33 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
           if (!Array.isArray(members) || members.some(m => typeof m !== 'string') || !members.includes(id)) {
             fail('home', where, 'household Members is malformed or does not include this person');
           } else {
-            const missing = members.filter(m => !ledger.has(m));
+            const missing = members.filter(m => !ledger.has(m) && !gone.has(m));
             if (missing.length) fail('home', where, `unresolved member ids: ${missing.join(', ')}`);
-            const expected = members.filter(m => m !== id).map(m => ledger.has(m) ? nameOf(ledger.get(m)) : null);
+            const expected = members.filter(m => m !== id && !gone.has(m)).map(m => ledger.has(m) ? nameOf(ledger.get(m)) : null);
             if (!equal(p.home.with.slice().sort(), expected.slice().sort())) fail('home', where, 'with names do not match household members');
           }
           if (p.home.type !== (home.HouseholdType || '') || p.home.housing !== (home.HousingType || '')) fail('home', where, 'household type/housing mismatch');
+        }
+      }
+      { // an open hospital stay on the page is the Hospital_Ledger row's own, and every open stay of a shown person is on it
+        const stay = (sources.hospital || []).find(r => r.POPID === id && String(r.Cause || '').trim() && String(r.AdmitCycle).trim() !== '' && Number(r.AdmitCycle) <= Number(cycle) && (String(r.DischargeCycle || '').trim() === '' || Number(r.DischargeCycle) > Number(cycle)));
+        if (p.care !== undefined && !(stay && p.care.since === Number(stay.AdmitCycle) && p.care.cause === String(stay.Cause).trim())) fail('care', where, 'no open Hospital_Ledger stay says this');
+        if (stay && p.care === undefined) fail('care', where, 'an open Hospital_Ledger stay is not on their page');
+      }
+      { // bets: each line on the page is one Casino_Ledger slip of theirs placed or settled this cycle, its stake and what it was on; every such slip is there
+        const mine = (sources.casino || []).filter(r => r.POPID === id && (String(r.Status).trim() === 'open' || String(r.CyclePlaced).trim() === String(cycle) || String(r.CycleSettled).trim() === String(cycle)) && Number(r.Stake) > 0);
+        const got = Array.isArray(p.bets) ? p.bets : p.bets === undefined ? [] : null;
+        if (!got) fail('bets', where, 'expected a list of lines');
+        else {
+          if (got.length !== mine.length) fail('bets', where, `${mine.length} slips this cycle on Casino_Ledger, ${got.length} on the page`);
+          const left = mine.slice(), money = n => '$' + Math.round(n).toLocaleString('en-US');
+          for (const x of got) {
+            const i = left.findIndex(r => { const st = String(r.Status).trim(), stake = Number(r.Stake), pay = Number(r.Payout);
+              const lead = st === 'open' ? 'Has ' + money(stake) + ' on ' : st === 'settled-win' ? 'Won ' + money(pay - stake) + ' on ' : st === 'settled-loss' ? 'Lost ' + money(stake) + ' on ' : /^void/.test(st) ? 'Their ' + money(stake) + ' on ' : null;
+              const tail = st === 'open' ? ', placed week ' + String(r.CyclePlaced).trim() + '.' : /^void/.test(st) ? ' came back, week ' + String(r.CycleSettled).trim() + '.' : ', week ' + String(r.CycleSettled).trim() + '.';
+              return lead !== null && typeof x === 'string' && x.startsWith(lead) && x.endsWith(tail); });
+            if (i < 0) fail('bets', where, `no slip of theirs this cycle says this: ${String(x).slice(0, 80)}`); else left.splice(i, 1);
+          }
         }
       }
       if (p.emp !== undefined) {
@@ -373,7 +708,8 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   // a per-street cap can also omit someone who appears on a different street.
   const omitted = new Set(), omissionEntries = new Set();
   for (const p of arr(build.data?.notShown, 'data.notShown')) {
-    const candidates = Array.from(byPerson.keys()).filter(id => ledger.has(id) && nameOf(ledger.get(id)) === p?.n);
+    const rowOf = id => ledger.get(id) || gone.get(id);
+    const candidates = Array.from(byPerson.keys()).filter(id => rowOf(id) && nameOf(rowOf(id)) === p?.n);
     const unseen = candidates.filter(id => !shownPeople.has(id));
     const matches = unseen.length ? unseen : candidates;
     if (matches.length !== 1 || !p?.why || typeof p.why !== 'string') {
@@ -384,11 +720,12 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     if (omissionEntries.has(entry)) fail('notShown', id, 'duplicate omission');
     omissionEntries.add(entry);
     omitted.add(id);
-    if (p.role && p.role !== String(ledger.get(id).RoleType || '').trim()) fail('notShown', id, 'role does not match snapshot');
+    if (p.role && p.role !== String(rowOf(id).RoleType || '').trim()) fail('notShown', id, 'role does not match snapshot');
   }
   for (const id of byPerson.keys()) {
     if (!shownPeople.has(id) && !omitted.has(id)) fail('missing-person', id, 'current events have neither a person nor a notShown entry');
   }
+  if (gone.size) reports.push(`GONE ${gone.size} left the ledger this cycle (Citizen_Archive): ${Array.from(gone.values()).filter(r => shownPeople.has(r.POPID)).map(r => nameOf(r) + ' (' + (String(r.ArchiveReason || '').trim() || 'gone') + ')').join(', ') || 'none'} on a street with this week's lines`);
   const knownUnplaced = new Set();
   for (const b of arr(build.data?.unplacedBiz, 'data.unplacedBiz')) {
     const matches = Array.from(businesses.values()).filter(source => source.Name === b?.n && source.Neighborhood === b?.hood);
@@ -552,6 +889,66 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
     if (n) reports.push(`STAFF ${n} people matched to an Active Employment_Roster row at a business on their street`);
   }
+  // The night as a fourth part of the day (NIGHTPART=1): with the switch off no person carries `nt`. On, a shown person
+  // with night lines this cycle (source:prevEvening) carries `nt.l`, those lines word for word in the log's order, and
+  // nobody else does; `nt.at` / `nt.b` is the first of them whose place (biz:<id>, else PlaceId, else its first
+  // place:<id> tag) is a business on their street, and that business; failing that, `nt.in` is the first that is a
+  // night in (evening:watched / evening:watchedSports); nothing else.
+  {
+    const on = build.data.nightPart === 1, cyc = String(build.data.cycle), WORDS = /^(employer|their-home|congregation)$/, lines = new Map();
+    if (on) for (const r of (sources.life || [])) { const t = String(r.EventTag || '').split('|'); if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || t.indexOf('source:prevEvening') < 0 || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue;
+      const tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
+      const pl = tag('biz:') || String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '';
+      if (!lines.has(r.POPID)) lines.set(r.POPID, []); lines.get(r.POPID).push({ x: r.EventText, pl, ev: tag('evening:') }); }
+    let n = 0, at = 0, home = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      if (!on) { if (p.nt !== undefined) fail('nightpart', `${h.name}/${p.id}`, 'a night part on the page with the switch off'); return; }
+      const L = lines.get(p.id), biz = h.biz || [];
+      if (!L) { if (p.nt !== undefined) fail('nightpart', `${h.name}/${p.id}`, 'a night on the page and no night line of theirs this cycle'); return; }
+      const want = { l: L.map(r => r.x) };
+      for (let i = 0; i < L.length && want.at == null; i++) { const k = L[i].pl ? biz.findIndex(b => b && b.id === L[i].pl) : -1; if (k >= 0) { want.at = i; want.b = k; } }
+      if (want.at == null) { const k = L.findIndex(r => r.ev === 'watched' || r.ev === 'watchedSports'); if (k >= 0) want.in = k; }
+      if (!equal(p.nt, want)) { fail('nightpart', `${h.name}/${p.id}`, `their night lines give ${JSON.stringify(want).slice(0, 80)}, the page has ${JSON.stringify(p.nt || null).slice(0, 80)}`); return; }
+      n++; if (want.b != null) at++; else if (want.in != null) home++;
+    }));
+    if (on) reports.push(`NIGHT ${n} people's night lines matched to their own rows (${at} at a place on their street, ${home} stayed in)`);
+  }
+  // Two people, one moment (PAIR=1): with the switch off no day line carries `pv`. On, `pv` marks, on both records, the
+  // line of a moment the engine wrote on both (shared:both, each row's WithPopId the other, the same when:), naming no
+  // place (PlaceId, place:<id>), on the pavement by its tags (act:game, no at:<kind>, no dial:fandom), both people shown
+  // on one street; one pair a person a part, pairs taken in the log's order (the first of the two rows). Every such
+  // line carries it and no other does.
+  {
+    const on = build.data.pair === 1, cyc = String(build.data.cycle), PARTS = ['morning', 'afternoon', 'evening'], WORDS = /^(employer|their-home|congregation)$/;
+    const want = new Map(); let pairs = 0, dropped = 0;
+    if (on) {
+      const where = new Map(); build.data.hoods.forEach(h => (h.people || []).forEach(p => where.set(p.id, h.name)));
+      const cand = [];
+      (sources.life || []).forEach((r, ix) => {
+        const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
+        if (String(r.Cycle) !== cyc || !r.EventText || !r.POPID || /^(CareerState|Question(\||$))/.test(r.EventTag || '') || t.indexOf('shared:both') < 0) return;
+        const w = PARTS.indexOf(tag('when:')), wi = String(r.WithPopId || '').trim() || tag('contactPopId:'), pl = String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '';
+        if (w < 0 || !wi || pl || t.indexOf('act:game') < 0 || t.some(y => y.indexOf('at:') === 0) || t.some(y => y.indexOf('dial:fandom') === 0)) return;
+        if (!where.has(r.POPID) || where.get(r.POPID) !== where.get(wi)) return;
+        cand.push({ id: r.POPID, wi, w, x: r.EventText, ix });
+      });
+      const found = [];
+      cand.forEach(c => { if (c.id >= c.wi) return; const m = cand.find(d => d.id === c.wi && d.wi === c.id && d.w === c.w); if (m) found.push({ c, m, ix: Math.min(c.ix, m.ix) }); });
+      const busy = new Set();
+      found.sort((a, b) => a.ix - b.ix).forEach(f => { const ka = f.c.id + '|' + f.c.w, kb = f.m.id + '|' + f.m.w; if (busy.has(ka) || busy.has(kb)) { dropped++; return; } busy.add(ka); busy.add(kb); pairs++;
+        [f.c, f.m].forEach(l => want.set(l.id + '|' + l.w, l)); });
+    }
+    let n = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => (p.day || []).forEach(m => {
+      if (m.pv === undefined) return;
+      if (!on) { fail('pair', `${h.name}/${p.id}`, 'a line stood as two people together with the switch off'); return; }
+      const l = want.get(p.id + '|' + m.w);
+      if (!l || l.x !== m.x || l.wi !== m.wi || m.pv !== 1) { fail('pair', `${h.name}/${p.id}`, `not a moment the two share on the pavement in this part: ${String(m.x).slice(0, 60)}`); return; }
+      want.delete(p.id + '|' + m.w); n++;
+    })));
+    want.forEach((l, k) => fail('pair', k, `a moment the two share on the pavement is not stood together: ${String(l.x).slice(0, 60)}`));
+    if (on) reports.push(`PAIR ${pairs} pair(s) on the pavement (${n} lines) matched to their rows; ${dropped} left out, one of the two already in a pair that part`);
+  }
   // the day (engine.356 cut C): every entry of a person's day is one of their own timed rows of this Cycle, word
   // for word, in the row's own part; morning before afternoon before evening; the business it points at is the
   // one the row names (PlaceId, else its first place:<id> tag) and stands on this street; the household and the
@@ -560,13 +957,12 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     const PARTS = ['morning', 'afternoon', 'evening'], WORDS = /^(employer|their-home|congregation)$/;
     const facts = r => { const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
       return { bc: t.indexOf('bond:called') >= 0, wk: tag('with:'), sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
-    const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; f.hood = String(r.Neighborhood || '').trim(); if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
-    // A person's day on a street is their timed rows that happened on that street (the page files a line under
-    // the row's own Neighborhood) plus their rows with none. C118: 8 people moved at the fire — the week's rows
-    // on the old street, the move on the new one — and the citywide count failed each on the new street.
+    const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; f.hood = String(r.Neighborhood || '').trim(); if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
+    // One body (2026-12-10): a person stands on one street and their day is every timed row of theirs this cycle,
+    // whichever street the row names (a mover's week on the old street travels with them to the new one).
     let n = 0, walked = 0;
     for (const h of hoods) for (const p of arr(h?.people || [], `${h?.name}.people`)) {
-      const biz = arr(h.biz || [], `${h.name}.biz`), mine = (timed.get(p?.id) || []).filter(f => !f.hood || f.hood === h.name), day = arr(p?.day || [], `${h.name}.${p?.id}.day`);
+      const biz = arr(h.biz || [], `${h.name}.biz`), mine = (timed.get(p?.id) || []).slice(), day = arr(p?.day || [], `${h.name}.${p?.id}.day`);
       if (day.length !== mine.length) fail('day', `${h.name}/${p?.id}`, `${mine.length} timed rows this cycle, ${day.length} on the day`);
       let last = 0;
       for (const m of day) {
@@ -581,7 +977,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // inside a business (2026-11-27): every line the page puts inside a business is a row of this Cycle that names
     // that business, on that person's record, word for word, in the row's own part and with the row's own person;
     // parts run morning, afternoon, evening, then untimed; and every row naming a business on a street is inside it.
-    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID, rn: String(r.Name || '') }, f)); }
+    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID, rn: String(r.Name || '') }, f)); }
     let inN = 0, inB = 0;
     // (homes and community programs too, 2026-11-28: data.inHome by household id, data.inProg by hood|name with its Program_ID)
     const inHome = build.data?.inHome || {}, inProg = build.data?.inProg || {};
@@ -612,6 +1008,47 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // rows that name a place the page has no room for (a business or program on no street, a household not on a parcel)
     const roomIds = new Set(hoods.flatMap(h => spots(h).map(b => b?.id))); let lost = 0; for (const [k, rows] of placed) if (!roomIds.has(k)) lost += rows.length;
     if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the place, in ${inB} businesses, homes and programs; ${lost} more name a place with no room on the page`);
+    // SLIPS (the slip on the wall, 2026-12-13; build.js data.slips, only with SLIPS=1): the people a row of this cycle puts
+    // inside a bar on a street (the room room-kind.js gives the ledger row — BAR, not a club's room) who hold a slip
+    // still open on Casino_Ledger: each carries exactly their open slips, every one, in the tab's order, each line the
+    // engine's words for the slip (casinoBetWords_) as their own page words it; nobody else is on the board. A settled slip
+    // is never on it. Absent from a page built without the switch.
+    const slips = build.data?.slips;
+    if (slips !== undefined) {
+      if (!slips || typeof slips !== 'object' || Array.isArray(slips)) fail('slips', 'data.slips', 'expected an object');
+      else {
+        let words = null; try { words = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_; } catch (e) { words = null; }
+        if (typeof words !== 'function') fail('slips', 'casinoBetWords_', 'the engine\'s bet words could not be read');
+        const usd = n => '$' + Math.round(n).toLocaleString('en-US'), lnm = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
+        const openOf = id => (sources.casino || []).filter(r => String(r.POPID || '').trim() === id && String(r.Status || '').trim() === 'open' && Number(r.Stake) > 0)
+          .map(r => 'Has ' + usd(Number(r.Stake)) + ' on ' + (typeof words === 'function' ? words({ marketFamily: r.MarketFamily, marketId: r.MarketId, eventId: r.EventId, side: r.Side }, lnm) : '?') + ', placed week ' + String(r.CyclePlaced).trim() + '.');
+        // a club's room is no bar, worked out from the rows (build.js CLUB_WORDS / CLUB_GROUND): a business named for a club
+        // with an active-players card folder or Active game-clock staff, and a ground whose Sector names that club
+        let cardTeams = null; try { cardTeams = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'truesource_cards.json'), 'utf8')).teams || null; } catch (_) { cardTeams = null; }
+        const CLUBW = [[/athletics/i, 'as'], [/\boaks\b/i, 'oaks']], clubs = new Set();
+        const isClub = (bid, B) => { const t = CLUBW.find(w => w[0].test(String(B.Name || ''))); if (!t) return false; const fo = (cardTeams && cardTeams[t[1]] && cardTeams[t[1]].folders) || {};
+          return Object.keys(fo).some(n => /^players-active$/i.test(n) && fo[n].some(c => c.text)) || [...ledger].some(([lid, L]) => L.EmployerBizId === bid && nameOf(L) && String(L.Status || '').trim() === 'Active' && String(L.ClockMode || '').trim() === 'GAME'); };
+        for (const [bid, B] of businesses) if (isClub(bid, B)) clubs.add(bid);
+        for (const [bid, B] of businesses) { const m = String(B.Sector || '').match(/^\s*(A['’]?s|Oaks)\s+(?:stadium|ballpark|arena)\b/i); if (m && !clubs.has(bid) && [...clubs].some(k => CLUBW[/^a/i.test(m[1]) ? 0 : 1][0].test(String(businesses.get(k).Name || '')))) clubs.add(bid); }
+        const inBar = new Set();
+        for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
+          const src = b && businesses.get(b.id); if (!src || clubs.has(b.id) || !ROOM_KIND(src.Name, src.Sector, !!build.data?.rooms, ROOM_TRADES).BAR) continue;
+          for (const f of placed.get(b.id) || []) inBar.add(f.id);
+        }
+        const pageBets = new Map(); for (const h of hoods) for (const p of h?.people || []) if (p?.id) pageBets.set(p.id, Array.isArray(p.bets) ? p.bets : []);
+        let sN = 0;
+        for (const [id, got] of Object.entries(slips)) {
+          if (!inBar.has(id)) { fail('slips', id, 'on the board, and no row of this cycle puts them inside a bar on a street'); continue; }
+          const want = openOf(id);
+          if (!Array.isArray(got) || !equal(got, want)) { fail('slips', id, `the board holds ${JSON.stringify(got).slice(0, 120)}, their open slips are ${JSON.stringify(want).slice(0, 120)}`); continue; }
+          if (!want.length) fail('slips', id, 'on the board with no open slip');
+          if (pageBets.has(id)) for (const x of got) if (!pageBets.get(id).includes(x)) fail('slips', id, `not as their own page words it: ${x.slice(0, 80)}`);
+          sN += got.length;
+        }
+        for (const id of inBar) if (!slips[id] && openOf(id).length) fail('slips', id, `inside a bar with ${openOf(id).length} open slip(s), none on the board`);
+        reports.push(`SLIPS ${Object.keys(slips).length} people a row puts in a bar hold ${sN} open slip(s)`);
+      }
+    }
   }
   // notices: every notice on a street is a row of this cycle (a Faith_Ledger row of that neighborhood, or a sports
   // feed row whose HomeNeighborhood it is), word for word; a faith notice at a building is at the business of the
@@ -627,6 +1064,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       want.push({ hood: ws(r.Neighborhood), nt, used: false });
     }
     for (const r of arr(sources.sports || [], 'Oakland_Sports_Feed').filter(thisCycle)) {
+      if (CITIZEN_ONLY.indexOf(String(r.EventTrigger || '').trim().toLowerCase()) >= 0) continue; // one citizen's private row (engine.338 / engine.394) is never a notice: the page showing it fails as a notice no row gives
       const notes = ws(r.Notes), angle = ws(r.StoryAngle), nt = { k: 's', n: dash(r.TeamsUsed), x: angle, type: dash(r.EventType) };
       if (angle && notes) nt.notes = notes;
       for (const [col, key] of [['SeasonType', 'season'], ['Team Record', 'rec'], ['Streak', 'streak'], ['FanSentiment', 'fan'], ['WeekRecord', 'week'], ['NamesUsed', 'names']]) if (dash(r[col])) nt[key] = dash(r[col]);
@@ -746,4 +1184,4 @@ if (require.main === module) {
   if (process.argv.length > 2) { console.error('FAIL usage: node scripts/worldViewCheck.js (no arguments)'); process.exitCode = 1; }
   else process.exitCode = run();
 }
-module.exports = { checkWorldView, loadEngine, readSources, run };
+module.exports = { checkWorldView, loadEngine, readSources, run, ROOM_WORDS, TECH_GADGETS };

@@ -158,7 +158,7 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | The read-only map | es (Opus agent) | `output/engine-sheet/2026-12-06-e369-retirement-paths/findings.md` | read-only |
 | Employer-key readers | es (Sonnet agent) | `output/engine-sheet/2026-12-08-e369-plan/employer-key-readers.md` | read-only |
 | What engine.377 finished and holds | rb | cross-lane message 2026-12-08 04:00 CST; fix-map `:198-204` | read-only |
-| Plan review | agy | [[../../output/antigravity/2026-12-08-review-e369-plan]] · brief `docs/for-claude-review/2026-12-08-es-brief-agy-e369-plan.md` | HOLD — every claim checked against the code 12-08; folded below |
+| Plan review | agy | [[../../output/antigravity/2026-12-08-review-e369-plan]] · brief `docs/archive/for-claude-review/2026-12-08-es-brief-agy-e369-plan.md` | HOLD — every claim checked against the code 12-08; folded below |
 | Re-review of the fold | agy | [[../../output/antigravity/2026-12-08-rereview-e369-plan]] | HOLD on Tasks 2 and 6, Task 1 clean — all seven findings checked and folded (fund, owner rule, exit check, death cascade, band fallback, office door, Former/Ex- titles); N4, N6 conceded by agy. No third round |
 
 | Cut 1 diff review | agy | [[../../output/antigravity/2026-12-08-review-e369-cut1-diff]] | SHIP-WITH-FIXES — checked claim by claim 12-08: tests fixed on the branch; the `.trim()` declined with evidence; the rest recorded (A20–A22, N7, N8) |
@@ -274,6 +274,8 @@ Answered 2026-12-08 — see §Builder rulings above. The questions stay below as
 For his eye, not a question: the moment a retiree has a pension, their household is weighed for rent like any other — a small pension against a high rent can bring rent stress, displacement risk, and community-fund relief. Today those households are skipped because their income reads 0. This arrives with Task 2.
 
 ## Changelog
+
+- 2026-12-10 (engine-sheet, S828) — re-bench on stage 113 PASS: @329 = stage 113 + 3 files at `d7b465f73`; C121 counts = prediction, 200/200 cells, ruled pensions held, 0 new Engine_Errors. PROD candidate; ships after the C120 read, before C121. `output/engine-sheet/2026-12-10-e369-task3-s113/RESULTS.md`.
 
 - 2026-12-10 (engine-sheet, S828) — engine.391 merged to main (`ca539ce6c`), PROD next as stage 113; it also edits `engine94SheetContract.js`. Task 3's PROD candidate is stage 113 + the 3 files: merge main into `e369-task3`, re-bench on the stage-113 manifest before the C121 fire.
 

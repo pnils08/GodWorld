@@ -40,7 +40,7 @@ try {
     '',
     '## City State',
     '',
-    '- **Population:** 100,000 | Illness rate 6.4% | Employment 93.0% | Economy stable | Hospital: 37 admissions, 75 in care at the close (0 tracked), 75 beds occupied',
+    '- **Population:** 100,000 | Illness rate 6.4% | Employment 93.0% | Economy stable | Hospital: 37 admissions, 75 in care at the close, 75 beds occupied',
     '',
     '## World Events (cycle 103 — 2 total)',
     '',

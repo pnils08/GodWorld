@@ -57,7 +57,7 @@ function stageWords(phase) { return String(phase || '').replace(/-?phase$/i, '')
 const SIGNAL_WORDS = {
   Sentiment: ['mood rose', 'mood fell'],
   RetailVitality: ['street trade picked up', 'street trade cooled'],
-  HousingPressure: ['housing pressure climbed', 'housing pressure eased'],
+  HousingPressure: ['housing demand climbed', 'housing demand eased'],
 };
 function signalWords(signals) {
   return (signals || []).map(sig => {
@@ -131,7 +131,7 @@ function foldDistricts(findings, patterns) {
     } else {
       const by = label => g.items.filter(x => signalWords(x.f.decaySignals).includes(label)).map(x => x.fd.target);
       const parts = [['mood fell', by('mood fell')], ['street trade cooled', by('street trade cooled')],
-        ['housing pressure climbed', by('housing pressure climbed')]].filter(([, h]) => h.length);
+        ['housing demand climbed', by('housing demand climbed')]].filter(([, h]) => h.length);
       const rank = (x, end) => { const st = (x.f.standing || {}).Sentiment || {};
         return end === 'top' ? Number(st.rank) <= 2 : Number(st.rank) >= Number(st.of) - 1; };
       const top = g.items.filter(x => rank(x, 'top')).map(x => x.fd.target);
@@ -187,11 +187,13 @@ function beatDeltas(beats, previousCycle) {
   if (!fs.existsSync(path.join(beats, tab)) || !fs.existsSync(path.join(prev, tab))) {
     throw new Error('demographics beat dump missing for previousCycle comparison');
   }
+  // pipeline.133: across a census method change last week's counts are another basis — no demographic movement.
+  const basisChanged = require('../lib/censusBasis').demographicsBasisChange(beats).changed;
   const oldRows = new Map(lines(path.join(prev, tab))
     .filter(row => row.Neighborhood).map(row => [String(row.Neighborhood).trim(), row]));
   const numeric = value => value == null || String(value).trim() === '' ? null : Number(value);
   const deltas = [];
-  for (const row of lines(path.join(beats, tab))) {
+  for (const row of basisChanged ? [] : lines(path.join(beats, tab))) {
     const place = String(row.Neighborhood || '').trim();
     const old = oldRows.get(place);
     if (!place || !old) continue;

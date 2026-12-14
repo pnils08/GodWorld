@@ -50,9 +50,11 @@ a-post vs b-post: 81 tabs identical, 6 equal but for time-stamp columns, 5 diffe
   have no composure row because their week's composure lines net to 0 with the scandal (Money-Composure-Up-M; two
   Composure-Up-S): the fold ran, the sum was zero.
 - Fame: Marin Tao FameScore 16 → 13 in (c) against 15 in (a) (the week's fade): the scandal's −2 on their row, nothing
-  minted for anyone without a row (Cultural_Ledger row set identical in a / b / c: 57 rows, same CUL-IDs). **Prediction corrected:** the hard light itself did not cost −2 — for a name not yet
-  famous it lowers UsageCount (the log: "UsageCount now 0"), the engine.118 rule; the −2 paper rate applies only to a
-  famous name.
+  minted for anyone without a row (Cultural_Ledger row set identical in a / b / c: 57 rows, same CUL-IDs). **Prediction corrected (twice):** the hard light moved FameScore by 0 here, but not because the −2 paper rate is
+  famous-only (an earlier version of this file said so — wrong). `paperFameDelta_` scores a row only when its Source is
+  blank or `print` (`culturalLedger.js:116-123`); the bench plant's Source was `E391-BENCH NON-CANON` (`mediaplant.js`),
+  so its paper credit was 0. The −2 hard-light rate applies to any citizen with a fame row; it was not exercised here.
+  The UsageCount drop ("UsageCount now 0") is the separate engine.118 usage rule. (Found by the G-EC58 planning agent.)
 - Night count (world mode): 3, inside [1, 5]. The draw differs from (a)/(b) (fame-weighted): Marcus Duval, Marcus Webb,
   Jordan Velez.
 

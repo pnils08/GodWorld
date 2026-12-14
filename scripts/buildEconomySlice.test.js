@@ -67,9 +67,9 @@ ok('a business carries its move since last cycle', s.facts[1].text === 'Shedding
 ok('the engine\'s business event rides', s.facts.some(f => /^business-closure \| closure: Test Dental/.test(f.text)));
 ok('the casino: a winner and a loser by name, the house float, the count', s.facts.some(f => f.text === 'Test Winner won a bet on Test Winner to get through UNDOCKED without a mishap — staked $385, paid $705') &&
   s.facts.some(f => /^Test Editor lost a bet — staked \$428, the house kept it$/.test(f.text)) && s.facts.some(f => f.text === 'Casino house float: $246k') && s.facts.some(f => /^Casino C117: 1 sports wagers placed; 2 settled, 0 voided/.test(f.text)));
-ok('each hood\'s income, rent and pressure; a growing block says growth raises the number', s.facts.some(f => f.text === 'Downtown: median income $123k, median rent $3k, housing pressure 10 (a growing block — growth raises this number), trajectory growth'));
-ok('the growth clause reads NeighborhoodTrajectory too', s.facts.some(f => f.text === 'Fruitvale: median income $100k, median rent $2k, housing pressure 10 (a growing block — growth raises this number), trajectory growth'));
-ok('a decaying block does not get the growth clause', s.facts.some(f => f.text === 'Baylight District: median income $138k, median rent $4k, housing pressure 0, trajectory decay'));
+ok('each hood\'s income, rent and pressure; a growing block says growth raises the number', s.facts.some(f => f.text === 'Downtown: median income $123k, median rent $3k, housing demand 10 (a growing block — growth raises this number), trajectory growth'));
+ok('the growth clause reads NeighborhoodTrajectory too', s.facts.some(f => f.text === 'Fruitvale: median income $100k, median rent $2k, housing demand 10 (a growing block — growth raises this number), trajectory growth'));
+ok('a decaying block does not get the growth clause', s.facts.some(f => f.text === 'Baylight District: median income $138k, median rent $4k, housing demand 0, trajectory decay'));
 ok('this cycle\'s treasury only', s.facts.some(f => /^City treasury C117: revenue \$5\.0M \(weekly budget allocation\)/.test(f.text)) && !s.facts.some(f => /last week/.test(f.text)));
 const pops = s.citizens.map(c => c.popid);
 ok('people: the worker at the shedding business, the winner, the bettor, the citizen with a money line', ['POP-90001', 'POP-90003', 'POP-90004', 'POP-90005'].every(p => pops.includes(p)));
@@ -88,6 +88,22 @@ ok('an empty record sits him out', econ.sitsOutWhenEmpty === true);
   ok('the BUSINESS-TAX row is on the tab: every revenue move says it is after the business tax', after.length === before.length &&
     after.every(t => /revenue [+-][^,]*\(after the business tax the city took out of revenue on tax day this cycle\)/.test(t)));
   ok('and the row itself is on his record with its note', taxed.facts.some(f => /City treasury C\d+: revenue .*285 firms paid 1% of revenue/.test(f.text)));
+}
+// engine.375 — the week line: a business's Factors cell rides verbatim on its printed line; no column or a blank cell prints nothing
+{
+  const FACTORS = 'C117: growth 2.5% → 2.0%. The neighborhood −0.31; an ordinary week −0.19. Tax day: $5,000 paid.';
+  const bizText = (sl, name) => (sl.facts.find(f => f.text.startsWith(name)) || {}).text;
+  const base = econ.buildEconomySlice(CYCLE, { root, profiles });   // the files as they stand, no Factors column
+  const noCol = [bizText(base, 'Shedding Co'), bizText(base, 'Sinking Co')];
+  const rowsNow = fs.readFileSync(path.join(beats, 'Business_Ledger.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  rowsNow[1].Factors = FACTORS; rowsNow[2].Factors = '   ';
+  jsonl(path.join(beats, 'Business_Ledger.jsonl'), rowsNow);
+  const w = econ.buildEconomySlice(CYCLE, { root, profiles });
+  ok('a row with Factors prints it verbatim after the move, as its week line', bizText(w, 'Shedding Co') === noCol[0] + ' — the week: ' + FACTORS);
+  ok('a blank Factors cell prints nothing: the line is what it was without the column', bizText(w, 'Sinking Co') === noCol[1]);
+  ok('a row without the column prints exactly what it printed before', noCol[0] === 'Shedding Co (Healthcare), Glenview — 7 employees, revenue $500k, growing 2.0% a year — since C116: yearly growth rate -0.5 pts, -3 employees' && !/week line/.test(noCol.join('')));
+  ok('nothing else changes: every other fact is identical', JSON.stringify(w.facts.filter(f => !/^Shedding Co/.test(f.text))) === JSON.stringify(base.facts.filter(f => !/^Shedding Co/.test(f.text))));
+  ok('the seat version names engine.375', econ.SEAT.version === 'ECONOMY-SLICE-9');
 }
 for (const f of ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log']) fs.writeFileSync(path.join(beats, f + '.jsonl'), '');
 fs.unlinkSync(path.join(root, 'output', 'world_summary_c' + CYCLE + '.md'));

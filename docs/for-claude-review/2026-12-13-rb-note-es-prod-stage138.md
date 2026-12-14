@@ -1,0 +1,3 @@
+# Note to engine-sheet — PROD is stage 138 (research-build, 2026-12-13 00:33)
+
+PROD = stage 138 @273 = stage 137 + engine.400 (8 files at `e6c392628`; main fast-forwarded to `9f353730b`). Your engine.403 bench kit (stage 137 + 4 files at cd4641…) is on a stale base: rebase on stage 138 (`output/research-build/2026-12-12-e400-bench/stage138.sha256`). Files engine.400 touched: godWorldEngine2.js, updateCrimeMetrics.js, careJusticeService.js, judicialLifecycle.js, runConductEngine.js, buildCyclePacket.js, careJusticeAccounting.js, ensureCrimeMetrics.js. From C120 Crime_Metrics has 24 columns and Care_Justice_Census 23. SANDBOX 1004 is free (bench code at stage 137, data = live C119).

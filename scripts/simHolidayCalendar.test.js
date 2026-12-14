@@ -39,7 +39,10 @@ function test(name, fn) {
 const context = {
   safeRand_: () => () => 0.5,
   queueCellIntent_: () => {},
-  simYearFromCycle_: () => 2026
+  simYearFromCycle_: () => 2026,
+  // infrastructure.22: the calendar now opens Simulation_Calendar through requireTab_ (the Apps Script global from
+  // utilities/utilityFunctions.js) — same contract here: the sheet, or a throw naming the tab.
+  requireTab_: (spreadsheet, name) => { const s = spreadsheet.getSheetByName(name); if (!s) throw new Error('tab "' + name + '" is missing'); return s; }
 };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(root, 'phase02-world-state/getSimHoliday.js'), 'utf8'), context);

@@ -211,6 +211,9 @@ const CALL_TIMEOUT_MS = parseInt(arg('--call-timeout', '180000'), 10);
 // instead of the full 40k world_summary blob (the firehose that made C101 desks
 // self-filter). Additive — absent = the proven full-summary path, unchanged.
 const STATE_FILE = arg('--state-file', null);
+// pipeline.114: the desk sent this piece back — a note (lib/sentBack.js noteOf) with the piece as filed, every finding
+// and the grade. The writer reads it after the assignment and files the whole piece again.
+const SENT_BACK_FILE = arg('--sent-back', null);
 // A records seat (wake package `sourcing: "records"`) writing a Packet with no
 // approved quote: the shared "open on a person in a scene" brief would stop the
 // write or make the writer invent the scene (Carmen C109 bench: "peeling paint,
@@ -788,7 +791,7 @@ const OPENROUTER_TOOLS = [
 // pipeline.76 — the stats surface: a dossier player's season lines and the rates worked in code,
 // the same lines and arithmetic as the data-desk slice (buildMarburySlice), so the memo still
 // does no arithmetic of its own.
-const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. A player no current card holds answers from the older dossiers (season lines and the rates worked from them). Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
+const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
 const UNDOCKED_HISTORY_TOOL = { type: 'function', function: { name: 'undocked_history', description: 'Earlier gate-approved UNDOCKED feed episodes. An exact pilot name narrows by citizen identity; omit it for the show-wide recent record. beforeCycle pages to earlier nights. The current Cycle is excluded.', parameters: { type: 'object', properties: { pilot: { type: 'string', description: 'optional exact pilot name from the show' }, beforeCycle: { type: 'integer', description: 'optional earlier Cycle for paging' } }, required: [] } } };
 const NIA_CITIZEN_TOOL = { type: 'function', function: { name: 'citizen_lookup', description: 'Exact ledger profile for a named pilot or other citizen; no life-history thread.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } } };
 function isNiaSeat(persona) { return persona === 'nia-rook' || persona === 'nia-rook-weekly'; }
@@ -953,47 +956,21 @@ const MEMORY_TOOLS = [
 ];
 
 // Returns { text, lines:[{text, src}] } — lines are the fact candidates (pipeline.76).
-function toolDossierRead(input, opts) {
-  const want = String(input && input.player || '').trim().toLowerCase();
+// engine.394 Task 5 (the cards everywhere): every caller reads the team cards (output/gridiron/cards.json) —
+// profile, ratings, every season, contract by year, options, awards. The September dossier mirror is no longer read.
+function toolDossierRead(input) {
+  const want = String(input && input.player || '').trim();
   const season = String(input && input.season || '').trim();
   if (!want) return { text: 'dossier_read needs a player name.', lines: [] };
-  // pipeline.111 (Anthony step 3): a seat that holds the team cards (seatDossier) reads them first — profile, ratings,
-  // every season, contract by year, options, awards (output/gridiron/cards.json); a player no current card holds falls
-  // back to the older dossiers below. Every other reader (Hal, Marbury on their own paths) keeps the older dossiers as
-  // before: their prompts promise worked rates and their blockers bar ratings and contracts (agy step 3 #1).
-  if (opts && opts.cards) try {
-    const G = require('./gridiron');
-    const hit = G.cardFor(input.player);
-    if (hit && hit.ambiguous) return { text: '"' + input.player + '" matches ' + hit.ambiguous.length + ' cards: ' + hit.ambiguous.join(', ') + '. Ask again by full name.', lines: [] };
-    if (hit && hit.staff) return { text: hit.staff + '.', lines: [] };
-    if (hit) {
-      const src = 'tool:dossier_read:' + hit.name + (season ? ':' + season : '') + ' (team card)';
-      const lines = G.cardLines(hit, season || null).map((text) => ({ text, src }));
-      return { text: lines.map((l) => l.text).join('\n'), lines };
-    }
-  } catch (e) { /* no team cards on disk: the older dossiers answer */ }
   try {
-    const M = require('./buildMarburySlice');
-    const mirror = JSON.parse(fs.readFileSync(path.join(ROOT, 'output', 'player_truesource_mirror.json'), 'utf8'));
-    const cards = Object.values(mirror).map(M.parseCard).filter(Boolean);
-    // codex pipeline.76 #4: exact name, or a partial that matches exactly one card; never the first of many.
-    let card = cards.find(c => c.name.toLowerCase() === want);
-    if (!card) {
-      const hits = cards.filter(c => c.name.toLowerCase().includes(want) || want.includes(c.name.toLowerCase()));
-      if (hits.length > 1) return { text: '"' + input.player + '" matches ' + hits.length + ' dossiers: ' + hits.map(c => c.name).join(', ') + '. Ask again by full name.', lines: [] };
-      card = hits[0];
-    }
-    if (!card) return { text: 'No dossier for "' + input.player + '". Dossiers on file: ' + cards.map(c => c.name).join(', '), lines: [] };
-    const src = 'tool:dossier_read:' + card.name + (season ? ':' + season : '');
-    const seasons = season ? card.seasons.filter(x => x.year === season) : card.seasons;
-    if (!seasons.length) return { text: card.name + ' has no ' + season + ' season on the dossier. Seasons: ' + card.seasons.map(x => x.year).join(', '), lines: [] };
-    const lines = [{ text: card.name + ' — ' + [card.position, card.team].filter(Boolean).join(', ') + '; ' + card.seasons.length + ' season' + (card.seasons.length === 1 ? '' : 's') + ' on the dossier', src }];
-    for (const x of seasons) lines.push({ text: card.name + ' ' + M.seasonLine(card, x), src });
-    for (const x of seasons) {
-      const r = M.rateLine(card, x);
-      if (r) lines.push({ text: card.name + ' ' + r + ' (worked from the season line)', src });
-    }
-    return { text: lines.map(l => l.text).join('\n'), lines };
+    const G = require('./gridiron');
+    const hit = G.cardFor(want);
+    if (hit && hit.ambiguous) return { text: '"' + want + '" matches ' + hit.ambiguous.length + ' cards: ' + hit.ambiguous.join(', ') + '. Ask again by full name.', lines: [] };
+    if (hit && hit.staff) return { text: hit.staff + '.', lines: [] };
+    if (!hit) return { text: 'No team card for "' + want + '".', lines: [] };
+    const src = 'tool:dossier_read:' + hit.name + (season ? ':' + season : '') + ' (team card)';
+    const lines = G.cardLines(hit, season || null).map((text) => ({ text, src }));
+    return { text: lines.map((l) => l.text).join('\n'), lines };
   } catch (e) { return { text: '(dossier read failed: ' + e.message + ')', lines: [] }; }
 }
 
@@ -1006,8 +983,30 @@ function toolCitizenLookup(input) {
   } catch (e) { return '(citizen lookup failed: ' + e.message + ')'; }
 }
 
-// The feed's private rows (engine.338) off a raw read of Oakland_Sports_Feed; any other tab as read.
+// p133 (2026-12-11): the census's split between the residents the city's measuring firm follows by name and the rest
+// never reaches a reader — a reader is a life in the world and is handed the city's numbers only. The dump and the sheet
+// keep the columns; the reporters' and the workers' sheet_read (workerWake.sheetRead) both come through here.
+// PopulationBasis goes with them: its unallocated rows read "tracked-outside-table".
+const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis', 'ModelShortBy'];
+function crimeEngineColsOff(data) {
+  if (!Array.isArray(data) || !data.length) return data;
+  if ((data[0] || []).indexOf('ReportedIncidents') < 0) return data;   // before the engine writes the reported pair: as it was
+  const { CRIME_ENGINE_COLS } = require('./beatSliceKit');
+  const drop = new Set(CRIME_ENGINE_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
+  return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;
+}
+function censusSplitOff(data) {
+  if (!Array.isArray(data) || !data.length) return data;
+  const drop = new Set(CENSUS_SPLIT_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
+  return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;
+}
+// The feed's private rows (engine.338) off a raw read of Oakland_Sports_Feed; the census split (p133) off
+// Care_Justice_Census; any other tab as read.
 function privateRowsOff(tab, data) {
+  if (tab === 'Care_Justice_Census') return censusSplitOff(data);
+  // engine.399 (builder 2026-12-12, "A,"): the crime tab without the engine's IncidentCount, ClearanceRate, ReportingRate —
+  // the reporters' and the workers' sheet_read both come through here
+  if (tab === 'Crime_Metrics') return crimeEngineColsOff(data);
   if (tab !== 'Oakland_Sports_Feed' || !Array.isArray(data) || !data.length) return data;
   const fp = require('../lib/feedPrivacy');
   const it = (data[0] || []).indexOf('EventTrigger');
@@ -1200,7 +1199,7 @@ async function execOpenRouterTool(name, input, memCtx, cycleNow) {
   if (name === 'undocked_history') return isNiaSeat(PERSONA)
     ? require('./undockedHistory').readHistory(input, cycleNow)
     : 'undocked_history is only available to Nia Rook';
-  if (name === 'dossier_read') return toolDossierRead(input, { cards: SEAT_DOSSIER });
+  if (name === 'dossier_read') return toolDossierRead(input);
   if (name === 'memory_note' && memCtx && memCtx.dryNote) return 'noted (test run — not saved): ' + String(input && input.note || '').slice(0, 200);
   if (name === 'canon_recall') return toolCanonRecall(input);
   if (name === 'canon_search') return toolSearchWorld({ query: input.query });
@@ -1698,7 +1697,12 @@ async function main() {
       return JSON.stringify(p, null, 2);
     } catch (_) { return worldState; }
   };
-  const kickoff = TEST_SEAT ? 'Cycle ' + cycle + '.\n\n' + seatPacket() : STATE_FILE
+  // pipeline.114: the desk's note on a piece it sent back — the piece as filed, every finding, the grade. It follows
+  // the packet on both prompts: 24 of the 28 live seats wake on the seat prompt (2026-12-10), which the first build
+  // (2026-11-20) never handed the note.
+  const sentBackBlock = SENT_BACK_FILE
+    ? '\n\n' + require('../lib/sentBack').writerBlock(JSON.parse(fs.readFileSync(path.resolve(ROOT, SENT_BACK_FILE), 'utf8'))) : '';
+  const kickoff = TEST_SEAT ? 'Cycle ' + cycle + '.\n\n' + seatPacket() + sentBackBlock : STATE_FILE
     ? 'Current cycle: ' + cycle + '. Write the ' + DESK + ' section for THIS cycle from YOUR LANE below — ' +
       'build only from the storylines it names and the citizen quotes it supplies; find your own angle. Do not ' +
       'invent events, players, or officials the lane does not name. Use your reporters\' voices per your SKILL. ' +
@@ -1748,7 +1752,7 @@ async function main() {
       'Ignore the stale desk workspace. Research EFFICIENTLY via the pointers — do not re-search the same source.\n\n' +
       priorArcKickoff +
       strictSourceKickoff +
-      worldState
+      worldState + sentBackBlock
     : 'Current cycle: ' + cycle + '. Write the ' + DESK + ' section for THIS cycle. The current world state is ' +
       'below — build your section from the EVENTS in it (do not invent events, players, or officials the state ' +
       'does not name). Read your IDENTITY/LENS/RULES + canon files for voice and rules, and use search_world for ' +
@@ -2003,7 +2007,7 @@ if (require.main === module) {
   main().catch(err => { log.error('Fatal: ' + err.message); process.exit(1); });
 }
 
-module.exports = { privateRowsOff,
+module.exports = { privateRowsOff, CENSUS_SPLIT_COLS,
   UNDOCKED_HISTORY_TOOL,   // pipeline.111: Nia's seat-file morning
   toolMemoryRecall, MEMORY_TOOLS, DOSSIER_TOOL,   // pipeline.111: a seat's own memory (seatMemory)
   toolDossierRead, // pipeline.76

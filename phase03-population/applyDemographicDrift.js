@@ -462,8 +462,9 @@ function businessDistressShare_(ctx, S) {
 /**
  * engine.254 Task 10 — what the talk-back reads off Care_Justice_Census: the
  * anchor row's Cycle (the writer's own anchor, careJusticeAnchorRow_) and the
- * rows of Cycles K-window … K, columns Cycle … BedsOccupied only. A missing tab
- * or header comes back as `unavailable`; the arithmetic is
+ * rows of Cycles K-window … K, columns Cycle … BedsOccupied only (Cycle, System,
+ * GeographicScope, IntakeType, MethodVersion, Completeness, BedsOccupied). A
+ * missing tab or header comes back as `unavailable`; the arithmetic is
  * careJusticeHospitalStrain_ (utilities/careJusticeAccounting.js).
  */
 function readHospitalCensusTail_(ctx, cfg) {
@@ -478,7 +479,8 @@ function readHospitalCensusTail_(ctx, cfg) {
   if (!sheet) { input.unavailable = 'Care_Justice_Census tab missing'; return input; }
   var lastCol = sheet.getLastColumn();
   var header = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
-  var names = ['Cycle', 'System', 'GeographicScope', 'IntakeType', 'Completeness', 'BedsOccupied'];
+  // pipeline.133: MethodVersion is read so the middle ends at a census method change.
+  var names = ['Cycle', 'System', 'GeographicScope', 'IntakeType', 'MethodVersion', 'Completeness', 'BedsOccupied'];
   var at = {}, width = 0;
   for (var h = 0; h < header.length; h++) {
     var hn = String(header[h]).replace(/^\s+|\s+$/g, '');

@@ -295,6 +295,57 @@ function isEmergenceUsage_(usageType) {
 // base is the only number available at the door.
 var SPORTS_BASE_SALARY = 100000;
 
+// engine.402: a player the team roster pays arrives at that salary, not the base. The two roster tabs are
+// read once a run (lazy, only when a GAME row is queued for a new citizen); a roster row is a candidate
+// only when its POPID is blank (a POPID row is already a citizen). Fail-soft: a missing tab or column
+// is no salary. Salary cells are "$28,500,000.00" strings (As_Roster) or bare numbers (Oaks_Roster).
+var ROSTER_SALARY_TABS_ = ['As_Roster', 'Oaks_Roster'];
+function parseRosterSalary_(v) {
+  var n = (typeof v === 'number') ? v : Number(String(v == null ? '' : v).replace(/[$,\s]/g, ''));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function readRosterSalaries_(ss) {
+  var out = {};
+  for (var t = 0; t < ROSTER_SALARY_TABS_.length; t++) {
+    var tab = ROSTER_SALARY_TABS_[t];
+    try {
+      var sh = ss ? ss.getSheetByName(tab) : null;
+      if (!sh) continue;
+      var vals = sh.getDataRange().getValues();
+      if (vals.length < 2) continue;
+      var hd = vals[0].map(function(h) { return String(h || '').trim(); });
+      var iPop = hd.indexOf('POPID'), iF = hd.indexOf('First'), iL = hd.indexOf('Last'), iS = hd.indexOf('Salary');
+      if (iF < 0 || iL < 0 || iS < 0) continue;
+      for (var r = 1; r < vals.length; r++) {
+        if (iPop >= 0 && String(vals[r][iPop] || '').trim()) continue;
+        var key = normalizeCitizenName_(String(vals[r][iF] || '') + ' ' + String(vals[r][iL] || ''));
+        if (!key || key.indexOf(' ') < 0) continue;
+        (out[key] = out[key] || []).push({ tab: tab, salary: parseRosterSalary_(vals[r][iS]) });
+      }
+    } catch (eRoster) {
+      Logger.log('readRosterSalaries_: ' + tab + ' unreadable (' + eRoster + ') — no roster salary from it this run');
+    }
+  }
+  return out;
+}
+// One roster row by First + Last with a salary, or null (no row, more than one, or no salary on it).
+function rosterSalaryFor_(book, first, last) {
+  var hits = (book || {})[normalizeCitizenName_(String(first || '') + ' ' + String(last || ''))];
+  if (!hits || hits.length !== 1 || !(hits[0].salary > 0)) return null;
+  return hits[0];
+}
+// engine.402: where a salaried arrival with no neighborhood lives — the move's own destination pick
+// (bestHoodForMoney_, migrationTrackingEngine.js) on the move's hood state, at the WealthLevel the
+// arrival's NetWorth gives; no hood admitting that band → every hood whose rent the pay carries (the
+// unplaced-citizen picker's rule, runNeighborhoodEngine.js). Null when no hood's rent fits the pay.
+function placeBySalary_(hoods, admissionState, income, netWorth) {
+  if (!(Number(income) > 0) || typeof bestHoodForMoney_ !== 'function') return null;
+  var names = Object.keys(hoods || {}).sort();
+  var wl = (typeof deriveWealthLevel_ === 'function') ? deriveWealthLevel_(0, 0, Number(netWorth) || 0, 0) : 0;
+  return bestHoodForMoney_(hoods, names, Number(income), wl, admissionState, null) ||
+    bestHoodForMoney_(hoods, names, Number(income), 0, admissionState, null);
+}
+
 var USAGE_HONORIFIC_RE = /^(?:dr|rev|revd|fr|prof|professor|mr|mrs|ms|mx|bishop|rabbi|imam|pastor|deacon|sister|father|mother|elder|hon|sen|rep|gov|mayor|councilmember|councilman|councilwoman|capt|lt|sgt|ofc|det|chief)\.?$/i;
 
 function normalizeCitizenName_(name) {
@@ -371,12 +422,19 @@ function processMediaUsage_(ctx, now, cycle) {
   var ss = ctx.ss;
   var results = { processed: 0, skipped: 0, promotionsTriggered: 0 };
   if (ctx.summary) ctx.summary.paperFameByPop = {};   // engine.312: set below from the whole tab
+  // engine.405 (ruled 2026-12-13): each citizen's last printed naming, read by the Phase-7 fade.
+  // Absent = this pass did not run (no tab, no name / Cycle / POPID column, a throw) and the fade
+  // skips the Cycle; {} = it ran and named nobody. Never carried over from earlier in the ctx.
+  if (ctx.summary) delete ctx.summary.paperLastCycleByPop;
 
   var usageSheet = ss.getSheetByName('Citizen_Media_Usage');
   if (!usageSheet) return results;
   
   var usageData = usageSheet.getDataRange().getValues();
-  if (usageData.length < 2) return results;
+  if (usageData.length < 2) {
+    if (ctx.summary) ctx.summary.paperLastCycleByPop = {};   // engine.405: the tab was read and holds no rows
+    return results;
+  }
   
   var usageHeaders = usageData[0];
   var nameCol = findColByName_(usageHeaders, 'CitizenName');
@@ -597,7 +655,12 @@ function processMediaUsage_(ctx, now, cycle) {
   // Cultural_Ledger row created for the citizen this Cycle (registrar CREATE).
   // Not the re-base manifest: an old own-byline row typed 'mentioned' counts +1
   // here and 0 in the re-base (plan §engine.312 R5 limit).
+  // engine.405 (ruled 2026-12-13): the same loop keeps each citizen's highest counted row Cycle
+  // (the tab's Cycle column by exact header, non-digits stripped as LastSeenCycle reads are).
   var paperByPop = {};
+  var paperLastByPop = {};
+  var usageCycleCol = -1;
+  for (var uc = 0; uc < usageHeaders.length; uc++) if (String(usageHeaders[uc]).trim() === 'Cycle') usageCycleCol = uc;
   if (lPopIdCol >= 0) {
     for (var pf = 1; pf < usageData.length; pf++) {
       var pRow = usageData[pf];
@@ -609,9 +672,15 @@ function processMediaUsage_(ctx, now, cycle) {
       if (pHits.length !== 1) continue;
       var pPop = String(ledgerRows[pHits[0]][lPopIdCol] || '').trim().toUpperCase();
       if (pPop) paperByPop[pPop] = (paperByPop[pPop] || 0) + pDelta;
+      if (pPop && usageCycleCol >= 0) {
+        var pCycle = Number(String(pRow[usageCycleCol] || '').replace(/[^0-9]/g, '')) || 0;
+        if (pCycle && pCycle > (paperLastByPop[pPop] || 0)) paperLastByPop[pPop] = pCycle;
+      }
     }
   }
   if (ctx.summary) ctx.summary.paperFameByPop = paperByPop;
+  // engine.405: set only when the record pass could run — no POPID, First, Last (no name resolves) or Cycle column leaves it absent
+  if (ctx.summary && lPopIdCol >= 0 && lFirstCol >= 0 && lLastCol >= 0 && usageCycleCol >= 0) ctx.summary.paperLastCycleByPop = paperLastByPop;
 
   if (genericSheet && gEmergenceCol >= 0 && genericData.length > 1) {
     // engine.230: ONE column write instead of a setValue per touched GC row — each was its own
@@ -802,7 +871,10 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   var lStatus = findColByName_(ledgerHeaders, 'Status');
   var lLifeHistory = findColByName_(ledgerHeaders, 'LifeHistory');
   var lCreatedAt = findColByName_(ledgerHeaders, 'CreatedAt');
-  var lLastUpdated = findColByName_(ledgerHeaders, 'Last Updated');
+  // infrastructure.22: the live column is 'LastUpdated' — 'Last Updated' never matched (-1), so an intake edit or a minted
+  // citizen never got a stamp; stamped in the ledger's in-world form like every other LastUpdated writer.
+  var lLastUpdated = findColByName_(ledgerHeaders, 'LastUpdated');
+  var luStampIntake = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : now;
   var lUsageCol = findColByName_(ledgerHeaders, 'UsageCount');
   // S184 (Phase 4.1.b) — 7 lifecycle/demographic ledger columns for derivation
   var lEducationLevel = findColByName_(ledgerHeaders, 'EducationLevel');
@@ -822,6 +894,16 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   // lazy, read once, only when a queue row re-homes an existing citizen onto a tracked business
   var advBizBook;
   function bizBook_() { if (advBizBook === undefined) advBizBook = readAdvBusinessBook_(ss); return advBizBook; }
+  // engine.402: lazy — the rosters and the move's hood state are read only when a GAME row is queued for a new citizen
+  var advRosterPay, advRelocHoods;
+  function rosterSalaries_() { if (advRosterPay === undefined) advRosterPay = readRosterSalaries_(ss); return advRosterPay; }
+  function relocHoods_() {
+    if (advRelocHoods === undefined) advRelocHoods = (typeof buildRelocationHoodState_ === 'function') ? (buildRelocationHoodState_(ctx) || {}) : {};
+    return advRelocHoods;
+  }
+  function placeByPay_(income, netWorth) {
+    return placeBySalary_(relocHoods_(), (ctx.summary && ctx.summary.neighborhoodState) || {}, income, netWorth);
+  }
 
   // S184 (Phase 4.1.b) — build ledger frequency snapshot ONCE per intake batch.
   // Used by deriveCitizenProfile_ for neighborhood-aware RoleType + EducationLevel draws.
@@ -835,6 +917,21 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   // duplicates); salary pools loaded once for role-change income re-derive.
   var advNameIndex = buildNameIndex_(ledgerRows, lFirst, lLast, null, 0);
   var advSalaryPools = (typeof buildIntakeSalaryPools_ === 'function') ? buildIntakeSalaryPools_(ctx) : null;
+  // engine.379: citizens who have left the city, by name (Citizen_Archive, newest exit per POPID), read once on first need.
+  var advArchiveNames;
+  function advArchivedByName_(key) {
+    if (advArchiveNames === undefined) {
+      advArchiveNames = {};
+      var byPop = (typeof citizenArchiveLatestByPop_ === 'function') ? citizenArchiveLatestByPop_(ctx, ledgerHeaders) : {};
+      for (var ap in byPop) {
+        var aRow = byPop[ap].row;
+        var aKey = normalizeCitizenName_(lFirst >= 0 ? aRow[lFirst] : '') + ' ' + normalizeCitizenName_(lLast >= 0 ? aRow[lLast] : '');
+        if (aKey.trim()) (advArchiveNames[aKey] = advArchiveNames[aKey] || []).push({ pop: ap, reason: byPop[ap].reason, exitCycle: byPop[ap].exitCycle });
+      }
+    }
+    var hits = advArchiveNames[key] || [];
+    return hits.length === 1 ? hits[0] : null; // two archived people sharing the name: not decided here, the row keeps its hold
+  }
   var householdMints = {}; // engine.109: HouseholdKey -> { head, members[] } minted this pass
   var ownerMints = []; // engine.96 Task 12: rows queued with OwnerOfBizId minted this pass
 
@@ -1054,7 +1151,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lIncome >= 0 && Number(incomeBefore) !== Number(ledgerRows[existingRow][lIncome])) {
         moved.push('Income ' + (incomeBefore || 0) + ' -> ' + ledgerRows[existingRow][lIncome]);
       }
-      if (lLastUpdated >= 0) ledgerRows[existingRow][lLastUpdated] = now;
+      if (lLastUpdated >= 0) ledgerRows[existingRow][lLastUpdated] = luStampIntake;
       ctx.ledger.dirty = true;
       if (logSheet) {
         logSheet.appendRow([now, popId, (first + ' ' + last).trim(), 'Advancement',
@@ -1071,8 +1168,35 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       var holdBY = (iBirthYear >= 0) ? Number(row[iBirthYear]) : NaN;
       var holdNeeds = [];
       if (!(holdBY > 1900)) holdNeeds.push('BirthYear');
-      if (!(iNeighborhood >= 0 && String(row[iNeighborhood] || '').trim())) holdNeeds.push('Neighborhood');
+      // engine.402: a GAME row the team roster pays (rosterSalaryFor_) arrives at that salary; with no Neighborhood it
+      // is placed by it at the mint (placeBySalary_) — held for Neighborhood only when no hood's rent fits the pay.
+      var rosterPay = (clockMode === 'GAME') ? rosterSalaryFor_(rosterSalaries_(), first, last) : null;
+      var placeByPay = false;
+      if (!(iNeighborhood >= 0 && String(row[iNeighborhood] || '').trim())) {
+        placeByPay = !!(rosterPay && placeByPay_(rosterPay.salary, 0));
+        if (!placeByPay) holdNeeds.push('Neighborhood');
+      }
       if (!rawRole && !(holdBY > 1900 && simYearOf_(ctx, cycle) - holdBY < 18)) holdNeeds.push('RoleType');
+      // engine.379 (G-EC41, builder 2026-12-13: "land them on his archived record"): a press note (mediaRoomIntake.js
+      // writes Notes 'Media usage C<n> …' on its existing-citizen route) with no BirthYear, no Neighborhood and no family /
+      // household / owner link, for a name no longer on the ledger and held by one archived citizen, is a note about
+      // someone who left the city between the routing and this read. Carmen Mesa: named C116, routed at the C117 fire,
+      // traded away C117, held C118–C119. The note lands where an on-ledger citizen's lands — one LifeHistory_Log line
+      // under his POPID, the note's own words — and the row clears. No count moves: UsageCount was ticked by the usage
+      // pass while he was here. Nothing is minted. Any other row (an authored return) keeps the hold.
+      if (holdNeeds.length && !(holdBY > 1900) && holdNeeds.indexOf('Neighborhood') >= 0 &&
+          /^Media usage C\d/.test(String(notes).trim()) &&
+          !matchPop && !matchName && !householdKey && !ownerBiz && logSheet) {
+        var advGone = advArchivedByName_(advKey);
+        if (advGone) {
+          logSheet.appendRow([now, advGone.pop, (first + ' ' + last).trim(), 'Advancement', String(notes).trim(), '', cycle]);
+          Logger.log('processAdvancementRows_: ' + first + ' ' + last + ' has left the city (' + advGone.pop + ', ' +
+            (advGone.reason || 'archived') + ' C' + advGone.exitCycle + ') — press note logged to his record, row cleared, not minted');
+          results.archivedNoted = (results.archivedNoted || 0) + 1;
+          rowsToClear.push(i + 1);
+          continue;
+        }
+      }
       if (holdNeeds.length) {
         var holdText = 'waiting — needs ' + holdNeeds.join(', ') + ' (C' + cycle + ')';
         if (String(row[iIntakeStat] || '').trim() !== holdText) {
@@ -1148,6 +1272,19 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
         if (!foldedNbhd) throw new Error('processAdvancementIntake_: "' + first + ' ' + last + '" reached the mint with neighborhood "' + rawNbhd + '" off Neighborhood_Map — the queue check above was bypassed (engine.320).');
         rawNbhd = foldedNbhd;
       }
+      // engine.402: a row the hold let through on its roster salary is placed here, before the profile, so the profile's
+      // hood-read draws (education, gender) read the hood he lives in. The NetWorth is the one the mint writes below
+      // (deriveNetWorth_ on the same seed, age, salary and stage — the stage from the row's own RoleType, as the
+      // profile computes it), so the band that placed him is the band on his row. The hold checked a hood fits this
+      // pay; a null here is a broken invariant, not a row to draw a hood for.
+      var payPlacedIn = '';
+      if (placeByPay) {
+        var payStage = computeCareerStage_(seed, age, rawRole);
+        var payPlace = placeByPay_(rosterPay.salary, deriveNetWorth_(seed, age, rosterPay.salary, payStage));
+        if (!payPlace) throw new Error('processAdvancementIntake_: "' + first + ' ' + last + '" passed the hold on a roster salary of ' + rosterPay.salary + ' but no hood was placed at the mint (engine.402).');
+        rawNbhd = payPlace.name;
+        payPlacedIn = payPlace.name;
+      }
       var profile = deriveCitizenProfile_(seed, age, rawNbhd, ledgerFreq, {
         roleTypeOverride: rawRole || null,  // honor explicit intake RoleType if set
         genderOverride: (queuedGender === 'male' || queuedGender === 'female') ? queuedGender : null // engine.109: the household knows
@@ -1178,7 +1315,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lStatus >= 0) newRow[lStatus] = 'Active';
       if (lLifeHistory >= 0) newRow[lLifeHistory] = 'Promoted to Tier ' + tier + ' in Cycle ' + cycle + '. ' + notes;
       if (lCreatedAt >= 0) newRow[lCreatedAt] = now;
-      if (lLastUpdated >= 0) newRow[lLastUpdated] = now;
+      if (lLastUpdated >= 0) newRow[lLastUpdated] = luStampIntake;
       if (lUsageCol >= 0) newRow[lUsageCol] = 0;
       // S184 (Phase 4.1.b) — 7 derived fields + BirthYear + Neighborhood
       if (lBirthYear >= 0 && !newRow[lBirthYear]) newRow[lBirthYear] = birthYear;
@@ -1204,7 +1341,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lIncomeN >= 0) {
         var intakePay = null;
         if (String(clockMode || '').trim().toUpperCase() === 'GAME') {
-          intakePay = SPORTS_BASE_SALARY;
+          intakePay = rosterPay ? rosterPay.salary : SPORTS_BASE_SALARY; // engine.402: the roster's salary when it carries one
         } else if (typeof jobReferencePay_ === 'function') {
           intakePay = jobReferencePay_(newRoleType, '', profile._careerStage, seed);
         }
@@ -1340,7 +1477,9 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       ctx.mintedThisCycle.pops[newPopId] = true;
       if (logSheet) {
         logSheet.appendRow([now, newPopId, (first + ' ' + last).trim(), 'Promotion',
-          'Added to Simulation_Ledger as Tier ' + tier + '. ' + notes, '', cycle]);
+          'Added to Simulation_Ledger as Tier ' + tier + '. ' +
+          (rosterPay ? 'Income ' + rosterPay.salary + ' from ' + rosterPay.tab + (payPlacedIn ? '; placed in ' + payPlacedIn + ' by salary' : '') + '. '
+            : (String(clockMode || '').toUpperCase() === 'GAME' ? 'Income the base, no roster salary. ' : '')) + notes, '', cycle]);
       }
       // engine.66 — family-drip rows queued under the FAMILY surname; the GC
       // row still carries the birth name, so mark it Emerged by that.
@@ -1559,6 +1698,7 @@ function applyTierLadderState_(ctx, cycle) {
       iUse = h.indexOf('UsageCount'), iStat = h.indexOf('Status'),
       iFirst = h.indexOf('First'), iLast = h.indexOf('Last'), iLife = h.indexOf('LifeHistory'),
       iLastU = h.indexOf('LastUpdated'), iNb = h.indexOf('Neighborhood'), iFamous = h.indexOf('Famous');
+  var luStamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: LastUpdated in the in-world form the life lines carry (was a bare 'C' + cycle)
   if (iPop < 0 || iTier < 0 || iUse < 0 || iFirst < 0 || iLast < 0) return results;
   if (iFamous < 0) { Logger.log('applyTierLadderState_: Simulation_Ledger has no Famous column — engine.118 fame skipped this cycle (add the header)'); results.fameColumnMissing = true; }
 
@@ -1586,11 +1726,11 @@ function applyTierLadderState_(ctx, cycle) {
       }
       if (famous && (Number(frow[iTier]) || 4) > 1) {
         frow[iTier] = 1; // the floor, forever
-        if (iLastU >= 0) frow[iLastU] = 'C' + cycle;
+        if (iLastU >= 0) frow[iLastU] = luStamp;
         results.fameFloored++;
       }
       if (famous) {
-        if (iLastU >= 0 && results.lines.length && results.lines[results.lines.length - 1] === fpop + ':famed:' + fcell) frow[iLastU] = 'C' + cycle;
+        if (iLastU >= 0 && results.lines.length && results.lines[results.lines.length - 1] === fpop + ':famed:' + fcell) frow[iLastU] = luStamp;
         rows[f] = frow; ctx.ledger.dirty = true;
         // cut 3b: the famous sub-roster follows the marker
         var iRole118 = h.indexOf('RoleType');
@@ -1631,7 +1771,7 @@ function applyTierLadderState_(ctx, cycle) {
       ' — the work keeps making the Saturday paper (' + rec.published + ' published)' :
       ' — the city keeps saying the name (' + earned + ' citations on record)');
     if (iLife >= 0) row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + line;
-    if (iLastU >= 0) row[iLastU] = 'C' + cycle;
+    if (iLastU >= 0) row[iLastU] = luStamp;
     rows[r] = row;
     ctx.ledger.dirty = true;
     results.promoted++;
@@ -1749,7 +1889,7 @@ function decayMediaAttention_(ctx, cycle) {
         var demLine = ((typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle)) + " — [Media-Sociability-Down-M] The spotlight moved on — back to Tier " + (tier9 + 1) + ' life, quieter and no less lived';
         row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + demLine;
       }
-      if (iLastU >= 0) row[iLastU] = 'C' + cycle;
+      if (iLastU >= 0) row[iLastU] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world form, as the line above (was a bare 'C' + cycle)
       ctx.ledger.rows[r] = row;
       demotions++;
       if (typeof queueAppendIntent_ === 'function') {

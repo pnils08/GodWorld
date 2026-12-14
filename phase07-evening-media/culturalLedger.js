@@ -55,6 +55,9 @@
  *   functions (trendTrajectoryFor_, mediaSpreadAfter_, cityTierFor_), run once
  *   per sighted existing row at the flush from the final score, written as
  *   cell intents (culturalFameDerived_). No direct write from this path.
+ *   engine.392 (G-EC58, builder 2026-12-10 "Yes, new job"): also once per row
+ *   whose FameScore moved with no sighting (fade, paper, floor, scandal) —
+ *   trend and tier from the final score; spread moves only on a sighting.
  *
  * v2.3/v2.4 features preserved:
  * - ES5 syntax for Google Apps Script compatibility
@@ -86,8 +89,9 @@ var CULTURAL_FAME_QUIET_CYCLES = 10;
 // engine.312 (builder 2026-10-23 "The paper", 2026-10-25 rate): FAME FROM THE
 // PAPER. Fame rises when a citizen is named in a published piece — each
 // Citizen_Media_Usage row by its light: positive +5, neutral or blank +1,
-// negative −2. A sighting is a result of fame and adds 1. Fading stays; fame
-// stops at 100. Plan: docs/plans/2026-10-16-celeste-dead-slice-legends-and-
+// negative −2. A sighting is a result of fame and adds 1. Fading stays (a
+// naming restarts its clock as a sighting does, engine.405); fame stops at
+// 100. Plan: docs/plans/2026-10-16-celeste-dead-slice-legends-and-
 // interview-guards.md §engine.312 (R1–R5, R2.1).
 //
 // One accumulator per Cultural_Ledger row per Cycle: the sheet value read
@@ -258,9 +262,14 @@ function flushCulturalFame_(ctx) {
     var e = acc.rows[rn];
     out.touched++;
     var fin = culturalFameFinal_(e);
-    // engine.391 D4: a row sighted this Cycle gets trend, spread and tier once, from the final score
-    if (e.help) {
-      try { culturalFameDerived_(ctx, acc, Number(rn), e, fin, directSheet); out.derived = (out.derived || 0) + 1; }
+    // engine.391 D4: a row sighted this Cycle gets trend, spread and tier once, from the final score.
+    // engine.392: so does a row whose score moved with no sighting; a row neither sighted nor moved is untouched.
+    if (e.help || fin !== e.base) {
+      try {
+        culturalFameDerived_(ctx, acc, Number(rn), e, fin, directSheet);
+        out.derived = (out.derived || 0) + 1;
+        if (!e.help) out.derivedUnsighted = (out.derivedUnsighted || 0) + 1;
+      }
       catch (eD) { out.failed.push('row ' + rn + ' derived cells: ' + eD.message); }
     }
     if (fin === e.base) continue;
@@ -299,15 +308,16 @@ function flushCulturalFame_(ctx) {
   return out;
 }
 
-// engine.391 D4 (grok fame review §3; agy F4): trend, spread and tier for a row sighted this Cycle, computed once
+// engine.391 D4 (grok fame review §3; agy F4): trend, spread and tier for a row sighted (engine.392: or moved) this Cycle, computed once
 // from the flushed final score, the pre-Cycle score and cells (acc.data), and the Cycle's MediaCount, then queued
 // as cell intents (direct only on the manual path). Spread does not rise for an engine sighting ('SystemEngine' is
 // one source). The result rides on the accumulator row (e.derived) for recordMediaLedger_, which runs before the
 // executor lands these cells.
 function culturalFameDerived_(ctx, acc, rowNum, e, fin, directSheet) {
   var src = acc.data[rowNum - 1] || [];
-  var mediaCount = Number(e.help.accum.mediaCount) || 0;
-  var source = String(e.help.source || '');
+  // engine.392: a row moved with no sighting keeps its pre-Cycle MediaCount and has no source, so its spread holds
+  var mediaCount = e.help ? (Number(e.help.accum.mediaCount) || 0) : (acc.iMedia >= 0 ? (Number(src[acc.iMedia]) || 0) : 0);
+  var source = e.help ? String(e.help.source || '') : '';
   var spreadPrev = acc.iSpread >= 0 ? (Number(src[acc.iSpread]) || 0) : 0;
   var spread = mediaSpreadAfter_(spreadPrev, source);
   var trend = trendTrajectoryFor_(e.base, fin, mediaCount, spread || 1);
@@ -343,32 +353,57 @@ function culturalFamePendingFinal_(acc, paperBy, pc) {
 
 // engine.68 (S325, Mike-approved): FAME FADES. Quiet fame drifts down —
 // nothing is free (doctrine): fame earned by real namings must be maintained
-// by them. A row unseen for CULTURAL_FAME_QUIET_CYCLES loses 1 FameScore per
-// cycle (floor 0); a fresh sighting writes LastSeenCycle and stops the slide.
-// engine.312: the −1 goes to the row's accumulator (runs Phase 7, before
-// tonight's sightings); the flush writes the one FameScore cell. LastSeenCycle
-// marks sightings only, so a citizen named in the paper every week but never
-// sighted gains the paper and still fades (R2: "fading stays").
+// by them. A row quiet for more than CULTURAL_FAME_QUIET_CYCLES loses 1
+// FameScore per cycle (floor 0). engine.312: the −1 goes to the row's
+// accumulator (runs Phase 7, before tonight's sightings); the flush writes the
+// one FameScore cell.
+// engine.405 (ruled 2026-12-13): a printed naming restarts the clock as a
+// sighting does. Quiet = since the later of LastSeenCycle (sightings only; a
+// naming never writes it) and the citizen's last-named Cycle from Phase 5
+// (S.paperLastCycleByPop; a naming dated after the Cycle being run is not one yet
+// and is ignored — so is a Cycle cell that reads as a date), on the row the paper
+// credits (culturalTargetIdxByPop_) — a dynasty / institution or second row of
+// the citizen keeps the sighting clock. A row never sighted (LastSeenCycle
+// blank / 0) has no clock and never fades, named or not (G-EC67). Map absent
+// (the Phase-5 pass did not run) → no fade this Cycle and one Engine_Errors row:
+// a point skipped is taken next Cycle; a point wrongly taken cannot be put back.
 function decayCulturalFame_(ctx) {
   var S = ctx.summary || {};
   var cycle = S.cycleId || (ctx.config && ctx.config.cycleCount) || 0;
   if (!cycle) return;
   var acc = culturalFameAccum_(ctx);   // throws on an unreadable / malformed tab (fail closed)
+  var named = S.paperLastCycleByPop;
+  if (!named || typeof named !== 'object') {
+    var msgAbs = 'engine.405: the paper record (S.paperLastCycleByPop) was not read this Cycle — fame fade skipped';
+    Logger.log('decayCulturalFame_: ' + msgAbs);
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase7-FameFade', new Error(msgAbs));
+    return;
+  }
   try {
     var v = acc.data;
     if (v.length < 2) return;
     var decayed = 0;
+    var targetIdx = {};   // POPID → its paper-credit row (0-based into v), looked up once
     for (var r = 1; r < v.length; r++) {
       var fame = Number(v[r][acc.iFame]) || 0;
       if (fame <= 0) continue;
       var last = Number(String(v[r][acc.iLast] || '').replace(/[^0-9]/g, '')) || 0;
       if (!last || (cycle - last) <= CULTURAL_FAME_QUIET_CYCLES) continue;
+      var pop = String(v[r][acc.iPop] || '').trim().toUpperCase();
+      var lastNamed = (pop && named.hasOwnProperty(pop)) ? (Number(named[pop]) || 0) : 0;
+      if (lastNamed > cycle) lastNamed = 0;   // not yet printed, or a cell that is not a Cycle (agy 2026-12-13 #2)
+      if (lastNamed > last) {
+        if (!targetIdx.hasOwnProperty(pop)) targetIdx[pop] = culturalTargetIdxByPop_(v, pop);
+        if (targetIdx[pop] === r) last = lastNamed;
+        if ((cycle - last) <= CULTURAL_FAME_QUIET_CYCLES) continue;
+      }
       culturalFameRow_(acc, r + 1).decay -= 1;
       decayed++;
     }
     if (decayed) Logger.log('decayCulturalFame_: ' + decayed + ' entities fading');
   } catch (eDF) {
     Logger.log('decayCulturalFame_: ' + eDF.message);
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase7-FameFade', eDF);   // engine.405: no longer swallowed
   }
 }
 
@@ -960,6 +995,8 @@ function resolveLedgerPopId_(ctx, name) {
  *   accum, intents} map for intent-object-ref dedup on same-cycle multi-register
  * - culturalFameFlush: the flush's counts (touched, written, pending, paper credited / no row)
  * - paperFameByPop: each citizen's whole paper record (Phase 5) — a new row's start
+ * - paperLastCycleByPop: each citizen's last printed-naming Cycle (Phase 5) — the fade's
+ *   clock on their target row (engine.405); absent = the Phase-5 pass did not run
  *
  * ============================================================================
  */

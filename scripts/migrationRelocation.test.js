@@ -330,10 +330,11 @@ console.log('A3 pressure lane household move');
   const moveLines = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-[A-Z][a-z]+-(Up|Down)-M$/.test(a.row[3]));
   assert('LifeHistory line per moved member', moveLines.length === 3, String(moveLines.length));
 
-  assert('line names both hoods and the why', moveLines.every(a => /moved from Highgate to Lowmarket — /.test(a.row[4])), moveLines[0] && moveLines[0].row[4]);
-  assert('move log and hook describe income fit, not displacement or being priced out',
-    moveLines.every(a => /income fit|household income/.test(a.row[4]) && !/displaced|priced out/.test(a.row[4])) &&
-    /income fit|household income/.test(moveHooks[0].description) && !/displaced|priced out/.test(moveHooks[0].description));
+  // engine.403 Task 13: the words come from Event_Content_Ledger; this harness loads no tab, so the move is written bare
+  assert('line names both hoods (no pool on the tab: the bare move)', moveLines.every(a => a.row[4] === 'moved from Highgate to Lowmarket'), moveLines[0] && moveLines[0].row[4]);
+  assert('no coded phrase on the log or the hook (income fit, better fit, moving up, displaced, priced out)',
+    moveLines.every(a => !/income fit|household income|better fit|moving up|displaced|priced out/.test(a.row[4])) &&
+    !/income fit|household income|better fit|moving up|displaced|priced out/.test(moveHooks[0].description));
   assert('no LifeHistory line for the bystander', !appendIntents.some(a => a.row[1] === 'POP-13'));
 }
 
@@ -546,7 +547,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
     assert('GAME-clock renter moves like anyone', sl[0][col('Neighborhood')] !== 'Lowmarket', sl[0][col('Neighborhood')]);
     assert('ENGINE-clock twin moves too', sl[1][col('Neighborhood')] !== 'Lowmarket', sl[1][col('Neighborhood')]);
     const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
-    assert('a move into a richer hood (Lowmarket → Highgate) reads moving up', hk && hk.neighborhood === 'Highgate' && /moving up from Lowmarket/.test(hk.description), hk && hk.description);
+    assert('a move into a richer hood (Lowmarket → Highgate) carries direction up on its hook', hk && hk.neighborhood === 'Highgate' && hk.moveDirection === 'up' && !/moving up from/.test(hk.description), hk && JSON.stringify(hk));
   }
   // Without the wealth engine loaded the mover must fail loudly, never skip the sale.
   delete global.planOwnerMove_;
@@ -612,6 +613,197 @@ console.log('M18 a housing motion on the bus eases pressure');
   assert('a failed housing motion (mood only on the bus) leaves pressure as it was', JSON.stringify(fail.pressure) === JSON.stringify(base.pressure) && fail.ripples.length === 0);
   const TR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8') + '\nreturn { motionHousingEase_ };')();
   assert('the read: positive number only', TR.motionHousingEase_({ A: { housing: 1.2345 } }, 'A') === 1.235 && TR.motionHousingEase_({ A: { housing: -1 } }, 'A') === 0 && TR.motionHousingEase_({ A: {} }, 'A') === 0 && TR.motionHousingEase_(null, 'A') === 0 && TR.motionHousingEase_({ A: { housing: 'x' } }, 'A') === 0);
+}
+// ═══ engine.381 A: a planner who earns up moves up ═══
+console.log('engine.381 A — a planner past the move-up bar reads moving up');
+{
+  const move = (income) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const hh = [['HH-R1', 'POP-9382', 'solo', '["POP-9382"]', 'Middleton', 'rented', Math.round(income * 0.55 / 12), 0, income, 100, '', 'active', '', '']];
+    const rows = [citizen('POP-9382', 'Elle', 'Upward', 'Middleton', income, { hh: 'HH-R1', edu: 'bachelors', birthYear: 1990 })];
+    const c = buildCtx(rows, hh, () => 0.0);
+    runBoth(c);
+    const line = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation/.test(a.row[3]));
+    return { reason: rows[0][col('MigrationReason')], tag: line[0] && line[0].row[3], text: line[0] && line[0].row[4], hood: rows[0][col('Neighborhood')] };
+  };
+  const up = move(130000);    // Middleton median 75000 x 1.5 = 112500 -> past the bar
+  const down = move(40000);   // under the bar -> the cost move, unchanged
+  assert('engine.381: a planner past the bar moves', up.hood !== 'Middleton' && !!up.tag, JSON.stringify(up));
+  assert('engine.381: ...logged opportunity, never cost or displaced', up.reason === 'opportunity', JSON.stringify(up));
+  assert('engine.381: ...with the move-up tag (words: engine.403 Task 13, none coded)', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /^moved from Middleton to \w+$/.test(up.text || ''), JSON.stringify(up));
+  assert('engine.381: a planner under the bar is unchanged (cost reason, Composure-Down; no coded words)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /^moved from Middleton to \w+$/.test(down.text || ''), JSON.stringify(down));
+}
+// ═══ engine.381: the week's moves as one count line for the beat ═══
+console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
+{
+  const MW = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/migrationTrackingEngine.js'), 'utf8') + '\nreturn migrationWeekHook_;')();
+  const h = MW({ people: 10, richer: 7, cheaper: 3, cheaperFrom: { 'Jack London': 1, Rockridge: 2 } }, 120);
+  assert('engine.381: the line reads the count, cheaper origins largest first', h.description === 'This week 10 moved: 7 to a richer neighborhood, 3 to a cheaper one (Rockridge 2, Jack London 1)', h.description);
+  assert('engine.381: ...a COMMUNITY hook with the numbers on it', h.hookType === 'MIGRATION_WEEK' && h.domain === 'COMMUNITY' && h.movedPeople === 10 && h.movedRicher === 7 && h.movedCheaper === 3);
+  assert('engine.381: no cheaper move -> no cheaper clause', MW({ people: 4, richer: 4, cheaper: 0, cheaperFrom: {} }, 120).description === 'This week 4 moved: 4 to a richer neighborhood');
+  assert('engine.381: a move to an equal median is named, not hidden', MW({ people: 3, richer: 1, cheaper: 1, cheaperFrom: { A: 1 } }, 120).description === 'This week 3 moved: 1 to a richer neighborhood, 1 to a cheaper one (A 1), 1 to one at the same level');
+
+  rippleCalls = []; cellIntents = []; appendIntents = [];
+  const hh = [['HH-W1', 'POP-9391', 'solo', '["POP-9391"]', 'Middleton', 'rented', Math.round(40000 * 0.55 / 12), 0, 40000, 100, '', 'active', '', '']];
+  const rows = [citizen('POP-9391', 'Wes', 'Down', 'Middleton', 40000, { hh: 'HH-W1', birthYear: 1990 }),
+                citizen('POP-9392', 'Ula', 'Up', 'Lowmarket', 130000, { birthYear: 1990 })];
+  const c = buildCtx(rows, hh, () => 0.0);
+  runBoth(c);
+  const reloc = c.summary.storyHooks.filter(x => x.hookType === 'CITIZEN_RELOCATED');
+  const week = c.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK');
+  const nm = { Highgate: 150000, Lowmarket: 45000, Middleton: 75000, Fadeside: 60000 };
+  const wantRicher = reloc.filter(x => nm[x.neighborhood] > nm[x.fromNeighborhood]).length;
+  assert('engine.381: moves this week -> one MIGRATION_WEEK line', reloc.length >= 1 && week.length === 1, JSON.stringify(reloc.map(x => x.description)));
+  assert('engine.381: ...its count matches the moves it names', week[0] && week[0].movedPeople === reloc.length && week[0].movedRicher === wantRicher && week[0].movedCheaper === reloc.length - wantRicher, JSON.stringify(week[0]));
+
+  rippleCalls = []; cellIntents = []; appendIntents = [];
+  const c0 = buildCtx([citizen('POP-9393', 'Sam', 'Stay', 'Middleton', 75000, { birthYear: 1990 })], [], () => 0.99);
+  runBoth(c0);
+  assert('engine.381: nobody moved -> no line', c0.summary.storyHooks.filter(x => x.hookType === 'MIGRATION_WEEK').length === 0);
+}
+// ═══ engine.403 step 1: the leaving score counts money only ═══
+console.log('engine.403 step 1 — the leaving score: rent and savings only; hood number, degree, age add nothing');
+{
+  const MT = { assessDisplacementRisk_: loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'assessDisplacementRisk_'), updateMigrationIntent_: loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'updateMigrationIntent_') };
+  const nm = nmValues(); nm[1][10] = 10;   // Highgate at HousingPressure 10
+  const score = (opts, hhRow) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const rows = [citizen('POP-9401', 'Ida', 'Score', 'Highgate', opts.income, Object.assign({ birthYear: 1950, edu: 'hs-diploma' }, opts))];
+    const c = buildCtx(rows, hhRow ? [hhRow] : [], () => 0.99, nm);
+    processNeighborhoodTrajectory_(c); MT.assessDisplacementRisk_(c, 200); MT.updateMigrationIntent_(c, 200);
+    return { risk: rows[0][col('DisplacementRisk')], intent: rows[0][col('MigrationIntent')] };
+  };
+  const old = score({ income: 60000 });   // over 65, no degree, hood at 10, no household row
+  assert('engine.403: over 65, no degree, a booming hood, no rent on record -> score 0, staying', old.risk === 0 && /staying/i.test(old.intent), JSON.stringify(old));
+  const sq = score({ income: 40000, hh: 'HH-S1' }, ['HH-S1', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.55 / 12), 0, 40000, 100, '', 'active', '', '']);
+  assert('engine.403: rent over half of income, no cushion -> score 5 (4 + 1), planning', sq.risk === 5 && /planning/i.test(sq.intent), JSON.stringify(sq));
+  const mid = score({ income: 40000, hh: 'HH-S2' }, ['HH-S2', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.42 / 12), 0, 40000, 100, '', 'active', '', '']);
+  assert('engine.403: rent at 42% -> score 1, considering', mid.risk === 1 && /considering/i.test(mid.intent), JSON.stringify(mid));
+}
+// ═══ engine.403 (ruled 2026-12-12): housing demand is harder to get into, not a push out ═══════
+console.log('engine.403 demand counts on the way in, not against the hood a household lives in');
+{
+  const scoreHoodFit_ = loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'scoreHoodFit_');
+  const at = (pressure) => ({ rent: 1875, income: 75000, trajectory: 'steady', pressure });
+  const entering = scoreHoodFit_(75000, at(10)).score, living = scoreHoodFit_(75000, at(10), true).score;
+  assert('a hood at 10 scores 2.5 lower for a household entering it than for one living there', Math.abs((living - entering) - 2.5) < 1e-9, living + ' / ' + entering);
+  assert('a hood at 0 scores the same either way', scoreHoodFit_(75000, at(0)).score === scoreHoodFit_(75000, at(0), true).score);
+  assert('entering: a hood at 10 loses to the same hood at 0', scoreHoodFit_(75000, at(10)).score < scoreHoodFit_(75000, at(0)).score);
+  // end to end: three identical hoods, the mover's own at 10, the others at 0. Before the ruling the own-hood
+  // subtraction (2.4 after this Cycle's steady step) cleared MIN_SCORE_GAIN and the unit left; now it stays.
+  rippleCalls = []; cellIntents = [];
+  const iP = NM_HEADER.indexOf('HousingPressure');
+  const city = [NM_HEADER.slice()];
+  ['H1', 'H2', 'H3'].forEach((h, i) => { const r = [200, h, 0.8, 10, 1, 30, 0, 'steady', 5, 190, 0, 75000, 1875]; r[iP] = i === 0 ? 10 : 0; city.push(r); });
+  // 120k against a 75k median: the move-up lane (1.5x) — the leave flag is rescored each run and would not hold a planted intent
+  const sl = [citizen('POP-9403', 'Stay', 'Put', 'H1', 120000, { edu: 'masters' })];
+  const ctx = buildCtx(sl, [], () => 0.0, city);
+  runBoth(ctx);
+  assert('a household in a hood at 10, every other hood the same but at 0: it stays', sl[0][col('Neighborhood')] === 'H1', sl[0][col('Neighborhood')]);
+  // and the number still closes the door: home in decay, two hoods otherwise equal, one at 10 — the mover takes the one at 0
+  rippleCalls = []; cellIntents = [];
+  const bestHoodForMoney_ = loadEngine('../phase05-citizens/migrationTrackingEngine.js', 'bestHoodForMoney_');
+  const hoods = { Home: { rent: 1875, income: 75000, trajectory: 'decay', pressure: 0 }, Wanted: at(10), Quiet: at(0) };
+  const pick = bestHoodForMoney_(hoods, ['Wanted', 'Quiet', 'Home'], 75000, 0, {}, 'Home');
+  assert('two hoods alike but for the number: the mover is placed in the one at 0', pick && pick.name === 'Quiet', JSON.stringify(pick));
+}
+// ═══ engine.403 Task 13: a move's words are drawn from Event_Content_Ledger by what the move was ═══
+console.log('engine.403 Task 13 — move lines from the line library');
+{
+  const MTsrc = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/migrationTrackingEngine.js'), 'utf8');
+  const M = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + MTsrc + '\nreturn { scoreHoodFit_, moveWhy_, moveLineStream_, RELOCATION };')();
+  // 1. the score is the number it was: the old sum, written out, against the new one on a sweep
+  const oldScore = (inc, h) => { const b = h.rent / (inc / 12); let sc = 0; sc += Math.max(0, 4 - Math.abs(b - M.RELOCATION.TARGET_BURDEN) * 20); if (h.trajectory === 'growth') sc += 1.5; else if (h.trajectory === 'decay') sc -= 2; sc -= h.pressure / 4; sc += Math.max(0, 3 - Math.abs(inc - h.income) / 25000); return sc; };
+  let same = 0, n = 0;
+  for (const inc of [30000, 61234, 98765, 150000, 420000, 13e6]) for (const tr of ['growth', 'steady', 'decay']) for (const pr of [0, 0.5, 3.35, 7, 10]) for (const med of [68341, 100579, 162254]) {
+    n++; const h = { rent: Math.round(med * 0.3 / 12), income: med, trajectory: tr, pressure: pr };
+    const f = M.scoreHoodFit_(inc, h); if (f.score === oldScore(inc, h) && Math.abs(f.parts.rent + f.parts.growth + f.parts.demand + f.parts.level - f.score) < 1e-9) same++;
+  }
+  assert('the score equals the old sum on ' + n + ' cases, and its four parts add up to it', same === n, same + '/' + n);
+  // 2. the why
+  const P = (rent, growth, level) => ({ rent, growth, demand: 0, level });
+  assert('why: the rent part gained most', M.moveWhy_(P(1, 0, 0), P(3, 0, 0.5)) === 'rent');
+  assert('why: the run gained most (decay → growth)', M.moveWhy_(P(2, -2, 1), P(2.5, 1.5, 1)) === 'growth');
+  assert('why: the income level gained most', M.moveWhy_(P(1, 0, 0), P(1, 0, 2)) === 'level');
+  assert('why: a tie goes to rent, then growth', M.moveWhy_(P(0, 0, 0), P(1.5, 1.5, 1.5)) === 'rent' && M.moveWhy_(P(2, 0, 0), P(2, 1.5, 1.5)) === 'growth');
+  assert('why: demand is never the answer, whatever it reads', M.moveWhy_({ rent: 0, growth: 0, demand: -2.5, level: 0 }, { rent: 0.1, growth: 0, demand: 0, level: 0 }) === 'rent');
+  assert('the line stream is the same for the same Cycle and differs across Cycles', M.moveLineStream_(120)() === M.moveLineStream_(120)() && M.moveLineStream_(120)() !== M.moveLineStream_(121)());
+
+  // 3. end to end, with the shared urn loaded as the engine has it (flat namespace)
+  const CR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runCivicRoleEngine.js'), 'utf8') + '\nreturn { eclPoolLines_, eclUrnPick_ };')();
+  const run = (lines, nCit) => {
+    rippleCalls = []; cellIntents = []; appendIntents = [];
+    const sl = []; for (let i = 0; i < (nCit || 1); i++) sl.push(citizen('POP-13' + i, 'Vera', 'Rich' + i, 'Lowmarket', 160000, { edu: 'masters' }));
+    let calls = 0; const ctx = buildCtx(sl, [], () => { calls++; return 0.0; });
+    if (lines) ctx.summary.contentLedger = { lines };
+    runBoth(ctx);
+    return { hoods: sl.map(r => r[col('Neighborhood')]).join(','), calls, S: ctx.summary,
+      texts: appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4]),
+      hook: ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED') };
+  };
+  const L = (...t) => t.map(text => ({ text, weight: 1 }));
+  const bare = run(null);
+  global.eclPoolLines_ = CR.eclPoolLines_; global.eclUrnPick_ = CR.eclUrnPick_;
+  try {
+    const none = run({});
+    assert('no move pool on the tab: the bare move, counted', none.texts[0] === 'moved from Lowmarket to Highgate' && none.S.moveLines.bare === 1 && none.S.moveLines.drawn === 0, JSON.stringify([none.texts, none.S.moveLines]));
+    const why = none.hook.moveWhy;
+    assert('the hook carries up and one of the three whys', none.hook.moveDirection === 'up' && ['rent', 'growth', 'level'].indexOf(why) >= 0, JSON.stringify(none.hook));
+    const full = run({ ['lifeEvent.move.up.' + why]: L('left {from} because {to} suited the household better'), 'lifeEvent.move.up': L('PLAIN UP'), 'lifeEvent.move.down': L('PLAIN DOWN'), ['lifeEvent.move.down.' + why]: L('WRONG DIRECTION') });
+    assert('the line is the pool\'s for this direction and why, {from} and {to} filled', full.texts[0] === 'moved from Lowmarket to Highgate — left Lowmarket because Highgate suited the household better', full.texts[0]);
+    assert('the hook says the same words', / moved from Lowmarket to Highgate — left Lowmarket because Highgate suited the household better$/.test(full.hook.description), full.hook.description);
+    assert('counted by pool', full.S.moveLines.drawn === 1 && full.S.moveLines.bare === 0 && full.S.moveLines.byPool['up.' + why] === 1, JSON.stringify(full.S.moveLines));
+    const plain = run({ 'lifeEvent.move.up': L('PLAIN UP'), 'lifeEvent.move.down': L('PLAIN DOWN') });
+    assert('no pool for this why: the plain pool of the direction', plain.texts[0] === 'moved from Lowmarket to Highgate — PLAIN UP' && plain.S.moveLines.byPool.up === 1, JSON.stringify([plain.texts, plain.S.moveLines]));
+    const other = run({ ['lifeEvent.move.down.' + why]: L('WRONG DIRECTION'), 'lifeEvent.move.down': L('PLAIN DOWN') });
+    assert('only the other direction has lines: the bare move, never a down line on an up move', other.texts[0] === 'moved from Lowmarket to Highgate' && other.S.moveLines.bare === 1, JSON.stringify(other.texts));
+    // the run's dice: with or without lines the same people move to the same hoods on the same number of rolls
+    const many0 = run({}, 60), many1 = run({ 'lifeEvent.move.up': L('one', 'two', 'three'), 'lifeEvent.move.down': L('d') }, 60);
+    assert('60 movers: the same hoods and the same count of dice rolls with lines as without', many0.hoods === many1.hoods && many0.calls === many1.calls && bare.calls === none.calls, many0.calls + ' / ' + many1.calls);
+    assert('three moves, a pool of three: three different lines (no repeat while one is unused)', many1.texts.length === 3 && new Set(many1.texts).size === 3, JSON.stringify(many1.texts));
+    const again = run({ 'lifeEvent.move.up': L('one', 'two', 'three'), 'lifeEvent.move.down': L('d') }, 60);
+    assert('the same Cycle draws the same lines on a second run', JSON.stringify(again.texts) === JSON.stringify(many1.texts));
+    // a move made on the leave flag draws the plain pool of its direction, never a why pool
+    {
+      rippleCalls = []; cellIntents = []; appendIntents = [];
+      const hh = [['HH-F1', 'POP-9413', 'solo', '["POP-9413"]', 'Middleton', 'rented', Math.round(40000 * 0.6 / 12), 0, 40000, 100, '', 'active', '', '']];
+      const sl = [citizen('POP-9413', 'Flag', 'Lane', 'Middleton', 40000, { hh: 'HH-F1', edu: 'hs-diploma' })];
+      const ctx = buildCtx(sl, hh, () => 0.0);
+      const all = {}; ['up', 'down'].forEach(d => { all['lifeEvent.move.' + d] = L('PLAIN ' + d); ['rent', 'growth', 'level'].forEach(w => { all['lifeEvent.move.' + d + '.' + w] = L('WHY ' + d + ' ' + w); }); });
+      ctx.summary.contentLedger = { lines: all };
+      runBoth(ctx);
+      const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
+      const txt = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4])[0] || '';
+      assert('a leave-flag move (rent at 60% of income): reason cost, the plain line of its direction, no why line', !!hk && hk.reason === 'cost' && txt === 'moved from Middleton to ' + hk.neighborhood + ' — PLAIN ' + hk.moveDirection, JSON.stringify([hk && hk.reason, txt]));
+    }
+    // a gain that came from leaving a decaying hood for a steady one is not "a hood on a good run": the plain pool
+    {
+      rippleCalls = []; cellIntents = []; appendIntents = [];
+      // Highgate stays the city's growth hood (so Middleton stays steady) but far out of this household's reach
+      const nm = nmValues().map(r => r[1] === 'Highgate' ? r.slice(0, 11).concat([900000, 27000]) : r);
+      const sl = [citizen('POP-9414', 'Dee', 'Kay', 'Fadeside', 120000, { edu: 'masters' })];
+      const ctx = buildCtx(sl, [], () => 0.0, nm);
+      const all = {}; ['up', 'down'].forEach(d => { all['lifeEvent.move.' + d] = L('PLAIN ' + d); ['rent', 'growth', 'level'].forEach(w => { all['lifeEvent.move.' + d + '.' + w] = L('WHY ' + d + ' ' + w); }); });
+      ctx.summary.contentLedger = { lines: all };
+      runBoth(ctx);
+      const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
+      const txt = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4])[0] || '';
+      assert('decay → steady, the run gained most: no growth line, the plain line of its direction', !!hk && hk.neighborhood === 'Middleton' && hk.moveWhy === '' && txt === 'moved from Fadeside to Middleton — PLAIN up' && ctx.summary.neighborhoodTrajectory.Middleton.trajectory === 'steady' && ctx.summary.neighborhoodTrajectory.Fadeside.trajectory === 'decay', JSON.stringify([hk && [hk.neighborhood, hk.moveWhy, hk.moveDirection], txt, ctx.summary.neighborhoodTrajectory && ctx.summary.neighborhoodTrajectory.Middleton]));
+    }
+  } finally { delete global.eclPoolLines_; delete global.eclUrnPick_; }
+  assert('without the urn in scope (a harness): the bare move', bare.texts[0] === 'moved from Lowmarket to Highgate', bare.texts[0]);
+  assert('no coded move phrase is left in the engine file', !/moving up from|for a better fit|income fit favored|between household income and housing costs/.test(MTsrc.replace(/\/\/.*$/gm, '')));
+}
+// ═══ engine.403: the hood line a desk gets at 8 or above says demand, as ruled word for word 2026-12-12 ═══
+console.log('engine.403 — the high-number hood line says housing demand');
+{
+  const TRsrc = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8');
+  const TR = new Function(TRsrc + '\nreturn { emitTrajectoryHooks_ };')();
+  const hooksAt = (p) => { const c = { summary: {} }; TR.emitTrajectoryHooks_(c, 120, 'Downtown', 'steady', 'steady', 5, p); return c.summary.storyHooks || []; };
+  const hi = hooksAt(10);
+  assert('a hood at 10: one hook, HOUSING_DEMAND_HIGH, the ruled words', hi.length === 1 && hi[0].hookType === 'HOUSING_DEMAND_HIGH' && hi[0].description === 'Downtown housing demand at 10/10: one of the most wanted neighborhoods in the city, hard to get into' && hi[0].severity === 7 && hi[0].domain === 'COMMUNITY' && hi[0].housingPressure === 10, JSON.stringify(hi));
+  assert('the bar is unchanged: 8 fires, 7.5 does not', hooksAt(8).length === 1 && hooksAt(7.5).length === 0);
+  assert('no "rents climbing", "stretching to stay" or "housing pressure at" left in the file', !/rents climbing|stretching to stay|housing pressure at|HOUSING_PRESSURE_HIGH/.test(TRsrc));
 }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

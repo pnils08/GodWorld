@@ -1,0 +1,18 @@
+== C120 readback (pre120 -> post120)
+WC retireeCatchUpCycle 121 number | retireeKeepsJob "POP-00128,POP-00129,POP-00755" | cycleCount 120
+Engine_Errors 10 -> 10 | new 0 | naming engine.369/generational/catch-up 0
+Engine_Run_Log C120 rows 2 | catch-up log line absent | "engine.369 config ready" seen engine.369 config ready: seeded 4 row(s)
+LifeHistory_Log C120 rows 3471 | EventTag Retired 0 | EventTag Retirement 1
+Retired before fire 41 | Retired after 41
+  NEWLY RETIRED this fire (not in pass): POP-00341 Emilia Wurford | was Active | tags ["Daily-Drive-Up-M|source:familyLife|auth:es-1125|dial:drive:up:M|act:visit|at:school|shared:both|sportsSeason:early-season|contactPopId:POP-00698|with:friend|bond:called|occupation:Retired Tea House Owner|ageGroup:senior|neighborhood:Chinatown|tier:4|archetype:Striver|when:afternoon","Retirement","Cultural-Openness-Up-S"]
+  LEFT RETIRED: POP-00846 row gone ["Death"]
+pass rows with any watched cell changed 40 | of which DialState only 40 
+kept POP-00128 employer "BIZ-00104" -> "BIZ-00104" | title "Retired former As / Bubic Burgers" -> "Retired former As / Bubic Burgers" | former ""
+kept POP-00129 employer "BIZ-00103" -> "BIZ-00103" | title "Retired former As, Youth Baseball Coach" -> "Retired former As, Youth Baseball Coach" | former ""
+kept POP-00755 employer "BIZ-00088" -> "BIZ-00088" | title "Bishop, Cathedral of the Living Word" -> "Bishop, Cathedral of the Living Word" | former ""
+non-Retired rows with FormerEmployerBizId or Retired-title moved 0
+rows with a Retired line: 0 | DialState changed on 0
+Dial_Moves rows whose Why names (Retired) 0 | Why naming (Retirement) POP-00341
+Dial_Moves header ["Cycle","POPID","Name","Dial","From","To","Change","BandFrom","BandTo","Felt","Why"] | rows 2915 | rows with a cell exactly "Retired" 0
+Story_Seed_Deck C120 rows 50 | containing "some time back" 0 | containing "Retired from" 0
+Story_Hook_Deck C120 rows 67 | containing "some time back" 0 | containing "Retired from" 0

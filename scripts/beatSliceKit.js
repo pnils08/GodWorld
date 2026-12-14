@@ -36,6 +36,28 @@ function num(v) {
   const n = Number(String(v).replace(/,/g, ''));
   return Number.isFinite(n) ? n : null;
 }
+// engine.399 (builder 2026-12-12, "A," then "B"): a crime reader is shown the incidents called in and arrests ÷ those
+// incidents (Crime_Metrics ReportedIncidents / ReportedClearance), never the engine's IncidentCount, ClearanceRate or
+// ReportingRate (reported ÷ rate gives the full count back). utilities/ensureCrimeMetrics.js holds the engine's copy of
+// the list; engine399ReportedCrime.test.js pins them equal.
+// The switch is the column, never the cell: a row whose tab has ReportedIncidents (a header, even with a blank cell — a
+// failed write shows blank) gives the reported pair and loses the engine's three; a row from before the engine wrote the
+// columns gives what readers had before (`reported: false`). Two rows compare only on the same basis.
+const CRIME_ENGINE_COLS = ['IncidentCount', 'ClearanceRate', 'ReportingRate',
+  'PropertyIncidents', 'ViolentIncidents', 'DisorderIncidents', 'KindCarry', 'ReportedKindCarry']; // engine.400: the full-count kinds and the carries
+function hasReportedCrime(row) {
+  return !!row && Object.prototype.hasOwnProperty.call(row, 'ReportedIncidents');
+}
+function reportedCrime(row) {
+  if (hasReportedCrime(row)) return { incidents: num(row.ReportedIncidents), clearance: num(row.ReportedClearance), reported: true };
+  return { incidents: num(row && row.IncidentCount), clearance: num(row && row.ClearanceRate), reported: false };
+}
+function withoutCrimeEngineCols(row) {
+  if (!hasReportedCrime(row)) return row;
+  const out = {};
+  for (const k of Object.keys(row || {})) if (CRIME_ENGINE_COLS.indexOf(k) < 0) out[k] = row[k];
+  return out;
+}
 function hoodKey(h) {
   return String(h || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
@@ -204,7 +226,11 @@ function isMediaStaff(profiles, popid) {
   return !!(r && /^y/i.test(String(r['MED (y/n)'] || '').trim()));
 }
 
-/** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw. */
+/** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw.
+ *  pipeline.133: across a census method change (cj-2 → cj-3, the hood table restated to every resident) last week's
+ *  Neighborhood_Demographics head-counts are another basis, so the five count columns are left off the prior rows —
+ *  no week-over-week count; every other column (the school table) is still last week's (lib/censusBasis.js). */
+const HOOD_COUNT_COLUMNS = ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'];
 function prevTabRows(root, tab) {
   const dir = path.join(root, 'output', 'beats', 'prev');
   const meta = loadJson(path.join(dir, 'meta.json'));
@@ -212,6 +238,9 @@ function prevTabRows(root, tab) {
   try {
     const rows = fs.readFileSync(path.join(dir, tab + '.jsonl'), 'utf8').split('\n')
       .filter(Boolean).map(line => JSON.parse(line));
+    if (tab === 'Neighborhood_Demographics' && require('../lib/censusBasis').demographicsBasisChange(path.join(root, 'output', 'beats')).changed) {
+      for (const r of rows) for (const c of HOOD_COUNT_COLUMNS) delete r[c];
+    }
     return { state: 'PRIOR_CYCLE_ON_DISK', vs: Number(meta.cycle), rows };
   } catch (_) {
     return { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
@@ -255,7 +284,7 @@ function employerLine(b) {
  *  Active row whose id resolves on Business_Ledger — SELF_EMPLOYED / UNTRACKED / blank / unresolved / Retired get nothing
  *  (design, not a gap). The pay is always the employer's average (avgPayText), never the person's. Bumping KIT_VERSION
  *  rebuilds every cached slice. */
-const KIT_VERSION = 'KIT-2';   // KIT-1 Cut 2 work cards; KIT-2 Cut 5 the week
+const KIT_VERSION = 'KIT-3';   // KIT-1 Cut 2 work cards; KIT-2 Cut 5 the week; KIT-3 p133 the census lines carry the city's numbers and names only
 function bizIndex(rows) {
   return new Map((rows || []).filter(b => b && b.BIZ_ID).map(b => [String(b.BIZ_ID).trim(), b]));
 }
@@ -494,7 +523,7 @@ function person(popid, name, role, hood, why, business) {
  * says so — as what growth does, not what the number did this week (it can fall in a growth week). Never on decay/steady.
  */
 function pressureText(pressure, trajectory) {
-  return 'housing pressure ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
+  return 'housing demand ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
 }
 function personAdder(seat, profiles, people, cap) {
   return (popid, why) => {
@@ -946,8 +975,11 @@ function courtCases(judicialRows, treasuryRows, cycle, profiles, src) {
  * summed on top of them, and `city` is never added to the hoods. A row whose
  * Completeness is not `complete` keeps its numbers off the facts and says so.
  * `demandByHood` (hoodKey → number) is the demand side (incidents — Crime_Metrics
- * IncidentCount — or sick residents); `namesByHood` (hoodKey → [names]) is the tracked people on the
- * ledger for that system, so every hood line ends in names or "none tracked".
+ * IncidentCount — or sick residents); `namesByHood` (hoodKey → [names]) is the people the ledger holds in
+ * that system at the close (custody: StatusNow pending/held; care: admitted by and not discharged at the Cycle).
+ * p133 (2026-12-11): the reader is handed the city's numbers and these people by name — never the census's
+ * tracked / other-resident split (TrackedIntakes, TrackedOccupancy, OtherResident*), which stays on the read
+ * object for the code and never reaches a line.
  */
 function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = {}) {
   const mine = (censusRows || []).filter(r => Number(r.Cycle) === Number(cycle) && String(r.System || '') === system);
@@ -962,6 +994,15 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
     if (!kindsOf.has(k)) kindsOf.set(k, []);
     kindsOf.get(k).push({ kind, intakes: num(r.TotalIntakes) });
   }
+  // pipeline.133: the first Cycle on a new census method (cj-2 → cj-3) restates the hospital's stock — its opening is
+  // last Cycle's on the old method and its exits are not people leaving, so neither is handed on; the line reads
+  // admissions and the close. One Cycle; the judicial counts do not come off the hood table and are not touched.
+  const methodOf = (c) => {
+    const row = (censusRows || []).find(r => Number(r.Cycle) === Number(c) && String(r.System || '') === system &&
+      String(r.GeographicScope || '') === 'city' && String(r.IntakeType || '') === 'all');
+    return row && String(row.MethodVersion || '').trim() ? String(row.MethodVersion).trim() : null;
+  };
+  const restated = system === 'hospital' && methodOf(cycle) != null && methodOf(Number(cycle) - 1) != null && methodOf(cycle) !== methodOf(Number(cycle) - 1);
   const read = r => {
     const complete = String(r.Completeness || '') === 'complete';
     const key = hoodKey(r.Neighborhood);
@@ -969,9 +1010,9 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
       scope: r.GeographicScope, hood: String(r.Neighborhood || '').trim() || null, complete, completeness: String(r.Completeness || '') || 'unrecorded',
       demand: demandByHood && demandByHood.has(key) ? demandByHood.get(key) : null,
       intakes: complete ? num(r.TotalIntakes) : null, tracked: complete ? num(r.TrackedIntakes) : null, other: complete ? num(r.OtherResidentIntakes) : null,
-      opening: complete ? num(r.OpeningOccupancy) : null,
+      opening: complete && !restated ? num(r.OpeningOccupancy) : null,
       closing: complete ? num(r.ClosingOccupancy) : null, trackedOcc: complete ? num(r.TrackedOccupancy) : null, otherOcc: complete ? num(r.OtherResidentOccupancy) : null,
-      beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete ? num(r.Exits) : null,
+      beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete && !restated ? num(r.Exits) : null,
       kinds: complete ? (kindsOf.get(String(r.GeographicScope || '') + '|' + key) || []) : [],
       names: (namesByHood && namesByHood.get(key)) || []
     };
@@ -996,16 +1037,17 @@ const TRAIL_WORDS = {
 // exits (Exits), each labelled; the citywide line the same, plus one line of intakes by kind off the typed rows.
 function trailLine(t, system) {
   const w = TRAIL_WORDS[system];
-  if (!t.complete) return t.hood + ': census ' + t.completeness + ' this cycle — numbers withheld' + (t.names.length ? '; on the ledger: ' + t.names.join(', ') : '');
+  if (!t.complete) return t.hood + ': census ' + t.completeness + ' this cycle — numbers withheld' + (t.names.length ? '; ' + w.occ + ': ' + t.names.join(', ') : '');
   const bits = [];
   if (t.demand != null) bits.push(fmtInt(t.demand) + ' ' + (Number(t.demand) === 1 ? w.demandOne : w.demand));
-  bits.push(fmtInt(t.intakes) + ' ' + w.intake + ((t.intakes || 0) === 1 ? '' : 's') + (t.tracked ? ' (' + t.tracked + ' tracked)' : ''));
+  bits.push(fmtInt(t.intakes) + ' ' + w.intake + ((t.intakes || 0) === 1 ? '' : 's'));
   if (t.exits != null) bits.push(fmtInt(t.exits) + ' ' + w.exit);
-  bits.push(fmtInt(t.closing) + ' ' + w.occ + ' at the close' + (t.otherOcc != null && t.trackedOcc != null ? ' (' + t.trackedOcc + ' tracked, ' + t.otherOcc + ' other residents)' : ''));
+  bits.push(fmtInt(t.closing) + ' ' + w.occ + ' at the close');
   if (w.beds && t.beds != null) bits.push(t.beds + ' ' + w.beds + ' occupied');
-  // Names come off the ledger; a tracked count with no name is a sports-clock citizen (the sports desks') or a lost write.
+  // p133: the people the ledger holds there at the close, by name, under the line's own occupancy word. No name, nothing
+  // more: a census count of ledger people with no name here (a sports-clock citizen, or a lost write) is not the reader's.
   return t.hood + ': ' + (t.opening != null ? fmtInt(t.opening) + ' ' + w.occ + ' at the open; ' : '') + bits.join(' → ') +
-    '; tracked: ' + (t.names.length ? t.names.join(', ') : (t.trackedOcc > 0 ? 'tracked residents not named on this beat' : 'none tracked'));
+    (t.names.length ? '; ' + w.occ + ': ' + t.names.join(', ') : '');
 }
 /** The intakes by kind at one scope, from the typed rows — only when the system records more than one kind. */
 function kindLine(t, system) {
@@ -1026,7 +1068,7 @@ function censusFacts(trail, system, src, maxHoods = 4) {
     facts.push({
       text: c.complete
         ? 'Citywide ' + (system === 'judicial' ? 'custody' : 'hospital') + ' this cycle: ' + fmtInt(c.intakes) + ' ' + w.intake + ((c.intakes || 0) === 1 ? '' : 's') +
-          (c.tracked != null ? ' (' + c.tracked + ' tracked, ' + c.other + ' other residents)' : '') + '; ' +
+          '; ' +
           (c.opening != null ? fmtInt(c.opening) + ' ' + w.occ + ' at the open, ' + fmtInt(c.closing) + ' at the close' : fmtInt(c.closing) + ' ' + w.occ + ' at the close') +
           (w.beds && c.beds != null ? ', ' + c.beds + ' ' + w.beds + ' occupied' : '') + (c.exits ? '; ' + c.exits + ' ' + w.exit : '')
         : 'Citywide ' + (system === 'judicial' ? 'custody' : 'hospital') + ' census is ' + c.completeness + ' this cycle — the city number is withheld',
@@ -1039,7 +1081,61 @@ function censusFacts(trail, system, src, maxHoods = 4) {
   return facts;
 }
 
-/** Tracked names per hood off the two ledgers, for the census trail. */
+/**
+ * engine.404 — small visits to care, in a desk's words. A visit is treated and sent home the same week: never
+ * "admitted", never a "stay", and never the census's tracked / other-resident split.
+ * careVisitParts: a LifeHistory_Log EventTag `Care-Visit|care_visit|kind:<key>|place:<BIZ>` → its kind and place, else null
+ * (the ambulance's small call carries Care-Visit|chaos_cars|… and is the chaos table's line, not this one).
+ */
+const CARE_VISIT_CONFIG = require('../utilities/careVisitConfig.js');
+function careVisitParts(eventTag) {
+  const parts = String(eventTag || '').split('|').map(x => x.trim());
+  if (parts[0] !== 'Care-Visit' || parts[1] !== 'care_visit') return null;
+  const of = pre => { const hit = parts.find(x => x.indexOf(pre) === 0); return hit ? hit.slice(pre.length) : ''; };
+  const kind = CARE_VISIT_CONFIG.careVisitKindByKey_(of('kind:'));
+  return { kindKey: of('kind:'), kindLabel: kind ? kind.label : null, bizId: of('place:') || null };
+}
+/** The place a visit was seen at, by name off Business_Ledger rows; null when the row is not there. */
+function careVisitPlaceName(businesses, bizId) {
+  const b = (businesses || []).find(x => String(x.BIZ_ID || '').trim() === String(bizId || '').trim());
+  return b && String(b.Name || '').trim() ? String(b.Name).trim() : null;
+}
+/**
+ * The health desk's visit lines for one Cycle: the city's count with each hood's (the census `visit` rows — written
+ * only when the city row is complete), then one line per followed resident seen (the log's walk-in rows).
+ * Returns { facts, seen: [{ popid, name, hood }] }.
+ */
+function careVisitFacts(censusRows, logRows, cycle, { businesses } = {}) {
+  const facts = [], seen = [];
+  const mine = (censusRows || []).filter(r => Number(r.Cycle) === Number(cycle) && String(r.System || '') === 'visit' &&
+    String(r.IntakeType || '') === 'all' && String(r.Completeness || '') === 'complete');
+  const city = mine.find(r => String(r.GeographicScope || '') === 'city');
+  if (city && num(city.TotalIntakes) != null) {
+    const hoods = mine.filter(r => String(r.GeographicScope || '') === 'neighborhood' && (num(r.TotalIntakes) || 0) > 0)
+      .sort((a, b) => num(b.TotalIntakes) - num(a.TotalIntakes) || String(a.Neighborhood).localeCompare(String(b.Neighborhood)));
+    facts.push({
+      text: 'Treated and sent home the same week, citywide this cycle: ' + fmtInt(num(city.TotalIntakes)) +
+        (hoods.length ? ' — ' + hoods.map(h => String(h.Neighborhood).trim() + ' ' + fmtInt(num(h.TotalIntakes))).join(', ') : ''),
+      src: 'output/beats/Care_Justice_Census.jsonl visit @C' + cycle
+    });
+  }
+  for (const r of logRows || []) {
+    if (Number(r.Cycle) !== Number(cycle) || !r.POPID) continue;
+    const v = careVisitParts(r.EventTag);
+    if (!v) continue;
+    const name = String(r.Name || '').trim() || 'a resident';   // agy diff F2: never a POPID on the page
+    const hood = String(r.Neighborhood || '').trim();
+    const place = careVisitPlaceName(businesses, v.bizId);
+    facts.push({
+      text: name + (hood ? ' (' + hood + ')' : '') + ' — treated and sent home' + (v.kindLabel ? ': ' + v.kindLabel : '') + (place ? ', seen at ' + place : ''),
+      src: 'output/beats/LifeHistory_Log.jsonl ' + String(r.POPID).trim() + ' @C' + cycle
+    });
+    seen.push({ popid: String(r.POPID).trim(), name, hood: hood || null });
+  }
+  return { facts, seen };
+}
+
+/** The names per hood off the two ledgers, for the census trail (custody: StatusNow pending/held; care: in care at the Cycle). */
 function custodyNamesByHood(judicialRows, profiles) {
   const m = new Map();
   for (const c of judicialRows || []) {
@@ -1205,6 +1301,7 @@ module.exports = {
   STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86
+  CRIME_ENGINE_COLS, hasReportedCrime, reportedCrime, withoutCrimeEngineCols, // engine.399
   num, hoodKey, fmtInt, loadJson, loadText, extractSection, arg,
   chaosTable, chaosFacts, chaosTargetWords, CHAOS_SAFETY, CHAOS_HEALTH, // pipeline.131 Cut 3
   avgPayText, employerLine, employerFacts, initiativeRecordLines, // pipeline.131 Cut 3
@@ -1214,5 +1311,6 @@ module.exports = {
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10
   sportsSubject, money, TREASURY_SOURCES, treasuryWeek, businessTaxNote, optionalTabRows, courtCases, censusTrail, censusFacts,
-  custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE
+  custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE,
+  careVisitParts, careVisitPlaceName, careVisitFacts, loadBeatTabsSoft // engine.404
 };

@@ -25,6 +25,8 @@ const v2 = require('./livedExperiencePacketV2');
 const K = require('./beatSliceKit');
 
 const CYCLE = 103;
+// p133: what a reader of the census is handed never explains the method (the census's tracked / other-resident split).
+const METHOD_WORDS = /\btracked\b|\bfollowed\b|other residents?\b|\bsample\b/i;
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-beat-slices-'));
 
 function writeJsonl(file, rows) {
@@ -47,8 +49,9 @@ function writeDump(dir, cycle) {
       { Cycle: String(cycle), Station: '', RidershipVolume: '', OnTimePerformance: '', TrafficIndex: '38', Corridor: 'Test Avenue', Notes: 'light traffic' }
     ],
     Crime_Metrics: [
-      { Neighborhood: 'Fruitvale', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', ResponseTimeAvg: '8.1', ClearanceRate: '0.2', IncidentCount: '9', LastUpdated: String(cycle) },
-      { Neighborhood: 'Rockridge', PropertyCrimeIndex: '20', ViolentCrimeIndex: '10', ResponseTimeAvg: '12.4', ClearanceRate: '0.4', IncidentCount: '3', LastUpdated: String(cycle) }
+      // engine.399: the engine's IncidentCount / ClearanceRate differ from the reported pair, so a reader that prints them is caught
+      { Neighborhood: 'Fruitvale', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', ResponseTimeAvg: '8.1', ClearanceRate: '0.13', IncidentCount: '14', LastUpdated: String(cycle), ReportedIncidents: '9', ReportingRate: '0.64', ReportedClearance: '0.2' },
+      { Neighborhood: 'Rockridge', PropertyCrimeIndex: '20', ViolentCrimeIndex: '10', ResponseTimeAvg: '12.4', ClearanceRate: '0.24', IncidentCount: '5', LastUpdated: String(cycle), ReportedIncidents: '3', ReportingRate: '0.6', ReportedClearance: '0.4' }
     ],
     Neighborhood_Demographics: [
       { Neighborhood: 'Rockridge', Students: '223', Adults: '2000', Seniors: '300', Unemployed: '50', Sick: '60', SchoolQualityIndex: '9', GraduationRate: '95', CollegeReadinessRate: '78', TeacherQuality: '9', Funding: '15000' },
@@ -305,11 +308,13 @@ try {
   ok('world-summary Health resident joins the slice', h.citizens.some(c => c.popid === 'POP-90004' && c.role === 'Bus Operator') &&
     h.facts.some(f => /Test Seasonal Resident dealt with a seasonal health concern/.test(f.text) && /world_summary_c103\.md/.test(f.src)));
   ok('no hooks (pipeline.111)', h.prewrite.hooks.length === 0);
-  ok('care trail: city line off the city scope only', h.facts.some(f => f.text === 'Citywide hospital this cycle: 6 admissions (3 tracked, 3 other residents); 0 in care at the open, 8 at the close, 6 beds occupied' && /Care_Justice_Census.*city$/.test(f.src)));
-  ok('care trail: hood line = sick → admissions → in care → beds, typed row never added to the all row', h.facts.some(f => f.text === 'Chinatown: 0 in care at the open; 125 sick residents → 4 admissions (1 tracked) → 0 left care → 6 in care at the close (0 tracked, 6 other residents) → 5 beds occupied; tracked: none tracked'));
+  // p133: the city's numbers only — no tracked / other-resident split; the people in care by name under "in care:".
+  ok('care trail: city line off the city scope only', h.facts.some(f => f.text === 'Citywide hospital this cycle: 6 admissions; 0 in care at the open, 8 at the close, 6 beds occupied' && /Care_Justice_Census.*city$/.test(f.src)));
+  ok('care trail: hood line = sick → admissions → in care → beds, typed row never added to the all row; no name, nothing more', h.facts.some(f => f.text === 'Chinatown: 0 in care at the open; 125 sick residents → 4 admissions → 0 left care → 6 in care at the close → 5 beds occupied'));
   // Temescal has no Neighborhood_Demographics row in this fixture → no demand clause; the trail still reads.
-  ok('care trail: tracked patient named off the hospital record', h.facts.some(f => f.text === 'Temescal: 0 in care at the open; 1 admission (1 tracked) → 0 left care → 1 in care at the close (1 tracked, 0 other residents) → 1 beds occupied; tracked: Test Clinic Patient'));
-  ok('care trail: the athlete in care is named on the block line', h.facts.some(f => f.text === 'Downtown: 0 in care at the open; 1 admission (1 tracked) → 0 left care → 1 in care at the close (1 tracked, 0 other residents) → 0 beds occupied; tracked: Test Pro Athlete'));
+  ok('care trail: the patient named off the hospital record', h.facts.some(f => f.text === 'Temescal: 0 in care at the open; 1 admission → 0 left care → 1 in care at the close → 1 beds occupied; in care: Test Clinic Patient'));
+  ok('care trail: the athlete in care is named on the block line', h.facts.some(f => f.text === 'Downtown: 0 in care at the open; 1 admission → 0 left care → 1 in care at the close → 0 beds occupied; in care: Test Pro Athlete'));
+  ok('p133: no method word in the health record (facts or the page)', !h.facts.some(f => METHOD_WORDS.test(f.text)) && !METHOD_WORDS.test(K.wire(health.SEAT).formatMarkdown(h)));
   ok('no hook line (pipeline.111)', h.story.hookLine === '');
 
   console.log('schools:');
@@ -367,9 +372,11 @@ try {
   ok('court: old case never rides; the athlete\'s case is named like anyone\'s, no sports-desk aside', !JSON.stringify(r).includes('Test Old Case') && r.facts.some(f => f.text === 'COURT: Test Pro Athlete (Downtown) — misdemeanor charge, arrested this cycle, in custody (pending)') && !r.facts.some(f => /sports desks/.test(f.text)) && !('sportsCases' in r.court));
   ok('court: defendants are people on the record', r.citizens.some(c => c.popid === 'POP-90040' && c.role === 'Line Cook' && /court record/.test(c.why)) && r.citizens.some(c => c.popid === 'POP-90041' && /in custody/.test(c.why)));
   ok('court: COURT_FINE hook deduped against the case it names', !r.facts.some(f => /^COURT: Test Defendant — fined/.test(f.text)));
-  ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests (2 tracked, 2 other residents); 0 in custody at the open, 5 at the close; 1 left custody'));
-  ok('custody trail: incidents → arrests → in custody with the tracked name', r.facts.some(f => f.text === 'Fruitvale: 0 in custody at the open; 9 incidents → 2 arrests (1 tracked) → 0 left custody → 3 in custody at the close (1 tracked, 2 other residents); tracked: Test Held Resident'));
-  ok('custody trail: explicit none tracked', r.facts.some(f => f.text === 'Rockridge: 0 in custody at the open; 3 incidents → 1 arrest → 0 left custody → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked'));
+  // p133: the city's numbers only — no tracked / other-resident split; the people held by name under "in custody:".
+  ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests; 0 in custody at the open, 5 at the close; 1 left custody'));
+  ok('custody trail: incidents → arrests → in custody with the person held, by name', r.facts.some(f => f.text === 'Fruitvale: 0 in custody at the open; 9 incidents → 2 arrests → 0 left custody → 3 in custody at the close; in custody: Test Held Resident'));
+  ok('custody trail: no one named, nothing more', r.facts.some(f => f.text === 'Rockridge: 0 in custody at the open; 3 incidents → 1 arrest → 0 left custody → 1 in custody at the close'));
+  ok('p133: no method word in the safety record (facts or the page)', !r.facts.some(f => METHOD_WORDS.test(f.text)) && !METHOD_WORDS.test(K.wire(safety.SEAT).formatMarkdown(r)));
   ok('custody trail: incomplete scope withholds its numbers', r.facts.some(f => f.text === 'Chinatown: census incomplete this cycle — numbers withheld'));
   ok('custody trail: never the unallocated or prior-cycle rows', !JSON.stringify(r.facts).includes('99'));
   ok('no hooks (pipeline.111)', r.prewrite.hooks.length === 0);
@@ -441,7 +448,30 @@ try {
     return m.citizens.some(c => c.popid === 'POP-90001' && /pointed a stranger to the new shop/.test(c.profile)) &&
       pops.includes('POP-90007') && !pops.includes('POP-90002') && !pops.includes('POP-90003') && !pops.includes('POP-00013') && !pops.includes('POP-90008');
   })());
-  ok('maria: no code-picked hood, no hook, no custody/care/tax/debt line', m.hood === null && m.prewrite.hooks.length === 0 && !m.facts.some(f => /custody|in care at the close|Tax day|debt/.test(f.text)));
+  ok('maria: no code-picked hood, no hook, no custody/care/debt line, no city tax total', m.hood === null && m.prewrite.hooks.length === 0 && !m.facts.some(f => /custody|in care at the close|debt|Tax day —/.test(f.text)));
+  // pipeline.131 Cut 9 (builder 2026-12-09): each paying hood's own tax-day line rides as that hood's fact; the stale Cycle's does not
+  ok('maria: a paying hood\'s tax-day line', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    writeJsonl(hk, [
+      { Cycle: String(CYCLE), HookType: 'TAX_DAY', Neighborhood: '', HookText: 'Tax day — the city took in $1M' },
+      { Cycle: String(CYCLE), HookType: 'TAX_DAY', Neighborhood: 'Downtown', HookText: 'Tax day in Downtown — 9 owner households paid $71,800 in property tax' },
+      { Cycle: String(CYCLE - 1), HookType: 'TAX_DAY', Neighborhood: 'Fruitvale', HookText: 'Tax day in Fruitvale — STALE' },
+      { Cycle: String(CYCLE), HookType: 'DEBT_CRISIS', Neighborhood: 'Downtown', HookText: 'a debt line' }
+    ]);
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    if (had === null) fs.rmSync(hk); else fs.writeFileSync(hk, had);
+    const tax = x.facts.filter(f => /^Tax day/.test(f.text));
+    return tax.length === 1 && tax[0].text === 'Tax day in Downtown — 9 owner households paid $71,800 in property tax' && /Story_Hook_Deck\.jsonl @C\d+ TAX_DAY Downtown/.test(tax[0].src);
+  })());
+  ok('maria: no hook deck on disk — no tax line, no throw', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    if (had !== null) fs.rmSync(hk);
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    if (had !== null) fs.writeFileSync(hk, had);
+    return !x.empty && !x.facts.some(f => /^Tax day/.test(f.text));
+  })());
   ok('maria: hood population movement vs prev/', (() => {
     const pd = path.join(output, 'beats', 'prev');
     fs.mkdirSync(pd, { recursive: true });
@@ -583,6 +613,32 @@ try {
     return /^Test New Chef .*gained 1 mention this cycle \(1 total\)/.test(x.facts[0].text) && !x.facts.some(f => /Test Rising Musician/.test(f.text)) &&
       !q.facts.some(f => /gained/.test(f.text));
   })());
+  // engine.391 (builder 2026-12-10): the CITIZEN_SCANDAL lead rides on Celeste's record; the citizen joins her people by a unique name
+  ok('celeste: this Cycle\'s scandal lead is a fact and its citizen a person; a stale or other hook is not', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    const line = 'Test Seasonal Resident — let a question go by rather than learn how much was known (on the record this week: said they had called when the thought alone had been enough)';
+    writeJsonl(hk, [
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Laurel', HookText: line },
+      { Cycle: String(CYCLE - 1), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Laurel', HookText: 'Test Queue Patient — STALE (on the record this week: x)' },
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Nowhere', HookText: 'Nobody On The Ledger — kept their coat on (on the record this week: y)' },
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_TRANSGRESSION', Neighborhood: 'Laurel', HookText: 'an offense line' }
+    ]);
+    const x = trends.buildTrendsSlice(CYCLE, { root });
+    if (had === null) fs.rmSync(hk); else fs.writeFileSync(hk, had);
+    const sc = x.facts.filter(f => /CITIZEN_SCANDAL/.test(f.src));
+    const p = x.citizens.find(c => c.popid === 'POP-90004');
+    return sc.length === 2 && sc.some(f => f.text === line) && !x.facts.some(f => /STALE|an offense line/.test(f.text)) &&
+      !!p && /the talk of the week, C\d+: let a question go by/.test(p.profile) && !x.citizens.some(c => c.popid === 'POP-90007');
+  })());
+  ok('celeste: no hook deck on disk — no scandal fact, no throw', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    if (had !== null) fs.rmSync(hk);
+    const x = trends.buildTrendsSlice(CYCLE, { root });
+    if (had !== null) fs.writeFileSync(hk, had);
+    return !x.facts.some(f => /CITIZEN_SCANDAL/.test(f.src));
+  })());
   ok('celeste: a stale or same-cycle prev/ is not last week (codex 2026-10-16) — no measured gain, never "quiet"', (() => {
     const pd = path.join(output, 'beats', 'prev');
     const run = (vs, rows) => {
@@ -625,6 +681,82 @@ try {
   })());
   ok('celeste: no hook, no code-written angle (pipeline.111)', ct.prewrite.hooks.length === 0 && ct.hood === null);
   ok('celeste: CELEBRITY/FAME_WATCH are not hers', !ct.prewrite.hooks.some(h => /gala|gaining attention/.test(h.text)));
+
+  console.log('pipeline.133 — last week across a census method change:');
+  {
+    const bd = path.join(output, 'beats');
+    const pd = path.join(bd, 'prev');
+    const censusFile = path.join(bd, 'Care_Justice_Census.jsonl');
+    const censusBefore = fs.readFileSync(censusFile, 'utf8');
+    const census = censusBefore.split('\n').filter(Boolean).map(l => JSON.parse(l));
+    const demoNow = fs.readFileSync(path.join(bd, 'Neighborhood_Demographics.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+    // Last week's table: every count one-tenth-ish of this week's (a restatement), Sick rows giving a sick-share rise.
+    const prevDemo = demoNow.map(r => Object.assign({}, r, { Students: String(Math.round(Number(r.Students) / 9)), Adults: String(Math.round(Number(r.Adults) / 9)),
+      Seniors: String(Math.round(Number(r.Seniors) / 9)), Unemployed: String(Math.round(Number(r.Unemployed) / 9)), Sick: r.Sick === '' ? '' : String(Math.round(Number(r.Sick) / 12)),
+      SchoolQualityIndex: String(Number(r.SchoolQualityIndex) - 1) }));
+    const cityRow = census.find(r => r.System === 'hospital' && r.GeographicScope === 'city' && r.IntakeType === 'all' && Number(r.Cycle) === CYCLE);
+    // methods: [prev Cycle's, this Cycle's]; null prev → no city row for the prev Cycle (the shared fixture's shape)
+    function stage(prevMethod, nowMethod) {
+      const rows = census.map(r => Number(r.Cycle) === CYCLE ? Object.assign({}, r, { MethodVersion: nowMethod }) : r);
+      if (prevMethod) rows.push(Object.assign({}, cityRow, { Cycle: String(CYCLE - 1), MethodVersion: prevMethod }));
+      writeJsonl(censusFile, rows);
+      fs.mkdirSync(pd, { recursive: true });
+      writeJsonl(path.join(pd, 'Neighborhood_Demographics.jsonl'), prevDemo);
+      fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: prevDemo.length } }));
+    }
+    function buildAll() {
+      return {
+        health: health.buildHealthSlice(CYCLE, { root }), neighborhood: neighborhood.buildNeighborhoodSlice(CYCLE, { root }),
+        trends: trends.buildTrendsSlice(CYCLE, { root }), schools: schools.buildSchoolsSlice(CYCLE, { root })
+      };
+    }
+    const texts = b => [].concat(...Object.values(b).map(x => (x.facts || []).map(f => f.text)));
+    const WOW = /vs C102|at C102|since C102|moved vs|Movement vs|Enrollment moved|up from/;
+    try {
+      stage('cj-2', 'cj-3');
+      ok('basis helper: cj-2 prev vs cj-3 now is a change', require('../lib/censusBasis').demographicsBasisChange(bd).changed === true);
+      ok('prevTabRows: across the change the prior rows keep every column but the five head-counts', (() => {
+        const x = K.prevTabRows(root, 'Neighborhood_Demographics');
+        return x.state === 'PRIOR_CYCLE_ON_DISK' && x.vs === CYCLE - 1 && x.rows.length === prevDemo.length &&
+          x.rows.every(r => ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].every(c => !(c in r)) && r.Neighborhood && 'SchoolQualityIndex' in r);
+      })());
+      ok('prevTabRows: another tab is read as before', K.prevTabRows(root, 'Crime_Metrics').state !== 'BASIS_CHANGED');
+      const across = buildAll();
+      // the school table's own columns are not head-counts: its "(was 7.1 at C102)" still rides; no count may
+      const COUNT_WOW = /vs C102|since C102|moved vs|Movement vs|Enrollment moved|up from|students \(was/;
+      ok('across the change: no week-over-week head-count on the health, neighborhood, trends or schools slice', !texts(across).some(t => COUNT_WOW.test(t)),
+        texts(across).filter(t => COUNT_WOW.test(t)).join(' | ').slice(0, 600));
+      ok('across the change: no code word for the change reaches a desk', !JSON.stringify(across).includes('BASIS_CHANGED'));
+      ok('across the change: every hood prints its own line on the neighborhood slice, none as moved', ['Rockridge', 'Chinatown', 'Fruitvale', 'Downtown'].every(h =>
+        across.neighborhood.facts.some(f => f.text.startsWith(h + ' this cycle: ') && !/moved vs/.test(f.text))),
+        across.neighborhood.facts.map(f => f.text).join(' | ').slice(0, 400));
+      ok('across the change: the school table still reads against last week', across.schools.facts.some(f => /\(was [\d.]+ at C102\)/.test(f.text)), across.schools.facts.map(f => f.text).join(' | ').slice(0, 300));
+      const cityHosp = b => (b.health.facts.find(f => /^Citywide hospital this cycle: /.test(f.text)) || {}).text || '';
+      ok('across the change: the citywide hospital line carries admissions and the close — no opening, no exits', /^Citywide hospital this cycle: \d/.test(cityHosp(across)) &&
+        !/at the open|left care/.test(cityHosp(across)) && /at the close/.test(cityHosp(across)) &&
+        !across.health.facts.some(f => /in care at the open/.test(f.text)), cityHosp(across));
+      ok('across the change: the sick table still rides, with no "vs" figure', across.health.facts.some(f => /^Sick residents by neighborhood: Chinatown 125, Fruitvale 110, Rockridge 60/.test(f.text) && !/vs C/.test(f.text)));
+
+      stage('cj-3', 'cj-3');
+      const same = buildAll();
+      ok('same method both weeks: the citywide hospital line opens with who was already there', /at the open/.test(cityHosp(same)), cityHosp(same));
+      ok('same method both weeks: the comparisons print', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK' &&
+        same.neighborhood.facts.some(f => /^Downtown this cycle: .* — moved vs C102: /.test(f.text)) && same.schools.facts.some(f => /vs C102/.test(f.text)) &&
+        same.trends.facts.some(f => /^Movement vs C102/.test(f.text)));
+      // Same-version weeks print what the code without the census test prints: compare against the prev
+      // Cycle with no census row at all (the helper cannot read a method → no change claimed).
+      stage(null, 'cj-3');
+      const unread = buildAll();
+      ok('same method both weeks = no method on record: identical facts on all four slices', JSON.stringify(texts(same)) === JSON.stringify(texts(unread)));
+      stage('cj-2', 'cj-2');
+      ok('cj-2 both weeks: identical facts too', JSON.stringify(texts(buildAll())) === JSON.stringify(texts(unread)));
+      stage('cj-2', '');
+      ok('a blank method this Cycle is unread, never a change', K.prevTabRows(root, 'Neighborhood_Demographics').state === 'PRIOR_CYCLE_ON_DISK');
+    } finally {
+      fs.writeFileSync(censusFile, censusBefore);
+      fs.rmSync(pd, { recursive: true, force: true });
+    }
+  }
 
   console.log('typed packet (LEP/2) per seat:');
   for (const [label, slice, popid] of [['trevor', t, 'POP-00155'], ['lila', h, 'POP-00154'], ['angela', s, 'POP-00156'], ['noah', e, 'POP-00157'], ['graye', f, 'POP-00012'], ['rachel', r, 'POP-00057'], ['kai', k, 'POP-00158'], ['sharon', sh, 'POP-00159'], ['maria', m, 'POP-00013'], ['selena', sg, 'POP-00591'], ['talia', tf, 'POP-00592'], ['celeste', ct, 'POP-00164']]) {
@@ -700,7 +832,8 @@ try {
   const prof6 = new Map([['POP-91001', { POPID: 'POP-91001', Name: 'Pin Diner', RoleType: 'Cook', Neighborhood: 'Downtown', Status: 'Active' }],
     ['POP-91002', { POPID: 'POP-91002', Name: 'Pin Crowd', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
   // safety: only last cycle's dump is a baseline; clearance compared on the rounded percent
-  const crime = (inc, resp, clr) => ({ Neighborhood: 'Fruitvale', IncidentCount: String(inc), ResponseTimeAvg: String(resp), ClearanceRate: String(clr), PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', PressureRatio: '1.1' });
+  const crime = (inc, resp, clr) => ({ Neighborhood: 'Fruitvale', IncidentCount: String(inc + 5), ResponseTimeAvg: String(resp), ClearanceRate: String(clr / 2), PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', PressureRatio: '1.1',
+    ReportedIncidents: String(inc), ReportingRate: '0.6', ReportedClearance: String(clr) });   // engine.399: readers print the reported pair
   const sbeats = { Crime_Metrics: [crime(6, 9.7, 0.224)] };
   writeJsonl(path.join(p6, 'Crime_Metrics.jsonl'), [crime(7, 10.5, 0.221)]);
   fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
@@ -712,6 +845,19 @@ try {
   fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 3 }));
   const sn = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
   ok('safety: a dump from another Cycle is no baseline (no "was", no delta)', !sn.facts.some(f => /\(was |vs C/.test(f.text)));
+  // engine.399: the switch week — last Cycle's dump predates the reported columns, so no incident delta and no clearance "was"
+  writeJsonl(path.join(p6, 'Crime_Metrics.jsonl'), [{ Neighborhood: 'Fruitvale', IncidentCount: '12', ResponseTimeAvg: '10.5', ClearanceRate: '0.1', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30' }]);
+  fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  const sw = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
+  const swf = (sw.facts.find(f => /^Fruitvale:/.test(f.text)) || {}).text || '';
+  ok('safety (engine.399): the switch week prints no incident delta and no clearance "was"; the response still compares',
+    /^Fruitvale: 6 incidents, response 9\.7 min \(was 10\.5\), clearance 22%,/.test(swf), swf);
+  ok('safety (engine.399): no reader line carries the engine\'s count or rate', !/\b11 incidents|\b12 incidents|clearance 11%/.test(JSON.stringify(sw.facts)));
+  // engine.399: before the engine writes the columns, the slice reads as it always has (readers land with the engine push)
+  const pre = safety.SEAT.build(CYCLE, { root: r6, beats: { Crime_Metrics: [{ Neighborhood: 'Fruitvale', IncidentCount: '12', ResponseTimeAvg: '9.7', ClearanceRate: '0.1', PropertyCrimeIndex: '40', ViolentCrimeIndex: '30' }] }, profiles: prof6 });
+  const pref = (pre.facts.find(f => /^Fruitvale:/.test(f.text)) || {}).text || '';
+  ok('safety (engine.399): a dump from before the columns prints the count and rate as before, with last week\'s delta on the same basis',
+    /^Fruitvale: 12 incidents \(\+0 vs C\d+\), response 9\.7 min \(was 10\.5\), clearance 10%,/.test(pref), pref);
   // lifestyle: a night out in a named room outranks a crowd mood
   fsx2.writeFileSync(path.join(r6, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
   const ev = (pop, kind, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:' + kind, EventText: text, Neighborhood: 'Downtown' });
@@ -725,8 +871,8 @@ try {
   // builder 2026-12-08 (grok fold #2): on a growing block the pressure is said to be growth's strain; not on decay
   const mapRow = (hood, p, traj) => ({ Neighborhood: hood, Cycle: String(CYCLE), HousingPressure: String(p), NeighborhoodTrajectory: traj });
   const nm = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [mapRow('Pin Up', 9, 'growth'), mapRow('Pin Down', 4, 'decay')] }, profiles: prof7 });
-  ok('liaison: a growing block says growth raises the pressure number', nm.facts.some(f => f.text === 'Pin Up — housing pressure 9 (a growing block — growth raises this number); heading: growth'));
-  ok('liaison: a decaying block does not', nm.facts.some(f => f.text === 'Pin Down — housing pressure 4; heading: decay'));
+  ok('liaison: a growing block says growth raises the pressure number', nm.facts.some(f => f.text === 'Pin Up — housing demand 9 (a growing block — growth raises this number); heading: growth'));
+  ok('liaison: a decaying block does not', nm.facts.some(f => f.text === 'Pin Down — housing demand 4; heading: decay'));
   fsx2.rmSync(r6, { recursive: true, force: true });
 }
 

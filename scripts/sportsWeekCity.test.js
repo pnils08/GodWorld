@@ -587,7 +587,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     const real = rsb.culturalFameDerived_;
     rsb.culturalFameDerived_ = function (ctx, acc, rowNum, e, fin) {
       helperCalls.push('derived@' + rowNum);
-      helperFinals.push(rowNum + ':' + fin + ':' + e.help.accum.mediaCount);   // agy diff F3: the final score and the Cycle's count
+      helperFinals.push(rowNum + ':' + fin + ':' + (e.help ? e.help.accum.mediaCount : 'unsighted'));   // agy diff F3: the final score and the Cycle's count (engine.392: a moved row may be unsighted)
       return real.apply(null, arguments);
     };
   }
@@ -795,7 +795,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   };
   const world = () => {
     const cul = tab([CH].concat([
-      crow('CUL-E1', 'Muralist Synthia Arden', 'POP-99101', 40, 100),   // r2: paper +5 −2, quiet since C100 (fade −1), two sightings
+      crow('CUL-E1', 'Muralist Synthia Arden', 'POP-99101', 40, 100),   // r2: paper +5 −2, sighted C100 but named C112 (engine.405: no fade), two sightings
       crow('CUL-E2', 'Synthor Bell', 'POP-99102', 99, 112),              // r3: paper +5, a sighting → 105 → the cap
       crow('CUL-E3', 'Synthetic Famous', 'POP-99104', 20, 112),          // r4: held as Famous → the 25 floor
       crow('CUL-E4', 'Synthetic Low', 'POP-99105', 1, 112)               // r5: paper −2 → clamp 0
@@ -842,8 +842,8 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   const ap = appendsOf(w.ctx);
   const apBy = name => ap.filter(r => r[C('Name') - 1] === name);
   check('engine.312: nothing writes FameScore before the flush (Phase 5 and the ladder only accumulate)', noFameYet);
-  check('engine.312: one FameScore intent per touched row — r2 40 +5 −2 −1 fade +2 sightings = 44; r3 99 +5 +1 → 100 (cap); r4 20 → 25 (famous floor); r5 1 −2 → 0',
-    byRow(w.ctx) === '2:44,3:100,4:25,5:0' && fameCells(w.ctx).length === 4, byRow(w.ctx));
+  check('engine.312: one FameScore intent per touched row — r2 40 +5 −2 +2 sightings = 45 (engine.405: named C112, no fade); r3 99 +5 +1 → 100 (cap); r4 20 → 25 (famous floor); r5 1 −2 → 0',
+    byRow(w.ctx) === '2:45,3:100,4:25,5:0' && fameCells(w.ctx).length === 4, byRow(w.ctx));
   check('engine.312: credits counted — 4 rows credited, 1 with no row (Newstar), 1 unresolved (the ambiguous twin); own work / family / off-list / media-room add nothing',
     pm.paperFame === 4 && pm.paperFameNoRow === 1 && pm.paperFameUnresolved === 1, JSON.stringify(pm));
   check('engine.312: the whole-tab record (Processed or not) — Newstar 5 + 1 = 6, Rostered 5, Arden +3 (media-room 0)',
@@ -862,6 +862,28 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   const processedMarks = w.ctx.persist.updates.filter(u => u.kind === 'cell' && u.tab === 'Citizen_Media_Usage');
   check('engine.312: every pending usage row still gets its Processed mark (UsageCount path unchanged)', processedMarks.length === 10, String(processedMarks.length));
   check('engine.312: the flush reports its counts on the summary', flushed.touched === 4 && flushed.written === 4 && flushed.pending === 3 && w.ctx.summary.culturalFameFlush === flushed, JSON.stringify(flushed));
+  // engine.392 (G-EC58): the two rows that moved with no sighting get trend / tier from the final score; spread and FirstRefSource never
+  const derivedCols = [C('TrendTrajectory'), C('MediaSpread'), C('CityTier'), C('FirstRefSource')];
+  const dOf = (ctx, row) => updatesOf(ctx).filter(u => u.kind === 'cell' && u.tab === 'Cultural_Ledger' && u.address.row === row && derivedCols.includes(u.address.col))
+    .map(u => CH[u.address.col - 1] + '=' + u.values[0][0]).join();
+  check('engine.392: unsighted moves refresh — r4 floor 20 -> 25 TrendTrajectory rising (tier stays Local, no cell); r5 1 -> 0 cooling; no MediaSpread / FirstRefSource; derivedUnsighted 2',
+    dOf(w.ctx, 4) === 'TrendTrajectory=rising' && dOf(w.ctx, 5) === 'TrendTrajectory=cooling' && flushed.derivedUnsighted === 2,
+    JSON.stringify({ r4: dOf(w.ctx, 4), r5: dOf(w.ctx, 5), f: flushed }));
+  {
+    // net zero, clamp at 100, clamp at 0, floor already met: touched but not moved -> no write on the derived columns, no FameScore
+    const z = world();
+    z.cul.v[2][C('FameScore') - 1] = 100;   // r3 at the cap
+    z.cul.v[3][C('FameScore') - 1] = 30;    // r4 above the floor
+    z.cul.v[4][C('FameScore') - 1] = 0;     // r5 at 0
+    fsb.culturalFameAddPaper_(z.ctx, 'POP-99101', 1); fsb.culturalFameAddScandal_(z.ctx, 'POP-99101', -1);   // r2 net zero
+    fsb.culturalFameAddPaper_(z.ctx, 'POP-99102', 5);                                                      // r3 105 -> 100 = base
+    fsb.culturalFameMarkFloor_(z.ctx, 'POP-99104');                                                        // r4 30, floor met
+    fsb.culturalFameAddScandal_(z.ctx, 'POP-99105', -2);                                                   // r5 0 - 2 -> 0 = base
+    const zf = fsb.flushCulturalFame_(z.ctx);
+    check('engine.392: touched but unmoved (net zero, clamp 100, clamp 0, floor met) -> no FameScore and no trend / spread / tier / FirstRefSource cell',
+      zf.touched === 4 && fameCells(z.ctx).length === 0 && [2, 3, 4, 5].every(r => dOf(z.ctx, r) === '') && !zf.derived && !zf.derivedUnsighted,
+      JSON.stringify({ zf, cells: [2, 3, 4, 5].map(r => dOf(z.ctx, r)) }));
+  }
   check('engine.312: the Source header self-armed nothing new (already present); MediaCount on r2 is 3 + 2 sightings',
     w.use.v[0].filter(h => h === 'Source').length === 1 &&
     w.ctx.persist.updates.some(u => u.kind === 'cell' && u.address.row === 2 && u.address.col === C('MediaCount') && u.values[0][0] === 5));
@@ -871,8 +893,8 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   fsb.processMediaUsage_(f.ctx, 'C113', 113);
   try { fsb.decayCulturalFame_(f.ctx); throw new Error('synthetic Famous-phase failure'); } catch (e) { /* safePhaseCall_ logs and moves on */ }
   fsb.flushCulturalFame_(f.ctx);
-  check('engine.312 (R2.1 d): a Famous-phase throw → the flush still writes the paper (r2 40 +3 −1 = 42, r3 → 100, r5 → 0)',
-    byRow(f.ctx) === '2:42,3:100,5:0', byRow(f.ctx));
+  check('engine.312 (R2.1 d): a Famous-phase throw → the flush still writes the paper (r2 40 +3 = 43 — engine.405: named C112, no fade; the fade\'s own case is in paperMentionFade.test.js; r3 → 100, r5 → 0)',
+    byRow(f.ctx) === '2:43,3:100,5:0', byRow(f.ctx));
   const src2 = fs.readFileSync(path.join(ROOT, 'phase01-config/godWorldEngine2.js'), 'utf8');
   // engine.391 D3: Phase7-Scandal sits between them (its fame hit lands in the same flush); nothing else may
   const order = src2.match(/safePhaseCall_\(ctx, 'Phase7-Famous'[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-Scandal', function\(\) \{ rollCitizenScandals_\(ctx\); \}\);\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-FameFlush', function\(\) \{ flushCulturalFame_\(ctx\); \}\);/g) || [];
@@ -895,7 +917,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     fsb.flushCulturalFame_(o.ctx);
     check('engine.312: a roster call alone on an existing row → no FameScore change, no LastSeenCycle, no MediaCount, no helper writes',
       fameCells(o.ctx).length === 0 && !updatesOf(o.ctx).some(u => u.kind === 'cell' && [C('LastSeenCycle'), C('MediaCount')].includes(u.address.col)) &&
-      o.cul.v[2][C('TrendTrajectory') - 1] === 'stable');
+      !updatesOf(o.ctx).some(u => u.kind === 'cell' && [C('TrendTrajectory'), C('MediaSpread'), C('CityTier'), C('FirstRefSource')].includes(u.address.col)));   // engine.392: intents, not the fake sheet
   }
 
   // ── codex diff gate 1 folds ──
@@ -956,7 +978,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     try { fsb.flushCulturalFame_(r2.ctx); } catch (e) { msg = e.message; }
     fsb.queueCellIntent_ = realQ;
     check('engine.312 (gate 1 §2): one row\'s intent fails → the flush still writes the others, then throws naming the row and the score it was owed',
-      /row 3 owed 100 \(was 99\)/.test(msg) && byRow(r2.ctx) === '2:43,5:0', msg + ' | ' + byRow(r2.ctx));
+      /row 3 owed 100 \(was 99\)/.test(msg) && /row 3 derived cells/.test(msg) && byRow(r2.ctx) === '2:43,5:0', msg + ' | ' + byRow(r2.ctx));   // engine.392: r3 99 -> 100 is a move, so its derived cells are owed too
     const r3 = world();
     r3.cul.v[0][C('FameScore') - 1] = 'Fame';
     let msg3 = '';
@@ -975,8 +997,8 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     fsb.safePhaseCall_(t.ctx, 'Phase5-Advancement', () => fsb.processMediaUsage_(t.ctx, 'C113', 113));
     fsb.safePhaseCall_(t.ctx, 'Phase7-Famous', () => { fsb.decayCulturalFame_(t.ctx); throw new Error('synthetic Famous failure'); });
     const ok = fsb.safePhaseCall_(t.ctx, 'Phase7-FameFlush', () => fsb.flushCulturalFame_(t.ctx));
-    check('engine.312 (R2.1 d, real safePhaseCall_): Famous throws and is logged; Phase7-FameFlush still persists the paper (r2 42, r3 100, r5 0)',
-      ok === true && errs.length === 1 && /Phase7-Famous: synthetic/.test(errs[0]) && byRow(t.ctx) === '2:42,3:100,5:0', JSON.stringify(errs) + ' ' + byRow(t.ctx));
+    check('engine.312 (R2.1 d, real safePhaseCall_): Famous throws and is logged; Phase7-FameFlush still persists the paper (r2 43 — engine.405: named C112, no fade; r3 100, r5 0)',
+      ok === true && errs.length === 1 && /Phase7-Famous: synthetic/.test(errs[0]) && byRow(t.ctx) === '2:43,3:100,5:0', JSON.stringify(errs) + ' ' + byRow(t.ctx));
   }
   // §4: the manual operator path writes direct — existing cells, and a pending CREATE appended and read back
   {
@@ -991,6 +1013,13 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
       m.cul.v[1][C('FameScore') - 1] === 43 && m.cul.v[3][C('FameScore') - 1] === 25 && added.length === 2 &&
       added.every(r => r[C('FameScore') - 1] === 25) && fameCells(m.ctx).length === 0,
       JSON.stringify({ r2: m.cul.v[1][C('FameScore') - 1], r4: m.cul.v[3][C('FameScore') - 1], added: added.map(r => [r[2], r[11]]) }));
+    const cell = (r, n) => m.cul.v[r - 1][C(n) - 1];
+    check('engine.392: manual run refreshes moved rows direct — r2 43 rising / Regional, r3 100 stable / Regional, r4 25 rising / Local, r5 0 cooling / Local; spread held; no derived intents',
+      cell(2, 'TrendTrajectory') === 'rising' && cell(2, 'CityTier') === 'Regional' && cell(3, 'TrendTrajectory') === 'stable' && cell(3, 'CityTier') === 'Regional' &&
+      cell(4, 'TrendTrajectory') === 'rising' && cell(4, 'CityTier') === 'Local' && cell(5, 'TrendTrajectory') === 'cooling' && cell(5, 'CityTier') === 'Local' &&
+      [2, 3, 4, 5].every(r => cell(r, 'MediaSpread') === 1) &&
+      !updatesOf(m.ctx).some(u => u.kind === 'cell' && [C('TrendTrajectory'), C('MediaSpread'), C('CityTier')].includes(u.address.col)),
+      JSON.stringify([2, 3, 4, 5].map(r => [cell(r, 'FameScore'), cell(r, 'TrendTrajectory'), cell(r, 'CityTier'), cell(r, 'MediaSpread')])));
   }
 
   // ── the one record rule ──

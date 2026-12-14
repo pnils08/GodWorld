@@ -1,0 +1,14 @@
+a: queue rows left 85; Mesa queue rows 2 [waiting — needs BirthYear, Neighborhood, RoleType (C120) | waiting — needs BirthYear, Neighborhood, RoleType (C120)]; POP-00081 C120 lines 0; Leo POP-01264 Lake Merritt 28500000 T4; Engine_Errors 10
+b: queue rows left 83; Mesa queue rows 0; POP-00081 C120 lines 2; Leo POP-01264 Lake Merritt 28500000 T4; Engine_Errors 10
+   ["POP-00081","Carmen Mesa","Advancement","Media usage C117 (mentioned): a Bay Tribune sports desk piece, C116",120]
+   ["POP-00081","Carmen Mesa","Advancement","Media usage C117 (quoted): a Bay Tribune sports desk piece, C116",120]
+ok   a: both Mesa rows still wait at C120
+ok   a: no line under POP-00081
+ok   b: no Mesa row left on the queue
+ok   b: two lines under POP-00081, the notes' own words
+ok   b: no Carmen Mesa minted (either arm)
+ok   b: his archive row equals a's
+ok   Leo Valdez minted in both arms, same hood and income — Lake Merritt 28500000
+ok   Engine_Errors equal across arms — 10/10
+ok   queue: b leaves exactly two fewer rows than a — 85/83
+READ PASS

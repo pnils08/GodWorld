@@ -1,0 +1,182 @@
+RUN START Fri Dec 11 02:07:53 CST 2026
+PROD pull = stage 117 (168 files)
+staged differs from stage117 in exactly 0 files: []
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @337 - bench = stage 116 + engine.396 Task 1 the child own school score (4 files at 861f4f405), arm b
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task2/bench-pushed-base.sha256
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @338
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @338 - bench = PROD stage 117 (engine.396 Task 2 arm a), 2026-12-11
+PUSHED_AT 1796976517 Fri Dec 11 02:08:37 CST 2026
+== arm a (base) reset Fri Dec 11 02:08:37 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 2 positive
+  Lila Mezran byline-landed sandbox-generic_c119_lila-mezran-1
+  Rachel Torres byline-landed sandbox-generic_c119_rachel-torres-2
+  Angela Reyes byline-landed sandbox-generic_c119_angela-reyes-3
+  Mason Ortega byline-landed sandbox-generic_c119_mason-ortega-4
+  Sharon Okafor byline-landed sandbox-generic_c119_sharon-okafor-5
+  Maria Keen byline-landed sandbox-generic_c119_maria-keen-6
+  Celeste Tran byline-landed sandbox-generic_c119_celeste-tran-7
+  Nia Rook byline-landed sandbox-generic_c119_nia-rook-8
+  Jax Caldera byline-landed sandbox-generic_c119_jax-caldera-9
+  Angela Reyes byline-published sandbox-generic_c119_angela-reyes-10
+  Rachel Torres byline-published sandbox-generic_c119_rachel-torres-11
+  Ines Sorensen byline-published sandbox-generic_c119_ines-sorensen-12
+  Tamsin Pruitt byline-published sandbox-generic_c119_tamsin-pruitt-13
+  Anthony Raines byline-published sandbox-generic_c119_anthony-raines-14
+  Elliot Marbury byline-published sandbox-generic_c119_elliot-marbury-15
+  Hal Richmond byline-published sandbox-generic_c119_hal-richmond-16
+  P Slayer byline-published sandbox-generic_c119_p-slayer-17
+  Nia Rook byline-published sandbox-generic_c119_nia-rook-18
+Oakland_Sports_Feed C120: 1 rows
+  A's off-season season-state none rec - streak - names: -
+  Oaks: sandbox has a C120 row, skipped
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 18 to Citizen_Media_Usage; marked rows on the tab now 18
+appended 1 to Oakland_Sports_Feed; marked rows on the tab now 1
+SNAP a-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire a C120 start Fri Dec 11 02:14:18 CST 2026 (341s since the version cut)
+fire a C120 rc=2 end Fri Dec 11 02:18:19 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 229,
+ "http": 200,
+  "ok": true,
+  "state": "checkpointed",
+  "ranMs": 220196,
+  "lifecycle": "checkpointed",
+   "lifecycle": "checkpointed",
+  "bench": 119,
+  "ee": 11,
+   "state": "ready",
+ "newEE": [
+ "verdict": "HALT",
+ "why": "bench advanced 0 (want exactly 1)"
+checkpointed gen c120-1796977086678 — waiting read-only for the resume
+resume rc=0 RESUMED C120 after 171 s of waiting: engine.95: Cycle 120 resumed from gen c120-1796977086678 — 133 logical phases, resume 76 s
+SNAP a-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 120 LifeHistory_Log 32793 Engine_Errors 12 Engine_Run_Log 7
+== arm a done Fri Dec 11 02:22:07 CST 2026
+PROD pull = stage 117 (168 files)
+staged differs from stage117 in exactly 5 files: [phase01-config/engine94SheetContract.js phase02-world-state/applyInitiativeImplementationEffects.js phase03-population/updateNeighborhoodDemographics.
+cand marker ok (collectPrivateSchool_)
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @338 - bench = PROD stage 117 (engine.396 Task 2 arm a), 2026-12-11
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task2/bench-pushed-cand.sha256
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @339
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @339 - bench = stage 117 + engine.396 Task 2a + 2b school money (5 files at 7690dfb4c), arms b and c
+PUSHED_AT 1796977370 Fri Dec 11 02:22:50 CST 2026
+== arm b (cand) reset Fri Dec 11 02:22:50 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 2 positive
+  Lila Mezran byline-landed sandbox-generic_c119_lila-mezran-1
+  Rachel Torres byline-landed sandbox-generic_c119_rachel-torres-2
+  Angela Reyes byline-landed sandbox-generic_c119_angela-reyes-3
+  Mason Ortega byline-landed sandbox-generic_c119_mason-ortega-4
+  Sharon Okafor byline-landed sandbox-generic_c119_sharon-okafor-5
+  Maria Keen byline-landed sandbox-generic_c119_maria-keen-6
+  Celeste Tran byline-landed sandbox-generic_c119_celeste-tran-7
+  Nia Rook byline-landed sandbox-generic_c119_nia-rook-8
+  Jax Caldera byline-landed sandbox-generic_c119_jax-caldera-9
+  Angela Reyes byline-published sandbox-generic_c119_angela-reyes-10
+  Rachel Torres byline-published sandbox-generic_c119_rachel-torres-11
+  Ines Sorensen byline-published sandbox-generic_c119_ines-sorensen-12
+  Tamsin Pruitt byline-published sandbox-generic_c119_tamsin-pruitt-13
+  Anthony Raines byline-published sandbox-generic_c119_anthony-raines-14
+  Elliot Marbury byline-published sandbox-generic_c119_elliot-marbury-15
+  Hal Richmond byline-published sandbox-generic_c119_hal-richmond-16
+  P Slayer byline-published sandbox-generic_c119_p-slayer-17
+  Nia Rook byline-published sandbox-generic_c119_nia-rook-18
+Oakland_Sports_Feed C120: 1 rows
+  A's off-season season-state none rec - streak - names: -
+  Oaks: sandbox has a C120 row, skipped
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 18 to Citizen_Media_Usage; marked rows on the tab now 18
+appended 1 to Oakland_Sports_Feed; marked rows on the tab now 1
+SNAP b-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire b C120 start Fri Dec 11 02:28:26 CST 2026 (336s since the version cut)
+fire b C120 rc=0 end Fri Dec 11 02:32:03 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 202,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 197603,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP b-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 120 LifeHistory_Log 32793 Engine_Errors 10 Engine_Run_Log 6
+== arm b done Fri Dec 11 02:32:58 CST 2026
+== arm c (cand) reset Fri Dec 11 02:32:58 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 2 positive
+  Lila Mezran byline-landed sandbox-generic_c119_lila-mezran-1
+  Rachel Torres byline-landed sandbox-generic_c119_rachel-torres-2
+  Angela Reyes byline-landed sandbox-generic_c119_angela-reyes-3
+  Mason Ortega byline-landed sandbox-generic_c119_mason-ortega-4
+  Sharon Okafor byline-landed sandbox-generic_c119_sharon-okafor-5
+  Maria Keen byline-landed sandbox-generic_c119_maria-keen-6
+  Celeste Tran byline-landed sandbox-generic_c119_celeste-tran-7
+  Nia Rook byline-landed sandbox-generic_c119_nia-rook-8
+  Jax Caldera byline-landed sandbox-generic_c119_jax-caldera-9
+  Angela Reyes byline-published sandbox-generic_c119_angela-reyes-10
+  Rachel Torres byline-published sandbox-generic_c119_rachel-torres-11
+  Ines Sorensen byline-published sandbox-generic_c119_ines-sorensen-12
+  Tamsin Pruitt byline-published sandbox-generic_c119_tamsin-pruitt-13
+  Anthony Raines byline-published sandbox-generic_c119_anthony-raines-14
+  Elliot Marbury byline-published sandbox-generic_c119_elliot-marbury-15
+  Hal Richmond byline-published sandbox-generic_c119_hal-richmond-16
+  P Slayer byline-published sandbox-generic_c119_p-slayer-17
+  Nia Rook byline-published sandbox-generic_c119_nia-rook-18
+Oakland_Sports_Feed C120: 1 rows
+  A's off-season season-state none rec - streak - names: -
+  Oaks: sandbox has a C120 row, skipped
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 18 to Citizen_Media_Usage; marked rows on the tab now 18
+appended 1 to Oakland_Sports_Feed; marked rows on the tab now 1
+READ BACK planted 5 keys at column A, values exact
+SNAP c-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire c C120 start Fri Dec 11 02:34:10 CST 2026 (680s since the version cut)
+fire c C120 rc=0 end Fri Dec 11 02:38:17 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 232,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 228592,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP c-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 92 cycleCount 120 LifeHistory_Log 32793 Engine_Errors 10 Engine_Run_Log 6
+CHECK trial: all planted values held
+== arm c done Fri Dec 11 02:39:14 CST 2026
+final sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+RUN DONE Fri Dec 11 02:40:09 CST 2026

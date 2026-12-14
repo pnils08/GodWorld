@@ -105,7 +105,7 @@ console.log('\nTest 2b: emitSnapshotLine');
   const worldPop = { totalPopulation: 385162, illnessRate: '0.096', employmentRate: '0.898' };
 
   const line = helper.emitSnapshotLine(100, rileyCurr, worldPop,
-    { complete: true, admissions: 37, inCare: 75, tracked: 0, beds: 75 });
+    { complete: true, admissions: 37, inCare: 75, beds: 75 });
   assert('snapshot is single line', typeof line === 'string' && !line.includes('\n'));
   assert('snapshot has stable prefix', line.startsWith('Snapshot: Cycle 100 | '));
   assertIncludes('snapshot pop', line, 'Pop 385,162');
@@ -116,7 +116,8 @@ console.log('\nTest 2b: emitSnapshotLine');
   assertIncludes('snapshot pattern', line, 'Pattern stability-streak');
   assertIncludes('snapshot shock', line, 'Shock shock-flag');
   assertIncludes('snapshot load', line, 'Load minor-variance');
-  assertIncludes('snapshot hospital', line, 'Hospital 37 admissions, 75 in care at the close (0 tracked), 75 beds occupied');
+  assertIncludes('snapshot hospital', line, 'Hospital 37 admissions, 75 in care at the close, 75 beds occupied');
+  assertExcludes('p133: no tracked count beside the city census', line, 'tracked');
   assertExcludes('no load % against the tracked-scale capacity', line, '% load');
 
   // engine.298 — the census row, read the way the care trail reads it (SYNTHETIC rows).
@@ -134,13 +135,13 @@ console.log('\nTest 2b: emitSnapshotLine');
       TotalIntakes: '38', ClosingOccupancy: '77', BedsOccupied: '76' }
   ];
   const h111 = helper.hospitalCensusFor(census, 111);
-  assert('census reads the city all row', h111 && h111.complete && h111.admissions === 37 && h111.inCare === 75 && h111.beds === 75 && h111.tracked === 0);
+  assert('census reads the city all row', h111 && h111.complete && h111.admissions === 37 && h111.inCare === 75 && h111.beds === 75 && !('tracked' in h111));
   assert('census reads its own cycle only', helper.hospitalCensusFor(census, 110).inCare === 77);
   assert('no city row -> no hospital segment', helper.hospitalCensusFor(census, 112) === null);
   assert('no census tab -> no hospital segment', helper.hospitalCensusFor([], 111) === null);
   const partial = helper.hospitalCensusFor([{ ...census[0], Completeness: 'partial' }], 111);
   assertIncludes('incomplete census withholds the number', helper.hospitalCensusText(partial), 'census partial this cycle — numbers withheld');
-  assertIncludes('one admission is singular', helper.hospitalCensusText({ complete: true, admissions: 1, inCare: 1, tracked: 1, beds: 1 }), '1 admission, 1 in care');
+  assertIncludes('one admission is singular', helper.hospitalCensusText({ complete: true, admissions: 1, inCare: 1, beds: 1 }), '1 admission, 1 in care');
 
   const noHosp = helper.emitSnapshotLine(101, rileyCurr, worldPop, null);
   assertExcludes('no hospital segment when census null', noHosp, 'Hospital');

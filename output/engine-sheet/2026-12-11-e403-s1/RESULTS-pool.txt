@@ -1,0 +1,21 @@
+C120
+  a: units 945 | planning units 15 | move-up pool 94 | flagged units that earn past the bar 0 {} | households moved 9: from the pool 9, flagged 0
+  b: units 945 | planning units 3 | move-up pool 94 | flagged units that earn past the bar 0 {} | households moved 11: from the pool 11, flagged 0
+C121
+  a: units 944 | planning units 13 | move-up pool 98 | flagged units that earn past the bar 0 {} | households moved 2: from the pool 1, flagged 1
+  b: units 944 | planning units 1 | move-up pool 96 | flagged units that earn past the bar 0 {} | households moved 14: from the pool 14, flagged 0
+C122
+  a: units 945 | planning units 19 | move-up pool 97 | flagged units that earn past the bar 0 {} | households moved 4: from the pool 3, flagged 1
+  b: units 940 | planning units 1 | move-up pool 90 | flagged units that earn past the bar 0 {} | households moved 4: from the pool 4, flagged 0
+C123
+  a: units 946 | planning units 18 | move-up pool 96 | flagged units that earn past the bar 0 {} | households moved 5: from the pool 5, flagged 0
+  b: units 937 | planning units 1 | move-up pool 90 | flagged units that earn past the bar 0 {} | households moved 5: from the pool 5, flagged 0
+POP-00772 Beverly Hayes @b120-pre: income 58000 | household  members 0 income sum 0 | rent undefined (-% ) savings undefined | risk 5 intent considering
+POP-00772 Beverly Hayes @b120-post: income 58000 | household HH-0120-F003 members 1 income sum 58000 | rent 3691 (76% ) savings undefined | risk 5 intent planning-to-leave
+POP-00772 Beverly Hayes @b121-post: income 58000 | household HH-0120-F003 members 2 income sum 117700 | rent 3691 (38% ) savings 1389047 | risk 0 intent staying
+POP-00787 Robert Hayes @b120-pre: income 59600 | household  members 0 income sum 0 | rent undefined (-% ) savings undefined | risk 3 intent 
+POP-00787 Robert Hayes @b120-post: income 59600 | household HH-0120-F004 members 1 income sum 59600 | rent 3691 (74% ) savings undefined | risk 5 intent planning-to-leave
+POP-00787 Robert Hayes @b121-post: income 59700 | household HH-0120-F003 members 2 income sum 117700 | rent 3691 (38% ) savings 1389047 | risk 0 intent staying
+POP-01062 Marisol Rivera @b120-pre: income 97792 | household HH-0114-F016 members 1 income sum 97792 | rent 4040 (50% ) savings 1400 | risk 5 intent planning-to-leave
+POP-01062 Marisol Rivera @b120-post: income 97792 | household HH-0114-F016 members 1 income sum 97792 | rent 4040 (50% ) savings 1499 | risk 1 intent planning-to-leave
+POP-01062 Marisol Rivera @b121-post: income 97792 | household HH-0114-F016 members 1 income sum 97792 | rent 4040 (50% ) savings 1599 | risk 1 intent planning-to-leave

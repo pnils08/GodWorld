@@ -41,8 +41,9 @@
  * normalized) + 0.4 × citywide (Crime_Metrics /100); hood missing ->
  * citywide-only at the old >=60 threshold.
  *
- * INERT PRE-DEPLOY: requires DialState (ledger COPY only until the engine.31
- * deploy) — null bands -> citizen skipped entirely. Live behavior unchanged.
+ * LIVE: DialState is on the ledger. A citizen with no readable dial bands is
+ * skipped; the crime door opens only at low integrity (crimeReach), so a
+ * committed Transgression is rare and most weeks have none.
  *
  * ============================================================================
  */
@@ -52,6 +53,95 @@
 var CONDUCT_SLIP_P_ = [0.35, 0.35, 0.25, 0.15, 0.05];      // an ordinary temptation given in to
 var CONDUCT_GRAVE_P_ = [0.10, 0.05, 0.02, 0.02, 0.02];     // a committed act is grave
 var CONDUCT_SERIOUS_P_ = [0.45, 0.30, 0.15, 0.15, 0.15];   // ... or serious; the rest is petty
+
+// engine.400 (builder 2026-12-10 "Count it"; the 18 marks approved 2026-12-12): what kind of crime each
+// Transgression line is — property / violent / disorder — or null: not a crime, so it lands on the
+// citizen's record as before and adds no incident and no case. Keyed by the line's exact text; a line
+// not listed here is treated as not a crime and logged (a new line needs its mark).
+var CONDUCT_LINE_KIND_ = {
+  "kept the extra change a cashier handed over by mistake": null,
+  "took credit for a coworker's idea in a small meeting": null,
+  "slipped a paperback into their bag without paying": 'property',
+  "fudged a number on a reimbursement form": 'property',
+  "let a friend cover a shared bill and never settled up": null,
+  "took home office supplies that weren't theirs": 'property',
+  "lied about plans to dodge a commitment they'd made": null,
+  "rode transit on an expired pass and shrugged it off": 'disorder',
+  "padded an expense report over several weeks": 'property',
+  "pocketed merchandise from a local shop": 'property',
+  "forged a signature to push a personal claim through": 'property',
+  "siphoned small amounts from a shared fund": 'property',
+  "sold a borrowed item and denied ever having it": 'property',
+  "took a package from a neighbor's doorstep": 'property',
+  "moved money out of an employer's accounts and covered the trail": 'property',
+  "broke into a storage unit and took what they could carry": 'property',
+  "got into a confrontation that left someone hurt": 'violent',
+  "ran a small fraud on online buyers before going quiet": 'property'
+};
+var CONDUCT_CHARGE_GRAVITY_ = { 'Transgression-Petty': 'minor', 'Transgression-Serious': 'serious', 'Transgression-Grave': 'grave' };
+
+/**
+ * engine.400: a committed Transgression that is a crime joins the hood's week (crimeAddCitizenIncident_,
+ * the one writer) and may be cleared — one draw at the hood's clearance rate on its own seeded stream
+ * (salt conduct-clearance:C<cycle>:<popId>; the shared ctx.rng takes no extra draw). Cleared → an arrest
+ * receipt through admitJudicialReceipt_ and Status detained, as the patrol car does. No draw — the
+ * incident still counts — for a citizen the patrol car would not take (deceased / inactive / traded /
+ * pending / detained), in a health state, arrested this Cycle, or with an open case (an investigation
+ * leaves Status Active).
+ * @return {Object|null} { kind, cleared } or null when the line is not a crime / nothing was counted
+ */
+function conductCountCrime_(ctx, row, cols, eventTag, pick, neighborhood, cycle, courtRead) {
+  if (!CONDUCT_LINE_KIND_.hasOwnProperty(pick)) {
+    if (typeof Logger !== 'undefined') Logger.log('runConductEngine_ C' + cycle + ': line with no kind mark, not counted — "' + pick + '"');
+    return null;
+  }
+  var kind = CONDUCT_LINE_KIND_[pick];
+  if (!kind) return null;
+  var S = ctx.summary;
+  var hoodMetrics = S.crimeMetrics && S.crimeMetrics.byNeighborhood && S.crimeMetrics.byNeighborhood[neighborhood];
+  if (!hoodMetrics) {
+    if (typeof Logger !== 'undefined') Logger.log('runConductEngine_ C' + cycle + ': ' + (neighborhood || '(no hood)') + ' not on the crime table — ' + kind + ' not counted');
+    return null;
+  }
+  // Judicial_Ledger's open rows: read once a run, on the first crime in a hood on the table
+  if (!courtRead.open) courtRead.open = judicialCaseData_(ctx).open;
+  var openCases = courtRead.open;
+  var popId = String(row[cols.iPopID] || '');
+  var status = String(row[cols.iStatus] || '').trim();
+  var statusLc = status.toLowerCase();
+  var events = S.judicialEvents || [];
+  var arrestedNow = false;
+  for (var e = 0; e < events.length; e++) {
+    if (events[e] && events[e].kind === 'intake' && String(events[e].popId) === popId) { arrestedNow = true; break; }
+  }
+  // the patrol car's own exclusions (chaosCarsEngine.js: deceased / inactive / traded / pending / detained), a health state,
+  // an arrest already this Cycle, an open case (agy diff F1)
+  var canCharge = ['detained', 'deceased', 'inactive', 'traded', 'pending'].indexOf(statusLc) < 0 && !judicialHealthStatus_(statusLc) &&
+    !arrestedNow && !openCases.hasOwnProperty(popId);
+  var cleared = false;
+  if (canCharge) {
+    var rate = Number(hoodMetrics.clearanceRate);
+    if (!isFinite(rate) || rate < 0 || rate > 1) throw new Error('runConductEngine_: ' + neighborhood + ' clearanceRate unreadable (' + hoodMetrics.clearanceRate + ')');
+    if (typeof ctx.rngFor !== 'function') throw new Error('runConductEngine_: ctx.rngFor missing — no seeded stream for the clearance draw');
+    cleared = ctx.rngFor('conduct-clearance:C' + cycle + ':' + popId)() < rate;
+  }
+  if (!crimeAddCitizenIncident_(ctx, neighborhood, kind, cleared)) return null;
+  if (cleared) {
+    S.judicialEvents = S.judicialEvents || [];
+    admitJudicialReceipt_(S.judicialEvents, {
+      system: 'judicial', kind: 'intake', intakeType: 'arrest', entryType: 'arrest',
+      sourceSystem: 'conduct', sourceEventId: 'conduct:C' + cycle + ':' + popId,
+      popId: row[cols.iPopID],
+      name: ((row[cols.iFirst] || '') + ' ' + (row[cols.iLast] || '')).trim(),
+      neighborhood: neighborhood, cycle: cycle,
+      chargeCause: pick, chargeGravity: CONDUCT_CHARGE_GRAVITY_[eventTag], priorStatus: status
+    });
+    if (cols.iStatusStart < 0) throw new Error('runConductEngine_: Simulation_Ledger StatusStartCycle column missing');
+    row[cols.iStatus] = 'detained';
+    row[cols.iStatusStart] = cycle;
+  }
+  return { kind: kind, cleared: cleared };
+}
 
 function runConductEngine_(ctx) {
 
@@ -80,12 +170,19 @@ function runConductEngine_(ctx) {
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState');
   var iEmpW380 = idx('EmployerBizId'), iRoleW380 = idx('RoleType'); // engine.380: whose job a coworker line fits
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runConductEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   var S = ctx.summary;
   var econMood = S.economicMood || 50;
   var cycle = S.absoluteCycle || S.cycleId || ctx.config.cycleCount || 0;
   var simYear = simYearOf_(ctx, cycle); // engine.164
 
+  var crimeCols = { iPopID: iPopID, iFirst: iFirst, iLast: iLast, iStatus: iStatus, iStatusStart: idx('StatusStartCycle') };
+  var conductCourtRead = { open: null }; // engine.400: Judicial_Ledger's open rows, read once, on the first crime
   var cohortCols = { iStatus: iStatus, iTier: iTier, iClock: iClock, iUNI: iUNI, iMED: iMED, iCIV: iCIV, iBirthYear: iBirthYear };
 
   var cRng = safeRand_(ctx);
@@ -192,7 +289,7 @@ function runConductEngine_(ctx) {
     var neighborhood = iNeighborhood >= 0 ? (row[iNeighborhood] || '') : '';
 
     // Dial bands REQUIRED — the moral test is R-biased by definition, and
-    // this keeps the engine inert until DialState deploys (copy-track).
+    // a citizen whose DialState cannot be read is skipped.
     var popId = (row[iPopID] || "").toString();
     var dialBands = getCitizenDialBands_(ctx, popId, iDialState >= 0 ? (row[iDialState] || "") : "");
     if (!dialBands) continue;
@@ -291,7 +388,7 @@ function runConductEngine_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     // engine.391 (builder 2026-12-09): a charge is a fact a scandal can carry ("Fine, court or casino loss"); an
     // ordinary slip that lowers integrity is "A lapse in their own week" (agy F3: BoundaryCompromised, integrity −1).
@@ -316,12 +413,21 @@ function runConductEngine_(ctx) {
       'citizens'
     );
 
+    // engine.400: a crime is in the hood's week, and may be cleared into a case
+    var counted = null;
+    if (eventTag.indexOf("Transgression-") === 0) {
+      counted = conductCountCrime_(ctx, row, crimeCols, eventTag, pick, neighborhood, cycle, conductCourtRead);
+    }
+
     conductEvents.push({
       citizen: ((row[iFirst] || '') + " " + (row[iLast] || '')).trim(),
+      popId: row[iPopID], // engine.398 (agy F3): the victim pass leaves this week's offender out by id, never by name
       neighborhood: neighborhood,
       event: pick,
       tag: eventTag,
-      committed: committed
+      committed: committed,
+      crimeKind: counted ? counted.kind : '',
+      cleared: counted ? counted.cleared : false
     });
 
     // engine.233 (S463): a Serious or Grave transgression is a SAFETY story

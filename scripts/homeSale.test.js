@@ -277,5 +277,62 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
   }
 }
 
+// ---- engine.286 N31 Task 2: the home roll reads a stated HOME aim (the head's, or any member's) ----
+// The real path: Phase5-Maneuver over the ledger, then trackHomeOwnership_. Fixed draws: the die gate
+// misses on 0.9, then the purchase draw. Tier 4 at the rung: homeBuyChance_ 0.01 x homeF.
+{
+  const M = require('../phase05-citizens/maneuverEngine.js');
+  ['maneuverFactor_', 'maneuverAimHit_', 'maneuverAimCount_', 'maneuverClimbOdds_', 'maneuverPostureOf_'].forEach(k => { global[k] = M[k]; });
+  const SRC3 = ['../phase02-world-state/loadNeighborhoodState.js', '../phase05-citizens/runCivicRoleEngine.js', '../phase05-citizens/generationalWealthEngine.js',
+    '../phase05-citizens/migrationTrackingEngine.js', '../phase05-citizens/processAdvancementIntake.js'].map(read).join('\n');
+  const D3 = new Function(CAL + '\n' + SRC3 + '\nreturn { trackHomeOwnership_ };')();
+  const LIFE3 = { lifeEventFireChance: 0.05, lifeEventUpChance: 0.6, lifeEventPremiseLean: 0.2, lifeEventMediumOdds: 0.08,
+    lifeEventLargeOdds: 0.01, lifeEventLiftCycles: 2, lifeEventPromotionLift: 1.5, lifeEventPromotionDrop: 0.5,
+    lifeEventPromotionOwnChance: 0.05, lifeEventHomeRollBoost: 3, lifeEventHomeCarryBar: 0.5, homeLossChance: 0.00625,
+    debtLineMultiple: 1, debtRiseRate: 0.02, debtFallRate: 0.08, debtDragCapShare: 0.5, debtDefaultCycles: 12, debtDefaultMarkCycles: 52,
+    maneuverClimbBar: 60, maneuverRetreatDebt: 6, maneuverStandingMargin: 5, maneuverClimbOdds: 1.5, maneuverRetreatOdds: 0.5, maneuverDriveWeight: 0.7 };
+  const HD = SL_HEAD.concat(['Tier', 'DialState', 'DebtLevel']);
+  const RIH = ['ts', 'popId', 'cycle', 'wake', 'event', 'snippet', 'applied', 'affect'];
+  const aimRow = (pop, w) => ['t', pop, 109, 'morning', 'Household', 'snip', 'no', 'Hopeful', '', '', '', w];
+  // head POP-H (debt headDebt), adult member POP-M; intake rows = the aims; x = the purchase draw
+  const fire = (headDebt, intake, x, memberDebt) => {
+    const members = [person('POP-H', 300000, 1990, '').concat([4, '{"base":{}}', headDebt]), person('POP-M', 300000, 1992, '').concat([4, '{"base":{}}', memberDebt || 0])];
+    const hhRow = ['HH-C7', 'POP-H', 'family', '["POP-H","POP-M"]', 'Testhood', 'rented', 1500, 0, 150000, 101, '', 'active', 0];
+    const sheets = { Household_Ledger: mockSheet([HH_HEAD.slice(), hhRow]), Reflection_Intake: mockSheet([RIH].concat(intake)) };
+    let calls = 0; const seq = [0.9, x];
+    const ctx = { ss: { getSheetByName: (n) => sheets[n] || null }, ledger: { headers: HD.slice(), rows: members, dirty: false },
+      summary: { cycleId: 109, storyHooks: [], neighborhoodState: { Testhood: { medianRent: 2000 } }, contentLedger: { lines: {} } },
+      config: Object.assign({ cycleCount: 109 }, LIFE3), now: 't', rng: () => (calls < seq.length ? seq[calls++] : (calls++, 0.999)) };
+    M.runManeuverEngine_(ctx);
+    D3.trackHomeOwnership_(ctx.ss, ctx, 109);
+    return { owned: sheets.Household_Ledger._values[1][col(HH_HEAD, 'HousingType')] === 'owned', calls, ctx };
+  };
+  const at = (headDebt, intake, x) => fire(headDebt, intake, x).owned;
+  // behaviour 1: no aim — the threshold is the head's factor alone, draws unchanged
+  ok('N31 no aim, head at hold: buys under 0.01, not over (factor 1)', at(0, [], 0.0099) && !at(0, [], 0.0101));
+  ok('N31 no aim, rows without an aim word read as none: same outcome, same draw count',
+    fire(0, [aimRow('POP-M', ''), aimRow('POP-H', 'NONE')], 0.0099).owned && fire(0, [aimRow('POP-M', '')], 0.0101).calls === fire(0, [], 0.0101).calls);
+  // the head's own HOME aim
+  ok('N31 head aims HOME at hold: 1 → 1.5 (buys at 0.0149, not at 0.0151)', at(0, [aimRow('POP-H', 'HOME')], 0.0149) && !at(0, [aimRow('POP-H', 'HOME')], 0.0151));
+  // behaviour 6 at the real roll: the head's own aim is blocked by his debt retreat
+  ok('N31 head in debt retreat aims HOME himself: blocked, stays 0.5 (buys at 0.0049, not at 0.0051)',
+    at(7, [aimRow('POP-H', 'HOME')], 0.0049) && !at(7, [aimRow('POP-H', 'HOME')], 0.0051));
+  // behaviour 7 (case named for the owner): head in debt retreat (0.5 today), another adult member aims HOME
+  const before = [at(7, [], 0.0049), at(7, [], 0.0051), at(7, [], 0.0149)];
+  const after = [at(7, [aimRow('POP-M', 'HOME')], 0.0149), at(7, [aimRow('POP-M', 'HOME')], 0.0151)];
+  ok('N31 CASE 7 before: head in debt retreat, no member aim → factor 0.5 (threshold 0.005)', before[0] && !before[1] && !before[2]);
+  ok('N31 CASE 7 after: head in debt retreat, member aims HOME → factor 1.5 (threshold 0.015) — the larger of 0.5 and 1.5', after[0] && !after[1]);
+  const c7 = fire(7, [aimRow('POP-M', 'HOME')], 0.0151);
+  ok('N31 CASE 7: same draw count as without the aim; the member site counted applied', c7.calls === fire(7, [], 0.0151).calls &&
+    c7.ctx.summary.maneuver.counts.aim.sites['home.member'].applied === 1 && c7.ctx.summary.maneuver.counts.aim.sites['factor.home'] === undefined, JSON.stringify(c7.ctx.summary.maneuver.counts.aim));
+  const both = fire(0, [aimRow('POP-H', 'HOME'), aimRow('POP-M', 'HOME')], 0.0151);
+  ok('R3 home.member: the head already reads 1.5 (his own aim) — the member\'s aim replaces nothing, not counted',
+    !both.owned && both.ctx.summary.maneuver.counts.aim.sites['home.member'] === undefined && both.ctx.summary.maneuver.counts.aim.sites['factor.home'].applied === 1, JSON.stringify(both.ctx.summary.maneuver.counts.aim.sites));
+  // a member's aim blocked by the member's own retreat does not lift the roll; another kind does not either
+  ok('N31 a member in debt retreat aiming HOME: blocked, no lift (factor stays 1)', fire(0, [aimRow('POP-M', 'HOME')], 0.0101, 7).owned === false && fire(0, [aimRow('POP-M', 'HOME')], 0.0099, 7).owned === true);
+  ok('N31 a member\'s CHILD aim is not a HOME aim: no lift', at(0, [aimRow('POP-M', 'CHILD')], 0.0101) === false);
+  ['maneuverFactor_', 'maneuverAimHit_', 'maneuverAimCount_', 'maneuverClimbOdds_', 'maneuverPostureOf_'].forEach(k => { delete global[k]; });
+}
+
 console.log('homeSale.test.js: ' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

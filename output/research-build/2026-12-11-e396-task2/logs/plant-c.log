@@ -1,0 +1,7 @@
+TARGET 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative" World_Config rows 363-367 (WRITE)
+  ["schoolQuarterOffset",3,"E396-BENCH NON-CANON plant (engine.396 Task 2)"]
+  ["publicSchoolYearlyCostPerChild",13000,"E396-BENCH NON-CANON plant (engine.396 Task 2)"]
+  ["schoolFullFundingPerChild",13000,"E396-BENCH NON-CANON plant (engine.396 Task 2)"]
+  ["schoolFundingFloor",6,"E396-BENCH NON-CANON plant (engine.396 Task 2)"]
+  ["privateSchoolYearlyCost",24000,"E396-BENCH NON-CANON plant (engine.396 Task 2)"]
+READ BACK planted 5 keys at column A, values exact

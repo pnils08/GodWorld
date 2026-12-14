@@ -21,13 +21,15 @@ const MAX_SEEDS = 10;
 //   not: a phrase cut from what happened before `why` reads it ("foot traffic" is not traffic; an art market is no kitchen)
 //   notIn: { domain, re } — `re` cut only from a seed of that Domain (the sports week's "The town watched" line)
 //   place: a `spotted at <place>` part counts only when the place is one this seat covers (placeOk below)
+// engine.395 Task 1: health, transit and the neighborhood desk also take a chaos lead the deck files to them by
+// Domain (HEALTH / TRANSIT / NEIGHBORHOOD), OR'd with their words — most chaos scenes carry none of them.
 const ROUTES = {
   'business-desk': { desk: /^business$/i },
   'carmen-delaine': { desk: /^civic$/i, why: /initiative|fund\b|council|vote|is (?:operational|stalled|dispatch-live|construction-active|disbursement-active|design-phase|legislation-filed)|coverage/i },
   'luis-navarro': { desk: /^civic$/i, why: /stalled|sitting|blocked|has not|overdue|capped/i },
   'rachel-torres': { domain: /^SAFETY$/i, why: /\bOARI\b|arrest|crime|police|without cuffs|crisis ended/i },
-  'trevor-shimizu': { why: /transit|traffic|gridlock|ridership|\bBART\b|station|I-880|snarl/i, not: /foot traffic/ig },
-  'lila-mezran': { why: /health|clinic|hospital|illness|\bsick\b|\bflu\b|dental|medical/i },
+  'trevor-shimizu': { domain: /^TRANSIT$/i, why: /transit|traffic|gridlock|ridership|\bBART\b|station|I-880|snarl/i, not: /foot traffic/ig },
+  'lila-mezran': { domain: /^HEALTH$/i, why: /health|clinic|hospital|illness|\bsick\b|\bflu\b|dental|medical/i },
   'angela-reyes': { why: /school|youth|apprentice|student|tutoring|classroom/i },
   'noah-tan': { why: /weather|storm|\bheat\b|\brain\b|air quality|smoke|flood|fog/i },
   'elliot-graye': { why: /congregation|church|temple|masjid|parish|\bfaith\b|vigil|grief gathering|pantry|interfaith|assistance fund|prayer|seniors lunch/i },
@@ -35,7 +37,7 @@ const ROUTES = {
   'mason-ortega': { why: /restaurant|kitchen|bistro|\bcafe\b|tavern|taproom|tap room|\bfood\b|bakery|market/i, not: /\b(?:art|garden) market\b/ig },
   'sharon-okafor': { why: /spotted at|block party|nightlife|\bclub\b|lounge|party/i, place: 'evening' },
   'celeste-tran': { why: /keeps saying the name|spotlight moved|Tier \d|watched|trending/i, notIn: { domain: /^SPORTS$/i, re: /\bwatched\b/ig } },
-  'maria-keen': { desk: /^culture$/i, why: /moved from|married|household|planning to leave|block party|briefing|market|residents/i }
+  'maria-keen': { desk: /^culture$/i, domain: /^NEIGHBORHOOD$/i, why: /moved from|married|household|planning to leave|block party|briefing|market|residents/i }
 };
 
 // A cause fragment that is the engine's arithmetic, not something that happened.
@@ -108,8 +110,11 @@ function seedText(s) {
   const who = clean(r.CitizenEvents).split(/\s*\|\s*/).map(clean).filter(Boolean);
   const biz = clean(r.Businesses).split(/\s*;\s*/).map((b) => b.replace(/^BIZ-\d+\s+/i, '').trim()).filter(Boolean);
   return (inHood ? hood + ': ' : '') + s.parts.join('. ').replace(/\.\.$/, '.') +
-    (who.length ? ' — People on this seed (anyone the event reached, then others drawn from ' + (inHood ? hood : 'across the city') +
-      '; each line is from that person\'s own week): ' + who.join('; ') : '') +
+    (who.length ? (/·\s*drawn\s*$/.test(clean(r.What))
+      // engine.395 Task 2 (grok §2): a chaos hit that named no one — every person on it is a draw from the block
+      ? ' — People on this seed (drawn from ' + (inHood ? hood : 'across the city') + '; the event named no one; each line is from that person\'s own week): '
+      : ' — People on this seed (anyone the event reached, then others drawn from ' + (inHood ? hood : 'across the city') +
+      '; each line is from that person\'s own week): ') + who.join('; ') : '') +
     (biz.length ? ' — Businesses on this seed' + (inHood ? ' (the event\'s own, then others in ' + hood + ')' : '') + ': ' + biz.join(', ') : '');
 }
 

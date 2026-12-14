@@ -1,0 +1,7 @@
+TARGET 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative" (WRITE)
+  ["POPID","Neighborhood","HouseholdSeen","SeenCycle","MissedK8Cycle"]
+  ["POP-00975","Temescal","{\"POP-00741\":0}",119,""]
+  ["POP-00316","Temescal","{\"POP-00348\":1}",119,""]
+  ["POP-00743","Piedmont Ave","{\"POP-00018\":0,\"POP-00742\":1}",119,""]
+  World_Config row 363: schoolMissedK8Chance = 1
+READ BACK planted School_Roll (3 readings) and the chance, values exact

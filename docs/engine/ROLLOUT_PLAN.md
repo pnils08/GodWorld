@@ -21,6 +21,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.408 | Savings count toward a home, still the weekly chance: LIVE @285 (stage 150). Read C121 Sun 2026-12-20: the savings count and the buyers | live-observing | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
 | engine.406 | Married citizens both on the ledger share one household: LIVE @284 (stage 149). Read C121 Sun 2026-12-20: the Ramones in two rows | live-observing | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | engine.254 | Census timing: C118 3.7 s, C119 5.2 s, C120 6.7 s (264 rows written at row 2,162) — not flat. Read C121 Sun 2026-12-20: bound the tail read if it moves again | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
@@ -92,7 +93,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.408 | An owner family with the wealth owns its home: the Ramones rent in Lake Merritt. Ruled 12-14: savings count, still the weekly chance | in-progress | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |

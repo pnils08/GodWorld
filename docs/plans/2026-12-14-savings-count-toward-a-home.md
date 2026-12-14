@@ -33,7 +33,7 @@ pointers:
 |---|------|-------|--------|
 | 1 | `trackHomeOwnership_`: income fails the carry → savings ≥ price carries it (after the 20% down, 0.8 of the price is left — the owned side's line); counted `savingsCarried`; roll unchanged. Tests: homeSale +3, the gate-order assert | es | done `0599826a2` + `5b1ecfa16` |
 | 2 | agy diff review | es | done — PASS, fold `c661b10e4` |
-| 3 | Bench SANDBOX 1004, live C120 synced, a = PROD, b = candidate, C121: savings-carried count logged; every purchase only in b is a savings-carried household; 0 new Engine_Errors; then PROD | es | not started |
+| 3 | Bench SANDBOX 1004, live C120 synced, a = PROD, b = candidate, C121: savings-carried count logged; every purchase only in b is a savings-carried household; 0 new Engine_Errors; then PROD | es | done — PASS, LIVE PROD stage 150 @285 |
 
 ## Acceptance
 
@@ -73,5 +73,6 @@ pointers:
 
 ## Changelog
 
+- 2026-12-14 (engine-sheet, S861) — **LIVE: PROD stage 150 @285** (01:52). Bench C121 PASS: 108 households reached the roll on savings, purchases 3 → 4, each b-only buyer held savings ≥ its price; the Ramones reached the roll, no purchase. Read C121 Sun 2026-12-20: the count and the buyers on live.
 - 2026-12-14 (engine-sheet, S861) — agy PASS with two fixes folded (`c661b10e4`): the rounded-down margin and the log line. homeSale 53/53. Bench booked 01:10 on stage 149.
 - 2026-12-14 (engine-sheet, S861) — Created; Task 1 built on `e408-savings-carry`.

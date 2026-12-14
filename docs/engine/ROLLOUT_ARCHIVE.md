@@ -981,6 +981,16 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S860 Archive Pass (2026-12-13, engine-sheet, at the C120 close) — post-S859 closures sweep
+
+3 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 3 engine.*.
+
+- **engine.405** [engine-sheet] — A paper mention restarts the fame fade clock: LIVE @280. C120 PASS: no FameFade error, none of the 12 rows lost a point **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-13-paper-mention-restarts-the-fade]]
+- **engine.379** [engine-sheet] — A press note for a departed citizen lands on his record: LIVE stage 146 @281. C120 PASS: Mesa's rows gone, two lines, no mint **State at archive:** done-pending-archive. Pointer: `docs/reference/DEPLOY_HISTORY.md` §PROD stage 146
+- **engine.402** [research-build] — New player at his roster salary: LIVE @256. C120 PASS: Leo Valdez POP-01265, Lake Merritt, 28,500,000, log line names both **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-11-a-new-player-arrives-at-his-salary]]
+
+This pass: 3 rows — engine.405 + engine.379 + engine.402. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S854 Archive Pass (2026-12-12, research-build) — post-S853 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 engine.*.

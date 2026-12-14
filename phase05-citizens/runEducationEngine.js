@@ -483,6 +483,7 @@ function runEducationEngine_(ctx) {
     if (iStatus >= 0) {
       var eduStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (eduStatus === "deceased" || eduStatus === "inactive" || eduStatus === "traded" || eduStatus === "pending") continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(eduStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     var birthYear = Number(row[iBirth] || 0);
@@ -552,6 +553,13 @@ function runEducationEngine_(ctx) {
 
     // Add neighborhood events
     pool = pool.concat(hoodTexturePool_(ctx, neighborhood, EDUCATION_TEXTURE_BY_CHARACTER_, EDUCATION_TEXTURE_BESPOKE_, 'runEducationEngine_'));
+    // engine.390 (U3, agy §6.3): someone out of work does not take a class "after a shift", learn "on the job" or read
+    // "during the commute" — the work-line rule's filter, plus the two job phrases it does not hold. Only their pool.
+    var iUnempSince390e = header.indexOf('UnemployedSinceCycle');
+    if (iStatus >= 0 && outOfWork_(row[iStatus], iUnempSince390e >= 0 ? row[iUnempSince390e] : '')) {
+      pool = workLinePool_(pool, false, false).filter(function (t) { return !/\bon the job\b|\bcommute\b/i.test(String(t)); });
+      if (!pool.length) pool = basePool.slice();
+    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // PICK EVENT

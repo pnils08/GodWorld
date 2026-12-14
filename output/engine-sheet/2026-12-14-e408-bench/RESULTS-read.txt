@@ -1,0 +1,13 @@
+a log: trackHomeOwnership_ engine.65 T2: 3 purchases
+b log: trackHomeOwnership_ engine.65 T2: 4 purchases; engine.408: 108 reached the roll on savings
+ok   a: no savings carry
+ok   b: households that reached the roll on savings ≥ 1 — 108
+bought a: HH-0084-084 Temescal, HH-0084-391 Fruitvale, HH-0110-F033 Ivy Hill | bought b: HH-0084-064 Piedmont Ave, HH-0084-217 Chinatown, HH-0102-F033 Fruitvale, HH-0115-F007 Rockridge
+ok   b-only purchases: each held savings ≥ its price — 4 b-only
+ok   every purchase: price and mortgage set — 
+b HH-0120-F008: rented | 4644 |  | 112027 | 10200450
+b HH-0120-F009: rented | 4644 |  | 84500 | 34012000503
+ok   Engine_Errors equal across arms — 10/10
+ghost-skipped in fire-a: 13
+ghost-skipped in fire-b: 13
+READ PASS

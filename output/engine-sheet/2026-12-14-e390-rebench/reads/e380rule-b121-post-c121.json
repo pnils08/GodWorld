@@ -1,0 +1,38 @@
+{
+ "label": "b121-post",
+ "cycle": 121,
+ "simYear": 2042,
+ "logRows": 3443,
+ "workLines": 35,
+ "kept": {
+  "biz+title": 11,
+  "self+title": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-00974",
+   "cls": "none+title/minor",
+   "tag": "Civic-Warmth-Up-S",
+   "auth": "",
+   "t": "volunteered a shift at Digital Deed Registry Clinic and stayed past it"
+  }
+ ],
+ "shared": [],
+ "bond": 22,
+ "careerState": {
+  "rows": 4,
+  "byEmployerKind": {
+   "self-employed": 1,
+   "named": 1,
+   "off-ledger": 1,
+   "none": 1
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer ENGINE/biz": 23,
+  "drawer CIVIC/biz": 1
+ }
+}

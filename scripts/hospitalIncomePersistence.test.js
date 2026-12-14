@@ -13,7 +13,7 @@ const ENGINE_ROOT = process.env.HOSPITAL_ENGINE_ROOT || ROOT; // isolated propos
 const H = ['POPID', 'First', 'Last', 'Tier', 'ClockMode', 'LifeHistory', 'LastUpdated',
   'Neighborhood', 'RoleType', 'Income', 'EconomicProfileKey', 'EmployerBizId',
   'EducationLevel', 'CareerStage', 'YearsInCareer', 'Status', 'StatusStartCycle', 'BirthYear', 'SkillTags',
-  'HealthCause', 'TraitProfile', 'DialState'];
+  'HealthCause', 'TraitProfile', 'DialState', 'UnemployedSinceCycle', 'LastPay']; // engine.390 columns
 const ix = name => H.indexOf(name);
 const BIZ = [['BIZ_ID', 'Name', 'Sector', 'Avg_Salary'],
   ['BIZ-999999', 'SYNTHETIC TEST EMPLOYER', 'Construction', 100000]];
@@ -25,6 +25,7 @@ const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng,
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) }; // engine.199: live reads the Economic_Parameters tab
 vm.createContext(sb);
 for (const file of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', // engine.380 Task 4
+  'utilities/unemployment.js', // engine.390
   'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/runCivicRoleEngine.js', 'phase05-citizens/runCareerEngine.js', // engine.286 Task 2: the die's shared roll
   'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js', // Task 6b: custody clock + seeded dismissal draw
   'phase05-citizens/runHouseholdEngine.js',
@@ -42,7 +43,7 @@ function make(employer) {
     HealthCause: 'SYNTHETIC TEST CAUSE', TraitProfile: '', DialState: '' };
   const ctx = { config: { cycleCount: 8002, griefDurationCycles: 3, griefHolidayDurationCycles: 5,
     griefParticipationMultiplier: 0.8, griefPublicActivityMultiplier: 0.75,
-    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", graduationFourYearAt: 8 }, // engine.369: read at the top of the phase
+    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", graduationFourYearAt: 8, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.369: read at the top of the phase
     summary: { cycleId: 8002 }, now: 'synthetic', rng: () => 0.6,
     ledger: { headers: H.slice(), rows: [H.map(name => values[name])], dirty: false }, logRows: [],
     ss: { getSheetByName: name => name === 'Business_Ledger' ?
@@ -603,7 +604,7 @@ function custody(people, opts) {
     .map(p => caseRowFor(p.POPID, opts.arrest === undefined ? 110 : opts.arrest));
   const cells = [], errors = [];
   let draws = 0;
-  const ctx = { config: { cycleCount: opts.cycle || CYC, judicialDismissAfterCycles: opts.dial === undefined ? 3 : opts.dial, lifeEventFireChance: 0, lifeEventUpChance: 0.6, lifeEventPremiseLean: 0.2, lifeEventMediumOdds: 0.08, lifeEventLargeOdds: 0.01, lifeEventLiftCycles: 2, lifeEventPromotionLift: 1.5, lifeEventPromotionDrop: 0.5, lifeEventPromotionOwnChance: 0.05, lifeEventHomeRollBoost: 3, lifeEventHomeCarryBar: 0.5, homeLossChance: 0.00625 }, // engine.286 die keys, gate shut
+  const ctx = { config: { cycleCount: opts.cycle || CYC, judicialDismissAfterCycles: opts.dial === undefined ? 3 : opts.dial, lifeEventFireChance: 0, lifeEventUpChance: 0.6, lifeEventPremiseLean: 0.2, lifeEventMediumOdds: 0.08, lifeEventLargeOdds: 0.01, lifeEventLiftCycles: 2, lifeEventPromotionLift: 1.5, lifeEventPromotionDrop: 0.5, lifeEventPromotionOwnChance: 0.05, lifeEventHomeRollBoost: 3, lifeEventHomeCarryBar: 0.5, homeLossChance: 0.00625, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials; engine.286 die keys, gate shut
     summary: Object.assign({ cycleId: opts.cycle || CYC }, opts.summary || {}), now: 'synthetic',
     rng: () => { draws++; return opts.rngValue === undefined ? 0.999 : opts.rngValue; },
     ledger: { headers: H.slice(), rows: people.map(p => H.map(name => p[name])), dirty: false }, logRows: [],
@@ -627,11 +628,14 @@ check('6b held 2 Cycles: not dismissed', () => {
   assert(untouchedRow(run, 0, p), 'row untouched before the dial');
   assert.deepStrictEqual(JSON.parse(JSON.stringify(run.custody)), { dismissed: 0, skipped: 0 });
 });
-check('6b held 3 Cycles: dismissed — employer cleared, Income cut 12–20%, layoff line, counters, seat delta', () => {
+check('6b held 3 Cycles: dismissed — employer cleared, the benefit (engine.390), layoff line, counters, seat delta', () => {
   const run = custody([person()]);
   const income = run.get(0, 'Income');
   assert(dismissed(run), 'employer cleared and Career-Layoff line written');
-  assert(income >= 4110 && income <= 52800 && income !== 60000, 'Income × 0.80–0.88, got ' + income);
+  // engine.390 (U1/U5, agy §1.2): the benefit replaces the 12–20% cut — 40% of the full pay, LastPay the full pay; Status stays custody's
+  assert.strictEqual(income, 24000, 'Income = 0.40 × 60000, got ' + income);
+  assert.strictEqual(Number(run.get(0, 'LastPay')), 60000, 'LastPay is the pay before the dismissal');
+  assert.strictEqual(Number(run.get(0, 'UnemployedSinceCycle')), CYC, 'the out-of-work marker carries the status through custody');
   assert(/Dismissed by SYNTHETIC TEST EMPLOYER after 3 weeks in custody$/.test(run.get(0, 'LifeHistory')), 'text names employer and weeks');
   assert.strictEqual(run.get(0, 'Status'), 'detained', 'Status is custody\'s, not the dismissal\'s');
   assert.strictEqual(run.ctx.logRows.filter(l => l[3] === 'Career-Layoff').length, 1);
@@ -645,8 +649,9 @@ check('6b held 3 Cycles: dismissed — employer cleared, Income cut 12–20%, la
 check('6b the dismissal draw is the case\'s own: same case same Cycle → same figure, and the career stream does not move', () => {
   const a = custody([person()]), b = custody([person()]);
   assert.strictEqual(a.get(0, 'Income'), b.get(0, 'Income'));
-  const expected = Math.round(60000 * (0.80 + sb.seededRngFor_(CYC, 'custody-dismiss:J-C110-SYN-6B-DET')() * 0.08));
-  assert.strictEqual(a.get(0, 'Income'), expected);
+  // engine.390: the figure no longer depends on the draw (the benefit is the share of the full pay); the case's seeded
+  // draw is still taken, from its own stream, so the career stream still does not move (checked below).
+  assert.strictEqual(a.get(0, 'Income'), Math.round(60000 * 0.40));
   const bystander = person({ POPID: 'SYN-6B-FREE', Last: 'Bystander', Status: 'Active', EmployerBizId: 'UNTRACKED' });
   const withDismissal = custody([person(), bystander], { rngValue: 0 });
   const without = custody([person(), bystander], { rngValue: 0, arrest: 111 });

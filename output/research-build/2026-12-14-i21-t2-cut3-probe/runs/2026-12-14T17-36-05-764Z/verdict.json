@@ -1,0 +1,36 @@
+{
+  "calls": 8,
+  "models": [
+    "z-ai/glm-5.3-flash",
+    "tencent/hy4-flash"
+  ],
+  "verdict": {
+    "z-ai/glm-5.3-flash": {
+      "allOk": true,
+      "round0ToolUse": true,
+      "finalRoundText": true,
+      "finalRoundObeyedNone": true,
+      "retryText": true,
+      "thinkingShape": {
+        "round0": 200,
+        "final": 200,
+        "finalText": true,
+        "thinkingBlocks": true
+      },
+      "modelsEchoed": [
+        "z-ai/glm-5.3-flash"
+      ]
+    },
+    "tencent/hy4-flash": {
+      "allOk": true,
+      "round0ToolUse": true,
+      "finalRoundText": false,
+      "finalRoundObeyedNone": false,
+      "retryText": true,
+      "thinkingShape": null,
+      "modelsEchoed": [
+        "tencent/hy4-flash"
+      ]
+    }
+  }
+}

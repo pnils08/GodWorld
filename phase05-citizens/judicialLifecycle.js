@@ -649,6 +649,12 @@ function runJudicialLifecycle_(ctx) {
         String(receipt.priorStatus || '').trim().toLowerCase() !== 'retired') {
       receipt.priorStatus = 'Retired';
     }
+    // engine.390 (step 3): so does a citizen laid off between the arrest and this phase — the case row on disk says
+    // Unemployed (release reads the row through restoreStatusFor_ either way)
+    if (citizen[receipt.popId] && /^(|active)$/.test(String(receipt.priorStatus || '').trim().toLowerCase()) &&
+        restoreStatusFor_(receipt.priorStatus, citizen[receipt.popId], unemploymentCols_(header)) === 'Unemployed') {
+      receipt.priorStatus = 'Unemployed';
+    }
     if (Number(receipt.cycle) === cycle && receipt.neighborhood) {
       trackedIntakesByHood[receipt.neighborhood] = (trackedIntakesByHood[receipt.neighborhood] || 0) + 1;
     }
@@ -722,7 +728,9 @@ function runJudicialLifecycle_(ctx) {
         if (c.Outcome !== 'no-arrest' && !judicialHealthStatus_(lower) && lower !== 'deceased' &&
             lower !== 'traded' && lower !== 'inactive' && lower !== 'pending' &&
             String(row[iClock] || '').trim().toUpperCase() !== 'GAME') {
-          judicialSetStatus_(ctx, row, c.PriorStatus || 'active', cycle, iStatus, iStart);
+          // engine.390 (step 3, agy §1.1 / §1.3): the row decides, not the case's PriorStatus — an out-of-work
+          // citizen (UnemployedSinceCycle set, no employer) whose prior reads active or blank is released Unemployed.
+          judicialSetStatus_(ctx, row, restoreStatusFor_(c.PriorStatus, row, unemploymentCols_(header)) || 'active', cycle, iStatus, iStart);
         }
       } else if ((c.StatusNow === 'pending' || c.StatusNow === 'held') &&
                  !judicialHealthStatus_(lower) && lower !== 'detained' &&

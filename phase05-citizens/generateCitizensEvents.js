@@ -62,6 +62,11 @@
  * a part-offered row beside plain rows takes only its share from them, and at share 0 they
  * hold the bucket as if it were absent (agy 2026-11-19 §3). Running it again on balanced
  * weights changes nothing (it runs once per event draw).
+ *
+ * engine.393 (a): a PoolKey may carry a pool weight (Event_Content_Ledger Kind=pool row, set on the entry at
+ * injection as eclPoolWeight, a number > 0). With every key present at 1 the path is the one above, operation for
+ * operation. Otherwise a key's bucket is ledgerTotal x w / (sum of w over the keys present): a weight is a share
+ * among library pools, and the library's total against the coded lines stays where it is. Still idempotent.
  */
 function balanceContentLedgerPoolWeights_(pool) {
   var groups = {};
@@ -73,7 +78,7 @@ function balanceContentLedgerPoolWeights_(pool) {
     var weight = Math.max(0.001, Number(entry.weight || 1));
     var share = (typeof entry.dialShare === 'number') ? entry.dialShare : 1;
     if (!groups[entry.eclPoolKey]) {
-      groups[entry.eclPoolKey] = { entries: [], offered: 0, open: 0 };
+      groups[entry.eclPoolKey] = { entries: [], offered: 0, open: 0, w: (typeof entry.eclPoolWeight === 'number' && entry.eclPoolWeight > 0) ? entry.eclPoolWeight : 1 };
       keys.push(entry.eclPoolKey);
     }
     var g = groups[entry.eclPoolKey];
@@ -92,8 +97,11 @@ function balanceContentLedgerPoolWeights_(pool) {
   if (ledgerTotal <= 0) return pool;
 
   var bucketMass = ledgerTotal / keys.length;
+  var wSum = 0, weighted = false;
+  for (var wk = 0; wk < keys.length; wk++) { wSum += groups[keys[wk]].w; if (groups[keys[wk]].w !== 1) weighted = true; }
   for (var k = 0; k < keys.length; k++) {
     var group = groups[keys[k]];
+    if (weighted) bucketMass = ledgerTotal * group.w / wSum;   // engine.393 (a)
     for (var j = 0; j < group.entries.length; j++) {
       var row = group.entries[j];
       var rowWeight = Math.max(0.001, Number(row.weight || 1));
@@ -613,6 +621,7 @@ function generateCitizensEvents_(ctx) {
   var iType = idx("Type");
   var iUsage = idx("UsageCount"); // engine.32 T3 — fame seam (SL appearance counter)
   var iStageRet369 = idx("CareerStage"); // engine.369 Cut 2: a retiree in hospital or custody
+  var iUnempSince390 = idx("UnemployedSinceCycle"); // engine.390: out-of-work marker (care / custody keep their own Status)
   var iStatus = idx("Status"); // engine.38 A1-cont (S277) — deceased-exclusion guard
   // S280 column-conditioned depth (Mike-direct): the ledger's family/household/
   // means columns ARE the levers — texture conditions on the citizen's actual
@@ -631,6 +640,13 @@ function generateCitizensEvents_(ctx) {
   var lifeLog = ctx.ss.getSheetByName("LifeHistory_Log");
   var S = ctx.summary || (ctx.summary = {});
   var clubScopes = clubStreakScopes_(S.sportsWeek, S.sportsSeasonByTeam); // Phase 2 wrote both; one read for every citizen
+  // engine.393 (b): this Cycle's sports phase for the clubphase term — canonical, so a raw override reads as its phase
+  // and an unknown one as off-season (canonicalSportsPhase_ logs it once, here, not per citizen).
+  var eclClubPhase_ = (typeof canonicalSportsPhase_ === 'function') ? canonicalSportsPhase_(S.sportsSeason) : 'off-season';
+  // engine.393 (c): the care rule (Phase2-CareRule). Unset reads off (careGroupOf_). careEmpty = citizens in care whose
+  // care pool had no line for them that week (W3: no line from this generator then).
+  var careRule393_ = S.careRule || null;
+  S.engine393 = { careNarrowed: 0, careEmpty: 0 };
   S.spotPicks = spotPicks;   // engine.356 cut C
   var cycle = S.cycleId || (ctx.config && ctx.config.cycleCount) || 0;
 
@@ -2967,7 +2983,7 @@ function generateCitizensEvents_(ctx) {
       ],
       winStreak: [
         "heard strangers at the bus stop talking streak numbers like family business",
-        "wore the cap to work and got three nods before the first coffee",
+        "wore the cap on the morning walk and got three nods before the first coffee",   // engine.390 (builder 2026-12-10): was "to work" — reached the out of work and the retired
         "watched the kids on the corner re-enact the play twice, arguing the call both times"
       ],
       loss: [
@@ -3214,6 +3230,9 @@ function generateCitizensEvents_(ctx) {
       if (!wPop || !nameByPop[wPop]) continue;
       var wSt = iStatus >= 0 ? String(rows[wr][iStatus] || "").trim().toLowerCase() : "";
       if (wSt === "deceased" || wSt === "traded" || wSt === "pending" || wSt === "inactive") continue;
+      // engine.393 (c) W4 "No, not while in care": while the switch is on, nobody else's line names a citizen in care or
+      // custody — no $CONTACT, no bond call, no mirrored moment (all three read this index).
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(wSt, S.careRule) !== 'none') continue;
       withIdx_.live[wPop] = 1;
       withIdx_.rowOf[wPop] = wr;
       var wBy = iBirthYear >= 0 ? Number(rows[wr][iBirthYear]) || 0 : 0;
@@ -3254,6 +3273,7 @@ function generateCitizensEvents_(ctx) {
       birthYear: iBirthYear >= 0 ? Number(lr[iBirthYear]) || 0 : 0, simYear: simYear, status: iStatus >= 0 ? lr[iStatus] : "",
       occupation: iOccupation >= 0 ? String(lr[iOccupation] || "").trim() : "",
       careerStage: (iStageRet369 >= 0 ? lr[iStageRet369] : ""), // engine.369 Cut 3
+      unemployedSince: (iUnempSince390 >= 0 ? lr[iUnempSince390] : ""), // engine.390
       roleType: (iTierRole >= 0 ? String(lr[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(lr[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? lr[iNumChildren] : 0),
@@ -3603,6 +3623,7 @@ function generateCitizensEvents_(ctx) {
       if (!hbId || !rows[hbi][iPopID]) continue;
       var hbSt = iStatus >= 0 ? String(rows[hbi][iStatus] || "").trim().toLowerCase() : "";
       if (hbSt === "deceased" || hbSt === "traded" || hbSt === "pending" || hbSt === "inactive") continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(hbSt, S.careRule) !== 'none') continue;   // engine.393 W3: not this week's shared moment
       (hhMembers[hbId] = hhMembers[hbId] || []).push(hbi);
     }
     var hhLogBatch = [];
@@ -3680,6 +3701,7 @@ function generateCitizensEvents_(ctx) {
     var birthYear = (iBirthYear >= 0) ? Number(row[iBirthYear] || 0) : 0;
     var occupation = (iOccupation >= 0) ? String(row[iOccupation] || "") : "";
     var status = (iStatus >= 0) ? String(row[iStatus] || "").trim().toLowerCase() : "";
+    var careGrp393 = (typeof careGroupOf_ === 'function') ? careGroupOf_(status, careRule393_) : 'none';   // engine.393 (c)
     var ageGroup = ageGroup_(birthYear);
     var usageCount = (iUsage >= 0) ? Number(row[iUsage]) || 0 : 0; // T3 — blank reads 0
 
@@ -3724,6 +3746,7 @@ function generateCitizensEvents_(ctx) {
       status: status,
       occupation: occupation,
       careerStage: (iStageRet369 >= 0 ? row[iStageRet369] : ""), // engine.369 Cut 3
+      unemployedSince: (iUnempSince390 >= 0 ? row[iUnempSince390] : ""), // engine.390
       roleType: (iTierRole >= 0 ? String(row[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(row[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? row[iNumChildren] : 0),
@@ -3925,7 +3948,7 @@ function generateCitizensEvents_(ctx) {
     var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
       status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired") ||
       // engine.380 R1/R2a (utilities/workLines.js): no coworkers to overhear without the job they work beside (minors left above)
-      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null),
+      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null, iUnempSince390 >= 0 ? row[iUnempSince390] : ""), // engine.390: nor out of work
       popIdNorm);   // infrastructure.19: nobody spots themselves, by id
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
@@ -4040,7 +4063,9 @@ function generateCitizensEvents_(ctx) {
     // work-texture — being retired changes what they get (Mike, S277). Their
     // Occupation cell holds the former job; a "busy day at work" event would
     // contradict canon. (Retirement-flavored leisure content = the depth step.)
-    if (occupation && mode === "ENGINE" && status !== "retired") {
+    // engine.390 (U3, agy §6.3): nor an out-of-work citizen — skipped before the pool's flavour draw, as a retiree is.
+    if (occupation && mode === "ENGINE" && status !== "retired" &&
+        !outOfWork_(status, iUnempSince390 >= 0 ? row[iUnempSince390] : "")) {
       var op = occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null)); // engine.380
       for (var opi = 0; opi < op.length; opi++) {
         pool.push(makeEntry(op[opi].text, mergeTags(op[opi].tags, calendarTags), op[opi].weight, false));
@@ -4434,7 +4459,10 @@ function generateCitizensEvents_(ctx) {
         nightasplayed: eclNightScopes_.nightasplayed,
         nightoaksplayed: eclNightScopes_.nightoaksplayed,
         nightclubphase: eclNightScopes_.nightclubphase,
-        outabout: dialBands ? dialBands.current.outabout : null
+        outabout: dialBands ? dialBands.current.outabout : null,
+        // engine.393: this Cycle's sports phase (one read above) and this citizen's care group (none while off)
+        clubphase: eclClubPhase_,
+        care: careGrp393
       };
       // engine.387: who this citizen is to last night's places (nightSlotCands_)
       var nightWho = { home: citizenHood || neighborhood || "", travels: !!(dialBands && dialBands.mult.outabout >= 1.15), cell: neighborhood || "" };
@@ -4488,7 +4516,10 @@ function generateCitizensEvents_(ctx) {
           // engine.290: the commute pool is held to one line's mass (transitCommuteMass_),
           // outside the per-PoolKey balancing — its odds are the gate's, not the library's size.
           if (clk === TRANSIT_COMMUTE_POOL) clPooled.transitCommute = true;
-          else clPooled.eclPoolKey = clk;      // PoolKey mass-balancing identity
+          else {
+            clPooled.eclPoolKey = clk;      // PoolKey mass-balancing identity
+            if (contentLedger.poolWeights) clPooled.eclPoolWeight = contentLedgerPoolWeightOf_(contentLedger.poolWeights, clk);   // engine.393 (a)
+          }
           eclTelemetry.eligible[clPooled.eclKey] = (eclTelemetry.eligible[clPooled.eclKey] || 0) + 1;
           eclEligibleByPool[clk] = (eclEligibleByPool[clk] || 0) + clShare; // a part-offered row counts for its share (agy 2026-11-19 §3)
           pool.push(clPooled);
@@ -4536,6 +4567,19 @@ function generateCitizensEvents_(ctx) {
         if (isEventEligible_(lifeState, eventClassFromTags_(gEntry.tags || []))) gatedPool.push(gEntry);
       }
       pool = gatedPool;
+    }
+
+    // engine.393 (c) W3 "Only their own lines": a citizen in hospital, mending or custody (switch on) draws only from
+    // their own care.* pools — nothing from this generator if none fits (counted). Narrow-only, after the life-state
+    // gate and before the pilot gate (which then finds no show line and leaves the care pool alone). No RNG here.
+    if (careGrp393 !== 'none') {
+      var carePool = [];
+      for (var cpi = 0; cpi < pool.length; cpi++) {
+        if (pool[cpi].eclPoolKey && pool[cpi].eclPoolKey.indexOf('care.') === 0) carePool.push(pool[cpi]);
+      }
+      pool = carePool;
+      S.engine393.careNarrowed++;
+      if (!pool.length) S.engine393.careEmpty++;
     }
 
     // research.27 §2.4 (builder ruling): a pilot in this cycle's feed is IN SPACE
@@ -4678,6 +4722,7 @@ function generateCitizensEvents_(ctx) {
       var griefDef = GRIEF_RESPONSE_POOL_[Math.floor(roll() * GRIEF_RESPONSE_POOL_.length)];
       reservedGriefEntry = makeEntry(griefDef.text, mergeTags(griefDef.tags, calendarTags), 1, false);
     }
+    if (careGrp393 !== 'none') reservedGriefEntry = null;   // engine.393 W3: in care, only their own lines (the roll is taken; an empty care pool left above, before it)
 
     // engine.38 A1-cont (S277): emit a random 1..N atmospheric events for this
     // citizen (was exactly 1). cycleSeen hard-blocks duplicate text within the
@@ -4687,6 +4732,7 @@ function generateCitizensEvents_(ctx) {
     // at the original level to keep this a minimal, reviewable diff.
     var eventCount = 1 + Math.floor(roll() * ATMOSPHERIC_MAX_EVENTS); // 1..N
     var bondCalls = bondCallsFor_(popId, citizenBonds);   // engine.356: the moments this citizen's bonds call, on top
+    if (careGrp393 !== 'none') bondCalls = [];   // engine.393 W3/W4: no bond moment while in care (the calls are rolled first)
     var cycleSeen = (mirroredSeen_[popIdNorm] || []).slice();   // a moment already on this record from someone else's week is not drawn again
     var emittedAny = false;
     for (var ev = 0; ev < eventCount + bondCalls.length; ev++) {

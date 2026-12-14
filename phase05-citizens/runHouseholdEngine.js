@@ -605,6 +605,8 @@ function runHouseholdEngine_(ctx) {
     if (iStatus >= 0) {
       var hhGateStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (hhGateStatus === "deceased" || hhGateStatus === "inactive" || hhGateStatus === "traded" || hhGateStatus === "pending" || hhGateStatus === "detained") continue;
+      // engine.393 W3 ("Only their own lines"): at switch on the hospital-strain pool below gives way to the care pools
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(hhGateStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     // ═══════════════════════════════════════════════════════════════════════

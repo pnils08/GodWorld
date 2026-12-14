@@ -3141,7 +3141,7 @@ function injectPrintedCitizens(intake, draftText, byline) {
   const rows = fs.readFileSync(path.join(ROOT, 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8');
   for (const line of rows.split('\n').filter(Boolean)) {
     const row = JSON.parse(line);
-    if (row.Status !== 'Active') continue;
+    if (row.Status !== 'Active' && row.Status !== 'Unemployed') continue; // engine.390 U7: reporters can source someone out of work
     activeIds.add(String(row.POPID || '').trim());
     for (const name of [row.Name, [row.First, row.Last].filter(Boolean).join(' ')]) {
       const key = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();

@@ -396,7 +396,7 @@ const phaseBox = { Logger: { log() {} }, seededRngFor_,
   },
   persistWithRetry_: fn => fn(), appendRowWithRetry_: (tab, row) => tab.appendRow(row) };
 vm.createContext(phaseBox);
-for (const file of ['phase05-citizens/judicialLifecycle.js', 'phase10-persistence/buildCyclePacket.js']) {
+for (const file of ['utilities/unemployment.js', /* engine.390 */ 'phase05-citizens/judicialLifecycle.js', 'phase10-persistence/buildCyclePacket.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), phaseBox, { filename: file });
 }
 const modeBox = { Logger: { log() {} }, queueBatchAppendIntent_: () => {
@@ -803,7 +803,7 @@ console.log('\nengine.271 — the fine and the court rows through the scheduled 
     logEngineError_: (ctx, phase, err) => revBox.errors.push(phase + ': ' + err.message),
     requireTab_: (ss, name) => ss.getSheetByName(name), persistWithRetry_: fn => fn(), appendRowWithRetry_: (tab, row) => tab.appendRow(row) };
   vm.createContext(revBox);
-  for (const file of ['phase02-world-state/applyInitiativeImplementationEffects.js', 'phase05-citizens/judicialLifecycle.js', 'phase10-persistence/buildCyclePacket.js']) {
+  for (const file of ['phase02-world-state/applyInitiativeImplementationEffects.js', 'utilities/unemployment.js' /* engine.390 */, 'phase05-citizens/judicialLifecycle.js', 'phase10-persistence/buildCyclePacket.js']) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), revBox, { filename: file });
   }
   const REV = { fineRateTicket: 0.005, fineCapTicket: 500, fineRateMinor: 0.05, fineCapMinor: 5000, fineRateSerious: 0.10, fineCapSerious: 25000,

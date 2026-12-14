@@ -19,7 +19,8 @@
  * Requires .env: ANTHROPIC_API_KEY, DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID (Mags' channel).
  * Optional .env: CITIZEN_VOICE_CHANNELS — JSON map of { "<channelId>": "POP-XXXXX" } adding a
  *   citizen-voice persona per channel. Unset -> Mags-only (no behavior change). GATED: a citizen
- *   channel only goes live once Mike sets this env and restarts the bot.
+ *   channel only goes live once Mike sets this env and restarts the bot. A citizen channel speaks on the citizen's own
+ *   models through OpenRouter on the W2 key (OPENROUTER_KEY_W2, else the shared OpenRouter key) — infrastructure.21 Task 2 D12.
  */
 
 require('/root/GodWorld/lib/env');
@@ -33,6 +34,8 @@ const personaProvider = require('../lib/personaProvider');
 const lookups = require('../lib/discordLookups');   // research.32 — citizen / neighborhood / team / business records
 const citizenPage = require('../lib/citizenPage');   // pipe.40 T4 — Mags' reflections live on her page now, not the frozen journal
 const memoryFence = require('../lib/memoryFence');
+const voiceLoop = require('../lib/discordVoiceLoop');   // infrastructure.21 Task 2 cut 3 — the turn's rounds and retry (D12)
+const citizenModel = require('../lib/citizenModel');    // D12 — a citizen channel speaks on the citizen's own models
 
 // ---------------------------------------------------------------------------
 // Phase 40.3 Task 6 — Discord credential-read refusal
@@ -115,6 +118,17 @@ const BOT_MODEL = (process.env.MAGS_BOT_MODEL || '').trim() || (BOT_PROVIDER ===
 const claude = BOT_PROVIDER === 'anthropic'
   ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
   : require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
+
+// infrastructure.21 Task 2 cut 3 (D12; builder 2026-12-04 "agree on Vinnie"): a citizen channel speaks on the citizen's
+// own models (lib/citizenModel modelsFor), on its own OpenRouter client with the W2 key — never BOT_MODEL and never
+// Mags's client (a direct-Anthropic Mags must not be sent an OpenRouter model name). Built on first use; main() checks
+// the key at start when a citizen channel is set. Mags keeps BOT_MODEL and `claude` above, unchanged.
+var citizenClient_ = null;
+function isCitizenChannel(provider) { return /^POP-/.test(String(provider && provider.id)); }
+function citizenCreate() {
+  if (!citizenClient_) citizenClient_ = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W2'), baseURL: 'https://openrouter.ai/api' }), 'W2');
+  return function (opts) { return citizenClient_.messages.create(opts); };
+}
 
 // What each model accepts (read 2026-11-05 against the direct API): Sonnet 5.5 returns 400 on
 // thinking "disabled" (its no-thinking setting is "between_tools") and on a forced tool_choice; Haiku 5.5
@@ -560,72 +574,38 @@ async function callClaude(provider, session, userMessage, userName, userId) {
     Math.round(systemPrompt.length / 4) + ' system tokens)');
 
   // Tool-use loop: the persona may call search_world to ground its answer in live city
-  // data before replying. Capped at 4 rounds so a confused turn can't spin.
-  var response;
-  var text = '';
-  var lastText = '';  // research.32 — the last text the model wrote beside a tool call; the reply if the final round comes back without text
+  // data before replying. Capped at 4 rounds so a confused turn can't spin. The rounds and the empty-final retry live in
+  // lib/discordVoiceLoop.js (infrastructure.21 Task 2 cut 3): Mags runs them on BOT_MODEL and her client, as before; a
+  // citizen channel (D12) on the citizen's own models and their OpenRouter client (citizenCreate, below).
   var MAX_TOOL_ROUNDS = 4;
-  for (var round = 0; round < MAX_TOOL_ROUNDS; round++) {
-    // Last round: NO tools, so it must answer and can never reply empty
-    // (S252 flaw fix — a still-searching turn returned 0 chars).
-    var isFinal = (round === MAX_TOOL_ROUNDS - 1);
-    // research.32 — the four record lookups ride beside search_world (lib/discordLookups.js)
-    var opts = { model: BOT_MODEL, max_tokens: MAX_RESPONSE_TOKENS, system: systemPrompt, messages: messages, tools: [SEARCH_TOOL].concat(provider.searchMemory ? [MEMORY_TOOL] : [], lookups.TOOLS) };
-    var shape = requestShapeFor(BOT_MODEL);
-    if (shape.thinking) opts.thinking = shape.thinking;
-    if (round === 0) opts.tool_choice = { type: 'auto' };  // pipeline.100 — the search is run in code before this call, on every model; nothing left to force  // research.30 — search first, where the model still allows a forced call
-    if (isFinal) opts.tool_choice = { type: 'none' };  // force a reply, never empty
-    response = await claude.messages.create(opts);
-    if (response.stop_reason && response.stop_reason !== 'end_turn' && response.stop_reason !== 'tool_use') {
-      log.warn('[' + provider.label + '] stop_reason ' + response.stop_reason + (response.stop_details ? ' ' + JSON.stringify(response.stop_details) : ''));
-    }
-
-    var toolUses = (response.content || []).filter(function (b) { return b.type === 'tool_use'; });
-    var textBlocks = (response.content || [])
-      .filter(function (b) { return b.type === 'text'; })
-      .map(function (b) { return b.text; }).join('');
-
-    if (textBlocks.trim()) lastText = textBlocks;
-    if (!isFinal && response.stop_reason === 'tool_use' && toolUses.length) {
-      messages.push({ role: 'assistant', content: response.content });  // thinking / progress blocks ride back unchanged
-      var toolResults = await Promise.all(toolUses.map(async function (tu) {
-        var result;
-        var arg = tu.input && (tu.input.query || tu.input.name || tu.input.team) || '';
-        try {
-          if (tu.name === 'search_world') {
-            var sq = String(tu.input && tu.input.query || '').toLowerCase().replace(/\s+/g, ' ').trim();
-            if (searchCache[sq] == null) searchCache[sq] = await searchEverything(tu.input && tu.input.query);
-            result = searchCache[sq];
-          } else if (tu.name === 'search_my_memory' && provider.searchMemory) {
-            result = await provider.searchMemory(tu.input && tu.input.query);
-          } else {
-            result = await lookups.runTool(tu.name, tu.input, tables);  // dispatch by name; unknown -> explicit error
-          }
-        } catch (e) { result = '(' + tu.name + ' failed: ' + e.message + ')'; }
-        var first = String(result || '').split('\n').find(function (l) { return l.trim(); }) || '';
-        log.info('[' + provider.label + '] ' + tu.name + ': ' + arg + ' -> ' + String(result || '').length + ' chars | ' + first.slice(0, 160));
-        return { type: 'tool_result', tool_use_id: tu.id, content: result };
-      }));
-      messages.push({ role: 'user', content: toolResults });
-      continue;  // let it see results and answer (or search again)
-    }
-
-    text = textBlocks;
-    break;
-  }
-  // A final round can come back with only thinking / progress blocks (a max_tokens cut under between_tools).
-  // One more call, no tools, asks for the answer in words; only if that is empty too does the last text the
-  // model wrote on the way stand in — never an empty payload (codex, diff review + re-review).
-  if (!text.trim()) {
+  // research.32 — the four record lookups ride beside search_world (lib/discordLookups.js)
+  var tools = [SEARCH_TOOL].concat(provider.searchMemory ? [MEMORY_TOOL] : [], lookups.TOOLS);
+  var runTool = async function (tu) {
+    var result;
+    var arg = tu.input && (tu.input.query || tu.input.name || tu.input.team) || '';
     try {
-      var again = await claude.messages.create(Object.assign({ model: BOT_MODEL, max_tokens: MAX_RESPONSE_TOKENS, system: systemPrompt,
-        messages: messages.concat([{ role: 'user', content: 'Answer now, in your own words, from what you found.' }]) },
-        requestShapeFor(BOT_MODEL).thinking ? { thinking: requestShapeFor(BOT_MODEL).thinking } : {}));
-      text = (again.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
-      log.warn('[' + provider.label + '] final round had no text; asked once more -> ' + text.length + ' chars');
-    } catch (e) { log.warn('[' + provider.label + '] final retry failed: ' + e.message); }
-    if (!text.trim() && lastText.trim()) { text = lastText; log.warn('[' + provider.label + '] replying with the last text block'); }
-  }
+      if (tu.name === 'search_world') {
+        var sq = String(tu.input && tu.input.query || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        if (searchCache[sq] == null) searchCache[sq] = await searchEverything(tu.input && tu.input.query);
+        result = searchCache[sq];
+      } else if (tu.name === 'search_my_memory' && provider.searchMemory) {
+        result = await provider.searchMemory(tu.input && tu.input.query);
+      } else {
+        result = await lookups.runTool(tu.name, tu.input, tables);  // dispatch by name; unknown -> explicit error
+      }
+    } catch (e) { result = '(' + tu.name + ' failed: ' + e.message + ')'; }
+    var first = String(result || '').split('\n').find(function (l) { return l.trim(); }) || '';
+    log.info('[' + provider.label + '] ' + tu.name + ': ' + arg + ' -> ' + String(result || '').length + ' chars | ' + first.slice(0, 160));
+    return result;
+  };
+  var turn = { maxTokens: MAX_RESPONSE_TOKENS, system: systemPrompt, messages: messages, tools: tools, maxRounds: MAX_TOOL_ROUNDS,
+    runTool: runTool, log: log, label: provider.label };
+  var out = isCitizenChannel(provider)
+    ? await voiceLoop.citizenTurn(Object.assign(turn, { models: citizenModel.modelsFor(provider.id), create: citizenCreate(), shapeFor: requestShapeFor }))
+    : await voiceLoop.voiceLoop(Object.assign(turn, { model: BOT_MODEL, shape: requestShapeFor(BOT_MODEL), create: function (opts) { return claude.messages.create(opts); } }));
+  var response = out.response;
+  var text = out.text;
+  if (out.model) log.info('[' + provider.label + '] answered on ' + out.model);
 
   log.info('[' + provider.label + '] Response: ' + text.length + ' chars, ' +
     (response && response.usage ? response.usage.input_tokens + ' in / ' + response.usage.output_tokens + ' out' : 'n/a'));
@@ -792,6 +772,18 @@ async function main() {
   }
 
   var personas = buildPersonaRegistry();
+  // D12: a citizen channel speaks through OpenRouter on the W2 key (lib/orKey: OPENROUTER_KEY_W2, else OPENROUTER_API_KEY).
+  // With no key the citizen channels stay off, said loudly; Mags's channel runs as before.
+  var citizenChannels = Array.from(personas.entries()).filter(function (e) { return isCitizenChannel(e[1]); });
+  if (citizenChannels.length) {
+    if (!require('../lib/orKey').keyFor('W2')) {
+      log.error('No OpenRouter key for class W2 (OPENROUTER_KEY_W2 or OPENROUTER_API_KEY) — citizen channels off: ' +
+        citizenChannels.map(function (e) { return e[1].label + '@' + e[0]; }).join(', '));
+      citizenChannels.forEach(function (e) { personas.delete(e[0]); });
+    } else {
+      citizenChannels.forEach(function (e) { log.info('[' + e[1].label + '] speaks on ' + citizenModel.modelsFor(e[1].id).join(', then ') + ' (W2)'); });
+    }
+  }
 
   // Restore each persona's conversation history + pre-load its identity
   personas.forEach(function (provider, channelId) {

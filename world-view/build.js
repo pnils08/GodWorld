@@ -319,6 +319,7 @@ function who(id) {
     const H = households.get(L.HouseholdId);
     if (H) { let mem = null; try { mem = JSON.parse(H.Members || '[]'); } catch (e) { console.warn('household ' + L.HouseholdId + ': Members is not a list, left off the page'); } o.hh = L.HouseholdId; o.home = { type: H.HouseholdType || '', housing: H.HousingType || '', with: (mem || []).filter(m => m !== id).map(nameOf).filter(Boolean) }; }
     const emp = bizById.get(L.EmployerBizId); if (emp) o.emp = emp.Name;
+    if (!emp && /^unemployed$/i.test(String(L.Status || '').trim())) o.oow = 1; // engine.390: out of work, said on the page
     // engine.369: the job a retiree left is its own field, never emp (worldViewCheck resolves emp through EmployerBizId)
     const fmr = String(L.FormerEmployerBizId || '').trim();
     if (!emp && fmr === 'SELF_EMPLOYED') o.fmr = 'self-employed'; else if (!emp && bizById.has(fmr)) o.fmr = bizById.get(fmr).Name;

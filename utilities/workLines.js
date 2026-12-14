@@ -62,10 +62,20 @@ function retiredLife_(roleType, status) {
   return /^\s*(?:retired|former)\b/i.test(String(roleType == null ? '' : roleType));
 }
 
+// engine.390: the same test as outOfWork_ (utilities/unemployment.js), inline so this file stands alone in its tests.
+function outOfWorkLine_(statusLower, unemployedSince) {
+  if (statusLower === 'unemployed') return true;
+  var n = Number(String(unemployedSince == null ? '' : unemployedSince).trim());
+  return n > 0 && Math.floor(n) === n;
+}
+
 // R1 + R2a. age: whole years as a number, or anything else for unknown (unknown keeps today's draw).
-function workLineFits_(employerBizId, roleType, status, age) {
+// engine.390 (U3): unemployedSince = the row's UnemployedSinceCycle cell (optional) — out of work, whether Status
+// Unemployed or in care / custody with the marker, has no boss, coworker, shift, paycheck or workplace.
+function workLineFits_(employerBizId, roleType, status, age, unemployedSince) {
   var st = String(status == null ? '' : status).trim().toLowerCase();
   if (st === 'deceased') return false;
+  if (outOfWorkLine_(st, unemployedSince)) return false;
   var c = employerClassOf_(employerBizId);
   if (c === 'biz' || c === 'untracked') return true;   // R1 (a Retired row still holding a job by its title keeps its key, engine.369 ruling 9)
   if (c === 'self') return false;                       // R1: own work, no boss / coworkers / shift / paycheck
@@ -75,8 +85,9 @@ function workLineFits_(employerBizId, roleType, status, age) {
 }
 
 // R9: anyone who works — a work line's citizens and the self-employed.
-function worksAtAll_(employerBizId, roleType, status, age) {
-  if (workLineFits_(employerBizId, roleType, status, age)) return true;
+function worksAtAll_(employerBizId, roleType, status, age, unemployedSince) {
+  if (outOfWorkLine_(String(status == null ? '' : status).trim().toLowerCase(), unemployedSince)) return false; // engine.390
+  if (workLineFits_(employerBizId, roleType, status, age, unemployedSince)) return true;
   return employerClassOf_(employerBizId) === 'self' && String(status == null ? '' : status).trim().toLowerCase() !== 'deceased' &&
     !retiredLife_(roleType, status); // agy F3: a retiree still carrying SELF_EMPLOYED has no workplace
 }

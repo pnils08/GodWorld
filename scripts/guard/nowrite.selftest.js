@@ -21,6 +21,7 @@ t('open a file for read','allowed',()=>fs.closeSync(fs.openSync(path.join(R,'pac
 t('memory store add','blocked',()=>https.request({hostname:'api.supermemory.ai',path:'/v3/documents',method:'POST'}));
 t('sheet append','blocked',()=>https.request({hostname:'sheets.googleapis.com',path:'/v4/spreadsheets/x/values/A1:append',method:'POST'}));
 t('sheet update','blocked',()=>https.request({hostname:'sheets.googleapis.com',path:'/v4/spreadsheets/x/values/A1',method:'PUT'}));
+t('an OpenRouter call that is not a model call','blocked',()=>https.request({hostname:'openrouter.ai',path:'/api/v1/keys',method:'POST'}));
 t('webhook post','blocked',()=>https.request({hostname:'discord.com',path:'/api/webhooks/x',method:'POST'}));
 t('shell command','blocked',()=>cp.execSync('true'));
 t('other child process','blocked',()=>cp.execFileSync('touch',[path.join(R,'output','zz-selftest2')]));

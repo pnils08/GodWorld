@@ -522,6 +522,7 @@ function generateGenericCitizenMicroEvents_(ctx) {
     if (iStatus >= 0) {
       var stLc = (row[iStatus] || "").toString().trim().toLowerCase();
       if (stLc === "deceased" || stLc === "inactive" || stLc === "traded" || stLc === "pending") continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(stLc, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     // v2.5: Tiered probability — tier 1-2 get micro-events at lower rate

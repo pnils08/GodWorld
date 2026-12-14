@@ -1,0 +1,35 @@
+{
+ "label": "a-post",
+ "cycle": 121,
+ "logRows": 3419,
+ "u8": 0,
+ "authEs1210": 0,
+ "byPool": {},
+ "R4": {
+  "bad": []
+ },
+ "R5": {
+  "hits": [
+   {
+    "pop": "POP-00440",
+    "status": "Retired",
+    "text": "grabbed coffee from the cart outside the hospital before the morning rush hit"
+   },
+   {
+    "pop": "POP-00755",
+    "status": "Retired",
+    "text": "checked the board on the walk to work and Lena Okafor was still the name at the top"
+   }
+  ]
+ },
+ "R6": {
+  "linesOnUnemployed": 0,
+  "unemployedRows": 0,
+  "hits": [],
+  "bond": []
+ },
+ "R7": {
+  "bad": []
+ },
+ "rows": []
+}

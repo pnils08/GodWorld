@@ -346,7 +346,7 @@ function runGenerationalEngine_(ctx) {
       // engine.369 Cut 3 (builder 2026-12-06: "like any adult"): a retiree is hit by the heat like anyone 70+. The
       // admission carries PriorStatus Retired, and discharge returns them to it (engine.283) — the old worry
       // ("overwriting it would resurrect their career") is gone.
-      if (hStatus !== '' && hStatus !== 'active' && hStatus !== 'recovering' && hStatus !== 'retired') continue;
+      if (hStatus !== '' && hStatus !== 'active' && hStatus !== 'recovering' && hStatus !== 'retired' && hStatus !== 'unemployed') continue; // engine.390: the heat reaches the out of work
       var hBirth = Number(hRow[iBirthYear]);
       if (!hBirth || (simYear - hBirth) < 70) continue;
       heatCands.push(hr);
@@ -474,7 +474,9 @@ function runGenerationalEngine_(ctx) {
         // PriorStatus (Retired, Active…) replaces it, so key cleanup on the flag.
         var discharged = healthResult.newStatus === 'active';
         if (discharged) {
-          healthResult.newStatus = hospitalPriorStatusForDischarge_(ctx, popId) || 'active';
+          // engine.390 (step 3, re-review §2.4): checked on the row here — the helper has no row — an out-of-work
+          // citizen whose prior Status reads active or blank goes home Unemployed, not Active.
+          healthResult.newStatus = restoreStatusFor_(hospitalPriorStatusForDischarge_(ctx, popId), row, unemploymentCols_(header)) || 'active';
         }
         // The ledger cell carries the canonical `Active`; the event payload keeps its own case.
         row[iStatus] = String(healthResult.newStatus).trim().toLowerCase() === 'active' ?
@@ -674,7 +676,9 @@ function runGenerationalEngine_(ctx) {
     // engine.377 agy fold (2026-12-07): only an Active citizen retires. A Retired row with no [Retirement]
     // line (23 eligible on the C118 snapshot) rolled again, burned the one-a-Cycle slot and could open a
     // power-vacuum arc; a detained one got the line without the status and custody release put Active back.
-    if (status === "active" && counts.retirements < limits.retirements && birthYear && civFlag.charAt(0) !== "y") {
+    // engine.390 (U6, builder 2026-12-09 "Yes, same odds"): an Unemployed citizen rolls retirement like an Active one.
+    var wasUnemployed390 = status === "unemployed";
+    if ((status === "active" || wasUnemployed390) && counts.retirements < limits.retirements && birthYear && civFlag.charAt(0) !== "y") {
       var retireResult = checkRetirement_(ctx, popId, age, lifeHistory, tier, calendarContext);
       if (retireResult) {
         // engine.377 (builder 2026-12-05: "if they retire their events should fire as a retired citizen"):
@@ -683,7 +687,7 @@ function runGenerationalEngine_(ctx) {
         // detained citizen keeps 'detained' (judicialLifecycle restores its own PriorStatus at release), and
         // health statuses never reach here. The locals refresh so a same-Cycle admission below carries
         // Retired as its PriorStatus (discharge then returns them to Retired, not Active).
-        retireResult.newStatus = (status === "active") ? "Retired" : null;
+        retireResult.newStatus = (status === "active" || wasUnemployed390) ? "Retired" : null; // engine.390 (agy §7.1): both doors
         ctx.summary.generationalEvents.push(applyMilestone_(
           ctx, row, iLife, iLastU, retireResult, name, popId, neighborhood, cycle, calendarContext
         ));
@@ -691,6 +695,12 @@ function runGenerationalEngine_(ctx) {
           row[iStatus] = "Retired";
           ledgerStatus = "Retired";
           status = "retired";
+          // engine.390 (U6): the pension is priced from LastPay — the pay before the job ended — never the benefit or
+          // the 0 after it; the out-of-work columns clear (they are retired now, not looking).
+          var ux390r = unemploymentCols_(header);
+          var base390r = unemployedPensionBase_(row, ux390r);
+          if (base390r !== null && iIncomeRet >= 0) row[iIncomeRet] = base390r;
+          if (base390r !== null) { row[ux390r.since] = ''; row[ux390r.lastPay] = ''; }
           applyRetirementLife_(ctx, row, tier, {
             income: iIncomeRet, employer: iEmpRet, former: iFormerEmp, role: iRoleRet, stage: iStageRet, clock: iClock, econ: idx("EconomicProfileKey")
           });

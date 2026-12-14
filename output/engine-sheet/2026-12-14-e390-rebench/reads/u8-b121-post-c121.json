@@ -1,0 +1,24 @@
+{
+ "label": "b121-post",
+ "cycle": 121,
+ "logRows": 3443,
+ "u8": 0,
+ "authEs1210": 0,
+ "byPool": {},
+ "R4": {
+  "bad": []
+ },
+ "R5": {
+  "hits": []
+ },
+ "R6": {
+  "linesOnUnemployed": 0,
+  "unemployedRows": 0,
+  "hits": [],
+  "bond": []
+ },
+ "R7": {
+  "bad": []
+ },
+ "rows": []
+}

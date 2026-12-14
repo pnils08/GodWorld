@@ -607,10 +607,12 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine404Config_(ss);  // engine.404 small visits to care: the per-resident weekly visit share, same self-arm contract
     ensureEngine95Config_(ss);   // engine.95 wall budget, tail reserve, checkpoint save cost (seeded 0 = gate disarmed) + bench force/fault keys, same self-arm contract
     ensureEngine369Config_(ss);  // engine.369 pension shares (0.40; 0.60 media / civic), same self-arm contract
+    ensureEngine390Config_(ss);  // engine.390 unemployment benefit (0.40 x 26 Cycles), the one-fire catch-up Cycle (seeded 0 = off) and its skip list, same self-arm contract
     ensurePipeline125Config_(ss); // pipeline.125 UNDOCKED cast size, game-points Cycle K (0 = off), pilot lines from the night (0 = off), same self-arm contract
     ensureEngine387Config_(ss);  // engine.387 same-house slots for the night's spots and dinners, UNDOCKED on the TV slate, same self-arm contract
     ensureEngine391Config_(ss);  // engine.391 the night draw's fame tilt, pilots, world count; the scandal roll's rate, weights, dials, band, exempt pillars
     ensureEngine396Config_(ss);  // engine.396 the private path's school score; the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
+    ensureEngine393Config_(ss);  // engine.393 careLinePoolsOn (seeded 0 = off), same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet
@@ -687,6 +689,7 @@ function runWorldCycleLocked_(ss, fire) {
   safePhaseCall_(ctx, 'Phase2-NeighborhoodState', function() { loadNeighborhoodState_(ctx); });  // engine.33 — inbound loop (prev cycle's Neighborhood_Map); 2026-09-19: before CityDynamics, which carries a first-tracked hood's mood from it
   safePhaseCall_(ctx, 'Phase2-CityDynamics', function() { applyCityDynamics_(ctx); });
   safePhaseCall_(ctx, 'Phase2-ContentLedger', function() { loadEventContentLedger_(ctx); });  // engine.38 Design A — sheet-resident event content (missing tab = no-op)
+  safePhaseCall_(ctx, 'Phase2-CareRule', function() { loadCareRule_(ctx); });  // engine.393 (c): S.careRule from World_Config careLinePoolsOn (utilities/careRule.js); a throw leaves the rule off
   safePhaseCall_(ctx, 'Phase2-UndockedFeed', function() { loadUndockedFeed_(ctx); });  // research.27 2.3 — approved show feed -> S.undockedFeedEntries (missing tab = no-op)
   safePhaseCall_(ctx, 'Phase2-Transit', function() { updateTransitMetrics_Phase2_(ctx); });
 
@@ -2427,6 +2430,7 @@ function runCyclePhases_(ctx) {
   safePhaseCall_(ctx, 'Phase2-NeighborhoodState', function() { loadNeighborhoodState_(ctx); });  // engine.33 — inbound loop (prev cycle's Neighborhood_Map); 2026-09-19: before CityDynamics, which carries a first-tracked hood's mood from it
   safePhaseCall_(ctx, 'Phase2-CityDynamics', function() { applyCityDynamics_(ctx); });
   safePhaseCall_(ctx, 'Phase2-ContentLedger', function() { loadEventContentLedger_(ctx); });  // engine.38 Design A — sheet-resident event content (missing tab = no-op)
+  safePhaseCall_(ctx, 'Phase2-CareRule', function() { loadCareRule_(ctx); });  // engine.393 (c): S.careRule from World_Config careLinePoolsOn (utilities/careRule.js); a throw leaves the rule off
   safePhaseCall_(ctx, 'Phase2-UndockedFeed', function() { loadUndockedFeed_(ctx); });  // research.27 2.3 — approved show feed -> S.undockedFeedEntries (missing tab = no-op)
   safePhaseCall_(ctx, 'Phase2-Transit', function() { updateTransitMetrics_Phase2_(ctx); });
 

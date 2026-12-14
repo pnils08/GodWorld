@@ -37,7 +37,7 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const src = read('utilities/workLines.js') + read('phase05-citizens/generateCitizensEvents.js');
+const src = read('utilities/workLines.js') + read('utilities/unemployment.js') + read('phase05-citizens/generateCitizensEvents.js'); // engine.390
 const simYearSrc_ = () => { const s = read('phase01-config/advanceSimulationCalendar.js'); return s.match(/function simYearFromCycle_[\s\S]*?\n}\n/)[0] + s.match(/function simYearOf_[\s\S]*?\n}\n/)[0]; };
 const generateCitizensEvents_ = new Function(read('utilities/sportsWeekRecord.js') + simYearSrc_() + src + '\nreturn generateCitizensEvents_;')();
 
@@ -52,7 +52,7 @@ const makeRow = (popId) => [popId, 'Test', popId, 3, 'ENGINE', '', '', 'Temescal
 
 // exact fan pool texts (generateCitizensEvents.js gnTexts)
 const STREAK = ['heard strangers at the bus stop talking streak numbers like family business',
-  'wore the cap to work and got three nods before the first coffee',
+  'wore the cap on the morning walk and got three nods before the first coffee',
   'watched the kids on the corner re-enact the play twice, arguing the call both times'];
 const SKID = ['heard the bus stop arguing over who to blame for the skid', 'left the cap at home for the first time in weeks',
   'watched another loss with the patience wearing thin'];

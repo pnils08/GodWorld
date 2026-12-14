@@ -30,7 +30,7 @@ const sandbox = {
   nextPopIdLocked_: require('../utilities/popIdAllocator').nextPopIdLocked_,
 };
 const src = ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'phase02-world-state/loadNeighborhoodState.js',
-  'phase05-citizens/generationalWealthEngine.js', 'phase05-citizens/migrationTrackingEngine.js', 'utilities/archiveCitizenExits.js', 'phase05-citizens/processAdvancementIntake.js'].map(R).join('\n');
+  'phase05-citizens/generationalWealthEngine.js', 'phase05-citizens/migrationTrackingEngine.js', 'utilities/archiveCitizenExits.js', 'utilities/unemployment.js' /* engine.390: unemploymentDials_ */, 'phase05-citizens/processAdvancementIntake.js'].map(R).join('\n');
 const E = new Function(...Object.keys(sandbox), src + '\nreturn { processAdvancementRows_, readRosterSalaries_, rosterSalaryFor_, parseRosterSalary_, placeBySalary_, bestHoodForMoney_, scoreHoodFit_, hoodAdmits_, deriveWealthLevel_, deriveNetWorth_, RELOCATION, SPORTS_BASE_SALARY };')(...Object.values(sandbox));
 
 let pass = 0, fail = 0;
@@ -126,7 +126,7 @@ function world(rows, opts) {
   const ctx = {
     ledger: { headers: SL.slice(), rows: [], dirty: false },
     summary: { cycleId: CYCLE, neighborhoodState: JSON.parse(JSON.stringify(BANDS)), storyHooks: [], careerSignals: { businessDeltas: {} } },
-    config: { cycleCount: CYCLE }, now: 'C' + CYCLE,
+    config: { cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' /* engine.390 dials */ }, now: 'C' + CYCLE,
     rng: () => seq[(i++) % seq.length],
     ss: { getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => { sheets[n] = mkSheet([]); return sheets[n]; } },
   };

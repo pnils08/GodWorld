@@ -72,7 +72,7 @@ ok(box.educationTextureTag_('took a night class after a shift').tag === 'Educati
       safeRand_: (ctx) => ctx.rng, simYearOf_: () => 2042, inWorldStamp_: () => 'Y3C13',
       getCitizenDialBands_: () => null, hoodTexturePool_: () => [], Logger: { log() {} }
     };
-    vm.createContext(b2); vm.runInContext(src, b2);
+    vm.createContext(b2); vm.runInContext(R('utilities/unemployment.js'), b2); /* engine.390 */ vm.runInContext(src, b2);
     let i = 0; const seq = [0, pickAt];                 // draw 1 passes the chance gate, draw 2 picks the line
     const ctx = { rng: () => (i < seq.length ? seq[i++] : 0.999), now: 'now', config: {}, ss: { getSheetByName() { return null; } },
       summary: { season: 'Summer', absoluteCycle: 117 }, ledger: { headers: H.slice(), rows: [mk('P1')], dirty: false } };

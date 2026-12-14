@@ -359,6 +359,7 @@ function generateMediaModeEvents_(ctx) {
 
     if (mode !== "MEDIA") continue;
     if (status === "inactive" || status === "deceased" || status === "traded" || status === "pending" || status === "detained") continue; // engine.254: custody cannot participate
+    if (typeof careGroupOf_ === 'function' && careGroupOf_(status, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     if (!first || !popId) continue;
 
     // Health penalty

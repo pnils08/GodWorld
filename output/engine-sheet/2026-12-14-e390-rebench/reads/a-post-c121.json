@@ -1,0 +1,68 @@
+{
+ "label": "a-post",
+ "cycle": 121,
+ "engineErrors": {
+  "before": 10,
+  "after": 10,
+  "newRows": []
+ },
+ "runLog": {
+  "rowsThisCycle": 2,
+  "lines": [
+   "engine.369 config ready: seeded 2 row(s)",
+   "engine.369 Task 3 catch-up C121: {\\\"retired\\\":43,\\\"lines\\\":25,\\\"employers\\\":36,\\\"titles\\\":28,\\\"pensions\\\":33,\\\"kept\\\":3,\\\"archiveRead\\\":true}"
+  ]
+ },
+ "runLogHead": [
+  "Cycle",
+  "StartedAt",
+  "State",
+  "Lifecycle",
+  "Part",
+  "Parts",
+  "RecordJSON"
+ ],
+ "layoffs": [],
+ "newRows": [],
+ "newAdultsNoEmployer": [],
+ "settledToAdult": [],
+ "statusTransitions": {
+  "hospitalized->recovering": 1,
+  "injured->Active": 1
+ },
+ "hires": [],
+ "stillUnemployed": [],
+ "countsNow": {
+  "Unemployed": 0,
+  "Retired": 43,
+  "sinceMarked": 0,
+  "lastPayMarked": 0
+ },
+ "workLines": {
+  "unemployedAtFire": 0,
+  "unemployedStartedThisFire": 0,
+  "scanned": 0,
+  "hits": [],
+  "bond": []
+ },
+ "unemployedLogTags": {},
+ "logTags": {
+  "Unemployed": 0,
+  "Retired": 25,
+  "Benefit-Ended": 0,
+  "Career-Layoff": 0,
+  "Retirement": 0
+ },
+ "decks": {
+  "seedRows": 48,
+  "hookRows": 41,
+  "seed": {
+   "stillLooking": 0,
+   "retiredFrom": 3
+  },
+  "hook": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  }
+ }
+}

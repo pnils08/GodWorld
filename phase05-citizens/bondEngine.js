@@ -495,7 +495,8 @@ function ensureBondEngineData_(ctx) {
                 UNI: lUNI >= 0 ? (lrow[lUNI] || '').toString().trim() : '',
                 MED: lMED >= 0 ? (lrow[lMED] || '').toString().trim() : '',
                 CIV: lCIV >= 0 ? (lrow[lCIV] || '').toString().trim() : '',
-                Occupation: lOcc >= 0 ? (lrow[lOcc] || '').toString().trim() : ''
+                Occupation: lOcc >= 0 ? (lrow[lOcc] || '').toString().trim() : '',
+                Status: status   // engine.393: the bond formation pool leaves out a citizen in care (below)
               };
 
               // v2.5: Build ID-to-name map
@@ -551,6 +552,10 @@ function ensureBondEngineData_(ctx) {
   ctx._bondActivePool = [];
   for (var bp = 0; bp < rawPool.length; bp++) {
     var resolvedName = resolveCitizenName_(ctx, rawPool[bp]);
+    // engine.393 W3 (agy diff F2): a citizen in care or custody who drew a care line is active this Cycle, but meets
+    // nobody new at a gallery crawl — out of the formation pool while the switch is on. Existing bonds still shift.
+    if (resolvedName && ctx._bondNameLookup[resolvedName] && typeof careGroupOf_ === 'function' &&
+        careGroupOf_(ctx._bondNameLookup[resolvedName].Status, ctx.summary && ctx.summary.careRule) !== 'none') continue;
     if (resolvedName && ctx._bondNameLookup[resolvedName] && !seenPool[resolvedName]) {
       seenPool[resolvedName] = true;
       ctx._bondActivePool.push(resolvedName);
@@ -2363,7 +2368,7 @@ function buildBondLedgerIndex_(ctx) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
-    if (status !== 'active' && status !== 'retired') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult
+    if (status !== 'active' && status !== 'retired' && status !== 'unemployed') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult; engine.390: so does someone out of work
     map[row[iPop]] = {
       idx: r,
       name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(),

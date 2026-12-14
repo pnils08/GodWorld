@@ -154,6 +154,11 @@ var DIAL_MAP = {
   // mood change"): the one quiet line a long-retired citizen gets at the catch-up records an old fact, not a new event.
   // Explicit {} so the text router never reads "retired" or the old title's words ("teacher") as a nudge.
   'Retired':            {},
+  // engine.390 (builder 2026-12-10, with the U8 drafts): the quiet catch-up line ("Still looking for steady work.") records
+  // an old fact, like the [Retired] catch-up — no mood change, explicit {} so the text router never reads "work" as a
+  // nudge. The week the benefit runs out (Income to 0): "Mood -3" — a real blow, smaller than the layoff (seen coming).
+  'Unemployed':         {},
+  'Benefit-Ended':      { composure: -3 },
   'Recovering':         { composure: 2 },
   'Recovery':           { composure: 6 },
   'Stabilized':         { composure: 5 },

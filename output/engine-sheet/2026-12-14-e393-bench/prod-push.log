@@ -1,0 +1,6 @@
+PROD pull = stage 151
+19 files (1 new) vs stage 151; staged tree = the bench manifest (arm b); manifest /root/GodWorld/output/engine-sheet/2026-12-14-e393-bench/stage152.sha256
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-14-e393-bench/stage152.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @287
+PUSHED_AT Mon Dec 14 13:11:33 CST 2026

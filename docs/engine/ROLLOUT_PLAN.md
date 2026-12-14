@@ -20,6 +20,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | engine.254 | Census timing: C118 3.7 s, C119 5.2 s, C120 6.7 s (264 rows written at row 2,162) — not flat. Read C121 Sun 2026-12-20: bound the tail read if it moves again | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | infrastructure.19 (seen tag) | Who was seen LIVE @278. Read C121 (the fire after the first on it): sighting lines carry `seen:<POPID>`, name = ledger name. No sighting line = re-date | live-observing | engine-sheet | [[../reference/DEPLOY]] §Current · `output/engine-sheet/2026-12-13-i19-seen/read.js` |
 | infrastructure.21 | Model map by class; Mags on the credit. First Pulse on the credit read 12-12: whole. Task 2 next, from Mon 2026-12-14 | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
@@ -88,7 +89,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.369 | Retirement, a whole life: Task 3 re-bench on PROD stage 146, then PROD before the C121 fire (the pass runs at C121 only) | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
+| engine.406 | Married citizens both on the ledger share one household; the engine joins the Ramones' four split rows. Live before C121, after engine.369 | in-progress | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
@@ -102,7 +103,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.406 | Married citizens both on the ledger share one household; the engine joins the Ramones' four split rows. Live before C121, after engine.369 | ready | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

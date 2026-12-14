@@ -1,0 +1,13 @@
+[tokens] call 1: model=deepseek/deepseek-v4.1-flash-1017 prompt=3736 completion=146 searches=1
+[batch] POP-00045 answered on deepseek/deepseek-v4.1-flash-1017
+[tokens] call 2: model=tencent/hy4-flash prompt=2038 completion=214
+[batch] POP-00028 answered on tencent/hy4-flash
+[tokens] call 3: model=qwen/qwen3.8-flash prompt=2234 completion=286
+[batch] POP-00048 answered on qwen/qwen3.8-flash
+[tokens] call 4: model=z-ai/glm-5.3-flash prompt=2108 completion=247
+[batch] POP-00002 answered on z-ai/glm-5.3-flash
+[tokens] call 5: model=thinkingmachines/inkling-2-small prompt=4995 completion=365 searches=1
+[batch] POP-00023 answered on thinkingmachines/inkling-2-small
+[tokens] call 6: model=minimax/minimax-m3.1-flash prompt=4034 completion=394 searches=2
+[batch] POP-00020 answered on minimax/minimax-m3.1-flash
+[tokens] batch total: 6 calls, prompt=19145, completion=1652

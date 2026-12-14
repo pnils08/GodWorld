@@ -93,7 +93,9 @@ ok(youth.indexOf('pool = workLinePool_(pool, hasJob === true);') > 0 && youth.in
 ok((youth.match(/pickYouthEvent_\([^)]*hasJob === true\)/g) || []).length === 2, 'R4: both youth callers pass the job');
 
 const gce = R('phase05-citizens/generateCitizensEvents.js');
-ok(gce.indexOf('!workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null, iUnempSince390 >= 0 ? row[iUnempSince390] : ""));') > 0, 'evening: no overheard coworkers where the job does not fit (the noCoworkers argument; engine.390: nor out of work)');
+// the noCoworkers argument (5th) of the previous-evening pool call; infrastructure.19 (f672681bb) added selfPop after it
+const peCall = gce.slice(gce.indexOf('var prevEvePool = previousEveningPool_('), gce.indexOf('popIdNorm);   // infrastructure.19'));
+ok(peCall.length > 0 && peCall.indexOf('!workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null, iUnempSince390 >= 0 ? row[iUnempSince390] : ""),') > 0, 'evening: no overheard coworkers where the job does not fit (the noCoworkers argument; engine.390: nor out of work)');
 ok(gce.indexOf('occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null))') > 0 && gce.indexOf('if (workFits === false) list = workLinePool_(list, false, true);') > 0, 'by-title work moments: a self-employed citizen draws no shift / coworker flavour');
 const flav = W.workLinePool_(['a late reservation that changed the shift', 'a regular who tipped in cash'], false);
 ok(flav.length === 1 && flav[0] === 'a regular who tipped in cash', '"changed the shift" is a work-shift flavour; the rest stays');

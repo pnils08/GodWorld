@@ -1,0 +1,26 @@
+
+C120 arm d: 5 households, 5 people
+   Collete Allen: Laurel (0) -> Downtown (10) up [opportunity]
+   Robert Hayes: West Oakland (8.5) -> East Oakland (0) down [cost]
+   Devin Castellanos: Dimond (0) -> Downtown (10) up [opportunity]
+   Naomi Fairweather: Adams Point (0) -> KONO (3) down [opportunity]
+   Kofi Boateng: Eastlake (0) -> KONO (3) down [opportunity]
+   life lines this Cycle 3463; Relocation lines 5; rent lines 0
+   hook: HOUSING_DEMAND_HIGH | Downtown housing demand at 10/10: one of the most wanted neighborhoods in the city, hard to get into
+   hook: HOUSING_DEMAND_HIGH | West Oakland housing demand at 9.5/10: one of the most wanted neighborhoods in the city, hard to get into
+   Engine_Errors rows 11
+
+C120 arm e: 5 households, 5 people
+   Collete Allen: Laurel (0) -> Downtown (10) up [opportunity]
+   Robert Hayes: West Oakland (8.5) -> East Oakland (0) down [cost]
+   Devin Castellanos: Dimond (0) -> Downtown (10) up [opportunity]
+   Naomi Fairweather: Adams Point (0) -> KONO (3) down [opportunity]
+   Kofi Boateng: Eastlake (0) -> KONO (3) down [opportunity]
+   life lines this Cycle 3463; Relocation lines 5; rent lines 0
+   hook: HOUSING_DEMAND_HIGH | Downtown housing demand at 10/10: one of the most wanted neighborhoods in the city, hard to get into
+   hook: HOUSING_DEMAND_HIGH | West Oakland housing demand at 9.5/10: one of the most wanted neighborhoods in the city, hard to get into
+   Engine_Errors rows 11
+
+TOTAL d: 5 household moves, 5 people, up 2, down 3, left a hood at 10: 0, reasons {"opportunity":4,"cost":1}
+
+TOTAL e: 5 household moves, 5 people, up 2, down 3, left a hood at 10: 0, reasons {"opportunity":4,"cost":1}

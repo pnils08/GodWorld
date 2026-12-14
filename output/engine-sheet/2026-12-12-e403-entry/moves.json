@@ -1,0 +1,702 @@
+{
+ "moves": [
+  {
+   "c": 112,
+   "from": "Uptown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00345",
+   "text": "moved from Uptown to West Oakland — moving up from Uptown — sold up and bought in West Oakland"
+  },
+  {
+   "c": 112,
+   "from": "Uptown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00672",
+   "text": "moved from Uptown to West Oakland — moving up from Uptown — sold up and bought in West Oakland"
+  },
+  {
+   "c": 112,
+   "from": "Jack London",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00527",
+   "text": "moved from Jack London to West Oakland — moving up from Jack London — sold up and bought in West Oakland"
+  },
+  {
+   "c": 112,
+   "from": "Adams Point",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00648",
+   "text": "moved from Adams Point to KONO — leaving Adams Point for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Rockridge",
+   "to": "West Oakland",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00658",
+   "text": "moved from Rockridge to West Oakland — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Temescal",
+   "to": "Jack London",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00667",
+   "text": "moved from Temescal to Jack London — moving up from Temescal"
+  },
+  {
+   "c": 112,
+   "from": "Chinatown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00816",
+   "text": "moved from Chinatown to West Oakland — moving up from Chinatown"
+  },
+  {
+   "c": 112,
+   "from": "Downtown",
+   "to": "East Oakland",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00857",
+   "text": "moved from Downtown to East Oakland — household income fit favored East Oakland over Downtown"
+  },
+  {
+   "c": 112,
+   "from": "Rockridge",
+   "to": "West Oakland",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00908",
+   "text": "moved from Rockridge to West Oakland — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Rockridge",
+   "to": "West Oakland",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00923",
+   "text": "moved from Rockridge to West Oakland — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Jack London",
+   "to": "Chinatown",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-01078",
+   "text": "moved from Jack London to Chinatown — leaving Jack London for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Lake Merritt",
+   "to": "West Oakland",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-01099",
+   "text": "moved from Lake Merritt to West Oakland — leaving Lake Merritt for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Temescal",
+   "to": "Jack London",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01108",
+   "text": "moved from Temescal to Jack London — moving up from Temescal"
+  },
+  {
+   "c": 112,
+   "from": "Downtown",
+   "to": "Chinatown",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-01111",
+   "text": "moved from Downtown to Chinatown — leaving Downtown for a better fit"
+  },
+  {
+   "c": 112,
+   "from": "Eastlake",
+   "to": "Fruitvale",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01148",
+   "text": "moved from Eastlake to Fruitvale — moving up from Eastlake"
+  },
+  {
+   "c": 112,
+   "from": "Temescal",
+   "to": "Fruitvale",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01156",
+   "text": "moved from Temescal to Fruitvale — moving up from Temescal"
+  },
+  {
+   "c": 112,
+   "from": "Glenview",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01182",
+   "text": "moved from Glenview to West Oakland — moving up from Glenview"
+  },
+  {
+   "c": 113,
+   "from": "Jack London",
+   "to": "Chinatown",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00051",
+   "text": "moved from Jack London to Chinatown — leaving Jack London for a better fit"
+  },
+  {
+   "c": 113,
+   "from": "Downtown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00133",
+   "text": "moved from Downtown to West Oakland — moving up from Downtown — sold the house in Downtown to rent up"
+  },
+  {
+   "c": 113,
+   "from": "Temescal",
+   "to": "Grand Lake",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00628",
+   "text": "moved from Temescal to Grand Lake — moving up from Temescal"
+  },
+  {
+   "c": 113,
+   "from": "Rockridge",
+   "to": "West Oakland",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00749",
+   "text": "moved from Rockridge to West Oakland — leaving Rockridge for a better fit — sold up and bought in West Oakland"
+  },
+  {
+   "c": 113,
+   "from": "Downtown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01027",
+   "text": "moved from Downtown to West Oakland — moving up from Downtown — sold up and bought in West Oakland"
+  },
+  {
+   "c": 113,
+   "from": "Jack London",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01110",
+   "text": "moved from Jack London to West Oakland — moving up from Jack London"
+  },
+  {
+   "c": 114,
+   "from": "Chinatown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00162",
+   "text": "moved from Chinatown to West Oakland — moving up from Chinatown"
+  },
+  {
+   "c": 114,
+   "from": "Chinatown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00679",
+   "text": "moved from Chinatown to West Oakland — moving up from Chinatown"
+  },
+  {
+   "c": 114,
+   "from": "Downtown",
+   "to": "Rockridge",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00543",
+   "text": "moved from Downtown to Rockridge — moving up from Downtown — sold the house in Downtown to rent up"
+  },
+  {
+   "c": 114,
+   "from": "Chinatown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00822",
+   "text": "moved from Chinatown to West Oakland — moving up from Chinatown"
+  },
+  {
+   "c": 114,
+   "from": "Uptown",
+   "to": "East Oakland",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-01117",
+   "text": "moved from Uptown to East Oakland — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 115,
+   "from": "Uptown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00035",
+   "text": "moved from Uptown to West Oakland — moving up from Uptown"
+  },
+  {
+   "c": 115,
+   "from": "Uptown",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01033",
+   "text": "moved from Uptown to West Oakland — moving up from Uptown"
+  },
+  {
+   "c": 115,
+   "from": "Temescal",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00181",
+   "text": "moved from Temescal to West Oakland — moving up from Temescal"
+  },
+  {
+   "c": 115,
+   "from": "Laurel",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00199",
+   "text": "moved from Laurel to West Oakland — moving up from Laurel — sold the house in Laurel to rent up"
+  },
+  {
+   "c": 115,
+   "from": "Laurel",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00289",
+   "text": "moved from Laurel to West Oakland — moving up from Laurel — sold the house in Laurel to rent up"
+  },
+  {
+   "c": 115,
+   "from": "Jack London",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00276",
+   "text": "moved from Jack London to KONO — leaving Jack London for a better fit — sold up and bought in KONO"
+  },
+  {
+   "c": 115,
+   "from": "Jack London",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00926",
+   "text": "moved from Jack London to KONO — leaving Jack London for a better fit — sold up and bought in KONO"
+  },
+  {
+   "c": 115,
+   "from": "Uptown",
+   "to": "Chinatown",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00338",
+   "text": "moved from Uptown to Chinatown — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 115,
+   "from": "Fruitvale",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00459",
+   "text": "moved from Fruitvale to West Oakland — moving up from Fruitvale — sold the house in Fruitvale to rent up"
+  },
+  {
+   "c": 115,
+   "from": "Rockridge",
+   "to": "Lake Merritt",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00481",
+   "text": "moved from Rockridge to Lake Merritt — moving up from Rockridge — sold up and bought in Lake Merritt"
+  },
+  {
+   "c": 115,
+   "from": "Temescal",
+   "to": "Fruitvale",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00721",
+   "text": "moved from Temescal to Fruitvale — moving up from Temescal"
+  },
+  {
+   "c": 115,
+   "from": "Chinatown",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-01111",
+   "text": "moved from Chinatown to KONO — leaving Chinatown for a better fit"
+  },
+  {
+   "c": 115,
+   "from": "East Oakland",
+   "to": "Downtown",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01147",
+   "text": "moved from East Oakland to Downtown — moving up from East Oakland"
+  },
+  {
+   "c": 115,
+   "from": "Dimond",
+   "to": "Downtown",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01181",
+   "text": "moved from Dimond to Downtown — moving up from Dimond"
+  },
+  {
+   "c": 115,
+   "from": "Temescal",
+   "to": "KONO",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01214",
+   "text": "moved from Temescal to KONO — moving up from Temescal"
+  },
+  {
+   "c": 116,
+   "from": "Grand Lake",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00001",
+   "text": "moved from Grand Lake to Piedmont Ave — moving up from Grand Lake — sold up and bought in Piedmont Ave"
+  },
+  {
+   "c": 116,
+   "from": "Grand Lake",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00002",
+   "text": "moved from Grand Lake to Piedmont Ave — moving up from Grand Lake — sold up and bought in Piedmont Ave"
+  },
+  {
+   "c": 116,
+   "from": "Rockridge",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00037",
+   "text": "moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 116,
+   "from": "Rockridge",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00201",
+   "text": "moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 116,
+   "from": "Rockridge",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-01034",
+   "text": "moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 116,
+   "from": "Jack London",
+   "to": "Lake Merritt",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00177",
+   "text": "moved from Jack London to Lake Merritt — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 116,
+   "from": "Downtown",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00597",
+   "text": "moved from Downtown to Piedmont Ave — moving up from Downtown"
+  },
+  {
+   "c": 116,
+   "from": "Jack London",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00650",
+   "text": "moved from Jack London to KONO — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 116,
+   "from": "Downtown",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01023",
+   "text": "moved from Downtown to Piedmont Ave — moving up from Downtown"
+  },
+  {
+   "c": 117,
+   "from": "Rockridge",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00018",
+   "text": "moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 117,
+   "from": "Rockridge",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00742",
+   "text": "moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 117,
+   "from": "Rockridge",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-00743",
+   "text": "moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+  },
+  {
+   "c": 117,
+   "from": "Fruitvale",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00031",
+   "text": "moved from Fruitvale to Piedmont Ave — moving up from Fruitvale"
+  },
+  {
+   "c": 117,
+   "from": "Fruitvale",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01032",
+   "text": "moved from Fruitvale to Piedmont Ave — moving up from Fruitvale"
+  },
+  {
+   "c": 117,
+   "from": "West Oakland",
+   "to": "Lake Merritt",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00128",
+   "text": "moved from West Oakland to Lake Merritt — moving up from West Oakland"
+  },
+  {
+   "c": 117,
+   "from": "Jack London",
+   "to": "East Oakland",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00458",
+   "text": "moved from Jack London to East Oakland — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 118,
+   "from": "Jack London",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00003",
+   "text": "moved from Jack London to Piedmont Ave — moving up from Jack London — sold up and bought in Piedmont Ave"
+  },
+  {
+   "c": 118,
+   "from": "Chinatown",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00140",
+   "text": "moved from Chinatown to Piedmont Ave — moving up from Chinatown — sold the house in Chinatown to rent up"
+  },
+  {
+   "c": 118,
+   "from": "Jack London",
+   "to": "Grand Lake",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00444",
+   "text": "moved from Jack London to Grand Lake — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 118,
+   "from": "Rockridge",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Down-M",
+   "pop": "POP-00544",
+   "text": "moved from Rockridge to KONO — moving for a better fit between household income and housing costs"
+  },
+  {
+   "c": 118,
+   "from": "Laurel",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00724",
+   "text": "moved from Laurel to Piedmont Ave — moving up from Laurel"
+  },
+  {
+   "c": 118,
+   "from": "Laurel",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00982",
+   "text": "moved from Laurel to Piedmont Ave — moving up from Laurel"
+  },
+  {
+   "c": 118,
+   "from": "Downtown",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01082",
+   "text": "moved from Downtown to Piedmont Ave — moving up from Downtown"
+  },
+  {
+   "c": 118,
+   "from": "Fruitvale",
+   "to": "West Oakland",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01155",
+   "text": "moved from Fruitvale to West Oakland — moving up from Fruitvale"
+  },
+  {
+   "c": 118,
+   "from": "East Oakland",
+   "to": "Rockridge",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01215",
+   "text": "moved from East Oakland to Rockridge — moving up from East Oakland"
+  },
+  {
+   "c": 118,
+   "from": "Uptown",
+   "to": "KONO",
+   "tag": "Relocation-Composure-Up-M",
+   "pop": "POP-01238",
+   "text": "moved from Uptown to KONO — leaving Uptown for a better fit"
+  },
+  {
+   "c": 119,
+   "from": "Temescal",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00852",
+   "text": "moved from Temescal to Piedmont Ave — moving up from Temescal — sold the house in Temescal to rent up"
+  },
+  {
+   "c": 119,
+   "from": "Temescal",
+   "to": "Piedmont Ave",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-00896",
+   "text": "moved from Temescal to Piedmont Ave — moving up from Temescal — sold the house in Temescal to rent up"
+  },
+  {
+   "c": 119,
+   "from": "East Oakland",
+   "to": "Jack London",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01139",
+   "text": "moved from East Oakland to Jack London — moving up from East Oakland"
+  },
+  {
+   "c": 119,
+   "from": "Fruitvale",
+   "to": "Downtown",
+   "tag": "Relocation-Drive-Up-M",
+   "pop": "POP-01185",
+   "text": "moved from Fruitvale to Downtown — moving up from Fruitvale"
+  }
+ ],
+ "hoods": {
+  "Downtown": {
+   "cell": "10",
+   "traj": "growth"
+  },
+  "Temescal": {
+   "cell": "0",
+   "traj": "steady"
+  },
+  "Laurel": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "West Oakland": {
+   "cell": "8.5",
+   "traj": "growth"
+  },
+  "Fruitvale": {
+   "cell": "10",
+   "traj": "growth"
+  },
+  "Jack London": {
+   "cell": "10",
+   "traj": "growth"
+  },
+  "Rockridge": {
+   "cell": "3.5",
+   "traj": "steady"
+  },
+  "Adams Point": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "Grand Lake": {
+   "cell": "6.5",
+   "traj": "steady"
+  },
+  "Piedmont Ave": {
+   "cell": "2",
+   "traj": "steady"
+  },
+  "Chinatown": {
+   "cell": "0",
+   "traj": "steady"
+  },
+  "Brooklyn": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "Eastlake": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "Glenview": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "Dimond": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "Ivy Hill": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "San Antonio": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "KONO": {
+   "cell": "3",
+   "traj": "growth"
+  },
+  "Lake Merritt": {
+   "cell": "0",
+   "traj": "steady"
+  },
+  "Uptown": {
+   "cell": "10",
+   "traj": "growth"
+  },
+  "Baylight District": {
+   "cell": "0",
+   "traj": "decay"
+  },
+  "East Oakland": {
+   "cell": "0",
+   "traj": "decay"
+  }
+ },
+ "res": {
+  "Piedmont Ave": 76,
+  "Fruitvale": 105,
+  "Lake Merritt": 103,
+  "West Oakland": 137,
+  "Downtown": 87,
+  "Chinatown": 66,
+  "Laurel": 55,
+  "Jack London": 70,
+  "Rockridge": 86,
+  "Temescal": 57,
+  "Uptown": 83,
+  "Baylight District": 12,
+  "East Oakland": 16,
+  "KONO": 25,
+  "Grand Lake": 13,
+  "Adams Point": 13,
+  "Brooklyn": 12,
+  "Dimond": 13,
+  "San Antonio": 12,
+  "Ivy Hill": 12,
+  "Glenview": 12,
+  "Eastlake": 12
+ }
+}

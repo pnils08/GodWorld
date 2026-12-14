@@ -1,0 +1,114 @@
+[
+  {
+    "pop": "POP-00020",
+    "ask": "PACKET_JSON\n{\"v\":\"LEP/2\",\"wake\":\"W2\",\"actor\":{\"id\":\"POP-00020\",\"name\":\"Elena Vásquez\",\"role\":\"Waterfront Urban Planner\",\"desk\":null},\"task\":{\"goal\":\"Answer one reporter question in your own first-person voice from your simulated life\",\"reporter\":\"Tanya Cruz\",\"question\":\"You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like? Speak from your life. If the question assumes something that has not happened to you, say so plainly. Do not add a concrete example, object, event, or rumor that is not in the Packet.\"},\"signal\":{\"kind\":\"neighborhood-signal\",\"hood\":\"Jack London\",\"focus\":\"a resident's week in Jack London\",\"src\":\"simulation_ledger LifeHistory\"},\"exposure\":{\"basis\":[\"lived-event\"],\"self\":\"Elena Vásquez — Waterfront Urban Planner\",\"evidence\":[{\"id\":\"EV-proof000020\",\"src\":\"simulation_ledger LifeHistory\",\"text\":\"Elena Vásquez stood by the bar at Warehouse Nine Brewing, nodding along to the DJ’s set.\"},{\"id\":\"EV-proof100020\",\"src\":\"simulation_ledger LifeHistory\",\"text\":\"Elena Vásquez stopped to watch the game replay on the bar tv, leaning against the counter.\"}],\"editorialTarget\":false},\"known\":[{\"t\":\"FACT\",\"text\":\"Current cycle: C120\",\"src\":\"proof\",\"id\":\"F-proofcycle\"},{\"t\":\"FACT\",\"text\":\"Elena Vásquez stood by the bar at Warehouse Nine Brewing, nodding along to the DJ’s set.\",\"src\":\"simulation_ledger LifeHistory\",\"id\":\"F-proof000020\"},{\"t\":\"FACT\",\"text\":\"Elena Vásquez stopped to watch the game replay on the bar tv, leaning against the counter.\",\"src\":\"simulation_ledger LifeHistory\",\"id\":\"F-proof100020\"}],\"limits\":{\"quoteEligible\":true,\"assert\":[\"FACT already supplied\",\"your own feeling\",\"your own intention\"],\"classify\":[\"FACT\",\"OBSERVATION\",\"INTERPRETATION\",\"INTENTION\",\"LEAD\"],\"never\":[\"invent a named person\",\"invent a public event\",\"invent a date\",\"invent a count\",\"turn suspicion into observation\"],\"rule\":\"Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle's city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain.\"},\"output\":{\"contract\":\"CITIZEN_INTERVIEW/1\",\"format\":\"json-only\",\"schema\":{\"answer\":\"the word quote or the word abstain, nothing else — what you say goes in quote\",\"quote\":\"your exact first-person response; null on abstain\",\"fact_ids\":[\"one or more supplied fact ids that prompted the response\"],\"basis\":\"lived-context|direct-reaction|null\",\"unverifiedLead\":[\"concrete follow-up lead that must not be printed as fact\"],\"abstain_reason\":\"no_lived_basis|ineligible|contract_conflict|other|null\"},\"rule\":\"Write the actual quote. The backend preserves quote exactly and never composes, paraphrases, or completes it.\"}}\nEND_PACKET\nReturn only the output format requested by packet.output.",
+    "packetContract": "LEP/2",
+    "inputPacket": {
+      "v": "LEP/2",
+      "wake": "W2",
+      "actor": {
+        "id": "POP-00020",
+        "name": "Elena Vásquez",
+        "role": "Waterfront Urban Planner",
+        "desk": null
+      },
+      "task": {
+        "goal": "Answer one reporter question in your own first-person voice from your simulated life",
+        "reporter": "Tanya Cruz",
+        "question": "You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like? Speak from your life. If the question assumes something that has not happened to you, say so plainly. Do not add a concrete example, object, event, or rumor that is not in the Packet."
+      },
+      "signal": {
+        "kind": "neighborhood-signal",
+        "hood": "Jack London",
+        "focus": "a resident's week in Jack London",
+        "src": "simulation_ledger LifeHistory"
+      },
+      "exposure": {
+        "basis": [
+          "lived-event"
+        ],
+        "self": "Elena Vásquez — Waterfront Urban Planner",
+        "evidence": [
+          {
+            "id": "EV-proof000020",
+            "src": "simulation_ledger LifeHistory",
+            "text": "Elena Vásquez stood by the bar at Warehouse Nine Brewing, nodding along to the DJ’s set."
+          },
+          {
+            "id": "EV-proof100020",
+            "src": "simulation_ledger LifeHistory",
+            "text": "Elena Vásquez stopped to watch the game replay on the bar tv, leaning against the counter."
+          }
+        ],
+        "editorialTarget": false
+      },
+      "known": [
+        {
+          "t": "FACT",
+          "text": "Current cycle: C120",
+          "src": "proof",
+          "id": "F-proofcycle"
+        },
+        {
+          "t": "FACT",
+          "text": "Elena Vásquez stood by the bar at Warehouse Nine Brewing, nodding along to the DJ’s set.",
+          "src": "simulation_ledger LifeHistory",
+          "id": "F-proof000020"
+        },
+        {
+          "t": "FACT",
+          "text": "Elena Vásquez stopped to watch the game replay on the bar tv, leaning against the counter.",
+          "src": "simulation_ledger LifeHistory",
+          "id": "F-proof100020"
+        }
+      ],
+      "limits": {
+        "quoteEligible": true,
+        "assert": [
+          "FACT already supplied",
+          "your own feeling",
+          "your own intention"
+        ],
+        "classify": [
+          "FACT",
+          "OBSERVATION",
+          "INTERPRETATION",
+          "INTENTION",
+          "LEAD"
+        ],
+        "never": [
+          "invent a named person",
+          "invent a public event",
+          "invent a date",
+          "invent a count",
+          "turn suspicion into observation"
+        ],
+        "rule": "Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle's city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain."
+      },
+      "output": {
+        "contract": "CITIZEN_INTERVIEW/1",
+        "format": "json-only",
+        "schema": {
+          "answer": "the word quote or the word abstain, nothing else — what you say goes in quote",
+          "quote": "your exact first-person response; null on abstain",
+          "fact_ids": [
+            "one or more supplied fact ids that prompted the response"
+          ],
+          "basis": "lived-context|direct-reaction|null",
+          "unverifiedLead": [
+            "concrete follow-up lead that must not be printed as fact"
+          ],
+          "abstain_reason": "no_lived_basis|ineligible|contract_conflict|other|null"
+        },
+        "rule": "Write the actual quote. The backend preserves quote exactly and never composes, paraphrases, or completes it."
+      }
+    },
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": true,
+    "ownLife": false,
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

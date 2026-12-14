@@ -113,7 +113,9 @@ SOUND = (function () {
     var fader = gain(0, master);
     var clip = N(ctx.createWaveShaper(), master);
     (function () { var n = 2048, c = new Float32Array(n); for (var i = 0; i < n; i++) { var x = (i / (n - 1)) * 2 - 1; c[i] = Math.tanh(x * 1.1) * 0.85 / Math.tanh(1.1); } clip.curve = c; })();
-    mix.connect(comp); comp.connect(trim); trim.connect(fader); fader.connect(clip); clip.connect(out);
+    // the wall: wide open on the street; inside a room the street comes through it, dull and lower (work list I13)
+    var OPEN = Math.min(22000, ctx.sampleRate * 0.49), wall = filt('lowpass', OPEN, 0.5, master), wallG = gain(1, master);
+    mix.connect(wall); wall.connect(wallG); wallG.connect(comp); comp.connect(trim); trim.connect(fader); fader.connect(clip); clip.connect(out);
     E.fader = fader;
 
     // shared reverb: a generated tail, nothing loaded
@@ -460,12 +462,13 @@ SOUND = (function () {
       g.cancelScheduledValues(now); g.setTargetAtTime(v, now, dur / 6);
       if (v === 0) g.setValueAtTime(0, now + dur);
     };
+    E.indoors = function (v) { var now = ctx.currentTime; wall.frequency.cancelScheduledValues(now); wall.frequency.setTargetAtTime(v ? 620 : OPEN, now, v ? 0.12 : 0.2); wallG.gain.setTargetAtTime(v ? 0.6 : 1, now, 0.15); E.inRoom = !!v; };
     E.stats = function () { return { live: E.live, shots: E.shots, scenes: E.scenes.filter(function (s) { return !s.dead; }).length }; };
     return E;
   }
 
   // ---------- the page-facing switch ----------
-  var ctx = null, eng = null, on = false, pending = null, dirty = false, timer = null, hidden = false, music = true;
+  var ctx = null, eng = null, on = false, pending = null, dirty = false, timer = null, hidden = false, music = true, inRoom = false;
   function mode(m) { music = m !== 'street'; if (eng) { try { eng.setMusic(music); } catch (e) {} } }
   function supported() { return !!AC; }
   function later(fn, ms) { if (timer) clearTimeout(timer); timer = setTimeout(function () { timer = null; fn(); }, ms); }
@@ -492,7 +495,7 @@ SOUND = (function () {
     if (!AC) return;
     keepAwake(true);
     try {
-      if (!ctx) { try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); } eng = Engine(ctx, ctx.destination); eng.setMusic(music); }
+      if (!ctx) { try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); } eng = Engine(ctx, ctx.destination); eng.setMusic(music); if (inRoom) eng.indoors(true); }
     } catch (e) { ctx = null; eng = null; return; }
     on = true; hidden = typeof document !== 'undefined' && document.hidden;
     if (!eng.cur) dirty = true;
@@ -518,5 +521,7 @@ SOUND = (function () {
       if (hidden) hush(0.5, function () { return hidden || !on; }); else wake();
     });
   }
-  return { supported: supported, start: start, stop: stop, mode: mode, enter: enter, tick: tick, state: function () { return !ctx ? 'failed' : ctx.state; }, _Engine: Engine, _profile: profile, _stats: function () { return eng ? eng.stats() : null; }, _ctx: function () { return ctx; } };
+  // inside a room: the street is heard through the wall. Kept, so a sound turned on in a room starts muffled.
+  function indoors(v) { inRoom = !!v; if (eng && eng.indoors) { try { eng.indoors(inRoom); } catch (e) {} } }
+  return { supported: supported, start: start, stop: stop, mode: mode, enter: enter, tick: tick, indoors: indoors, _indoors: function () { return eng ? !!eng.inRoom : null; }, state: function () { return !ctx ? 'failed' : ctx.state; }, _Engine: Engine, _profile: profile, _stats: function () { return eng ? eng.stats() : null; }, _ctx: function () { return ctx; } };
 })();

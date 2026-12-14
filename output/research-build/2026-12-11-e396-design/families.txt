@@ -1,0 +1,16 @@
+kids 5-17 non-GAME 39 hoods 15
+odd: none
+families 38 over 17 kids over 18 no adults 3
+over-line families in hoods with <20 households: Brooklyn(5), San Antonio(6)
+private per child $10000 at a median hood: total billed $206618, families under the line after paying 0, could not cover 0
+private per child $20000 at a median hood: total billed $413238, families under the line after paying 0, could not cover 0
+private per child $40000 at a median hood: total billed $826473, families under the line after paying 1, could not cover 0
+closest over: Downtown 516887 line 489450 income 178600 kids 1
+closest over: Temescal 788806 line 697229 income 148435 kids 1
+closest over: Jack London 432755 line 372211 income 110200 kids 1
+closest over: Lake Merritt 847399 line 707784 income 267700 kids 1
+closest over: Jack London 485409 line 372211 income 127400 kids 1
+closest over: Chinatown 660846 line 454890 income 137033 kids 1
+active non-GAME 18-28: 61 {"hs-diploma":33,"bachelors":9,"associates":7,"trade-cert":3,"masters":4,"hs-dropout":1,"doctorate":2,"some-college":2}
+with [Graduation] line: 12
+turning 18 within two years: 8 POP-00744:16 POP-00981:17 POP-00990:17 POP-00992:16 POP-00995:16 POP-01002:17 POP-01009:17 POP-01018:17

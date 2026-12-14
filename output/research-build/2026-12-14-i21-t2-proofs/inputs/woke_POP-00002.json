@@ -1,0 +1,17 @@
+[
+  {
+    "pop": "POP-00002",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You saw an OARI team quietly de-escalate something on your corner. What did you see?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You saw an OARI team quietly de-escalate something on your corner. What did you see?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

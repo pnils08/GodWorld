@@ -1,0 +1,19 @@
+BENCHCARRY arm b night C120 carried: ["Carmen Delaine POP-00011","Marin Tao POP-00537","Tara Ellison POP-00546"] -> sighting lines over 40 runs: 47
+   20x saw Carmen Delaine at Ivy Hill Cafe last night || seen:POP-00011 || WithPopId - || head PrevEvening-Outabout-Up-S
+   14x saw Marin Tao at Glenview Cafe last night || seen:POP-00537 || WithPopId - || head PrevEvening-Outabout-Up-S
+   13x saw Tara Ellison at Hillcrest Kitchen last night || seen:POP-00546 || WithPopId - || head PrevEvening-Outabout-Up-S
+   check: every line tagged with the id of the person its sentence names, that id on the ledger under that name, nobody sighting themselves -> bad lines: 0 of 47
+BENCHCARRY arm b night C121 carried: ["Vladimir Gonzalez POP-00598","Desmond Morton POP-00051","Mike Paulson POP-00527"] -> sighting lines over 40 runs: 47
+   11x saw Desmond Morton at Glenview Kitchen last night || seen:POP-00051 || WithPopId - || head PrevEvening-Outabout-Up-S
+   24x saw Mike Paulson at Prescott Natural Foods last night || seen:POP-00527 || WithPopId - || head PrevEvening-Outabout-Up-S
+   12x saw Vladimir Gonzalez at Taquería El Andén last night || seen:POP-00598 || WithPopId - || head PrevEvening-Outabout-Up-S
+   check: every line tagged with the id of the person its sentence names, that id on the ledger under that name, nobody sighting themselves -> bad lines: 0 of 47
+BENCHCARRY arm a night C120 carried: ["Carmen Delaine","Marin Tao","Tara Ellison"] -> sighting lines over 40 runs: 47
+   20x saw Carmen Delaine at Ivy Hill Cafe last night || NO seen tag || WithPopId - || head PrevEvening-Outabout-Up-S
+   14x saw Marin Tao at Glenview Cafe last night || NO seen tag || WithPopId - || head PrevEvening-Outabout-Up-S
+   13x saw Tara Ellison at Hillcrest Kitchen last night || NO seen tag || WithPopId - || head PrevEvening-Outabout-Up-S
+BENCHCARRY arm a night C121 carried: ["Vladimir Gonzalez","Desmond Morton","Mike Paulson"] -> sighting lines over 40 runs: 47
+   11x saw Desmond Morton at Glenview Kitchen last night || NO seen tag || WithPopId - || head PrevEvening-Outabout-Up-S
+   24x saw Mike Paulson at Prescott Natural Foods last night || NO seen tag || WithPopId - || head PrevEvening-Outabout-Up-S
+   12x saw Vladimir Gonzalez at Taquería El Andén last night || NO seen tag || WithPopId - || head PrevEvening-Outabout-Up-S
+154 passed, 0 failed

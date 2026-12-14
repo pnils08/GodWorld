@@ -61,10 +61,12 @@ const stubs = {
   '/root/GodWorld/lib/resonanceRecall': {},
   '/root/GodWorld/lib/neighborhoodSlice': { createSlicer: () => ({ slice: () => null }) },
   '/root/GodWorld/lib/provocationBank': require('/root/GodWorld/lib/provocationBank'), // engine.197 wake draw hash (pure, no I/O)
+  './nextChapter': require('/root/GodWorld/lib/nextChapter'), // pipeline.131 Cut 7: the franchise employers of record (pure, no requires, no I/O)
 };
 const sandbox = {
   module: { exports: {} },
   console,
+  __dirname: path.dirname(libPath), // pipeline.131 Cut 7: lib/wakePerception.js builds BIZ_DUMP off __dirname at load
   require: (p) => {
     if (p === 'fs') return fs;
     if (p === 'path') return path;
@@ -122,14 +124,16 @@ const wp = sandbox.module.exports;
     assert(f + ': destructures loadHealthState', !!dm && dm[0].includes('loadHealthState'),
       dm ? 'destructure block lacks loadHealthState' : 'wakePerception destructure not found');
     assert(f + ': calls loadHealthState(c.popId)', /loadHealthState\(c\.popId\)/.test(src)); // wake awaits directly; voice/exchange call inside Promise.all
-    assert(f + ': builds a health line', src.includes('${healthLine}'));
-    assert(f + ': renders ${health} into the prompt', src.includes('${health}'));
+    // pipeline.111 (c4260bb48): the daily wake's prompt builder lives in lib/citizenWakePrompt.js; the wake's own file only gathers and passes healthLine
+    const promptSrc = f === 'citizen-wake.js' ? fs.readFileSync(path.join(__dirname, '..', 'lib', 'citizenWakePrompt.js'), 'utf8') : src;
+    assert(f + ': builds a health line', promptSrc.includes('${healthLine}'));
+    assert(f + ': renders ${health} into the prompt', promptSrc.includes('${health}'));
     const ctx = src.match(/contextText:[\s\S]{0,260}?healthLine/);
     assert(f + ': healthLine feeds recall contextText', !!ctx);
   }
-  const wakeSrc = fs.readFileSync(path.join(__dirname, 'citizen-wake.js'), 'utf8');
+  const wakeSrc = fs.readFileSync(path.join(__dirname, '..', 'lib', 'citizenWakePrompt.js'), 'utf8'); // pipeline.111: the B1 bias match text is built in the prompt builder now
   const bias = wakeSrc.match(/biasReadback\(c\.memReg,[\s\S]{0,400}?\)\);/);
-  assert('citizen-wake.js: healthLine in B1 bias match text', !!bias && bias[0].includes('healthLine'));
+  assert('citizenWakePrompt.js: healthLine in B1 bias match text', !!bias && bias[0].includes('healthLine'));
 
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   if (failed > 0) process.exit(1);

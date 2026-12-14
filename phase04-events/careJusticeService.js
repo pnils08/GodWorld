@@ -203,6 +203,9 @@ function runCareJusticeDemand_(ctx) {
     'S.worldPopulation.totalPopulation', '', true);
   var admitRate = careJusticeRate_(ctx.config, 'careJusticeAdmitPerSick');
   var oariShare = careJusticeRate_(ctx.config, 'careJusticeOariEligibleShare');
+  // engine.404: small visits to care — the share of a hood's residents treated and sent home in a
+  // week. 0 = no modelled visits. A missing key throws by name, as the admission rate does.
+  var visitRate = careJusticeRate_(ctx.config, 'careVisitPerResident');
   var exposureDial = ctx.config && ctx.config.careJusticeExposureDial;
   if (exposureDial === undefined || exposureDial === null || String(exposureDial).trim() === '') {
     throw new Error('careJusticeDemand: World_Config key "careJusticeExposureDial" missing');
@@ -251,14 +254,26 @@ function runCareJusticeDemand_(ctx) {
   // engine.365: the arrest remainder, the same pattern on PREV_ARREST_CARRY_JSON.
   var carriedArrests = S.previousArrestCarry || null;
   var arrestFresh = [];
+  // engine.404: the visit remainder, the same pattern on PREV_VISIT_CARRY_JSON.
+  var carriedVisits = S.previousCareVisitCarry || null;
+  var visitFresh = [];
   var demand = {
     cycle: cycle, methodVersion: 'demand-v3', basis: 'hood-table', exposureDial: exposureDial, hoods: {},
     hospitalCarry: { cycle: cycle, hoods: {} },
     arrestCarry: { cycle: cycle, hoods: {} },
+    visitRate: visitRate,
+    visitCarry: { cycle: cycle, hoods: {} },
     unallocated: { status: 'unavailable' },
     city: { charges: 0, judicialIntakes: 0, sick: 0, hospitalIntakes: 0,
-      oariEligible: 0, oariDiversions: 0, oariHoods: [] }
+      oariEligible: 0, oariDiversions: 0, oariHoods: [], careVisits: 0,
+      reportedIncidents: 0, reportedClearance: '' }
   };
+  // engine.399 (builder 2026-12-12, "B"): the clearance a reader is shown is this Cycle's arrests ÷ the
+  // incidents called in. Filled into the Crime_Metrics row Phase 3 queued (batchUpdateCrimeMetrics_ keeps
+  // the array on S.crimeMetricsRowCells); no sheet read here. Blank when nothing was reported; no cap.
+  var rowCells = S.crimeMetricsRowCells || {};
+  var iReportedClearance = (typeof CRIME_METRICS_HEADERS !== 'undefined') ? CRIME_METRICS_HEADERS.indexOf('ReportedClearance') : -1;
+  var reportedUnfilled = [];
   for (var k = 0; k < hoods.length; k++) {
     var name = hoods[k];
     var m = crime[name];
@@ -283,6 +298,18 @@ function runCareJusticeDemand_(ctx) {
     var arrest = careJusticeAdmitSplit_(charges - oariDiversions, clearance, arrestCarryIn);
     var judicialIntakes = arrest.intakes;
     demand.arrestCarry.hoods[name] = arrest.carryOut;
+    var reported = Number(m.reportedIncidentCount);
+    var reportedKnown = m.reportedIncidentCount !== null && m.reportedIncidentCount !== undefined && m.reportedIncidentCount !== '' && isFinite(reported);
+    var reportedClearance = (reportedKnown && reported > 0) ? Math.round(judicialIntakes / reported * 100) / 100 : '';
+    if (reportedKnown) demand.city.reportedIncidents += reported;
+    if (rowCells[name] && iReportedClearance >= 0) rowCells[name][iReportedClearance] = reportedClearance;
+    else reportedUnfilled.push(name);
+    // engine.404: a hood's visits are the whole part of its residents × the visit rate plus what it
+    // carried. Residents = the hood's table count (students + adults + seniors). No draw is taken here.
+    var visitCarryIn = careJusticeAdmitCarryIn_(carriedVisits, name, 'visit');
+    if (visitCarryIn === null) { visitCarryIn = CARE_JUSTICE_ADMIT_CARRY_START; visitFresh.push(name); }
+    var visit = careJusticeAdmitSplit_(partsByHood[name], visitRate, visitCarryIn);
+    demand.visitCarry.hoods[name] = visit.carryOut;
     var ratePopulation = partsByHood[name] / tableTotal * cityPopulation;
     var residentCount = tracked[name] || 0;
     var rowDemand = {
@@ -291,6 +318,11 @@ function runCareJusticeDemand_(ctx) {
       sick: sick, hospitalIntakes: hospitalIntakes, hospitalIntakeType: 'illness',
       hospitalCarryIn: carryIn, hospitalExpected: admit.expected, hospitalCarryOut: admit.carryOut,
       oariDeployed: deployed, oariEligible: oariEligible, oariDiversions: oariDiversions,
+      careVisits: visit.intakes, careVisitCarryIn: visitCarryIn, careVisitExpected: visit.expected,
+      careVisitCarryOut: visit.carryOut,
+      reportedIncidents: reportedKnown ? reported : null, reportedClearance: reportedClearance,
+      // engine.400: the hood's three kind shares this Cycle — the court prices its unnamed charges by them
+      kindShares: m.kindShares || null,
       trackedResidents: residentCount, tablePopulation: partsByHood[name],
       ratePopulation: ratePopulation, trackedShare: residentCount / ratePopulation
     };
@@ -301,6 +333,7 @@ function runCareJusticeDemand_(ctx) {
     demand.city.hospitalIntakes += hospitalIntakes;
     demand.city.oariEligible += oariEligible;
     demand.city.oariDiversions += oariDiversions;
+    demand.city.careVisits += visit.intakes;
     if (deployed) demand.city.oariHoods.push(name);
     Logger.log('careJusticeDemand C' + cycle + ' ' + name + ' charges=' + charges +
       ' clr=' + clearance + ' jud=' + judicialIntakes + ' jcarry=' + arrestCarryIn + '->' + arrest.carryOut + ' sick=' + sick +
@@ -308,9 +341,15 @@ function runCareJusticeDemand_(ctx) {
       ' oari=' + (deployed ? 'deployed' : '-') +
       '/' + oariEligible + '/' + oariDiversions + ' tracked=' + residentCount +
       ' table=' + partsByHood[name] + ' rate=' + ratePopulation +
-      ' share=' + rowDemand.trackedShare);
+      ' share=' + rowDemand.trackedShare +
+      ' visits=' + visit.intakes + ' vcarry=' + visitCarryIn + '->' + visit.carryOut);
   }
+  demand.city.reportedClearance = demand.city.reportedIncidents > 0
+    ? Math.round(demand.city.judicialIntakes / demand.city.reportedIncidents * 100) / 100 : '';
   Logger.log('careJusticeDemand C' + cycle + ' city charges=' + demand.city.charges +
+    ' reported=' + demand.city.reportedIncidents + ' reported clearance=' + demand.city.reportedClearance +
+    (reportedUnfilled.length ? ' (ReportedClearance not filled — no queued Crime_Metrics row this run: ' +
+      reportedUnfilled.join(', ') + ')' : '') +
     ' jud=' + demand.city.judicialIntakes + ' sick=' + demand.city.sick +
     ' hosp=' + demand.city.hospitalIntakes + ' oari=' + demand.city.oariHoods.join(',') +
     '/' + demand.city.oariEligible + '/' + demand.city.oariDiversions +
@@ -318,7 +357,10 @@ function runCareJusticeDemand_(ctx) {
     (carryFresh.length ? '; started at ' + CARE_JUSTICE_ADMIT_CARRY_START + ' (= rounding) for ' +
       carryFresh.length + ' hood(s): ' + carryFresh.join(', ') : '') +
     '; arrest carry: ' + (carriedArrests ? 'from C' + carriedArrests.cycle : 'none carried') +
-    (arrestFresh.length ? '; started at ' + CARE_JUSTICE_ADMIT_CARRY_START + ' for ' + arrestFresh.length + ' hood(s)' : ''));
+    (arrestFresh.length ? '; started at ' + CARE_JUSTICE_ADMIT_CARRY_START + ' for ' + arrestFresh.length + ' hood(s)' : '') +
+    '; visits=' + demand.city.careVisits + ' at ' + visitRate + ' a resident, visit carry: ' +
+    (carriedVisits ? 'from C' + carriedVisits.cycle : 'none carried') +
+    (visitFresh.length ? '; started at ' + CARE_JUSTICE_ADMIT_CARRY_START + ' for ' + visitFresh.length + ' hood(s)' : ''));
   S.careJusticeDemand = demand;
   return demand;
 }

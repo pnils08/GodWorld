@@ -20,8 +20,9 @@
 
 function recordMediaLedger_(ctx) {
 
-  var sheet = ctx.ss.getSheetByName('Media_Ledger');
-  if (!sheet) return;
+  // infrastructure.22: a missing tab was a silent return. The tab exists live, so this never throws today; if it
+  // goes, safePhaseCall_ logs it by name.
+  var sheet = requireTab_(ctx.ss, 'Media_Ledger');
 
   var intake = ctx.summary.mediaIntake;
   if (!intake || !intake.names || intake.names.length === 0) return;

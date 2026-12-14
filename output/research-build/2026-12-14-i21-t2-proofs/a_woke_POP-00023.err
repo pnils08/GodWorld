@@ -1,0 +1,3 @@
+[tokens] call 1: model=thinkingmachines/inkling-2-small prompt=2215 completion=318
+[batch] POP-00023 answered on thinkingmachines/inkling-2-small
+[tokens] batch total: 1 calls, prompt=2215, completion=318

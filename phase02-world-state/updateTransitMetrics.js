@@ -18,9 +18,8 @@
  *   Phase2-SportsSeason, runs before this) has a row this cycle. The 15%
  *   season rng roll and the prev-cycle SPORTS-domain scan are gone — the scan
  *   was dead since v1.1 (WorldEvents_Ledger v2.1 has no Domain column).
- * - Game-day hoods = feed HomeNeighborhood ∪ S.sportsZones; stations and
- *   corridors take the boost by hood intersection, not by a 'Coliseum' /
- *   'I-880' string.
+ * - Stations and corridors take the game-day boost by hood intersection, not by
+ *   a 'Coliseum' / 'I-880' string (the hoods: engine.204/205 below).
  * - engine.204/205: game day = a franchise played at HOME (S.sportsWeek[f].h > 0);
  *   hoods = that franchise's venue; the bump scales by unsigned × venueShare.
  *   The typed HomeNeighborhood is no longer read.

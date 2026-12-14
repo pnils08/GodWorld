@@ -1,0 +1,18 @@
+MODE cand COMMIT dd9d256c8 FILES [phase05-citizens/educationCareerEngine.js ]
+STAGE_DIR /tmp/claude-0/-root-GodWorld/1cf27083-4b24-44db-aec2-5036861f67a7/scratchpad/e396t4b-cand-1796983392/stage
+PROD pull = stage 119 (168 files)
+PROD = main in the one file
+staged differs from stage119 in exactly 1 files: [phase05-citizens/educationCareerEngine.js ]
+cand marker ok (missedK8Pass_)
+manifest written: /root/GodWorld/output/research-build/2026-12-11-e396-task4b/bench-pushed-cand.sha256 (168 files)
+PUSH TARGET scriptId (staged .clasp.json): "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2" — SANDBOX, prod id absent
+deployments before:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @341 - bench = stage 118 + engine.396 Task 4 not finishing K-8 (2 files at 79c37d279), arms b and c
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task4b/bench-pushed-cand.sha256
+DEPLOY TARGET scriptId: "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2"
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @342
+deployments after:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @342 - bench = stage 119 + engine.396 Task 4 School_Roll by intents (1 file at dd9d256c8), arms b and c
+PUSHED_AT 1796983447 Fri Dec 11 04:04:07 CST 2026

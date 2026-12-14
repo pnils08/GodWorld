@@ -1,0 +1,17 @@
+sandbox id in use: false rows 1496 Active col 9
+row 776 lifeEvent.home.up | Active before: yes
+row 783 lifeEvent.home.down | Active before: yes
+row 792 lifeEvent.home.down | Active before: yes
+row 807 lifeEvent.home.down.M | Active before: yes
+row 1288 hood.downtown | Active before: yes
+how inactive rows are spelled on the tab: ["no"]
+read back row 776 same line | Active now: no
+read back row 783 same line | Active now: no
+read back row 792 same line | Active now: no
+read back row 807 same line | Active now: no
+read back row 1288 same line | Active now: no
+lifeEvent.home.up rows 14 active 13
+lifeEvent.home.down rows 14 active 12
+lifeEvent.home.down.M rows 8 active 7
+hood.downtown rows 6 active 3
+rows on the tab 1496

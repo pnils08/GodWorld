@@ -1,0 +1,10 @@
+PROD pull = stage 117
+5 files changed vs stage 117; staged tree = the bench manifest (arm b); manifest /root/GodWorld/output/research-build/2026-12-11-e396-task2/stage118.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @252 - stage 117: engine.396 Task 1 — the child own school score; birthday bands and graduation line on World_Config (4 files at 861f4f405)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task2/stage118.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @253
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @253 - stage 118: engine.396 Task 2a + 2b — school money each quarter, public and private, every dial off (5 files at 7690dfb4c)
+PUSHED_AT Fri Dec 11 02:41:40 CST 2026

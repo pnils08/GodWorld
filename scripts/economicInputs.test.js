@@ -31,7 +31,9 @@ function check(name, cond, detail) {
 }
 function sandbox() {
   const sb = { Logger: { log: () => {} }, Math, Object, Array, Number, String, JSON, Date, isFinite, isNaN, parseFloat, parseInt,
-    safeRand_: () => () => 0.5, recordRipple_: () => true, hoodNamesWithScene_: () => [], queueCellIntent_: () => {}, queueAppendIntent_: () => {}, PropertiesService: null };
+    safeRand_: () => () => 0.5, recordRipple_: () => true, hoodNamesWithScene_: () => [], queueCellIntent_: () => {}, queueAppendIntent_: () => {}, PropertiesService: null,
+    // infrastructure.22: the calendar opens Simulation_Calendar through requireTab_ (utilities/utilityFunctions.js) — same contract
+    requireTab_: (ss, name) => { const s = ss.getSheetByName(name); if (!s) throw new Error('tab "' + name + '" is missing'); return s; } };
   vm.createContext(sb);
   load(sb, 'phase02-world-state/getSimHoliday.js'); // engine.273: the calendar writer reads the one holiday table
   load(sb, 'phase01-config/advanceSimulationCalendar.js');

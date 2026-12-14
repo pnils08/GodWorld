@@ -1,0 +1,1 @@
+[tokens] call 1: model=minimax/minimax-m3.1-flash prompt=3614 completion=401 searches=2

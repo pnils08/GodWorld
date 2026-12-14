@@ -1,0 +1,3 @@
+2026-12-14T06:54:41.128Z	3775914	guard	loaded	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/scripts/citizenVoice.js --batch=/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/output/research-build/2026-12-14-i21-t2-proofs/inputs/woke_POP-00028.json | allow=/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/output/research-build/2026-12-14-i21-t2-proofs
+2026-12-14T06:54:42.875Z	3775914	net	allowed	POST https://oauth2.googleapis.com/token
+2026-12-14T06:54:42.987Z	3775914	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger

@@ -1,0 +1,81 @@
+
+=== arm a
+planning-to-leave rows: before fire 22, after 19
+DisplacementRisk spread after: {"0":165,"1":120,"2":195,"3":104,"4":63,"5":135,"6":80,"7":195,"8":20}
+moved at C120: 11 rows, reasons {"opportunity":9,"cost":2}
+   [Relocation-Drive-Up-M] POP-00007 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Composure-Down-M] POP-00471 moved from Jack London to Lake Merritt — moving for a better fit between household income and housing costs
+   [Relocation-Composure-Down-M] POP-00488 moved from Fruitvale to Piedmont Ave — moving for a better fit between household income and housing costs
+   [Relocation-Drive-Up-M] POP-00527 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00815 moved from KONO to Downtown — moving up from KONO — sold the house in KONO to rent up
+   [Relocation-Drive-Up-M] POP-00851 moved from Chinatown to Piedmont Ave — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-01022 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01096 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01099 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":10,"MASS_EXODUS":2}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MASS_EXODUS: 7 residents in Fruitvale planning to leave for a better household-income fit
+   MASS_EXODUS: 5 residents in Uptown planning to leave for a better household-income fit
+premise lines reaching the deck/seeds/events this fire: hooks 7, seeds 7, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b
+planning-to-leave rows: before fire 22, after 19
+DisplacementRisk spread after: {"0":165,"1":120,"2":195,"3":104,"4":63,"5":135,"6":80,"7":195,"8":20}
+moved at C120: 11 rows, reasons {"opportunity":11}
+   [Relocation-Drive-Up-M] POP-00007 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00471 moved from Jack London to Lake Merritt — moving up from Jack London
+   [Relocation-Drive-Up-M] POP-00488 moved from Fruitvale to Piedmont Ave — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00527 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00815 moved from KONO to Downtown — moving up from KONO — sold the house in KONO to rent up
+   [Relocation-Drive-Up-M] POP-00851 moved from Chinatown to Piedmont Ave — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-01022 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01096 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01099 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":10,"MASS_EXODUS":2}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MASS_EXODUS: 7 residents in Fruitvale planning to leave for a better household-income fit
+   MASS_EXODUS: 5 residents in Uptown planning to leave for a better household-income fit
+premise lines reaching the deck/seeds/events this fire: hooks 7, seeds 7, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm c
+planning-to-leave rows: before fire 22, after 19
+DisplacementRisk spread after: {"0":165,"1":120,"2":195,"3":104,"4":63,"5":135,"6":80,"7":195,"8":20}
+moved at C120: 11 rows, reasons {"opportunity":11}
+   [Relocation-Drive-Up-M] POP-00007 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-00264 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00317 moved from Fruitvale to Lake Merritt — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00471 moved from Jack London to Lake Merritt — moving up from Jack London
+   [Relocation-Drive-Up-M] POP-00488 moved from Fruitvale to Piedmont Ave — moving up from Fruitvale
+   [Relocation-Drive-Up-M] POP-00527 moved from West Oakland to Piedmont Ave — moving up from West Oakland — sold up and bought in Piedmont Ave
+   [Relocation-Drive-Up-M] POP-00815 moved from KONO to Downtown — moving up from KONO — sold the house in KONO to rent up
+   [Relocation-Drive-Up-M] POP-00851 moved from Chinatown to Piedmont Ave — moving up from Chinatown
+   [Relocation-Drive-Up-M] POP-01022 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01096 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+   [Relocation-Drive-Up-M] POP-01099 moved from West Oakland to Piedmont Ave — moving up from West Oakland
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":10,"MIGRATION_WEEK":1,"MASS_EXODUS":2}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 11 moved: 11 to a richer neighborhood
+   MASS_EXODUS: 7 residents in Fruitvale planning to leave for a better household-income fit
+   MASS_EXODUS: 5 residents in Uptown planning to leave for a better household-income fit
+premise lines reaching the deck/seeds/events this fire: hooks 7, seeds 7, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+ledger a vs c, columns that differ (rows): {"CitizenBio":27,"LifeHistory":2,"MigrationReason":2,"DialState":2,"MemoryRegisters":2}

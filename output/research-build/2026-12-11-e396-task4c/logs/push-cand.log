@@ -1,0 +1,18 @@
+MODE cand COMMIT 3938f844d FILES [phase01-config/engine94SheetContract.js phase05-citizens/educationCareerEngine.js ]
+STAGE_DIR /tmp/claude-0/-root-GodWorld/1cf27083-4b24-44db-aec2-5036861f67a7/scratchpad/e396t4c-cand-1796984672/stage
+PROD pull = stage 119 (168 files)
+PROD = main in the one file
+staged differs from stage119 in exactly 2 files: [phase01-config/engine94SheetContract.js phase05-citizens/educationCareerEngine.js ]
+cand marker ok (missedK8Pass_)
+manifest written: /root/GodWorld/output/research-build/2026-12-11-e396-task4c/bench-pushed-cand.sha256 (168 files)
+PUSH TARGET scriptId (staged .clasp.json): "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2" — SANDBOX, prod id absent
+deployments before:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @342 - bench = stage 119 + engine.396 Task 4 School_Roll by intents (1 file at dd9d256c8), arms b and c
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task4c/bench-pushed-cand.sha256
+DEPLOY TARGET scriptId: "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2"
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @343
+deployments after:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @343 - bench = stage 119 + engine.396 Task 4 School_Roll by intents (1 file at 3938f844d), arms b and c
+PUSHED_AT 1796984723 Fri Dec 11 04:25:23 CST 2026

@@ -1,0 +1,1 @@
+[tokens] call 1: model=anthropic/claude-sonnet-5.5 prompt=7331 completion=721 searches=1

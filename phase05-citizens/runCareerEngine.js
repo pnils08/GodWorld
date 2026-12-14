@@ -330,7 +330,7 @@ function careerRecordLayoff_(ctx, row, cols, cycle, text, logRows, payBefore) {
   if (heldKey && ux390.former >= 0) row[ux390.former] = heldKey;
   beginUnemployment_(row, ux390, cycle, payBefore, dials390);
   row[cols.iEmp] = '';
-  if (cols.iLastUpd >= 0) row[cols.iLastUpd] = ctx.now;
+  if (cols.iLastUpd >= 0) row[cols.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
   appendCareerLifeLine_(ctx, row, cols.iLife, cycle, 'Career-Layoff', text); // engine.201 W1a: the fold reads the cell, not the log
   noteRetrenchAfterFieldChange_(ctx, row, cols.iLife, cycle); // engine.201 Wave 2
   logRows.push([ctx.now, row[cols.iPop], '', 'Career-Layoff', text, '', cycle]);
@@ -536,7 +536,7 @@ function careerApplyPromotion_(ctx, S, row, c, cycle, roll, verb) {
   if (c.iLastPromo >= 0) row[c.iLastPromo] = cycle;
   if (typeof stampPromotion_ === 'function') {
     stampPromotion_(ctx, row, c.iLife, c.iLastUpd, c.iPop, c.iFirst, c.iLast, c.iNb, c.iRole, verb, Number(row[c.iYears]) || 0, cycle);
-  } else if (c.iLastUpd >= 0) row[c.iLastUpd] = ctx.now;
+  } else if (c.iLastUpd >= 0) row[c.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
   S.careerSignals.promotions += 1;
   S.careerSignals.transitions += 1;
   S.eventsGenerated = (S.eventsGenerated || 0) + 1;
@@ -671,7 +671,18 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     if (!(cfg.lifeEventFireChance > 0) || rng() >= cfg.lifeEventFireChance) continue; // a zero gate draws nothing
     var tierN = Number(row[c.iTier]);
     var aura = 1 + (tierN === 3 ? 0.15 : 0) + (driveThird[staff[i].ri] === 1 ? 0.2 : (driveThird[staff[i].ri] === -1 ? -0.1 : 0));
-    var ev = lifeEventRoll_(rng, cfg, growthThird[staff[i].bizId] || 0, aura);
+    // engine.286 N31: a stated WORK aim leans the sign one notch up, capped at +1 (0.6 → 0.8 at a
+    // mid-third employer); lifeEventRoll_ itself and its draws are unchanged.
+    var dieLean = growthThird[staff[i].bizId] || 0;
+    if (typeof maneuverAimHit_ === 'function') {
+      var dieHit = maneuverAimHit_(ctx, row[c.iPop], 'work', null);
+      if (dieHit === 'applied') {
+        var leanUp = Math.min(1, dieLean + 1);
+        if (leanUp > dieLean && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'work.die', 'applied'); // counted only when the lean rose
+        dieLean = leanUp;
+      } else if (dieHit === 'blocked' && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'work.die', 'blocked');
+    }
+    var ev = lifeEventRoll_(rng, cfg, dieLean, aura);
     if (ev.band === 'M' && !lifeEventCanHold_(row, c.iDS)) { ev.band = 'S'; out.demoted++; } // codex F2
     out.fired++; out[ev.dir]++; out[ev.band]++;
     var text = pick(ev.dir, ev.band, row, bz);
@@ -686,7 +697,7 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     var tag = lifeEventTag_('Promotion', ev.dir, ev.band);
     appendCareerLifeLine_(ctx, row, c.iLife, cycle, tag, text);
     logRows.push([ctx.now, row[c.iPop], '', tag, text, '', cycle]);
-    if (c.iLastUpd >= 0) row[c.iLastUpd] = ctx.now;
+    if (c.iLastUpd >= 0) row[c.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
     if (ev.band === 'M') {
       var d = ev.dir === 'up' ? 1 : -1;
       lifeEventSetMark_(row, c.iDS, { k: 'promotion', d: d, c: cycle }); // lifeEventCanHold_ checked above
@@ -710,7 +721,18 @@ function applyEmployerSuccess_(ctx, cycle, roll, logRows, S, gapFactor) {
   var rows = book.rows, biz = book.biz, cols = book.cols;
   var iPop = cols.iPop, iIncome = cols.iIncome, iTier = cols.iTier, iLastPromo = cols.iLastPromo,
       iLife = cols.iLife, iEdu = cols.iEdu; // engine.144
-  var liftOf = function(r0) { return lifeEventLiftOf_(S, r0[iPop]); }; // engine.286 Task 2
+  // engine.286 N31: a stated WORK aim lifts the wait by the climb odds — the larger of a held
+  // medium break and the aim, never both. A held setback (a lift below 1, the die's medium
+  // down) stands: the aim does not lift over an outcome the engine gave, as a debt or standing
+  // retreat blocks it. Read once per citizen (the comparator calls this often).
+  var aimLift = {};
+  var liftOf = function(r0) { // engine.286 Task 2
+    var lf = lifeEventLiftOf_(S, r0[iPop]);
+    if (typeof maneuverAimHit_ !== 'function' || lf < 1) return lf;
+    var lp = String(r0[iPop] || '').trim();
+    if (!aimLift.hasOwnProperty(lp)) aimLift[lp] = maneuverAimHit_(ctx, lp, 'work', 'work.lift') === 'applied' ? maneuverClimbOdds_(ctx) : 0;
+    return aimLift[lp] > lf ? aimLift[lp] : lf;
+  };
   // codex review: a citizen the die already promoted or laid off this Cycle is not the budget's.
   var touched = S.lifeEventTouched || {};
   for (var tb in biz) {
@@ -1587,7 +1609,7 @@ function runCareerEngine_(ctx) {
         var hitLine = inWorldStamp_(ctx) + " — [Career-Health] " + hitText + " " + hitMarker;
         row[iLife] = existing ? (existing + "\n" + hitLine) : hitLine;
         row[iLife] = setHospitalIncomeState_(row[iLife], admitC, admitC);
-        row[iLastUpd] = ctx.now;
+        row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
         logRows.push([ctx.now, row[iPopID], '', "Career-Health", hitText, '', cycle]);
         rows[r] = row;
       }
@@ -1765,7 +1787,7 @@ function runCareerEngine_(ctx) {
 
     if (line || shouldPersistState) {
       row[iLife] = lifeOut;
-      row[iLastUpd] = ctx.now;
+      row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
     }
 
     // v2.3: batch logs (no appendRow inside loop)
@@ -1874,6 +1896,9 @@ function runCareerEngine_(ctx) {
     if (iEmployerBizId < 0) return;
     var iTags = idx('SkillTags');
     if (iTags < 0) { Logger.log('v2.7 rehire matcher skipped: SkillTags column missing'); return; }
+    // infrastructure.22: a hire's new pay is written to Income unguarded below; a missing column made
+    // row[-1] = ... a silent loss. Refused by name before any hire moves.
+    if (iIncome < 0) throw new Error('runCareerEngine_ rehire matcher: Simulation_Ledger missing Income');
     var iRoleM = idx('RoleType'); // engine.170: the hire's job follows the employer's field
 
     var bizSheet = ctx.ss ? ctx.ss.getSheetByName('Business_Ledger') : null;
@@ -1953,7 +1978,9 @@ function runCareerEngine_(ctx) {
         if (!mTags) continue;
         if (typeof maneuverPostureOf_ !== 'function') continue;
         var mPosture = maneuverPostureOf_(ctx, safeStr(mRow[iPopID]));
-        if (!mPosture || mPosture.posture !== 'climb') continue;
+        // engine.286 N31: an unblocked WORK aim is admitted as at climb (maneuverAtClimb_)
+        if ((!mPosture || mPosture.posture !== 'climb') &&
+            !(typeof maneuverAtClimb_ === 'function' && maneuverAtClimb_(ctx, safeStr(mRow[iPopID]), 'work', 'work.movers'))) continue;
         civicMovers.push({ r: mr, tags: mTags.split('|'), income: Number(mRow[iIncome]) || 0, pop: safeStr(mRow[iPopID]),
           edu: iEduLevel >= 0 ? credentialRankOf_(mRow, iEduLevel) : 0, eduLabel: iEduLevel >= 0 ? safeStr(mRow[iEduLevel]).trim() : '',
           tier: Math.round(Number(mRow[iTier])) || 4, oldBizId: mEmp });
@@ -2104,7 +2131,7 @@ function runCareerEngine_(ctx) {
           // same-field rehire recovers ground (+5-10%); a career change starts flatter
           hRow[iIncome] = Math.round(hInc * (isCross ? (0.95 + roll() * 0.10) : (1.05 + roll() * 0.05)));
         }
-        hRow[iLastUpd] = ctx.now;
+        hRow[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
         var bizName = String(bNm >= 0 ? (bizData[br3][bNm] || bizId2) : bizId2);
         var hireTag = isCross ? 'Career-FieldChange' : 'Career-Hired';
         var hireText = isCross
@@ -2179,7 +2206,7 @@ function runCareerEngine_(ctx) {
             if (cInc > 0) {
               cRow[iIncome] = Math.round(cInc * (cIsCross ? (0.95 + roll() * 0.10) : (1.05 + roll() * 0.05)));
             }
-            cRow[iLastUpd] = ctx.now;
+            cRow[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
             var civicTag = cIsCross ? 'Career-FieldChange' : 'Career-Hired';
             var civicText = cIsCross
               ? 'Changed fields — left ' + oldBizName + ' for an opening at ' + newBizName + ' (' + cat + ')'

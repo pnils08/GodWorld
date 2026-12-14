@@ -47,7 +47,7 @@ function make(cycle, cfg, rows, noArchive) {
   let rngCalls = 0;
   const ctx = { config: Object.assign({ cycleCount: cycle, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
     griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3,
-    pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: AT, retireeKeepsJob: 'SYN-K' }, cfg || {}),
+    pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: AT, retireeKeepsJob: 'SYN-K', graduationFourYearAt: 8 }, cfg || {}),
     summary: { cycleId: cycle }, now: 'synthetic', rng: () => { rngCalls++; return 0.999; }, logRows: [], logReads: 0,
     ss: { getSheetByName: n => n === 'LifeHistory_Log' ? tab(ctx, LOG) : (n === 'LifeHistory_Archive' && !noArchive) ? tab(ctx, ARCHIVE) : null } };
   ctx.ledger = { headers: H.slice(), rows: rows || PEOPLE.map(p => { const v = Object.assign({}, BASE, { BirthYear: sb.simYearOf_(ctx, cycle) - 72 }, p); return H.map(n => v[n]); }), dirty: false };

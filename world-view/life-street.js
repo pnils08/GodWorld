@@ -9,7 +9,7 @@
   // texture; how many bays and floors a building has comes from the page on each lot (p.B, p.F)
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var WALLS = { brick: { n: 2, win: [30, 38], tile: [6, 7] }, works: { n: 2, win: [46, 42], tile: [6, 7] }, loft: { n: 2, win: [46, 42], tile: [6, 7] }, stucco: { n: 3, win: [20, 24], tile: [7, 8] }, concrete: { n: 4, win: [18, 18], tile: [8, 9] }, glass: { n: 4, win: [27, 27], tile: [8, 9] } };
+  var WALLS = { brick: { n: 2, win: [30, 38], tile: [6, 7] }, works: { n: 2, win: [46, 42], tile: [6, 7] }, loft: { n: 2, win: [46, 42], tile: [6, 7] }, stucco: { n: 3, win: [20, 24], tile: [7, 8] }, concrete: { n: 4, win: [18, 18], tile: [8, 9] }, glass: { n: 4, win: [27, 27], tile: [8, 9] }, flats: { n: 3, win: [30, 26], tile: [9, 9] } };
   var CELLS = {};
   function cellsOf(kind, lit) { // which cells of the wall texture are lit, exactly as the page's wallPair draws them
     var key = kind + lit; if (CELLS[key]) return CELLS[key];
@@ -504,6 +504,7 @@
     if (WX === 'overcast' || WX === 'rain') {
       var cmat = new T.MeshBasicMaterial({ map: cloudTex(), color: new T.Color().setHSL((k.warm || 22) / 360, 0.32, WX === 'rain' ? 0.26 : 0.36), transparent: true, opacity: 0.75, depthWrite: false, fog: false });
       cmat.userData.own = true;
+      cmat.userData.dayC = WX === 'rain' ? 0x6f747d : 0x979ba3; // by day the cloud is grey, not the dusk's warm dark (the page's light of the day)
       var cn = 14, ci = new T.InstancedMesh(new T.PlaneGeometry(1, 1), cmat, cn), cg = new T.Group();
       for (var c = 0; c < cn; c++) { var a = c / cn * 6.2832 + rt() * 0.3, R = 300 + rt() * 120, x = Math.sin(a) * R, z = Math.cos(a) * R; IQ.setFromAxisAngle(IP.set(0, 1, 0), Math.atan2(-x, -z)); IM.compose(IP.set(x, 45 + rt() * 110, z), IQ, IS.set(170 + rt() * 120, 40 + rt() * 40, 1)); ci.setMatrixAt(c, IM); }
       cg.add(ci); ci.frustumCulled = false; k.root.add(cg); heavy.push(cg); clouds = cg;
@@ -511,6 +512,7 @@
     if (WX === 'fog') {
       var fmat = new T.MeshBasicMaterial({ map: cloudTex(), color: new T.Color().setHSL((k.warm || 22) / 360, 0.16, 0.5), transparent: true, opacity: 0.42, depthWrite: false, fog: true });
       fmat.userData.own = true;
+      fmat.userData.dayC = 0xc4c8ce;
       var bn = 8, bi = add(new T.InstancedMesh(new T.PlaneGeometry(1, 1), fmat, bn), null, true);
       banks = { o: bi, list: [], ready: false };
       for (var b = 0; b < bn; b++) banks.list.push({ x: (rt() - 0.5) * 24, y: 1.6 + rt() * 2.2, z: 0, v: (rt() - 0.5) * 1.2, w: 24 + rt() * 18, h: 5 + rt() * 4 });

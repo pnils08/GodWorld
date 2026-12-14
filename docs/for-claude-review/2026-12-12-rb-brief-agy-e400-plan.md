@@ -1,0 +1,19 @@
+# agy brief — plan review, engine.400 crime record true-up (research-build, 2026-12-12)
+
+**Read-only. Do not edit any file. Do not run any cron, wake, sandbox or sheet script. Write to `output/antigravity/2026-12-12-review-e400-plan.md`.**
+
+Plan: `/root/GodWorld/docs/plans/2026-12-12-crime-record-true-up.md` — read all of it. Code: branch `e399` in the worktree `/root/GodWorld-e399` (engine.399 is the base this is cut on; `main` lacks its six files' changes).
+
+Ruled and not to be argued (owner): a followed citizen's own crime counts in the hood's incidents and can become a charge and a court case; incidents split by kind (property, violent, disorder); unnamed cleared charges fined by their kind's severity; a short model week marked on the census; arrests stay drawn from all crime; lower-severity crimes by followed citizens happen now and then (2026-12-12); readers see the reported pair only (engine.399); a case never opens without a person; hardship is the rarest event.
+
+## Attack these
+
+1. **G1 / Design 1 — the +1 after Phase 4.** Conduct runs after the week's incidents, charges, arrests and the cop-car pass. List every consumer of `S.crimeMetrics.byNeighborhood[h].incidentCount`, `S.crimeMetrics.cityWide`, `S.careJusticeDemand` and the queued Crime_Metrics row between Phase5-Conduct and the Phase 10 write (phase*, utilities): which have already read the count, which read it after, and what goes inconsistent if one hood's count rises by 1 in Phase 5 (city totals, `incidentParts`, engine.399's `ReportedIncidents` / `ReportedClearance`, the cycle packet, next week's carry `prevM.incidentCount`). Is "next Cycle's Phase 3 counts it" the cleaner cut? Give the breaking input for each option.
+2. **Design 1 — the case.** A receipt pushed from Conduct through `admitJudicialReceipt_` (`phase05-citizens/judicialLifecycle.js`): what fields must it carry, does `runJudicialLifecycle_` open it the same Cycle, what does `careJusticeOtherResident_` do with a tracked intake the model did not count (`overdrawn`, the census identity at `utilities/careJusticeAccounting.js` ~:431), and does the cop-car pass's one-case-per-POPID rule collide? Is a clearance draw on `seededRngFor_` safe against every other draw?
+3. **Design 2–3 — kinds.** Splitting the count by the three levels' shares: any place the three kinds would have to equal something else already saved (indexes, `incidentParts`, Hotspot, PressureRatio)? Does `cityCourtRevenue_` have what it needs to split cleared charges by kind? What moves in the COURT row on C119 numbers under a plain mapping (disorder minor, property serious, violent grave) — order of magnitude only.
+4. **Design 4 — short weeks.** A new census column vs the existing Completeness / Corrections fields: every reader and check of `CARE_JUSTICE_CENSUS` headers that a new column would disturb (positional reads, the validator, `privateRowsOff`, the slices).
+5. **Design 6 — petty crimes now and then.** Attack the proposal: cutting a share of the ordinary slip band into `Transgression-Petty`. Does it move any other draw? `Transgression-Petty` is integrity −4 against the slip's −1: with the live spread (median 50, lowest 39.6, door at 30) does this cascade citizens toward the door over 20–50 Cycles, and does the conduct counterweight hold it? Which petty-pool lines are not crimes? Every other consumer of the `Transgression-*` tags (scandal facts, story hooks, pulse, DIAL_MAP, TAG_REGISTRY, desk readers) that would now fire on ordinary citizens — name file:line. A better mechanism, if there is one.
+6. **G11 — dead helpers.** Confirm 0 callers including dashboard, world-view, legacy loaders, `eval`/string dispatch, the Apps Script menu and triggers.
+7. Anything in the plan wrong at the line.
+
+Verdict SHIP / SHIP-WITH-FIXES / HOLD; file:line + a breaking input per finding; mark anything unverified.

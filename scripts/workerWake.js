@@ -26,7 +26,8 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const pageLabels = require('../lib/pageLabels');   // pipeline.112: an office position as its holder is shown it
-const { rosterGridFromLedger } = require('../lib/employmentRoster');   // Employment_Roster is built off the ledger, not read from its March tab
+const { rosterGridFromLedger } = require('../lib/employmentRoster');
+const { hasReportedCrime, reportedCrime, withoutCrimeEngineCols } = require('./beatSliceKit');   // engine.399: the reported pair once the tab has it   // Employment_Roster is built off the ledger, not read from its March tab
 
 function defaults(deps) {
   const d = deps || {};
@@ -66,11 +67,16 @@ const round = (x, p) => (isFinite(x) ? Number(x.toFixed(p)) : '');
 
 // The high and low of each numeric column, with who holds them (builder 2026-11-14: "Agree on the idea for #1") —
 // nobody ranks 22 rows by eye. Ties are all named.
-function highLow(rows, cols, nameCol) {
-  return cols.filter((c) => rows.length && rows.every((r) => isFinite(num(r[c])))).map((c) => {
-    const v = rows.map((r) => num(r[c])), hi = Math.max(...v), lo = Math.min(...v);
-    const at = (x) => rows.filter((r) => num(r[c]) === x).map((r) => r[nameCol]).join(', ');
-    return { Column: c, Highest: hi + ' — ' + at(hi), Lowest: lo + ' — ' + at(lo) };
+// engine.399 (agy F6): a column named in `partial` (ReportedClearance — blank where nothing was reported) is read over the
+// rows that hold a number, and says how many; every other column still needs a number on every row, as before.
+function highLow(rows, cols, nameCol, partial) {
+  const part = new Set(partial || []);
+  return cols.filter((c) => rows.length && (part.has(c) ? rows.some((r) => isFinite(num(r[c]))) : rows.every((r) => isFinite(num(r[c]))))).map((c) => {
+    const held = rows.filter((r) => isFinite(num(r[c])));
+    const v = held.map((r) => num(r[c])), hi = Math.max(...v), lo = Math.min(...v);
+    const at = (x) => held.filter((r) => num(r[c]) === x).map((r) => r[nameCol]).join(', ');
+    const label = held.length < rows.length ? c + ' (' + held.length + ' of ' + rows.length + ' neighborhoods; blank where none were reported)' : c;
+    return { Column: label, Highest: hi + ' — ' + at(hi), Lowest: lo + ' — ' + at(lo) };
   });
 }
 
@@ -379,29 +385,44 @@ Object.assign(FILLS, {
     const { sheets, readPrev, root } = defaults(ctx.deps);
     const cache = ctx.cache || {};
     const all = (tab) => (cache[tab] = cache[tab] || sheets.getSheetAsObjects(tab));
-    const crime = await all('Crime_Metrics');
+    // engine.399 (builder 2026-12-12, "A," then "B"): the engine's IncidentCount, ClearanceRate and ReportingRate are off his
+    // table; he reads the incidents called in (ReportedIncidents) and arrests ÷ them (ReportedClearance)
+    const crime = (await all('Crime_Metrics')).map(withoutCrimeEngineCols);
     if (!crime.length) throw new Error('Crime_Metrics returned no rows');
     const cols = Object.keys(crime[0]);   // the sheet as it stands, a blank column included: what is missing is his to notice
     k.blocks.push({ title: 'Crime by neighborhood, Cycle ' + cycle, text: table(crime, cols) });
-    k.blocks.push({ title: 'The high and low of each column, Cycle ' + cycle, text: table(highLow(crime, cols.filter((c) => c !== 'LastUpdated' && c !== 'Neighborhood'), 'Neighborhood'), ['Column', 'Highest', 'Lowest']) });
+    k.blocks.push({ title: 'The high and low of each column, Cycle ' + cycle, text: table(highLow(crime, cols.filter((c) => c !== 'LastUpdated' && c !== 'Neighborhood'), 'Neighborhood', ['ReportedClearance']), ['Column', 'Highest', 'Lowest']) });
 
     const movesUnread = [];   // a move record that cannot be read leaves the setting in force unknown, never the default
     const moves = loadMoves(root, movesUnread);
     const census = (await all('Care_Justice_Census')).filter((r) => r.System === 'judicial' && r.IntakeType === 'arrest');
     const cyc = [...new Set(census.map((r) => Number(r.Cycle)))].filter(isFinite).sort((a, b) => a - b);
     // The setting in force and each Cycle's figures in one table (builder 2026-11-14: "what he sets these at effect the sim"). The table states no link between them.
-    const totals = (rows) => ({ incidents: rows.reduce((a, r) => a + (num(r.IncidentCount) || 0), 0),
-      response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2), clearance: round(rows.reduce((a, r) => a + (num(r.ClearanceRate) || 0), 0) / rows.length, 3) });
+    // engine.399: incidents are the reported count once the tab has it, and the clearance that Cycle's arrests (the census
+    // city row) ÷ them; a Cycle on the other basis than this one (the switch week's last Cycle) prints blank, never 0 (agy F6)
+    const totals = (rows) => {
+      const reported = rows.length > 0 && hasReportedCrime(rows[0]);
+      const known = rows.filter((r) => reportedCrime(r).incidents != null);   // agy diff F2: all blank (a failed write) → blank, never 0
+      return { reported, incidents: known.length ? known.reduce((a, r) => a + reportedCrime(r).incidents, 0) : null,
+        response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2),
+        clearance: reported ? null : round(rows.reduce((a, r) => a + (num(r.ClearanceRate) || 0), 0) / rows.length, 3) };
+    };
     const sheetOf = {}; sheetOf[Number(cycle)] = totals(crime);
     let prev = [], prevFault = '';   // an unreadable previous dump is said under the table, never read as no previous Cycle
     try { prev = readPrev('Crime_Metrics') || []; } catch (e) { prevFault = (e && e.message) || String(e); }
     const prevCycle = prev.length ? Number(prev[0].LastUpdated) : NaN;
-    if (prev.length && prevCycle === Number(cycle) - 1) sheetOf[prevCycle] = totals(prev);
+    if (prev.length && prevCycle === Number(cycle) - 1) {
+      const p = totals(prev);
+      sheetOf[prevCycle] = p.reported === sheetOf[Number(cycle)].reported ? p : Object.assign(p, { incidents: null, clearance: null });
+    }
+    const cityReported = sheetOf[Number(cycle)].reported;
     const city = cyc.map((c) => {
       const r = census.find((x) => x.GeographicScope === 'city' && Number(x.Cycle) === c) || {};
       const t = sheetOf[c] || {};
       return { Cycle: c, 'Patrol strategy in force': movesUnread.length ? 'could not be read' : patrolInForce(moves, c), Arrests: r.TotalIntakes, 'In custody, start': r.OpeningOccupancy, 'In custody, end': r.ClosingOccupancy, Released: r.Exits,
-        'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response, 'Average clearance rate': t.clearance == null ? '' : t.clearance };
+        'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response,
+        // engine.399: before the engine writes the reported pair, the column reads as it always has
+        [cityReported ? 'Clearance rate' : 'Average clearance rate']: !t.reported ? (t.clearance == null ? '' : t.clearance) : (t.incidents > 0 && isFinite(num(r.TotalIntakes)) ? round(num(r.TotalIntakes) / t.incidents, 2) : '') };
     });
     const unreadNotes = [].concat(movesUnread.length ? ['(the patrol strategy in force could not be read: the move record, ' + movesUnread.join('; ') + ')'] : [],
       prevFault ? ['(the previous Cycle\'s crime figures could not be read: ' + prevFault + ')'] : []);
@@ -422,7 +443,7 @@ Object.assign(FILLS, {
 Object.assign(FILLS, {
   'PROJ-STABFUND': projectFill('INIT-001', 'stabilization fund households rent grants', async (k) => {
     await k.whole('Households the fund has paid a grant to', 'Household_Ledger', ['HouseholdId', 'Neighborhood', 'HousingType', 'MonthlyRent', 'HouseholdIncome', 'HouseholdSavings', 'LastGrantCycle', 'LastGrantInitiativeID', 'LastGrantAmount', 'Status'], (r) => String(r.LastGrantInitiativeID || '').trim() !== '');
-    await k.hoodMap('Housing pressure, rent and income on the neighborhood map', ['HousingPressure', 'MedianRent', 'MedianIncome', 'MigrationFlow', 'NeighborhoodTrajectory']);
+    await k.hoodMap('Housing demand, rent and income on the neighborhood map', ['HousingPressure', 'MedianRent', 'MedianIncome', 'MigrationFlow', 'NeighborhoodTrajectory']);
     await k.ripples('What initiatives set moving in the neighborhoods', ['initiative-implementation', 'initiative']);
   }),
   'PROJ-OARI': projectFill('INIT-002', 'crisis response mental health dispatch', async (k) => {
@@ -450,20 +471,23 @@ Object.assign(FILLS, {
     await k.whole('Construction and architecture firms on the business ledger', 'Business_Ledger', null, (r) => /construction|architecture/i.test(r.Sector));
     await k.events('Business, economic and infrastructure events on the city\'s event ledger', ['BUSINESS', 'ECONOMIC', 'INFRASTRUCTURE']);   // builder 2026-11-16: "Business + economic + infrastructure"
   }),
-  'DA-01': made('charges custody arrests court', async (k) => {
+  'DA-01': made('charges custody arrests court', async (k, cycle, ctx) => {
     // builder 2026-11-16: in custody per neighborhood, "Yes". Arrest is the judicial system's one intake type, and the sheet
     // also writes it again as "all" with the same figures: ['arrest'] hands it once (agy 2026-11-17 #2.4: two identical tables)
     await k.census('Arrests and custody', 'judicial', ['arrest'], { care: true });
     await k.treasury('Fines the court paid to the city', (r) => /^COURT/.test(r.Counterparty || ''));
     await k.whole('Cases on the case ledger', 'Judicial_Ledger');
-    await k.whole('Clearance and incidents by neighborhood', 'Crime_Metrics', ['Neighborhood', 'IncidentCount', 'ClearanceRate', 'PropertyLevel', 'ViolentLevel', 'Trend']);
+    // engine.399: the reported pair once the tab has it
+    const crimeHead = (await defaults((ctx || {}).deps).sheets.getSheetAsObjects('Crime_Metrics'))[0];
+    const pair = hasReportedCrime(crimeHead) ? ['ReportedIncidents', 'ReportedClearance'] : ['IncidentCount', 'ClearanceRate'];
+    await k.whole('Clearance and incidents by neighborhood', 'Crime_Metrics', ['Neighborhood'].concat(pair, ['PropertyLevel', 'ViolentLevel', 'Trend']));
     // the stop is the police chief's, the case hers (builder 2026-11-16: "Patrol car calls + safety events")
     await k.chaos('Patrol car events, every Cycle on the sheet', ['cop_car']);
     await k.events('Safety events on the city\'s event ledger', ['SAFETY']);
   }),
   'EMS-DIR': made('hospital intakes ambulance illness injury', async (k) => {
     await k.census('Hospital intakes', 'hospital', null, { care: true });
-    await k.whole('Tracked residents in the hospital ledger', 'Hospital_Ledger');
+    await k.whole('Residents on the hospital ledger', 'Hospital_Ledger');   // p133: no "tracked" in what a worker is handed
     await k.whole('Residents waiting on a cause', 'Health_Cause_Queue');
     await k.chaos('Ambulance events, every Cycle on the sheet', ['ambulance']);
     await k.demographics('Residents sick, by neighborhood', ['Sick', 'Students', 'Adults', 'Seniors']);
@@ -474,7 +498,7 @@ Object.assign(FILLS, {
   'MED-EXAM': made('deaths cause of death', async (k) => {
     await k.deaths('Residents on the archive as deceased');
     // the two below as the sheet holds them, old rows included (builder 2026-11-16: "As the sheet holds them")
-    await k.whole('Tracked residents in the hospital ledger', 'Hospital_Ledger');
+    await k.whole('Residents on the hospital ledger', 'Hospital_Ledger');
     await k.whole('Residents waiting on a cause', 'Health_Cause_Queue');
     // the chaos cars and events in his scope are his records too (builder 2026-11-16: "as the data is the job the events
     // are also in their scope"; on him: "Ambulance calls + health events")
@@ -592,7 +616,7 @@ const JOBS = {
   'STAFF-DM-COMM': 'You are the Deputy Mayor for community development. Your job is to answer for the city\'s community programs and its neighborhoods — housing, who is moving in and out, which way each neighborhood is heading, its faith communities — when the Mayor, the council or the press ask, and in your weekly report on the record.',
   'STAFF-BAYLIGHT': 'You run the Baylight Authority. Your job is to answer for the Baylight District\'s record — its money and progress, the boom in the neighborhoods around it, the port and the builders — when the Mayor, the council or the press ask, and in your weekly report on the record.',
   'PROJ-TRANSITHUB': 'You lead planning for the Fruitvale Transit Hub. Your job is to answer for its record — the hub\'s money and progress, ridership and on-time running at each station and corridor, the BART trains and the traffic — when the Mayor, the council or the press ask, and in your weekly report on the record.',
-  'PROJ-STABFUND': 'You run the West Oakland Stabilization Fund. Your job is to answer for its record — the households it has paid and how much, the fund\'s money and progress, and the rent and housing pressure in the neighborhoods — when the Mayor, the council or the press ask, and in your weekly report on the record.',
+  'PROJ-STABFUND': 'You run the West Oakland Stabilization Fund. Your job is to answer for its record — the households it has paid and how much, the fund\'s money and progress, and the rent and housing demand in the neighborhoods — when the Mayor, the council or the press ask, and in your weekly report on the record.',
   'DA-01': 'You are the city\'s district attorney. Your job is to answer for the city\'s arrests and the people in custody, the cases before the court, and the fines the court collects — when the Mayor, the council or the press ask, and in your weekly report on the record.',
   'PROJ-HEALTHCTR': 'You run the Temescal Community Health Center. Your job is to answer for its record — the center\'s money and progress, the hospital intakes it serves alongside, the illness in each neighborhood, and the city\'s health programs — when the Mayor, the council or the press ask, and in your weekly report on the record.',
   'PROJ-OARI': 'You run the Oakland Alternative Response Initiative. Your job is to answer for its record — each OARI van call, where it went and what came of it, the mental-health and substance intakes at the hospital, and the program\'s money and progress — when the Mayor, the council or the press ask, and in your weekly report on the record.',

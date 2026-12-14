@@ -1,0 +1,172 @@
+START Sat Dec 12 19:02:55 CST 2026
+PROD pull = stage 129 (168 files)
+staged differs from stage129 in exactly 0 files
+marker ok (base)
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e404-bench/bench-pushed-base.sha256
+PUSHED_AT 1797123809 Sat Dec 12 19:03:29 CST 2026
+== arm a (base, C120) Sat Dec 12 19:03:29 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+Oakland_Sports_Feed C120: 0 rows
+  A's: sandbox has a C120 row, skipped
+  Oaks: sandbox has a C120 row, skipped
+appended 1 to Edition_Coverage_Ratings; marked rows on the tab now 1
+SNAP a-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire a C120 start Sat Dec 12 19:09:13 CST 2026 (344s since the version cut)
+fire a C120 rc=0 end Sat Dec 12 19:12:45 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 200,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 196794,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP a-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 120 LifeHistory_Log 32849 Engine_Errors 10 Engine_Run_Log 6
+== arm a done Sat Dec 12 19:13:39 CST 2026
+PROD pull = stage 129 (168 files)
+staged differs from stage129 in exactly 15 files
+marker ok (cand)
+bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e404-bench/bench-pushed-cand.sha256
+PUSHED_AT 1797124451 Sat Dec 12 19:14:11 CST 2026
+== arm b (cand, C120) Sat Dec 12 19:14:11 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+Oakland_Sports_Feed C120: 0 rows
+  A's: sandbox has a C120 row, skipped
+  Oaks: sandbox has a C120 row, skipped
+appended 1 to Edition_Coverage_Ratings; marked rows on the tab now 1
+READ BACK ok careVisitPerResident = 0 (row 367)
+SNAP b-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire b C120 start Sat Dec 12 19:19:49 CST 2026 (338s since the version cut)
+fire b C120 rc=0 end Sat Dec 12 19:24:29 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 265,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 261220,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP b-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 120 LifeHistory_Log 32849 Engine_Errors 10 Engine_Run_Log 6
+== arm b done Sat Dec 12 19:25:23 CST 2026
+== arm c (cand, C120) Sat Dec 12 19:25:23 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":120,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+  CIVIC 1 positive
+Oakland_Sports_Feed C120: 0 rows
+  A's: sandbox has a C120 row, skipped
+  Oaks: sandbox has a C120 row, skipped
+appended 1 to Edition_Coverage_Ratings; marked rows on the tab now 1
+READ BACK ok careVisitPerResident = 0.001 (row 367)
+PREFLIGHT loader: rows 1495 -> 1545; skipped 1 -> 1; every pool exact: true
+READ BACK rows 1497-1546: exact; loader on the tab: skipped 1; every pool exact: true
+SNAP c-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 119 LifeHistory_Log 31217 Engine_Errors 10 Engine_Run_Log 4
+fire c C120 start Sat Dec 12 19:26:34 CST 2026 (743s since the version cut)
+fire c C120 rc=0 end Sat Dec 12 19:30:31 CST 2026
+  "bench": 119,
+  "ee": 10,
+ "wallS": 223,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 218899,
+  "bench": 120,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP c-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 120 LifeHistory_Log 32850 Engine_Errors 10 Engine_Run_Log 6
+== arm c done Sat Dec 12 19:31:25 CST 2026
+== arm d (cand, C121) Sat Dec 12 19:31:25 CST 2026
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 120 → seeding for fire C121
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 1 positive
+  Carmen Delaine byline-landed sandbox-generic_c120_carmen-delaine-1
+  Jordan Velez byline-landed sandbox-generic_c120_jordan-velez-2
+  Lila Mezran byline-landed sandbox-generic_c120_lila-mezran-3
+  Trevor Shimizu byline-landed sandbox-generic_c120_trevor-shimizu-4
+  Anthony Raines byline-landed sandbox-generic_c120_anthony-raines-5
+  Tamsin Pruitt byline-landed sandbox-generic_c120_tamsin-pruitt-6
+  Nia Rook byline-landed sandbox-generic_c120_nia-rook-7
+  Luis Navarro byline-landed sandbox-generic_c120_luis-navarro-8
+  Selena Grant byline-landed sandbox-generic_c120_selena-grant-9
+  Noah Tan byline-landed sandbox-generic_c120_noah-tan-10
+  Elliot Marbury byline-landed sandbox-generic_c120_elliot-marbury-11
+  P Slayer byline-landed sandbox-generic_c120_p-slayer-12
+  Tanya Cruz byline-landed sandbox-generic_c120_tanya-cruz-13
+  Ines Sorensen byline-landed sandbox-generic_c120_ines-sorensen-14
+  Elliot Graye byline-landed sandbox-generic_c120_elliot-graye-15
+  Simon Leary byline-landed sandbox-generic_c120_simon-leary-16
+  Hal Richmond byline-landed sandbox-generic_c120_hal-richmond-17
+  Talia Finch byline-landed sandbox-generic_c120_talia-finch-18
+  Farrah Del Rio byline-landed sandbox-generic_c120_farrah-del-rio-19
+  Mason Ortega byline-landed sandbox-generic_c120_mason-ortega-20
+  Kai Marston byline-landed sandbox-generic_c120_kai-marston-21
+  Sharon Okafor byline-landed sandbox-generic_c120_sharon-okafor-22
+  Maria Keen byline-landed sandbox-generic_c120_maria-keen-23
+  Celeste Tran byline-landed sandbox-generic_c120_celeste-tran-24
+  Nia Rook byline-landed sandbox-generic_c120_nia-rook-25
+  Angela Reyes byline-landed sandbox-generic_c120_angela-reyes-26
+  Jax Caldera byline-landed sandbox-generic_c120_jax-caldera-27
+  Rachel Torres byline-landed sandbox-generic_c120_rachel-torres-28
+  Lila Mezran byline-published sandbox-generic_c120_lila-mezran-29
+  Ines Sorensen byline-published sandbox-generic_c120_ines-sorensen-30
+  Maria Keen byline-published sandbox-generic_c120_maria-keen-31
+  Tamsin Pruitt byline-published sandbox-generic_c120_tamsin-pruitt-32
+  Anthony Raines byline-published sandbox-generic_c120_anthony-raines-33
+  Elliot Marbury byline-published sandbox-generic_c120_elliot-marbury-34
+  Hal Richmond byline-published sandbox-generic_c120_hal-richmond-35
+  Talia Finch byline-published sandbox-generic_c120_talia-finch-36
+  Nia Rook byline-published sandbox-generic_c120_nia-rook-37
+Oakland_Sports_Feed C121: 2 rows
+  A's spring-training game-result H:W A:L rec 12-4 streak L1 names: Keisha Ramos
+  Oaks early-season game-result H:W A:L rec 18-6 streak L1 names: Adash Stanley, AJ Dybantsa, Trevor Henderson
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 5
+appended 37 to Citizen_Media_Usage; marked rows on the tab now 37
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+SNAP d-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 120 LifeHistory_Log 32850 Engine_Errors 10 Engine_Run_Log 6
+fire d C121 start Sat Dec 12 19:31:41 CST 2026 (1050s since the version cut)
+fire d C121 rc=0 end Sat Dec 12 19:35:14 CST 2026
+  "bench": 120,
+  "ee": 10,
+ "wallS": 201,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 197529,
+  "bench": 121,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP d-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 93 cycleCount 121 LifeHistory_Log 34114 Engine_Errors 10 Engine_Run_Log 8
+== arm d done Sat Dec 12 19:36:09 CST 2026
+ARMS rc=0
+restore push rc=0 bench pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-12-e404-bench/bench-pushed-base.sha256 PUSHED_AT 1797125800 Sat Dec 12 19:36:40 CST 2026 
+final sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+{"ok":true,"cleared":{"cycle":121,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+DONE Sat Dec 12 19:37:27 CST 2026

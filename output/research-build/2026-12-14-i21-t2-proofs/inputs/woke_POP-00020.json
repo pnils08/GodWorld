@@ -1,0 +1,17 @@
+[
+  {
+    "pop": "POP-00020",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

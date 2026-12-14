@@ -123,7 +123,9 @@ function themeAxis_(seed, journalist) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SEEDTYPE_FORMAT — locked S206 from live C89-93 distribution (1109 seeds).
-// Mapping rule per seedType; storyline-active branches on priority.
+// Mapping rule per seedType.
+// pipeline.134 (2026-12-13): the storyline-* types are out — no producer since the tracker
+// was retired (engine.141/268); an unknown type still falls to 'supplemental'.
 // Unknown seedTypes fall through to 'supplemental' (low-volume catch-all).
 // ─────────────────────────────────────────────────────────────────────────────
 var EDITION_SEEDTYPES = {
@@ -131,14 +133,12 @@ var EDITION_SEEDTYPES = {
   'civic': true, 'health': true, 'sports': true
 };
 var SUPPLEMENTAL_SEEDTYPES = {
-  'storyline-followup': true, 'signal': true
+  'signal': true
 };
 var DISPATCH_SEEDTYPES = {
   'seasonal': true, 'firstfriday': true, 'event': true
 };
-var INTERVIEW_SEEDTYPES = {
-  'storyline-question': true
-};
+var INTERVIEW_SEEDTYPES = {};   // pipeline.134: no live seed type infers 'interview'
 
 function inferSeedFormat_(seed) {
   if (!seed) return 'supplemental';
@@ -146,9 +146,6 @@ function inferSeedFormat_(seed) {
   var p = String(seed.priority || '').toUpperCase();
 
   if (EDITION_SEEDTYPES[t]) return 'edition';
-  if (t === 'storyline-active') {
-    return (p === 'HIGH' || p === 'URGENT') ? 'edition' : 'supplemental';
-  }
   if (SUPPLEMENTAL_SEEDTYPES[t]) return 'supplemental';
   if (INTERVIEW_SEEDTYPES[t]) return 'interview';
   if (DISPATCH_SEEDTYPES[t]) return 'dispatch';
@@ -525,8 +522,8 @@ function _runBylineSelfTests_() {
   eq('scoreAll: Carmen on civic+edition -> HIGH confidence', ranked[0].confidence, 'high');
 
   // GENERAL seed bypass: theme=0 universally, but format axis still scores.
-  // Use storyline-followup (86% of seeds) → supplemental → Simon's home turf.
-  var generalSupSeedProbe = { seedType: 'storyline-followup', domain: 'GENERAL' };
+  // Use signal → supplemental → Simon's home turf (was storyline-followup, out pipeline.134).
+  var generalSupSeedProbe = { seedType: 'signal', domain: 'GENERAL' };
   var generalRanked = scoreAllBylines_(generalSupSeedProbe, STATE);
   eq('scoreAll: GENERAL all theme=0', generalRanked.every(function (r) { return r.components.theme === 0; }), true);
   // Format-axis differentiates: Simon supplemental fit 4, Carmen 3, others default 1.
@@ -549,12 +546,6 @@ function _runBylineSelfTests_() {
   eq('format: civic -> edition', inferSeedFormat_({ seedType: 'civic' }), 'edition');
   eq('format: health -> edition', inferSeedFormat_({ seedType: 'health' }), 'edition');
   eq('format: sports -> edition', inferSeedFormat_({ seedType: 'sports' }), 'edition');
-  eq('format: storyline-active HIGH -> edition', inferSeedFormat_({ seedType: 'storyline-active', priority: 'HIGH' }), 'edition');
-  eq('format: storyline-active urgent -> edition', inferSeedFormat_({ seedType: 'storyline-active', priority: 'urgent' }), 'edition');
-  eq('format: storyline-active normal -> supplemental', inferSeedFormat_({ seedType: 'storyline-active', priority: 'normal' }), 'supplemental');
-  eq('format: storyline-active low -> supplemental', inferSeedFormat_({ seedType: 'storyline-active', priority: 'low' }), 'supplemental');
-  eq('format: storyline-followup -> supplemental', inferSeedFormat_({ seedType: 'storyline-followup' }), 'supplemental');
-  eq('format: storyline-question -> interview', inferSeedFormat_({ seedType: 'storyline-question' }), 'interview');
   eq('format: seasonal -> dispatch', inferSeedFormat_({ seedType: 'seasonal' }), 'dispatch');
   eq('format: firstfriday -> dispatch', inferSeedFormat_({ seedType: 'firstfriday' }), 'dispatch');
   eq('format: event -> dispatch', inferSeedFormat_({ seedType: 'event' }), 'dispatch');
@@ -578,8 +569,8 @@ function _runBylineSelfTests_() {
   // ── T3.2: formatAxis_ end-to-end ─────────────────────────────────────────
   // Civic seed (typed-domain) -> edition format -> Carmen scores 4 on format alone
   eq('formatAxis: civic+pattern -> Carmen 4', formatAxis_({ seedType: 'pattern', domain: 'CIVIC' }, 'Carmen Delaine'), 4);
-  // GENERAL+storyline-followup -> supplemental -> Simon scores 4 on format
-  eq('formatAxis: storyline-followup -> Simon 4 supplemental', formatAxis_({ seedType: 'storyline-followup', domain: 'GENERAL' }, 'Simon Leary'), 4);
+  // GENERAL+signal -> supplemental -> Simon scores 4 on format
+  eq('formatAxis: signal -> Simon 4 supplemental', formatAxis_({ seedType: 'signal', domain: 'GENERAL' }, 'Simon Leary'), 4);
   // seasonal -> dispatch -> DJ Hartley 4
   eq('formatAxis: seasonal -> DJ 4 dispatch', formatAxis_({ seedType: 'seasonal' }, 'DJ Hartley'), 4);
   // unknown journalist on any seed -> 1
@@ -598,19 +589,19 @@ function _runBylineSelfTests_() {
   eq('byline: Simon on civic+pattern format=1', simonOnCivic.components.format, 1);
   eq('byline: Simon on civic+pattern total=1', simonOnCivic.score, 1);
 
-  // GENERAL+storyline-followup (supplemental format): Simon theme=0 (bypass), format=4. Total: 4
-  var generalSupplementalSeed = { seedType: 'storyline-followup', domain: 'GENERAL' };
+  // GENERAL+signal (supplemental format): Simon theme=0 (bypass), format=4. Total: 4
+  var generalSupplementalSeed = { seedType: 'signal', domain: 'GENERAL' };
   var simonOnGeneral = scoreByline_(generalSupplementalSeed, 'Simon Leary', STATE);
-  eq('byline: Simon on GENERAL+storyline-followup theme=0', simonOnGeneral.components.theme, 0);
-  eq('byline: Simon on GENERAL+storyline-followup format=4', simonOnGeneral.components.format, 4);
-  eq('byline: Simon on GENERAL+storyline-followup total=4', simonOnGeneral.score, 4);
+  eq('byline: Simon on GENERAL+signal theme=0', simonOnGeneral.components.theme, 0);
+  eq('byline: Simon on GENERAL+signal format=4', simonOnGeneral.components.format, 4);
+  eq('byline: Simon on GENERAL+signal total=4', simonOnGeneral.score, 4);
   // Carmen on same seed: theme=0 (GENERAL bypass), format=3 (Carmen has supplemental fit 3)
   var carmenOnGeneral = scoreByline_(generalSupplementalSeed, 'Carmen Delaine', STATE);
-  eq('byline: Carmen on GENERAL+storyline-followup format=3', carmenOnGeneral.components.format, 3);
-  eq('byline: Carmen on GENERAL+storyline-followup total=3', carmenOnGeneral.score, 3);
+  eq('byline: Carmen on GENERAL+signal format=3', carmenOnGeneral.components.format, 3);
+  eq('byline: Carmen on GENERAL+signal total=3', carmenOnGeneral.score, 3);
 
   // ── T3.2: scoreAllBylines_ acceptance check on GENERAL ───────────────────
-  // GENERAL+storyline-followup: Simon (supplemental fit 4) should now beat
+  // GENERAL+signal: Simon (supplemental fit 4) should now beat
   // others who default to 1. This is the FORMAT-AXIS rebalance — without it,
   // T3.1 GENERAL bypass produces all-zeros and arbitrary ordering.
   var rankedGeneral = scoreAllBylines_(generalSupplementalSeed, STATE);
@@ -629,11 +620,11 @@ function _runBylineSelfTests_() {
   // ── T3.3: loadCycleCadence_ ──────────────────────────────────────────────
   var deckSample = [
     ['Cycle', 'SeedID', 'SeedType', 'Domain', 'Neighborhood', 'Priority', 'SeedText', 'SuggestedJournalist'],
-    [92, 'X1', 'storyline-followup', 'GENERAL', '', 'normal', '', 'Simon Leary'],
-    [92, 'X2', 'storyline-followup', 'GENERAL', '', 'normal', '', 'Simon Leary'],
-    [92, 'X3', 'storyline-followup', 'GENERAL', '', 'normal', '', 'Simon Leary'],
+    [92, 'X1', 'signal', 'GENERAL', '', 'normal', '', 'Simon Leary'],
+    [92, 'X2', 'signal', 'GENERAL', '', 'normal', '', 'Simon Leary'],
+    [92, 'X3', 'signal', 'GENERAL', '', 'normal', '', 'Simon Leary'],
     [92, 'X4', 'civic',              'CIVIC',   '', 'high',   '', 'Carmen Delaine'],
-    [93, 'X5', 'storyline-followup', 'GENERAL', '', 'normal', '', 'Simon Leary']
+    [93, 'X5', 'signal', 'GENERAL', '', 'normal', '', 'Simon Leary']
   ];
   var c92 = loadCycleCadence_(92, deckSample);
   eq('loadCadence c92 total', c92.total, 4);
@@ -689,13 +680,13 @@ function _runBylineSelfTests_() {
   approx('cadenceAxis: Trevor not in cadence -> 1.0', cadenceAxis_('Trevor Shimizu', stateWithCadence), 1.0);
 
   // ── T3.3: scoreByline_ end-to-end with cadence breaking Simon-magnet ────
-  // GENERAL+storyline-followup: Simon was top via supplemental format-fit (4)
+  // GENERAL+signal: Simon was top via supplemental format-fit (4)
   // alone (T3.2 baseline). With prior-cycle cadence showing Simon at 76%:
   //   Simon: theme 0 + format 4 = 4, * cadence 0.3 = 1.2
   //   Hal Richmond: theme 0 + format 4 = 4, * cadence 1.0 = 4 (not in cadence map -> count 0)
   //   So Hal would beat Simon under cadence cap. Demonstrates the fix.
   // (We don't have Hal in our test ROSTER, so exercise with Simon vs Carmen instead.)
-  var supSeed = { seedType: 'storyline-followup', domain: 'GENERAL' };
+  var supSeed = { seedType: 'signal', domain: 'GENERAL' };
   var simonCapped = scoreByline_(supSeed, 'Simon Leary', stateWithCadence);
   eq('scoreByline: Simon capped theme 0', simonCapped.components.theme, 0);
   eq('scoreByline: Simon capped format 4', simonCapped.components.format, 4);
@@ -706,7 +697,7 @@ function _runBylineSelfTests_() {
   eq('scoreByline: Carmen format 3 (supplemental)', carmenUncapped.components.format, 3);
   approx('scoreByline: Carmen total 3*1.0=3', carmenUncapped.score, 3);
 
-  // Carmen now beats Simon on GENERAL+storyline-followup under cadence cap
+  // Carmen now beats Simon on GENERAL+signal under cadence cap
   var rankedCapped = scoreAllBylines_(supSeed, stateWithCadence);
   eq('rankedCapped: Carmen tops Simon under cadence cap', rankedCapped[0].name, 'Carmen Delaine');
 
@@ -717,7 +708,7 @@ function _runBylineSelfTests_() {
   eq('engine.268: ARC_BINDING_BONUS gone', typeof ARC_BINDING_BONUS, 'undefined');
   // A stale arcBinding on the state moves nothing: Simon keeps the GENERAL
   // supplemental seed on format fit alone.
-  var arcSeed = { seedType: 'storyline-followup', domain: 'GENERAL' };
+  var arcSeed = { seedType: 'signal', domain: 'GENERAL' };
   var stateStaleArc = { roster: ROSTER, cycle: 94, cadence: null, totalSeeds: 0, arcBinding: 'Carmen Delaine' };
   var carmenStale = scoreByline_(arcSeed, 'Carmen Delaine', stateStaleArc);
   eq('engine.268: a stale state.arcBinding adds nothing (Carmen 0+3)', carmenStale.score, 3);

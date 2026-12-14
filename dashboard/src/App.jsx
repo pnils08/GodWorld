@@ -59,7 +59,6 @@ export default function App() {
   const [searchResults, setSearchResults] = useState(null);
   const [hooks, setHooks] = useState(null);
   const [arcs, setArcs] = useState(null);
-  const [storylines, setStorylines] = useState(null);
   const [articleSearchResults, setArticleSearchResults] = useState(null);
   const [articleQuery, setArticleQuery] = useState('');
   const [newsroom, setNewsroom] = useState(null);
@@ -171,12 +170,10 @@ export default function App() {
       Promise.all([
         fetchAPI('/api/hooks'),
         fetchAPI('/api/arcs'),
-        fetchAPI('/api/storylines?status=active'),
       ])
-        .then(([h, a, s]) => {
+        .then(([h, a]) => {
           setHooks(h);
           setArcs(a);
-          setStorylines(s);
         })
         .catch(() => {});
     }
@@ -635,7 +632,7 @@ export default function App() {
         {activeTab === 'NEWSROOM' && <NewsroomTab newsroom={newsroom} />}
         {activeTab === 'COUNCIL' && <CouncilTab councilMembers={councilMembers} />}
         {activeTab === 'TRACKER' && <TrackerTab initiatives={initiatives} />}
-        {activeTab === 'INTEL' && <IntelTab hooks={hooks} arcs={arcs} storylines={storylines} />}
+        {activeTab === 'INTEL' && <IntelTab hooks={hooks} arcs={arcs} />}
         {activeTab === 'SPORTS' && <SportsTab />}
         {activeTab === 'CITY' && <CityTab hoods={hoods} />}
         {activeTab === 'SEARCH' && (

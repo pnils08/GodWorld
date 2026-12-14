@@ -1,0 +1,41 @@
+== arm a C120: verdict PASS, newEE []
+== arm b C120: verdict PASS, newEE []
+== arm c C120: verdict PASS, newEE []
+
+== start state a-pre vs b-pre: tabs that differ 0 — one state
+
+== Acceptance 1 — b (candidate, no victim lines on the bench) against a (base)
+  ok   no victim drawn in b (no crime.victim pool on the bench)
+  every tab a vs b: identical 84, same but time stamps 6, different 3
+   DIFFERENT: Riley_Digest (rows 118/118, only-a 1, only-b 1); Story_Hook_Deck (rows 2435/2435, only-a 65, only-b 65); World_Config (rows 410/410, only-a 1, only-b 1)
+  ok   LifeHistory_Log a vs b: IDENTICAL
+  ok   Simulation_Ledger a vs b: SAME-BUT-TIME
+  ok   Care_Justice_Census a vs b: IDENTICAL
+  ok   Crime_Metrics a vs b: IDENTICAL
+  ok   Judicial_Ledger a vs b: IDENTICAL
+  ok   Hospital_Ledger a vs b: IDENTICAL
+  ok   City_Treasury a vs b: IDENTICAL
+  ok   Chaos_Cars a vs b: IDENTICAL
+
+== Acceptance 2 — c, planted (bench only: the 24 lines, exposure dial 40)
+  victims 14: property 2, violent 1, disorder 11
+  ok   victims of every kind appear
+  ok   each row: its kind's tag, an approved line of that kind word for word
+  ok   one victim event a person
+  ok   each victim lives in the row's hood
+  ok   no victim was in care / custody / gone at the start of the week
+  ok   no victim under 18 (known BirthYear)
+  ok   no victim is this week's offender
+  ok   the two "work" lines only to someone with a job (EmployerBizId set or a working title)
+  ok   the coworkers line only to someone with a biz / untracked employer
+    property POP-01259 income 95896 → amount 479; money lines 1; NetWorth 430192 → 431658
+    property POP-00271 income 64807 → amount 324; money lines 1; NetWorth 1559214 → 1558925
+  ok   property: a money line exactly when there is an amount and no GAME clock
+  FAIL property: NetWorth fell by the amount, or to 0 when it did not cover it (no other money moved it this week is not assumed — read the rows above)
+  CITIZEN_CRIME_VICTIM hooks on the deck: 1 (violent victims 1)
+  ok   violent: a story hook each (the deck may dedupe or cap — read the count above)
+  ok   violent: each hood's tracked visits are at least its violent victims (the clinic visit counted)
+  ok   no victim line on a page outside the log (every crime_victim page line has its log row)
+  Engine_Errors new in c: 0
+
+READ FAILS 1

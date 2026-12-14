@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+[
+  {
+    "pop": "POP-00048",
+    "name": "Carlos Presti",
+    "quote": "{\n  \"answer\": \"quote\",\n  \"quote\": \"It was good to just sit down with Iris. We mostly talked about how busy the corner shops have been lately, even on a weeknight. I told her I’d watered every plant in my place except the one that was a gift, which felt like a small thing but stuck with me. She knows how driven I am, so we also touched on work—how I stayed after school with Imie Calero to finish a project due the next morning. It’s hard for me to sit still, you know? But dinner with Iris helps me pause.\",\n  \"fact_ids\": [\n    \"F-proof100048\"\n  ],\n  \"basis\": \"lived-context\",\n  \"unverifiedLead\": [],\n  \"abstain_reason\": null\n}",
+    "disp": "driven, hard to sit still; draws people in, deep with them; somewhat curious; somewhat inclined to go out; casually interested in the teams",
+    "recorded": false,
+    "fallback": null
+  }
+]

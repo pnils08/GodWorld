@@ -80,7 +80,7 @@ if (require.main === module) {
       ['INIT-002', 'dispatch-live', 'Fruitvale, Temescal', 'safety']
     ];
     return { rng: () => 0, config: { careJusticeAdmitPerSick: 0.02,
-      careJusticeOariEligibleShare: 0.25, careJusticeExposureDial: 1 },
+      careJusticeOariEligibleShare: 0.25, careJusticeExposureDial: 1, careVisitPerResident: 0 },
     summary: { cycleId: 100, crimeMetrics: { byNeighborhood: crime },
       neighborhoodDemographics: demo, worldPopulation: { totalPopulation: 22000 } },
     ledger: { headers: ['POPID', 'Neighborhood', 'Status', 'Tier'],
@@ -377,6 +377,103 @@ if (require.main === module) {
       /var intensity = initiativePhaseIntensity_\(phase\);/.test(engineSrc) &&
       /var intensity = initiativePhaseIntensity_\(phase\);/.test(serviceSrc) &&
       !/phase\.indexOf\(pk\)/.test(engineSrc) && !/phase\.indexOf\(pk\)/.test(serviceSrc));
+  }
+  // engine.404: small visits to care. Every fixture hood holds 100 residents.
+  {
+    const before = logs.length;
+    const z = service.runCareJusticeDemand_(ctx());
+    check('404a dial 0: no hood has a visit, the city has none, the carry stays at its start',
+      Object.keys(z.hoods).every(h => z.hoods[h].careVisits === 0 && z.visitCarry.hoods[h] === 0.5) &&
+      z.city.careVisits === 0 && z.visitRate === 0);
+    check('404a the hood and city log lines carry the visit fields at their end',
+      logs.slice(before).filter(l => / visits=0 vcarry=0\.5->0\.5$/.test(l)).length === 22 &&
+      logs.slice(before).filter(l => /; visits=0 at 0 a resident, visit carry: none carried; started at 0\.5 for 22 hood\(s\)$/.test(l)).length === 1);
+    const c = ctx(); c.config.careVisitPerResident = 0.004;
+    const d = service.runCareJusticeDemand_(c);
+    check('404b 100 residents × 0.004 = 0.4 a hood: starts at 0.5, no visit, carries 0.9',
+      Object.keys(d.hoods).every(h => d.hoods[h].careVisits === 0 && d.hoods[h].careVisitCarryIn === 0.5 &&
+        d.hoods[h].careVisitExpected === 0.9 && d.visitCarry.hoods[h] === 0.9) && d.city.careVisits === 0);
+    const c2 = ctx(); c2.config.careVisitPerResident = 0.004;
+    c2.summary.previousCareVisitCarry = { cycle: 99, hoods: d.visitCarry.hoods };
+    const d2 = service.runCareJusticeDemand_(c2);
+    check('404c the carry crosses one: 0.9 + 0.4 is one visit a hood and carries 0.3; the city sums the hoods',
+      Object.keys(d2.hoods).every(h => d2.hoods[h].careVisits === 1 && d2.visitCarry.hoods[h] === 0.3) &&
+      d2.city.careVisits === 22);
+    const withVisits = ctx(); withVisits.config.careVisitPerResident = 0.01;
+    const w = service.runCareJusticeDemand_(withVisits);
+    const base = service.runCareJusticeDemand_(ctx());
+    const strip = dem => JSON.stringify(Object.keys(dem.hoods).map(h => { const r = Object.assign({}, dem.hoods[h]);
+      delete r.careVisits; delete r.careVisitCarryIn; delete r.careVisitExpected; delete r.careVisitCarryOut; return r; }));
+    check('404d the visit rate moves no other demand number (admissions, arrests, OARI, shares)',
+      strip(w) === strip(base) && JSON.stringify(w.hospitalCarry) === JSON.stringify(base.hospitalCarry) &&
+      JSON.stringify(w.arrestCarry) === JSON.stringify(base.arrestCarry) &&
+      w.city.hospitalIntakes === base.city.hospitalIntakes && w.city.judicialIntakes === base.city.judicialIntakes &&
+      w.city.careVisits === 22);
+    let draws = 0; const counted = ctx(); counted.config.careVisitPerResident = 0.01; counted.rng = () => { draws++; return 0; };
+    service.runCareJusticeDemand_(counted);
+    check('404e the demand takes no draw', draws === 0);
+    const m = ctx(); delete m.config.careVisitPerResident;
+    const hi = ctx(); hi.config.careVisitPerResident = 1.5;
+    const txt = ctx(); txt.config.careVisitPerResident = 'some';
+    check('404f a missing, out-of-range or non-numeric visit rate throws by name',
+      namesError(() => service.runCareJusticeDemand_(m), 'careVisitPerResident') &&
+      namesError(() => service.runCareJusticeDemand_(hi), 'careVisitPerResident') &&
+      namesError(() => service.runCareJusticeDemand_(txt), 'careVisitPerResident'));
+    const bad = [1, -0.1, '0.3', false, [], null, NaN];
+    const throwsFor = bad.filter(v => {
+      const cb = ctx(); cb.config.careVisitPerResident = 0.004;
+      cb.summary.previousCareVisitCarry = { cycle: 99, hoods: { Fruitvale: v } };
+      try { service.runCareJusticeDemand_(cb); return false; } catch (e) { return /carried visit fraction for Fruitvale/.test(e.message); }
+    });
+    check('404g a carried visit value that is not a number in [0, 1) throws, never reads as 0',
+      throwsFor.length === bad.length, throwsFor.length + ' of ' + bad.length);
+  }
+  // engine.404: the dial self-arms, the carry is seeded in Phase 1 and saved in Phase 9.
+  {
+    const src = fs.readFileSync(path.join(__dirname, '../phase01-config/engine94SheetContract.js'), 'utf8');
+    const K = new Function('Logger', src + '\nreturn { seeds: ENGINE404_CONFIG_SEEDS, ensure: ensureEngine404Config_ };')({ log: function () {} });
+    const cfgSheet = rows => ({
+      getDataRange: () => ({ getValues: () => rows.map(r => r.slice()) }),
+      getLastRow: () => rows.length,
+      getRange: (r, c, nr) => ({ setValues: vals => { for (let i = 0; i < nr; i++) rows[r - 1 + i] = vals[i].slice(); } })
+    });
+    const ss = sheet => ({ getSheetByName: n => (n === 'World_Config' ? sheet : null) });
+    const rows = [['Key', 'Value', 'Description']];
+    check('404h the seed is careVisitPerResident 0.001; a missing key is written once, a second run writes nothing',
+      JSON.stringify(K.seeds.map(x => [x[0], x[1]])) === JSON.stringify([['careVisitPerResident', 0.001]]) &&
+      K.ensure(ss(cfgSheet(rows))).configSeeded === 1 && rows.length === 2 && rows[1][1] === 0.001 &&
+      K.ensure(ss(cfgSheet(rows))).configSeeded === 0);
+    const tryVal = v => { const rr = [['Key', 'Value', 'Description'], ['careVisitPerResident', v, '']];
+      try { K.ensure(ss(cfgSheet(rr))); return rr[1][1] === v && rr.length === 2; } catch (e) { return false; } };
+    check('404i a planted 0, 0.002 or 0.01 is kept; 0.02, a negative, text and a blank stop the fire',
+      tryVal(0) && tryVal(0.002) && tryVal(0.01) && !tryVal(0.02) && !tryVal(-0.001) && !tryVal('low') && !tryVal(''));
+    const eng = fs.readFileSync(path.join(__dirname, '../phase01-config/godWorldEngine2.js'), 'utf8');
+    check('404j the self-arm runs at open, before the config is loaded',
+      eng.indexOf('ensureEngine404Config_(ss)') > 0 && eng.indexOf('ensureEngine404Config_(ss)') < eng.indexOf("'Phase1-LoadConfig'"));
+    // Phase 9 → blob → Phase 1, through the real functions.
+    const blobs = {};
+    const box = vm.createContext({ Logger: { log: () => {} } });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../phase09-digest/finalizeCycleState.js'), 'utf8'), box);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../phase01-config/loadPreviousEvening.js'), 'utf8'), box);
+    // The blob store is the sheet's; stand in for the two functions that reach it.
+    box.loadCarryForwardBlob_ = (c, key) => blobs[key] || null;
+    box.carryForwardCycleId_ = () => 100;
+    const vc = ctx(); vc.config.careVisitPerResident = 0.004;
+    const dem = service.runCareJusticeDemand_(vc);
+    const compact = box.compactCareVisitCarry_({ careJusticeDemand: dem });
+    blobs.PREV_VISIT_CARRY_JSON = JSON.stringify(compact);
+    const S2 = {};
+    box.seedCarriedCareVisitCarry_({}, S2);
+    check('404k the visit carry round-trips: compacted in Phase 9, seeded onto S.previousCareVisitCarry in Phase 1',
+      compact && compact.cycle === 100 && Object.keys(compact.hoods).length === 22 &&
+      S2.previousCareVisitCarry && S2.previousCareVisitCarry.cycle === 100 &&
+      S2.previousCareVisitCarry.hoods.Fruitvale === 0.9 &&
+      box.compactCareVisitCarry_({}) === null);
+    const fin = fs.readFileSync(path.join(__dirname, '../phase09-digest/finalizeCycleState.js'), 'utf8');
+    const lpe = fs.readFileSync(path.join(__dirname, '../phase01-config/loadPreviousEvening.js'), 'utf8');
+    check('404l the save and the seed are wired under one key, beside the arrest carry',
+      /saveCarryForwardBlob_\(ctx, 'PREV_VISIT_CARRY_JSON', JSON\.stringify\(visitCarry\), snapshot\.cycle\)/.test(fin) &&
+      /seedCarriedArrestCarry_\(ctx, S\);[^\n]*\n\s*seedCarriedCareVisitCarry_\(ctx, S\);/.test(lpe));
   }
   console.log('\ncareJusticeService: ' + passed + ' passed, ' + failed + ' failed');
   process.exit(failed ? 1 : 0);

@@ -256,6 +256,8 @@ function loadPreviousEvening_(ctx) {
   } catch (e) {
     S.previousEvening = null;
     Logger.log('loadPreviousEvening_: Failed - ' + e.message);
+    // infrastructure.22: the Cycle opened on no evening with only a Logger line — now an Engine_Errors row too.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase1-LoadPrevEvening', e);
   }
 }
 
@@ -295,6 +297,7 @@ function loadPreviousCycleState_(ctx) {
       seedCarriedRelocationFlow_(ctx, S);         // engine.249
       seedCarriedHospitalAdmitCarry_(ctx, S);     // engine.364
       seedCarriedArrestCarry_(ctx, S);            // engine.365
+      seedCarriedCareVisitCarry_(ctx, S);         // engine.404
       seedCarriedFranchiseWeight_(ctx, S);        // engine.209
       if (typeof seedCarriedMediaEffects_ === 'function') seedCarriedMediaEffects_(ctx, S); // G-EC59
     } else {
@@ -304,6 +307,8 @@ function loadPreviousCycleState_(ctx) {
   } catch (e) {
     S.previousCycleState = null;
     Logger.log('loadPreviousCycleState_: Failed - ' + e.message);
+    // infrastructure.22: the Cycle opened on no memory with only a Logger line — now an Engine_Errors row too.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase1-LoadPrevCycleState', e);
   }
 }
 
@@ -343,10 +348,20 @@ function seedCarriedEconomicMood_(S) {
 function seedCarriedNeighborhoodEconomies_(ctx, S) {
   if (S.neighborhoodEconomies && Object.keys(S.neighborhoodEconomies).length) return;
   var json = null;
-  try { json = loadCarryForwardBlob_(ctx, 'PREV_HOOD_ECON_JSON', carryForwardCycleId_(ctx)); } catch (e) { json = null; }
+  // infrastructure.22: a read that throws or a blob that will not parse was silent (read as "no blob"). Both now say
+  // so — Logger + a CARRY_FORWARD_DIAG event, storySeedsCarryFault_'s shape — and fall through exactly as before.
+  try { json = loadCarryForwardBlob_(ctx, 'PREV_HOOD_ECON_JSON', carryForwardCycleId_(ctx)); } catch (e) {
+    json = null;
+    Logger.log('seedCarriedNeighborhoodEconomies_: PREV_HOOD_ECON_JSON read failed (' + e.message + ') — no hood opens on a carried mood');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_HOOD_ECON_JSON', event: 'read-failed', cycleId: carryForwardCycleId_(ctx) });
+  }
   if (!json) return;
   var carried;
-  try { carried = JSON.parse(json); } catch (e) { return; }
+  try { carried = JSON.parse(json); } catch (e) {
+    Logger.log('seedCarriedNeighborhoodEconomies_: PREV_HOOD_ECON_JSON does not parse (' + e.message + ') — no hood opens on a carried mood');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_HOOD_ECON_JSON', event: 'malformed', cycleId: carryForwardCycleId_(ctx) });
+    return;
+  }
   if (!carried || typeof carried !== 'object') return;
   var out = {};
   var n = 0;
@@ -374,10 +389,19 @@ function seedCarriedNeighborhoodEconomies_(ctx, S) {
 function seedCarriedFranchiseWeight_(ctx, S) {
   if (S.franchiseWeight && Object.keys(S.franchiseWeight).length) return;
   var json = null;
-  try { json = loadCarryForwardBlob_(ctx, 'PREV_FRANCHISE_WEIGHT_JSON', carryForwardCycleId_(ctx)); } catch (e) { json = null; }
+  // infrastructure.22: read failure / unparsable blob now reported (Logger + CARRY_FORWARD_DIAG); control flow unchanged.
+  try { json = loadCarryForwardBlob_(ctx, 'PREV_FRANCHISE_WEIGHT_JSON', carryForwardCycleId_(ctx)); } catch (e) {
+    json = null;
+    Logger.log('seedCarriedFranchiseWeight_: PREV_FRANCHISE_WEIGHT_JSON read failed (' + e.message + ') — no weights carried, the ruled constants stand');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_FRANCHISE_WEIGHT_JSON', event: 'read-failed', cycleId: carryForwardCycleId_(ctx) });
+  }
   if (!json) return;
   var carried;
-  try { carried = JSON.parse(json); } catch (e) { return; }
+  try { carried = JSON.parse(json); } catch (e) {
+    Logger.log('seedCarriedFranchiseWeight_: PREV_FRANCHISE_WEIGHT_JSON does not parse (' + e.message + ') — no weights carried, the ruled constants stand');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_FRANCHISE_WEIGHT_JSON', event: 'malformed', cycleId: carryForwardCycleId_(ctx) });
+    return;
+  }
   if (!carried || typeof carried !== 'object') return;
   var weights = {}, n = 0;
   for (var f in carried) {
@@ -491,10 +515,19 @@ function storySeedsCarryFault_(ctx, key, target, event, message) {
 function seedCarriedActivityObservations_(ctx, S) {
   if (S.activityObservations && S.activityObservations.history && S.activityObservations.history.length) return;
   var json = null;
-  try { json = loadCarryForwardBlob_(ctx, 'PREV_ACTIVITY_OBS_JSON', carryForwardCycleId_(ctx)); } catch (e) { json = null; }
+  // infrastructure.22: read failure / unparsable blob now reported (Logger + CARRY_FORWARD_DIAG); control flow unchanged.
+  try { json = loadCarryForwardBlob_(ctx, 'PREV_ACTIVITY_OBS_JSON', carryForwardCycleId_(ctx)); } catch (e) {
+    json = null;
+    Logger.log('seedCarriedActivityObservations_: PREV_ACTIVITY_OBS_JSON read failed (' + e.message + ') — no activity history carried');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_ACTIVITY_OBS_JSON', event: 'read-failed', cycleId: carryForwardCycleId_(ctx) });
+  }
   if (!json) return;
   var carried;
-  try { carried = JSON.parse(json); } catch (e) { return; }
+  try { carried = JSON.parse(json); } catch (e) {
+    Logger.log('seedCarriedActivityObservations_: PREV_ACTIVITY_OBS_JSON does not parse (' + e.message + ') — no activity history carried');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_ACTIVITY_OBS_JSON', event: 'malformed', cycleId: carryForwardCycleId_(ctx) });
+    return;
+  }
   if (!carried || !Array.isArray(carried.history)) return;
   var hist = [];
   for (var i = 0; i < carried.history.length; i++) {
@@ -518,10 +551,19 @@ function seedCarriedActivityObservations_(ctx, S) {
 function seedCarriedRelocationFlow_(ctx, S) {
   if (S.previousRelocationFlow) return;
   var json = null;
-  try { json = loadCarryForwardBlob_(ctx, 'PREV_RELOC_FLOW_JSON', carryForwardCycleId_(ctx)); } catch (e) { json = null; }
+  // infrastructure.22: read failure / unparsable blob now reported (Logger + CARRY_FORWARD_DIAG); control flow unchanged.
+  try { json = loadCarryForwardBlob_(ctx, 'PREV_RELOC_FLOW_JSON', carryForwardCycleId_(ctx)); } catch (e) {
+    json = null;
+    Logger.log('seedCarriedRelocationFlow_: PREV_RELOC_FLOW_JSON read failed (' + e.message + ') — no relocation flow carried');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_RELOC_FLOW_JSON', event: 'read-failed', cycleId: carryForwardCycleId_(ctx) });
+  }
   if (!json) return;
   var carried;
-  try { carried = JSON.parse(json); } catch (e) { return; }
+  try { carried = JSON.parse(json); } catch (e) {
+    Logger.log('seedCarriedRelocationFlow_: PREV_RELOC_FLOW_JSON does not parse (' + e.message + ') — no relocation flow carried');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_RELOC_FLOW_JSON', event: 'malformed', cycleId: carryForwardCycleId_(ctx) });
+    return;
+  }
   if (!carried || typeof carried !== 'object') return;
   var out = {}, n = 0;
   for (var k in carried) {
@@ -549,6 +591,11 @@ function seedCarriedHospitalAdmitCarry_(ctx, S) {
 /** seedCarriedArrestCarry_ (engine.365) — the arrest remainder onto S.previousArrestCarry, the same rules. */
 function seedCarriedArrestCarry_(ctx, S) {
   seedCarriedCareJusticeCarry_(ctx, S, 'PREV_ARREST_CARRY_JSON', 'previousArrestCarry', 'arrest');
+}
+
+/** seedCarriedCareVisitCarry_ (engine.404) — the small-visit remainder onto S.previousCareVisitCarry, the same rules. */
+function seedCarriedCareVisitCarry_(ctx, S) {
+  seedCarriedCareJusticeCarry_(ctx, S, 'PREV_VISIT_CARRY_JSON', 'previousCareVisitCarry', 'visit');
 }
 
 function seedCarriedCareJusticeCarry_(ctx, S, key, field, label) {
@@ -585,10 +632,19 @@ function seedCarriedCareJusticeCarry_(ctx, S, key, field, label) {
 function seedCarriedCityDynamics_(ctx, S) {
   if (S.previousCityDynamics) return;
   var json = null;
-  try { json = loadCarryForwardBlob_(ctx, 'PREV_CITY_DYN_JSON', carryForwardCycleId_(ctx)); } catch (e) { json = null; }
+  // infrastructure.22: read failure / unparsable blob now reported (Logger + CARRY_FORWARD_DIAG); control flow unchanged.
+  try { json = loadCarryForwardBlob_(ctx, 'PREV_CITY_DYN_JSON', carryForwardCycleId_(ctx)); } catch (e) {
+    json = null;
+    Logger.log('seedCarriedCityDynamics_: PREV_CITY_DYN_JSON read failed (' + e.message + ') — the blend falls back to the raw level');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_CITY_DYN_JSON', event: 'read-failed', cycleId: carryForwardCycleId_(ctx) });
+  }
   if (!json) return;
   var carried;
-  try { carried = JSON.parse(json); } catch (e) { return; }
+  try { carried = JSON.parse(json); } catch (e) {
+    Logger.log('seedCarriedCityDynamics_: PREV_CITY_DYN_JSON does not parse (' + e.message + ') — the blend falls back to the raw level');
+    CARRY_FORWARD_DIAG.push({ key: 'PREV_CITY_DYN_JSON', event: 'malformed', cycleId: carryForwardCycleId_(ctx) });
+    return;
+  }
   if (!carried || typeof carried !== 'object') return;
   var out = {}, n = 0;
   for (var k in carried) {

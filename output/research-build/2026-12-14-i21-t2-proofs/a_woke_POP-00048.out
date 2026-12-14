@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+[
+  {
+    "pop": "POP-00048",
+    "name": "Carlos Presti",
+    "quote": "Yeah, that happened — Iris and I sat down at Miso Metro last week. She's a close friend, so it wasn't one of those stiff business dinners, more like two people catching up over food.\n\nMost of it was ordinary life, honestly. Her kids, my kids, whose turn it is to be running late to something. I told her about staying after school with Imie Calero helping get that project finished overnight — I don't usually stick around past pickup time, but the kid needed help and I remembered being that kid. We talked shop a little too; she asks me tax questions she's too proud to ask an actual accountant, and I let her think she figured out half of it herself.\n\nAnd we both commented on how packed the place was — Easter crowd, lines out the door at SpeedyBurger next door, everybody dressed up. It was just good to sit down with someone I trust and not talk about numbers for an hour. If you're looking for a quote about the neighborhood economy from it, though, there isn't one. It was dinner.",
+    "disp": "driven, hard to sit still; draws people in, deep with them; somewhat curious; somewhat inclined to go out; casually interested in the teams",
+    "recorded": false,
+    "fallback": null
+  }
+]

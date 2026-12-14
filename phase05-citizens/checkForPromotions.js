@@ -482,7 +482,7 @@ function checkForPromotions_(ctx) {
         : ("The record catches up: name kept surfacing until Cycle " + cycle + " made it official. Settled in " + neigh + ". " + context);
     }
     if (iCreatedAt >= 0) newRow[iCreatedAt] = ctx.now;
-    if (iLastUpdated >= 0) newRow[iLastUpdated] = ctx.now;
+    if (iLastUpdated >= 0) newRow[iLastUpdated] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
     if (iOriginVault >= 0) newRow[iOriginVault] = "Engine";
 
     // ═══════════════════════════════════════════════════════════════════════

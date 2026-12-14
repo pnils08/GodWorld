@@ -316,10 +316,8 @@ function applyStorySeeds_(ctx) {
       'cultural': 'arts',
       'engagement': 'community',
       'manual': null,
-      'qol': 'civic',
-      'storyline-followup': 'human_interest',
-      'storyline-active': 'civic',
-      'storyline-question': 'shock_event'
+      'qol': 'civic'
+      // pipeline.134: storyline-followup / -active / -question out (no producer since engine.268)
     };
 
     var signal = seedToSignal[seedType];
@@ -368,7 +366,7 @@ function applyStorySeeds_(ctx) {
     // Defensive guards: `typeof === 'function'` so cycles still produce seeds
     // even if priorityEngine.js fails to load.
     // v3.12 (S206): seedForPriority extended with seedType + priority for
-    // bylineEngine consumption (inferSeedFormat_ + storyline-active branch).
+    // bylineEngine consumption (inferSeedFormat_).
     // engine.268: no storyline state — the tracker is gone; the score is
     // domain × severity × coverage, the floor is HIGH + uncovered crisis.
     var seedForPriority = {
@@ -829,12 +827,14 @@ function applyStorySeeds_(ctx) {
   // rate (0.62) — the old absolute < 0.65 sat above the base and would have fired almost every cycle.
   if (reportingGap >= 0.12 && trueIncidentCount > 10) {
     seeds.push(makeSeed(
-      "Significant gap between reported and actual incidents. Why aren't residents calling it in?",
+      // engine.399 (builder 2026-12-12, "New words approved"): no desk is handed an "actual" count
+      "Calls to police ran low this week. Why aren't residents calling it in?",
       'CIVIC', '', 3, 'qol'
     ));
   } else if (reportingGap >= 0.06 && trueIncidentCount > 5) {
     seeds.push(makeSeed(
-      "Underreporting pattern detected. Trust or fatigue? Community voices needed.",
+      // engine.399 (builder 2026-12-12, "Your words approved")
+      "Fewer calls to police than usual this week. Trust or fatigue? Community voices needed.",
       'CIVIC', '', 2, 'qol'
     ));
   }
@@ -1727,9 +1727,7 @@ function generateAngle_(seed) {
  * - cultural, engagement
  * - manual (v3.4)
  * - qol (v3.6) — quality-of-life civic texture seeds
- * - storyline-followup (v3.8) — dormant storyline follow-up
- * - storyline-active (v3.8) — high-priority active storyline
- * - storyline-question (v3.8) — unresolved mystery/question
+ * - (storyline-followup / -active / -question, v3.8 — retired engine.268; table entries out pipeline.134)
  *
  * SPORTS PHASES (v3.4):
  * - finals/championship -> priority 3

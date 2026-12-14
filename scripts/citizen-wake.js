@@ -154,7 +154,7 @@ function buildVoicePrompts(...args) { return buildVoicePromptsFor(...args, WAKE)
 
 const VOICE_TOKENS = 400, VOICE_TOKENS_QUESTION = 480; // pipeline.124 (builder 2026-12-04: "allow them more room to land their sentences"): was 260 / 340, 17 of 96 live wakes ended mid-sentence; // engine.338: the MOVE line rides after the reflection
 // pipeline.124 — the voice may search the citizen's own memory (search_my_memory, bound to the woken POPID in code)
-// before it answers. The shared OpenRouter tool loop (cron-desk-writer), ≤3 reads; a read asked for after that is told
+// before it answers. The shared OpenRouter tool loop (lib/openRouterLoop, through lib/citizenVoiceCall), ≤3 reads; a read asked for after that is told
 // no and the voice asked again. The reads ride on the wake's log line and its record.
 // Which model voices the citizen (builder 2026-12-04, six picked from the writing trial): each citizen keeps one, from
 // their POPID (lib/citizenModel.js, pool in scripts/citizen-model-pool.json); their second is the fallback. The env names
@@ -162,39 +162,22 @@ const VOICE_TOKENS = 400, VOICE_TOKENS_QUESTION = 480; // pipeline.124 (builder 
 const citizenModel = require('/root/GodWorld/lib/citizenModel');
 const voiceModelsFor = (popId) => (DRY && process.env.CITIZEN_VOICE_MODEL) ? [process.env.CITIZEN_VOICE_MODEL, process.env.CITIZEN_VOICE_MODEL] : citizenModel.modelsFor(popId);
 let lastVoiceTrace = [], lastVoiceModel = '';
-async function voiceOnce(system, user, maxTokens, popId, VOICE_MODEL) {
-  const memTool = require('/root/GodWorld/lib/citizenMemoryTool');
-  const dw = require('./cron-desk-writer');
-  lastVoiceModel = VOICE_MODEL;
-  const loop = (settings) => dw.openRouterToolLoop({ cls: 'W1', model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
-    exec: memTool.executor(popId), maxToolCalls: memTool.MAX_CALLS, keepResults: true, resultCap: 4000, timeoutMs: 120000,
-    answerLateToolCalls: 'No more searching this time.', ...settings, body: Object.assign({ temperature: 0.85 }, settings.body) });
-  let r;
-  try { r = await loop(memTool.modelSettings(VOICE_MODEL, maxTokens || VOICE_TOKENS)); }
-  catch (e) {
-    // a family that will not answer with reasoning off answers with a bounded reasoning room instead (trial 2026-12-04)
-    if (!memTool.MANDATORY_REASONING.test(e.message)) throw e;
-    r = await loop(memTool.modelSettings(VOICE_MODEL, maxTokens || VOICE_TOKENS, { reasoning: true }));
-  }
-  // a search past the allowance is answered, never run — the trace keeps only the searches that ran
-  lastVoiceTrace = (r.trace || []).filter((t) => String(t.result || '') !== memTool.LAST_LINE && !/^tool budget exhausted/.test(String(t.result || '')));
-  const text = String(r.text || '').trim();
-  if (r.finishReason === 'length') logLine('voice: the reply reached the token cap (' + (maxTokens || VOICE_TOKENS) + ')');
-  if (!text) throw new Error('voice: empty reply' + (r.finishReason ? ' (' + r.finishReason + ')' : '') + ' after ' + lastVoiceTrace.length + ' search(es)');
-  return text;
-}
-
-// One retry after a short wait: a provider error, timeout or empty reply is usually
-// transient (the 2026-10-12 midday wake lost its citizen to one). A key limit is not.
-// pipeline.124: the retry goes to the citizen's second model, so one family's outage does not cost the wake.
+// infrastructure.21 Task 2 cut 1 (D1): the voice call — this file's voiceOnce + generateVoice, moved whole — is
+// lib/citizenVoiceCall.js speak(), shared with the interviews, the doors and the exchange. The wake's own path is as before
+// the move: class W1, its 120 s request limit, no deadline, no busy waits (a busy refusal goes to the second model, after
+// 5 s), its log lines. One retry after a short wait: a provider error, timeout or empty reply is usually transient (the
+// 2026-10-12 midday wake lost its citizen to one); a key limit is not. The retry goes to the citizen's second model
+// (pipeline.124), so one family's outage does not cost the wake.
+// The raw call is the writer's own (required here as voiceOnce did): an anthropic/* model goes direct to Anthropic when
+// GODWORLD_CLAUDE_DIRECT=1, as before the move (Mags, POP-00005, on her own Sonnet). The interviews and the exchange do
+// not require the writer (agy F1: its argv / seat-file reads at load) and stay on the lib's OpenRouter call.
+const { speak } = require('../lib/citizenVoiceCall');
 async function generateVoice(system, user, maxTokens, popId) {
-  const [first, second] = voiceModelsFor(popId);
-  try { return await voiceOnce(system, user, maxTokens, popId, first); } catch (e) {
-    if (/key limit/i.test(e.message)) throw e;
-    logLine('voice retry on ' + second + ' after: ' + e.message);
-    await new Promise((res) => setTimeout(res, 5000));
-    return voiceOnce(system, user, maxTokens, popId, second);
-  }
+  const dw = require('./cron-desk-writer');
+  const r = await speak({ popId, system, user, maxTokens: maxTokens || VOICE_TOKENS, temperature: 0.85, memory: true,
+    models: voiceModelsFor(popId), cls: 'W1', timeoutMs: 120000, busyWaitsMs: [], log: logLine, callRaw: dw.callOpenRouterRaw });
+  lastVoiceTrace = r.searches; lastVoiceModel = r.model;
+  return r.text;
 }
 
 // engine.338 — the citizen's answer to the builder's question, filed as his next chapter. Reads Business_Ledger (the

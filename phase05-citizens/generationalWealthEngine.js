@@ -198,6 +198,18 @@ function processGenerationalWealth_(ctx) {
   }
   if (ENGINE61_DIAG) ENGINE61_DIAG.propertyTax = results.propertyTax; // the web trigger's answer carries it (bench reconciliation)
 
+  // Step 2.7 (engine.396 Task 2b): the school quarter, private side — each household with a child 5–17 is
+  // read against its hood's own line, SchoolPath is written, and a private family pays the quarter. Runs
+  // before processEducationCareer_ (same phase), so the child's score snaps this Cycle. Its own error row.
+  try {
+    results.privateSchool = collectPrivateSchool_(ss, ctx, cycle);
+  } catch (schoolErr) {
+    results.privateSchool = { error: schoolErr.message };
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', schoolErr);
+    else Logger.log('collectPrivateSchool_: ' + schoolErr.message);
+  }
+  if (ENGINE61_DIAG) ENGINE61_DIAG.privateSchool = results.privateSchool;
+
   // Step 3: Process inheritance for recent deaths
   var inheritanceResults = processInheritance_(ctx, cycle);
   results.inheritanceProcessed = inheritanceResults.processed;
@@ -368,14 +380,15 @@ function processBankRate_(ctx, cycle) {
 }
 
 // Neighborhood credit as a COST factor: <1 in a rising hood (cheap paydown),
-// >1 in a pressured one (costly paydown, deeper crisis digs). Reads the
+// >1 in a falling one (costly paydown, deeper crisis digs). Reads the
 // Phase-2 S.neighborhoodState load — one-cycle lag by design, zero new reads.
+// engine.403 (ruled 2026-12-12): the hood's HousingPressure is housing demand and never counts
+// against the people who live there — it used to add 3% per point over 7. Momentum alone moves it.
 function creditFactorFor_(nbState, hood) {
   var st = nbState[String(hood || '').trim()];
   if (!st) return 1.0;
   var mom = (typeof st.trajectoryMomentum === 'number') ? st.trajectoryMomentum : 5;
-  var press = (typeof st.housingPressure === 'number') ? st.housingPressure : 5;
-  var f = 1 - (mom - 5) * 0.04 + Math.max(0, press - 7) * 0.03;
+  var f = 1 - (mom - 5) * 0.04;
   return Math.max(0.75, Math.min(1.25, f));
 }
 
@@ -1100,8 +1113,10 @@ function applyUntrackedJobReference_(ctx, hold) {
 // − Employee_Count × Avg_Salary. Off-heritage owner (no LineageId, ENGINE clock,
 // Tier 3–4 — the engine.135 re-pay rule): Income := profit × OWNER_DRAW_SHARE
 // ÷ owners, the books deciding the draw, cut or raise. Heritage owner: Income
-// untouched, NetWorth += max(0, profit) × HERITAGE_GAIN_SHARE ÷ owners ÷ 52 per
-// cycle. Losses are the lifecycle cut's business (Growth_Rate), not this one's.
+// untouched, NetWorth += profit × HERITAGE_GAIN_SHARE ÷ owners ÷ 52 per cycle,
+// a loss included (engine.295 Task 3: signed, summed per owner, NetWorth floored
+// at 0 with one debt level for the overflow). A club's profit is read from its
+// people and running costs (engine.295, clubPayroll_ / clubRunningCosts_).
 // Owners resolve by NAME against the ledger; a POP id in the cell is verified
 // against the name beside it. Blank revenue = no signal, no draw.
 // ════════════════════════════════════════════════════════════════════════════
@@ -1165,6 +1180,103 @@ function businessProfit_(rev, empCount, avgSalary) {
   return Math.round(r - payroll);
 }
 
+// engine.295 Task 1 — THE CLUB BOOKS. A club's Avg_Salary is athlete pay (the pay floor already
+// skips sports sectors, :823-828), so Employee_Count × Avg_Salary reads the Oaks at a $3.9B payroll.
+// A club = a MINT_GAME_TEAMS_ BIZ_ID (processAdvancementIntake.js); it pays the people it pays, each
+// once, one source each: (1) ledger rows employed there whose Status is not deceased / retired /
+// inactive / traded, at their Income — the ledger wins for anyone with a ledger row; (2) roster rows
+// whose POPID is blank or names no ledger row, Salary not `traded`, at the roster Salary
+// (parseRosterSalary_; blank = SPORTS_BASE_SALARY, what the mint would pay them, engine.402);
+// (3) the rest of Employee_Count at the club's staff field median (jobPayTable_ by sectorCategory_,
+// the sports branch = the staff who run the building, engine.307). Read only where profit is read
+// for an owner (applyOwnerDraw_); Avg_Salary on the sheet is not rewritten.
+// The club's roster tab and its S.sportsWeek feed key (applySportsSeason.js deriveSportsWeekFromFeed_).
+var CLUB_BOOKS_ = {
+  'BIZ-00074': { roster: 'Oaks_Roster', feed: 'Oaks' },
+  'BIZ-00005': { roster: 'As_Roster', feed: "A's" }
+};
+var CLUB_PAYROLL_SKIP_STATUS_ = { deceased: true, retired: true, inactive: true, traded: true };
+
+// The club's books entry, or null for every other business (which never reads MINT_GAME_TEAMS_ here).
+// An entry whose id is not on MINT_GAME_TEAMS_ is a code fault and throws; the suite holds the two
+// lists equal (scripts/clubBooks.test.js).
+function clubBooks_(bizId) {
+  var id = String(bizId == null ? '' : bizId).trim();
+  if (!CLUB_BOOKS_.hasOwnProperty(id)) return null;
+  for (var m = 0; m < MINT_GAME_TEAMS_.length; m++) if (MINT_GAME_TEAMS_[m][1] === id) return CLUB_BOOKS_[id];
+  throw new Error('clubBooks_: ' + id + ' is in CLUB_BOOKS_ but not on MINT_GAME_TEAMS_');
+}
+
+// A club's yearly payroll from its people (pure). ledger = { headers, rows } (Simulation_Ledger);
+// rosterRows = the club's roster tab values, header row first. null for a non-club id. Throws when a
+// column the rule reads is missing or the staff field has no catalog band.
+function clubPayroll_(bizId, employeeCount, sector, ledger, rosterRows) {
+  var club = clubBooks_(bizId);
+  if (!club) return null;
+  var id = String(bizId).trim();
+  var h = (ledger && ledger.headers) || [], rows = (ledger && ledger.rows) || [];
+  var iPop = h.indexOf('POPID'), iEmp = h.indexOf('EmployerBizId'), iInc = h.indexOf('Income'), iSt = h.indexOf('Status');
+  if (iPop < 0 || iEmp < 0 || iInc < 0 || iSt < 0) throw new Error('clubPayroll_: Simulation_Ledger needs POPID, EmployerBizId, Income and Status');
+  if (!rosterRows || !rosterRows.length) throw new Error('clubPayroll_: ' + club.roster + ' has no header row');
+  var money = function(v) { return Number(String(v == null ? '' : v).replace(/[$,\s]/g, '')) || 0; };
+  // A roster row with a blank POPID is who engine.402 mints onto the ledger at this club, and nothing writes the new
+  // POPID back to the roster — so a roster row is also matched to this club's ledger rows by name (counted or
+  // skipped for status alike). No First/Last on the ledger: name matching off, POPID matching only.
+  var nameKey = function(f, l) {
+    var raw = String(f || '') + ' ' + String(l || '');
+    return (typeof normalizeCitizenName_ === 'function') ? normalizeCitizenName_(raw) : raw.toLowerCase().replace(/\s+/g, ' ').trim();
+  };
+  var iFirstN = h.indexOf('First'), iLastN = h.indexOf('Last'), byName = iFirstN >= 0 && iLastN >= 0;
+  var onLedger = {}, atClubName = {}, people = 0, pay = 0;
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    if (!row) continue;
+    var pop = String(row[iPop] || '').trim().toUpperCase();
+    if (pop) onLedger[pop] = true;
+    if (String(row[iEmp] || '').trim() !== id) continue;
+    if (byName) { var nk = nameKey(row[iFirstN], row[iLastN]); if (nk) atClubName[nk] = true; }
+    if (CLUB_PAYROLL_SKIP_STATUS_[String(row[iSt] || '').trim().toLowerCase()]) continue;
+    people++; pay += money(row[iInc]);
+  }
+  var hd = rosterRows[0].map(function(x) { return String(x || '').trim(); });
+  var rPop = hd.indexOf('POPID'), rF = hd.indexOf('First'), rL = hd.indexOf('Last'), rS = hd.indexOf('Salary');
+  if (rPop < 0 || rF < 0 || rL < 0 || rS < 0) throw new Error('clubPayroll_: ' + club.roster + ' needs POPID, First, Last and Salary');
+  for (var q = 1; q < rosterRows.length; q++) {
+    var rr = rosterRows[q];
+    if (!rr) continue;
+    var rp = String(rr[rPop] || '').trim().toUpperCase();
+    if (!rp && !String(rr[rF] || '').trim() && !String(rr[rL] || '').trim()) continue; // an empty row
+    if (rp && onLedger[rp]) continue;                                                     // the ledger pays them
+    if (byName && atClubName[nameKey(rr[rF], rr[rL])]) continue;                         // minted at this club (engine.402), or skipped there for status
+    if (String(rr[rS] == null ? '' : rr[rS]).trim().toLowerCase() === 'traded') continue;
+    people++; pay += parseRosterSalary_(rr[rS]) || SPORTS_BASE_SALARY;
+  }
+  var cat = sectorCategory_(sector, true);
+  var band = cat ? jobPayTable_().byCat[cat] : null;
+  if (!band || !(Number(band.med) > 0)) throw new Error('clubPayroll_: no catalog band for ' + id + ' sector "' + sector + '"');
+  var rest = Math.max(0, (Number(employeeCount) || 0) - people);
+  return Math.round(pay + rest * band.med);
+}
+
+// engine.295 Task 1b — a club's running costs: what it spends that is not pay (team and arena
+// operations, promotions), a per-club World_Config dial `clubRunningCosts_<BIZ_ID>`. Absent, blank
+// or not a finite number ≥ 0 = 0. loadConfig_ copies every World_Config row into ctx.config and
+// parseFloats a string cell, so the cell must hold a bare number ("105,000,002" typed as text reads 105).
+function clubRunningCosts_(ctx, bizId) {
+  var key = 'clubRunningCosts_' + String(bizId == null ? '' : bizId).trim();
+  var v = ctx && ctx.config ? ctx.config[key] : undefined;
+  if (v === undefined || v === null || v === '') return 0;
+  var n = typeof v === 'number' ? v : NaN;
+  if (isFinite(n) && n >= 0) return n;
+  Logger.log('clubRunningCosts_: World_Config ' + key + ' is "' + v + '" — not a number ≥ 0, read as 0');
+  return 0;
+}
+
+// A club's profit: revenue − the people payroll − running costs; blank revenue = null (no signal), as businessProfit_.
+function clubProfit_(rev, payroll, runningCosts) {
+  return businessProfit_(rev, 1, (Number(payroll) || 0) + (Number(runningCosts) || 0));
+}
+
 function applyOwnerDraw_(ctx, cycle) {
   var drawShare = null;   // engine.360: read from World_Config at the first business with a profit
   var out = { businesses: 0, owners: 0, paid: 0, gains: 0, unresolved: 0, drawRows: [] }; // engine.390: drawRows = every row the books set a draw for this Cycle
@@ -1173,7 +1285,8 @@ function applyOwnerDraw_(ctx, cycle) {
   var idx = function(n) { return header.indexOf(n); };
   var iPop = idx('POPID'), iFirst = idx('First'), iLast = idx('Last'), iIncome = idx('Income'), iNW = idx('NetWorth'),
       iLin = idx('LineageId'), iStatus = idx('Status'), iTier = idx('Tier'), iClock = idx('ClockMode'),
-      iEcon = idx('EconomicProfileKey'), iLife = idx('LifeHistory'), iLastUpd = idx('LastUpdated'), iHood = idx('Neighborhood');
+      iEcon = idx('EconomicProfileKey'), iLife = idx('LifeHistory'), iLastUpd = idx('LastUpdated'), iHood = idx('Neighborhood'),
+      iDebt = idx('DebtLevel'); // engine.295 Task 3: a loss past NetWorth is one debt level
   if (iPop < 0 || iIncome < 0 || iNW < 0) return out;
   var sheet = ctx.ss ? ctx.ss.getSheetByName('Business_Ledger') : null;
   if (!sheet) return out;
@@ -1181,8 +1294,11 @@ function applyOwnerDraw_(ctx, cycle) {
   if (!data || data.length < 2) return out;
   var bh = data[0];
   var bId = bh.indexOf('BIZ_ID'), bNm = bh.indexOf('Name'), bRev = bh.indexOf('Annual_Revenue'),
-      bCnt = bh.indexOf('Employee_Count'), bSal = bh.indexOf('Avg_Salary'), bKP = bh.indexOf('Key_Personnel');
+      bCnt = bh.indexOf('Employee_Count'), bSal = bh.indexOf('Avg_Salary'), bKP = bh.indexOf('Key_Personnel'),
+      bSec = bh.indexOf('Sector'); // engine.295: a club's staff field
   if (bKP < 0 || bRev < 0 || bCnt < 0 || bSal < 0) return out;
+  // engine.295 Task 2: the club roster tabs, read once a run and only when an owned club row asks (tab → values, null = missing)
+  var clubRosters = {};
 
   var rowByPop = {}, rowByName = {};
   for (var r0 = 0; r0 < rows.length; r0++) {
@@ -1194,6 +1310,7 @@ function applyOwnerDraw_(ctx, cycle) {
     if (key0 && !rowByName[key0]) rowByName[key0] = row0;
   }
   var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
+  var luStamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: LastUpdated in-world, not wall-clock
   // engine.157 (closing the engine.156 seam): heritage treatment needs an ACTIVE
   // line, not just a LineageId — heritageTierByPop_ skips dormant lines. With no
   // Heritage_Ledger sheet (Node harness) the map is null and LineageId alone rules.
@@ -1203,6 +1320,8 @@ function applyOwnerDraw_(ctx, cycle) {
   }
 
   var ownerPay = { rows: [], total: [], names: [] }; // engine.370: off-heritage draw per owner, summed over their businesses
+  var heritageWeek = { rows: [], total: [] };          // engine.295 Task 3: a heritage owner's signed week, summed over their businesses
+  var lossLines = null;                                // engine.295 Task 3: the lifeEvent.business.down pool, read at the first loss
   for (var b = 1; b < data.length; b++) {
     var entries = parseKeyPersonnelOwners_(data[b][bKP]);
     var ownerRows = [];
@@ -1213,7 +1332,37 @@ function applyOwnerDraw_(ctx, cycle) {
       if (ownerRows.indexOf(orow) < 0) ownerRows.push(orow);
     }
     if (!ownerRows.length) continue;
-    var profit = businessProfit_(data[b][bRev], data[b][bCnt], data[b][bSal]);
+    // engine.295 Task 2: a club's profit is read from the people it pays (clubPayroll_) less its running
+    // costs (clubRunningCosts_), never Employee_Count × its athlete Avg_Salary. Every other row: businessProfit_.
+    // A club whose books cannot be read (a missing or unreadable roster tab, a missing column) is skipped loud —
+    // an Engine_Errors row saying why — never read on the old books. Each fire logs the club's books in one line,
+    // so a missing running-costs dial (0) or a text cell that parsed short shows in the run's record.
+    var clubB = clubBooks_(bId >= 0 ? data[b][bId] : '');
+    var profit;
+    if (clubB) {
+      if (clubProfit_(data[b][bRev], 0, 0) === null) continue; // blank revenue: no signal
+      var clubId = String(data[b][bId]).trim();
+      try {
+        if (!clubRosters.hasOwnProperty(clubB.roster)) {
+          var rsh = ctx.ss.getSheetByName(clubB.roster);
+          clubRosters[clubB.roster] = rsh ? rsh.getDataRange().getValues() : null;
+        }
+        if (!clubRosters[clubB.roster]) throw new Error(clubB.roster + ' tab missing');
+        var clubPay = clubPayroll_(clubId, data[b][bCnt], bSec >= 0 ? data[b][bSec] : '', ctx.ledger, clubRosters[clubB.roster]);
+        var clubRun = clubRunningCosts_(ctx, clubId);
+        profit = clubProfit_(data[b][bRev], clubPay, clubRun);
+        Logger.log('applyOwnerDraw_ engine.295 club books: ' + clubId + ' takings $' +
+          Math.round(Number(String(data[b][bRev]).replace(/[$,\s]/g, '')) || 0) + ', people $' + Math.round(clubPay) +
+          ', running costs $' + Math.round(clubRun) + ', profit $' + profit);
+      } catch (clubErr) {
+        var clubMsg = 'applyOwnerDraw_ engine.295: club books unreadable for ' + clubId + ': ' + clubErr.message + ' — its owner term skipped this Cycle';
+        if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-OwnerDraw', new Error(clubMsg));
+        else Logger.log(clubMsg);
+        continue;
+      }
+    } else {
+      profit = businessProfit_(data[b][bRev], data[b][bCnt], data[b][bSal]);
+    }
     if (profit === null) continue; // blank revenue: no signal
     if (drawShare === null) {
       // engine.360 (builder 2026-11-23): the owner's share is a World_Config dial, seeded by ensureEngine356Config_
@@ -1228,19 +1377,38 @@ function applyOwnerDraw_(ctx, cycle) {
       var onLine = iLin >= 0 && String(orw[iLin] || '').trim() !== '' &&
         (activeLine === null || !!activeLine[String(orw[iPop]).trim()]);
       if (onLine) {
-        // heritage: gains on top of income, positive profit only
-        var gain = Math.round(Math.max(0, profit) * HERITAGE_GAIN_SHARE / ownerRows.length / 52);
-        if (gain <= 0) continue;
-        var nw0 = Number(String(orw[iNW]).replace(/[$,\s]/g, '')) || 0;
-        orw[iNW] = nw0 + gain;
-        if (iLastUpd >= 0) orw[iLastUpd] = ctx.now;
-        out.gains++;
+        // heritage: the business's week on top of income — engine.295 Task 3 (ruling 2026-12-11): a loss comes out of
+        // the fortune the way profit goes in. Each business's term is rounded, summed per owner and applied once below,
+        // so a loss and a gain in the same week net before the floor. Each business keeps its own log row.
+        var term = Math.round(profit * HERITAGE_GAIN_SHARE / ownerRows.length / 52);
+        if (term === 0) continue;
+        var hk = heritageWeek.rows.indexOf(orw);
+        if (hk < 0) { heritageWeek.rows.push(orw); heritageWeek.total.push(0); hk = heritageWeek.rows.length - 1; }
+        heritageWeek.total[hk] += term;
+        if (iLastUpd >= 0) orw[iLastUpd] = luStamp;
         ctx.ledger.dirty = true;
-        if (typeof queueAppendIntent_ === 'function') {
-          // C117 gap log: the in-world stamp (was ctx.now, the wall clock) and the owner's name and hood, like every milestone row
-          var gName = ((iFirst >= 0 ? orw[iFirst] : '') + ' ' + (iLast >= 0 ? orw[iLast] : '')).trim();
-          queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, orw[iPop], gName, 'Business-Gain',
-            bizName + ' returned $' + gain + ' to the line this week', iHood >= 0 ? (orw[iHood] || '') : '', cycle]);
+        var gName = ((iFirst >= 0 ? orw[iFirst] : '') + ' ' + (iLast >= 0 ? orw[iLast] : '')).trim();
+        if (term > 0) {
+          out.gains++;
+          if (typeof queueAppendIntent_ === 'function') {
+            // C117 gap log: the in-world stamp (was ctx.now, the wall clock) and the owner's name and hood, like every milestone row
+            queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, orw[iPop], gName, 'Business-Gain',
+              bizName + ' returned $' + term + ' to the line this week', iHood >= 0 ? (orw[iHood] || '') : '', cycle]);
+          }
+          continue;
+        }
+        out.losses = (out.losses || 0) + 1;
+        // The loss row's words come only from the Event_Content_Ledger pool lifeEvent.business.down (no line in code);
+        // an empty pool writes no row (the money still moves). The line is picked by a seeded hash of the owner, the
+        // business and the Cycle — no die (applyOwnerDraw_ draws none; one here would move every later roll).
+        if (lossLines === null) lossLines = eclPoolLines_(ctx.summary || {}, 'lifeEvent.business.down');
+        if (lossLines.length && typeof queueAppendIntent_ === 'function') {
+          var wSum = 0;
+          for (var lw = 0; lw < lossLines.length; lw++) wSum += lossLines[lw].weight;
+          var at = seedUnit_(String(orw[iPop]).trim() + '|' + String(bId >= 0 ? data[b][bId] : '').trim() + '|' + cycle) * wSum, pickL = lossLines.length - 1;
+          for (var lk = 0; lk < lossLines.length; lk++) { at -= lossLines[lk].weight; if (at < 0) { pickL = lk; break; } }
+          queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, orw[iPop], gName, 'Business-Loss',
+            lossLines[pickL].text, iHood >= 0 ? (orw[iHood] || '') : '', cycle]);
         }
         continue;
       }
@@ -1261,13 +1429,28 @@ function applyOwnerDraw_(ctx, cycle) {
     }
   }
   out.drawRows = ownerPay.rows.slice(); // engine.390 (re-review §2.1): the benefit-end pass skips an owner the books pay
+  // engine.295 Task 3: the heritage week, once per owner. NetWorth never goes below 0: a loss bigger than the
+  // fortune sets it to 0 and adds one debt level below DEBT_TOP — the money loop's own overflow (borrowed to cover it).
+  for (var hw = 0; hw < heritageWeek.rows.length; hw++) {
+    var hrow = heritageWeek.rows[hw];
+    var nwAfter = (Number(String(hrow[iNW]).replace(/[$,\s]/g, '')) || 0) + heritageWeek.total[hw];
+    if (nwAfter < 0) {
+      nwAfter = 0;
+      if (iDebt >= 0) {
+        var debtNow = Number(hrow[iDebt]) || 0;
+        if (debtNow < DEBT_TOP) hrow[iDebt] = debtNow + 1;
+      }
+      out.borrowed = (out.borrowed || 0) + 1;
+    }
+    hrow[iNW] = nwAfter;
+  }
   for (var p = 0; p < ownerPay.rows.length; p++) {
     var orw2 = ownerPay.rows[p];
     var draw = ownerPay.total[p];
     var was = Number(orw2[iIncome]) || 0;
     if (draw === was) continue;
     orw2[iIncome] = draw;
-    if (iLastUpd >= 0) orw2[iLastUpd] = ctx.now;
+    if (iLastUpd >= 0) orw2[iLastUpd] = luStamp;
     out.paid++;
     ctx.ledger.dirty = true;
     if (iLife >= 0 && (was <= 0 || Math.abs(draw - was) / was >= 0.10)) {
@@ -1282,7 +1465,7 @@ function applyOwnerDraw_(ctx, cycle) {
       if (lifeO.indexOf(stamp + ' — [' + tagO + '] ' + label) < 0 && lifeO.indexOf(stamp + ' — [Business] ' + label) < 0) orw2[iLife] = (lifeO ? lifeO + '\n' : '') + lineO;
     }
   }
-  if (out.paid || out.gains) Logger.log('applyOwnerDraw_ engine.96 T10: ' + out.businesses + ' businesses, ' + out.owners + ' owners, ' + out.paid + ' paid, ' + out.gains + ' gains, ' + out.unresolved + ' unresolved');
+  if (out.paid || out.gains || out.losses) Logger.log('applyOwnerDraw_ engine.96 T10: ' + out.businesses + ' businesses, ' + out.owners + ' owners, ' + out.paid + ' paid, ' + out.gains + ' gains, ' + (out.losses || 0) + ' losses, ' + (out.borrowed || 0) + ' borrowed, ' + out.unresolved + ' unresolved');
   return out;
 }
 
@@ -1955,6 +2138,205 @@ function homeAnnualTax_(ctx, price) {
 // table are both there to receive it, and never twice inside half a year.
 // No rng.
 // ════════════════════════════════════════════════════════════════════════════
+// ═════════════════════════════════════════════════════════════════════
+// engine.396 Task 2b — THE SCHOOL QUARTER, PRIVATE SIDE (builder 2026-12-10: "private is a citizen expense";
+// the line "Each hood's own", "Always its own"; 2026-12-11 "Quarterly now", SchoolPath header "Yes, add it").
+//   the line   a household's NetWorth = its adult members' NetWorth summed (the tax-day `combined`). A hood's
+//              line = the median of that over every Active household in the hood with an adult. STRICTLY over
+//              → private; at or under → public. A lone household is its own line → public.
+//   the order  every family's path is decided against ONE reading of the lines before any bill is charged —
+//              row order cannot move a line (schoolPathPlan_, pure).
+//   the bill   children aged 5–17 on the ledger under the household (sports-layer rows are not pupils) x
+//              privateSchoolYearlyCost / 4 x the hood's rent ratio, split across the adults by net-worth share
+//              through cityChargeNetWorth_ (a family that cannot cover it borrows by the shock rule), minors
+//              skipped, WealthLevel re-derived, one LifeHistory line per payer. The money leaves the household;
+//              no treasury row.
+//   the mark   Household_Ledger SchoolPath `private` / blank and SchoolPathCycle (the Cycle the path was last
+//              decided) — direct own-tab writes, cells that changed only. The newest SchoolPathCycle is the
+//              once-a-quarter guard (inside half a quarter of it nobody is decided or billed again).
+// privateSchoolYearlyCost 0 = nothing is decided, written or billed, and the child's stamp reads every
+// family as public whatever marks stand (privateSchoolHouseholds_). No rng.
+// ═════════════════════════════════════════════════════════════════════
+var SCHOOL_PATH_COLUMNS_ = ['SchoolPath', 'SchoolPathCycle'];
+function ensureSchoolPathColumn_(sheet, header) {
+  var missing = [];
+  for (var i = 0; i < SCHOOL_PATH_COLUMNS_.length; i++) if (header.indexOf(SCHOOL_PATH_COLUMNS_[i]) === -1) missing.push(SCHOOL_PATH_COLUMNS_[i]);
+  if (!missing.length) return false;
+  var lastCol = sheet.getLastColumn();
+  var short = (lastCol + missing.length) - sheet.getMaxColumns();
+  if (short > 0) sheet.insertColumnsAfter(sheet.getMaxColumns(), short);
+  sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]);
+  Logger.log('generationalWealthEngine: engine.396 appended to Household_Ledger — ' + missing.join(', '));
+  return true;
+}
+// Pure. households: [{ id, hood, nw (adults' NetWorth summed), adults (count), kids (children 5–17) }], every
+// Active household. Returns { lines: {hood: median}, paths: {id: 'private'|'public'} } — paths only for
+// households with a child 5–17 and an adult-bearing hood line.
+function schoolPathPlan_(households) {
+  var byHood = {};
+  for (var i = 0; i < households.length; i++) {
+    var h = households[i];
+    if (!(h.adults > 0) || !h.hood) continue;
+    (byHood[h.hood] = byHood[h.hood] || []).push(h.nw);
+  }
+  var lines = {};
+  for (var hood in byHood) {
+    if (!byHood.hasOwnProperty(hood)) continue;
+    var a = byHood[hood].slice().sort(function(x, y) { return x - y; });
+    var m = Math.floor(a.length / 2);
+    lines[hood] = a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  var paths = {};
+  for (var k = 0; k < households.length; k++) {
+    var f = households[k];
+    if (!(f.kids > 0)) continue;
+    // no adult on the ledger, or a hood with no line: nothing to read the family against → public
+    paths[f.id] = (f.adults > 0 && lines.hasOwnProperty(f.hood) && f.nw > lines[f.hood]) ? 'private' : 'public';
+  }
+  return { lines: lines, paths: paths };
+}
+function collectPrivateSchool_(ss, ctx, cycle) {
+  var results = { quarter: false, families: 0, privateFamilies: 0, children: 0, payers: 0, collected: 0, borrowed: 0, pathChanges: 0 };
+  var yearly = schoolMoneyDial_(ctx, 'privateSchoolYearlyCost', 0, 1000000);
+  var quarterCycles = schoolMoneyDial_(ctx, 'schoolQuarterCycles', 0, 52, true);
+  var offset = schoolMoneyDial_(ctx, 'schoolQuarterOffset', 0, 51, true);
+  if (!(yearly > 0)) return results;
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, 0)) return results;
+  var hhSheet = ss.getSheetByName('Household_Ledger');
+  if (!hhSheet || !ctx.ledger) throw new Error('engine.396 school quarter: Household_Ledger or the ledger missing — nobody decided or billed');
+  var hv = hhSheet.getDataRange().getValues();
+  if (ensureSchoolPathColumn_(hhSheet, hv[0])) hv = hhSheet.getDataRange().getValues();
+  var hh = hv[0];
+  var hj = function(n) { return hh.indexOf(n); };
+  var cId = hj('HouseholdId'), cMem = hj('Members'), cHood = hj('Neighborhood'), cStat = hj('Status'),
+      cPath = hj('SchoolPath'), cPathCycle = hj('SchoolPathCycle');
+  if (cId < 0 || cMem < 0 || cHood < 0 || cPath < 0 || cPathCycle < 0) throw new Error('engine.396 school quarter: Household_Ledger columns missing');
+  var lastDecided = 0;
+  for (var g = 1; g < hv.length; g++) lastDecided = Math.max(lastDecided, Number(hv[g][cPathCycle]) || 0);
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastDecided)) return results;
+  results.quarter = true;
+
+  var header = ctx.ledger.headers, rows = ctx.ledger.rows;
+  var idx = function(n) { return header.indexOf(n); };
+  var iPop = idx('POPID'), iNW = idx('NetWorth'), iDebt = idx('DebtLevel'), iStatus = idx('Status'),
+      iLife = idx('LifeHistory'), iBirth = idx('BirthYear'), iInc = idx('Income'), iHH = idx('HouseholdId'),
+      iWealth = idx('WealthLevel'), iInher = idx('InheritanceReceived'), iClock = idx('ClockMode'), iEcon = idx('EconomicProfileKey');
+  if (iPop < 0 || iNW < 0 || iBirth < 0 || iHH < 0) throw new Error('engine.396 school quarter: POPID / NetWorth / BirthYear / HouseholdId columns missing');
+  var simYear = simYearOf_(ctx, cycle);
+  var live = function(row) { var st = String(row[iStatus] || 'active').toLowerCase(); return !(st === 'deceased' || st === 'inactive' || st === 'traded'); };
+  var rowByPop = {}, kidsByHH = {};
+  for (var r0 = 0; r0 < rows.length; r0++) {
+    var lr = rows[r0];
+    if (!lr || !lr[iPop]) continue;
+    rowByPop[String(lr[iPop]).trim()] = lr;
+    var kby = Number(lr[iBirth]) || 0, kHH = String(lr[iHH] || '').trim();
+    if (!kHH || !(kby > 1900) || !live(lr)) continue;
+    var kAge = simYear - kby;
+    if (kAge < 5 || kAge > 17) continue;
+    // a minor under contract is a professional, not a pupil (the stamp's own skip)
+    if ((iClock >= 0 && String(lr[iClock] || '').trim().toUpperCase() === 'GAME') || (iEcon >= 0 && String(lr[iEcon] || '').trim() === 'SPORTS_OVERRIDE')) continue;
+    kidsByHH[kHH] = (kidsByHH[kHH] || 0) + 1;
+  }
+
+  // one reading of every Active household
+  var households = [], byId = {};
+  for (var q = 1; q < hv.length; q++) {
+    if (cStat >= 0 && String(hv[q][cStat] || '').toLowerCase() !== 'active') continue;
+    var id = String(hv[q][cId] || '').trim();
+    if (!id) continue;
+    var memIds = [];
+    try { memIds = JSON.parse(String(hv[q][cMem] || '[]')); } catch (e) { memIds = []; }
+    var adults = [], combined = 0;
+    for (var m = 0; m < memIds.length; m++) {
+      var mRow = rowByPop[String(memIds[m]).trim()];
+      if (!mRow || !live(mRow)) continue;
+      var by = Number(mRow[iBirth]) || 0;
+      if (by > 1900 && (simYear - by) < 18) continue;
+      var mNW = Number(String(mRow[iNW]).replace(/[$,\s]/g, ''));
+      adults.push({ row: mRow, nw: isFinite(mNW) && mNW > 0 ? mNW : 0 });
+      combined += isFinite(mNW) && mNW > 0 ? mNW : 0;
+    }
+    var rec = { id: id, hood: String(hv[q][cHood] || '').trim(), nw: combined, adults: adults.length, kids: kidsByHH[id] || 0, sheetRow: q + 1, adultRows: adults,
+      wasPath: String(hv[q][cPath] || '').trim().toLowerCase(), wasCycle: hv[q][cPathCycle] };
+    households.push(rec); byId[id] = rec;
+  }
+  var plan = schoolPathPlan_(households);
+  var ratios = schoolRentRatios_(ctx);
+  var stamp = 'Y' + (Math.floor((cycle - 1) / 52) + 1) + 'C' + (((cycle - 1) % 52) + 1);
+
+  // the marks, then the bills — both off the one plan, marks written first. The two columns go back as one column vector each
+  // (the class of updateHouseholdIncomes_), only when a cell in them changed.
+  var pathCol = [], cycleCol = [], pathDirty = false, cycleDirty = false;
+  for (var pc = 1; pc < hv.length; pc++) { pathCol.push([hv[pc][cPath] === undefined ? '' : hv[pc][cPath]]); cycleCol.push([hv[pc][cPathCycle] === undefined ? '' : hv[pc][cPathCycle]]); }
+  var toBill = [], privateIds = {};
+  for (var w = 0; w < households.length; w++) {
+    var f0 = households[w];
+    var path = plan.paths[f0.id];
+    if (path === 'private' && !(ratios[f0.hood] > 0)) {
+      // no rent reading = no bill can be struck; a family nobody bills is not private (a child never reads
+      // the private score unpaid)
+      var noRent = new Error('engine.396 school quarter: ' + f0.id + ' is over the line in ' + f0.hood + ' — no rent reading for the hood, the family stays public this quarter');
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-PrivateSchool', noRent); else Logger.log(noRent.message);
+      path = 'public';
+    }
+    if (path) results.families++;
+    if (path && Number(f0.wasCycle) !== Number(cycle)) { cycleCol[f0.sheetRow - 2][0] = Number(cycle); cycleDirty = true; }
+    if ((path === 'private') !== (f0.wasPath === 'private')) results.pathChanges++;
+    if (path !== 'private') continue;
+    privateIds[f0.id] = true;
+    results.privateFamilies++;
+    results.children += f0.kids;
+    toBill.push(f0);
+  }
+  // every row of the tab: private only if decided private this quarter (a dissolved household's old mark clears)
+  for (var pr = 1; pr < hv.length; pr++) {
+    var want = privateIds[String(hv[pr][cId] || '').trim()] && (cStat < 0 || String(hv[pr][cStat] || '').toLowerCase() === 'active') ? 'private' : '';
+    if (String(pathCol[pr - 1][0] === undefined ? '' : pathCol[pr - 1][0]) !== want) { pathCol[pr - 1][0] = want; pathDirty = true; }
+  }
+  // the marks land before any charge: a throw in the bills cannot leave a charged family unmarked
+  if (pathDirty) hhSheet.getRange(2, cPath + 1, pathCol.length, 1).setValues(pathCol);
+  if (cycleDirty) hhSheet.getRange(2, cPathCycle + 1, cycleCol.length, 1).setValues(cycleCol);
+  for (var b = 0; b < toBill.length; b++) {
+    var f = toBill[b];
+    var ratio = ratios[f.hood];
+    var bill = Math.round(f.kids * yearly / 4 * ratio);
+    if (!(bill > 0)) continue;
+    var billed = 0;
+    for (var a = 0; a < f.adultRows.length; a++) {
+      // the last adult takes the rounding, so the household pays exactly its bill
+      var share = a === f.adultRows.length - 1 ? bill - billed
+        : Math.round(bill * (f.nw > 0 ? f.adultRows[a].nw / f.nw : 1 / f.adultRows.length));
+      billed += share;
+      if (!(share > 0)) continue;
+      var aRow = f.adultRows[a].row;
+      var paid = cityChargeNetWorth_(aRow, iNW, iDebt, share);
+      if (!paid) continue; // a NetWorth that cannot be read is never overwritten
+      results.payers++;
+      results.collected += paid.paid;
+      if (paid.borrowed) results.borrowed++;
+      if (iWealth >= 0) {
+        aRow[iWealth] = deriveWealthLevel_(iInc >= 0 ? (Number(aRow[iInc]) || 0) : 0, iInher >= 0 ? (Number(aRow[iInher]) || 0) : 0,
+          Number(aRow[iNW]) || 0, iDebt >= 0 ? (Number(aRow[iDebt]) || 0) : 0);
+      }
+      if (iLife >= 0) {
+        var life = String(aRow[iLife] || '');
+        aRow[iLife] = (life ? life + '\n' : '') + stamp + ' — [Family] paid $' + paid.paid + ' for the quarter at private school in ' +
+          (f.hood || 'the neighborhood') + ', ' + f.kids + (f.kids === 1 ? ' child' : ' children') +
+          (paid.borrowed ? ' — more than the savings could hold, borrowed to cover it' : '');
+      }
+    }
+  }
+  if (results.payers) ctx.ledger.dirty = true;
+  S_privateSchoolPublish_(ctx, cycle, results, plan);
+  Logger.log('collectPrivateSchool_ engine.396: C' + cycle + ' ' + results.families + ' families read, ' + results.privateFamilies + ' private (' + results.children + ' children), $' + results.collected + ' paid, ' + results.borrowed + ' borrowed');
+  return results;
+}
+function S_privateSchoolPublish_(ctx, cycle, results, plan) {
+  var S = ctx.summary || {};
+  S.privateSchools = { cycle: Number(cycle), families: results.families, privateFamilies: results.privateFamilies, children: results.children,
+    collected: results.collected, borrowed: results.borrowed, pathChanges: results.pathChanges, lines: plan.lines };
+}
+
 function collectPropertyTax_(ss, ctx, cycle) {
   var results = { taxDay: false, households: 0, payers: 0, collected: 0, borrowed: 0, cityTotal: 0, businessTax: 0 };
   var S = ctx.summary || {};
@@ -2225,11 +2607,37 @@ function trackHomeOwnership_(ss, ctx, cycle) {
     if (combinedNW < price * HOME_ELIGIBLE_NW) continue; // can't carry it yet
     if (!homeHoodFloorAdmits_(ctx, hood, combinedNW)) continue; // engine.158: net worth says where you live
     var mortgage = Math.round(price * HOME_MORTGAGE_MONTHLY);
-    if (!homeCarries_(mortgage, cInc >= 0 ? hv[q][cInc] : 0, homeAnnualTax_(ctx, price))) continue; // engine.158: income says how you live there; engine.271: the tax is part of the carry
+    // engine.158: income says how you live there; engine.271: the tax is part of the carry. engine.408 (ruled 2026-12-14:
+    // savings count, still the weekly chance): a household whose members' savings cover the whole price carries it on
+    // its savings — after the 20% down it still holds 0.8 of the price, the line homeDieOwned_ reads as not at risk.
+    // The roll below is unchanged.
+    // agy e408 #1: the test reads what is left after the rounded down payment (debited by member share, each rounded),
+    // so a buyer never closes a hair under the owned side's line and reads at risk the next Cycle.
+    if (!homeCarries_(mortgage, cInc >= 0 ? hv[q][cInc] : 0, homeAnnualTax_(ctx, price))) {
+      if (combinedNW - Math.round(price * HOME_DOWN) - members.length < price * (1 - HOME_DOWN)) continue;
+      results.savingsCarried = (results.savingsCarried || 0) + 1; // reached the roll on savings — not a purchase
+    }
     // engine.157: the head of household's posture multiplies the roll when the house is the goal
     var headPop = cHead >= 0 ? String(hv[q][cHead] || '').trim() : '';
     if (!headPop && memIds.length) headPop = String(memIds[0]).trim();
     var homeF = (typeof maneuverFactor_ === 'function') ? maneuverFactor_(ctx, headPop, 'home') : 1;
+    // engine.286 N31: a household event is every member's (R3, 286 plan :291) — the factor is the
+    // larger of the head's (posture or his own aim) and any member's unblocked HOME aim. Minors never
+    // carry an aim (Phase5-Maneuver). A member without an applied aim does not enter the comparison.
+    if (typeof maneuverAimHit_ === 'function') {
+      for (var am = 0; am < members.length; am++) {
+        var amPop = String(members[am][iPop] || '').trim();
+        if (!amPop || amPop === headPop) continue;
+        var amHit = maneuverAimHit_(ctx, amPop, 'home', null);
+        if (amHit === 'blocked' && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'home.member', 'blocked');
+        if (amHit !== 'applied') continue;
+        var amF = maneuverClimbOdds_(ctx);
+        if (amF > homeF) { // counted only when the member's aim replaced a smaller factor
+          homeF = amF;
+          if (typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'home.member', 'applied');
+        }
+      }
+    }
     // engine.286 Task 2: the home die on a qualified renting household — aura is the rung plus
     // a deep margin over the down payment; size only, never frequency.
     die.renting++;
@@ -2312,8 +2720,8 @@ function trackHomeOwnership_(ss, ctx, cycle) {
   // Step 7 (updateHeritage_) folds these into each line's HomesOwned.
   ctx.summary.homesPurchasedByLine = homesByLine;
 
-  if (results.purchased) {
-    Logger.log('trackHomeOwnership_ engine.65 T2: ' + results.purchased + ' purchases');
+  if (results.purchased || results.savingsCarried) { // agy e408 #2: the savings count logs on a week with no purchase too
+    Logger.log('trackHomeOwnership_ engine.65 T2: ' + results.purchased + ' purchases' + (results.savingsCarried ? '; engine.408: ' + results.savingsCarried + ' reached the roll on savings' : ''));
   }
   return results;
 }
@@ -2573,6 +2981,9 @@ function executeOwnerMove_(ctx, plan, household, memberRows, destHood, cycle) {
   var header = ctx.ledger.headers;
   var iPop = header.indexOf('POPID'), iNW = header.indexOf('NetWorth'),
       iLife = header.indexOf('LifeHistory'), iBirth = header.indexOf('BirthYear');
+  // infrastructure.22: the trade-up down payment is written to NetWorth unguarded; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before the sale moves anything.
+  if (iNW < 0) throw new Error('executeOwnerMove_: Simulation_Ledger missing NetWorth');
   var ids = [];
   for (var m = 0; m < memberRows.length; m++) ids.push(String(memberRows[m][iPop] || '').trim());
   var fromHood = String(household.neighborhood || '').trim();
@@ -2885,6 +3296,11 @@ function updateHeritage_(ss, ctx, cycle) {
       hLastOpen = hIdx('LastBizOpenedCycle');
   if (hTen < 0 || hTierTen < 0 || hPeak < 0 || hStat < 0 || hDorm < 0 || hEmpty < 0 || hLow < 0 || hLastOpen < 0) {
     throw new Error('updateHeritage_ engine.156: Heritage_Ledger is missing a standing/tenure column after the schema arm');
+  }
+  // infrastructure.22: founding, business and tier lines write the ledger's LifeHistory and NetWorth unguarded; a
+  // missing column made row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iNW < 0) {
+    throw new Error('updateHeritage_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iNW < 0 ? 'NetWorth' : ''].filter(String).join(', '));
   }
 
   var lines = {}; // linId -> row array (existing from hv, new built here)

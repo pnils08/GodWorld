@@ -701,6 +701,7 @@ LIFE.water = (function () {
     var top = SK ? SK.top.value.clone() : new T.Color().setHSL(0.62, 0.55 * dull, 0.09);
     var glow = SK ? SK.glow.value.clone() : new T.Color().setHSL(warm / 360, (warm > 180 ? 0.6 : 0.95) * dull, (warm > 180 ? 0.42 : 0.56) * (k.WX === 'clear' ? 1 : 0.5));
     var deep = new T.Color().setHSL((lake ? 212 : 188) / 360, lake ? 0.4 : 0.5, lake ? 0.035 : 0.06);
+    S.deep0 = deep.clone(); // the dusk's depth, kept: the page's light of the day mixes the day's blue into it
     var geo = new T.PlaneGeometry(720, L + 900, 1, 1); geo.rotateX(-PI / 2);
     var mat;
     if (q === 0) mat = new T.MeshBasicMaterial({ color: deep.clone().lerp(low, 0.35) });

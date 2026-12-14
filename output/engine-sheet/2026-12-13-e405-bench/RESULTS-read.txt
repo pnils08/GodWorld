@@ -1,0 +1,40 @@
+
+=== C120 — sightings a [POP-00011,POP-00537,POP-00545] b [POP-00011,POP-00537,POP-00545] (same)
+  POP-00537 Marin Tao | going in 16 | a 16 b 16 (b−a 0) | last seen a 120 b 120
+  POP-01057 Nina Reyes | going in 1 | a 0 b 1 (b−a +1) | last seen a 101 b 101 | predicted to stop fading
+  POP-00543 Derek Obi | going in 3 | a 2 b 3 (b−a +1) | last seen a 109 b 109 | predicted to stop fading
+  POP-00790 Marcus Webb | going in 1 | a 0 b 1 (b−a +1) | last seen a 80 b 80 | predicted to stop fading
+  POP-00533 Travis Coles | going in 31 | a 30 b 31 (b−a +1) | last seen a 96 b 96 | predicted to stop fading
+  POP-00597 Eric Taveras | going in 22 | a 22 b 23 (b−a +1) | last seen a 108 b 108 | predicted to stop fading
+  POP-00599 Jose Colon | going in 2 | a 3 b 4 (b−a +1) | last seen a 90 b 90 | predicted to stop fading
+  POP-00025 Arturo Ramos | going in 14 | a 13 b 14 (b−a +1) | last seen a 106 b 106 | predicted to stop fading
+  POP-00003 Mark Aitken | going in 35 | a 34 b 35 (b−a +1) | last seen a 104 b 104 | predicted to stop fading
+  POP-00033 John Ellis | going in 24 | a 23 b 24 (b−a +1) | last seen a 104 b 104 | predicted to stop fading
+  POP-00018 Benji Dillon | going in 60 | a 59 b 60 (b−a +1) | last seen a 105 b 105 | predicted to stop fading
+  POP-00019 Isley Kelley | going in 27 | a 31 b 32 (b−a +1) | last seen a 106 b 106 | predicted to stop fading
+  POP-00527 Mike Paulson | going in 33 | a 38 b 39 (b−a +1) | last seen a 106 b 106 | predicted to stop fading
+  POP-00008 P Slayer | going in 25 | a 25 b 25 (b−a 0) | last seen a  b  | never sighted
+  POP-00011 Carmen Delaine | going in 25 | a 26 b 26 (b−a 0) | last seen a 120 b 120 | never sighted
+  POP-00153 Jordan Velez | going in 25 | a 25 b 25 (b−a 0) | last seen a  b  | never sighted
+  arm b: no Phase7-FameFade error row
+
+=== C121 — sightings a [POP-00001,POP-00051,POP-00527] b [POP-00001,POP-00051,POP-00527] (same)
+  POP-00537 Marin Tao | going in 16 | a 16 b 16 (b−a 0) | last seen a 120 b 120
+  POP-01057 Nina Reyes | going in 0 (b 1) | a 0 b 1 (b−a +1) | last seen a 101 b 101 | predicted to stop fading
+  POP-00543 Derek Obi | going in 2 (b 3) | a 1 b 3 (b−a +2) | last seen a 109 b 109 | predicted to stop fading
+  POP-00790 Marcus Webb | going in 0 (b 1) | a 0 b 1 (b−a +1) | last seen a 80 b 80 | predicted to stop fading
+  POP-00533 Travis Coles | going in 30 (b 31) | a 29 b 31 (b−a +2) | last seen a 96 b 96 | predicted to stop fading
+  POP-00597 Eric Taveras | going in 22 (b 23) | a 21 b 23 (b−a +2) | last seen a 108 b 108 | predicted to stop fading
+  POP-00599 Jose Colon | going in 3 (b 4) | a 2 b 3 (b−a +1) | last seen a 90 b 90 | predicted to stop fading
+  POP-00025 Arturo Ramos | going in 13 (b 14) | a 12 b 14 (b−a +2) | last seen a 106 b 106 | predicted to stop fading
+  POP-00003 Mark Aitken | going in 34 (b 35) | a 33 b 35 (b−a +2) | last seen a 104 b 104 | predicted to stop fading
+  POP-00033 John Ellis | going in 23 (b 24) | a 22 b 24 (b−a +2) | last seen a 104 b 104 | predicted to stop fading
+  POP-00018 Benji Dillon | going in 59 (b 60) | a 58 b 60 (b−a +2) | last seen a 105 b 105 | predicted to stop fading
+  POP-00019 Isley Kelley | going in 31 (b 32) | a 30 b 32 (b−a +2) | last seen a 106 b 106 | predicted to stop fading
+  POP-00527 Mike Paulson | going in 38 (b 39) | a 38 b 40 (b−a +2) | last seen a 121 b 121 | predicted to stop fading
+  POP-00008 P Slayer | going in 25 | a 25 b 25 (b−a 0) | last seen a  b  | never sighted
+  POP-00011 Carmen Delaine | going in 26 | a 26 b 26 (b−a 0) | last seen a 120 b 120 | never sighted
+  POP-00153 Jordan Velez | going in 25 | a 25 b 25 (b−a 0) | last seen a  b  | never sighted
+  arm b: no Phase7-FameFade error row
+
+read: no failure

@@ -1,0 +1,343 @@
+{
+ "Advancement_Intake1": {
+  "v": "IDENTICAL"
+ },
+ "Arc_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "As_Player_Data": {
+  "v": "IDENTICAL"
+ },
+ "As_Roster": {
+  "v": "IDENTICAL"
+ },
+ "Bay_Tribune_Oakland": {
+  "v": "IDENTICAL"
+ },
+ "Business_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Business_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Business_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Care_Justice_Census": {
+  "v": "IDENTICAL"
+ },
+ "Carry_Forward_Store": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "UpdatedAt"
+  ]
+ },
+ "Casino_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Chaos_Cars": {
+  "v": "IDENTICAL"
+ },
+ "Chicago_Citizens": {
+  "v": "IDENTICAL"
+ },
+ "Chicago_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Chicago_Sports_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Citizen_Archive": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "LastUpdated"
+  ]
+ },
+ "Citizen_Media_Usage": {
+  "v": "IDENTICAL"
+ },
+ "Citizen_Usage_Intake": {
+  "v": "IDENTICAL"
+ },
+ "City_Treasury": {
+  "v": "IDENTICAL"
+ },
+ "Civic_Office_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Civic_Sweep_Report": {
+  "v": "IDENTICAL"
+ },
+ "Community_Programs": {
+  "v": "IDENTICAL"
+ },
+ "Content_Telemetry": {
+  "v": "IDENTICAL"
+ },
+ "Crime_Metrics": {
+  "v": "IDENTICAL"
+ },
+ "Cultural_Ledger": {
+  "v": "DIFFERENT",
+  "rowsA": 58,
+  "rowsB": 58,
+  "onlyA": 1,
+  "onlyB": 1,
+  "egA": [
+   "[\"CUL-CE7B53FD\",\"Ricky Wilton\",\"UNDOCKED pilot\",\"unknown\",\"Other\",\"Active\",\"POP-00215\",120,120,1,1,\"rising\",\"SystemEngine\",1,\"Local\",\"Baylight District\",\"\",\"\",\"early-season\"]"
+  ],
+  "egB": [
+   "[\"CUL-151AA714\",\"Ricky Wilton\",\"UNDOCKED pilot\",\"unknown\",\"Other\",\"Active\",\"POP-00215\",120,120,1,1,\"rising\",\"SystemEngine\",1,\"Local\",\"Baylight District\",\"\",\"\",\"early-season\"]"
+  ]
+ },
+ "Cycle_Packet": {
+  "v": "IDENTICAL"
+ },
+ "Cycle_Seeds": {
+  "v": "IDENTICAL"
+ },
+ "Cycle_Weather": {
+  "v": "IDENTICAL"
+ },
+ "Dashboard": {
+  "v": "IDENTICAL"
+ },
+ "Dial_Moves": {
+  "v": "IDENTICAL"
+ },
+ "Dial_Pulse": {
+  "v": "IDENTICAL"
+ },
+ "Domain_Tracker": {
+  "v": "IDENTICAL"
+ },
+ "Economic_Parameters": {
+  "v": "IDENTICAL"
+ },
+ "Edition_Coverage_Ratings": {
+  "v": "IDENTICAL"
+ },
+ "Election_Log": {
+  "v": "IDENTICAL"
+ },
+ "Employment_Roster": {
+  "v": "IDENTICAL"
+ },
+ "Engine_Errors": {
+  "v": "IDENTICAL"
+ },
+ "Engine_Run_Log": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "StartedAt",
+   "RecordJSON"
+  ]
+ },
+ "Event_Arc_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Event_Content_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Event_Wiring_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Faith_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Faith_Organizations": {
+  "v": "IDENTICAL"
+ },
+ "Family_Relationships": {
+  "v": "IDENTICAL"
+ },
+ "Generic_Citizens": {
+  "v": "IDENTICAL"
+ },
+ "Health_Cause_Queue": {
+  "v": "IDENTICAL"
+ },
+ "Heritage_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Hospital_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Household_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Initiative_Tracker": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "LastUpdated"
+  ]
+ },
+ "Intake": {
+  "v": "IDENTICAL"
+ },
+ "Judicial_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "LifeHistory_Archive": {
+  "v": "IDENTICAL"
+ },
+ "LifeHistory_Log": {
+  "v": "IDENTICAL"
+ },
+ "MLB_Game_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Media_Briefing": {
+  "v": "IDENTICAL"
+ },
+ "Media_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Media_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "NBA_Game_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Neighborhood_Demographics": {
+  "v": "IDENTICAL"
+ },
+ "Neighborhood_Map": {
+  "v": "IDENTICAL"
+ },
+ "Oakland_Sports_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Oaks_Roster": {
+  "v": "IDENTICAL"
+ },
+ "Press_Drafts": {
+  "v": "IDENTICAL"
+ },
+ "Reflection_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Relationship_Bond_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Relationship_Bond_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Relationship_Bonds": {
+  "v": "IDENTICAL"
+ },
+ "Riley_Digest": {
+  "v": "DIFFERENT",
+  "rowsA": 118,
+  "rowsB": 118,
+  "onlyA": 1,
+  "onlyB": 1,
+  "egA": [
+   "[120,0,920,3113,\"\",\"high-signal\",\"High event volume (11); Elevated activity; 53 high-priority story hooks; Wide domain spread (7 active); Domain saturation (4 in one domain).\",\"minor-variance\",4,\"elevated-activity\",\"none\",37,\"{\\\"tv\\\":[\\\"UNDOCKED\\\",\\\"Cultural Spotlight\\\",\\\"Breaking Bulletin\\\",\\\"Spring Lineup\\\",\\\"A's Franchise Spotlight\\\",\\\"Building a Franchise from Scratch\\\",\\\"The Ty Jerome (PG) In"
+  ],
+  "egB": [
+   "[120,0,920,3113,\"\",\"high-signal\",\"High event volume (11); Elevated activity; 53 high-priority story hooks; Wide domain spread (7 active); Domain saturation (4 in one domain).\",\"minor-variance\",4,\"elevated-activity\",\"none\",37,\"{\\\"tv\\\":[\\\"UNDOCKED\\\",\\\"Cultural Spotlight\\\",\\\"Breaking Bulletin\\\",\\\"Spring Lineup\\\",\\\"A's Franchise Spotlight\\\",\\\"Building a Franchise from Scratch\\\",\\\"The Ty Jerome (PG) In"
+  ]
+ },
+ "Ripple_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Simulation_Calendar": {
+  "v": "IDENTICAL"
+ },
+ "Simulation_Ledger": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "LastUpdated"
+  ]
+ },
+ "Sports_Calendar": {
+  "v": "IDENTICAL"
+ },
+ "Spot_Diag": {
+  "v": "IDENTICAL"
+ },
+ "Spot_Picks": {
+  "v": "IDENTICAL"
+ },
+ "Story_Hook_Deck": {
+  "v": "DIFFERENT",
+  "rowsA": 2431,
+  "rowsB": 2431,
+  "onlyA": 61,
+  "onlyB": 61,
+  "egA": [
+   "[120,\"719e7e17\",\"cluster\",\"FAITH\",\"\",3,\"Heavy faith activity this cycle. Multiple incidents creating a pattern. Deep-dive opportunity.\",\"\",\"Culture Desk\",\"Elliot Graye\",\"general coverage\",\"Voice: Measured, pastoral, morally serious\\nOpening: A quiet scene inside a congregation or a kitchen-table dilemma\\nThemes: Faith, Congregations, Family covenant, Moral questions, Quiet devotion\\nMode: Allow mo",
+   "[120,\"9b67efd1\",\"demographic\",\"BUSINESS\",\"Baylight District\",3,\"Unemployment in Baylight District up 13%. Economic stress story. Who's affected and why?\",\"\",\"Business Desk\",\"Jordan Velez\",\"baseline context piece\",\"Voice: Neutral, structured, numbers-first\\nMode: Allow more narrative depth.\",\"medium\"]",
+   "[120,\"f62b1763\",\"signal\",\"SPORTS\",\"\",2,\"Multiple sports signals detected. Could be coincidence or early pattern.\",\"\",\"Sports Desk\",\"P Slayer\",\"conflict/tension coverage\",\"Voice: Raw, passionate, unapologetically fan-voiced\\nOpening: Confrontational or sensory - city sounds, smells, fan experiences\\nThemes: Heartbeat, Pulse, Fight, Loyalty, This city, Noise\\nSample: \\\"Oakland's got a pulse, even wh"
+  ],
+  "egB": [
+   "[120,\"e308fcbd\",\"cluster\",\"FAITH\",\"\",3,\"Heavy faith activity this cycle. Multiple incidents creating a pattern. Deep-dive opportunity.\",\"\",\"Culture Desk\",\"Elliot Graye\",\"general coverage\",\"Voice: Measured, pastoral, morally serious\\nOpening: A quiet scene inside a congregation or a kitchen-table dilemma\\nThemes: Faith, Congregations, Family covenant, Moral questions, Quiet devotion\\nMode: Allow mo",
+   "[120,\"afde1a94\",\"demographic\",\"BUSINESS\",\"Baylight District\",3,\"Unemployment in Baylight District up 13%. Economic stress story. Who's affected and why?\",\"\",\"Business Desk\",\"Jordan Velez\",\"baseline context piece\",\"Voice: Neutral, structured, numbers-first\\nMode: Allow more narrative depth.\",\"medium\"]",
+   "[120,\"f20ef10f\",\"signal\",\"SPORTS\",\"\",2,\"Multiple sports signals detected. Could be coincidence or early pattern.\",\"\",\"Sports Desk\",\"P Slayer\",\"conflict/tension coverage\",\"Voice: Raw, passionate, unapologetically fan-voiced\\nOpening: Confrontational or sensory - city sounds, smells, fan experiences\\nThemes: Heartbeat, Pulse, Fight, Loyalty, This city, Noise\\nSample: \\\"Oakland's got a pulse, even wh"
+  ]
+ },
+ "Story_Seed_Deck": {
+  "v": "IDENTICAL"
+ },
+ "Story_Seed_Deck_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Story_Seed_Deck_v3_legacy": {
+  "v": "IDENTICAL"
+ },
+ "Storyline_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Texture_Trigger_Log": {
+  "v": "IDENTICAL"
+ },
+ "Transit_Metrics": {
+  "v": "IDENTICAL"
+ },
+ "Undocked_Draw": {
+  "v": "IDENTICAL"
+ },
+ "Undocked_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Undocked_Standings": {
+  "v": "IDENTICAL"
+ },
+ "WorldEvents_Ledger": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "Timestamp"
+  ]
+ },
+ "WorldEvents_V3_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "World_Config": {
+  "v": "DIFFERENT",
+  "rowsA": 391,
+  "rowsB": 398,
+  "onlyA": 1,
+  "onlyB": 8,
+  "egA": [
+   "[\"lastRun\",46367.0565840162,\"engine fills\"]"
+  ],
+  "egB": [
+   "[\"lastRun\",46367.06464408565,\"engine fills\"]",
+   "[\"privateSchoolQuality\",10,\"engine.396 the SchoolQuality a child aged 5-17 carries while their household is on the private path (Household_Ledger SchoolPath = private); a public child carries the hood SchoolQualityIndex\"]",
+   "[\"settleHouseholdTwoAt\",140000,\"engine.396 18th-birthday draw: HouseholdIncome at or over this adds 2 to the draw\"]"
+  ]
+ },
+ "World_Drift_Report": {
+  "v": "IDENTICAL"
+ },
+ "World_Population": {
+  "v": "IDENTICAL"
+ },
+ "Youth_Events": {
+  "v": "IDENTICAL"
+ },
+ "_CycleCheckpoint": {
+  "v": "IDENTICAL"
+ }
+}

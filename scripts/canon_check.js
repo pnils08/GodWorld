@@ -1,4 +1,4 @@
-const sheets = require('./lib/sheets');
+const sheets = require('../lib/sheets');
 
 async function canon() {
   // 1. Civic Office Ledger — check Rivera vs Rivers, all council members

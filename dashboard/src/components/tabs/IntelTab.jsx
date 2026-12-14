@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Zap, GitBranch, BookOpen } from 'lucide-react';
+import { Zap, GitBranch } from 'lucide-react';
 import { Card, SectionHeader, Badge } from '../ui';
 
 const domainTone = {
@@ -20,13 +20,7 @@ const phaseTone = {
   resolved: 'good',
 };
 
-const priorityTone = {
-  high: 'bad',
-  medium: 'warn',
-  low: 'default',
-};
-
-export default function IntelTab({ hooks, arcs, storylines }) {
+export default function IntelTab({ hooks, arcs }) {
   return (
     <div className="space-y-6 pb-20">
       <div>
@@ -51,17 +45,6 @@ export default function IntelTab({ hooks, arcs, storylines }) {
         />
         {(arcs?.arcs || []).slice(0, 10).map((arc, i) => (
           <ArcCard key={i} arc={arc} />
-        ))}
-      </div>
-
-      <div>
-        <SectionHeader
-          title="Active Storylines"
-          sub={`${storylines?.total || 0} total`}
-          right={<BookOpen size={14} className="text-good" />}
-        />
-        {(storylines?.storylines || []).slice(0, 15).map((sl, i) => (
-          <StorylineCard key={i} storyline={sl} />
         ))}
       </div>
     </div>
@@ -122,29 +105,6 @@ function ArcCard({ arc }) {
           <div className={`h-full rounded-full ${barColor}`} style={{ width: `${tensionWidth}%` }} />
         </div>
         <span className="text-[11px] font-mono text-faint">{tension.toFixed(1)}</span>
-      </div>
-    </Card>
-  );
-}
-
-function StorylineCard({ storyline }) {
-  return (
-    <Card className="mb-2">
-      <div className="flex justify-between items-start mb-1">
-        <Badge tone={priorityTone[storyline.priority] || 'default'}>
-          {storyline.priority} · {storyline.type}
-        </Badge>
-        <span className="text-[11px] font-mono text-faint">C{storyline.cycleAdded}</span>
-      </div>
-      <p className="text-sm text-text leading-relaxed">{storyline.description}</p>
-      <div className="flex flex-wrap gap-2 mt-1.5 text-[11px]">
-        {storyline.relatedCitizens && (
-          <span className="text-accent">{storyline.relatedCitizens}</span>
-        )}
-        {storyline.neighborhood && <span className="text-dim">{storyline.neighborhood}</span>}
-        {storyline.desks?.length > 0 && (
-          <span className="text-faint">{storyline.desks.join(', ')}</span>
-        )}
       </div>
     </Card>
   );

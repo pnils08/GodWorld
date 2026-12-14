@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[
+  {
+    "pop": "POP-00045",
+    "name": "Eric Clove",
+    "quote": "I don't have a real memory of that evening — so I can't describe it as if I were there. The only thing I can tell you is that it's the kind of thing Kelvon and I do: a glove, no clock, and we keep going until you can't track the ball anymore. But the actual details of that night, I'd be making them up, and I'd rather not do that with you, Tanya.",
+    "disp": "casually interested in the teams; somewhat curious; somewhat warm",
+    "recorded": false,
+    "fallback": null
+  }
+]

@@ -35,8 +35,9 @@ function advanceSimulationCalendar_(ctx) {
 
   var rng = safeRand_(ctx);
 
-  var sheet = ctx.ss.getSheetByName('Simulation_Calendar');
-  if (!sheet) return;
+  // infrastructure.22: a missing tab was a silent return — the Cycle ran with no calendar (season, holiday, month
+  // unset) and no row saying why. The tab exists live, so this never throws today; if it goes, safePhaseCall_ logs it.
+  var sheet = requireTab_(ctx.ss, 'Simulation_Calendar');
 
   var S = ctx.summary;
 

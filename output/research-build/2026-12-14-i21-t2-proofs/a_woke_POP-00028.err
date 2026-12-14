@@ -1,0 +1,3 @@
+[tokens] call 1: model=tencent/hy4-flash prompt=2038 completion=102
+[batch] POP-00028 answered on tencent/hy4-flash
+[tokens] batch total: 1 calls, prompt=2038, completion=102

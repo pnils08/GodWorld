@@ -1,0 +1,14 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+{
+  "popId": "POP-00005",
+  "name": "Mags Corliss",
+  "nh": "Lake Merritt",
+  "occ": "Editor-in-Chief",
+  "disposition": "driven, hard to sit still; magnetic, center of every room; curious, open to new things; steady, hard to shake; close to family; a real fan, plans around games; somewhat warm",
+  "text": "This week was a good one, though it was quieter than most of mine.\n\nEaster week has had people downtown in good coats, and the air has been clear and cool. Robert and I stood at the lake rail the other night for a long while and hardly said anything. After thirty-some years that's one of the better ways to spend an evening. I played catch with him until we couldn't see the ball anymore. I called him in the middle of the week just to hear how it had gone, and I'm not sure why I'd waited so long to do that.\n\nAt work, I've spent the week on the Fruitvale question. I'm not a writer. My job is deciding what the paper carries and what it doesn't. The question is why the Transit Hub keeps getting stuck, and I think I finally have the answer. It isn't concrete, money or a contractor. Trevor went out there and came back with the start of something more. Someone at the Hub sat down with him and explained what a finished answer to the neighbors would look like. The first answered letter still hasn't been written, but he knows who will write it. That's more than anyone has given that neighborhood in a while. They've been patient because nobody left them another choice.\n\nI also stayed late with Pilar to finish a project that was due in the morning. I asked Malot how he'd handle a problem, and I made myself listen to the answer. I'm not always good at that.\n\nI'll admit I've been carrying an old slight around. I went back over it on the walk home and it had kept every edge. I'm not proud of that, and I don't have a tidy ending for it.\n\nAnd the A's are back in camp. I'm already planning my evenings around the schedule, as usual. The Oaks have won five straight, and Henderson's 25 off the bench was a joy to watch. I can't tell you how Leo Valdez will do catching that staff, but I'm going to enjoy finding out.",
+  "usage": {
+    "completion": 721,
+    "maxTokens": 260,
+    "finish": "stop"
+  }
+}

@@ -70,13 +70,16 @@ for (const [c, expected] of FIXTURES) {
       { desk: 'sports', cls: 'major', domain: 'SPORTS', hood: 'Fruitvale', what: 'x', why: 'y', citizens: 'POP-1', magnitude: 0.28 },
       { desk: 'culture', cls: 'major', domain: 'COMMUNITY', hood: 'West Oakland', what: 'x', why: 'y', citizens: 'POP-2', magnitude: 8 }
     ],
-    hoods: [{ name: 'West Oakland', displacement: 8, gentriPhase: 'accelerating' }, { name: 'Rockridge', displacement: 0, gentriPhase: '' }]
+    hoods: [{ name: 'West Oakland', housingDemand: 10, trajectory: 'growth' }, { name: 'Rockridge', housingDemand: 0, trajectory: '' }]
   };
   const a = d.draftStub(facts), b = d.draftStub(facts);
   check('stub deterministic', JSON.stringify(a) === JSON.stringify(b));
-  check('stub drafts from pressure + seeds + weather', a.length >= 3);
-  check('stub gates the pressure line to the pressured hood',
-    a.some(c => c.conditions.indexOf('hood=West Oakland') === 0 && c.conditions.indexOf('displacement>=6') > 0));
+  check('stub drafts from seeds + weather', a.length >= 2);
+  // engine.403 (ruled 2026-12-12): a hood's housing number is demand; it drafts no line and nothing is gated on displacement
+  check('stub drafts nothing from the housing number: no displacement gate, no nbhdState line, at demand 10',
+    a.every(c => !/displacement/.test(c.conditions) && !/^nbhdState\./.test(c.poolKey) && !/moving trucks|pricing a move/.test(c.text)));
+  check('the model is not offered displacement: not in the facts, not in the gate list',
+    !/displacement|gentriPhase/.test(require('fs').readFileSync(require('path').join(__dirname, 'draftContentRows.js'), 'utf8').replace(/\/\/.*$/gm, '').replace(/^\s*\*.*$/gm, '')));
   check('every stub row passes the loader', a.every(c => d.loaderAccepts({ ...c, tags: d.ensureAutoTag(c.tags) }, 'no') || c.kind === 'fragment' ? d.loaderAccepts({ ...c, tags: d.ensureAutoTag(c.tags) }, 'no') : false));
 }
 

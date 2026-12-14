@@ -329,7 +329,7 @@ async function wakeForInterview(c, ownWake, cycle) {
 }
 
 async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preText, preKind, preScore, preMax, pageKey, evidenceBound,
-  interviewMode, livedContextAllowed, ownLife, ownWake, model, daypart, timeoutMs }) {
+  interviewMode, livedContextAllowed, ownLife, ownWake, model, daypart, timeoutMs, askClock }) {
   // daypart: the label the answer is recorded under (default PRESS; a council door-knock records CANVASS — agy canvass #1)
   const label = daypart || 'PRESS';
   const c = pool.find((p) => p.popId === popId);
@@ -430,7 +430,12 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
   let spokenModel = null;
   let text;
   if (preText != null) text = String(preText);
-  else ({ text, model: spokenModel } = await answerFor(c, system, user, { woke: !!woke, evidenceBound, maxTokens, timeoutMs, model }));
+  else {
+    // askClock (a --batch ask): the speak deadline is set now, after the reads — start() throws when the share is too small
+    const limit = askClock ? askClock.start() : timeoutMs;
+    try { ({ text, model: spokenModel } = await answerFor(c, system, user, { woke: !!woke, evidenceBound, maxTokens, timeoutMs: limit, model })); }
+    finally { if (askClock) askClock.end(); }
+  }
   if (!text) { const e = new Error('empty generation'); e.code = 3; throw e; }
 
   // S389 — unwrap the evidence-mode envelope BEFORE anything records it. `text` stays
@@ -541,41 +546,65 @@ async function runBatch(batchPath, cycle) {
   }
   if (!Array.isArray(entries)) { console.error('citizenVoice: batch file must be a JSON array'); process.exit(1); }
 
+  const startedAt = Date.now() - Math.round(process.uptime() * 1000);   // the batch clock is the process's (agy 12-13 #1): the desk's limit counts from spawn
   const pool = await buildPool({ shapedMin: 0, lifeMinChars: 0 });
-  const out = await voiceBatch(entries, { pool, cycle });
+  const out = await voiceBatch(entries, { pool, cycle, startedAt });
   console.error(`[tokens] batch total: ${usageTotals.calls} calls, prompt=${usageTotals.prompt}, completion=${usageTotals.completion}`);
   console.log(JSON.stringify(out, null, 2));
 }
 
-// infrastructure.21 Task 2 cut 1 fold 2: the desk runs a whole --batch under a 600 s limit (cron-desk-run.js
-// runCitizenQuotePass and the quote pre-pass, execFileSync timeout 600000). Each ask now gets a deadline from what the batch
-// has left: min(120 s, (540 s − elapsed) / asks left, this one included), so a slow ask cannot take the batch past the
-// desk's limit. An ask whose share is under 20 s is not started — a call-failed entry, said on stderr with its POPID.
-// The deadline covers the voice call (speak, D4); the ask's sheet and page reads before it count against the batch, not it.
-const BATCH_WALL_MS = 540000, BATCH_ASK_MAX_MS = 120000, BATCH_ASK_MIN_MS = 20000;
-function batchAskBudget(elapsedMs, asksLeft) {
-  return Math.min(BATCH_ASK_MAX_MS, Math.max(0, BATCH_WALL_MS - elapsedMs) / Math.max(1, asksLeft));
+// infrastructure.21 Task 2 cut 1 fold 2, re-cut on agy's diff review (2026-12-13 #1): the desk runs a whole --batch under a
+// 600 s kill (cron-desk-run.js runCitizenQuotePass and the quote pre-pass, execFileSync timeout 600000), and a kill loses
+// every answer (stdout is printed once, at the end). The batch has a 480 s wall counted from the process's start (pool
+// build included). An ask's speak deadline is set when its voice is about to start — after its reads — as its share of
+// what is left once the time outside speak is held back: min(120 s, (wall − now − R × (asks after it + 1)) ÷ (asks after
+// it + 1)), where R, the reserve, is the most an ask spends outside speak (its reads before, its record after):
+// max(30 s, the mean of the asks done so far). With every ask's reads + record inside R the batch ends by the wall; one
+// ask over R overruns by its excess and the next asks' shares shrink. A share under 20 s is not spoken — its reads are
+// done, nothing is recorded; a call-failed entry, said on stderr with its POPID.
+const BATCH_WALL_MS = 480000, BATCH_ASK_MAX_MS = 120000, BATCH_ASK_MIN_MS = 20000, BATCH_RESERVE_MIN_MS = 30000;
+// the reserve: max(30 s, the mean time outside speak of the asks done so far)
+function batchReserve(outside) {
+  const done = (outside || []).filter((x) => Number.isFinite(x));
+  return Math.max(BATCH_RESERVE_MIN_MS, done.length ? done.reduce((a, b) => a + b, 0) / done.length : 0);
 }
-// entries -> the batch's result lines. o: { pool, cycle, voiceOne?, now? } (the last two: tests)
+// the speak share at speak start: leftMs to the wall, reserveMs, asksAfter (asks after this one)
+function batchSpeakShare(leftMs, reserveMs, asksAfter) {
+  const n = Math.max(0, asksAfter) + 1;
+  return Math.min(BATCH_ASK_MAX_MS, (leftMs - reserveMs * n) / n);
+}
+function notSpoken(shareMs) {
+  const e = new Error('no time left in the batch (' + (Math.max(0, shareMs) / 1000).toFixed(1) + ' s for the voice)');
+  e.notSpoken = true;
+  return e;
+}
+// entries -> the batch's result lines. o: { pool, cycle, startedAt?, voiceOne?, now? } (the last two: tests)
 async function voiceBatch(entries, o) {
   const voice = o.voiceOne || voiceOne;
   const now = o.now || Date.now;
-  const startedAt = now();
+  const wallEnd = (o.startedAt != null ? o.startedAt : now()) + BATCH_WALL_MS;
+  const outside = [];   // each finished ask's time outside speak (reads + record)
   const out = [];
   for (let i = 0; i < entries.length; i++) {
     const entry = entries[i];
     const pop = String(entry.pop || '').toUpperCase();
     const base = { pop, name: null, quote: null, disp: null, recorded: false, fallback: null };
     if (!pop || !entry.ask) { out.push({ ...base, fallback: 'call-failed: missing pop/ask' }); continue; }
-    const budget = batchAskBudget(now() - startedAt, entries.length - i);
-    if (budget < BATCH_ASK_MIN_MS) {
-      out.push({ ...base, fallback: 'call-failed: no time left in the batch' });
-      console.error(`[batch] ${pop} fallback: not started — ${(budget / 1000).toFixed(1)} s left for it in the batch`);
-      continue;
-    }
+    const askStart = now();
+    let speakStart = null, speakMs = 0;
+    // voiceOne calls start() just before the voice (after the reads) and end() when it returns or throws
+    const askClock = {
+      start: () => {
+        speakStart = now();
+        const share = batchSpeakShare(wallEnd - speakStart, batchReserve(outside), entries.length - i - 1);
+        if (!(share >= BATCH_ASK_MIN_MS)) throw notSpoken(share);
+        return Math.floor(share);
+      },
+      end: () => { if (speakStart != null) speakMs = now() - speakStart; },
+    };
     try {
       const r = await voice(o.pool, pop, entry.ask, {
-        timeoutMs: Math.floor(budget),   // the ask's deadline (speak's deadlineMs; generate's limit on the reporter morning)
+        askClock,   // the ask's speak deadline (speak's deadlineMs; generate's limit on the reporter morning), set at speak start
         cycle: o.cycle,
         maxTokens: Number(entry.maxTokens) || 260,
         record: !!entry.record && !DRY,
@@ -592,7 +621,9 @@ async function voiceBatch(entries, o) {
       console.error(`[batch] ${pop} answered on ${r.model || '-'}${r.recorded ? ' (recorded)' : ''}`);
     } catch (e) {
       out.push({ ...base, fallback: e.code === 2 ? 'no-dials' : 'call-failed: ' + e.message });
-      console.error(`[batch] ${pop} fallback: ${e.code === 2 ? 'no-dials' : e.message}`);
+      console.error(`[batch] ${pop} fallback: ${e.code === 2 ? 'no-dials' : (e.notSpoken ? 'not spoken — ' : '') + e.message}`);
+    } finally {
+      outside.push(now() - askStart - speakMs);
     }
   }
   return out;
@@ -653,4 +684,4 @@ if (require.main === module) { installReadMemo(); (async () => {
 function clearRunCache() { RUN_CACHE.clear(); showNights = null; require('/root/GodWorld/lib/wakePerception').clearLifeLogMemo(); }
 module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS,
   speakAnswer, answerFor, usageTotals, lastCallOf: () => lastCall,
-  voiceBatch, batchAskBudget, BATCH_WALL_MS, BATCH_ASK_MAX_MS, BATCH_ASK_MIN_MS };   // fold 2: the batch's per-ask deadline   // infrastructure.21 Task 2 cut 1: the citizen's answer call and its accounting (suite)
+  voiceBatch, batchReserve, batchSpeakShare, BATCH_WALL_MS, BATCH_ASK_MAX_MS, BATCH_ASK_MIN_MS, BATCH_RESERVE_MIN_MS };   // infrastructure.21 Task 2 cut 1: the answer call, its accounting and the batch deadline (suites)

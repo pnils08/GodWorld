@@ -103,6 +103,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.407 | Club owners are paid from owning the club: the Ramones (A's) draw from the A's books, not a salary. Opened 12-13 on his word; read the owner draw first | ready | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
+| engine.408 | An owner family with the wealth owns its home: the Ramones rent in Lake Merritt. Opened 12-13 on his word; read the home-purchase path first | ready | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

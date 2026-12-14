@@ -50,6 +50,7 @@ pointers:
 |---|---|---|---|
 | Household code read (reconcile, income pass, SpouseId readers) | Sonnet subagent | in-session 2026-12-13 (not filed) | read-only — step 1 key and the income-pass order checked in code |
 | Diff review of `120dd0eda` | agy | [[../../output/antigravity/2026-12-13-review-e406-spouse-household]] | HOLD → folded (see Agreed A3–A7) |
+| Re-review of the fold `120dd0eda..9a67671b2` | agy | [[../../output/antigravity/2026-12-13-rereview-e406-spouse-household]] | PASS — four NOTEs, none to fix; one-way SpouseId placed by neither pass (live: 0 one-way, 0 off-ledger spouses, read 2026-12-13) |
 
 ### Agreed
 
@@ -82,5 +83,6 @@ pointers:
 
 ## Changelog
 
+- 2026-12-13 (engine-sheet, S861) — agy re-review of the fold: PASS (mutants on every guard fail their case). Review closed; Task 4 bench after engine.369's (SANDBOX 1004 booked 20:00).
 - 2026-12-13 (engine-sheet, S861) — Tasks 1–3 built on `e406-spouse-household` (`120dd0eda`), agy diff review HOLD folded (`9a67671b2`): name pass skips spouse-linked rows, departed spouses unpaired, same-pass joins written to the row, the second spouse's children come. Suite 42/42. Bench (Task 4) after engine.369's.
 - 2026-12-13 (engine-sheet, S861) — Created from the engine.403 C120 read (G-EC47).

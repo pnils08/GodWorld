@@ -349,6 +349,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   var idx = function(n) { return headers.indexOf(n); };
   var iHH = idx('HouseholdId'), iInc = idx('Income'), iPop = idx('POPID');
   if (iHH < 0 || iPop < 0) return out;
+  var iNW = idx('NetWorth'), iSpF = idx('SpouseId'); // engine.406: a new row's savings; a reciprocal on-ledger spouse
 
   var sheet = ctx.ss.getSheetByName('Household_Ledger');
   if (!sheet) return out;
@@ -398,6 +399,23 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   for (var b = 0; b < citizens.length; b++) byPop[String(citizens[b].popId).trim()] = citizens[b];
   var popIdOf = function(v) { var mm = String(v || '').match(/POP-\d+/); return mm ? mm[0] : ''; };
   var liveHH = function(cz) { return String(rows[cz.ledgerIndex][iHH] || '').trim(); };
+  // engine.406 (2026-12-13): a row formed this Cycle misses this Cycle's income pass (the households list loads before
+  // formation), so it carries the figure that pass writes from the next Cycle: savings = the members' NetWorth sum
+  // (updateHouseholdIncomes_). Blank, the first week read the household as holding nothing against its rent.
+  var netWorthOf = function(pops) {
+    if (iNW < 0) return '';
+    var t = 0;
+    for (var q = 0; q < pops.length; q++) { var c0 = byPop[pops[q]]; if (c0) t += Number(String(rows[c0.ledgerIndex][iNW]).replace(/[$,\s]/g, '')) || 0; }
+    return t;
+  };
+  var incomeOf = function(c0) { return iInc >= 0 ? (Number(String(rows[c0.ledgerIndex][iInc]).replace(/[$,\s]/g, '')) || 0) : 0; };
+  // engine.406: the on-ledger spouse whose SpouseId names this citizen back (both married, both forming-status), else null
+  var reciprocalSpouse = function(c0) {
+    if (iSpF < 0) return null;
+    var sp = byPop[spousePopOf_(rows[c0.ledgerIndex][iSpF])];
+    if (!sp || String(sp.maritalStatus).toLowerCase() !== 'married') return null;
+    return spousePopOf_(rows[sp.ledgerIndex][iSpF]) === String(c0.popId).trim() ? sp : null;
+  };
   var seq = 0;
   var deadSet = null; // engine.304 D11: read once, only when an orphan forms
 
@@ -440,7 +458,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
           Members: JSON.stringify([pop]), Neighborhood: cz.neighborhood || 'Downtown',
           HousingType: 'rented',
           MonthlyRent: estimateRent_(cz.neighborhood, ctx),
-          HouseholdIncome: ownInc, FormedCycle: cycle, Status: 'active'
+          HouseholdIncome: ownInc, HouseholdSavings: netWorthOf([pop]), FormedCycle: cycle, Status: 'active'
         };
         var soloRow = new Array(hHead.length).fill('');
         for (var sc = 0; sc < hHead.length; sc++) {
@@ -454,13 +472,23 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       continue;
     }
 
+    // engine.406: a spouse on the ledger is not off camera. Already housed → this citizen joins that household (the
+    // pointer only, as guard 1 adopts; the next reconcile rebuilds its Members). Not housed → both in one new row.
+    var onSpouse = married ? reciprocalSpouse(cz) : null;
+    if (onSpouse && liveHH(onSpouse)) {
+      rows[cz.ledgerIndex][iHH] = liveHH(onSpouse);
+      ctx.ledger.dirty = true;
+      out.adopted++;
+      continue;
+    }
     var members = [pop];
     var income = ownInc;
     var type = 'couple';
     // An off-camera member has no job on record, so they earn the generic figure
     // (2026-09-07: the hood is out of the pay math — pay comes from a job).
     var offcamInc = GENERIC_OFFCAM_INCOME;
-    if (married) income += offcamInc;                       // off-camera spouse
+    if (onSpouse) { members.push(String(onSpouse.popId).trim()); income += incomeOf(onSpouse); } // engine.406
+    else if (married) income += offcamInc;                  // off-camera spouse
     if (age >= 18 && onKids.length) {
       type = 'family';
       for (var k2 = 0; k2 < onKids.length; k2++) members.push(onKids[k2]);
@@ -476,7 +504,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       Members: JSON.stringify(members), Neighborhood: cz.neighborhood || 'Downtown',
       HousingType: 'rented',
       MonthlyRent: estimateRent_(cz.neighborhood, ctx),
-      HouseholdIncome: income, FormedCycle: cycle, Status: 'active'
+      HouseholdIncome: income, HouseholdSavings: netWorthOf(members), FormedCycle: cycle, Status: 'active'
     };
     var rowOut = new Array(hHead.length).fill('');
     for (var c = 0; c < hHead.length; c++) {
@@ -499,6 +527,11 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       var husband = cz.gender === 'male' ? headLabel : '';
       var wife = cz.gender === 'female' ? headLabel : '';
       if (!husband && !wife) { husband = headLabel; } // unknown gender — head goes in col B
+      if (onSpouse) { // engine.406: the on-ledger spouse takes the other column
+        var spLabel = String(onSpouse.popId).trim() + (onSpouse.name ? ' ' + onSpouse.name : '');
+        if (onSpouse.gender === 'female' && !wife) wife = spLabel; else if (onSpouse.gender === 'male' && !husband) husband = spLabel;
+        else if (!wife) wife = spLabel; else if (!husband) husband = spLabel;
+      }
       var relType = married ? 'married' : 'single-parent';
       var childCells = ['', '', '', '', ''];
       for (var ck = 0; ck < onKids.length && ck < 5; ck++) {
@@ -631,6 +664,9 @@ function loadHouseholds_(ss) {
 
 var AUTO_HH_ID = /^HH-\d{4}-\d{3}$/; // formation-minted IDs (HH-<cycle>-<n>)
 
+// engine.406: the POPID a SpouseId cell names — the first POP- token (weddings write "POPID Name", intake a bare POPID)
+function spousePopOf_(v) { var m = String(v || '').match(/POP-\d+/); return m ? m[0] : ''; }
+
 function reconcileHouseholds_(ctx, cycle) {
   var ss = ctx.ss;
   var out = { merged: 0, rowsCreated: 0, membersRebuilt: 0, undissolved: 0, emptied: 0 };
@@ -644,6 +680,7 @@ function reconcileHouseholds_(ctx, cycle) {
       iNeighborhood = idx('Neighborhood'), iHH = idx('HouseholdId'),
       iMarital = idx('MaritalStatus'), iBirthYear = idx('BirthYear'),
       iTierRec = idx('Tier'), iIncomeRec = idx('Income'); // engine.73: solo typing
+  var iSpouseRec = idx('SpouseId'); // engine.406: reciprocal spouses pair first
   if (iPOPID < 0 || iHH < 0) return out;
   var simYear = simYearOf_(ctx, cycle);
 
@@ -661,6 +698,55 @@ function reconcileHouseholds_(ctx, cycle) {
     var h0 = rows[c][iHH];
     if (h0) memberCount[h0] = (memberCount[h0] || 0) + 1;
   }
+  // engine.406 (2026-12-13, ruled): two married citizens whose SpouseId names each other share one household. Paired
+  // before the name pass — four Ramones (two couples, one surname, one hood) read 'ambiguous' there and stayed in four
+  // one-member rows. Same absorb rule and target order as the name pass; both sides holding others → left alone.
+  var pickTarget = function (rowA, idxA, rowB, idxB) {
+    var hA = rowA[iHH] || '', hB = rowB[iHH] || '';
+    var cands = [
+      { target: hA, absorbIdx: idxB, absorbHH: hB },
+      { target: hB, absorbIdx: idxA, absorbHH: hA }
+    ].filter(function(o) { return o.target && (!o.absorbHH || (memberCount[o.absorbHH] || 0) <= 1); });
+    if (!cands.length) return null;
+    cands.sort(function(x, y) {
+      var xa = AUTO_HH_ID.test(x.target) ? 1 : 0, ya = AUTO_HH_ID.test(y.target) ? 1 : 0;
+      if (xa !== ya) return xa - ya;
+      var xm = memberCount[y.target] || 0, ym = memberCount[x.target] || 0;
+      if (xm !== ym) return xm - ym;
+      return x.target < y.target ? -1 : 1;
+    });
+    return cands[0];
+  };
+  var absorbInto = function (pick) {
+    var absorbRow = rows[pick.absorbIdx], oldHH = absorbRow[iHH];
+    absorbRow[iHH] = pick.target;
+    ctx.ledger.dirty = true;
+    memberCount[pick.target] = (memberCount[pick.target] || 0) + 1;
+    if (oldHH) memberCount[oldHH] = Math.max(0, (memberCount[oldHH] || 1) - 1);
+    out.merged++;
+  };
+  out.spousePaired = 0;
+  if (iSpouseRec >= 0 && iMarital >= 0) {
+    var rowOfPop = {};
+    for (var sp0 = 0; sp0 < rows.length; sp0++) if (rows[sp0] && rows[sp0][iPOPID]) rowOfPop[String(rows[sp0][iPOPID]).trim()] = sp0;
+    var marriedAlive = function (r) { return alive(r) && String(r[iMarital] || '').toLowerCase() === 'married'; };
+    for (var sp1 = 0; sp1 < rows.length; sp1++) {
+      var ra = rows[sp1];
+      if (!ra || !marriedAlive(ra)) continue;
+      var popA = String(ra[iPOPID] || '').trim(), popB = spousePopOf_(ra[iSpouseRec]);
+      if (!popB || popB <= popA) continue; // each pair once, from its lower POPID
+      var sp2 = rowOfPop[popB];
+      if (sp2 === undefined) continue;
+      var rb = rows[sp2];
+      if (!marriedAlive(rb) || spousePopOf_(rb[iSpouseRec]) !== popA) continue; // reciprocal pairs only
+      if ((ra[iHH] || '') === (rb[iHH] || '') && ra[iHH]) continue; // already together
+      var pickS = pickTarget(ra, sp1, rb, sp2);
+      if (!pickS) continue;
+      absorbInto(pickS);
+      out.spousePaired++;
+    }
+  }
+
   var pairGroups = {};
   if (iLast >= 0 && iMarital >= 0 && iNeighborhood >= 0) {
     for (var p = 0; p < rows.length; p++) {

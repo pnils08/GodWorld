@@ -418,6 +418,25 @@ function buildNameIndex_(rows, firstCol, lastCol, filterFn, startRow) {
   return index;
 }
 
+// infrastructure.22 (owner 2026-12-13, the two lines approved word for word; the paper's own featured
+// people included, "YES" the same day): a followed citizen the paper profiles or features knows they were
+// in it — one line on their own record. No tier change, no intake row, no new citizen; UsageCount and the
+// paper's fame (paperFameDelta_) are untouched. Written here, the one reader of every Citizen_Media_Usage
+// row (the Saturday binder's printed rows, blank Source; the Phase-11 media-room copy of hand-typed intake
+// rows, Source media-room) — before the Phase-9 fold, through ctx.ledger and a queued log row, committed
+// at Phase 10 with the row's Processed mark.
+// Tag: the media family's graded form, sociability up one step (citizenDialMap gradedNudges_ →
+// { sociability: +1 }) — being in the paper is being seen, the small step the sports 'named' pool takes for
+// a name in the papers (Sports-Sociability-Up-S, applyGameNightMoments.js). The bare [Media] key is
+// sociability +4 (engine.349); a {} kind may not be written (engine.299). On the week page (world-view
+// kindOf) the Media family is an ordinary line at rank 9: it leads nothing.
+var MEDIA_SEEN_LINES_ = {
+  profiled: 'read their own profile in the Bay Tribune',
+  featured: 'saw themselves featured in the Bay Tribune'
+};
+var MEDIA_SEEN_ORDER_ = ['profiled', 'featured'];
+var MEDIA_SEEN_TAG_ = 'Media-Sociability-Up-S';
+
 function processMediaUsage_(ctx, now, cycle) {
   var ss = ctx.ss;
   var results = { processed: 0, skipped: 0, promotionsTriggered: 0 };
@@ -559,10 +578,15 @@ function processMediaUsage_(ctx, now, cycle) {
     var split = splitUsageName_(citizenName);
     var found = false;
     var ledgerHit = false;
+    var ledgerHitCount = 0;   // infrastructure.22: >1 is the ambiguous case, logged below once
+    // infrastructure.22 (owner 2026-12-13): a featured / profiled row in a hard light (hardLight above, engine.152)
+    // gets no media-seen line — it keeps only the hard-light line; unkind coverage is not recognition (engine.349)
+    var seenKind = (!hardLight && MEDIA_SEEN_LINES_.hasOwnProperty(usageType.toLowerCase())) ? usageType.toLowerCase() : '';
 
     if (split) {
       var usageKey = normalizeCitizenName_(split.first) + ' ' + normalizeCitizenName_(split.last);
       var ledgerHits = isFamilyUsage_(usageType) ? [] : (ledgerIndex[usageKey] || []); // engine.304 D10: a family row ticks the background citizen only
+      ledgerHitCount = ledgerHits.length;
 
       if (ledgerHits.length === 1) {
         var lr = ledgerHits[0];
@@ -606,8 +630,17 @@ function processMediaUsage_(ctx, now, cycle) {
             usageType: priorHard ? priorUpdate.usageType : usageType,
             context: priorHard ? priorUpdate.context : context,
             hard: hardLight || priorHard,
-            famous: isFamous
+            famous: isFamous,
+            seen: priorUpdate && priorUpdate.seen ? priorUpdate.seen : null   // infrastructure.22: the kinds this pass saw
           };
+          // infrastructure.22: a profiled / featured row is remembered on the citizen's update in the
+          // same iteration that queues the row's Processed mark (below) — the line is written for a row
+          // only while it is unprocessed, and the mark commits with it at Phase 10. One line per kind
+          // per citizen per pass: two pieces featuring the same person this week give one line.
+          if (seenKind) {
+            if (!ledgerUpdates[lr].seen) ledgerUpdates[lr].seen = {};
+            ledgerUpdates[lr].seen[seenKind] = true;
+          }
 
           // engine.312 R2: the paper moves fame — this accepted row's delta onto
           // the citizen's target Cultural_Ledger row, in the same step that
@@ -641,6 +674,13 @@ function processMediaUsage_(ctx, now, cycle) {
 
     // engine.312: a coverage row with no unique ledger citizen moves no fame (counted, never guessed)
     if (!ledgerHit && paperFameRowDelta_(row)) results.paperFameUnresolved = (results.paperFameUnresolved || 0) + 1;
+    // infrastructure.22: a profiled / featured row with no one citizen on the ledger writes no line (the
+    // ambiguous case is already logged above, once); never a guessed person
+    if (seenKind && !ledgerHit) {
+      results.mediaSeenUnresolved = (results.mediaSeenUnresolved || 0) + 1;
+      if (ledgerHitCount <= 1) Logger.log('processMediaUsage_: ' + seenKind + ' "' + citizenName + '" ' +
+        (split ? 'matches no one on Simulation_Ledger' : 'is not a first and last name') + ' — no media line');
+    }
     markUsageProcessed_(ctx, usageSheet, i + 1, processedCol + 1, 'Y');
     if (found) {
       results.processed++;
@@ -722,6 +762,38 @@ function processMediaUsage_(ctx, now, cycle) {
           'Named in a hard light — UsageCount now ' + update.usageCount + ' (' + (said152 || '') + ')', '', cycle], 'engine.152 hard light', 'citizens', 100);
       }
       ledgerDirtied = true;
+    }
+    if (update.seen) {
+      // infrastructure.22: the citizen read their own profile / saw themselves featured — the line on
+      // their cell (committed with ctx.ledger at Phase 10) and one LifeHistory_Log row (queued; the
+      // manual runner has no Phase 10, so it appends direct, as its Processed marks go).
+      var lLifeS = findColByName_(ledgerHeaders, 'LifeHistory');
+      var lStatS = findColByName_(ledgerHeaders, 'Status');
+      var lHoodS = findColByName_(ledgerHeaders, 'Neighborhood');
+      var kindsS = MEDIA_SEEN_ORDER_.filter(function(k) { return update.seen[k]; });
+      if (lStatS >= 0 && String(ledgerRows[rowIdx][lStatS] || '').trim().toLowerCase() === 'deceased') {
+        // a dead citizen cannot read the paper (an obituary is a profile)
+        results.mediaSeenDeceased = (results.mediaSeenDeceased || 0) + 1;
+        Logger.log('processMediaUsage_: ' + update.popId + ' "' + update.name + '" (' + kindsS.join(', ') + ') is deceased — no media line');
+      } else if (lLifeS < 0) {
+        Logger.log('processMediaUsage_: Simulation_Ledger has no LifeHistory column — no media line for ' + update.popId);
+      } else {
+        var stampS = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : '';
+        if (!stampS || stampS === 'C?') {   // the manual runner's ctx carries no calendar: the Cycle by its own number
+          stampS = ((typeof bareCycleStampToInWorld_ === 'function') && bareCycleStampToInWorld_('C' + cycle)) || ('C' + cycle);
+        }
+        for (var ks = 0; ks < kindsS.length; ks++) {
+          var wordsS = MEDIA_SEEN_LINES_[kindsS[ks]];
+          var lineS = stampS + ' — [' + MEDIA_SEEN_TAG_ + '] ' + wordsS;
+          ledgerRows[rowIdx][lLifeS] = (ledgerRows[rowIdx][lLifeS] ? ledgerRows[rowIdx][lLifeS] + '\n' : '') + lineS;
+          var logRowS = [stampS, update.popId, update.name.trim(), MEDIA_SEEN_TAG_ + '|media|' + kindsS[ks], wordsS,
+            lHoodS >= 0 ? String(ledgerRows[rowIdx][lHoodS] || '').trim() : '', cycle, '', ''];
+          if (ctx.manualRun) { if (logSheet) logSheet.appendRow(logRowS); }
+          else if (typeof queueAppendIntent_ === 'function') queueAppendIntent_(ctx, 'LifeHistory_Log', logRowS, 'infrastructure.22 media seen', 'citizens', 100);
+          results.mediaSeen = (results.mediaSeen || 0) + 1;
+        }
+        ledgerDirtied = true;
+      }
     }
     if (lTierCol >= 0 && update.tier !== update.oldTier) {
       ledgerRows[rowIdx][lTierCol] = update.tier;
@@ -1301,8 +1373,8 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (lClockMode >= 0) newRow[lClockMode] = clockMode;
       // pipeline.73: a flag the intake row carries lands as the ledger's own yes/no; a blank stays blank
       // (every queued row before this carried blanks). Anything else is left blank and logged, never
-      // thrown: flagCitizenForTierReview_ (mediaRoomIntake.js) queues 'pending' in G, and one such row
-      // must not stop the whole pass (codex impl review 2026-10-14, hunt 6).
+      // thrown: flagCitizenForTierReview_ (mediaRoomIntake.js) queued 'pending' in G (removed infrastructure.22,
+      // 2026-12-13), and one such row must not stop the whole pass (codex impl review 2026-10-14, hunt 6).
       for (var fc = 0; fc < flagCols.length; fc++) {
         var fSpec = flagCols[fc];
         if (fSpec.i < 0 || fSpec.l < 0) continue;

@@ -1,0 +1,42 @@
+== arm a2 C121: verdict PASS, newEE []
+  ok   arm a2 PASS, 0 new Engine_Errors
+== arm b C121: verdict PASS, newEE []
+  ok   arm b PASS, 0 new Engine_Errors
+== arm c C121: verdict PASS, newEE []
+  ok   arm c PASS, 0 new Engine_Errors
+
+== start state a2-pre vs b-pre: tabs that differ 0 — one state
+
+== start state b-pre vs c-pre: tabs that differ 0 — one state
+
+== every tab a2 vs b: identical 81, same but time stamps 4, different 8
+   DIFFERENT: Cultural_Ledger (rows 59/59, only-a2 1, only-b 1); Dial_Moves (rows 2759/2758, only-a2 3, only-b 2); Dial_Pulse (rows 5/5, only-a2 1, only-b 1); LifeHistory_Log (rows 34109/34112, only-a2 0, only-b 3); Riley_Digest (rows 119/119, only-a2 1, only-b 1); Simulation_Ledger (rows 1082/1082, only-a2 3, only-b 3); Story_Hook_Deck (rows 2480/2480, only-a2 40, only-b 40); World_Config (rows 410/410, only-a2 1, only-b 1)
+  FAIL a vs b: every DIFFERENT tab is the line's own or clock / random-id — Dial_Pulse
+  featured / profiled rows unprocessed at the start: 6 — Amara Osei (featured, neutral); Harry Hayward (profiled, neutral); Adash Stanley (featured, negative); Austin Reaves (featured, positive); Austin Reaves (featured, positive); Quill Nobodyson (featured, neutral)
+  ok   the plant is the only due row (6)
+  ok   Citizen_Media_Usage identical a vs b (marks, fame columns)
+  ok   Cultural_Ledger a vs b identical but random ids (fame unchanged)
+  media-seen log rows: a 0, b 3 — Austin Reaves [Media-Sociability-Up-S|media|featured] saw themselves featured in the Bay Tribune | Amara Osei [Media-Sociability-Up-S|media|featured] saw themselves featured in the Bay Tribune | Harry Hayward [Media-Sociability-Up-S|media|profiled] read their own profile in the Bay Tribune
+  ok   a writes none (base)
+  ok   b: exactly Amara featured, Harry profiled, Austin featured once
+  ok   each line is the approved words for its kind
+  ok   each line is on the citizen's own record too
+  ok   no line for Adash Stanley (hard light) or Quill Nobodyson (no match)
+  Advancement_Intake1 rows: a 43, b 43
+  ok   Care_Justice_Census a vs b: IDENTICAL
+  ok   Crime_Metrics a vs b: IDENTICAL
+  ok   Judicial_Ledger a vs b: IDENTICAL
+  ok   Hospital_Ledger a vs b: IDENTICAL
+  ok   City_Treasury a vs b: IDENTICAL
+  ok   Household_Ledger a vs b: IDENTICAL
+  ok   Story_Seed_Deck a vs b: IDENTICAL
+  ok   Neighborhood_Map a vs b: IDENTICAL
+
+== every tab b vs c: identical 85, same but time stamps 4, different 4
+   DIFFERENT: Cultural_Ledger (rows 59/59, only-b 1, only-c 1); Riley_Digest (rows 119/119, only-b 1, only-c 1); Story_Hook_Deck (rows 2480/2480, only-b 40, only-c 40); World_Config (rows 410/410, only-b 1, only-c 1)
+  ok   b vs c: nothing DIFFERENT beyond clock / random-id tabs
+  ok   Story_Seed_Deck b vs c identical but ids / time
+  ok   Story_Hook_Deck b vs c identical but ids / time
+  ok   LifeHistory_Log rows b = c
+
+READ FAILS 1

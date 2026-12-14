@@ -1,0 +1,14 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+{
+  "popId": "POP-00002",
+  "name": "Amara Keane",
+  "nh": "Piedmont Ave",
+  "occ": "Pianist, Philanthropist",
+  "disposition": "draws people in, deep with them; steady, hard to shake; a real fan, plans around games; somewhat warm; somewhat inclined to go out; somewhat ambitious",
+  "text": "It's been a settling-in week, honestly. We're still finding our rhythm on Piedmont Ave — the boxes are mostly gone but Vinnie keeps \"misplacing\" things, which I think is half excuse to wander the new rooms. The house feels right, though. Lighter, somehow, than Grand Lake ever did.\n\nI ran into Hector at Pleasant Valley Menswear earlier in the week — you know how that goes. Meant to be in and out in ten minutes, stayed over an hour. He's one of those people who makes time move differently.\n\nThe piano's been kind to me. Youth orchestra sessions, some new arrangements we're working through — there's real heart in them lately, I think. And I've been keeping an eye on Mama Keane's books, which is less glamorous but it's ours to look after.\n\nWhat I can't shake, if I'm being honest, is the walk. I've noticed fewer people lingering outside the shops on my morning walks — not empty, just less lively. More dark windows. And what gets me is how quiet everyone is about it, like it's just expected now. The demand's clearly still there — the boutiques that are open are busy, people popping in between errands. Somebody ought to ask why nothing's being done to fill those spaces. I'd hoped the Tribune might be that somebody.\n\nAnd spring training's around the corner — pitchers and catchers reporting. First camp without Vinnie in it, which is a strange sentence to say out loud. I'll be at the games regardless. Some things you plan your whole year around, and that's one of mine.",
+  "usage": {
+    "completion": 380,
+    "maxTokens": 260,
+    "finish": "stop"
+  }
+}

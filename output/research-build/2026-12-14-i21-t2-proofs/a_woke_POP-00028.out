@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ override existing { override: true }
+[
+  {
+    "pop": "POP-00028",
+    "name": "Manfred Owens",
+    "quote": "Yeah, I noticed it. It was one of those evenings where the promenade had more people than I expected — not packed, but busier than a usual evening. More folks walking, more noise along the water, that kind of thing.\n\nI didn’t see anything strange, though. No scene, no trouble. Just a livelier crowd out by the estuary than I’m used to seeing. Around here, when a place gets busier, you notice it pretty quick.",
+    "disp": "casually interested in the teams",
+    "recorded": false,
+    "fallback": null
+  }
+]

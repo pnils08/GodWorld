@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+[
+  {
+    "pop": "POP-00002",
+    "name": "Amara Keane",
+    "quote": "\"It did happen — right on my corner, a few weeks back. I was walking home from a shift, and there was a guy on the sidewalk who was clearly in distress, getting loud, and a couple of folks were starting to gather and film. The OARI team arrived — two of them, no sirens, no rush. One of them just... sat down near him. Didn't grab him, didn't shout. Talked low, offered water, waited. Ten, fifteen minutes maybe. By the end he was walking with them, calm, toward the van on his own two feet.\n\nWhat stayed with me wasn't the outcome, honestly — it was the patience. Nobody's hands went up. Nobody's voice did either. In this neighborhood we notice things like that, and I remember thinking: that's what it's supposed to look like. I've seen the other version, in other cities, on the news. This was quieter, and better.\"",
+    "disp": "draws people in, deep with them; steady, hard to shake; a real fan, plans around games; somewhat warm; somewhat inclined to go out; somewhat ambitious",
+    "recorded": false,
+    "fallback": null
+  }
+]

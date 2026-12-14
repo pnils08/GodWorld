@@ -1,0 +1,41 @@
+2026-12-14T06:59:21.210Z	3779522	guard	loaded	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/scripts/citizen-exchange.js --dry-run --format=interview | allow=/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/output/research-build/2026-12-14-i21-t2-proofs
+2026-12-14T06:59:22.598Z	3779522	net	allowed	POST https://oauth2.googleapis.com/token
+2026-12-14T06:59:22.698Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:59:24.132Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Heritage_Ledger
+2026-12-14T06:59:24.365Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Household_Ledger
+2026-12-14T06:59:24.880Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Civic_Office_Ledger
+2026-12-14T06:59:25.096Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:59:25.097Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Oakland_Sports_Feed
+2026-12-14T06:59:25.099Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/LifeHistory_Log
+2026-12-14T06:59:25.101Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Relationship_Bonds
+2026-12-14T06:59:25.103Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:59:25.106Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:59:25.108Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:59:25.839Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Neighborhood_Map
+2026-12-14T06:59:26.231Z	3779522	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Generic_Citizens
+2026-12-14T06:59:26.585Z	3779522	net	allowed	POST https://api.supermemory.ai/v3/documents/list
+2026-12-14T06:59:26.786Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/6wcZ71sCkU6GzmVh6pio2s
+2026-12-14T06:59:26.890Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/CdqbyoFjfsNLGqS92Ztv46
+2026-12-14T06:59:26.995Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/87EKiwgDLyy6LQnamMF2aB
+2026-12-14T06:59:27.085Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/86L1MC2YuVZuXeHBrtmSi5
+2026-12-14T06:59:27.231Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/o7AfTEwximBARzSo18yzrh
+2026-12-14T06:59:27.336Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/zaHBSxPUfJhWWvfXKt8W36
+2026-12-14T06:59:27.449Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/Fg3a6h4eDwMakX6k5UTgGx
+2026-12-14T06:59:27.559Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/hwuReBJGwRPAMQ67z88Fyp
+2026-12-14T06:59:27.651Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/jNGSySmrEga8DUeoAzeRE8
+2026-12-14T06:59:27.743Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/uUb8n6282LkqJMEstxwWMb
+2026-12-14T06:59:27.840Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/tzW6Reciw118iEUQ3tPUEv
+2026-12-14T06:59:27.947Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/KJ4R8FJ6C1mot1pXuEgB65
+2026-12-14T06:59:28.029Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/ukmmH5hvVpJAAD3WhVCJ4T
+2026-12-14T06:59:28.126Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/MJxzS52BYnGQFccSe2UgAn
+2026-12-14T06:59:28.240Z	3779522	net	allowed	GET https://api.supermemory.ai/v3/documents/pVNcuk24FFC8sCR6bo855m
+2026-12-14T06:59:28.356Z	3779522	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:59:28.876Z	3779522	fs.appendFileSync	BLOCKED	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/logs/citizen-exchange.log
+2026-12-14T06:59:28.878Z	3779522	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:59:28.924Z	3779522	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:59:30.394Z	3779522	fs.appendFileSync	BLOCKED	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/logs/citizen-exchange.log
+2026-12-14T06:59:30.394Z	3779522	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:59:30.956Z	3779522	fs.appendFileSync	BLOCKED	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/logs/citizen-exchange.log
+2026-12-14T06:59:30.957Z	3779522	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:59:30.982Z	3779522	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:59:32.629Z	3779522	fs.appendFileSync	BLOCKED	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/logs/citizen-exchange.log

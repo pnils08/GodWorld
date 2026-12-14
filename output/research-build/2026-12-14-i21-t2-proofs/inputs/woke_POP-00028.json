@@ -1,0 +1,17 @@
+[
+  {
+    "pop": "POP-00028",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You found the estuary promenade busier than usual one evening. What did you notice out there?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You found the estuary promenade busier than usual one evening. What did you notice out there?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "pop": "POP-00023",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You drove the church van for the senior trip. What was the ride like?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You drove the church van for the senior trip. What was the ride like?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

@@ -142,7 +142,7 @@ async function knockDoors(o) {
           ownWake: { question: o.ask, door: o.line }, daypart: LABEL, timeoutMs: DOOR_TIMEOUT_MS })]);
         const answer = s(r.spoken != null ? r.spoken : r.text);
         if (!answer || r.abstain) return { popid, name, reached: false };
-        return { popid, name, answer, entry: pool.find((c) => c.popId === popid), bondPairs: r.bondPairs || [] };
+        return { popid, name, answer, entry: pool.find((c) => c.popId === popid), bondPairs: r.bondPairs || [], model: r.model || null };   // infrastructure.21 D11: the answering model to the page
       } catch (e) {
         return { popid, name, reached: false, fault: e.message };
       } finally { clearTimeout(timer); }
@@ -174,7 +174,7 @@ async function commitDoors(knocks, o) {
   for (const { x, ask } of heard) {
     if (already.has(x.popid)) { out.push({ popid: x.popid, recorded: false, skipped: 'already has a CANVASS row this Cycle' }); continue; }
     try {
-      await v.recordSaid(x.entry, { spoken: x.answer }, { ask, cycle: o.cycle, daypart: LABEL, bondPairs: x.bondPairs });
+      await v.recordSaid(x.entry, { spoken: x.answer }, { ask, cycle: o.cycle, daypart: LABEL, bondPairs: x.bondPairs, model: x.model });
       already.add(x.popid);
       out.push({ popid: x.popid, recorded: true });
     } catch (e) { out.push({ popid: x.popid, recorded: false, error: e.message }); say('canvass: ' + x.popid + ' not recorded: ' + e.message); }

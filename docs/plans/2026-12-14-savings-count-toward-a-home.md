@@ -32,7 +32,7 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | `trackHomeOwnership_`: income fails the carry → savings ≥ price carries it (after the 20% down, 0.8 of the price is left — the owned side's line); counted `savingsCarried`; roll unchanged. Tests: homeSale +3, the gate-order assert | es | done `0599826a2` + `5b1ecfa16` |
-| 2 | agy diff review | es | not started |
+| 2 | agy diff review | es | done — PASS, fold `c661b10e4` |
 | 3 | Bench SANDBOX 1004, live C120 synced, a = PROD, b = candidate, C121: savings-carried count logged; every purchase only in b is a savings-carried household; 0 new Engine_Errors; then PROD | es | not started |
 
 ## Acceptance
@@ -45,12 +45,16 @@ pointers:
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Owner pay + home read | Sonnet subagent | in-session 2026-12-13 (not filed) | read-only — the carry gate and the owned-side line checked in code |
+| Diff review | agy | [[../../output/antigravity/2026-12-14-review-e408-savings-carry]] | PASS — FIX #1 #2 folded, NOTE #3 expected, #4 tests added |
 
 ### Agreed
 
 | # | Item | Held by | Sources |
 |---|---|---|---|
 | A1 | The carry test reads income only; savings never enter it | es (code) | `generationalWealthEngine.js:2065,2563` |
+| A2 | #1: savings equal to the price close a fraction under 0.8 × price after the rounded down → at risk next Cycle; the gate reads what is left after the down (less a dollar a member) | agy · es (verified) | agy #1 |
+| A3 | #2: the savings count logs on weeks with no purchase, worded as reaching the roll | agy · es | agy #2 |
+| A4 | #3: more households reach the roll, so later draws on the Cycle's stream shift — expected, as engine.158 / 286 | agy · es | agy #3 |
 
 ### Needs proof
 
@@ -69,4 +73,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-14 (engine-sheet, S861) — agy PASS with two fixes folded (`c661b10e4`): the rounded-down margin and the log line. homeSale 53/53. Bench booked 01:10 on stage 149.
 - 2026-12-14 (engine-sheet, S861) — Created; Task 1 built on `e408-savings-carry`.

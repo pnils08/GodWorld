@@ -2556,7 +2556,14 @@ function trackHomeOwnership_(ss, ctx, cycle) {
     if (combinedNW < price * HOME_ELIGIBLE_NW) continue; // can't carry it yet
     if (!homeHoodFloorAdmits_(ctx, hood, combinedNW)) continue; // engine.158: net worth says where you live
     var mortgage = Math.round(price * HOME_MORTGAGE_MONTHLY);
-    if (!homeCarries_(mortgage, cInc >= 0 ? hv[q][cInc] : 0, homeAnnualTax_(ctx, price))) continue; // engine.158: income says how you live there; engine.271: the tax is part of the carry
+    // engine.158: income says how you live there; engine.271: the tax is part of the carry. engine.408 (ruled 2026-12-14:
+    // savings count, still the weekly chance): a household whose members' savings cover the whole price carries it on
+    // its savings — after the 20% down it still holds 0.8 of the price, the line homeDieOwned_ reads as not at risk.
+    // The roll below is unchanged.
+    if (!homeCarries_(mortgage, cInc >= 0 ? hv[q][cInc] : 0, homeAnnualTax_(ctx, price))) {
+      if (combinedNW < price) continue;
+      results.savingsCarried = (results.savingsCarried || 0) + 1;
+    }
     // engine.157: the head of household's posture multiplies the roll when the house is the goal
     var headPop = cHead >= 0 ? String(hv[q][cHead] || '').trim() : '';
     if (!headPop && memIds.length) headPop = String(memIds[0]).trim();
@@ -2661,7 +2668,7 @@ function trackHomeOwnership_(ss, ctx, cycle) {
   ctx.summary.homesPurchasedByLine = homesByLine;
 
   if (results.purchased) {
-    Logger.log('trackHomeOwnership_ engine.65 T2: ' + results.purchased + ' purchases');
+    Logger.log('trackHomeOwnership_ engine.65 T2: ' + results.purchased + ' purchases' + (results.savingsCarried ? ' (engine.408: ' + results.savingsCarried + ' carried on savings)' : ''));
   }
   return results;
 }

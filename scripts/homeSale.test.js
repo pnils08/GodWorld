@@ -207,6 +207,16 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     const r = run(rented(), [who('POP-D', 300000)], [0.5], { lifeEventFireChance: 0 });
     ok('home die off at a zero gate: only the purchase roll draws', r.calls === 1 && r.die.fired === 0, String(r.calls));
   }
+  // engine.408 (ruled 2026-12-14: savings count, still the weekly chance): income 30,000 cannot carry a 528,000 house
+  {
+    const poor = (nwInc) => ['HH-D1', 'POP-D', 'family', '["POP-D"]', 'Testhood', 'rented', 1500, 0, nwInc, 101, '', 'active', 0];
+    const rich = run(poor(30000), [who('POP-D', 600000)], [0.0], { lifeEventFireChance: 0 });
+    ok('engine.408: savings that cover the price carry it — the roll lands, the household buys', rich.hh[col(HH_HEAD, 'HousingType')] === 'owned' && rich.calls === 1, String(rich.hh[col(HH_HEAD, 'HousingType')]) + ' calls ' + rich.calls);
+    const miss = run(poor(30000), [who('POP-D', 600000)], [0.5], { lifeEventFireChance: 0 });
+    ok('engine.408: still the weekly chance — a missed roll, no purchase', miss.hh[col(HH_HEAD, 'HousingType')] === 'rented' && miss.calls === 1, String(miss.calls));
+    const short = run(poor(30000), [who('POP-D', 527999)], [0.0, 0.0], { lifeEventFireChance: 0 });
+    ok('engine.408: savings a dollar short of the price and income short: no draw, no purchase', short.hh[col(HH_HEAD, 'HousingType')] === 'rented' && short.calls === 0, String(short.calls));
+  }
   // Forced sale: an owner over half of income on the house; homeLossChance lands
   {
     const owned = ['HH-D2', 'POP-E', 'family', '["POP-E","POP-F"]', 'Testhood', 'owned', 6000, 400000, 100000, 101, '', 'active', 0];

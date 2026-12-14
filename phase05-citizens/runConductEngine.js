@@ -287,6 +287,7 @@ function runConductEngine_(ctx) {
     // another conduct event. One definition, shared with the Phase-9 integrity
     // wear (engine.272) — conductCohortRow_, compressLifeHistory.js.
     if (!conductCohortRow_(row, cohortCols, simYear)) continue;
+    if (typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? row[iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     var neighborhood = iNeighborhood >= 0 ? (row[iNeighborhood] || '') : '';
 
     // Dial bands REQUIRED — the moral test is R-biased by definition, and

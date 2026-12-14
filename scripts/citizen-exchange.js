@@ -76,7 +76,9 @@ function openTensionsFor(state, popId, cycle) {
       if (list[i].status === 'open' && (cycle - (Number(list[i].cy) || 0)) >= TENSION_EXPIRY_CYCLES) list.splice(i, 1);
     }
   }
-  return list.filter((t) => t.status === 'open').slice(-TENSION_CAP);
+  // builder 2026-12-14 (no one is broke; rents do not rise): a stored question carrying the real-world displacement frame
+  // is not handed back to the citizen; it stays on their record (lib/displacementFrame.js)
+  return list.filter((t) => t.status === 'open' && !require('../lib/displacementFrame').hardshipQuestion(t.q)).slice(-TENSION_CAP);
 }
 
 const usageTotals = { calls: 0, prompt: 0, completion: 0 };
@@ -205,12 +207,14 @@ async function recordParticipant(c, ownText, daypart, cycle, tensionState, bondT
     await page.appendReflection_(c.popId, t.q, { cycle, daypart, day, key: 'tension-resolved', extra: { type: 'tension', kind: 'resolved' } });
   }
   if (cls.tension && !tlist.some((t) => t.status === 'open' && t.q.toLowerCase() === cls.tension.toLowerCase())) {
-    const openNow = tlist.filter((t) => t.status === 'open');
+    // builder 2026-12-14: a rent / housing / displacement / hardship question is not carried to the next wake (the page keeps it)
+    const framedQ = require('../lib/displacementFrame').hardshipQuestion(cls.tension);
+    const openNow = framedQ ? [] : tlist.filter((t) => t.status === 'open');
     if (openNow.length >= TENSION_CAP) {
       const oldest = openNow.reduce((a, b) => ((Number(a.cy) || 0) <= (Number(b.cy) || 0) ? a : b));
       tlist.splice(tlist.indexOf(oldest), 1);
     }
-    tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
+    if (!framedQ) tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
     await page.appendReflection_(c.popId, cls.tension, { cycle, daypart, day, key: 'tension', extra: { type: 'tension', kind: 'open' } });
   }
   if (cls.event || cls.affect) {

@@ -706,6 +706,37 @@ function ensureEngine391Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.393 (c) (docs/plans/2026-12-10-ecl-is-the-source-with-weight.md; builder 2026-12-10 W2-W4): the care and
+// custody line pools. Seeded 0: every citizen reads care=none and the week is today's. At 1 a citizen in hospital,
+// mending or custody draws only their own care.<group> lines and the week's other moment writers skip them
+// (utilities/careRule.js). Set to 1 only after the care rows are on Event_Content_Ledger (plan §Order step 4).
+var ENGINE393_CONFIG_SEEDS = [
+  ['careLinePoolsOn', 0, 'engine.393 1 = a citizen in hospital, mending or custody draws only their own care.<group> lines that week and nobody else\'s line names them; 0 = off, today\'s week', 0, 1, true]
+];
+
+function ensureEngine393Config_(ss) {
+  if (!ss) throw new Error('engine.393 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.393 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE393_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE393_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.393 config: post-write verification failed');
+  }
+  // agy diff F1 + re-review: inspectEngine94Config_ throws by name on a value outside 0/1, but reads a cell of spaces
+  // as 0 (Number('   ')). That shared reader is left as it is (every ensure reads through it); this key's own cell is
+  // checked here, so a blank-looking switch stops the fire at open — never a silent off at Phase2-CareRule.
+  var cfgVals = configSheet.getDataRange().getValues();
+  for (var cv = 1; cv < cfgVals.length; cv++) {
+    if (String(cfgVals[cv][0] || '').trim() !== 'careLinePoolsOn') continue;
+    var cvRaw = cfgVals[cv][1];
+    if (typeof cvRaw === 'string' && cvRaw.trim() === '') throw new Error('engine.393 config: World_Config careLinePoolsOn is blank (0 or 1)');
+  }
+  Logger.log('engine.393 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // civic.51 motions (builder 2026-11-30: "how things affect their district once passed likely needs molds
 // that represents the categories … so the ripple effect is known , if this passes expect this , if this
 // fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:

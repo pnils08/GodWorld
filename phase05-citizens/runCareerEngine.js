@@ -1616,6 +1616,11 @@ function runCareerEngine_(ctx) {
       continue;
     }
 
+    // engine.393 W3 ("Only their own lines"): a citizen under care (injured, serious-condition, recovering; the bed
+    // states left above) writes no overwork Strain and no workplace texture line while the switch is on. The career
+    // still turns — tenure, skill, CareerState — and every roll is taken, so only these citizens' lines change.
+    var careSkip393 = (typeof careGroupOf_ === 'function') && careGroupOf_(healthStatus, S.careRule) !== 'none';
+
     // engine.32 T5 — Drive dial scales career-event frequency (0.5..1.5).
     // null bands (no DialState) -> base rates unchanged.
     var dialBands = getCitizenDialBands_(ctx, popId, iDialState >= 0 ? (row[iDialState] || "") : "");
@@ -1631,7 +1636,7 @@ function runCareerEngine_(ctx) {
     // cell from the stale copy and overwrote the Strain line just written.
     var overworkP = (dialBands && iLife >= 0)
       ? dialHigh_(dialBands.current.drive, 2) * (1 - dialHigh_(dialBands.current.composure, 1)) : 0;
-    if (overworkP > 0 && (overworkP >= 1 || roll() < overworkP)) {
+    if (overworkP > 0 && (overworkP >= 1 || roll() < overworkP) && !careSkip393) {
       emitPressureTag_(ctx, row, iLife, popId, 'overwork', pressureText_('overwork', cycle + r));
       existing = row[iLife] ? row[iLife].toString() : "";
     }
@@ -1765,7 +1770,7 @@ function runCareerEngine_(ctx) {
     st.careerMod = deriveCareerMod_(st.level, st.tenure);
     S.careerSignals.industries[st.industry] = (S.careerSignals.industries[st.industry] || 0) + 1;
 
-    var line = eventTag ? (stamp + " — [" + eventTag + "] " + pick) : "";
+    var line = (eventTag && !careSkip393) ? (stamp + " — [" + eventTag + "] " + pick) : "";
     var lifeOut = line ? (existing ? (existing + "\n" + line) : line) : existing;
 
     // v2.3: persist CareerState occasionally or always on transition

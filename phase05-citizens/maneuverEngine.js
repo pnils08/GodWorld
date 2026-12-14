@@ -563,7 +563,11 @@ function runManeuverEngine_(ctx) {
     var prevPosture = prev ? String(prev.p) : 'hold';
     var prevGoal = prev ? String(prev.g || '') : '';
     var changed = prevPosture !== decided.posture || (prev && prevGoal !== goal);
-    if (!changed) {
+    // engine.393 W3 (agy diff F3 + re-review): in care or custody the posture still steers this Cycle's money and
+    // home rolls (S.maneuver.byPop, above), but the change is not remembered and no line is written — the memory stays
+    // at the last posture spoken, so the line comes the first week out of care. A consumed push still clears.
+    var inCare393 = typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? row[iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none';
+    if (!changed || inCare393) {
       // engine.180: a consumed push clears even when the posture did not move
       var touched = false;
       if (pushMem && dialObj.maneuver) { delete dialObj.maneuver.push; touched = true; }
@@ -580,6 +584,7 @@ function runManeuverEngine_(ctx) {
     // hold entered from the default is silence; hold entered from climb/retreat is a settling
     var speak = decided.posture !== 'hold' || (prev && prevPosture !== 'hold');
     if (!speak) continue;
+
 
     var text = maneuverLine_(decided.posture, goal, decided.reason);
     var lineOut = stamp + ' — ' + text;

@@ -329,7 +329,7 @@ async function draftOpenRouter(facts, ledgerProfile) {
   if (!Array.isArray(arr)) throw new Error('model output not an array');
   return arr.map(c => ({
     kind: String(c.kind || ''), poolKey: String(c.poolKey || ''), slot: String(c.slot || ''),
-    text: String(c.text || ''), weight: Number(c.weight) || 1,
+    text: String(c.text || ''), weight: String(c.kind || '').trim().toLowerCase() === 'pool' ? (c.weight == null ? '' : c.weight) : (Number(c.weight) || 1),   // engine.393 (agy diff F5): a pool weight goes to the loader as written (blank / 0 reject)
     conditions: String(c.conditions || ''), tags: String(c.tags || ''), grain: String(c.grain || '')
   }));
 }
@@ -350,7 +350,8 @@ function loaderAccepts(candidate, activeFlag) {
   row[8] = 'yes';
   loadEventContentLedger_(ctx);
   const L = ctx.summary.contentLedger;
-  return L.skipped === 0 && (L.lineCount + L.fragmentCount) === 1;
+  // engine.393 (a): a Kind=pool row (a PoolKey's draw weight) is accepted as one kept pool weight
+  return L.skipped === 0 && ((L.lineCount + L.fragmentCount) === 1 || (L.lineCount + L.fragmentCount === 0 && L.poolWeightCount === 1));
 }
 
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();

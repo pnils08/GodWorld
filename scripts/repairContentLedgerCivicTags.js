@@ -63,7 +63,7 @@ function planRepairs(values) {
       poolKey: String(row[1] || ''),
       slot: String(row[2] || ''),
       text: String(row[3] || ''),
-      weight: row[4] === '' || row[4] === undefined ? 1 : Number(row[4]),
+      weight: row[4] === '' || row[4] === undefined ? (String(row[0] || '').trim().toLowerCase() === 'pool' ? '' : 1) : Number(row[4]),   // engine.393 (agy diff F5): a blank pool weight stays blank, so it reads rejected
       conditions: String(row[5] || ''),
       tags: after,
       grain: String(row[7] || '')
@@ -94,7 +94,7 @@ function findRejectedRows(values, withCivicRepair) {
       poolKey: String(row[1] || ''),
       slot: String(row[2] || ''),
       text: String(row[3] || ''),
-      weight: row[4] === '' || row[4] === undefined ? 1 : Number(row[4]),
+      weight: row[4] === '' || row[4] === undefined ? (String(row[0] || '').trim().toLowerCase() === 'pool' ? '' : 1) : Number(row[4]),   // engine.393 (agy diff F5): a blank pool weight stays blank, so it reads rejected
       conditions: String(row[5] || ''),
       tags: repairedTags || String(row[6] || ''),
       grain: String(row[7] || '')

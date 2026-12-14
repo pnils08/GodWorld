@@ -87,6 +87,10 @@ const BLIGHT = [
   { id: 'unnamed-bartender', re: /the bartender, a woman/i },
 ];
 
+// Builder 2026-12-14: the real-world gentrification frame (priced / pushed out, displacement, eviction, rents rising,
+// can't afford, broke) — one list shared with the daily show's pack and the citizen wakes (lib/displacementFrame.js).
+const { DISPLACEMENT, displacementIn } = require('../lib/displacementFrame');
+
 function proseOnly(text) {
   return String(text || '')
     .split(/^##\s+INTAKE\s*$/im)[0]
@@ -240,6 +244,7 @@ function scan(text, opts) {
   findings.push(...scanLattice(prose));
   findings.push(...scanPatterns(prose, REAL_OAKLAND, 'real-oakland-leak', blob));
   findings.push(...scanPatterns(prose, BLIGHT, 'blight-import', blob));
+  findings.push(...scanPatterns(prose, DISPLACEMENT, 'displacement-import'));   // builder 2026-12-14: nothing grounds it
   findings.push(...scanPatterns(prose, REPAIR_CHROME, 'repair-chrome'));
   findings.push(...scanUnsuppliedAccess(prose, packet));
   findings.push(...scanVoices(prose, desk, packet));
@@ -258,4 +263,4 @@ function scanFile(file, opts) {
   return scan(fs.readFileSync(file, 'utf8'), opts);
 }
 
-module.exports = { scan, scanFile, proseOnly, LATTICE };
+module.exports = { scan, scanFile, proseOnly, LATTICE, displacementIn };

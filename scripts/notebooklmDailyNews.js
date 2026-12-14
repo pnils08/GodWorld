@@ -807,6 +807,43 @@ function buildDailySources(input) {
   drafts.push(...reflectionSources(input.citizenDigest && input.citizenDigest.citizens));
   if (input.firstMorning || input.worldEveryDay) drafts.push(...worldRecordSources(input.worldSummary, input.cycle));
 
+  // Builder 2026-12-14 ("no one is broke in this city, not one citizen is struggling"): the hosts built a 50-minute show on
+  // real-world Oakland's displacement story from a handful of lines. A passage (a paragraph, a quoted reflection, a world
+  // line) that carries the frame — priced / pushed out, displacement, eviction, rents rising, can't afford, broke — is left
+  // out of the pack; the newsroom gate holds the same words in a piece. Headings stay; a source left with none of its
+  // passages is dropped. The citizen's words stay theirs (their page, the intake); they are not aired.
+  // A block of headings and list lines is judged line by line (a world sheet is a heading over a list, no blank line
+  // between); a prose block or a quoted reflection is judged whole.
+  const framed = [];
+  const isHead = (l) => /^\s*#/.test(l);
+  const isListy = (l) => !l.trim() || isHead(l) || /^\s*(?:[-*]\s|\d+\.\s)/.test(l);
+  for (const draft of drafts) {
+    const kept = [];
+    for (const block of String(draft.text || '').split(/\n\s*\n/)) {
+      const lines = block.split('\n');
+      if (lines.every(isListy)) {
+        const keepLines = [];
+        for (const l of lines) {
+          const ids = isHead(l) ? [] : articleContamination.displacementIn(l);
+          if (ids.length) framed.push({ source: draft.label, ids, text: l.trim().slice(0, 160) });
+          else keepLines.push(l);
+        }
+        kept.push(keepLines.join('\n'));
+      } else {
+        const ids = articleContamination.displacementIn(lines.filter((l) => !isHead(l)).join('\n'));
+        if (ids.length) {
+          framed.push({ source: draft.label, ids, text: block.trim().slice(0, 160) });
+          const heads = lines.filter(isHead);
+          if (heads.length) kept.push(heads.join('\n'));
+        } else kept.push(block);
+      }
+    }
+    const hasBody = kept.some((b) => b.split('\n').some((l) => l.trim() && !isHead(l)));
+    draft.text = hasBody ? kept.filter((b) => b.trim()).join('\n\n') : '';
+  }
+  if (framed.length && input.log) input.log('daily pack: ' + framed.length + ' passage(s) carrying the displacement frame left out (' + framed.map((f) => f.ids.join('+')).join(', ') + ')');
+  buildDailySources.lastFramed = framed;
+
   const seen = new Map();
   return drafts.filter((draft) => draft.text.trim()).map((draft, index) => {
     let title = dailySourceTitle(input.cycle, draft.label);
@@ -1304,7 +1341,8 @@ async function run(argv) {
     firstMorning: newsroom.firstMorning === true,
     worldEveryDay: dailyConfig.worldSummary === true,
   };
-  let dailySources = buildDailySources(dailyInput);
+  let dailySources = buildDailySources(Object.assign({ log: console.log }, dailyInput));
+  manifest.framedLeftOut = buildDailySources.lastFramed || [];   // builder 2026-12-14: what the pack kept off the air, and why
   const sourceDir = path.join(runDir, 'sources');
   writeDailySources(sourceDir, dailySources);
   const kindCounts = {};

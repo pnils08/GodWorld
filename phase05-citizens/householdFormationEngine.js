@@ -418,6 +418,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   };
   var seq = 0;
   var deadSet = null; // engine.304 D11: read once, only when an orphan forms
+  var formedRows = {}; // engine.406: hhId → { row, members, income } for rows this pass appended
 
   for (var i = 0; i < citizens.length; i++) {
     var cz = citizens[i];
@@ -472,14 +473,32 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       continue;
     }
 
-    // engine.406: a spouse on the ledger is not off camera. Already housed → this citizen joins that household (the
-    // pointer only, as guard 1 adopts; the next reconcile rebuilds its Members). Not housed → both in one new row.
+    // engine.406: a spouse on the ledger is not off camera. Not housed → both in one new row, with both spouses'
+    // unhoused children. Already housed → this citizen (and their unhoused children) joins that household: a row this
+    // pass formed (the spouse came in as someone's child) takes them on the sheet now, so the Cycle's income, stress
+    // and dissolve reads see them (agy e406 #3); an older row takes the pointer, as guard 1 adopts, and the next
+    // reconcile rebuilds its Members (the reconcile's spouse pass runs first, so this branch is the rare one).
     var onSpouse = married ? reciprocalSpouse(cz) : null;
     if (onSpouse && liveHH(onSpouse)) {
-      rows[cz.ledgerIndex][iHH] = liveHH(onSpouse);
+      var joinHid = liveHH(onSpouse), joiners = [pop].concat(onKids);
+      for (var jn = 0; jn < joiners.length; jn++) { var jc = byPop[joiners[jn]]; if (jc && !liveHH(jc)) rows[jc.ledgerIndex][iHH] = joinHid; }
+      var fr = formedRows[joinHid];
+      if (fr) {
+        for (var jm2 = 0; jm2 < joiners.length; jm2++) if (fr.members.indexOf(joiners[jm2]) < 0) fr.members.push(joiners[jm2]);
+        fr.income += ownInc; fr.savings = netWorthOf(fr.members);
+        var setCell = function (name, v) { var ci = hHead.indexOf(name); if (ci >= 0) sheet.getRange(fr.row, ci + 1).setValue(v); };
+        setCell('Members', JSON.stringify(fr.members)); setCell('HouseholdIncome', fr.income); setCell('HouseholdSavings', fr.savings);
+      }
       ctx.ledger.dirty = true;
       out.adopted++;
       continue;
+    }
+    if (onSpouse) { // agy e406 #4: the spouse's own children come with them (the spouse is housed here, so never reached)
+      var spKids = onSpouse.childrenIds || [];
+      for (var sk = 0; sk < spKids.length; sk++) {
+        var skid = byPop[popIdOf(spKids[sk])], skPop = skid ? String(skid.popId).trim() : '';
+        if (skid && !liveHH(skid) && skPop !== pop && onKids.indexOf(skPop) < 0) onKids.push(skPop);
+      }
     }
     var members = [pop];
     var income = ownInc;
@@ -489,7 +508,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
     var offcamInc = GENERIC_OFFCAM_INCOME;
     if (onSpouse) { members.push(String(onSpouse.popId).trim()); income += incomeOf(onSpouse); } // engine.406
     else if (married) income += offcamInc;                  // off-camera spouse
-    if (age >= 18 && onKids.length) {
+    if ((age >= 18 || onSpouse) && onKids.length) {
       type = 'family';
       for (var k2 = 0; k2 < onKids.length; k2++) members.push(onKids[k2]);
     }
@@ -511,6 +530,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       if (vals[hHead[c]] !== undefined) rowOut[c] = vals[hHead[c]];
     }
     sheet.appendRow(rowOut); // append-only — existing rows never touched
+    formedRows[hhId] = { row: sheet.getLastRow(), members: members.slice(), income: income }; // engine.406: a spouse may join it this pass
     for (var m2 = 0; m2 < members.length; m2++) {
       var mc = byPop[members[m2]];
       if (mc && !liveHH(mc)) rows[mc.ledgerIndex][iHH] = hhId;
@@ -729,7 +749,8 @@ function reconcileHouseholds_(ctx, cycle) {
   if (iSpouseRec >= 0 && iMarital >= 0) {
     var rowOfPop = {};
     for (var sp0 = 0; sp0 < rows.length; sp0++) if (rows[sp0] && rows[sp0][iPOPID]) rowOfPop[String(rows[sp0][iPOPID]).trim()] = sp0;
-    var marriedAlive = function (r) { return alive(r) && String(r[iMarital] || '').toLowerCase() === 'married'; };
+    var gone406 = { deceased: true, inactive: true, traded: true, pending: true }; // agy e406 #2: processDivorces_'s set
+    var marriedAlive = function (r) { return !gone406[String(r[iStatus] || 'active').trim().toLowerCase()] && String(r[iMarital] || '').toLowerCase() === 'married'; };
     for (var sp1 = 0; sp1 < rows.length; sp1++) {
       var ra = rows[sp1];
       if (!ra || !marriedAlive(ra)) continue;
@@ -754,6 +775,9 @@ function reconcileHouseholds_(ctx, cycle) {
       if (!alive(pr)) continue;
       var ms = String(pr[iMarital] || '').toLowerCase();
       if (ms !== 'married') continue;
+      // agy e406 #1: a citizen whose SpouseId names someone is placed by the spouse pass (or has a spouse elsewhere);
+      // the name pass is for married rows with no spouse on record
+      if (iSpouseRec >= 0 && spousePopOf_(pr[iSpouseRec])) continue;
       var last = String(pr[iLast] || '').trim();
       var hood = String(pr[iNeighborhood] || '').trim();
       if (!last || !hood) continue;

@@ -7,6 +7,9 @@
  *   S3  formation: a reciprocal unhoused pair forms ONE couple row (both incomes, no generic, savings seeded),
  *       and the registry row names both
  *   S4  formation: an off-camera spouse still earns the generic figure; the new row carries its savings
+ *   S5–S10 agy e406 fold: name pass leaves spouse-linked rows; traded / pending spouses unpaired; a spouse housed this
+ *       pass as a child — the other joins that row on the sheet; the second spouse's child comes too; both sides full →
+ *       no move; solo savings
  * Harness copied from householdReconcile.test.js (SL header + SpouseId, Gender, Tier).
  * Run: node scripts/engine406SpouseHousehold.test.js
  */
@@ -166,6 +169,97 @@ console.log('S2 one-way SpouseId pairs nothing');
   processHouseholdFormation_(ctx);
   assert('POP-20 stays (its spouse names someone else)', sl[0][sli('HouseholdId')] === 'HH-P1');
   assert('the reciprocal pair 21 / 22 joins', sl[1][sli('HouseholdId')] === sl[2][sli('HouseholdId')], sl[1][sli('HouseholdId')] + ' / ' + sl[2][sli('HouseholdId')]);
+  assert('the pair is not in HH-P1 (agy e406 #5)', sl[1][sli('HouseholdId')] !== 'HH-P1', sl[1][sli('HouseholdId')]);
+  assert('HH-P1 holds POP-20 alone', hhFind(ctx, 'HH-P1')[hhi('Members')] === JSON.stringify(['POP-20']), hhFind(ctx, 'HH-P1')[hhi('Members')]);
+}
+
+console.log('S5 the name pass leaves a spouse-linked citizen alone (agy e406 #1)');
+{
+  const sl = [
+    cit('POP-1', 'Alice', 'Lee', 'Temescal', 50000, { hh: 'HH-1', marital: 'married', spouse: 'POP-2' }),
+    cit('POP-2', 'Bob', 'Kim', 'Temescal', 50000, { hh: 'HH-2', marital: 'married', spouse: 'POP-1' }),
+    cit('POP-3', 'Carol', 'Lee', 'Temescal', 50000, { hh: 'HH-3', marital: 'married' })
+  ];
+  const hh = [['HH-1', 'POP-1'], ['HH-2', 'POP-2'], ['HH-3', 'POP-3']].map(([id, p]) => hhRow(id, p, 'couple', [p], 'Temescal', 1703, 98000, 'active'));
+  const ctx = buildCtx(sl, hh, () => 0.99);
+  processHouseholdFormation_(ctx);
+  assert('Alice and Bob together', sl[0][sli('HouseholdId')] === sl[1][sli('HouseholdId')]);
+  assert('Carol Lee stays in HH-3', sl[2][sli('HouseholdId')] === 'HH-3', sl[2][sli('HouseholdId')]);
+  assert('HH-3 still active with Carol', hhFind(ctx, 'HH-3')[hhi('Status')] === 'active' && hhFind(ctx, 'HH-3')[hhi('Members')] === JSON.stringify(['POP-3']));
+}
+
+console.log('S6 a traded or pending spouse is not paired (agy e406 #2)');
+{
+  for (const st of ['traded', 'pending', 'inactive']) {
+    const sl = [
+      cit('POP-60', 'Ann', 'Moss', 'Downtown', 50000, { hh: 'HH-0120-F001', marital: 'married', spouse: 'POP-61' }),
+      cit('POP-61', 'Ben', 'Moss', 'Downtown', 50000, { hh: 'HH-AAA', marital: 'married', spouse: 'POP-60', status: st })
+    ];
+    const hh = [hhRow('HH-0120-F001', 'POP-60', 'couple', ['POP-60'], 'Downtown', 3006, 98000, 'active'),
+      hhRow('HH-AAA', 'POP-61', 'couple', ['POP-61'], 'Downtown', 3006, 98000, 'active')];
+    const ctx = buildCtx(sl, hh, () => 0.99);
+    processHouseholdFormation_(ctx);
+    assert(st + ': POP-60 stays in its own row', sl[0][sli('HouseholdId')] === 'HH-0120-F001', sl[0][sli('HouseholdId')]);
+    assert(st + ': the ' + st + ' spouse is not moved', sl[1][sli('HouseholdId')] === 'HH-AAA', sl[1][sli('HouseholdId')]);
+  }
+}
+
+console.log('S7 a spouse housed this pass as someone\'s child: the other joins that row on the sheet (agy e406 #3)');
+{
+  const sl = [
+    cit('POP-50', 'Pat', 'Ng', 'Fruitvale', 40000, { netWorth: 10000, birthYear: 1960 }),
+    cit('POP-51', 'Sam', 'Ng', 'Fruitvale', 30000, { marital: 'married', spouse: 'POP-52', parents: ['POP-50'], netWorth: 20000 }),
+    cit('POP-52', 'Lou', 'Ray', 'Fruitvale', 200000, { marital: 'married', spouse: 'POP-51', netWorth: 500000 })
+  ];
+  sl[0][sli('ChildrenIds')] = JSON.stringify(['POP-51']);
+  const ctx = buildCtx(sl, [], () => 0.99);
+  processHouseholdFormation_(ctx);
+  const hid = sl[0][sli('HouseholdId')];
+  assert('all three in one household', hid && sl[1][sli('HouseholdId')] === hid && sl[2][sli('HouseholdId')] === hid, [0, 1, 2].map(k => sl[k][sli('HouseholdId')]).join(' / '));
+  const r = hhFind(ctx, hid);
+  assert('one row formed', hhRows(ctx).length === 2, String(hhRows(ctx).length));
+  assert('row Members carry the joiner', r && JSON.parse(r[hhi('Members')]).sort().join() === 'POP-50,POP-51,POP-52', r && r[hhi('Members')]);
+}
+
+console.log('S8 the second spouse\'s child comes too (agy e406 #4)');
+{
+  const sl = [
+    cit('POP-30', 'Dan', 'Reyes', 'Temescal', 70000, { marital: 'married', spouse: 'POP-31', gender: 'male' }),
+    cit('POP-31', 'Eva', 'Ortiz', 'Temescal', 52000, { marital: 'married', spouse: 'POP-30', gender: 'female' }),
+    cit('POP-32', 'Kit', 'Ortiz', 'Temescal', 0, { birthYear: 2035, parents: ['POP-31'] })
+  ];
+  sl[1][sli('ChildrenIds')] = JSON.stringify(['POP-32']);
+  const ctx = buildCtx(sl, [], () => 0.99);
+  processHouseholdFormation_(ctx);
+  const hid = sl[0][sli('HouseholdId')];
+  assert('the child is housed with both', hid && sl[2][sli('HouseholdId')] === hid, sl[2][sli('HouseholdId')]);
+  const r = hhFind(ctx, hid);
+  assert('type family', r && r[hhi('HouseholdType')] === 'family', r && r[hhi('HouseholdType')]);
+}
+
+console.log('S9 both spouses head households with others: left alone');
+{
+  const sl = [
+    cit('POP-70', 'Al', 'Fox', 'Downtown', 50000, { hh: 'HH-X', marital: 'married', spouse: 'POP-71' }),
+    cit('POP-72', 'Kid', 'Fox', 'Downtown', 0, { hh: 'HH-X', birthYear: 2035 }),
+    cit('POP-71', 'Bo', 'Wu', 'Downtown', 50000, { hh: 'HH-Y', marital: 'married', spouse: 'POP-70' }),
+    cit('POP-73', 'Kid', 'Wu', 'Downtown', 0, { hh: 'HH-Y', birthYear: 2035 })
+  ];
+  const hh = [hhRow('HH-X', 'POP-70', 'family', ['POP-70', 'POP-72'], 'Downtown', 3006, 50000, 'active'),
+    hhRow('HH-Y', 'POP-71', 'family', ['POP-71', 'POP-73'], 'Downtown', 3006, 50000, 'active')];
+  const ctx = buildCtx(sl, hh, () => 0.99);
+  processHouseholdFormation_(ctx);
+  assert('no move', sl[0][sli('HouseholdId')] === 'HH-X' && sl[2][sli('HouseholdId')] === 'HH-Y');
+}
+
+console.log('S10 a solo household carries its savings');
+{
+  const sl = [cit('POP-80', 'Ida', 'Bell', 'Rockridge', 90000, { netWorth: 300000 })];
+  const ctx = buildCtx(sl, [], () => 0.01);
+  processHouseholdFormation_(ctx);
+  const r = hhRows(ctx)[1];
+  assert('solo row formed', r && r[hhi('HouseholdType')] === 'solo', r && r[hhi('HouseholdType')]);
+  assert('solo savings = NetWorth', r && r[col(ctx, 'HouseholdSavings')] === 300000, r && String(r[col(ctx, 'HouseholdSavings')]));
 }
 
 console.log('S3 formation houses a reciprocal pair in one row');

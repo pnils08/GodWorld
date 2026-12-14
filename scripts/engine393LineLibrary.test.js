@@ -51,7 +51,8 @@ const b4 = load(base.concat([pool('a.*', 2), pool('a.b.*', 4), line('a.b.c', 'de
 check('longest family wins', L.wOf(b4.poolWeights, 'a.b.c') === 4 && L.wOf(b4.poolWeights, 'a.one') === 2);
 const bad = [pool('x.one', ''), pool('x.two', 0), pool('x.three', 'heavy'), pool('x.four', -1), pool('x.five', 2, 'married'),
   pool('civicRole.everyday', 2), pool('casino.*', 2), pool('occupation.transit', 2), pool('occupation.*', 2), pool('civicRole.*', 2),
-  pool('scandal.x.*', 2), pool('a.*.b', 2), pool('', 2), pool('bad key', 2)];
+  pool('scandal.x.*', 2), pool('a.*.b', 2), pool('', 2), pool('bad key', 2),
+  pool('chaos.street', 2), pool('chaosScene.*', 2), pool('careVisit.*', 2), pool('crime.victim.property', 2), pool('crime.*', 2)];
 const b5 = load(base.concat(bad));
 check('every malformed / owned pool row skipped and counted (' + bad.length + ')', b5.skipped === bad.length && b5.poolWeights === undefined, 'skipped ' + b5.skipped);
 check('skipped pool rows leave the hash alone', b5.contentHash === b0.contentHash);
@@ -93,7 +94,8 @@ const CHAMP = L.parse('clubplayed; fandom>=50; clubphase=championship');
 check('the three sports-week conditions parse', GAME && PLAY && CHAMP);
 check('clubphase rejects an unknown phase', L.parse('clubphase=finals') === null && L.parse('clubphase<playoffs') === null);
 const GEN_ = fs.readFileSync(path.join(root, 'phase05-citizens/generateCitizensEvents.js'), 'utf8');
-function grab_(name) { const a = GEN_.indexOf('  function ' + name + '('); let d = 0, i = GEN_.indexOf('{', a);
+function grab_(name) { let a = GEN_.indexOf('  function ' + name + '('); if (a < 0) a = GEN_.indexOf('\nfunction ' + name + '(');   // top-level since main's hoist
+  if (a < 0) throw new Error('no ' + name); let d = 0, i = GEN_.indexOf('{', a);
   for (; i < GEN_.length; i++) { if (GEN_[i] === '{') d++; else if (GEN_[i] === '}') { d--; if (!d) break; } } return GEN_.slice(a, i + 1); }
 const ev = new Function('var CONTENT_DIAL_RAMP = 10;\n' + grab_('contentDialTermShare_') + '\n' + grab_('evalContentConditions_') + '\nreturn evalContentConditions_;')();
 let part = true;

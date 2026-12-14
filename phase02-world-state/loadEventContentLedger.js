@@ -282,7 +282,9 @@ function contentLedgerHashStep_(h, s) {
 
 // engine.393 (a): pool-weight rows. The owner prefixes are drawn by their own engines (the generator skips them) and
 // the commute pool's odds are its gate's (transitCommuteMass_) — a pool row never sets them (plan §Design (a)).
-var CONTENT_LEDGER_POOL_OWNED_ = ['civicRole.', 'lifeEvent.', 'casino.', 'scandal.'];
+// Kept in step with the generator's owner skips (generateCitizensEvents.js, the ECL injection loop): chaos. / chaosScene.
+// (engine.395), careVisit. (engine.404) and crime.victim. (engine.398) came to main after the e393 cut.
+var CONTENT_LEDGER_POOL_OWNED_ = ['civicRole.', 'lifeEvent.', 'casino.', 'scandal.', 'chaos.', 'chaosScene.', 'careVisit.', 'crime.victim.'];
 var CONTENT_LEDGER_POOL_TRANSIT_ = 'occupation.transit';
 var CONTENT_LEDGER_POOL_EXACT_RE_ = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
 var CONTENT_LEDGER_POOL_FAMILY_RE_ = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.\*$/;

@@ -1,0 +1,134 @@
+{
+ "label": "b122-post",
+ "cycle": 122,
+ "engineErrors": {
+  "before": 10,
+  "after": 10,
+  "newRows": []
+ },
+ "runLog": {
+  "rowsThisCycle": 2,
+  "lines": [
+   "engine.369 config ready: seeded 0 row(s)",
+   "engine.390 config ready: seeded 0 row(s)",
+   "engine.390 catch-up C122: {\\\"selected\\\":72,\\\"retired\\\":11,\\\"unemployed\\\":61,\\\"skipped\\\":1}"
+  ]
+ },
+ "runLogHead": [
+  "Cycle",
+  "StartedAt",
+  "State",
+  "Lifecycle",
+  "Part",
+  "Parts",
+  "RecordJSON"
+ ],
+ "layoffs": [],
+ "newRows": [],
+ "newAdultsNoEmployer": [],
+ "settledToAdult": [],
+ "statusTransitions": {
+  "Active->Unemployed": 61,
+  "recovering->Active": 1,
+  "Active->Retired": 11
+ },
+ "hires": [],
+ "stillUnemployed": [],
+ "countsNow": {
+  "Unemployed": 61,
+  "Retired": 54,
+  "sinceMarked": 61,
+  "lastPayMarked": 61
+ },
+ "workLines": {
+  "unemployedAtFire": 0,
+  "unemployedStartedThisFire": 61,
+  "scanned": 225,
+  "hits": [],
+  "bond": []
+ },
+ "unemployedLogTags": {
+  "PrevEvening-Outabout-Down-S": 4,
+  "Daily-Family-Up-M": 3,
+  "Neighborhood-Sociability-Up-M": 5,
+  "Daily-Drive-Up-M": 3,
+  "Civic Perception-Openness-Down-S": 5,
+  "Personal-Integrity-Up-S": 2,
+  "Background-Composure-Down-S": 2,
+  "Personal-Openness-Down-S": 3,
+  "Civic Perception-Composure-Up-S": 4,
+  "Personal-Drive-Down-S": 6,
+  "PrevEvening-Fandom-Up-S": 1,
+  "Background-Composure-Up-S": 2,
+  "Lifestyle-Openness-Down-S": 5,
+  "PrevEvening-Outabout-Up-S": 1,
+  "Personal-Integrity-Down-S": 3,
+  "Civic Perception-Composure-Down-S": 2,
+  "Personal-Drive-Up-S": 2,
+  "Personal-Composure-Up-S": 4,
+  "Personal-Warmth-Up-S": 6,
+  "PrevEvening-Composure-Down-S": 3,
+  "Background-Sociability-Down-S": 3,
+  "Civic Perception-Openness-Up-S": 2,
+  "Sports-Fandom-Up-S": 6,
+  "Personal-Composure-Down-S": 6,
+  "Daily-Sociability-Up-S": 2,
+  "Neighborhood-Sociability-Down-S": 7,
+  "Neighborhood-Composure-Down-M": 2,
+  "Neighborhood-Outabout-Up-S": 3,
+  "Civic Perception-Sociability-Up-S": 2,
+  "Civic Perception-Sociability-Down-S": 1,
+  "Civic Perception-Outabout-Up-S": 1,
+  "Background-Openness-Up-S": 2,
+  "Neighborhood-Outabout-Down-S": 3,
+  "Sports-Fandom-Down-S": 3,
+  "Background-Outabout-Down-S": 2,
+  "Personal-Openness-Up-S": 3,
+  "QoL-Outabout-Down-S": 2,
+  "Daily-Composure-Down-S": 2,
+  "Daily-Family-Down-S": 1,
+  "Daily-Composure-Up-S": 2,
+  "Neighborhood-Warmth-Up-S": 1,
+  "Personal-Warmth-Down-S": 4,
+  "Neighborhood-Sociability-Down-M": 1,
+  "Media-Sociability-Down-S": 2,
+  "Civic Perception-Warmth-Up-S": 3,
+  "Daily-Sociability-Down-S": 1,
+  "Personal-Sociability-Down-S": 1,
+  "Neighborhood-Sociability-Up-S": 5,
+  "Neighborhood-Composure-Down-S": 3,
+  "Lifestyle-Openness-Up-S": 4,
+  "Daily-Drive-Up-S": 1,
+  "Background-Sociability-Up-S": 1,
+  "Daily-Family-Up-S": 2,
+  "Media-Sociability-Up-S": 1,
+  "Micro-Event-Composure-Down-S": 1,
+  "QoL-Drive-Down-S": 2,
+  "Background-Outabout-Up-S": 2,
+  "FirstFriday-Sociability-Down-S": 1,
+  "Media-Warmth-Down-S": 1,
+  "Bond": 2,
+  "Neighborhood-Openness-Up-S": 3,
+  "Education-Composure-Up-S": 1,
+  "Unemployed": 61
+ },
+ "logTags": {
+  "Unemployed": 61,
+  "Retired": 11,
+  "Benefit-Ended": 0,
+  "Career-Layoff": 0,
+  "Retirement": 0
+ },
+ "decks": {
+  "seedRows": 51,
+  "hookRows": 43,
+  "seed": {
+   "stillLooking": 2,
+   "retiredFrom": 0
+  },
+  "hook": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "at": "2026-12-14T16:27:40.862Z",
+ "target": "bench",
+ "title": "Sandox_104_c109-live_Simulation_Narrative",
+ "fixes": [
+  {
+   "row": 214,
+   "before": "wealth<=5",
+   "after": "wealth<=5; lifestate=working"
+  },
+  {
+   "row": 215,
+   "before": "",
+   "after": "lifestate=working"
+  },
+  {
+   "row": 229,
+   "before": "wealth>=8",
+   "after": "wealth>=8; lifestate=working"
+  },
+  {
+   "row": 255,
+   "before": "children>=1; age>=18; age<=30",
+   "after": "children>=1; age>=18; age<=30; lifestate=working"
+  },
+  {
+   "row": 849,
+   "before": "undocked",
+   "after": "undocked; lifestate=working"
+  },
+  {
+   "row": 850,
+   "before": "undocked",
+   "after": "undocked; lifestate=working"
+  }
+ ],
+ "appendedRows": [
+  1618,
+  1635
+ ]
+}

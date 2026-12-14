@@ -195,9 +195,11 @@ console.log('Task 2 — the draw reads true books');
     const vN = byPop(n.ctx, 'POP-00789'), vM = byPop(m.ctx, 'POP-00789');
     return [vN[lc('Income')] === vM[lc('Income')] && vN[lc('NetWorth')] - vM[lc('NetWorth')] === -1070024 && vN[lc('DebtLevel')] === vM[lc('DebtLevel')], [vN[lc('NetWorth')], vM[lc('NetWorth')]]];
   });
-  const { losses, ...nOut } = n.out;
+  // engine.390: the draw's result carries the paid owners' rows (drawRows) for the benefit-end pass — not a counter
+  const noDraw = (o) => { const { drawRows, ...rest } = o || {}; return rest; };
+  const { losses, drawRows: _dr, ...nOut } = n.out;
   check('one loss counted, no Business-Loss row (the pool is empty)', losses === 1 && !n.ctx.intents.some(i => i.row[3] === 'Business-Loss'), n.out);
-  mcheck('log rows and counters against main', 'the same LifeHistory_Log rows in the same order (the empty pool adds none), the same counters plus one loss', () => [JSON.stringify(n.ctx.intents) === JSON.stringify(m.ctx.intents) && JSON.stringify(nOut) === JSON.stringify(m.out), [n.out, m.out]]);
+  mcheck('log rows and counters against main', 'the same LifeHistory_Log rows in the same order (the empty pool adds none), the same counters plus one loss', () => [JSON.stringify(n.ctx.intents) === JSON.stringify(m.ctx.intents) && JSON.stringify(nOut) === JSON.stringify(noDraw(m.out)), [n.out, m.out]]);
   check('the roster tab is read for the owned club only (the A\'s has no owner), once', n.ctx.tabReads.filter(t => t === 'Oaks_Roster').length === 1 && !n.ctx.tabReads.includes('As_Roster'), n.ctx.tabReads);
   check('no die drawn (ctx.rng throws if touched) and no Engine_Errors row', n.ctx.errors.length === 0);
   // test 4: a non-club row never reads the dial

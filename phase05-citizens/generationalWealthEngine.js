@@ -2560,9 +2560,11 @@ function trackHomeOwnership_(ss, ctx, cycle) {
     // savings count, still the weekly chance): a household whose members' savings cover the whole price carries it on
     // its savings — after the 20% down it still holds 0.8 of the price, the line homeDieOwned_ reads as not at risk.
     // The roll below is unchanged.
+    // agy e408 #1: the test reads what is left after the rounded down payment (debited by member share, each rounded),
+    // so a buyer never closes a hair under the owned side's line and reads at risk the next Cycle.
     if (!homeCarries_(mortgage, cInc >= 0 ? hv[q][cInc] : 0, homeAnnualTax_(ctx, price))) {
-      if (combinedNW < price) continue;
-      results.savingsCarried = (results.savingsCarried || 0) + 1;
+      if (combinedNW - Math.round(price * HOME_DOWN) - members.length < price * (1 - HOME_DOWN)) continue;
+      results.savingsCarried = (results.savingsCarried || 0) + 1; // reached the roll on savings — not a purchase
     }
     // engine.157: the head of household's posture multiplies the roll when the house is the goal
     var headPop = cHead >= 0 ? String(hv[q][cHead] || '').trim() : '';
@@ -2667,8 +2669,8 @@ function trackHomeOwnership_(ss, ctx, cycle) {
   // Step 7 (updateHeritage_) folds these into each line's HomesOwned.
   ctx.summary.homesPurchasedByLine = homesByLine;
 
-  if (results.purchased) {
-    Logger.log('trackHomeOwnership_ engine.65 T2: ' + results.purchased + ' purchases' + (results.savingsCarried ? ' (engine.408: ' + results.savingsCarried + ' carried on savings)' : ''));
+  if (results.purchased || results.savingsCarried) { // agy e408 #2: the savings count logs on a week with no purchase too
+    Logger.log('trackHomeOwnership_ engine.65 T2: ' + results.purchased + ' purchases' + (results.savingsCarried ? '; engine.408: ' + results.savingsCarried + ' reached the roll on savings' : ''));
   }
   return results;
 }

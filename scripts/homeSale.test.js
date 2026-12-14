@@ -216,6 +216,24 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     ok('engine.408: still the weekly chance — a missed roll, no purchase', miss.hh[col(HH_HEAD, 'HousingType')] === 'rented' && miss.calls === 1, String(miss.calls));
     const short = run(poor(30000), [who('POP-D', 527999)], [0.0, 0.0], { lifeEventFireChance: 0 });
     ok('engine.408: savings a dollar short of the price and income short: no draw, no purchase', short.hh[col(HH_HEAD, 'HousingType')] === 'rented' && short.calls === 0, String(short.calls));
+    const zero = run(poor(0), [who('POP-D', 600000)], [0.0], { lifeEventFireChance: 0 });
+    ok('engine.408: income 0 with savings that cover it still reaches the roll and buys', zero.hh[col(HH_HEAD, 'HousingType')] === 'owned', String(zero.hh[col(HH_HEAD, 'HousingType')]));
+    // agy e408 #1: savings exactly the price leave the buyer a fraction under 0.8 x price once the rounded down is paid —
+    // that household waits; one with a few dollars more buys and the next Cycle reads not at risk
+    const exact = run(poor(0), [who('POP-D', 528000)], [0.0], { lifeEventFireChance: 0 });
+    ok('engine.408: savings equal to the price, income 0: no draw (left under the owned line after the down)', exact.hh[col(HH_HEAD, 'HousingType')] === 'rented' && exact.calls === 0, String(exact.calls));
+    const edge = run(poor(0), [who('POP-D', 528001)], [0.0], { lifeEventFireChance: 0 });
+    ok('engine.408: one dollar over the margin buys', edge.hh[col(HH_HEAD, 'HousingType')] === 'owned', String(edge.hh[col(HH_HEAD, 'HousingType')]));
+    {
+      const sheets2 = { Household_Ledger: mockSheet([HH_HEAD.slice(), edge.hh.slice()]) };
+      const members2 = edge.ctx.ledger.rows;
+      let calls2 = 0;
+      const ctx2 = { ss: { getSheetByName: (n) => sheets2[n] || null }, ledger: { headers: DH.slice(), rows: members2, dirty: false },
+        summary: { cycleId: 110, storyHooks: [], neighborhoodState: { Testhood: { medianRent: 2000 } }, contentLedger: { lines: {} } },
+        config: Object.assign({ cycleCount: 110 }, LIFE, { lifeEventFireChance: 0 }), now: 't', rng: () => { calls2++; return 0.0; } };
+      D.trackHomeOwnership_(ctx2.ss, ctx2, 110);
+      ok('engine.408: the savings buyer, next Cycle on income 0: not at risk, still owned', sheets2.Household_Ledger._values[1][col(HH_HEAD, 'HousingType')] === 'owned' && ctx2.summary.lifeEventDice.home.atRisk === 0, JSON.stringify(ctx2.summary.lifeEventDice.home));
+    }
   }
   // Forced sale: an owner over half of income on the house; homeLossChance lands
   {

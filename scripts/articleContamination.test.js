@@ -152,6 +152,22 @@ assert.equal(texture.fail, false, 'anonymous texture must pass: ' + JSON.stringi
     'another citizen\'s page does not source this speaker');
 }
 
+// Builder 2026-12-14: no one is broke, no one is displaced, rents do not rise — the gentrification frame is held in prose
+// and in quotes; nothing grounds it. Lines from the C118–C119 staged pieces and the C120 show's material.
+const disp = (t) => scan(t, {}).findings.filter((f) => f.check === 'displacement-import').map((f) => f.issue);
+assert.deepEqual(disp('"The rents are climbing, and I see a lot of the old crew getting squeezed out."'), ['rent-rising'], 'a quoted rent rise is held');
+assert.deepEqual(disp('Carter proposed it because eviction filings were outpacing the relief.'), ['eviction']);
+assert.deepEqual(disp('A few folks who have been priced out of their old apartments are doubling up.'), ['priced-out']);
+assert.deepEqual(disp('The fund is the city\'s anti-displacement program for the neighborhood.'), ['displacement']);
+assert.deepEqual(disp('Families pushed out of East Oakland by the boom.'), ['pushed-out']);
+assert.deepEqual(disp('"Honestly, we\'re broke and living paycheck to paycheck."').sort(), ['broke', 'cant-afford']);
+assert.deepEqual(disp('It is rapid gentrification, essentially.'), ['gentrification']);
+// clean: sports, ordinary rent, a dislocated joint, money words that are not hardship
+assert.deepEqual(disp('He was pushed out of the rotation after the trade, and the Oaks broke a four-game skid.'), []);
+assert.deepEqual(disp('She displaced her shoulder in the second half.'), []);
+assert.deepEqual(disp('Kendra moved up to a rent that fits the household, and the shop signed a five-year lease.'), []);
+assert.deepEqual(disp('The record broke the old mark; nobody could afford to miss that game.'), []);
+
 console.log('articleContamination.test.js PASS');
 console.log('  vacuum findings:', v.findings.length);
 console.log('  caldera findings:', c.findings.length);

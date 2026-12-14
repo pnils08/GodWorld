@@ -27,7 +27,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | engine.254 | Census timing: C118 3.7 s, C119 5.2 s, C120 6.7 s (264 rows written at row 2,162) — not flat. Read C121 Sun 2026-12-20: bound the tail read if it moves again | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | infrastructure.19 (seen tag) | Who was seen LIVE @278. Read C121 (the fire after the first on it): sighting lines carry `seen:<POPID>`, name = ledger name. No sighting line = re-date | live-observing | engine-sheet | [[../reference/DEPLOY]] §Current · `output/engine-sheet/2026-12-13-i19-seen/read.js` |
-| infrastructure.21 | Model map by class. Task 2 cut 1 on main 12-14 (citizens on their own model everywhere). Read Mon 2026-12-14: 06:15, 13:15, 18:15 runs | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
+| infrastructure.21 | Model map by class. Task 2 cuts 1 and 3 live 12-14 (citizens and Vinnie on their own model); cut 2 lands after the read. Read Mon 2026-12-14: 13:15, 18:15 runs | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | One life: Status Retired LIVE @239. C120: one retirement (Wurford), Status Retired, pension 29,818; 43 Retired. Read C121 Sun 2026-12-20, owner's close | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.395 | Chaos reaches the right desk: LIVE @251. C120: 15 chaos events, 5 businesses hit; desk routing not read at the close. Read C121 Sun 2026-12-20 | live-observing | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
 | engine.396 | Schools: HOLD, untouched. LIVE @255 as is | live-observing | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
@@ -92,6 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.409 | Work lines only for workers (ruled 12-14): 12 coded lines at 7 sites + ECL rows 1107 / 1605 reach no one without a job. Build, bench after engine.393 | in-progress | engine-sheet | [[../plans/2026-12-14-work-lines-only-for-workers]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |

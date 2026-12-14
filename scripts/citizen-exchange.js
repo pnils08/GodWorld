@@ -76,7 +76,9 @@ function openTensionsFor(state, popId, cycle) {
       if (list[i].status === 'open' && (cycle - (Number(list[i].cy) || 0)) >= TENSION_EXPIRY_CYCLES) list.splice(i, 1);
     }
   }
-  return list.filter((t) => t.status === 'open').slice(-TENSION_CAP);
+  // builder 2026-12-14 (no one is broke; rents do not rise): a stored question carrying the real-world displacement frame
+  // is not handed back to the citizen; it stays on their record (lib/displacementFrame.js)
+  return list.filter((t) => t.status === 'open' && !require('../lib/displacementFrame').displacementIn(t.q).length).slice(-TENSION_CAP);
 }
 
 const usageTotals = { calls: 0, prompt: 0, completion: 0 };

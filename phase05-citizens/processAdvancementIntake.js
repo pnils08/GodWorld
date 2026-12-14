@@ -896,6 +896,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   var intakeHeaders = intakeData[0];
   var ledgerHeaders = ctx.ledger.headers;
   var ledgerRows = ctx.ledger.rows;
+  var dials390a = unemploymentDials_(ctx); // engine.390: read before any row moves (a missing dial throws, ADR-0015)
   
   var iFirst = findColByName_(intakeHeaders, 'First');
   var iMiddle = findColByName_(intakeHeaders, 'Middle');
@@ -1220,6 +1221,18 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
         if (rePrice === null && priceRole && advSalaryPools) rePrice = rederiveIncomeForRole_(advSalaryPools, priceRole, ctx.rng);
         if (rePrice !== null) ledgerRows[existingRow][lIncome] = rePrice;
       }
+      // engine.390 (agy §3.2): the door hands an out-of-work row a job — the hire ends the status; a role the price
+      // table cannot place keeps LastPay as the wage, never the benefit or the 0 after it.
+      if (employerChanged) {
+        var ux390d = unemploymentCols_(ledgerHeaders), rowD390 = ledgerRows[existingRow];
+        if (ux390d.since >= 0 && outOfWork_(rowD390[ux390d.status], rowD390[ux390d.since])) {
+          var lastD390 = ux390d.lastPay >= 0 ? (Number(rowD390[ux390d.lastPay]) || 0) : 0;
+          if (lIncome >= 0 && Number(rowD390[lIncome]) === Number(incomeBefore) && lastD390 > 0) rowD390[lIncome] = lastD390;
+          var wasUnemp390 = isUnemployedStatus_(rowD390[ux390d.status]);
+          endUnemployment_(rowD390, ux390d);
+          if (wasUnemp390) moved.push('Status Unemployed -> Active');
+        }
+      }
       if (lIncome >= 0 && Number(incomeBefore) !== Number(ledgerRows[existingRow][lIncome])) {
         moved.push('Income ' + (incomeBefore || 0) + ' -> ' + ledgerRows[existingRow][lIncome]);
       }
@@ -1517,8 +1530,13 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
           }
         } else if (mintSentinel) {
           newRow[lEmployerBiz] = mintSentinel; // self-employed, or employed off the tracked ledger — no slot, no headcount signal
-        } else if (mintSeeking && lLifeHistory >= 0) {
-          newRow[lLifeHistory] += ' Seeking work (no tracked opening for ' + newRoleType + ').';
+        } else if (mintSeeking) {
+          // engine.390 (U4 / U12 / U16): an adult who arrives with no open seat starts Unemployed — the benefit off the pay
+          // just priced for the job they are looking for, in the hire pool from next Cycle; 65 and over arrive Retired.
+          // Not a GAME mint: a player with no readable ledger is the sports layer's, never a benefit (advisor 2026-12-10).
+          var noSeat390 = (age >= 18 && String(clockMode || '').trim().toUpperCase() !== 'GAME') ?
+            beginNoSeatArrival_(ctx, newRow, ledgerHeaders, cycle, lIncomeN >= 0 ? (Number(newRow[lIncomeN]) || 0) : 0, dials390a, age) : '';
+          if (lLifeHistory >= 0 && noSeat390 !== 'retired') newRow[lLifeHistory] += ' Seeking work (no tracked opening for ' + newRoleType + ').';
         }
       }
       // S336 Task 7: stamp the field tag so the rehire matcher can route this
@@ -1780,7 +1798,7 @@ function applyTierLadderState_(ctx, cycle) {
       var frow = rows[f];
       if (!frow || !frow[iPop]) continue;
       var fst = iStat >= 0 ? String(frow[iStat] || '').trim().toLowerCase() : 'active';
-      if (fst !== 'active') continue;
+      if (fst !== 'active' && fst !== 'unemployed') continue; // engine.390: an Unemployed citizen is a living resident like any Active one
       var famous = String(frow[iFamous] || '').trim();
       var fcell = Number(frow[iUse]) || 0;
       var fname = (String(frow[iFirst] || '').trim() + ' ' + String(frow[iLast] || '').trim()).trim();
@@ -1823,7 +1841,7 @@ function applyTierLadderState_(ctx, cycle) {
     var cell = Number(row[iUse]) || 0;
     if (cell < TIER_BAR[3]) continue;
     var st = iStat >= 0 ? String(row[iStat] || '').trim().toLowerCase() : 'active';
-    if (st !== 'active') continue;
+    if (st !== 'active' && st !== 'unemployed') continue; // engine.390: an Unemployed citizen is a living resident like any Active one
     var mode = iClock >= 0 ? String(row[iClock] || 'ENGINE').trim().toUpperCase() : 'ENGINE';
     if (mode !== 'ENGINE' && mode !== 'GAME' && mode !== 'CIVIC' && mode !== 'MEDIA') continue;
     var key = keyOf(row);
@@ -2293,7 +2311,7 @@ function pickMintEmployer_(roleType, hood, clockMode, seed, pool, hasRoom) {
   if (clock === 'MEDIA') {
     if (!pool || !pool.newsOutlets) { out.seeking = true; return out; }
     var outlets = pool.newsOutlets.filter(function (b) { return hasRoom(b.id); });
-    if (!outlets.length) { out.sentinel = 'UNTRACKED'; return out; }
+    if (!outlets.length) { out.seeking = true; return out; } // engine.390 U12: no open seat is looking for work, not an off-ledger job
     out.bizId = mintSeedSlot_(seed, mintHoodFirst_(outlets, hood));
     return out;
   }
@@ -2306,7 +2324,7 @@ function pickMintEmployer_(roleType, hood, clockMode, seed, pool, hasRoom) {
     return out;
   }
   var open = (pool.byField[field] || []).filter(function (b) { return hasRoom(b.id); });
-  if (!open.length) { out.sentinel = 'UNTRACKED'; return out; }
+  if (!open.length) { out.seeking = true; return out; } // engine.390 U12: no open seat in their field is looking for work
   out.bizId = mintSeedSlot_(seed, mintHoodFirst_(open, hood));
   return out;
 }
@@ -2539,7 +2557,7 @@ function familyAnchorOf_(ctx, L, rowByPop, pop) {
   var row = rowByPop[pop];
   if (row) {
     var st = String(row[L.status] || '').trim().toLowerCase();
-    if (st === 'active') return { row: row, dead: false };
+    if (st === 'active' || st === 'unemployed') return { row: row, dead: false }; // engine.390: an Unemployed citizen is a living resident like any Active one
     return st === 'deceased' ? { row: row, dead: true } : null;
   }
   if (typeof citizenArchiveLatestByPop_ !== 'function') return null;
@@ -2644,7 +2662,7 @@ function checkFamilyMatchPromotions_(ctx, cycle) {
   for (var p = 0; p < rows.length; p++) {
     if (rows[p] && rows[p][L.pop]) rowByPop[String(rows[p][L.pop]).trim()] = rows[p];
   }
-  var active = function (row) { return row && String(row[L.status] || '').trim().toLowerCase() === 'active'; };
+  var active = function (row) { return row && /^(active|unemployed)$/.test(String(row[L.status] || '').trim().toLowerCase()); }; // engine.390: an Unemployed citizen is a living resident like any Active one
 
   // ── engine.339 (builder 2026-11-20): only a woman becoming a man's spouse changes her name — a man the old draw
   //    renamed into his wife's family gets his own name back; the link stays ──
@@ -3555,7 +3573,7 @@ function wireFamilyToDeceased_(ctx, newIdx, newPopId, deadPop, deadRow, matchTyp
   if (deadHH && iStatus >= 0) {
     for (var r = 0; r < rows.length; r++) {
       if (r === newIdx || !rows[r]) continue;
-      if (String(rows[r][iHH] || '').trim() === deadHH && String(rows[r][iStatus] || '').trim().toLowerCase() === 'active') { newRow[iHH] = deadHH; break; }
+      if (String(rows[r][iHH] || '').trim() === deadHH && /^(active|unemployed)$/.test(String(rows[r][iStatus] || '').trim().toLowerCase())) { newRow[iHH] = deadHH; break; } // engine.390: an Unemployed citizen is a living resident like any Active one
     }
   }
   if (iHood >= 0 && deadRow[iHood]) newRow[iHood] = deadRow[iHood];
@@ -3606,7 +3624,7 @@ function seedEmergenceBonds_(ctx, cycle) {
   var byName = {};
   for (var r = 0; r < ctx.ledger.rows.length; r++) {
     var row = ctx.ledger.rows[r];
-    if (String(row[iStatus] || '').toLowerCase() !== 'active') continue;
+    if (!/^(active|unemployed)$/.test(String(row[iStatus] || '').trim().toLowerCase())) continue; // engine.390: an Unemployed citizen is a living resident like any Active one
     var nm = (String(row[iFirst] || '').trim() + ' ' + String(row[iLast] || '').trim()).trim().toLowerCase();
     if (nm) byName[nm] = { popId: row[iPop], idx: r, hood: iHood >= 0 ? (row[iHood] || '') : '' };
   }

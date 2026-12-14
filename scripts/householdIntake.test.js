@@ -32,7 +32,7 @@ const sandbox = {
   requireTab_: (ss, name) => ss.getSheetByName(name), // engine.119 (utilities/utilityFunctions.js)
   nextPopIdLocked_: require('../utilities/popIdAllocator').nextPopIdLocked_, // engine.90: the real allocator
 };
-const src = R('phase01-config/advanceSimulationCalendar.js') + '\n' + R('utilities/citizenDerivation.js') + '\n' + R('phase05-citizens/processAdvancementIntake.js');
+const src = R('phase01-config/advanceSimulationCalendar.js') + '\n' + R('utilities/citizenDerivation.js') + '\n' + R('utilities/unemployment.js') + '\n' + R('phase05-citizens/processAdvancementIntake.js'); // engine.390
 const E = new Function(...Object.keys(sandbox), src + '\nreturn { queueHouseholdIntake_, processAdvancementRows_, formIntakeHouseholds_, wireFamilyMatch_, ensureHouseholdQueueSheet_, HOUSEHOLD_QUEUE_COLS_, normalizeCitizenName_, buildNameIndex_, simYearFromCycle_ };')(...Object.values(sandbox));
 
 let pass = 0, fail = 0;
@@ -55,7 +55,7 @@ function mkSheet(rows) {
   });
   return s;
 }
-const SL = ['POPID','First','MaidenName','Last','OriginGame','UNI (y/n)','MED (y/n)','CIV (y/n)','ClockMode','Tier','RoleType','Status','BirthYear','OrginCity','LifeHistory','SpouseId','LastUpdated','TraitProfile','UsageCount','Neighborhood','HouseholdId','MaritalStatus','NumChildren','ParentIds','ChildrenIds','WealthLevel','Income','InheritanceReceived','NetWorth','SavingsRate','DebtLevel','EducationLevel','SchoolQuality','CareerStage','YearsInCareer','CareerMobility','LastPromotionCycle','DisplacementRisk','MigrationIntent','MigrationReason','MigrationDestination','MigratedCycle','ReturnedCycle','EconomicProfileKey','EmployerBizId','CitizenBio','Gender','DialState','SMPageId','MemoryRegisters','StatusStartCycle','HealthCause','LineageId','SkillTags','Famous'];
+const SL = ['POPID','First','MaidenName','Last','OriginGame','UNI (y/n)','MED (y/n)','CIV (y/n)','ClockMode','Tier','RoleType','Status','BirthYear','OrginCity','LifeHistory','SpouseId','LastUpdated','TraitProfile','UsageCount','Neighborhood','HouseholdId','MaritalStatus','NumChildren','ParentIds','ChildrenIds','WealthLevel','Income','InheritanceReceived','NetWorth','SavingsRate','DebtLevel','EducationLevel','SchoolQuality','CareerStage','YearsInCareer','CareerMobility','LastPromotionCycle','DisplacementRisk','MigrationIntent','MigrationReason','MigrationDestination','MigratedCycle','ReturnedCycle','EconomicProfileKey','EmployerBizId','CitizenBio','Gender','DialState','SMPageId','MemoryRegisters','StatusStartCycle','HealthCause','LineageId','SkillTags','Famous','UnemployedSinceCycle','LastPay']; // engine.390 columns
 const col = (n) => SL.indexOf(n);
 const slRow = (o) => { const r = SL.map(() => ''); Object.keys(o).forEach(k => { r[col(k)] = o[k]; }); return r; };
 const INTAKE_H = ['First','Last','Age','Neighborhood','RoleType','Category','Family','Notes','IntakeStatus','Relation'];
@@ -81,7 +81,7 @@ function world(intakeRows, opts) {
   const ctx = {
     ledger: { headers: SL.slice(), rows: ledgerRows, dirty: false },
     summary: { cycleId: CYCLE, neighborhoodState: { Temescal: { medianRent: 2200 }, Downtown: { medianRent: 2600 } }, storyHooks: [] },
-    config: { cycleCount: CYCLE }, now: 'C' + CYCLE,
+    config: { cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials now: 'C' + CYCLE,
     rng: () => seq[(i++) % seq.length],
     ss: { getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => { sheets[n] = mkSheet([]); return sheets[n]; } },
   };
@@ -183,10 +183,13 @@ console.log('\n2. the mint — through the populator, wired, one household:');
   check('kids are students, youth, childless', T[col('RoleType')] === 'student' && T[col('CareerStage')] === 'student' && T[col('MaritalStatus')] === 'youth' && T[col('NumChildren')] === 0); // engine.302
   check('kids hold no employer, earn nothing and own nothing; the adults were placed', T[col('EmployerBizId')] === '' && I[col('EmployerBizId')] === '' && !/Seeking work/.test(T[col('LifeHistory')]) && T[col('Income')] === 0 && T[col('DebtLevel')] === 0 && T[col('NetWorth')] === 0 && I[col('NetWorth')] === 0 && M[col('EmployerBizId')] !== undefined); // engine.304: the S320 minor convention at this mint too
   check('one HouseholdId on all four, in the intake series', nu.every(r => r[col('HouseholdId')] === 'HH-0106-I001'));
-  check('the ascent columns are filled (education, income, net worth, gender, tags)', M[col('EducationLevel')] && M[col('Income')] === 61000 && M[col('NetWorth')] !== '' && M[col('Gender')] === 'male' && D[col('Gender')] === 'female' && M[col('SkillTags')] !== '');
+  // engine.390 (U4 / U12): the fixture holds no open seat for the two adults, so they arrive looking for work — Status Unemployed,
+  // the benefit (0.40 of the 61,000 the job was priced at), LastPay the priced pay. Before engine.390 that was UNTRACKED at 61,000.
+  check('engine.390: both adults arrive Unemployed on the benefit, LastPay the priced pay', M[col('Status')] === 'Unemployed' && D[col('Status')] === 'Unemployed' && M[col('LastPay')] === 61000 && D[col('LastPay')] === 61000 && Number(M[col('UnemployedSinceCycle')]) > 0);
+  check('the ascent columns are filled (education, income, net worth, gender, tags)', M[col('EducationLevel')] && M[col('Income')] === 24400 && M[col('NetWorth')] !== '' && M[col('Gender')] === 'male' && D[col('Gender')] === 'female' && M[col('SkillTags')] !== '');
   const hh = w.sheets.Household_Ledger.appended;
   const hc = (n) => HH_H.indexOf(n);
-  check('one Household_Ledger row: family of four, head, rent from the hood rule', hh.length === 1 && hh[0][hc('HouseholdType')] === 'family' && hh[0][hc('HeadOfHousehold')] === M[col('POPID')] && JSON.parse(hh[0][hc('Members')]).length === 4 && hh[0][hc('MonthlyRent')] === 2200 && hh[0][hc('HouseholdIncome')] === 122000);
+  check('one Household_Ledger row: family of four, head, rent from the hood rule', hh.length === 1 && hh[0][hc('HouseholdType')] === 'family' && hh[0][hc('HeadOfHousehold')] === M[col('POPID')] && JSON.parse(hh[0][hc('Members')]).length === 4 && hh[0][hc('MonthlyRent')] === 2200 && hh[0][hc('HouseholdIncome')] === 48800); // engine.390: two benefits, 2 × 24,400 (was 2 × 61,000)
   const fr = w.sheets.Family_Relationships.appended[0];
   check('register row: husband / wife / two children', fr && fr[1].indexOf('Marcus Bell') > 0 && fr[2].indexOf('Dana Bell') > 0 && fr[3] === 'married' && /Theo Bell/.test(fr[6]) && /Ivy Bell/.test(fr[7]) && fr[8] === '');
   const lifeAll = nu.map(r => r[col('LifeHistory')]).join('\n');

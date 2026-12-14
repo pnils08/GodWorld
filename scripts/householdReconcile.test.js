@@ -51,7 +51,8 @@ function mulberry32(seed) {
 const CAL_SRC = fs.readFileSync(path.resolve(__dirname, '../phase01-config/advanceSimulationCalendar.js'), 'utf8');
 const loadEngine = (rel, fnName) => {
   const src = fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
-  return new Function(CAL_SRC + '\n' + src + '\nreturn ' + fnName + ';')();
+  const UNEMP_SRC = fs.readFileSync(path.resolve(__dirname, '../utilities/unemployment.js'), 'utf8'); // engine.390
+  return new Function(CAL_SRC + '\n' + UNEMP_SRC + '\n' + src + '\nreturn ' + fnName + ';')();
 };
 const processHouseholdFormation_ = loadEngine('../phase05-citizens/householdFormationEngine.js', 'processHouseholdFormation_');
 const processInheritance_ = loadEngine('../phase05-citizens/generationalWealthEngine.js', 'processInheritance_');

@@ -84,7 +84,7 @@ function culturalSightingBuckets_(ctx) {
       if (link.indexOf('POP-') === 0) {
         var cit = byPop[link];
         if (!cit || iLSt < 0) continue;
-        if (!/^(active|retired)$/i.test(String(cit[iLSt] || '').trim())) continue;
+        if (!/^(active|retired|unemployed)$/i.test(String(cit[iLSt] || '').trim())) continue; // engine.390: out of work is still out on the town
       }
       var home = link.indexOf('POP-') === 0 ? String(byPop[link][iNh] || '') : String(row[iHood] || '');
       // engine.391 (agy F1): the linked citizen rides with the entry, so the draw's fame lookup goes by POPID.
@@ -248,7 +248,7 @@ function buildEveningFamous_(ctx) {
             // athlete / sports-figure admits Status retired; every other category stays active-only.
             var fCat68 = String(cs68.category || '').trim().toLowerCase();
             var fPlayer68 = fCat68 === 'athlete' || fCat68 === 'sports-figure';
-            if (fStat68 !== 'active' && !(fStat68 === 'retired' && fPlayer68)) continue;
+            if (fStat68 !== 'active' && fStat68 !== 'unemployed' && !(fStat68 === 'retired' && fPlayer68)) continue; // engine.390: out of work is still out
             var fName68 = ((fr68[_iFirst] || '') + ' ' + (fr68[_iLast] || '')).toString().trim();
             if (!fName68 || fName68.indexOf(' ') < 0) continue;
             REAL_PLAYERS.push({

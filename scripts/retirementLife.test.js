@@ -9,7 +9,7 @@ const check = (label, ok, detail) => { if (ok) { pass++; console.log('ok ' + lab
 const sb = { Logger: { log() {} }, console, safeRand_: ctx => ctx.rng || (() => 0.6),
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) };
 vm.createContext(sb);
-for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'phase05-citizens/educationCareerEngine.js',
+for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/unemployment.js' /* engine.390 */, 'phase05-citizens/educationCareerEngine.js',
   'phase05-citizens/runCareerEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js',
   'utilities/archiveCitizenExits.js', 'phase01-config/engine94SheetContract.js'])
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sb, { filename: f });

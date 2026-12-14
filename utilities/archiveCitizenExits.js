@@ -118,7 +118,10 @@ function citizenExitDefects_(header, row, simYear) {
   else if (!CITIZEN_EXIT_CAREER_STAGE_ENUM[cs.toLowerCase()]) d.push('careerStageSpelling');
   if (g('NetWorth') === '') d.push('netWorthBlank');
   // engine.369 Cut 2: a retiree's employer key is blank by design (the job they left is FormerEmployerBizId).
-  if (g('RoleType') && !g('EmployerBizId') && cs.toLowerCase() !== 'retired') d.push('employerBlankWithRole');
+  // engine.390 (agy §8.1): so is the key of a citizen who died out of work — at exit Status reads deceased, so the
+  // UnemployedSinceCycle marker (a whole Cycle above 0) is what says they were between jobs, not a defect.
+  var since390 = Number(g('UnemployedSinceCycle'));
+  if (g('RoleType') && !g('EmployerBizId') && cs.toLowerCase() !== 'retired' && !(since390 > 0 && Math.floor(since390) === since390)) d.push('employerBlankWithRole');
   if (g('MigrationIntent')) d.push('migrationIntentSet');
   var by = Number(g('BirthYear')) || 0, age = by ? Number(simYear) - by : null;
   if (age === null || age < 0 || age > 110) d.push('birthYearOOB');

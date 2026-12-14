@@ -89,7 +89,7 @@ function eligible(rows, params) {
     const pop = String(r.POPID || '').trim().toUpperCase();
     if (!pop) continue;
     if (!String(r.Neighborhood || '').trim()) continue;
-    if (String(r.Status || '').trim() !== 'Active') continue;
+    if (!/^(Active|Unemployed)$/.test(String(r.Status || '').trim())) continue; // engine.390 U7: in the UNDOCKED cast too (mirrors undockedEligible_)
     const by = parseInt(r.BirthYear, 10);
     if (!Number.isFinite(by)) continue;
     if (by > params.currentYear - params.minAge) continue;
@@ -164,7 +164,7 @@ function main() {
     params: { cast: params.cast, alternates: params.alternates,
               currentYear: params.currentYear, minAge: params.minAge },
     eligibility: [
-      "Status === 'Active'",
+      "Status === 'Active' or 'Unemployed'",
       `adult: BirthYear <= ${params.currentYear - params.minAge}`,
       'resides in Oakland (MigrationDestination empty or ReturnedCycle >= MigratedCycle)',
       'sitting officeholders ELIGIBLE (F7 ruling 2026-08-16)',

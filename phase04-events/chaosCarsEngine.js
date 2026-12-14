@@ -323,7 +323,8 @@ function pickCitizenTarget_(rng, ctx, vehicle) {
         birthYear: iBY >= 0 ? rows[ei][iBY] : 0, simYear: simYearOf_(ctx),
         status: iStatus >= 0 ? rows[ei][iStatus] : '',
         occupation: iRT >= 0 ? rows[ei][iRT] : '', roleType: iRT >= 0 ? rows[ei][iRT] : '',
-        careerStage: header.indexOf('CareerStage') >= 0 ? rows[ei][header.indexOf('CareerStage')] : '' // engine.369 Cut 3
+        careerStage: header.indexOf('CareerStage') >= 0 ? rows[ei][header.indexOf('CareerStage')] : '', // engine.369 Cut 3
+        unemployedSince: header.indexOf('UnemployedSinceCycle') >= 0 ? rows[ei][header.indexOf('UnemployedSinceCycle')] : '' // engine.390
       });
       if (!ls || ls.working !== 'working') continue;
     }
@@ -353,7 +354,8 @@ function chaosCitizenTargetAt_(ctx, r) {
       status: iStatus >= 0 ? row[iStatus] : '',
       occupation: iRT8 >= 0 ? row[iRT8] : '',
       roleType: iRT8 >= 0 ? row[iRT8] : '',
-      careerStage: header.indexOf('CareerStage') >= 0 ? row[header.indexOf('CareerStage')] : '' // engine.369 Cut 3
+      careerStage: header.indexOf('CareerStage') >= 0 ? row[header.indexOf('CareerStage')] : '', // engine.369 Cut 3
+      unemployedSince: header.indexOf('UnemployedSinceCycle') >= 0 ? row[header.indexOf('UnemployedSinceCycle')] : '' // engine.390
     });
   }
   var tierRaw = iTier >= 0 ? row[iTier] : null;
@@ -587,7 +589,7 @@ function writeCitizenEvent_(ctx, target, vehicle, outcome, cycle, text) {
   var hookHood8 = iNb >= 0 ? (row[iNb] || '') : (target.neighborhood || '');
   var hospitalReceipt = null;
   // engine.369 Cut 3: an ambulance admits a Retired citizen too; the receipt's `from` carries Retired as PriorStatus.
-  if (newStatusW && iStatusW >= 0 && (curStatusW === '' || curStatusW === 'active' || curStatusW === 'recovering' || curStatusW === 'retired')) {
+  if (newStatusW && iStatusW >= 0 && (curStatusW === '' || curStatusW === 'active' || curStatusW === 'recovering' || curStatusW === 'retired' || curStatusW === 'unemployed')) {
     row[iStatusW] = newStatusW;
     if (iStatusStartW >= 0) row[iStatusStartW] = cycle;
     // S325 sweep catch: HealthCause feeds citizen-facing death prose verbatim

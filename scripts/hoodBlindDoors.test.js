@@ -240,6 +240,7 @@ console.log('T7 engine.293: the promotion door prices by the job');
   const psb = { console, Logger: { log(m) { if (/engine\.293/.test(m)) logs.push(m); } } };
   vm.createContext(psb);
   ['phase01-config/canonNeighborhoodLoader.js', 'phase01-config/engine94SheetContract.js', 'utilities/citizenDerivation.js', 'utilities/popIdAllocator.js',
+    'utilities/unemployment.js', // engine.390
     'utilities/safeRand.js', 'utilities/sportsWeekRecord.js', 'phase01-config/advanceSimulationCalendar.js', 'phase05-citizens/educationCareerEngine.js',
     'phase05-citizens/generationalWealthEngine.js', 'phase05-citizens/generateGenericCitizens.js', 'phase05-citizens/generateCitizensEvents.js',
     'phase05-citizens/checkForPromotions.js'].forEach(f => load(psb, f));
@@ -256,7 +257,7 @@ console.log('T7 engine.293: the promotion door prices by the job');
     const map = [['Neighborhood', 'CoreSimRank', 'District', 'ChildAreas', 'Scenes']].concat(HOODS.map((h, i) => [h, i + 1, 'D1', '', '']));
     const gvals = [GH].concat(PEOPLE.map(p => [p[0], p[1], p[2], 'Temescal', p[3], 5, 'Active', 'male', '', '']));
     const ctx = { now: new Date(0), rng: () => 0, summary: { cycleId: 112, absoluteCycle: 112 },
-      config: { cycleCount: 112, hoodCitizenFloor: 12, gcSurfaceChance: 0.06, hoodFloorSurfaceQuota: 20, hoodFloorPromotePerCycle: 6, gcPoolFloorFemale: 120, gcPoolFloorMale: 40, popIdHighWater: 0 },
+      config: { cycleCount: 112, hoodCitizenFloor: 12, gcSurfaceChance: 0.06, hoodFloorSurfaceQuota: 20, hoodFloorPromotePerCycle: 6, gcPoolFloorFemale: 120, gcPoolFloorMale: 40, popIdHighWater: 0, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials
       ledger: { headers: LH, rows, dirty: false },
       ss: { getSheetByName: name => name === 'Neighborhood_Map' ? { getDataRange: () => ({ getValues: () => map }) }
         : name === 'Generic_Citizens' ? { getDataRange: () => ({ getValues: () => gvals }), getRange: () => ({ setValue() {}, setValues() {} }) }

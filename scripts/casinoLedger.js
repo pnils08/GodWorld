@@ -85,7 +85,7 @@ function deadStatus(status) {
 function isEligible(citizen, marketFamily, opts) {
   opts = opts || {};
   if (!citizen) return false;
-  if (String(citizen.status || '').toLowerCase() !== 'active') return false;
+  if (!/^(active|unemployed)$/.test(String(citizen.status || '').trim().toLowerCase())) return false; // engine.390 U7: the out of work still bet (mirrors casinoLedgerEngine.js)
   if (deadStatus(citizen.status)) return false;
   if (!isAdult(citizen, opts.currentYear)) return false;
   var income = Number(citizen.income) || 0;

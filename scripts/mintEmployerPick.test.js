@@ -96,7 +96,8 @@ const noCafe = (id) => id !== 'BIZ-H' && room(id);
 check('4.1 a full hood business is skipped for the next in the field', pick('Barista', 'Temescal', 'ENGINE', 's', pool, noCafe).bizId === 'BIZ-G');
 const fullDining = (id) => ['BIZ-G', 'BIZ-H', 'BIZ-M'].indexOf(id) < 0 && room(id);
 const cook = pick('Line Cook', 'Temescal', 'ENGINE', 's', pool, fullDining);
-check('4.2 a field with no room anywhere is UNTRACKED — employed off the tracked ledger, not seeking, and not the corner shop', cook.sentinel === 'UNTRACKED' && !cook.bizId && !cook.seeking, JSON.stringify(cook));
+// engine.390 U12 (builder 2026-12-09, "Yes, Unemployed"): no open seat in the field is looking for work — was UNTRACKED.
+check('4.2 a field with no room anywhere is seeking — looking for work, not an off-ledger job, and not the corner shop', cook.seeking === true && !cook.bizId && !cook.sentinel, JSON.stringify(cook));
 check('4.3 the business already at its stated count takes nobody — its hood\'s server lands at another kitchen', (() => { for (let k = 0; k < 80; k++) { const g = pick('Server', 'Fruitvale', 'ENGINE', 'm' + k).bizId; if (g !== 'BIZ-G' && g !== 'BIZ-H') return false; } return true; })());
 
 console.log('\n5. self-employed before the field:');
@@ -206,7 +207,8 @@ check('8.13 an unnamed MEDIA title lands at a news outlet, the hood first', pick
   sweep('Podcast Host / Software Engineer', 'Temescal', 'MEDIA') === 'BIZ-00018,BIZ-00099', sweep('Podcast Host / Software Engineer', 'Temescal', 'MEDIA'));
 check('8.14 a MEDIA title the mapping names still goes there; a self-employed pattern stays self-employed', pick2('Reporter', 'West Oakland', 'MEDIA').bizId === 'BIZ-00018' && pick2('Freelance Photo Editor', 'Downtown', 'MEDIA').sentinel === 'SELF_EMPLOYED');
 check('8.15 the same unnamed title on an ENGINE row is decided as before', pick2('Photo Assistant', 'Downtown', 'ENGINE').sentinel === 'UNTRACKED');
-check('8.16 no outlet with room → UNTRACKED; no ledger → seeking', pick2('Photo Assistant', 'Downtown', 'MEDIA', 's', (id) => ['BIZ-00018', 'BIZ-00099'].indexOf(id) < 0 && room2(id)).sentinel === 'UNTRACKED' &&
+// engine.390 U12: no outlet with room is looking for work — was UNTRACKED.
+check('8.16 no outlet with room → seeking; no ledger → seeking', (() => { const p = pick2('Photo Assistant', 'Downtown', 'MEDIA', 's', (id) => ['BIZ-00018', 'BIZ-00099'].indexOf(id) < 0 && room2(id)); return p.seeking === true && !p.sentinel && !p.bizId; })() &&
   pick2('Photo Assistant', 'Downtown', 'MEDIA', 's', null, null).seeking === true);
 // CIVIC
 check('8.17 an unnamed CIVIC title with a field lands at City of Oakland on every seed — not the fire department, not a law firm',

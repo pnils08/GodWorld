@@ -170,6 +170,7 @@ function runConductEngine_(ctx) {
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState');
   var iEmpW380 = idx('EmployerBizId'), iRoleW380 = idx('RoleType'); // engine.380: whose job a coworker line fits
+  var iUnempSince390 = idx('UnemployedSinceCycle'); // engine.390: out of work has no coworkers, expense reports or sick days
   // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
   // row[-1] = ... a silent loss. Refused by name before any row moves.
   if (iLife < 0 || iLastUpd < 0) {
@@ -338,7 +339,8 @@ function runConductEngine_(ctx) {
     // as before.
     var cBy380 = Number(row[iBirthYear] || 0), cAge380 = cBy380 > 0 ? simYear - cBy380 : null;
     var cEmp380 = iEmpW380 >= 0 ? row[iEmpW380] : '', cRole380 = iRoleW380 >= 0 ? row[iRoleW380] : 'job';
-    var fits380 = workLineFits_(cEmp380, cRole380, row[iStatus], cAge380), works380 = worksAtAll_(cEmp380, cRole380, row[iStatus], cAge380);
+    var cSince390 = iUnempSince390 >= 0 ? row[iUnempSince390] : '';
+    var fits380 = workLineFits_(cEmp380, cRole380, row[iStatus], cAge380, cSince390), works380 = worksAtAll_(cEmp380, cRole380, row[iStatus], cAge380, cSince390);
     var slipPoolC = workLinePool_(slipPool, fits380, works380), pettyPoolC = workLinePool_(pettyPool, fits380, works380);
     var seriousPoolC = workLinePool_(seriousPool, fits380, works380), gravePoolC = workLinePool_(gravePool, fits380, works380);
 

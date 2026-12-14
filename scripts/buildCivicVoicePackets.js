@@ -372,7 +372,7 @@ async function main() {
   // ── Convert to objects ──
   const civicOfficers = civicRaw.slice(1).map(r => toObj(civicRaw[0], r)).filter(r => r.OfficeId);
   const initiatives = initRaw.slice(1).map(r => toObj(initRaw[0], r)).filter(r => r.InitiativeID);
-  const citizens = simRaw.slice(1).map(r => toObj(simRaw[0], r)).filter(r => r.POPID && (r.Status === 'active' || r.Status === 'Active'));
+  const citizens = simRaw.slice(1).map(r => toObj(simRaw[0], r)).filter(r => r.POPID && /^(active|unemployed)$/i.test(String(r.Status || '').trim())); // engine.390 U7: voices can hear from someone out of work
   const lifeHistory = lifeHistRaw.slice(1).map(r => toObj(lifeHistRaw[0], r));
   const faithOrgs = faithOrgRaw.slice(1).map(r => toObj(faithOrgRaw[0], r));
   const worldEvents = eventsRaw.slice(1).map(r => toObj(eventsRaw[0], r));

@@ -72,7 +72,7 @@ function voiceKit(log, answers) {
       const a = answers[pop];
       if (a instanceof Error) throw a;
       if (a === 'HANG') return new Promise(() => {});
-      return { text: a, spoken: a, abstain: false, bondPairs: [{ pop: 'POP-00999', name: 'Bond' }] };
+      return { text: a, spoken: a, abstain: false, bondPairs: [{ pop: 'POP-00999', name: 'Bond' }], model: 'z-ai/glm-5.3-flash' };
     },
     recordSaid: async (c, said, o) => { log.push(['record', c.popId, said.spoken, o]); return true; },
   };
@@ -130,7 +130,8 @@ test('commit: after her wake, each answer becomes the resident\'s own under CANV
   const rec = log.filter((x) => Array.isArray(x) && x[0] === 'record');
   assert.equal(rec.length, 1);
   assert.deepEqual(rec[0].slice(1, 3), ['POP-00100', 'one']);
-  assert.deepEqual(rec[0][3], { ask: 'q?', cycle: 119, daypart: 'CANVASS', bondPairs: [{ pop: 'POP-00999', name: 'Bond' }] });
+  // infrastructure.21 D11 (32b2eab03): the answering model rides to the page
+  assert.deepEqual(rec[0][3], { ask: 'q?', cycle: 119, daypart: 'CANVASS', bondPairs: [{ pop: 'POP-00999', name: 'Bond' }], model: 'z-ai/glm-5.3-flash' });
   const log2 = [];
   const none = await cd.commitDoors(staged, { cycle: 119, deps: DEPS(log2, {}, { intakeRows: async () => { throw new Error('quota'); } }) });
   assert.deepEqual(none.map((x) => x.recorded), [false, false]);

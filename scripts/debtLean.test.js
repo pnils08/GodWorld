@@ -401,8 +401,9 @@ console.log('═══ 10 — the home roll skips a marked household');
 console.log('═══ 11 — the job-loss note');
 (function() {
   var src = read('../phase05-citizens/runCareerEngine.js');
-  var K = new Function(CAL + '\n' + src + '\nreturn { careerRecordLayoff_ };')();
-  var ctx = { now: 'now', summary: {} }, logRows = [];
+  var K = new Function(CAL + '\n' + read('../utilities/unemployment.js') + '\n' + src + '\nreturn { careerRecordLayoff_ };')(); // engine.390: the layoff sets Unemployed
+  var ctx = { now: 'now', summary: {}, config: { unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials
+    ledger: { headers: ['POPID', 'EmployerBizId', 'LastUpdated', 'LifeHistory', 'Status', 'UnemployedSinceCycle', 'LastPay', 'Income'] } }, logRows = []; // engine.390 columns
   var r = ['POP-9', 'BIZ-1', '', ''];
   K.careerRecordLayoff_(ctx, r, { iPop: 0, iEmp: 1, iLastUpd: 2, iLife: 3 }, CY, 'Let go', logRows);
   assert('11.1 every job loss notes the POPID and the Cycle', ctx.summary.jobLosses && ctx.summary.jobLosses['POP-9'] === CY && r[1] === '');

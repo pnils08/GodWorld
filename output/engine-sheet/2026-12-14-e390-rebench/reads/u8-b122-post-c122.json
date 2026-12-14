@@ -1,0 +1,174 @@
+{
+ "label": "b122-post",
+ "cycle": 122,
+ "logRows": 3549,
+ "u8": 12,
+ "authEs1210": 12,
+ "byPool": {
+  "unemployed.composure": 2,
+  "unemployed.sociability": 1,
+  "unemployed.warmth": 3,
+  "unemployed.integrity": 1,
+  "unemployed.openness": 2,
+  "unemployed.drive": 1,
+  "unemployed.outabout": 2
+ },
+ "R4": {
+  "bad": []
+ },
+ "R5": {
+  "hits": []
+ },
+ "R6": {
+  "linesOnUnemployed": 225,
+  "unemployedRows": 61,
+  "hits": [
+   {
+    "pop": "POP-01235",
+    "tag": "Neighborhood-Composure-Down-S",
+    "why": [
+     "act:shift"
+    ],
+    "text": "counted the register twice before closing up, just in case"
+   }
+  ],
+  "bond": []
+ },
+ "R7": {
+  "bad": []
+ },
+ "rows": [
+  {
+   "pop": "POP-01120",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 61,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Composure-Down-S",
+   "text": "got a polite no by email an hour after the interview and read it three times"
+  },
+  {
+   "pop": "POP-01126",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 32,
+   "married": "single",
+   "kids": 1,
+   "tag": "Neighborhood-Sociability-Down-S",
+   "text": "kept the visit with the neighbors short so no one would ask about work"
+  },
+  {
+   "pop": "POP-01206",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 23,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Warmth-Up-S",
+   "text": "spent a free afternoon helping an older neighbor fix a loose porch step"
+  },
+  {
+   "pop": "POP-01217",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 57,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Integrity-Down-S",
+   "text": "padded an application with a skill they had only watched someone else do"
+  },
+  {
+   "pop": "POP-01217",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 57,
+   "married": "single",
+   "kids": 0,
+   "tag": "Lifestyle-Openness-Up-S",
+   "text": "sat in on a free evening class in a trade never tried before"
+  },
+  {
+   "pop": "POP-01227",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 47,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Warmth-Up-S",
+   "text": "spent a free afternoon helping an older neighbor fix a loose porch step"
+  },
+  {
+   "pop": "POP-01228",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 50,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Drive-Up-S",
+   "text": "rewrote the résumé from the top and had it sent out before noon"
+  },
+  {
+   "pop": "POP-01228",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 50,
+   "married": "single",
+   "kids": 0,
+   "tag": "Lifestyle-Openness-Up-S",
+   "text": "sat in on a free evening class in a trade never tried before"
+  },
+  {
+   "pop": "POP-01235",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 50,
+   "married": "single",
+   "kids": 0,
+   "tag": "Background-Outabout-Up-S",
+   "text": "walked the whole shopping strip reading every help-wanted sign"
+  },
+  {
+   "pop": "POP-01235",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 50,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Composure-Down-S",
+   "text": "got a polite no by email an hour after the interview and read it three times"
+  },
+  {
+   "pop": "POP-01243",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 52,
+   "married": "single",
+   "kids": 0,
+   "tag": "Personal-Warmth-Down-S",
+   "text": "half-listened to a friend's good news and felt worse for it afterward"
+  },
+  {
+   "pop": "POP-01251",
+   "where": "ledger",
+   "status": "Unemployed",
+   "since": "122",
+   "age": 40,
+   "married": "single",
+   "kids": 0,
+   "tag": "Background-Outabout-Up-S",
+   "text": "walked the whole shopping strip reading every help-wanted sign"
+  }
+ ]
+}

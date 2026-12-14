@@ -232,9 +232,12 @@ for (const pressure of ['housingPressure', 'crimeIndex']) {
   const held = w.serializeDialState_(Object.assign(w.newCitizen_(), { pressure: { unemployed: { n: 4, l: 199 } } }));
   const lapsed = w.serializeDialState_(Object.assign(w.newCitizen_(), { pressure: { unemployed: { n: 4, l: 190 } } }));
   const src = fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens/runCareerEngine.js'), 'utf8');
-  assert('review P2: unemployedRunHeldLastCycle_ reads the persisted run and the income gate consults it',
+  // engine.390 (U3/U4): the income gate this run fed is gone — the matcher pool is Status Unemployed, so every member the
+  // windows did not take is out of work by the record itself and draws the line. The reader is kept and still checked.
+  assert('review P2: unemployedRunHeldLastCycle_ reads the persisted run; engine.390: the pool is Status Unemployed and the pressure line has no income gate',
     w.unemployedRunHeldLastCycle_(held, 200) === true && w.unemployedRunHeldLastCycle_(lapsed, 200) === false &&
-    w.unemployedRunHeldLastCycle_('not json', 200) === false && /!unemployedRunHeldLastCycle_\(/.test(src));
+    w.unemployedRunHeldLastCycle_('not json', 200) === false && /if \(!isUnemployedStatus_\(uRow\[iStatus\]\)\) continue;/.test(src) &&
+    !/pool\[up\]\.income > 0/.test(src));
   assert('review: one netted cycle of +56 never lands on 100', (() => { const c = w.newCitizen_(); w.applyEvent_(c, { effects: { drive: 56 } }); w.applyEvent_(c, { effects: { drive: 56 } }); return w.current_(c, 'drive') < 100; })());
 }
 

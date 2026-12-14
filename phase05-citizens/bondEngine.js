@@ -2363,7 +2363,7 @@ function buildBondLedgerIndex_(ctx) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
-    if (status !== 'active' && status !== 'retired') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult
+    if (status !== 'active' && status !== 'retired' && status !== 'unemployed') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult; engine.390: so does someone out of work
     map[row[iPop]] = {
       idx: r,
       name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(),

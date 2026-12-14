@@ -124,7 +124,7 @@ async function main() {
     const netWorth = parseFloat(row[iNetWorth]) || 0;
 
     // Skip inactive/deceased citizens
-    if (status === 'deceased' || status === 'inactive' || status === 'departed') {
+    if (status === 'deceased' || status === 'inactive' || status === 'departed' || status === 'unemployed') { // engine.390: a benefit is not re-priced as a wage
       results.inactiveSkipped++;
       continue;
     }

@@ -289,7 +289,7 @@ function collectCitizens(top, signal, ledger) {
   if (out.length < 4) {
     for (const row of ledger.byPop.values()) {
       if (out.length >= 4) break;
-      if (String(row.Status || '').toLowerCase() !== 'active') continue;
+      if (!/^(active|unemployed)$/.test(String(row.Status || '').trim().toLowerCase())) continue; // engine.390 U7
       pushPop(row.POPID, 'city-resident');
     }
   }

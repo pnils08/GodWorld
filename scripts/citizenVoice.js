@@ -590,6 +590,15 @@ async function voiceBatch(entries, o) {
     const pop = String(entry.pop || '').toUpperCase();
     const base = { pop, name: null, quote: null, disp: null, recorded: false, fallback: null };
     if (!pop || !entry.ask) { out.push({ ...base, fallback: 'call-failed: missing pop/ask' }); continue; }
+    // before the reads: with R held back for each ask left (this one included), is there one minimum share for its voice?
+    // If not the ask is not started — no reads, nothing recorded (a tail of asks past the wall would each read first).
+    const asksLeft = entries.length - i;
+    const ahead = (wallEnd - now() - batchReserve(outside) * asksLeft) / asksLeft;
+    if (!(ahead >= BATCH_ASK_MIN_MS)) {
+      out.push({ ...base, fallback: 'call-failed: ' + notSpoken(ahead).message });
+      console.error(`[batch] ${pop} fallback: not started — ${notSpoken(ahead).message}`);
+      continue;
+    }
     const askStart = now();
     let speakStart = null, speakMs = 0;
     // voiceOne calls start() just before the voice (after the reads) and end() when it returns or throws

@@ -35,6 +35,9 @@ function quiet(fn) {
   return Promise.resolve().then(fn).finally(() => { console.error = e; });
 }
 const C = { popId: 'POP-00042' };
+// a test shell's GODWORLD_OR_CLASS=TEST would mask the class the call is billed to
+const savedClass = process.env.GODWORLD_OR_CLASS; delete process.env.GODWORLD_OR_CLASS;
+test.after(() => { if (savedClass != null) process.env.GODWORLD_OR_CLASS = savedClass; });
 
 test('--cls=W3 alone: the answer goes through speak (billed W3), not generate()', async () => {
   const cv = loadWith(['--cls=W3', '--model=angle/model']);
@@ -43,7 +46,7 @@ test('--cls=W3 alone: the answer goes through speak (billed W3), not generate()'
     const r = await quiet(() => cv.answerFor(C, 'S', 'U', { evidenceBound: true, maxTokens: 1600, model: 'angle/model' }));
     assert.equal(s.viaFetch.length, 0, 'generate() not called');
     assert.equal(s.viaHttps.length, 1);
-    assert.match(s.viaHttps[0].user, /^godworld-(W3|TEST)$/);
+    assert.equal(s.viaHttps[0].user, 'godworld-W3');
     assert.equal(s.viaHttps[0].temperature, 0.25); assert.ok(!('tools' in s.viaHttps[0]), 'evidence-bound: no memory search');
     assert.deepEqual(r, { text: 'a citizen', model: 'angle/model' });
   } finally { s.restore(); }
@@ -57,7 +60,7 @@ test('--reporter-morning: generate() on the angle model, the same usage envelope
     assert.equal(s.viaHttps.length, 0, 'speak not called');
     assert.equal(s.viaFetch.length, 1);
     assert.equal(s.viaFetch[0].model, 'angle/model'); assert.equal(s.viaFetch[0].max_tokens, 1600); assert.equal(s.viaFetch[0].temperature, 0.25);
-    assert.match(s.viaFetch[0].user, /^godworld-(W3|TEST)$/);
+    assert.equal(s.viaFetch[0].user, 'godworld-W3');
     assert.deepEqual(r, { text: '{"plan":1}', model: 'angle/model' });
     assert.deepEqual(cv.lastCallOf(), { completion: 1600, maxTokens: 1600, finish: 'length' }, 'the envelope angleCapHit reads');
   } finally { s.restore(); }

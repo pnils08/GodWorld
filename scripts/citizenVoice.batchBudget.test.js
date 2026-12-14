@@ -78,6 +78,18 @@ test('a share under 20 s at speak start is not spoken: its reads happened, nothi
   assert.ok(clock.t < 600000);
 });
 
+test('before the reads: three asks left at 450 s with R 30 s are not started — none reads, each said on stderr', async () => {
+  const clock = { t: 450000 };
+  let reads = 0;
+  const voiceOne = async () => { reads++; clock.t += 10000; return { name: 'x', text: 'said', disposition: 'calm', recorded: false }; };
+  const { r: out, lines } = await quietErr(() => cv.voiceBatch(asks(3), { pool: [], cycle: 120, startedAt: 0, voiceOne, now: () => clock.t }));
+  // (480 - 450 - 30 x 3) / 3 < 20 s for each
+  assert.equal(reads, 0, 'the read stub is never called');
+  assert.ok(out.every((x) => /^call-failed: no time left in the batch/.test(x.fallback)));
+  assert.deepEqual(lines.filter((l) => / fallback: not started — /.test(l)).map((l) => l.split(' ')[1]), ['POP-00100', 'POP-00101', 'POP-00102']);
+  assert.equal(clock.t, 450000, 'no time spent');
+});
+
 test('the voice is handed the --model override only: model is null with no --model, even when the entry names one', async () => {
   const clock = { t: 0 };
   const v = fakeVoice(clock, () => ({ reads: 1000, speak: 1000 }));

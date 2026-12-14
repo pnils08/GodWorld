@@ -737,37 +737,13 @@ function callAnthropicDirect(payloadObj, opts) {
   })();
 }
 
+// infrastructure.21 Task 2 cut 1 (D1): the OpenRouter call lives in lib/openRouterLoop.js; this file keeps its Claude-direct
+// route in front of it (GODWORLD_CLAUDE_DIRECT, above), and hands this function to the lib loop as `callRaw`, so the
+// switch holds for every caller of this file's loop.
+const orLoop = require('../lib/openRouterLoop');
 function callOpenRouterRaw(payloadObj, opts) {
   if (claudeDirect(payloadObj.model)) return callAnthropicDirect(payloadObj, opts);
-  const timeoutMs = opts && opts.timeoutMs;
-  // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off
-  if (/^deepseek\/deepseek-v4/.test(payloadObj.model) && !payloadObj.reasoning) payloadObj = Object.assign({ reasoning: { enabled: false } }, payloadObj);
-  return new Promise((resolve, reject) => {
-    const payload = JSON.stringify(Object.assign({ user: require('../lib/orKey').tagFor(opts && opts.cls) }, payloadObj));   // the class as the request's user (Task 3)
-    const req = https.request({
-      hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(payload),
-        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor(opts && opts.cls),   // infrastructure.21 Task 3: the class's key
-        'HTTP-Referer': 'https://godworld.local',
-        'X-Title': 'GodWorld headless desk-writer test'
-      }
-    }, (res) => {
-      let data = '';
-      res.on('data', c => (data += c));
-      res.on('end', () => {
-        try {
-          const j = JSON.parse(data);
-          if (j.error) return reject(new Error('OpenRouter: ' + (j.error.message || JSON.stringify(j.error))));
-          resolve(j);
-        } catch (e) { reject(new Error('OpenRouter parse: ' + e.message + ' | ' + data.slice(0, 300))); }
-      });
-    });
-    req.on('error', reject);
-    if (timeoutMs) req.setTimeout(timeoutMs, () => req.destroy(new Error('OpenRouter: no response within ' + timeoutMs + 'ms')));
-    req.write(payload); req.end();
-  });
+  return orLoop.callOpenRouterRaw(payloadObj, opts);
 }
 
 // ---------------------------------------------------------------------------
@@ -1211,71 +1187,21 @@ async function execOpenRouterTool(name, input, memCtx, cycleNow) {
   return 'unknown tool ' + name;
 }
 
-// Bounded explore-then-compose loop. Returns { text, usageIn, usageOut, trace }.
-// trace: [{tool, input, resultChars}] — read-only tools only, cap enforced.
-function resolveMaxToolCalls(value) {
-  return Number.isInteger(value) && value >= 0 ? value : 6;
-}
+// Bounded explore-then-compose loop — lib/openRouterLoop.js (infrastructure.21 Task 2 cut 1, D1), with this file's
+// defaults: the run's model and token cap, the newsroom toolset (plus the memory pair with opts.memCtx), the newsroom
+// executor, and the raw call with the Claude-direct route. Returns { text, usageIn, usageOut, thinkingOut, trace,
+// billedUsd, finishReason }; every opt the lib takes passes through.
+const resolveMaxToolCalls = orLoop.resolveMaxToolCalls;
 
 async function openRouterToolLoop(opts) {
-  const model = opts.model || MODEL;
-  // Zero is a deliberate fail-closed budget for typed Packet runs. Do not use
-  // truthiness here: `0 || 6` silently re-enables the live research tools.
-  const maxCalls = resolveMaxToolCalls(opts.maxToolCalls);
   // memCtx {popId, cycle}: enables the reporter's own-page memory tool pair.
-  const toolset = opts.toolset || (opts.memCtx ? OPENROUTER_TOOLS.concat(MEMORY_TOOLS) : OPENROUTER_TOOLS);
-  const messages = [{ role: 'system', content: opts.system }, { role: 'user', content: opts.user }];
-  const trace = [];
-  // civic.47 M1: opts.exec replaces the desk tool executor (another seat's
-  // tools), opts.resultCap overrides the 8,000-character tool-result cut
-  // (Infinity = whole result), opts.body adds request fields (reasoning,
-  // usage accounting), opts.timeoutMs bounds each request. Omitted: as before.
-  const resultCap = opts.resultCap != null ? opts.resultCap : 8000;
-  let usageIn = 0, usageOut = 0, calls = 0, billedUsd = 0, billed = true;
-  let thinkingOut = 0;   // pipeline.111: the reasoning tokens inside usageOut (a seat with seatReasoning)
-  for (let turn = 0; turn < maxCalls + 2; turn++) {
-    const toolsOn = calls < maxCalls;
-    const j = await callOpenRouterRaw({
-      model, max_tokens: opts.maxTokens || MAX_TOKENS, messages,
-      ...(opts.body || {}),
-      ...(toolsOn ? { tools: toolset } : {}),
-      ...(toolsOn && opts.forceFirstTool && calls === 0 ? { tool_choice: 'required' } : {})
-    }, { timeoutMs: opts.timeoutMs, cls: opts.cls });   // opts.cls: the wake class billed (lib/orKey)
-    const choice = (j.choices && j.choices[0]) || {};
-    const msg = choice.message || {};
-    const u = j.usage || {};
-    usageIn += u.prompt_tokens || 0; usageOut += u.completion_tokens || 0;
-    thinkingOut += (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0;
-    if (typeof u.cost === 'number') billedUsd += u.cost; else billed = false;
-    const usageCost = () => ({ billedUsd: billed ? +billedUsd.toFixed(4) : null, finishReason: choice.finish_reason || null });
-    if (toolsOn && Array.isArray(msg.tool_calls) && msg.tool_calls.length) {
-      messages.push(msg);
-      for (const tc of msg.tool_calls) {
-        let input = {};
-        try { input = JSON.parse(tc.function.arguments || '{}'); } catch (_) {}
-        const raw = calls < maxCalls
-          ? await (opts.exec ? opts.exec(tc.function.name, input) : execOpenRouterTool(tc.function.name, input, opts.memCtx, opts.cycle))
-          : 'tool budget exhausted — compose from what you have.';
-        // dossier_read returns { text, lines }; every other tool returns its text.
-        const result = String(raw && typeof raw === 'object' ? raw.text : raw);
-        calls++;
-        trace.push({ tool: tc.function.name, input, resultChars: result.length,
-          ...(opts.traceResults ? { resultHead: result.slice(0, 600) } : {}),
-          ...(opts.keepResults ? { result, lines: raw && typeof raw === 'object' ? raw.lines : null } : {}) });
-        messages.push({ role: 'tool', tool_call_id: tc.id, content: cap(result, resultCap) });
-      }
-      continue;
-    }
-    // opts.answerLateToolCalls (the worker wake only): a model that asks for a read after its reads are spent is told so
-    // and asked again, in place of its half-sentence being returned as its reply (2026-11-16, the emergency director).
-    if (!toolsOn && opts.answerLateToolCalls && Array.isArray(msg.tool_calls) && msg.tool_calls.length) {
-      messages.push(msg);
-      for (const tc of msg.tool_calls) messages.push({ role: 'tool', tool_call_id: tc.id, content: opts.answerLateToolCalls });
-      continue;
-    }
-    return { text: msg.content || '', usageIn, usageOut, thinkingOut, trace, ...usageCost() };
-  }
-  return { text: '', usageIn, usageOut, thinkingOut, trace, billedUsd: billed ? +billedUsd.toFixed(4) : null, finishReason: 'tool-turns-exhausted' };
+  return orLoop.openRouterToolLoop(Object.assign({}, opts, {
+    model: opts.model || MODEL,
+    maxTokens: opts.maxTokens || MAX_TOKENS,
+    toolset: opts.toolset || (opts.memCtx ? OPENROUTER_TOOLS.concat(MEMORY_TOOLS) : OPENROUTER_TOOLS),
+    exec: opts.exec || ((name, input) => execOpenRouterTool(name, input, opts.memCtx, opts.cycle)),
+    callRaw: opts.callRaw || callOpenRouterRaw,
+  }));
 }
 
 // OpenRouter compose call (kept for the scorer + fact-selection callers).

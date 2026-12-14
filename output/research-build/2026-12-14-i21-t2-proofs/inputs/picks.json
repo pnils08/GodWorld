@@ -1,0 +1,32 @@
+[
+  [
+    "POP-00045",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "You played catch with Kelvon Ochoa until it got too dark to see the ball. What was that evening like?"
+  ],
+  [
+    "POP-00028",
+    "tencent/hy4-flash",
+    "You found the estuary promenade busier than usual one evening. What did you notice out there?"
+  ],
+  [
+    "POP-00048",
+    "qwen/qwen3.8-flash",
+    "You had dinner with Iris Baron at Miso Metro. What did the two of you talk about?"
+  ],
+  [
+    "POP-00002",
+    "z-ai/glm-5.3-flash",
+    "You saw an OARI team quietly de-escalate something on your corner. What did you see?"
+  ],
+  [
+    "POP-00023",
+    "thinkingmachines/inkling-2-small",
+    "You drove the church van for the senior trip. What was the ride like?"
+  ],
+  [
+    "POP-00020",
+    "minimax/minimax-m3.1-flash",
+    "You stood by the bar at Warehouse Nine Brewing during the DJ set. What was the night like?"
+  ]
+]

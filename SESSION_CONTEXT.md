@@ -2,6 +2,6 @@
 
 **PIN:** S860 | Day 252 | Canon C120 | PROD @282 (stage 147; history: DEPLOY_HISTORY §PROD) | next live fire C121 Sun 2026-12-20
 
-**NEXT[research-build]:** infrastructure.21 → Task 2 (model map by class) from Mon 12-14. pipeline.114 → Jax Wed 12-16.
+**NEXT[research-build]:** infrastructure.21 → Task 2 cut 1 on main 12-14 00:45 (live reads in its §2 row); then cut 2 (the report model slot out, D9) and cut 3 (Vinnie, D12). pipeline.114 → Jax Wed 12-16.
 
 **NEXT[engine-sheet]:** engine.403 → read C120 (Ramone rent Friction on arrival; gap log G-EC47), close. engine.373 → bet life lines absent at C120 though 14 settled: check the writer. engine.397 → bench. pipeline.110 → read 12-14. infrastructure.19 → first seen lines at C121.

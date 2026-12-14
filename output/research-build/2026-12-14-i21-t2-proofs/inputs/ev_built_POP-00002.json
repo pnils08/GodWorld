@@ -1,0 +1,114 @@
+[
+  {
+    "pop": "POP-00002",
+    "ask": "PACKET_JSON\n{\"v\":\"LEP/2\",\"wake\":\"W2\",\"actor\":{\"id\":\"POP-00002\",\"name\":\"Amara Keane\",\"role\":\"Pianist, Philanthropist\",\"desk\":null},\"task\":{\"goal\":\"Answer one reporter question in your own first-person voice from your simulated life\",\"reporter\":\"Tanya Cruz\",\"question\":\"You saw an OARI team quietly de-escalate something on your corner. What did you see? Speak from your life. If the question assumes something that has not happened to you, say so plainly. Do not add a concrete example, object, event, or rumor that is not in the Packet.\"},\"signal\":{\"kind\":\"neighborhood-signal\",\"hood\":\"Piedmont Ave\",\"focus\":\"a resident's week in Piedmont Ave\",\"src\":\"simulation_ledger LifeHistory\"},\"exposure\":{\"basis\":[\"lived-event\"],\"self\":\"Amara Keane — Pianist, Philanthropist\",\"evidence\":[{\"id\":\"EV-proof000002\",\"src\":\"simulation_ledger LifeHistory\",\"text\":\"Amara Keane saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner.\"},{\"id\":\"EV-proof100002\",\"src\":\"simulation_ledger LifeHistory\",\"text\":\"Amara Keane ran into Hector Campbell at Pleasant Valley Menswear and ended up staying.\"}],\"editorialTarget\":false},\"known\":[{\"t\":\"FACT\",\"text\":\"Current cycle: C120\",\"src\":\"proof\",\"id\":\"F-proofcycle\"},{\"t\":\"FACT\",\"text\":\"Amara Keane saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner.\",\"src\":\"simulation_ledger LifeHistory\",\"id\":\"F-proof000002\"},{\"t\":\"FACT\",\"text\":\"Amara Keane ran into Hector Campbell at Pleasant Valley Menswear and ended up staying.\",\"src\":\"simulation_ledger LifeHistory\",\"id\":\"F-proof100002\"}],\"limits\":{\"quoteEligible\":true,\"assert\":[\"FACT already supplied\",\"your own feeling\",\"your own intention\"],\"classify\":[\"FACT\",\"OBSERVATION\",\"INTERPRETATION\",\"INTENTION\",\"LEAD\"],\"never\":[\"invent a named person\",\"invent a public event\",\"invent a date\",\"invent a count\",\"turn suspicion into observation\"],\"rule\":\"Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle's city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain.\"},\"output\":{\"contract\":\"CITIZEN_INTERVIEW/1\",\"format\":\"json-only\",\"schema\":{\"answer\":\"the word quote or the word abstain, nothing else — what you say goes in quote\",\"quote\":\"your exact first-person response; null on abstain\",\"fact_ids\":[\"one or more supplied fact ids that prompted the response\"],\"basis\":\"lived-context|direct-reaction|null\",\"unverifiedLead\":[\"concrete follow-up lead that must not be printed as fact\"],\"abstain_reason\":\"no_lived_basis|ineligible|contract_conflict|other|null\"},\"rule\":\"Write the actual quote. The backend preserves quote exactly and never composes, paraphrases, or completes it.\"}}\nEND_PACKET\nReturn only the output format requested by packet.output.",
+    "packetContract": "LEP/2",
+    "inputPacket": {
+      "v": "LEP/2",
+      "wake": "W2",
+      "actor": {
+        "id": "POP-00002",
+        "name": "Amara Keane",
+        "role": "Pianist, Philanthropist",
+        "desk": null
+      },
+      "task": {
+        "goal": "Answer one reporter question in your own first-person voice from your simulated life",
+        "reporter": "Tanya Cruz",
+        "question": "You saw an OARI team quietly de-escalate something on your corner. What did you see? Speak from your life. If the question assumes something that has not happened to you, say so plainly. Do not add a concrete example, object, event, or rumor that is not in the Packet."
+      },
+      "signal": {
+        "kind": "neighborhood-signal",
+        "hood": "Piedmont Ave",
+        "focus": "a resident's week in Piedmont Ave",
+        "src": "simulation_ledger LifeHistory"
+      },
+      "exposure": {
+        "basis": [
+          "lived-event"
+        ],
+        "self": "Amara Keane — Pianist, Philanthropist",
+        "evidence": [
+          {
+            "id": "EV-proof000002",
+            "src": "simulation_ledger LifeHistory",
+            "text": "Amara Keane saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner."
+          },
+          {
+            "id": "EV-proof100002",
+            "src": "simulation_ledger LifeHistory",
+            "text": "Amara Keane ran into Hector Campbell at Pleasant Valley Menswear and ended up staying."
+          }
+        ],
+        "editorialTarget": false
+      },
+      "known": [
+        {
+          "t": "FACT",
+          "text": "Current cycle: C120",
+          "src": "proof",
+          "id": "F-proofcycle"
+        },
+        {
+          "t": "FACT",
+          "text": "Amara Keane saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner.",
+          "src": "simulation_ledger LifeHistory",
+          "id": "F-proof000002"
+        },
+        {
+          "t": "FACT",
+          "text": "Amara Keane ran into Hector Campbell at Pleasant Valley Menswear and ended up staying.",
+          "src": "simulation_ledger LifeHistory",
+          "id": "F-proof100002"
+        }
+      ],
+      "limits": {
+        "quoteEligible": true,
+        "assert": [
+          "FACT already supplied",
+          "your own feeling",
+          "your own intention"
+        ],
+        "classify": [
+          "FACT",
+          "OBSERVATION",
+          "INTERPRETATION",
+          "INTENTION",
+          "LEAD"
+        ],
+        "never": [
+          "invent a named person",
+          "invent a public event",
+          "invent a date",
+          "invent a count",
+          "turn suspicion into observation"
+        ],
+        "rule": "Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle's city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain."
+      },
+      "output": {
+        "contract": "CITIZEN_INTERVIEW/1",
+        "format": "json-only",
+        "schema": {
+          "answer": "the word quote or the word abstain, nothing else — what you say goes in quote",
+          "quote": "your exact first-person response; null on abstain",
+          "fact_ids": [
+            "one or more supplied fact ids that prompted the response"
+          ],
+          "basis": "lived-context|direct-reaction|null",
+          "unverifiedLead": [
+            "concrete follow-up lead that must not be printed as fact"
+          ],
+          "abstain_reason": "no_lived_basis|ineligible|contract_conflict|other|null"
+        },
+        "rule": "Write the actual quote. The backend preserves quote exactly and never composes, paraphrases, or completes it."
+      }
+    },
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": true,
+    "ownLife": false,
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

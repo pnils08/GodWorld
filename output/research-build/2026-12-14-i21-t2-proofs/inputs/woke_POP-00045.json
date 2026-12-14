@@ -1,0 +1,17 @@
+[
+  {
+    "pop": "POP-00045",
+    "ask": "Tanya Cruz, Bay Tribune, asks: You played catch with Kelvon Ochoa until it got too dark to see the ball. What was that evening like?",
+    "evidenceBound": true,
+    "interviewMode": true,
+    "livedContextAllowed": false,
+    "ownLife": true,
+    "ownWake": {
+      "reporter": "Tanya Cruz",
+      "question": "You played catch with Kelvon Ochoa until it got too dark to see the ball. What was that evening like?"
+    },
+    "model": "meta-llama/llama-4-maverick",
+    "record": false,
+    "maxTokens": 800
+  }
+]

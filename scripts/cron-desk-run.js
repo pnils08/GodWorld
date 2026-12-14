@@ -2387,6 +2387,7 @@ async function runAngle(assign) {
         const out = SEAT_FILE ? JSON.stringify(await seatMorningPlan(asker, ask, angleModel, seatReasoning() ? 8000 : 4000, cycle)) : execFileSync('node', [path.join(ROOT, 'scripts', 'citizenVoice.js'),
           '--pop=' + asker.popid, ...(askOnStdin ? ['--stdin'] : ['--ask=' + ask]), '--cycle=' + cycle, '--json',
           '--cls=W3',   // infrastructure.21 Task 3: the reporter's morning is billed as W3, not as a citizen speaking
+          '--reporter-morning',   // infrastructure.21 Task 2: her plan on the angle model (citizenVoice generate), not a citizen's answer
           // pipeline.111: the reporter's morning plan on her seat file, not her citizen life (citizenVoice --seat-file).
           ...(SEAT_FILE ? ['--seat-file=' + SEAT_FILE] : []),
           ...(SEAT_FILE && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatEssence === false ? ['--no-essence'] : []),   // bio = the seat file only

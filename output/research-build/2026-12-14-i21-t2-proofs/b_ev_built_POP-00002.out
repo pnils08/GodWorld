@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+[
+  {
+    "pop": "POP-00002",
+    "name": "Amara Keane",
+    "quote": "{\"answer\":\"quote\",\"quote\":\"I saw it with my own eyes, walking back from the studio — a couple of OARI folks on the corner, no sirens, no crowd, just talking somebody down calm and easy, and then it was over and the block went back to being the block. That's the part that stuck with me. I've lived in Grand Lake and now Piedmont Ave long enough to know what the other kind of response looks like. This was quiet. It worked. That's all I can honestly tell you.\",\"fact_ids\":[\"F-proof000002\"],\"basis\":\"lived-context\",\"unverifiedLead\":[\"Whether OARI response times in Piedmont Ave have changed since the program expanded this cycle\"],\"abstain_reason\":null}",
+    "disp": "draws people in, deep with them; steady, hard to shake; a real fan, plans around games; somewhat warm; somewhat inclined to go out; somewhat ambitious",
+    "recorded": false,
+    "fallback": null
+  }
+]

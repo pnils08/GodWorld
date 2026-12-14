@@ -75,7 +75,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.51 | Floor ON 12-07, crons back 12-10. C119 closed with the floor empty; the C120 hall has not run yet. Read C121 Sun 2026-12-20: the floor's first week | live-observing | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | civic.52 | City hall ACTIVE, monitored + debugged (builder 12-10); runs before the fire. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121 | live-observing | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): night clock live 12-11; Fri 12-11 read done. Read Sat 2026-12-12: the clock's first flights | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
-| engine.390 | Unemployed is a status: U8 lines approved 12-10. Re-bench with them planted after 369 Task 3 ships (week of 2026-12-14); PROD; live write | blocked | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | engine.393 | Line library with weight: built on e393, agy-reviewed, A/B identical. Bench after engine.390's PROD (week of 2026-12-14), then PROD switch 0 | blocked | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. C120: evening saved (3 hotspots), 120 last-night lines. Read C121 Sun 2026-12-20 (L1). Then Task 9 rows, Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
@@ -93,6 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.390 | Unemployed is a status: his go 12-14, switch at C122. Re-bench on stage 150 running; then PROD, U8 live write, catch-up cycle 122 | in-progress | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |

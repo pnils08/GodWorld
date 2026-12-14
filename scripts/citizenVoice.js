@@ -528,14 +528,41 @@ async function runBatch(batchPath, cycle) {
   if (!Array.isArray(entries)) { console.error('citizenVoice: batch file must be a JSON array'); process.exit(1); }
 
   const pool = await buildPool({ shapedMin: 0, lifeMinChars: 0 });
+  const out = await voiceBatch(entries, { pool, cycle });
+  console.error(`[tokens] batch total: ${usageTotals.calls} calls, prompt=${usageTotals.prompt}, completion=${usageTotals.completion}`);
+  console.log(JSON.stringify(out, null, 2));
+}
+
+// infrastructure.21 Task 2 cut 1 fold 2: the desk runs a whole --batch under a 600 s limit (cron-desk-run.js
+// runCitizenQuotePass and the quote pre-pass, execFileSync timeout 600000). Each ask now gets a deadline from what the batch
+// has left: min(120 s, (540 s − elapsed) / asks left, this one included), so a slow ask cannot take the batch past the
+// desk's limit. An ask whose share is under 20 s is not started — a call-failed entry, said on stderr with its POPID.
+// The deadline covers the voice call (speak, D4); the ask's sheet and page reads before it count against the batch, not it.
+const BATCH_WALL_MS = 540000, BATCH_ASK_MAX_MS = 120000, BATCH_ASK_MIN_MS = 20000;
+function batchAskBudget(elapsedMs, asksLeft) {
+  return Math.min(BATCH_ASK_MAX_MS, Math.max(0, BATCH_WALL_MS - elapsedMs) / Math.max(1, asksLeft));
+}
+// entries -> the batch's result lines. o: { pool, cycle, voiceOne?, now? } (the last two: tests)
+async function voiceBatch(entries, o) {
+  const voice = o.voiceOne || voiceOne;
+  const now = o.now || Date.now;
+  const startedAt = now();
   const out = [];
-  for (const entry of entries) {
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
     const pop = String(entry.pop || '').toUpperCase();
     const base = { pop, name: null, quote: null, disp: null, recorded: false, fallback: null };
     if (!pop || !entry.ask) { out.push({ ...base, fallback: 'call-failed: missing pop/ask' }); continue; }
+    const budget = batchAskBudget(now() - startedAt, entries.length - i);
+    if (budget < BATCH_ASK_MIN_MS) {
+      out.push({ ...base, fallback: 'call-failed: no time left in the batch' });
+      console.error(`[batch] ${pop} fallback: not started — ${(budget / 1000).toFixed(1)} s left for it in the batch`);
+      continue;
+    }
     try {
-      const r = await voiceOne(pool, pop, entry.ask, {
-        cycle,
+      const r = await voice(o.pool, pop, entry.ask, {
+        timeoutMs: Math.floor(budget),   // the ask's deadline (speak's deadlineMs; generate's limit on the reporter morning)
+        cycle: o.cycle,
         maxTokens: Number(entry.maxTokens) || 260,
         record: !!entry.record && !DRY,
         dry: DRY,
@@ -554,8 +581,7 @@ async function runBatch(batchPath, cycle) {
       console.error(`[batch] ${pop} fallback: ${e.code === 2 ? 'no-dials' : e.message}`);
     }
   }
-  console.error(`[tokens] batch total: ${usageTotals.calls} calls, prompt=${usageTotals.prompt}, completion=${usageTotals.completion}`);
-  console.log(JSON.stringify(out, null, 2));
+  return out;
 }
 
 if (require.main === module) { installReadMemo(); (async () => {
@@ -612,4 +638,5 @@ if (require.main === module) { installReadMemo(); (async () => {
 // pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
 function clearRunCache() { RUN_CACHE.clear(); showNights = null; require('/root/GodWorld/lib/wakePerception').clearLifeLogMemo(); }
 module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS,
-  speakAnswer, usageTotals, lastCallOf: () => lastCall };   // infrastructure.21 Task 2 cut 1: the citizen's answer call and its accounting (suite)
+  speakAnswer, usageTotals, lastCallOf: () => lastCall,
+  voiceBatch, batchAskBudget, BATCH_WALL_MS, BATCH_ASK_MAX_MS, BATCH_ASK_MIN_MS };   // fold 2: the batch's per-ask deadline   // infrastructure.21 Task 2 cut 1: the citizen's answer call and its accounting (suite)

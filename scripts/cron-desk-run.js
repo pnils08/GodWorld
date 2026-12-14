@@ -572,7 +572,6 @@ function collectQuoteAsks(lane, persona, story, angleArt) {
         livedContextAllowed: interviewContract.hasLivedEvidence(inputPacket),
         ownLife: interviewContract.isOwnLifePacket(inputPacket),
         ...(ownWake ? { ownWake } : {}) } : {}),
-      ...(ACTIVE_WAKE_PACKAGE ? { model: wakePackages.routeFor(ACTIVE_WAKE_PACKAGE, 'report').model } : {}),
       record: !NO_GATE, maxTokens: PACKET_ACTIVE ? 800 : 200 });
   };
   if (story) {

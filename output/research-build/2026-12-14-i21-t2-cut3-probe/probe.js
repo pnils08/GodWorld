@@ -12,6 +12,7 @@
  * the same client (@anthropic-ai/sdk, baseURL https://openrouter.ai/api), class-tagged TEST (lib/orKey). 8 calls at
  * most; the SDK's own retries are off so a failure is one call. Writes only runs/<stamp>/ in this folder.
  */
+require('/root/GodWorld/lib/env');   // the keys, as the bot loads them (mags-discord-bot.js:25); the first run had none
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');

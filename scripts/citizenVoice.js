@@ -148,11 +148,12 @@ const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash-0731';   // the reporter's mor
 // lib/citizenVoiceCall speak). --model is an explicit override only (a trial); a batch entry's `model` (the desk's
 // `report` slot, cron-desk-run.js) is no longer read for a citizen's answer — cut 2 (D9) takes it out of the packages.
 const MODEL = arg('model', null);
-// The class billed: --cls from the caller, else W2 (a citizen answering). The desk's no-seat-file reporter morning passes
-// --cls=W3 (cron-desk-run.js, infrastructure.21 Task 3): that is the reporter planning, not a citizen speaking — it stays
-// on the seat's angle model (--model) through generate() below, as before (D10). A --seat-file morning is the same.
+// The class billed: --cls from the caller, else W2 (a citizen answering). The class only bills; it steers nothing.
+// --reporter-morning (fold 3): the desk's no-seat-file reporter morning (cron-desk-run.js, beside its --cls=W3) is the
+// reporter planning, not a citizen speaking — it stays on the seat's angle model (--model) through generate() below, as
+// before (D10). A --seat-file morning is the same. Without either flag every answer is a citizen's, through speak.
 const CLS = arg('cls', null) || 'W2';
-const REPORTER_MORNING = REPORTER_WAKE || arg('cls', null) === 'W3';
+const REPORTER_MORNING = REPORTER_WAKE || ARGV.includes('--reporter-morning');
 
 // Tension register — same file, cap, and expiry as citizen-wake.js (B2 index; the page is
 // the durable surface). PRESS quotes participate in the same open-question lifecycle.
@@ -241,6 +242,22 @@ async function speakAnswer(c, system, user, o) {
     (r.searches.length ? ` searches=${r.searches.length}` : ''));
   lastCall = { completion: Number(r.usage.completion) || 0, maxTokens: o.maxTokens, finish: r.finish || null }; // a cap hit is read off finish (D3)
   return r;
+}
+
+// Which call answers (voiceOne's branch, fold 3): the reporter's morning (--reporter-morning / --seat-file) on generate()
+// with the angle model (--model, else DEFAULT_MODEL), as before; every other answer is the citizen's, through speak —
+// the woke branch D5 (memory on, 480, 0.85), evidence-bound D6 (0.25, memory off), a plain ask D10 (memory on, the
+// caller's cap). o: { woke, evidenceBound, maxTokens, timeoutMs, model } -> { text, model }
+async function answerFor(c, system, user, o) {
+  if (REPORTER_MORNING) {
+    const m = o.model || DEFAULT_MODEL;
+    return { text: await generate(system, user, o.maxTokens, o.evidenceBound ? 0.25 : 0.85, m, o.timeoutMs), model: m };
+  }
+  const speakOpts = o.woke ? { maxTokens: WAKE_QUESTION_TOKENS, temperature: 0.85, memory: true }
+    : o.evidenceBound ? { maxTokens: o.maxTokens, temperature: 0.25, memory: false }
+    : { maxTokens: o.maxTokens, temperature: 0.85, memory: true };
+  const r = await speakAnswer(c, system, user, Object.assign({ timeoutMs: o.timeoutMs, model: o.model }, speakOpts));
+  return { text: r.text, model: r.model };
 }
 
 /* Voice one citizen. Returns {popId,name,nh,occ,disposition,text,recorded}.
@@ -411,12 +428,9 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
   // ask (no packet) is the citizen speaking too, with their memory search, at the caller's cap. `model` overrides the
   // citizen's pair (a trial); timeoutMs is a door's limit on the whole call (D4/D7).
   let spokenModel = null;
-  const speakOpts = woke ? { maxTokens: WAKE_QUESTION_TOKENS, temperature: 0.85, memory: true }
-    : evidenceBound ? { maxTokens, temperature: 0.25, memory: false }
-    : { maxTokens, temperature: 0.85, memory: true };
-  const text = preText != null ? String(preText)
-    : REPORTER_MORNING ? await generate(system, user, maxTokens, evidenceBound ? 0.25 : 0.85, (spokenModel = model || DEFAULT_MODEL), timeoutMs)
-    : await speakAnswer(c, system, user, Object.assign({ timeoutMs, model }, speakOpts)).then((r) => { spokenModel = r.model; return r.text; });
+  let text;
+  if (preText != null) text = String(preText);
+  else ({ text, model: spokenModel } = await answerFor(c, system, user, { woke: !!woke, evidenceBound, maxTokens, timeoutMs, model }));
   if (!text) { const e = new Error('empty generation'); e.code = 3; throw e; }
 
   // S389 — unwrap the evidence-mode envelope BEFORE anything records it. `text` stays
@@ -638,5 +652,5 @@ if (require.main === module) { installReadMemo(); (async () => {
 // pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
 function clearRunCache() { RUN_CACHE.clear(); showNights = null; require('/root/GodWorld/lib/wakePerception').clearLifeLogMemo(); }
 module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS,
-  speakAnswer, usageTotals, lastCallOf: () => lastCall,
+  speakAnswer, answerFor, usageTotals, lastCallOf: () => lastCall,
   voiceBatch, batchAskBudget, BATCH_WALL_MS, BATCH_ASK_MAX_MS, BATCH_ASK_MIN_MS };   // fold 2: the batch's per-ask deadline   // infrastructure.21 Task 2 cut 1: the citizen's answer call and its accounting (suite)

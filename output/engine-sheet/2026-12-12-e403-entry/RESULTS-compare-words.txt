@@ -1,0 +1,14 @@
+
+=== arm c120
+planning-to-leave rows: before fire 22, after 3
+DisplacementRisk spread after: {"0":1065,"1":10,"5":2}
+moved at C120: 3 rows, reasons {"opportunity":3}
+   [Relocation-Drive-Up-M] POP-00640 moved from Temescal to Downtown — moving up from Temescal
+   [Relocation-Composure-Up-M] POP-01171 moved from Adams Point to KONO — leaving Adams Point for a better fit
+   [Relocation-Composure-Up-M] POP-01180 moved from Eastlake to KONO — leaving Eastlake for a better fit
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_DEMAND_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":3,"MIGRATION_WEEK":1}
+   MIGRATION_WEEK: This week 3 moved: 1 to a richer neighborhood, 2 to a cheaper one (Adams Point 1, Eastlake 1)
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+ledger c120 vs c120, columns that differ (rows): {}

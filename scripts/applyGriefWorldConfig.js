@@ -108,7 +108,7 @@ async function main() {
   if (plan.additions.length) {
     await api.spreadsheets.values.append({
       spreadsheetId: args.sheetId,
-      range: 'World_Config!A:C',
+      range: "'World_Config'!A:A", // infrastructure.22: anchor on column A (G-EC70 class)
       valueInputOption: 'RAW',
       insertDataOption: 'INSERT_ROWS',
       requestBody: { values: plan.additions }

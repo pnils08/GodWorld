@@ -65,6 +65,23 @@ function blank(v) {
   return v == null || String(v).trim() === '';
 }
 
+// engine.387: the A's / Oaks game-result rows whose club has no WeekRecord mark among `rows` (one Cycle's feed rows).
+// A mark is a cell the engine accepts with games (sportsWeekForEntry_, the engine's own validator); a `none` week or a
+// refused cell is no mark (G-EC57 above reports the refused ones). teamOf = normalizeOaklandFeedTeam_ (applySportsSeason.js).
+function unmarkedGameRows(rows, teamOf) {
+  const { sportsWeekForEntry_ } = require('../utilities/sportsWeekRecord.js');
+  const club = r => { const t = teamOf(r.TeamsUsed); return t === "A's" || t === 'Oaks' ? t : ''; };
+  const marked = {};
+  for (const r of rows) {
+    const t = club(r);
+    if (!t) continue;
+    let week = null;
+    try { week = sportsWeekForEntry_({ weekRecord: r.WeekRecord, eventType: r.EventType }); } catch (e) { week = null; }
+    if (week && week.gamesPlayed > 0) marked[t] = true;
+  }
+  return rows.filter(r => club(r) && String(r.EventType || '').trim().toLowerCase() === 'game-result' && !marked[club(r)]);
+}
+
 function parseArgCycle() {
   const arg = process.argv.find(a => a.startsWith('--cycle='));
   if (!arg) return null;
@@ -261,6 +278,22 @@ async function main() {
         for (const f of Object.keys(teamIs)) { try { sportsWeeklyResult_(entries, teamIs[f]); } catch (e) { foldRejects.push(`${f}: ${e.message}`); } }
         if (foldRejects.length) { lines.push(`[ ] Sports Feed weeks: the engine will refuse the week when it folds a franchise's rows — ${foldRejects.join('; ')}`); notReady = true; }
       }
+      // ── engine.387: played = the club's WeekRecord marks (g > 0, docs/OAKLAND_SPORTS_FEED.md:204). A game-result row
+      // of a club with no mark this Cycle is no game; game night, the night's sports prose and the ECL stay silent for it.
+      // The season's own team reader names the club. A warning: the fire runs, the week just reads as no game.
+      try {
+        const sv = { Logger: { log() {} } }; require('vm').createContext(sv);
+        require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applySportsSeason.js'), 'utf8'), sv);
+        const unmarked = unmarkedGameRows(rows, sv.normalizeOaklandFeedTeam_);
+        if (unmarked.length > 0) {
+          lines.push(`[!] Sports Feed games: ${unmarked.length} game-result row(s) whose club has no WeekRecord mark in C${target} — ` +
+            unmarked.map(r => `row ${sheetRowOf.get(r)} (${r.TeamsUsed})`).join(', ') +
+            ` — this game counts as no game: game night, the night's sports prose and the ECL stay silent`);
+          warnings.push(`sports game rows with no WeekRecord mark (${unmarked.length})`);
+        } else {
+          lines.push('[x] Sports Feed games: every A\'s / Oaks game-result row\'s club has a WeekRecord mark this Cycle');
+        }
+      } catch (e) { lines.push(`[!] Sports Feed games: the WeekRecord-mark check could not be run — ${e.message}`); warnings.push('sports game-mark check not run'); }
       // ── G-PF26 (S407): NamesUsed resolution at pre-flight ──
       // C105 `Oakland_Sports_Feed!E212` carried two stacked defects in one cell:
       // a missing comma merging two pitchers into one token, and a misspelling
@@ -379,8 +412,33 @@ async function main() {
     for (const r of ledgerQ) { const k = norm(r.First) + ' ' + norm(r.Last); nameCount.set(k, (nameCount.get(k) || 0) + 1); }
     const simYear = 2040 + (Math.ceil(target / 52) - 1); // simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js:331)
     const queued = advQ.filter(r => String(r.First || '').trim() || String(r.Last || '').trim());
-    const held = [], ambiguous = [], buildNotes = []; let mints = 0, updates = 0;
+    const held = [], ambiguous = [], buildNotes = [], paidPlaced = []; let mints = 0, updates = 0;
     const seenNew = new Set();
+    // engine.402 (processAdvancementIntake.js readRosterSalaries_ / rosterSalaryFor_): a GAME row for a new citizen with
+    // no Neighborhood is placed by its roster pay at the mint — one roster row by First + Last, POPID blank, Salary > 0.
+    // Read only when such a row is queued. The hood pick itself (placeBySalary_) runs on the fire's hood state and is
+    // not replayed here: the door still holds the row when no hood's rent fits the pay.
+    let archiveNames = null; const archivedNoted = [];
+    let rosterBook = null;
+    const rosterPayFor = async (k) => {
+      if (!rosterBook) {
+        rosterBook = new Map();
+        for (const tab of ['As_Roster', 'Oaks_Roster']) {
+          const rows = await loadSheet(tab);
+          if (rows.__error) continue;                                    // the door: a missing tab or column is no salary
+          for (const rr of rows) {
+            if (String(rr.POPID || '').trim()) continue;
+            const rk = norm(rr.First) + ' ' + norm(rr.Last);
+            if (!norm(rr.First) || !norm(rr.Last)) continue;
+            const v = rr.Salary; const n = typeof v === 'number' ? v : Number(String(v == null ? '' : v).replace(/[$,\s]/g, ''));
+            if (!rosterBook.has(rk)) rosterBook.set(rk, []);
+            rosterBook.get(rk).push(isFinite(n) && n > 0 ? n : 0);
+          }
+        }
+      }
+      const h = rosterBook.get(k);
+      return (h && h.length === 1 && h[0] > 0) ? h[0] : 0;
+    };
     for (const r of queued) {
       const name = `${String(r.First || '').trim()} ${String(r.Last || '').trim()}`.trim();
       const k = norm(r.First) + ' ' + norm(r.Last);
@@ -410,8 +468,30 @@ async function main() {
       // the hold rule (:1068-1071): BirthYear > 1900, a Neighborhood, and a RoleType unless a minor
       const by = Number(r.BirthYear); const needs = [];
       if (!(by > 1900)) needs.push('BirthYear');
-      if (!String(r.Neighborhood || '').trim()) needs.push('Neighborhood');
+      if (!String(r.Neighborhood || '').trim()) {
+        const pay = String(r.ClockMode || '').trim().toUpperCase() === 'GAME' ? await rosterPayFor(k) : 0;
+        if (pay > 0) paidPlaced.push(`${name} — no Neighborhood on the row; the door places him by roster pay ($${pay.toLocaleString('en-US')}) at the mint`);
+        else needs.push('Neighborhood');
+      }
       if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
+      // engine.379 (the door, same file): a press note ('Media usage C…') with no BirthYear, no Neighborhood and no link,
+      // for a name off the ledger and held by exactly one archived citizen, is logged to that citizen's record and cleared.
+      if (needs.length && !(by > 1900) && needs.includes('Neighborhood') && !carried && /^Media usage C\d/.test(String(r.Notes || '').trim())) {
+        if (archiveNames === null) {
+          archiveNames = new Map();
+          const arch = await loadSheet('Citizen_Archive');
+          if (arch.__error) { lines.push(`[!] Mint queue: READ FAILED — Citizen_Archive: ${arch.__error}`); readFailed.push('Citizen_Archive'); }
+          else {
+            const latest = new Map();                                   // citizenArchiveLatestByPop_: newest exit per POPID
+            for (const ar of arch) { const pop = String(ar.POPID || '').trim().toUpperCase(); if (!pop) continue;
+              const ex = Number(ar.ExitCycle) || 0; if (latest.has(pop) && latest.get(pop).ex > ex) continue; latest.set(pop, { ex, ar }); }
+            for (const [pop, v] of latest) { const ak = norm(v.ar.First) + ' ' + norm(v.ar.Last); if (!ak.trim()) continue;
+              if (!archiveNames.has(ak)) archiveNames.set(ak, []); archiveNames.get(ak).push(pop); }
+          }
+        }
+        const gone = archiveNames.get(k) || [];
+        if (gone.length === 1) { archivedNoted.push(`${name} (${gone[0]}, left the city) — "${String(r.Notes).trim().slice(0, 80)}"`); continue; }
+      }
       if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
     }
     lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${ambiguous.length} ambiguous, ${collided} family/owner row(s) colliding with a citizen (skipped, cleared)`);
@@ -420,6 +500,8 @@ async function main() {
       for (const x of refusals) lines.push(`      - ${x}`);
       notReady = true;
     }
+    for (const pp of paidPlaced) lines.push(`      INFO ${pp}`);
+    for (const an of archivedNoted) lines.push(`      INFO press note logged to an archived citizen's record, row cleared: ${an}`);
     if (held.length) {
       // A citizen who will not mint fails pre-flight; a step never passes over a failure (builder 2026-12-06).
       lines.push(`[ ] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (NOT READY):`);
@@ -607,4 +689,4 @@ if (require.main === module) {
   main().catch(err => { console.error('[FATAL]', err.message); process.exit(2); });
 }
 
-module.exports = { classifyInitiativeRow, deriveTargetCycle, blank, BUILD_WORDS };
+module.exports = { classifyInitiativeRow, deriveTargetCycle, blank, BUILD_WORDS, unmarkedGameRows };

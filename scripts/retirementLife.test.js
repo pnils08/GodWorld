@@ -111,8 +111,8 @@ check('a working-stage row with a title and no employer still is', defects({ Rol
 // ── the seeds ──
 const cfgSheet = [['Key', 'Value', 'Description'], ['cycleCount', 119, 'x']];
 const plan = sb.inspectEngine94Config_(cfgSheet, sb.ENGINE369_CONFIG_SEEDS);
-check('both dials seeded at the ruled values when absent', JSON.stringify(plan.additions.map(a => [a[0], a[1]])) === '[["pensionShare",0.4],["pensionShareMediaCivic",0.6]]', plan.additions);
-const plan2 = sb.inspectEngine94Config_(cfgSheet.concat([['pensionShare', 0.5, ''], ['pensionShareMediaCivic', 0.7, '']]), sb.ENGINE369_CONFIG_SEEDS);
+check('the four dials seeded at the ruled values when absent', JSON.stringify(plan.additions.map(a => [a[0], a[1]])) === '[["pensionShare",0.4],["pensionShareMediaCivic",0.6],["retireeCatchUpCycle",121],["retireeKeepsJob","POP-00128,POP-00129,POP-00755"]]', plan.additions);
+const plan2 = sb.inspectEngine94Config_(cfgSheet.concat([['pensionShare', 0.5, ''], ['pensionShareMediaCivic', 0.7, ''], ['retireeCatchUpCycle', 0, ''], ['retireeKeepsJob', 'POP-00001', '']]), sb.ENGINE369_CONFIG_SEEDS);
 check('a value already on the sheet is kept, not re-seeded', plan2.additions.length === 0, plan2.additions);
 check('the engine open calls the seed', /ensureEngine369Config_\(ss\);/.test(fs.readFileSync(path.join(ROOT, 'phase01-config/godWorldEngine2.js'), 'utf8')));
 console.log('\n' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);

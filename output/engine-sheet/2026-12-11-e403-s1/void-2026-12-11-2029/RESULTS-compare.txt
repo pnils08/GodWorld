@@ -1,0 +1,75 @@
+######## C120
+
+=== arm a120
+planning-to-leave rows: before fire 22, after 0
+DisplacementRisk spread after: {"0":470,"1":29,"2":520,"3":63,"5":1,"6":1,"7":2}
+moved at C120: 0 rows, reasons {}
+hooks C120 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+=== arm b120
+planning-to-leave rows: before fire 22, after 3
+DisplacementRisk spread after: {"0":1065,"1":11,"5":2}
+moved at C120: 5 rows, reasons {"opportunity":5}
+   [Relocation-Drive-Up-M] POP-00023 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold the house in West Oakland to rent up
+   [Relocation-Drive-Up-M] POP-01030 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold the house in West Oakland to rent up
+   [Relocation-Drive-Up-M] POP-00345 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold up and bought in Lake Merritt
+   [Relocation-Drive-Up-M] POP-00672 moved from West Oakland to Lake Merritt — moving up from West Oakland — sold up and bought in Lake Merritt
+   [Relocation-Drive-Up-M] POP-00533 moved from Downtown to Piedmont Ave — moving up from Downtown
+hooks C120 by type (housing / migration): {"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":3,"MIGRATION_WEEK":1}
+   HOUSING_PRESSURE_HIGH: Downtown housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: West Oakland housing pressure at 9.5/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Fruitvale housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Jack London housing pressure at 10/10: rents climbing, households stretching to stay
+   HOUSING_PRESSURE_HIGH: Uptown housing pressure at 10/10: rents climbing, households stretching to stay
+   MIGRATION_WEEK: This week 5 moved: 5 to a richer neighborhood
+premise lines reaching the deck/seeds/events this fire: hooks 5, seeds 5, world events 0, life lines 0
+Engine_Errors 10 → 10
+
+ledger a120 vs b120, columns that differ (rows): {"LifeHistory":227,"NetWorth":952,"DialState":173,"DisplacementRisk":612,"TraitProfile":53,"Neighborhood":5,"MigrationReason":3,"MigrationDestination":5,"MigratedCycle":5,"MemoryRegisters":5,"HouseholdId":22,"DebtLevel":72,"Income":21,"WealthLevel":4,"First":6,"SchoolQuality":52,"MaritalStatus":2,"MigrationIntent":9,"CitizenBio":1}
+######## C121
+
+=== arm a121
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C121: 0 rows, reasons {}
+hooks C121 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+
+=== arm b121
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C121: 0 rows, reasons {}
+hooks C121 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+######## C122
+
+=== arm a122
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C122: 0 rows, reasons {}
+hooks C122 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+
+=== arm b122
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C122: 0 rows, reasons {}
+hooks C122 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+######## C123
+
+=== arm a123
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C123: 0 rows, reasons {}
+hooks C123 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0
+
+=== arm b123
+planning-to-leave rows: before fire 0, after 0
+DisplacementRisk spread after: {}
+moved at C123: 0 rows, reasons {}
+hooks C123 by type (housing / migration): {}
+premise lines reaching the deck/seeds/events this fire: hooks 0, seeds 0, world events 0, life lines 0

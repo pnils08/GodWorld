@@ -733,6 +733,9 @@ function reconcileHouseholds_(ctx, cycle) {
       lMembers = li('Members'), lHood = li('Neighborhood'), lStatus = li('Status'),
       lDissolved = li('DissolvedCycle'), lUpdated = li('LastUpdated');
   if (lHH < 0 || lMembers < 0) return out;
+  // infrastructure.22: a head moved to an adult member is written unguarded; a missing column made row[-1] = ...
+  // a silent loss. Refused by name before any ledger row is repaired.
+  if (lHead < 0) throw new Error('reconcileHouseholds_: Household_Ledger missing HeadOfHousehold');
 
   var seenHH = {};
   var changed = false;
@@ -1556,7 +1559,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
           if (String(ctx.ledger.rows[lr][lPop]).trim() === gr.head) {
             var nw0 = Number(String(ctx.ledger.rows[lr][lNW]).replace(/[$,\s]/g, '')) || 0;
             ctx.ledger.rows[lr][lNW] = Math.round((nw0 + gr.amount) * 100) / 100;
-            if (lLastUpd >= 0) ctx.ledger.rows[lr][lLastUpd] = ctx.now;
+            if (lLastUpd >= 0) ctx.ledger.rows[lr][lLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
             ctx.ledger.dirty = true;
             break;
           }

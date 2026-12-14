@@ -176,7 +176,7 @@ var PLACES = {};
   // a painted panel stood on a wall facing the street (or turned by ry); rep repeats the picture across it
   function panel(k, tex, w, h, x, y, z, ry, rep, cut) {
     var T = k.THREE, t = tex; if (rep && rep > 1) { t = tex.clone(); t.needsUpdate = true; t.repeat.set(rep, 1); }
-    var m = new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }); if (cut) m.alphaTest = 0.5; if (t !== tex) m.userData.own = true;
+    var m = new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }); if (cut) { m.alphaTest = 0.5; m.userData.lit = true; } // (a cut-out panel is a lit window: the page dims it by day) if (t !== tex) m.userData.own = true;
     var pl = add(k, new T.PlaneGeometry(w, h), m, x, y, z); pl.rotation.y = ry || 0; return pl;
   }
   function heldSpans(k) { return ((k.H && k.H.lay && k.H.lay.places) || []).filter(function (q) { return q.half > 0; }); }
@@ -479,7 +479,7 @@ var PLACES = {};
       wins.push([wx, 3.7 + y0, z + hw / 2 + 0.04, 1.25, 4.1, 1], [wx, 3.7 + y0, z - hw / 2 - 0.04, 1.25, 4.1, 1]);
       piers.push([wx - s * 1.45, (hh - 1) / 2 + y0, z + hw / 2 + 0.22, 0.55, hh + 1, 0.5], [wx - s * 1.45, (hh - 1) / 2 + y0, z - hw / 2 - 0.22, 0.55, hh + 1, 0.5]);
     }
-    inst(k, new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: at, alphaTest: 0.5, side: T.DoubleSide }), wins);
+    var winM = new T.MeshBasicMaterial({ map: at, alphaTest: 0.5, side: T.DoubleSide }); winM.userData.lit = true; inst(k, new T.PlaneGeometry(1, 1), winM, wins);
     boxes(k, lam(k, [tone[0], tone[1] * 0.8, tone[2] * 0.94]), piers, true);
     // a low wall along the pavement with a gap at the steps, a lamp at the gap
     k.box(0.4, 0.8, (hw - 4.4) / 2, s * (W + 0.2), 0.4 + y0, z + hw / 2 - (hw - 4.4) / 4, [tone[0], tone[1], tone[2] * 0.8]);

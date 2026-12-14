@@ -1,9 +1,16 @@
 /**
  * ============================================================================
- * updateNeighborhoodDemographics_ v1.3-e133
+ * updateNeighborhoodDemographics_ v1.5-p133
  * ============================================================================
  *
  * Tier 3.2 Implementation: Phase 3 (Population) demographics integration.
+ *
+ * v1.5-p133 (pipeline.133, ruled 2026-12-12): the table counts everyone who
+ * lives in each hood. After the hood loop, tieHoodTableToCity_ multiplies every
+ * hood's Students / Adults / Seniors / Unemployed / Sick by k = city ÷ table, so
+ * Σ hood people = round(S.worldPopulation.totalPopulation) exactly every Cycle
+ * (k ≈ 9.2 the first Cycle, ≈ 1.002 after). The shift check's snapshot takes
+ * the same k, so a restatement is not read as a hood growing.
  *
  * v1.4-e135 (engine.135): hood Unemployed is an adults-normalized ENVELOPE of the
  * city rate, pointed by the authored hood profile (Neighborhood_Map IncomeTier /
@@ -17,10 +24,11 @@
  * Σ inflowMod normalization — Σ hood migration deltas ≈ city migration.
  *
  * Updates Neighborhood_Demographics based on:
- * - Births/deaths (from World_Population changes)
- * - Migration (incoming/outgoing citizen profiles)
+ * - Migration (the city's, scaled to the table's share; the tie restores the total)
  * - Status changes (employment, illness)
  * - Calendar events (holidays affect demographic movement)
+ * - The tie to World_Population (births, deaths and migration reach the hoods
+ *   through it; the per-hood ±1 aging / birth / death dice are texture)
  *
  * Runs as part of Phase 3 after applyDemographicDrift_.
  *
@@ -115,13 +123,15 @@ function updateNeighborhoodDemographics_(ctx) {
     inflowModSum += Number(hModifier.inflowMod) || 0;
   }
   var liveHoodCount = liveHoodNames.length;
-  // engine.249 (builder ruling 2026-09-20, items 1 and 3; size half of item 2): this
-  // table tracks ~11% of the city, but it took the WHOLE city's migration in equal
-  // shares — table +3.2%/cycle against the city's +0.32%, the smallest hoods +13–16%.
-  // (1) the applied migration is the city's scaled by table ÷ city, recomputed each
-  // cycle; (2) each hood's share is its own size × inflowMod; (3) people arrive and
-  // leave in the hood's own age mix. The flow-signed split rides last Cycle's
-  // tracked relocations (relocationTransfer249_ below, builder 2026-09-28).
+  // engine.249 (2026-09-20, items 1 and 3; size half of item 2): the applied
+  // migration is the city's scaled by table ÷ city, recomputed each cycle; each
+  // hood's share is its own size × inflowMod; people arrive and leave in the
+  // hood's own age mix. The flow-signed split rides last Cycle's tracked
+  // relocations (relocationTransfer249_ below, 2026-09-28).
+  // pipeline.133 (2026-12-12): the table counts every resident, so table ÷ city
+  // reads ≈ 1 once the tie below has run a Cycle (≈ 0.11 before the first tie).
+  // The scaling stays: this week's migration decides which hoods gain, and the
+  // tie after the hood loop sets the total to the city's.
   var tableSum249 = 0, sizeWeightSum249 = 0;
   for (var h249 = 0; h249 < liveHoodNames.length; h249++) {
     var d249 = demographics[liveHoodNames[h249]];
@@ -131,7 +141,7 @@ function updateNeighborhoodDemographics_(ctx) {
     sizeWeightSum249 += pop249 * (Number(mod249.inflowMod) || 0);
   }
   var cityPop249 = Number(S.worldPopulation && S.worldPopulation.totalPopulation);
-  if (!(cityPop249 > 0)) throw new Error('updateNeighborhoodDemographics_: S.worldPopulation.totalPopulation missing — cannot scale migration to the tracked table (engine.249)');
+  if (!(cityPop249 > 0)) throw new Error('updateNeighborhoodDemographics_: S.worldPopulation.totalPopulation missing or not positive — cannot scale migration or tie the hood table to the city (engine.249, pipeline.133)');
   var appliedMigration249 = migration * (tableSum249 / cityPop249);
   // engine.249 flow half (builder 2026-09-28, sign-only): last Cycle's tracked
   // relocations point this Cycle's transfer between hoods. Bounded by each hood's
@@ -318,8 +328,19 @@ function updateNeighborhoodDemographics_(ctx) {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
+  // TIE THE TABLE TO THE CITY (pipeline.133)
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Before the schools step and the write, so the sheet, S.neighborhoodDemographics
+  // and the shift check all carry city-size counts; the snapshot taken at the top
+  // takes the same k so calculateDemographicShifts_ compares like with like.
+  var tie133 = tieHoodTableToCity_(demographics, previousDemographics, cityPop249);
+  Logger.log('updateNeighborhoodDemographics_ v1.5-p133: tie table ' + tie133.tableBefore +
+             ' → city ' + tie133.tableAfter + ' (k ' + Math.round(tie133.k * 10000) / 10000 + ')');
+
+  // ═══════════════════════════════════════════════════════════════════════════
   // WRITE UPDATES
   // ═══════════════════════════════════════════════════════════════════════════
+  postPublicSchools_(ctx, demographics, cycle);     // engine.396 — on a school quarter the city pays and sets Funding, before the drift reads it
   driftNeighborhoodEducation_(ctx, demographics);   // engine.192 — the school table breathes before the write
   batchUpdateNeighborhoodDemographics_(ss, demographics, cycle);
 
@@ -352,9 +373,100 @@ function updateNeighborhoodDemographics_(ctx) {
   }
 
   ctx.summary = S;
-  Logger.log('updateNeighborhoodDemographics_ v1.4-e135: Updated ' + Object.keys(demographics).length + ' neighborhoods | Cycle ' + cycle);
+  Logger.log('updateNeighborhoodDemographics_ v1.5-p133: Updated ' + Object.keys(demographics).length + ' neighborhoods | Cycle ' + cycle);
 }
 
+
+/**
+ * tieHoodTableToCity_ — pipeline.133 (2026-12-12): a hood's people, sick and
+ * unemployed count everyone who lives there, so the table adds up to the city.
+ *
+ * demographics: { hood: { students, adults, seniors, unemployed, sick, … } },
+ *   changed in place.
+ * previous: the same five fields per hood (the shift check's snapshot), changed
+ *   in place by the same k with plain rounding.
+ * cityPopulation: S.worldPopulation.totalPopulation.
+ *
+ * k = city ÷ Σ(students + adults + seniors). Every hood's five counts × k. The
+ * three people columns are settled across the whole table by largest remainder
+ * (floor every cell, then +1 to the largest fractions, ties in table order then
+ * students / adults / seniors), so Σ people = round(city) exactly. Sick and
+ * Unemployed round on their own, then Sick ≤ the hood's people and Unemployed ≤
+ * its adults. Other fields on a hood row are left as they are.
+ *
+ * Throws on a city figure that is not a positive number, or a table with no
+ * people. Returns { k, tableBefore, tableAfter }.
+ */
+function tieHoodTableToCity_(demographics, previous, cityPopulation) {
+  var city = Number(cityPopulation);
+  if (!(city > 0) || !isFinite(city)) {
+    throw new Error('tieHoodTableToCity_: city population "' + cityPopulation + '" is not a positive number — cannot tie the hood table to the city (pipeline.133)');
+  }
+  var COLS = ['students', 'adults', 'seniors'];
+  var hoods = [];
+  var tableBefore = 0;
+  for (var h in demographics) {
+    if (!demographics.hasOwnProperty(h)) continue;
+    hoods.push(h);
+    // A count that is not a finite number >= 0 is an upstream defect — said out loud, never written as 0.
+    var FIVE0 = ['students', 'adults', 'seniors', 'unemployed', 'sick'];
+    for (var q = 0; q < FIVE0.length; q++) {
+      var v0 = demographics[h][FIVE0[q]];
+      if (typeof v0 !== 'number' || !isFinite(v0) || v0 < 0) {
+        throw new Error('tieHoodTableToCity_: ' + h + ' ' + FIVE0[q] + ' is "' + v0 + '" — not a count (pipeline.133)');
+      }
+    }
+    for (var c0 = 0; c0 < COLS.length; c0++) tableBefore += demographics[h][COLS[c0]];
+  }
+  if (!(tableBefore > 0)) {
+    throw new Error('tieHoodTableToCity_: the hood table holds no people (' + hoods.length + ' hoods) — cannot tie it to the city (pipeline.133)');
+  }
+  var k = city / tableBefore;
+  var target = Math.round(city);
+
+  // People: floor every cell, then hand the remainder to the largest fractions.
+  var cells = [];
+  var floorSum = 0;
+  for (var i = 0; i < hoods.length; i++) {
+    for (var c = 0; c < COLS.length; c++) {
+      var exact = demographics[hoods[i]][COLS[c]] * k;
+      var fl = Math.floor(exact);
+      cells.push({ hood: hoods[i], col: COLS[c], value: fl, frac: exact - fl, order: cells.length });
+      floorSum += fl;
+    }
+  }
+  var remainder = target - floorSum;
+  if (remainder < 0 || remainder > cells.length) {
+    throw new Error('tieHoodTableToCity_: remainder ' + remainder + ' outside 0-' + cells.length + ' (table ' + tableBefore + ', city ' + city + ')');
+  }
+  var ranked = cells.slice().sort(function(a, b) { return (b.frac - a.frac) || (a.order - b.order); });
+  for (var r = 0; r < remainder; r++) ranked[r].value += 1;
+  var tableAfter = 0;
+  for (var j = 0; j < cells.length; j++) {
+    demographics[cells[j].hood][cells[j].col] = cells[j].value;
+    tableAfter += cells[j].value;
+  }
+
+  // Sick and Unemployed: same k, held inside the hood's people and adults.
+  for (var m = 0; m < hoods.length; m++) {
+    var d = demographics[hoods[m]];
+    var people = d.students + d.adults + d.seniors;
+    d.sick = Math.min(people, Math.round(d.sick * k));
+    d.unemployed = Math.min(d.adults, Math.round(d.unemployed * k));
+  }
+
+  // The shift check's snapshot, same k.
+  var FIVE = ['students', 'adults', 'seniors', 'unemployed', 'sick'];
+  for (var p in previous) {
+    if (!previous.hasOwnProperty(p) || !previous[p]) continue;
+    for (var f = 0; f < FIVE.length; f++) {
+      var pv = previous[p][FIVE[f]];
+      if (typeof pv === 'number' && isFinite(pv)) previous[p][FIVE[f]] = Math.round(pv * k);
+    }
+  }
+
+  return { k: k, tableBefore: tableBefore, tableAfter: tableAfter };
+}
 
 /**
  * engine.133 D3 — per-hood illness weights for the city envelope.
@@ -699,8 +811,112 @@ function schoolDriftConfig_(ctx) {
     step: num('schoolDriftStep', 0.1),
     pull: num('schoolDriftPull', 0.02),
     gradStep: num('schoolGradStep', 0.5),
-    fundingPct: num('schoolFundingInitiativePct', 2)
+    fundingPct: num('schoolFundingInitiativePct', 2),
+    // engine.396 Task 2a: the weights the drift carried in code, the funding floor and the fully-funded
+    // mark. Seeded by ensureEngine396Config_ at today's values; a missing cell throws by name (ADR-0015).
+    // engine.403 (ruled 2026-12-12): the housing number is demand and never moves a hood's schools — the
+    // schoolPressureWeight dial and its cause are gone.
+    fundingWeight: schoolMoneyDial_(ctx, 'schoolFundingWeight', 0, 20),
+    initiativeWeight: schoolMoneyDial_(ctx, 'schoolInitiativeWeight', 0, 100),
+    fundingFloor: schoolMoneyDial_(ctx, 'schoolFundingFloor', 1, 10),
+    fullFunding: schoolMoneyDial_(ctx, 'schoolFullFundingPerChild', 0, 1000000)
   };
+}
+function schoolMoneyDial_(ctx, key, min, max, integerOnly) {
+  var raw = ctx && ctx.config ? ctx.config[key] : null;
+  var v = (raw == null || String(raw).trim() === '' || typeof raw === 'boolean') ? NaN : Number(raw); // a blank cell is missing, not 0
+  if (!isFinite(v) || v < min || v > max || (integerOnly && Math.floor(v) !== v)) {
+    throw new Error('engine.396: World_Config ' + key + ' missing or outside ' + min + '..' + max + ' (' + raw + ') — ensureEngine396Config_ did not run (ADR-0015)');
+  }
+  return v;
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// engine.396 Task 2a — THE PUBLIC-SCHOOL QUARTER (builder 2026-12-10/11: "City books it now", "Raises
+// funding", "Scaled by home values", "Quarterly now"). On a school quarter, before the drift: each hood's
+// bill = its Students x publicSchoolYearlyCostPerChild / 4 x its rent ratio (hood MedianRent over the city's
+// median MedianRent); ONE City_Treasury EXPENSE row PUBLIC-SCHOOLS for the lot. The treasury pays what it
+// holds, never under 0; a shortfall is shared across hoods by bill (never first-come) and written to the row
+// note and Engine_Errors. Each billed hood's Funding is set to what the city paid per student at a yearly
+// rate (dial x ratio x the share paid). Left untouched — never a 0: the dial at 0, no treasury this fire, a
+// quarter on which nothing was paid, a hood with no students or no rent reading. Deterministic, no dice.
+// Publishes S.publicSchools for the readers.
+// ════════════════════════════════════════════════════════════════════════════
+function schoolQuarterDue_(ctx, cycle, quarterCycles, offset, lastCycle) {
+  if (!(quarterCycles > 0)) return false;
+  var S = (ctx && ctx.summary) || {};
+  var position = Number(S.cycleOfYear) || (((Number(cycle) - 1) % 52) + 1);
+  if (((position - offset) % quarterCycles) !== 0) return false;
+  var last = Number(lastCycle) || 0;
+  // inside half a quarter of the last bill nobody is billed again (a moved dial cannot bill twice — the tax-day shape)
+  return !(last > 0 && Number(cycle) - last < Math.ceil(quarterCycles / 2));
+}
+// One definition for both school bills (public, Phase 3; private, Phase 5): a hood's MedianRent over the median
+// MedianRent of every hood on S.neighborhoodState that carries one.
+function schoolRentRatios_(ctx) {
+  var nState = (ctx && ctx.summary && ctx.summary.neighborhoodState) || {};
+  var rents = {}, list = [];
+  for (var hn in nState) {
+    if (!nState.hasOwnProperty(hn)) continue;
+    var rent = nState[hn] ? (Number(nState[hn].medianRent) || 0) : 0;
+    if (rent > 0) { rents[hn] = rent; list.push(rent); }
+  }
+  var med = schoolDriftMedian_(list);
+  var out = {};
+  if (!(med > 0)) return out;
+  for (var h in rents) if (rents.hasOwnProperty(h)) out[h] = rents[h] / med;
+  return out;
+}
+function postPublicSchools_(ctx, demographics, cycle) {
+  var S = ctx.summary;
+  var quarterCycles = schoolMoneyDial_(ctx, 'schoolQuarterCycles', 0, 52, true);
+  var offset = schoolMoneyDial_(ctx, 'schoolQuarterOffset', 0, 51, true);
+  var perChild = schoolMoneyDial_(ctx, 'publicSchoolYearlyCostPerChild', 0, 1000000);
+  S.publicSchools = null;
+  if (!(perChild > 0)) return null;
+  var t = S.treasury;
+  if (!schoolQuarterDue_(ctx, cycle, quarterCycles, offset, t ? t.lastSchoolCycle : 0)) return null;
+  var hoods = [];
+  for (var h in demographics) if (demographics.hasOwnProperty(h) && demographics[h].education) hoods.push(h);
+  hoods.sort();
+  var ratios = schoolRentRatios_(ctx);
+  var bills = {}, total = 0, skipped = [];
+  for (var i = 0; i < hoods.length; i++) {
+    var hood = hoods[i];
+    var students = Number(demographics[hood].students) || 0;
+    if (!(students > 0) || !(ratios[hood] > 0)) { skipped.push(hood); continue; }
+    bills[hood] = students * perChild / 4 * ratios[hood];
+    total += bills[hood];
+  }
+  if (!(total > 0)) return null;
+  var want = Math.round(total);
+  var held = (t && isFinite(Number(t.balance))) ? Math.max(0, Number(t.balance)) : 0;
+  var willPay = Math.min(want, Math.round(held));
+  var note = 'public schools, quarter: ' + Object.keys(bills).length + ' hoods' +
+    (willPay < want ? '; short $' + (want - willPay) + ' of $' + want + ', shared across hoods by bill' : '') +
+    (skipped.length ? '; not billed (no students or no rent reading): ' + skipped.join(', ') : '');
+  var post = postTreasuryExpense_(ctx, 'PUBLIC-SCHOOLS', want, note, true);
+  if (!post) return null; // no treasury this fire — logged by name there; Funding untouched
+  S.treasury.lastSchoolCycle = Number(cycle);
+  var share = want > 0 ? post.paid / want : 0;
+  var byHood = {};
+  for (var b in bills) {
+    if (!bills.hasOwnProperty(b)) continue;
+    byHood[b] = { bill: Math.round(bills[b]), paid: Math.round(bills[b] * share), ratio: Math.round(ratios[b] * 1000) / 1000, funding: null };
+    if (post.paid > 0) {
+      var f = Math.round(perChild * ratios[b] * share);
+      demographics[b].education.funding = f;
+      byHood[b].funding = f;
+    }
+  }
+  if (post.short > 0) {
+    var shortErr = new Error('engine.396: PUBLIC-SCHOOLS quarter short — paid $' + post.paid + ' of $' + want + ' (C' + cycle + '); Funding set from what was paid');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase3-PublicSchools', shortErr);
+    else Logger.log(shortErr.message);
+  }
+  S.publicSchools = { cycle: Number(cycle), want: want, paid: post.paid, short: post.short, share: Math.round(share * 10000) / 10000, perChild: perChild, byHood: byHood, skipped: skipped };
+  Logger.log('postPublicSchools_ engine.396: C' + cycle + ' paid $' + post.paid + ' of $' + want + ' across ' + Object.keys(bills).length + ' hoods');
+  return S.publicSchools;
 }
 
 function driftNeighborhoodEducation_(ctx, demographics) {
@@ -709,17 +925,16 @@ function driftNeighborhoodEducation_(ctx, demographics) {
   var nState = S.neighborhoodState || {};
   var crimeBy = (S.crimeMetrics && S.crimeMetrics.byNeighborhood) || {};
   var initEff = S.initiativeNeighborhoodEffects || {};
+  var standing = S.schoolStandingLift || {}; // engine.396: a standing school's lift (Phase 2) — moves quality, never grows Funding
   var hoods = [];
   for (var h in demographics) if (demographics.hasOwnProperty(h) && demographics[h].education) hoods.push(h);
   if (!hoods.length) { S.schoolDrift = {}; return { drifted: 0, hoods: 0 }; }
 
-  function pressureOf(h) { var st = nState[h]; return st ? (Number(st.housingPressure) || 0) : 0; }
   function crimeOf(h) {
     var cm = crimeBy[h];
     if (cm && (cm.propertyLevel !== undefined || cm.violentLevel !== undefined)) return ((Number(cm.propertyLevel) || 0) + (Number(cm.violentLevel) || 0)) / 2;
     var st = nState[h]; return st ? (Number(st.crimeIndex) || 0) : 0;
   }
-  var medPressure = schoolDriftMedian_(hoods.map(pressureOf));
   var medCrime = schoolDriftMedian_(hoods.map(crimeOf));
   var medFunding = schoolDriftMedian_(hoods.map(function(hh) { return demographics[hh].education.funding; }));
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -730,17 +945,20 @@ function driftNeighborhoodEducation_(ctx, demographics) {
     var hood = hoods[i];
     var e = demographics[hood].education;
     var prev = { quality: e.quality, gradRate: e.gradRate, readiness: e.readiness, teacher: e.teacher, funding: e.funding };
-    var fundRel = medFunding > 0 ? e.funding / medFunding : 1;
+    // engine.396 ("Yes, size counts"): with the fully-funded mark set, Funding is read against the mark, so
+    // the size of the city's spend moves every hood; unset (0), against the city median, as before.
+    var fundRef = cfg.fullFunding > 0 ? cfg.fullFunding : medFunding;
+    var fundRel = fundRef > 0 ? e.funding / fundRef : 1;
     var crimeRel = medCrime > 0 ? crimeOf(hood) / medCrime : 1;
     var initiative = Number((initEff[hood] || {}).schoolQuality) || 0;
     var causes = {
-      pressure: -(pressureOf(hood) - medPressure) / 5,
       crime: -(crimeRel - 1),
-      funding: (fundRel - 1) * 2,
-      initiative: initiative * 10
+      funding: (fundRel - 1) * cfg.fundingWeight,
+      initiative: (initiative + (Number(standing[hood]) || 0)) * cfg.initiativeWeight
     };
-    var fundingLevel = 7.5 + 5 * (fundRel - 1);
-    var sum = causes.pressure + causes.crime + causes.funding + causes.initiative;
+    // engine.396 ("Hold it, with a floor"): the level money pulls toward never reads under the floor
+    var fundingLevel = Math.max(cfg.fundingFloor, 7.5 + 5 * (fundRel - 1));
+    var sum = causes.crime + causes.funding + causes.initiative;
     var q = clamp(e.quality + clamp(cfg.step * sum, -cfg.step, cfg.step) + cfg.pull * (fundingLevel - e.quality), 1, 10);
     var t = clamp(e.teacher + clamp(cfg.step * (causes.funding + 0.5 * causes.initiative), -cfg.step, cfg.step) + cfg.pull * (fundingLevel - e.teacher), 1, 10);
     var gTarget = 50 + 5 * q;
@@ -753,6 +971,6 @@ function driftNeighborhoodEducation_(ctx, demographics) {
     if (e.quality !== prev.quality || e.gradRate !== prev.gradRate || e.funding !== prev.funding) drifted++;
   }
   S.schoolDrift = out;
-  Logger.log('driftNeighborhoodEducation_ engine.192: ' + drifted + '/' + hoods.length + ' hoods moved (medians pressure ' + medPressure + ' crime ' + r2(medCrime) + ' funding ' + medFunding + ')');
+  Logger.log('driftNeighborhoodEducation_ engine.192: ' + drifted + '/' + hoods.length + ' hoods moved (medians crime ' + r2(medCrime) + ' funding ' + medFunding + ')');
   return { drifted: drifted, hoods: hoods.length };
 }

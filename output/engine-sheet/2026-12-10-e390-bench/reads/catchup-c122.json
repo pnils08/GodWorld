@@ -1,0 +1,744 @@
+{
+ "predicted": {
+  "selected": 68,
+  "retired": 11,
+  "unemployed": 57,
+  "skipped": 1
+ },
+ "cells": 544,
+ "matched": 544,
+ "mismatches": [],
+ "gone": [],
+ "rows": [
+  {
+   "pop": "POP-01085",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01086",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01087",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Port & Labor"
+  },
+  {
+   "pop": "POP-01088",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01089",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01090",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01091",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01100",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 50000,
+   "income": 20000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01101",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 50000,
+   "income": 20000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01102",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 85000,
+   "income": 34000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01103",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 50000,
+   "income": 20000,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01104",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01105",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Tech & Innovation"
+  },
+  {
+   "pop": "POP-01115",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 52000,
+   "income": 20800,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01116",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Government & Civic"
+  },
+  {
+   "pop": "POP-01117",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01118",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 46000,
+   "income": 18400,
+   "status": "Unemployed",
+   "tags": "Education"
+  },
+  {
+   "pop": "POP-01119",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 112000,
+   "income": 44800,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01120",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 56000,
+   "income": 22400,
+   "status": "Unemployed",
+   "tags": "Port & Labor"
+  },
+  {
+   "pop": "POP-01121",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 58000,
+   "income": 23200,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01124",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 56000,
+   "income": 22400,
+   "status": "Unemployed",
+   "tags": "Healthcare"
+  },
+  {
+   "pop": "POP-01125",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 46000,
+   "income": 18400,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01126",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 95000,
+   "income": 38000,
+   "status": "Unemployed",
+   "tags": "Education"
+  },
+  {
+   "pop": "POP-01127",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01128",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01129",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 58000,
+   "income": 23200,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01135",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 80000,
+   "income": 32000,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01136",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 66000,
+   "income": 26400,
+   "status": "Unemployed",
+   "tags": "Construction & Baylight"
+  },
+  {
+   "pop": "POP-01137",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "The Vulnerable"
+  },
+  {
+   "pop": "POP-01138",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01139",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 112000,
+   "income": 44800,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01140",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 46000,
+   "income": 18400,
+   "status": "Unemployed",
+   "tags": "Education"
+  },
+  {
+   "pop": "POP-01198",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 50000,
+   "income": 20000,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01199",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 52000,
+   "income": 20800,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01200",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01201",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "2041-Specific"
+  },
+  {
+   "pop": "POP-01202",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Tech & Innovation"
+  },
+  {
+   "pop": "POP-01203",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 46000,
+   "income": 18400,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01204",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 48000,
+   "income": 19200,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01205",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 98900,
+   "income": 39560,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01206",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 41700,
+   "income": 16680,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01207",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 103500,
+   "income": 41400,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01208",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 52400,
+   "income": 20960,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01209",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 82200,
+   "income": 32880,
+   "status": "Unemployed",
+   "tags": "Education"
+  },
+  {
+   "pop": "POP-01217",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 50100,
+   "income": 20040,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01218",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 40800,
+   "income": 16320,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01219",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 100600,
+   "income": 40240,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01220",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01221",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 77500,
+   "income": 31000,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01222",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01226",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 56600,
+   "income": 22640,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01227",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 66100,
+   "income": 26440,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01228",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 55400,
+   "income": 22160,
+   "status": "Unemployed",
+   "tags": "Government & Civic"
+  },
+  {
+   "pop": "POP-01229",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01230",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01231",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 56000,
+   "income": 22400,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01232",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 51900,
+   "income": 20760,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01233",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "The Vulnerable"
+  },
+  {
+   "pop": "POP-01234",
+   "kind": "retire",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Retired",
+   "tags": ""
+  },
+  {
+   "pop": "POP-01235",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 47100,
+   "income": 18840,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01236",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 104900,
+   "income": 41960,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01242",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60800,
+   "income": 24320,
+   "status": "Unemployed",
+   "tags": "Construction & Baylight"
+  },
+  {
+   "pop": "POP-01243",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 75900,
+   "income": 30360,
+   "status": "Unemployed",
+   "tags": "Trades"
+  },
+  {
+   "pop": "POP-01244",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 45700,
+   "income": 18280,
+   "status": "Unemployed",
+   "tags": "Small Business"
+  },
+  {
+   "pop": "POP-01245",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 46400,
+   "income": 18560,
+   "status": "Unemployed",
+   "tags": "Transit & Infrastructure"
+  },
+  {
+   "pop": "POP-01246",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 104500,
+   "income": 41800,
+   "status": "Unemployed",
+   "tags": "Healthcare"
+  },
+  {
+   "pop": "POP-01251",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 48000,
+   "income": 19200,
+   "status": "Unemployed",
+   "tags": "Food & Culture"
+  },
+  {
+   "pop": "POP-01252",
+   "kind": "unemployed",
+   "where": "ledger",
+   "ok": true,
+   "preIncome": 60000,
+   "income": 24000,
+   "status": "Unemployed",
+   "tags": "Tech & Innovation"
+  }
+ ],
+ "otherMarked": [],
+ "otherNewRetired": [],
+ "catchupTagLines": {
+  "Retired": 11,
+  "Unemployed": 57,
+  "RetiredOnPredictedOnly": [],
+  "UnemployedOnOther": []
+ },
+ "skipUnchanged": [
+  {
+   "pop": "POP-00508",
+   "preStatus": "Active",
+   "nowStatus": "Active",
+   "sameCells": true,
+   "preIncome": "70000",
+   "nowIncome": "70000"
+  },
+  {
+   "pop": "POP-00509",
+   "preStatus": "Active",
+   "nowStatus": "Active",
+   "sameCells": true,
+   "preIncome": "145000",
+   "nowIncome": "145000"
+  },
+  {
+   "pop": "POP-00510",
+   "preStatus": "Active",
+   "nowStatus": "Active",
+   "sameCells": true,
+   "preIncome": "70000",
+   "nowIncome": "70000"
+  },
+  {
+   "pop": "POP-01058",
+   "preStatus": "Active",
+   "nowStatus": "Active",
+   "sameCells": true,
+   "preIncome": "72000",
+   "nowIncome": "72000"
+  },
+  {
+   "pop": "POP-00972",
+   "preStatus": "Active",
+   "nowStatus": "Active",
+   "sameCells": true,
+   "preIncome": "33440",
+   "nowIncome": "33440"
+  }
+ ]
+}

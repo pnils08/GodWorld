@@ -199,6 +199,9 @@ function finalizeCycleState_(ctx) {
     // transit (Phase 2) only when c === its cycle − 1. Compact keys, worst four
     // by delay (Phase 2 applies the max per station), null when none. ~60 B a hit.
     chaosTransit: compactChaosTransit_(S.chaosTransit),
+    // engine.395 Task 3d (builder 2026-12-10: "Repeat hits"): this Cycle's chaos hits as "<hood>|<outcome>", read by
+    // next Cycle's chaos engine (chaosHitAgain_) only when c === its cycle − 1. 3–15 short strings; null when none.
+    chaosLastHits: (S.chaosHitsThisCycle && S.chaosHitsThisCycle.length) ? { c: S.cycleId || S.cycle || 0, hits: S.chaosHitsThisCycle.slice(0, 20) } : null,
 
     // v1.9 (engine.71 CR-2/3): crisis arcs live across cycles on this carry
     // (weatherFrontTracking pattern — the detector re-evaluates channel state
@@ -376,11 +379,44 @@ function eveningCarryPlaces_(details, n) {
     if (!d) continue;
     var name = (typeof d === 'string') ? d : d.name;
     if (!name) continue;
-    out.push({
+    var place = {
       name: String(name),
       neighborhood: (typeof d === 'object' && d.neighborhood) ? String(d.neighborhood) : '',
       bizId: (typeof d === 'object' && d.bizId) ? String(d.bizId) : ''
-    });
+    };
+    if (typeof d === 'object' && d.gameWeek === true) place.gameWeek = true;   // engine.387: a bar or room the game week moved
+    out.push(place);
+  }
+  return out;
+}
+
+/** engine.387: a carried city event's tags, source:* first, then pool:*, then the rest, first n — so source:firstFriday survives a holiday First Friday's calendar tags. */
+function eveningCarryEventTags_(tags, n) {
+  var list = Array.isArray(tags) ? tags : [];
+  var src = [], pool = [], rest = [];
+  for (var i = 0; i < list.length; i++) {
+    var t = String(list[i]);
+    if (t.indexOf('source:') === 0) src.push(t);
+    else if (t.indexOf('pool:') === 0) pool.push(t);
+    else rest.push(t);
+  }
+  return src.concat(pool, rest).slice(0, n);
+}
+
+/**
+ * engine.387: the night's clubs, as next Cycle's DSL reads them (nightclubplayed / nightasplayed /
+ * nightoaksplayed / nightclubphase). played = the feed's own games test, S.sportsWeek[club].g > 0;
+ * phase = the SeasonType of the club's marked game rows (gamePhase, Phase 2), post-season read as playoffs.
+ * Under the Maker override S.sportsWeek is {}, so neither club played.
+ */
+function eveningClubNight_(S) {
+  var weeks = S.sportsWeek || {};
+  var out = {};
+  var clubs = ["A's", 'Oaks'];
+  for (var i = 0; i < clubs.length; i++) {
+    var wk = weeks[clubs[i]];
+    var phase = (wk && wk.gamePhase) ? String(wk.gamePhase) : '';
+    out[clubs[i]] = { played: !!(wk && wk.g > 0), phase: phase === 'post-season' ? 'playoffs' : phase };
   }
   return out;
 }
@@ -436,7 +472,7 @@ function snapshotEveningForCarryForward_(ctx) {
       snapshot.cityEvents.push({
         name: ce.name,
         neighborhood: ce.neighborhood || '',
-        tags: (ce.tags || []).slice(0, 3)
+        tags: eveningCarryEventTags_(ce.tags, 3)   // engine.387: source, pool, rest
       });
     }
   }
@@ -456,14 +492,24 @@ function snapshotEveningForCarryForward_(ctx) {
   for (var fsi = 0; fsi < Math.min(sightings.length, 3); fsi++) {
     var fs = sightings[fsi];
     if (fs && fs.name) {
-      snapshot.famousSeen.push({
+      var fsCarry = {
         name: String(fs.name),
         neighborhood: fs.neighborhood || '',
         venue: (fs.venue && fs.venue.name) ? String(fs.venue.name) : '',
         bizId: (fs.venue && fs.venue.bizId) ? String(fs.venue.bizId) : ''   // the venue is a Business_Ledger row (buildEveningFamous venuesByHood)
-      });
+      };
+      // infrastructure.19 (who was seen): the seen citizen's id, when the night's entry had one; no key otherwise
+      var fsPopCarry = String(fs.pop || '').trim();
+      if (fsPopCarry) fsCarry.pop = fsPopCarry;
+      snapshot.famousSeen.push(fsCarry);
     }
   }
+
+  // engine.387 (builder 2026-12-09: "the events should fire based on what Oakland Sports Feed tells you the
+  // games are doing"): the night's club facts. A source:prevEvening line describes this snapshot's Cycle, so
+  // it reads these, never next Cycle's own S.sportsWeek.
+  snapshot.clubNight = eveningClubNight_(S);
+  snapshot.nightClubPhase = playedClubPhase_(S);
 
   // Compact crowd: top 4 neighborhoods with scores
   var crowdMap = S.crowdMap || {};
@@ -506,6 +552,9 @@ function saveEveningSnapshot_(ctx) {
     Logger.log('saveEveningSnapshot_: Saved ' + json.length + ' bytes for cycle ' + snapshot.cycle);
   } catch (e) {
     Logger.log('saveEveningSnapshot_: Failed - ' + e.message);
+    // infrastructure.22: the failure was Logger-only — the next Cycle opened on no evening with no row saying why.
+    // Still not rethrown: the Cycle's later phases run as before.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase10-EveningSnapshot', e);
   }
 }
 
@@ -535,6 +584,9 @@ function compactHospitalAdmitCarry_(S) { return compactCareJusticeCarry_(S, 'hos
 
 /** compactArrestCarry_ (engine.365) — S.careJusticeDemand.arrestCarry, the same shape. */
 function compactArrestCarry_(S) { return compactCareJusticeCarry_(S, 'arrestCarry'); }
+
+/** compactCareVisitCarry_ (engine.404) — S.careJusticeDemand.visitCarry, the same shape. */
+function compactCareVisitCarry_(S) { return compactCareJusticeCarry_(S, 'visitCarry'); }
 
 function compactCareJusticeCarry_(S, field) {
   var src = S && S.careJusticeDemand && S.careJusticeDemand[field];
@@ -668,6 +720,14 @@ function savePreviousCycleState_(ctx) {
     } else {
       Logger.log('savePreviousCycleState_: no arrest carry this cycle (S.careJusticeDemand missing) — next cycle reads the newest older one');
     }
+    // engine.404: the small-visit remainder, its own key.
+    var visitCarry = compactCareVisitCarry_(S);
+    if (visitCarry) {
+      saveCarryForwardBlob_(ctx, 'PREV_VISIT_CARRY_JSON', JSON.stringify(visitCarry), snapshot.cycle);
+      Logger.log('savePreviousCycleState_: Saved visit carry (' + Object.keys(visitCarry.hoods).length + ' hoods) for cycle ' + snapshot.cycle);
+    } else {
+      Logger.log('savePreviousCycleState_: no visit carry this cycle (S.careJusticeDemand missing) — next cycle reads the newest older one');
+    }
     // engine.209: the franchise weight drifts on the week just played (results, tenure, fan
     // reach) and rides its OWN key (~2 franchises, ~120 chars). Phase 1 seeds S.franchiseWeight
     // from it; Phase 2 reads the week at that weight. Null = dials unusable, nothing saved.
@@ -687,6 +747,9 @@ function savePreviousCycleState_(ctx) {
     }
   } catch (e) {
     Logger.log('savePreviousCycleState_: Failed - ' + e.message);
+    // infrastructure.22: the failure was Logger-only — a partial save left the next Cycle's memory short with no
+    // row saying why. Still not rethrown: the Cycle's later phases run as before.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase10-CycleState', e);
   }
 }
 
@@ -808,7 +871,14 @@ function compactActivityObservations_(S) {
  * blob in place, and the loader would reopen a two-Cycle-old deck as "last night".
  */
 function compactStorySeeds_(S) {
-  return compactSeedList_(S, (S && Array.isArray(S.storySeeds)) ? S.storySeeds : [], function(sd) {
+  // engine.395 Task 4 (grok §6): a chaos hit rides next Cycle's mood once — on the deck's carry (compactContractSeeds_,
+  // as SAFETY when it is a bad hit) — so the engine list's copy of it ('chaos', the Tier-1 'chaos-cascade') stays off
+  // this carry (the engine.332 coverage-reaction precedent). Every Tier-1 hit is a high-severity citizen hit, and every
+  // such outcome records a ripple (chaosCarsEngine.js CHAOS_RIPPLE_OUTCOMES), so it has its deck row.
+  var engineList = ((S && Array.isArray(S.storySeeds)) ? S.storySeeds : []).filter(function(sd) {
+    return !(sd && (sd.seedType === 'chaos' || sd.seedType === 'chaos-cascade'));
+  });
+  return compactSeedList_(S, engineList, function(sd) {
     return { n: String(sd.neighborhood || ''), d: String(sd.domain || 'GENERAL'),
       p: isFinite(Number(sd.priority)) && Number(sd.priority) > 0 ? Number(sd.priority) : 1, t: String(sd.seedType || 'signal') };
   });
@@ -834,6 +904,9 @@ function compactContractSeeds_(S) {
   return compactSeedList_(S, deck, function(sd) {
     var cls = String(sd.seedClass || 'texture').toLowerCase();
     var dom = String(sd.domain || 'GENERAL').toUpperCase();
+    // engine.395 (builder 2026-12-10, "Bad hits still drag"): a bad chaos hit moves the block's mood as SAFETY
+    // whatever desk writes it; a good one (the ship's surge, the block party) under its own desk's domain
+    if (sd.causeType === 'chaos-event' && sd.moodNegative) dom = 'SAFETY';
     if (dom === 'ECONOMIC') dom = 'BUSINESS';
     return { n: String(sd.neighborhood || ''), d: dom, p: cls === 'major' ? 3 : 2, t: 'contract-' + (cls === 'major' ? 'major' : 'texture'),
       m: isFinite(Number(sd.magnitude)) ? Math.round(Number(sd.magnitude) * 100) / 100 : 0 };
@@ -1051,6 +1124,11 @@ function compactInitiativeRipples_(ripples, cycle) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     finalizeCycleState_: finalizeCycleState_,
+    compactStorySeeds_: compactStorySeeds_, compactContractSeeds_: compactContractSeeds_, // engine.395
+    snapshotEveningForCarryForward_: snapshotEveningForCarryForward_,
+    eveningCarryPlaces_: eveningCarryPlaces_,
+    eveningCarryEventTags_: eveningCarryEventTags_,
+    eveningClubNight_: eveningClubNight_,
     compactEconomicRipples_: compactEconomicRipples_,
     compactInitiativeRipples_: compactInitiativeRipples_,
     compactCrimeSpikes_: compactCrimeSpikes_,

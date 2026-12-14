@@ -60,6 +60,41 @@ ok('a worker carries the row\'s age (sim year − BirthYear), never a guess', /T
 ok('only this cycle\'s lines', !JSON.stringify(s.citizens).includes('an old shift'));
 ok('no code-picked hood, no hook, no approach', s.hood === null && s.prewrite.hooks.length === 0);
 ok('an empty record sits him out', food.sitsOutWhenEmpty === true);
+// engine.386 — tax day: a food business's revenue move names the business tax, keyed on the BUSINESS-TAX treasury row
+{
+  const moved = (sl) => sl.facts.map(f => f.text).filter(t => /since C\d+: .*revenue [+-]/.test(t));
+  const before = moved(food.buildFoodSlice(CYCLE, { root, profiles }));
+  ok('no City_Treasury on disk: the revenue moves read as before, nothing breaks', before.length > 0 && !before.some(t => /business tax/.test(t)), JSON.stringify(before));
+  jsonl(path.join(beats, 'City_Treasury.jsonl'), [{ Cycle: String(CYCLE - 1), Entry: 'REVENUE', Amount: '500', Counterparty: 'BUSINESS-TAX', BalanceAfter: '500', Note: '' },
+    { Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '900', Counterparty: 'COURT', BalanceAfter: '1400', Note: '' }]);
+  ok('a treasury with no BUSINESS-TAX row this Cycle (last Cycle\'s does not count): no tax words', !moved(food.buildFoodSlice(CYCLE, { root, profiles })).some(t => /business tax/.test(t)));
+  jsonl(path.join(beats, 'City_Treasury.jsonl'), [{ Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '95987296', Counterparty: 'BUSINESS-TAX', BalanceAfter: '1', Note: '285 firms paid 1% of revenue' }]);
+  const after = moved(food.buildFoodSlice(CYCLE, { root, profiles }));
+  ok('the BUSINESS-TAX row is on the tab this Cycle: every revenue move says it is after the business tax', after.length === before.length &&
+    after.every(t => /revenue [+-][^,]*\(after the business tax the city took out of revenue on tax day this cycle\)/.test(t)), JSON.stringify(after));
+  fs.rmSync(path.join(beats, 'City_Treasury.jsonl'));
+}
+// engine.375 — the week's why: the row's Factors cell rides verbatim as the week line; no column or a blank cell changes nothing
+{
+  const ledgerPath = path.join(beats, 'Business_Ledger.jsonl');
+  const original = fs.readFileSync(ledgerPath, 'utf8');
+  const rows = original.trim().split('\n').map(l => JSON.parse(l));
+  const FACTORS = 'C117: growth 11.00% → 12.00%. The paper +0.21; the neighborhood +0.17; an ordinary week +0.12. Tax day: $13,576 paid. At the door: down 3 weeks running.';
+  const facts = () => food.buildFoodSlice(CYCLE, { root, profiles }).facts.map(f => f.text);
+  const baseline = facts();   // the ledger with no Factors column at all
+  jsonl(ledgerPath, rows.map(r => r.BIZ_ID === 'BIZ-1' ? Object.assign({}, r, { Factors: FACTORS }) : Object.assign({}, r, { Factors: '' })));
+  const withIt = facts();
+  const grillBase = baseline.find(t => /^Test Grill/.test(t)), grillWith = withIt.find(t => /^Test Grill/.test(t));
+  ok('a row with Factors prints the cell verbatim as the week line, after what moved', grillWith === grillBase + ' — the week: ' + FACTORS, grillWith);
+  ok('a blank Factors cell prints nothing: that business reads byte-identical to the no-column record', withIt.find(t => /^Test Bar/.test(t)) === baseline.find(t => /^Test Bar/.test(t)));
+  jsonl(ledgerPath, rows.map(r => Object.assign({}, r, { Factors: '   ' })));
+  ok('a whitespace-only cell prints nothing; the whole record is byte-identical to the no-column record', JSON.stringify(facts()) === JSON.stringify(baseline));
+  jsonl(ledgerPath, rows.map(r => Object.assign({}, r, { Factors: r.BIZ_ID === 'BIZ-1' ? FACTORS : undefined })));
+  const mixed = facts();
+  ok('only the business with the cell gains the line; every other fact is untouched', mixed.length === baseline.length && mixed.filter((t, i) => t !== baseline[i]).length === 1);
+  ok('a business with no prev row and no Factors still reads in the old shape', baseline.some(t => /^Test Bar .*revenue \$400k, growing 3\.5% a year$/.test(t)));
+  fs.writeFileSync(ledgerPath, original);
+}
 fs.rmSync(root, { recursive: true, force: true });
 console.log(fails ? 'buildFoodSlice tests: ' + fails + ' FAILURE(S)' : 'buildFoodSlice tests: PASS');
 process.exit(fails ? 1 : 0);

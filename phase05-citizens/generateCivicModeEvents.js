@@ -493,7 +493,7 @@ function generateCivicModeEvents_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
     row[iLife] = existing ? existing + "\n" + line : line;
 
-    if (iLastUpd >= 0) row[iLastUpd] = ctx.now;
+    if (iLastUpd >= 0) row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     // Log schema: [Date, POPID, Name, Category, Text, citizenType, cycle]
     if (logSheet) {

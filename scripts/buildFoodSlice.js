@@ -12,8 +12,8 @@
  *   output/world_summary_c{N}.md ## What Moved › economic-event — closures, job losses, carryovers on a food business
  *   Employment_Roster — who works at each one, in what role
  *   LifeHistory_Log (this Cycle) — each worker's own lines (two each); workers with a line from work come first
- * The engine does not record which cause moved which business in a week; the move is on the record, the why is
- * not. A Cycle with nothing on the record sits him out.
+ * The week's why is on the row as Factors (engine.375): the engine's own plain-words line per business per Cycle,
+ * carried verbatim beside the move. A Cycle with nothing on the record sits him out.
  * Artifacts: output/slices/c{N}/mason-ortega.md · output/cron-compare/food_slice_c{N}.json
  */
 'use strict';
@@ -25,7 +25,7 @@ const { simYearFromCycle } = require('../lib/citizenDerivation');
 const SEAT = {
   slug: 'mason-ortega', name: 'Mason Ortega', popid: 'POP-00160', desk: 'culture',
   kind: 'beat-food', domain: 'food', artifact: 'food', builder: 'buildFoodSlice.js',
-  version: 'FOOD-SLICE-5', nameRe: /mason\s*ortega/i,
+  version: 'FOOD-SLICE-7', nameRe: /mason\s*ortega/i,   // 6: engine.386 — a revenue move on tax day names the business tax; 7: engine.375 — the row's Factors cell rides as the week line
   tabs: ['Business_Ledger', 'Employment_Roster', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -52,6 +52,8 @@ function build(cycle, { root, beats, profiles }) {
     FOOD_SECTOR.test(String(b.Sector || '')) && !NOT_FOOD.test(String(b.Sector || '').trim()));
   const foodIds = new Set(food.map(b => b.BIZ_ID));
   const facts = [];
+  // engine.386: City_Treasury is not one of this seat's tabs — read beside them, and a dump without it costs nothing
+  const taxNote = K.businessTaxNote(Array.isArray(beats.City_Treasury) ? beats.City_Treasury : K.optionalTabRows(root, 'City_Treasury'), cycle);
   for (const b of food) {
     const p = prevById.get(b.BIZ_ID);
     const rev = K.num(b.Annual_Revenue), grow = K.num(b.Growth_Rate), emp = K.num(b.Employee_Count);
@@ -70,10 +72,13 @@ function build(cycle, { root, beats, profiles }) {
       const dr = rev != null && K.num(p.Annual_Revenue) != null ? rev - K.num(p.Annual_Revenue) : null;
       const de = emp != null && K.num(p.Employee_Count) != null ? emp - K.num(p.Employee_Count) : null;
       if (dg) moves.push('yearly growth rate ' + (dg > 0 ? '+' : '') + dg.toFixed(1) + ' pts');
-      if (dr) moves.push('revenue ' + (dr > 0 ? '+' : '') + money(dr));
+      if (dr) moves.push('revenue ' + (dr > 0 ? '+' : '') + money(dr) + (taxNote ? ' (' + taxNote + ')' : ''));
       if (de) moves.push((de > 0 ? '+' : '') + de + ' employees');
       if (moves.length) bits.push('since C' + prev.vs + ': ' + moves.join(', '));
     }
+    // engine.375: the week's why, the engine's own Factors cell verbatim; a missing column or blank cell adds nothing
+    const week = typeof b.Factors === 'string' ? b.Factors.trim() : '';
+    if (week) bits.push('the week: ' + week);
     facts.push({ text: bits.join(' — '), src: 'output/beats/Business_Ledger.jsonl @C' + cycle + ' ' + b.BIZ_ID + (p ? ' vs prev/' : '') });
   }
 

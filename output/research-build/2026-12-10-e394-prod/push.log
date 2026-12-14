@@ -1,0 +1,10 @@
+PROD pull = stage 114
+6 files changed vs stage 114; staged tree = the bench manifest (arm b); manifest /root/GodWorld/output/research-build/2026-12-10-e394-prod/stage115.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @249 - stage 114: engine.392 — a fame row that moves with no sighting (fade, paper, floor, scandal) gets trend and tier from its final score; spread moves only on a sighting (culturalLedger.js at 53467fae3)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-10-e394-prod/stage115.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @250
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @249 - stage 114: engine.392 — a fame row that moves with no sighting (fade, paper, floor, scandal) gets trend and tier from its final score; spread moves only on a sighting (culturalLedger.js at 53467fae3)
+PUSHED_AT Thu Dec 10 09:04:43 CST 2026

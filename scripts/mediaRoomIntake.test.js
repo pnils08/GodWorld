@@ -165,4 +165,55 @@ for (const stem of ['sports_c103_x_packet-v2_deepseek-deepseek-chat', 'civic_c10
   try { box.processArticleIntake_({ getSheetByName: (n) => n === 'Media_Intake' ? mi : n === 'Media_Ledger' ? killed() : null }, 112, {}); } catch (e) { threw = true; }
   eq(threw && mi.rows[1][6], '', 'article intake: a kill on the Media_Ledger mention leaves the article unprocessed');
 }
+// infrastructure.22 (owner 2026-12-13): a profiled / featured intake row no longer queues an Advancement_Intake1
+// row. Its Citizen_Media_Usage copy keeps the UsageType (Source media-room), so it reaches the one door — Phase 5
+// processMediaUsage_ writes the citizen's line next Cycle (scripts/mediaSeenLines.test.js). Phase 11 writes no
+// ledger cell and no life-log row.
+{
+  const box = vm.createContext({ Logger: { log() {} }, SpreadsheetApp: {}, Utilities: { sleep() {} } });
+  for (const rel of ['phase07-evening-media/mediaRoomIntake.js', 'phase05-citizens/processAdvancementIntake.js', 'utilities/writeIntents.js', 'phase10-persistence/persistenceExecutor.js']) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), box, { filename: rel });
+  }
+  box.requireTab_ = (ss, name) => { const t = ss.getSheetByName(name); if (!t) throw new Error('no tab ' + name); return t; };
+  const sheet = (rows) => {
+    const s = { rows, calls: [],
+      getLastRow: () => rows.length,
+      getLastColumn: () => Math.max(0, ...rows.map((r) => r.length)),
+      getDataRange: () => { s.calls.push('getDataRange'); return { getValues: () => rows.map((r) => r.slice()) }; },
+      appendRow: (r) => { s.calls.push('appendRow'); rows.push(r.slice()); },
+      getRange: (r, c, nr, nc) => ({
+        getValues: () => rows.slice(r - 1, r - 1 + (nr || 1)).map((x) => { const o = []; for (let j = 0; j < (nc || 1); j++) o.push(x[c - 1 + j] === undefined ? '' : x[c - 1 + j]); return o; }),
+        setValue: (v) => { s.calls.push('setValue'); (rows[r - 1] = rows[r - 1] || [])[c - 1] = v; },
+        setValues: (vals) => { s.calls.push('setValues'); for (let i = 0; i < vals.length; i++) { rows[r - 1 + i] = rows[r - 1 + i] || []; for (let j = 0; j < vals[i].length; j++) rows[r - 1 + i][c - 1 + j] = vals[i][j]; } }
+      }) };
+    return s;
+  };
+  const SL_HEAD = ['POPID', 'First', 'Last', 'Status', 'LifeHistory', 'Neighborhood'];
+  const world = (usages) => {
+    const cui = sheet([['CitizenName', 'POPID', 'UsageType', 'Context', 'Reporter', 'Status']].concat(usages.map((u) => [u[0], '', u[1], 'ctx', 'Maria Keen', ''])));
+    const cmu = sheet([['Timestamp', 'Cycle', 'CitizenName', 'UsageType', 'Context', 'Reporter', 'Season', 'Holiday', 'HolidayPriority', 'IsFirstFriday', 'IsCreationDay', 'SportsSeason', 'Source']]);
+    const sl = sheet([SL_HEAD, ['POP-00926', 'Briar', 'Soto', 'Active', 'Y3C15 — [Work-Drive-Up-S] stayed late', 'Fruitvale']]);
+    const lh = sheet([['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighborhood', 'Cycle', 'PlaceId', 'WithPopId']]);
+    const adv = sheet([['First', 'Middle', 'Last', 'RoleType', 'Tier', 'ClockMode', 'CIV', 'MED', 'UNI', 'Notes'], ['Briar', '', 'Soto', '', '', '', '', '', '', 'Media usage C111 (quoted): x']]);
+    const intake = sheet([['First', 'Last', 'Age', 'Neighborhood', 'RoleType', 'Category', 'Family', 'Notes', 'IntakeStatus']]);
+    const tabs = { Citizen_Usage_Intake: cui, Citizen_Media_Usage: cmu, Simulation_Ledger: sl, LifeHistory_Log: lh, Advancement_Intake1: adv, Intake: intake };
+    return { ss: { getSheetByName: (nm) => tabs[nm] || null }, cui, cmu, sl, lh, adv, intake };
+  };
+  eq(typeof box.flagCitizenForTierReview_, 'undefined', 'infrastructure.22: flagCitizenForTierReview_ is gone');
+  eq(typeof box.writeMediaSeenLines_, 'undefined', 'infrastructure.22: no Phase-11 line writer (one door: Phase 5)');
+  for (const kind of ['profiled', 'featured', 'mentioned', 'quoted']) {
+    const w = world([['Briar Soto', kind], ['Neve Newcomer', kind]]);
+    eq(box.processCitizenUsageIntake_(w.ss, 120, {}), 2, kind + ': both intake rows processed');
+    eq(w.cmu.rows.slice(1).map((r) => r[2] + '|' + r[3] + '|' + r[12]).join(), 'Briar Soto|' + kind + '|media-room,Neve Newcomer|' + kind + '|media-room', kind + ': copied to Citizen_Media_Usage with its UsageType and Source media-room (the one door reads it)');
+    eq(w.adv.calls.length + w.intake.calls.length, 0, kind + ': no Advancement_Intake1 or Intake write');
+    eq(w.sl.calls.length + w.lh.calls.length, 0, kind + ': Phase 11 neither reads the ledger nor writes a line or a log row');
+    eq(w.cui.rows.slice(1).map((r) => r[5]).join(), 'processed,processed', kind + ': marked processed');
+  }
+  // through the Phase-11 entry: the only Advancement_Intake1 row is the router's own, well formed
+  const p = world([['Briar Soto', 'featured']]);
+  box.processAllIntakeSheets_({ summary: { cycleRef: 'Y3C16' }, ledger: { headers: SL_HEAD, rows: p.sl.rows.slice(1).map((r) => r.slice()) } }, p.ss, 120, {});
+  eq(p.adv.rows.length === 3 && p.adv.rows[2][0] === 'Briar' && p.adv.rows[2][2] === 'Soto' && p.adv.rows[2][6] === '' && /^Media usage C120 \(featured\)/.test(p.adv.rows[2][9]), true,
+    'Phase-11 entry: the only Advancement_Intake1 row is the router\'s well-formed one (First / Last split, CIV blank) — no \'pending\' row');
+  eq(p.sl.calls.length + p.lh.calls.length, 0, 'Phase-11 entry: the ledger tab is not touched (the router reads ctx.ledger), no life-log row');
+}
 console.log('mediaRoomIntake.test.js: ' + n + '/' + n + ' passed');

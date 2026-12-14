@@ -1,6 +1,17 @@
 'use strict';
 
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+// Self-contained: the sessions lookup points at a fixture folder this test builds and removes, so it never touches
+// (or needs) the real commander sessions. Only existence of credentials.json is checked; the fixture file is empty.
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'undocked-mint-'));
+process.on('exit', () => fs.rmSync(fixture, { recursive: true, force: true }));
+process.env.UNDOCKED_COMMANDER_DIR = fixture;
 const M = require('./undockedMintAccount');
+fs.mkdirSync(path.join(fixture, 'sessions', M.sessionNameFor('POP-00962')), { recursive: true });
+fs.writeFileSync(path.join(fixture, 'sessions', M.sessionNameFor('POP-00962'), 'credentials.json'), '{}');
 
 let failed = 0;
 function check(name, cond, detail) {
@@ -18,8 +29,7 @@ check('single-name citizen still yields a candidate',
   M.usernameCandidates('Madonna', 'POP-00001').join(',') === 'Madonna,Madonna1');
 check('no popid digits -> base only', M.usernameCandidates('Ada Lovelace', '').join(',') === 'AdaLovelace');
 
-// Idempotency against the real sessions dir: the draw-1 cast is minted, a
-// synthetic POPID is not.
+// Idempotency against a sessions dir (the fixture above): a minted POPID has credentials, a synthetic POPID does not.
 check('existing cast creds detected', M.credentialsExist('POP-00962') === true);
 check('unminted popid detected', M.credentialsExist('POP-99999') === false);
 

@@ -13,9 +13,24 @@ global.queueRangeIntent_ = (ctx, tab, r, c, values, reason, domain, priority) =>
 global.pressureBar_ = require('../utilities/citizenDialMap').pressureBar_;
 // MINT_GAME_TEAMS_ lives in processAdvancementIntake.js (shared Apps Script scope) — the same two rows here (engine.356 bizIsFranchise_)
 global.MINT_GAME_TEAMS_ = [[/\bOaks\b/, 'BIZ-00074'], [/\bOakland (?:A['’]s|As|Athletics)\b/, 'BIZ-00005']];
+// engine.295 Task 3b: CLUB_BOOKS_ / clubBooks_ live in generationalWealthEngine.js (shared Apps Script scope) — the real two, read from that file
+{
+  const gwSrc = require('fs').readFileSync(require('path').join(__dirname, 'generationalWealthEngine.js'), 'utf8');
+  (0, eval)(gwSrc.match(/var CLUB_BOOKS_ = \{[\s\S]*?\n\};\n/)[0] + gwSrc.match(/function clubBooks_\([\s\S]*?\n\}\n/)[0]);
+}
+// engine.386: businessTaxRateToday_ and postTreasuryRevenue_ live in applyInitiativeImplementationEffects.js (shared Apps
+// Script scope; the real pair is run against this step in scripts/cityRevenue.test.js). Here the rate is a switch.
+let taxRateToday = 0, treasuryPosts = [], treasuryPostFails = false;
+global.businessTaxRateToday_ = () => taxRateToday;
+global.postTreasuryRevenue_ = (ctx, cp, amt, note, allowZero) => { if (treasuryPostFails) return null; treasuryPosts.push({ cp, amt, note, allowZero }); return [ctx.summary.cycleId, 'REVENUE', amt, cp, 0, note]; };
 const mod = require('./applyBusinessDynamics');
 const fs = require('fs'), path = require('path');
 let passed = 0, failed = 0;
+// A git object missing here (a shallow clone, a squashed branch) skips the comparisons it feeds, visibly; every other assert runs.
+function gitShowOrNull(hash, rel) {
+  try { return require('child_process').execSync('git show ' + hash + ':' + rel, { cwd: __dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
+}
+function skipNoGit(hash, what) { console.log('  SKIP (git object ' + hash + ' not available): ' + what); }
 function assert(label, cond, detail) { if (cond) { console.log(`  ok   ${label}`); passed++; } else { console.error(`  FAIL ${label}${detail ? ': ' + detail : ''}`); failed++; } }
 
 // the signed Task 3 table, as the self-arm seeds it
@@ -95,7 +110,7 @@ console.log('the pass over a ledger');
   ranges = [];
   const ctx = ctxWith({ S: { neighborhoodState: { Temescal: { retailVitality: 7.2 }, 'West Oakland': { retailVitality: 5.1 } }, chaosBusinessFold: { 'BIZ-00002': -1 }, initiativeNeighborhoodEffects: { Downtown: { traffic: 0.1 } }, editionSentimentBoost: 0.3, previousCycleState: { businessDynamics: { 'BIZ-00004': [2, 0] } } } });
   const out = mod.applyBusinessDynamics_(ctx);
-  assert('4 rows walked; one range intent over Annual_Revenue..Growth_Rate (adjacent, trimmed headers), priority 90', out.rows === 4 && ranges.length === 1 && ranges[0].tab === 'Business_Ledger' && ranges[0].r === 2 && ranges[0].c === 7 && ranges[0].values.length === 4 && ranges[0].values[0].length === 2 && ranges[0].priority === 90, JSON.stringify(ranges.map(x => [x.r, x.c, x.values.length])));
+  assert('4 rows walked; one range intent over Annual_Revenue..Growth_Rate (adjacent, trimmed headers), priority 90; engine.375: the Factors write arms its header at column 10', out.rows === 4 && ranges.length === 2 && ranges[1].r === 1 && ranges[1].c === 10 && ranges[1].values.length === 5 && ranges[1].values[0][0] === 'Factors' && ranges[0].tab === 'Business_Ledger' && ranges[0].r === 2 && ranges[0].c === 7 && ranges[0].values.length === 4 && ranges[0].values[0].length === 2 && ranges[0].priority === 90, JSON.stringify(ranges.map(x => [x.r, x.c, x.values.length])));
   const vals = ranges[0].values;
   assert('"15%" is written back as a number; growth moved on every row', typeof vals[0][1] === 'number' && vals.every((v, i) => v[1] !== mod.bizParseGrowth_(BL[i + 1][7])), JSON.stringify(vals));
   assert('blank revenue row keeps its blank cell', vals[2][0] === '' && out.blankRevenue === 1);
@@ -105,7 +120,7 @@ console.log('the pass over a ledger');
   ranges = [];
   const split = BL.map(r => r.slice()); split.forEach(r => { const g = r[7]; r[7] = r[8]; r[8] = g; }); split[0][7] = 'Key_Personnel'; split[0][8] = 'Growth_Rate';
   mod.applyBusinessDynamics_(ctxWith({ bl: split }));
-  assert('non-adjacent columns → two column intents', ranges.length === 2 && ranges[0].c === 7 && ranges[1].c === 9);
+  assert('non-adjacent columns → two column intents (+ the engine.375 Factors write)', ranges.length === 3 && ranges[0].c === 7 && ranges[1].c === 9 && ranges[2].c === 10);
   let threw = ''; try { mod.applyBusinessDynamics_(ctxWith({ bl: [['BIZ_ID', 'Name'], ['BIZ-1', 'x']] })); } catch (e) { threw = e.message; }
   assert('missing columns throw (fail loud)', /missing one of/.test(threw), threw);
 }
@@ -161,7 +176,8 @@ console.log('Task 6 — decline sheds; Task 7 — closure winds down, then archi
   // Phase 11 mover — mock sheets with deleteRow / getLastRow / getRange
   function sheetMock(values) {
     return { _v: values, getDataRange: () => ({ getValues: () => values.map(r => r.slice()) }), getLastRow: () => values.length,
-      getRange: (r, c, nr, nc) => ({ setValues: (vals) => { for (let i = 0; i < vals.length; i++) { values[r - 1 + i] = values[r - 1 + i] || []; for (let j = 0; j < vals[i].length; j++) values[r - 1 + i][c - 1 + j] = vals[i][j]; } }, getValues: () => Array.from({ length: nr || 1 }, (_, i) => Array.from({ length: nc || 1 }, (_, j) => (values[r - 1 + i] || [])[c - 1 + j])) }),
+      getRange: (r, c, nr, nc) => ({ setValues: (vals) => { for (let i = 0; i < vals.length; i++) { values[r - 1 + i] = values[r - 1 + i] || []; for (let j = 0; j < vals[i].length; j++) values[r - 1 + i][c - 1 + j] = vals[i][j]; } }, getValues: () => Array.from({ length: nr || 1 }, (_, i) => Array.from({ length: nc || 1 }, (_, j) => (values[r - 1 + i] || [])[c - 1 + j])),
+        setValue: (x) => { values[r - 1] = values[r - 1] || []; values[r - 1][c - 1] = x; } }),
       deleteRow: (r) => { values.splice(r - 1, 1); } };
   }
   const mkCtx = (blRows, arRows, ledgerRows, closures) => ({ config: { cycleCount: 112 }, summary: { cycleId: 112, businessClosures: closures }, ledger: { headers: ['POPID', 'Status', 'EmployerBizId'], rows: ledgerRows },
@@ -170,6 +186,19 @@ console.log('Task 6 — decline sheds; Task 7 — closure winds down, then archi
   let c1 = mkCtx(BLX(), [mod.BIZ_ARCHIVE_HEADERS.slice()], [['POP-1', 'Active', 'BIZ-00001']], [{ id: 'BIZ-00200', name: 'Corner Shop', closedCycle: 110 }]);
   let res = mod.archiveClosedBusinesses_(c1);
   assert('mover: stated 0 + no tracked worker → copied with exit metadata, read back, source row removed; neighbours intact', res.archived === 1 && c1._bl.length === 3 && c1._bl.map(r => r[0]).join() === 'BIZ_ID,BIZ-00001,BIZ-00300' && c1._ar.length === 2 && c1._ar[1][0] === 'BIZ-00200' && c1._ar[1][9] === 'closed' && c1._ar[1][10] === 112 && c1._ar[1][12] === 110, JSON.stringify([res, c1._ar]));
+  // engine.375: a closing business keeps its last week — the archive arms a Factors column and carries the cell
+  const blF = BLX(); blF[0].push('Factors'); blF.slice(1).forEach((r, i) => r[9] = 'C112: week ' + i);
+  const arF = [mod.BIZ_ARCHIVE_HEADERS.slice()];
+  const cF = mkCtx(blF, arF, [], [{ id: 'BIZ-00200', name: 'Corner Shop', closedCycle: 110 }]);
+  res = mod.archiveClosedBusinesses_(cF);
+  const fA = arF[0].indexOf('Factors');
+  assert('engine.375 mover: the archive arms Factors after its own columns and the closing row carries its last week', res.archived === 1 && fA === mod.BIZ_ARCHIVE_HEADERS.length && arF[1][fA] === 'C112: week 1' && arF[1][0] === 'BIZ-00200' && arF[1][9] === 'closed', JSON.stringify(arF));
+  const arF2 = arF.map(r => r.slice()); const blF2 = BLX(); blF2[3][4] = 0; blF2[0].push('Factors'); blF2.slice(1).forEach((r, i) => r[9] = 'C113: week ' + i);
+  res = mod.archiveClosedBusinesses_(mkCtx(blF2, arF2, [], [{ id: 'BIZ-00300', closedCycle: 111 }]));
+  assert('engine.375 mover: an armed archive column is reused, not added again', arF2[0].filter(h => h === 'Factors').length === 1 && arF2[arF2.length - 1][fA] === 'C113: week 2');
+  const arN = [mod.BIZ_ARCHIVE_HEADERS.slice()];
+  res = mod.archiveClosedBusinesses_(mkCtx(BLX(), arN, [], [{ id: 'BIZ-00200', closedCycle: 110 }]));
+  assert('engine.375 mover: no Factors on the ledger → the archive is as before', arN[0].indexOf('Factors') < 0 && arN[1].length === mod.BIZ_ARCHIVE_HEADERS.length);
   let c2 = mkCtx(BLX(), [mod.BIZ_ARCHIVE_HEADERS.slice()], [['POP-1', 'Active', 'BIZ-00200']], [{ id: 'BIZ-00200', closedCycle: 110 }]);
   res = mod.archiveClosedBusinesses_(c2);
   assert('mover: a tracked worker still on the books → waits, nothing moved', res.waiting === 1 && res.archived === 0 && c2._bl.length === 4 && c2._ar.length === 1);
@@ -404,6 +433,64 @@ console.log('engine.205 slice D — a game week at the bars');
     homeLoss.bars && Object.keys(homeLoss.bars.byHood).join() === 'Jack London' && homeLoss.bars.pp === -0.6 && homeLoss.out.sportsBars === 2, JSON.stringify(homeLoss.bars));
   delete global.recordRipple_;
 }
+console.log('engine.295 Task 3b — a club takes its own game week');
+{
+  // main a601fb139 (the tip engine.295 was cut from) beside this file, on the same Business_Ledger and the same weeks.
+  // That git object missing here (a shallow clone, a squashed branch) skips only the comparisons against main, visibly.
+  const vm = require('vm');
+  const mainSrc = gitShowOrNull('a601fb139', 'phase05-citizens/applyBusinessDynamics.js');
+  const mainRanges = [];
+  const box = mainSrc && { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_,
+    businessTaxRateToday_: () => 0, postTreasuryRevenue_: global.postTreasuryRevenue_, sportsBarTerm_: require('../utilities/sportsWeekRecord').sportsBarTerm_,
+    queueEnsureTabIntent_: () => {}, queueRangeIntent_: (ctx, tab, r, c, values) => mainRanges.push({ tab, r, c, values }), module: { exports: {} } };
+  if (box) { vm.createContext(box); vm.runInContext(mainSrc, box); }
+  const vsMain = (what, label, fn) => { if (!box) { skipNoGit('a601fb139', what); return; } const r = fn(); assert(label, r[0], r[1]); };
+  global.sportsBarTerm_ = require('../utilities/sportsWeekRecord').sportsBarTerm_;
+  const DBL = [BL_H,
+    ['BIZ-B1', 'Harbor Grill', 'Restaurant & Dining', 'Jack London', 12, 40000, 2000000, 6, ''],        // a bar at the venue
+    ['BIZ-B2', 'Uptown Lounge', 'Bar / lounge', 'Uptown', 8, 38000, 900000, 6, ''],
+    ['BIZ-00074', 'Oakland Oaks', 'Sports', 'Baylight District', 250, 15642857, 62949536, 10.8, ''],
+    ['BIZ-00005', 'Oakland Athletics', 'Sports Franchise', 'Baylight District', 520, 3342924, 54360987, 5.83, ''],
+    ['BIZ-G1', 'Gridiron Analytics', 'Sports Analytics', 'Jack London', 9, 110000, 1500000, 4, ''],      // a sports-sector row that is not a club
+    ['BIZ-S1', 'Coliseum Grounds', 'Stadium', 'Jack London', 40, 50000, 3000000, 2, '']];               // a franchise-sector row that is not a club
+  const NS = { 'Jack London': { nightlifeProfile: 1.87 }, 'Uptown': { nightlifeProfile: 1.25 }, 'Downtown': { nightlifeProfile: 0.88 }, 'Glenview': { nightlifeProfile: 0.62 } };
+  const wk = (o) => Object.assign({ g: 0, h: 0, signed: 0, reach: 0, venueShare: 0, venue: ['Jack London'] }, o);
+  const both = (weeks) => {
+    ranges = []; mainRanges.length = 0;
+    const S = { neighborhoodState: NS, sportsWeek: weeks };
+    const nctx = ctxWith({ bl: DBL.map(r => r.slice()), S: JSON.parse(JSON.stringify(S)) });
+    const mctx = ctxWith({ bl: DBL.map(r => r.slice()), S: JSON.parse(JSON.stringify(S)) });
+    const nOut = mod.applyBusinessDynamics_(nctx), mOut = box ? box.applyBusinessDynamics_(mctx) : null;
+    const cols = (rs) => ({ rg: rs[0].values, fac: rs[rs.length - 1].values.slice(1) });   // [rev, growth] per row; the Factors column under its armed header
+    return { n: cols(ranges), m: box ? cols(mainRanges) : null, nBars: nctx.summary.sportsWeekBars, mBars: mctx.summary.sportsWeekBars, nOut, mOut };
+  };
+  const OAKS = 2, AS = 3;
+  const rowsEqual = (r, skip) => r.n.rg.every((v, i) => skip.includes(i) || JSON.stringify(v) === JSON.stringify(r.m.rg[i])) &&
+    r.n.fac.every((v, i) => skip.includes(i) || JSON.stringify(v) === JSON.stringify(r.m.fac[i]));
+  // the Oaks at home (2 of 3 games home), a winning week; the A's idle
+  const home = both({ Oaks: wk({ g: 3, h: 2, signed: 0.4, reach: 0.5, venueShare: 2 / 3 }), "A's": wk({ g: 0 }) });
+  assert('a club on a home-game week: the Factors cell says "the game week" and the growth moved up', /[Tt]he game week \+\d\.\d\d/.test(home.n.fac[OAKS][0]) && /growth 10\.80% → 11\.\d\d%/.test(home.n.fac[OAKS][0]), home.n.fac[OAKS][0]);
+  vsMain('the home-week club row against main', '… where main\'s row did not move by a game week', () => [home.n.rg[OAKS][1] !== home.m.rg[OAKS][1] && !/[Tt]he game week/.test(home.m.fac[OAKS][0]), home.n.fac[OAKS][0] + ' | ' + home.m.fac[OAKS][0]]);
+  {
+    const quiet = mod.bizDriftOne_(CFG, { id: 'BIZ-00074', sector: 'Sports', hood: 'Baylight District', growth: 10.8, revenue: 62949536, stated: 250 }, { streak: 0, win: 0, ship: 0 },
+      { sportsWeek: 0.4 * Math.min(1, 2 / 3), coverageDeviation: null, mayorApproval: null }, 110);
+    assert('… parts.sports = signed × min(1, venueShare) × bizSportsWeekPp × bizEventShockScale (0.4 × 2/3 × 2 = 0.5333)', Math.abs(quiet.parts.sports - 0.4 * (2 / 3) * 2) < 1e-9, String(quiet.parts.sports));
+  }
+  assert('… the club is absent from S.sportsWeekBars (the bars list stays bar-only)', home.nBars && !home.nBars.ids.includes('BIZ-00074') && !home.nBars.ids.includes('BIZ-00005'), JSON.stringify(home.nBars));
+  vsMain('the bars list against main', '… S.sportsWeekBars and the bar count equal to main', () => [JSON.stringify(home.nBars) === JSON.stringify(home.mBars) && home.nOut.sportsBars === home.mOut.sportsBars, JSON.stringify([home.nBars, home.mBars])]);
+  vsMain('the home week\'s other rows against main', '… every bar and every other row (the idle A\'s, Gridiron, the grounds) byte-equal to main', () => [rowsEqual(home, [OAKS]), JSON.stringify([home.n, home.m])]);
+  const away = both({ Oaks: wk({ g: 2, h: 0, signed: 0.3, reach: 1, venueShare: 0 }) });
+  assert('an away-only week → no game-week term on the club row', !/[Tt]he game week/.test(away.n.fac[OAKS][0]), away.n.fac[OAKS][0]);
+  vsMain('the away week against main', 'an away-only week → the club\'s term is 0: every row equal to main', () => [rowsEqual(away, []) && JSON.stringify(away.nBars) === JSON.stringify(away.mBars), JSON.stringify([away.n.fac[OAKS], away.m.fac[OAKS]])]);
+  const other = both({ "A's": wk({ g: 3, h: 3, signed: -0.5, reach: 0.5, venueShare: 1 }), Oaks: wk({ g: 0, signed: 0.9 }) });
+  assert('the A\'s at home: the A\'s row takes it (a loss: "the game week −"); the idle Oaks takes none', /[Tt]he game week −\d\.\d\d/.test(other.n.fac[AS][0]) && !/[Tt]he game week/.test(other.n.fac[OAKS][0]), JSON.stringify([other.n.fac[AS], other.n.fac[OAKS]]));
+  vsMain('the A\'s home week against main', '… the idle Oaks and every other row equal to main, bars equal to main', () => [rowsEqual(other, [AS]) && JSON.stringify(other.nBars) === JSON.stringify(other.mBars), JSON.stringify([other.n.fac[AS], other.n.fac[OAKS]])]);
+  const none = both({ Oaks: wk({ g: 0, signed: 0.7 }), "A's": wk({ g: 0 }) });
+  const nothing = both(undefined);
+  assert('a week with no game anywhere (or no week object) → no game-week term on any row, no bars list', none.n.fac.concat(nothing.n.fac).every(f => !/[Tt]he game week/.test(f[0])) && none.nBars === undefined && nothing.nBars === undefined);
+  vsMain('the no-game weeks against main', 'a week with no game anywhere (or no week object) → every row equal to main', () => [rowsEqual(none, []) && rowsEqual(nothing, [])]);
+  assert('the club key is CLUB_BOOKS_\'s feed key, the keys S.sportsWeek carries (Oaks, A\'s)', global.clubBooks_('BIZ-00074').feed === 'Oaks' && global.clubBooks_('BIZ-00005').feed === "A's" && global.clubBooks_('BIZ-G1') === null);
+}
 console.log('engine.193 (b): institutions settle toward their class normal');
 {
   const quiet = { chaosAtBusiness: 0, chaosInHood: 0, initiativeAdvanced: false, coverageDeviation: null, vitality: 6.0, vitalityMedian: 6.0, mayorApproval: 60 };
@@ -446,6 +533,152 @@ console.log('engine.356 hood score + who follows the hood');
   const off = mod.bizHoodScores_(ns, Object.assign({}, CFG, { bizHoodWeight_vitality: 0, bizHoodWeight_sentiment: 0, bizHoodWeight_crime: 0, bizHoodWeight_events: 0, bizHoodWeight_migration: 0, bizHoodWeight_income: 0, bizHoodWeight_boom: 0 }));
   assert('weight 0 turns a signal off: momentum alone -> A +1, B -1', off.A === 1 && off.B === -1, JSON.stringify(off));
   assert('franchises and stadiums never follow the hood; the academy and a sports bar do', mod.bizIsFranchise_('BIZ-00074', 'Sports') && mod.bizIsFranchise_('BIZ-00005', 'Sports Franchise') && mod.bizIsFranchise_('BIZ-00063', 'As Stadium') && !mod.bizIsFranchise_('BIZ-00103', 'Sports') && !mod.bizIsFranchise_('BIZ-00041', 'Sports Bar & Dining'));
+}
+
+console.log('engine.386 — the business tax leaves the firm on tax day');
+{
+  assert('a firm owes the rate x its stored revenue, whole dollars; blank, zero and negative revenue owe nothing; rate 0 owes nothing',
+    mod.bizTaxLevy_(4000000, 0.01) === 40000 && mod.bizTaxLevy_(370050, 0.01) === 3701 && mod.bizTaxLevy_(null, 0.01) === 0 &&
+    mod.bizTaxLevy_(0, 0.01) === 0 && mod.bizTaxLevy_(-500, 0.01) === 0 && mod.bizTaxLevy_(4000000, 0) === 0);
+  assert('an unreadable revenue (Infinity) owes nothing; a firm never owes more than its row holds; revenue under $50 at 1% owes $0',
+    mod.bizTaxLevy_(Infinity, 0.01) === 0 && mod.bizTaxLevy_(1000.4, 1) === 1000 && mod.bizTaxLevy_(49, 0.01) === 0);
+  const biz = { id: 'BIZ-X', sector: 'Retail', hood: 'Temescal', growth: 2, revenue: 1000000 };
+  const quiet = { chaosAtBusiness: false, chaosInHood: false, initiativeAdvanced: false, coverageDeviation: null, vitality: 6.0, vitalityMedian: 6.0, mayorApproval: 60 };
+  const plain = mod.bizDriftOne_(CFG, biz, { streak: 3, win: 1 }, quiet, 120);
+  const taxed = mod.bizDriftOne_(CFG, biz, { streak: 3, win: 1 }, Object.assign({}, quiet, { taxLevy: 10000 }), 120);
+  assert('the drift: revenue is the week\'s revenue less the levy; growth, drift, streak and window are the same number', taxed.revenue === plain.revenue - 10000 &&
+    taxed.growth === plain.growth && taxed.drift === plain.drift && taxed.streak === plain.streak && taxed.win === plain.win && taxed.parts.tax === 10000 && plain.parts.tax === 0,
+    JSON.stringify([plain.revenue, taxed.revenue]));
+  const fall = mod.bizDriftOne_(CFG, Object.assign({}, biz, { growth: -9, revenue: 100000 }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 100000 }), 120);
+  assert('the drift: a levy larger than the week\'s revenue takes what is there — revenue 0, never below, and parts.tax is what was taken', fall.revenue === 0 && fall.parts.tax > 0 && fall.parts.tax < 100000, JSON.stringify([fall.revenue, fall.parts.tax]));
+  assert('the drift: blank revenue stays blank under a levy', mod.bizDriftOne_(CFG, Object.assign({}, biz, { revenue: null }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 10000 }), 120).revenue === null);
+
+  // the pass: the same ledger on an ordinary Cycle and on tax day
+  const S0 = () => ({ cycleId: 120, treasury: { balance: 1000000, cycle: 120, entries: 0, lastTaxCycle: 0, lastBusinessTaxCycle: 0 } });
+  const TL = [BL_H,
+    ['BIZ-00001', 'Civis Systems', 'Civic Tech', 'West Oakland', 41, 230000, 60000000, 15, ''],
+    ['BIZ-00002', 'Brie Bouquets', 'Retail & Food', 'Temescal', 5, 37000, 370050, 1, ''],
+    ['BIZ-00003', 'Firehouse 29', 'Education', 'West Oakland', 20, 76000, '', 1, ''],
+    ['', 'a row with no id', 'Retail', 'Temescal', 1, 1, 500000, 1, ''],
+    ['BIZ-00005', 'In the red', 'Retail', 'Temescal', 2, 30000, -2000, 1, ''],
+    ['BIZ-00006', 'Winding down', 'Retail', 'Temescal', 3, 30000, 200000, -10, ''],
+    ['BIZ-00007', 'No sales', 'Retail', 'Temescal', 2, 30000, 0, 1, '']];
+  const PREV = { businessDynamics: { 'BIZ-00006': [9, 0, 118, 0] } };
+  const pass = (rate, bl) => { taxRateToday = rate; treasuryPosts = []; ranges = [];
+    const ctx = ctxWith({ bl: (bl || TL).map(r => r.slice()), S: Object.assign(S0(), { previousCycleState: PREV, canonHoods: {} }) });
+    const out = mod.applyBusinessDynamics_(ctx); taxRateToday = 0;
+    return { ctx, out, vals: ranges[0].values, ranges: ranges.slice(), posts: treasuryPosts.slice() }; };
+  // hoods resolve as themselves, so the hood momentum is tallied
+  global.resolveHoodOrChild_ = (ctx, h) => h;
+  const off = pass(0), on = pass(0.01);
+  assert('an ordinary Cycle: no treasury row, no S.businessTax, no business tax Cycle stamped', off.posts.length === 0 && off.ctx.summary.businessTax === undefined &&
+    off.ctx.summary.treasury.lastBusinessTaxCycle === 0 && off.out.taxFirms === undefined);
+  const levies = [600000, 3701, 0, 0, 0, 2000, 0];
+  assert('tax day: every row with an id and revenue above 0 ends at its ordinary revenue less 1% of its stored revenue',
+    on.vals.every((v, i) => (off.vals[i][0] === '' ? v[0] === '' : v[0] === off.vals[i][0] - levies[i])), JSON.stringify([off.vals, on.vals]));
+  assert('tax day: Growth_Rate is the same number on every row', on.vals.every((v, i) => v[1] === off.vals[i][1]));
+  assert('tax day: a blank-revenue firm, a no-id row, a firm in the red and a firm with no sales pay nothing', on.vals[2][0] === '' && on.vals[3][0] === 500000 && on.vals[4][0] === off.vals[4][0] && on.vals[6][0] === off.vals[6][0]);
+  assert('tax day: a firm already winding down still pays on the revenue left on its row', on.vals[5][0] === 200000 - 2000 && off.vals[5][0] === 200000);
+  assert('tax day: one BUSINESS-TAX row, the sum of the levies, posted even at zero, naming the firms and the rate from the dial',
+    on.posts.length === 1 && on.posts[0].cp === 'BUSINESS-TAX' && on.posts[0].amt === 605701 && on.posts[0].allowZero === true && /^3 firms paid 1% of revenue/.test(on.posts[0].note), JSON.stringify(on.posts));
+  const debited = on.vals.reduce((t, v, i) => t + (off.vals[i][0] === '' ? 0 : off.vals[i][0] - v[0]), 0);
+  assert('tax day: what the city is credited is what the firms were debited, to the dollar', debited === on.posts[0].amt && on.ctx.summary.businessTax.total === debited &&
+    on.ctx.summary.businessTax.firms === 3 && on.ctx.summary.businessTax.rate === 0.01 && on.out.taxTotal === debited, debited);
+  assert('tax day: the business side stamps its own last tax Cycle', on.ctx.summary.treasury.lastBusinessTaxCycle === 120 && on.ctx.summary.treasury.lastTaxCycle === 0);
+  assert('tax day: streaks, windows, sheds and closures are what they were', JSON.stringify(on.ctx.summary.businessDynamicsState) === JSON.stringify(off.ctx.summary.businessDynamicsState) &&
+    JSON.stringify(on.ctx.summary.businessDeclines) === JSON.stringify(off.ctx.summary.businessDeclines) && on.out.closed === off.out.closed);
+  assert('tax day: the hood business momentum is the week\'s trade before tax — the same numbers as an ordinary Cycle', Object.keys(on.ctx.summary.hoodBusinessMomentum).length === 2 &&
+    JSON.stringify(on.ctx.summary.hoodBusinessMomentum) === JSON.stringify(off.ctx.summary.hoodBusinessMomentum), JSON.stringify(on.ctx.summary.hoodBusinessMomentum));
+  // two firms in one hood, far apart in growth, under a heavy levy: tallying the taxed revenue would shift the weights
+  const TWO = [BL_H, ['BIZ-00011', 'Fast', 'Retail', 'Temescal', 3, 30000, 1000000, 30, ''], ['BIZ-00012', 'Slow', 'Retail', 'Temescal', 3, 30000, 1000000, -8, '']];
+  const twoOff = pass(0, TWO), twoOn = pass(0.5, TWO);
+  assert('tax day: a hood of a fast firm and a slow one keeps its weighted growth under any levy', twoOn.posts[0].amt === 1000000 &&
+    twoOn.ctx.summary.hoodBusinessMomentum.Temescal.growth === twoOff.ctx.summary.hoodBusinessMomentum.Temescal.growth, JSON.stringify([twoOff.ctx.summary.hoodBusinessMomentum, twoOn.ctx.summary.hoodBusinessMomentum]));
+  const all = pass(1);
+  assert('rate dial at 1: no revenue goes below zero and the credit is still exactly the debits', all.vals.every((v, i) => off.vals[i][0] === '' || typeof off.vals[i][0] !== 'number' || v[0] >= Math.min(0, off.vals[i][0])) &&
+    all.posts[0].amt === all.vals.reduce((t, v, i) => t + (off.vals[i][0] === '' ? 0 : off.vals[i][0] - v[0]), 0), JSON.stringify(all.vals));
+  // a firm whose week falls: at rate 1 its levy (all it had stored) is more than the drifted revenue — the clamp inside the full pass
+  const FALL = [BL_H, ['BIZ-00021', 'Falling', 'Retail', 'Temescal', 3, 30000, 1000000, -9, ''], ['BIZ-00022', 'Rising', 'Retail', 'Temescal', 3, 30000, 500000, 12, '']];
+  const fallOff = pass(0, FALL), fallOn = pass(1, FALL);
+  assert('rate dial at 1, a falling firm: its revenue is 0, not negative, and the city is credited what was there — less than the levy asked',
+    fallOff.vals[0][0] < 1000000 && fallOn.vals[0][0] === 0 && fallOn.vals[1][0] === fallOff.vals[1][0] - 500000 &&
+    fallOn.posts[0].amt === fallOff.vals[0][0] + 500000 && fallOn.posts[0].amt < 1500000, JSON.stringify([fallOff.vals, fallOn.vals, fallOn.posts[0].amt]));
+  const odd = pass(0.0125);
+  assert('the note prints the dial, not a fixed 1%', /paid 1\.25% of revenue/.test(odd.posts[0].note), odd.posts[0].note);
+  // non-adjacent columns: the levy rides the revenue column intent
+  const split = TL.map(r => r.slice()); split.forEach(r => { const g = r[7]; r[7] = r[8]; r[8] = g; }); split[0][7] = 'Key_Personnel'; split[0][8] = 'Growth_Rate';
+  const sOff = pass(0, split), sOn = pass(0.01, split);
+  assert('tax day with Growth_Rate apart from Annual_Revenue: two intents, the revenue one carries the levy', sOn.ranges.length === 3 && sOn.ranges[0].values[0][0] === sOff.ranges[0].values[0][0] - 600000 && sOn.posts[0].amt === 605701);
+  // the credit cannot post: nothing is written
+  treasuryPostFails = true; taxRateToday = 0.01; ranges = []; let threw = '';
+  try { mod.applyBusinessDynamics_(ctxWith({ bl: TL.map(r => r.slice()), S: S0() })); } catch (e) { threw = e.message; }
+  treasuryPostFails = false; taxRateToday = 0;
+  assert('tax day, the treasury row does not post: the step throws before any revenue is queued — no debit without the credit', /BUSINESS-TAX row did not post/.test(threw) && ranges.length === 0, threw);
+  // the closure floor reads the taxed number: retail floor = 40% of 380,000 = 152,000; 7 weeks of decline carried
+  const EDGE = [BL_H, ['BIZ-00009', 'At the line', 'Retail', 'Temescal', 4, 30000, 152800, -5, '']];
+  const edge = (rate) => { taxRateToday = rate; treasuryPosts = []; ranges = [];
+    const ctx = ctxWith({ bl: EDGE.map(r => r.slice()), S: Object.assign(S0(), { previousCycleState: { businessDynamics: { 'BIZ-00009': [7, 0, 0, 0] } } }) });
+    const out = mod.applyBusinessDynamics_(ctx); taxRateToday = 0; return { out, rev: ranges[0].values[0][0], closures: ctx.summary.businessClosures }; };
+  const e0 = edge(0), e1 = edge(0.01);
+  assert('a firm eight weeks down and just over the revenue line stays open on an ordinary Cycle and closes on tax day — the floor reads the taxed revenue',
+    e0.out.closed === 0 && e0.rev >= 152000 && e1.out.closed === 1 && e1.rev < 152000 && e1.closures.length === 1, JSON.stringify([e0.rev, e1.rev, e0.out.closed, e1.out.closed]));
+}
+
+console.log('engine.375 — the Factors cell (draft)');
+{
+  ranges = [];
+  const bl = BL.map(r => r.slice()); bl[0] = bl[0].concat(['Factors']); for (let i = 1; i < bl.length; i++) bl[i].push('old');
+  const ctx = ctxWith({ bl, S: { chaosBusinessFold: { 'BIZ-00002': -1 } } });
+  mod.applyBusinessDynamics_(ctx);
+  const fac = ranges.find(x => x.c === 10);
+  assert('an armed column is written from row 2, one cell per row, priority 90', fac && fac.r === 2 && fac.values.length === 4 && fac.priority === 90);
+  const all = fac.values.map(v => v[0]);
+  assert('every row reads "C110: growth a% → b%"', all.every(t => /^C110: growth -?\d+\.\d\d% → -?\d+\.\d\d%/.test(t)), JSON.stringify(all));
+  const brie = all[1];
+  assert('the chaos at Brie Bouquets is named with a minus', /[Cc]haos on the street −\d\.\d\d/.test(brie), brie);
+  // the parts shown add up to the drift's share of the move (no clamp on this row): sum of shown points ≈ growth change
+  const m = brie.match(/growth (-?[\d.]+)% → (-?[\d.]+)%/); const shown = (brie.match(/[+−]\d+\.\d\d/g) || []).map(x => (x[0] === '−' ? -1 : 1) * Number(x.slice(1))).reduce((a, b) => a + b, 0);
+  assert('the parts shown sum to the growth change (within rounding)', Math.abs(shown - (Number(m[2]) - Number(m[1]))) <= 0.02 * 12, brie + ' | ' + shown);
+  assert('the helper: tax day and the spot card read in words', /Tax day: \$1,234 paid\. At the door: down 3 weeks running; let 1 go; minor fire\./.test(
+    mod.bizWeekFactors_(120, 2, { growth: 1.5, drift: -0.5, disrupted: false, parts: { ev: -0.5, vit: 0, pressure: 0, shock: 0, noise: 0, chaos: -0.5, initiative: 0, coverage: 0, sports: 0, weather: 0, settle: 0, ship: 0, tax: 1234 } },
+      CFG, { streak: 3, shed: 1, lift: false, chaos: ['minor_fire'] })));
+  assert('nothing moved → said so', /Nothing moved it\.$/.test(mod.bizWeekFactors_(120, 2, { growth: 2, drift: 0, parts: {} }, CFG, null)));
+}
+
+console.log('engine.375 — the week\'s event causes kept, nothing moved');
+{
+  // the pre-engine.375 bizDriftOne_ (main 7370e3476 = PROD stage 123) beside this one, on a grid of inputs: every number equal; the causes sum to the pre-clamp events
+  const vm = require('vm');
+  const mainSrc = gitShowOrNull('7370e3476', 'phase05-citizens/applyBusinessDynamics.js');
+  let old = null;
+  if (mainSrc) {
+    const box = { Logger: global.Logger, seedUnit_: global.seedUnit_, pressureBar_: global.pressureBar_, MINT_GAME_TEAMS_: global.MINT_GAME_TEAMS_, module: { exports: {} } };
+    vm.createContext(box); vm.runInContext(mainSrc, box);
+    old = box.bizDriftOne_;
+  }
+  let n = 0, same = 0, sums = 0, bad = '';
+  const S = [-1, 0, 1], cov = [null, -0.3, 0.05, 0.4], wx = [null, 1, 1.25], sw = [0, -1, 0.6];
+  for (const ca of S) for (const ch of S) for (const ia of [false, true]) for (const fl of [false, true]) for (const cd of cov) for (const w of wx) for (const sp of sw) {
+    const biz = { id: 'BIZ-' + (n % 7), sector: n % 2 ? 'Retail & Food' : 'Civic Tech', hood: 'Temescal', growth: (n % 9) - 3, revenue: 500000 + n, stated: n % 3 ? 20 : 1200 };
+    const inp = { chaosAtBusiness: ca, chaosInHood: ch, initiativeAdvanced: ia, initiativeFailing: fl, coverageDeviation: cd, weatherImpact: w, sportsWeek: sp,
+      vitality: 6, vitalityMedian: 6, mayorApproval: 60, hoodScore: 0.2, classMiddle: 2, taxLevy: n % 5 ? 0 : 900 };
+    const ps = { streak: n % 4, win: n % 3, ship: 0 };
+    const b = mod.bizDriftOne_(CFG, biz, ps, inp, 110 + (n % 3));
+    if (old) {
+      const a = old(CFG, biz, ps, inp, 110 + (n % 3));
+      const strip = (x) => { const q = Object.assign({}, x.parts); delete q.chaos; delete q.initiative; delete q.coverage; delete q.weather; return Object.assign({}, x, { parts: q }); };
+      if (JSON.stringify(strip(a)) === JSON.stringify(strip(b))) same++; else if (!bad) bad = JSON.stringify([a, b]).slice(0, 300);
+    }
+    const raw = b.parts.chaos + b.parts.initiative + b.parts.coverage + b.parts.sports + b.parts.weather;
+    const cap = CFG.bizEventCap; if (Math.abs(Math.max(-cap, Math.min(cap, raw)) - b.parts.ev) < 1e-9) sums++;
+    n++;
+  }
+  if (old) assert('every number main returns is returned unchanged (' + n + ' cases)', same === n, bad);
+  else skipNoGit('7370e3476', 'the pre-engine.375 bizDriftOne_ grid (' + n + ' cases)');
+  assert('chaos + initiative + coverage + game week + weather, clamped, = the events part (' + n + ' cases)', sums === n);
+  const q = mod.bizDriftOne_(CFG, { id: 'BIZ-Q', sector: 'Retail', hood: 'Temescal', growth: 1, revenue: 1000 }, { streak: 0, win: 0 },
+    { chaosAtBusiness: -1, chaosInHood: 0, initiativeFailing: true, coverageDeviation: 0.05, weatherImpact: 1.2, vitality: 6, vitalityMedian: 6, mayorApproval: 60 }, 110);
+  assert('each cause carries its own sign', q.parts.chaos < 0 && q.parts.initiative < 0 && q.parts.coverage > 0 && q.parts.weather < 0, JSON.stringify(q.parts));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

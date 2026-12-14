@@ -1,0 +1,133 @@
+{
+ "changes": [
+  {
+   "row": 1204,
+   "pool": "with.person",
+   "col": "Conditions",
+   "from": "",
+   "to": "lifestate=working; employerclass=untracked|none; clock!=game"
+  },
+  {
+   "row": 1205,
+   "pool": "with.person",
+   "col": "Conditions",
+   "from": "",
+   "to": "lifestate=working; employerclass=untracked|none; clock!=game"
+  },
+  {
+   "row": 1038,
+   "pool": "down.warmth",
+   "col": "Conditions",
+   "from": "lifestate=working",
+   "to": "lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 1073,
+   "pool": "down.openness",
+   "col": "Conditions",
+   "from": "lifestate=working",
+   "to": "lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 1088,
+   "pool": "down.integrity",
+   "col": "Conditions",
+   "from": "lifestate=working",
+   "to": "lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 1137,
+   "pool": "down.outabout",
+   "col": "Conditions",
+   "from": "lifestate=working",
+   "to": "lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 930,
+   "pool": "hood.san-antonio",
+   "col": "Conditions",
+   "from": "hood=San Antonio;lifestate=working;band!=child",
+   "to": "hood=San Antonio;lifestate=working;band!=child; employerclass!=self"
+  },
+  {
+   "row": 932,
+   "pool": "hood.san-antonio",
+   "col": "Conditions",
+   "from": "hood=San Antonio;lifestate=working;band!=child",
+   "to": "hood=San Antonio;lifestate=working;band!=child; employerclass!=self"
+  },
+  {
+   "row": 971,
+   "pool": "hood.eastlake",
+   "col": "Conditions",
+   "from": "hood=Eastlake;lifestate=working;age>=21",
+   "to": "hood=Eastlake;lifestate=working;age>=21; employerclass!=self"
+  },
+  {
+   "row": 70,
+   "pool": "work.barista",
+   "col": "Conditions",
+   "from": "lifestate=working; occupation=Barista",
+   "to": "lifestate=working; occupation=Barista; employerclass!=self"
+  },
+  {
+   "row": 841,
+   "pool": "occupation.transit",
+   "col": "Conditions",
+   "from": "transitdisrupted",
+   "to": "transitdisrupted; lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 844,
+   "pool": "occupation.transit",
+   "col": "Conditions",
+   "from": "transitdisrupted",
+   "to": "transitdisrupted; lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 126,
+   "pool": "econ.tight",
+   "col": "Conditions",
+   "from": "wealth<=3",
+   "to": "wealth<=3; lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 778,
+   "pool": "lifeEvent.home.up",
+   "col": "Conditions",
+   "from": "",
+   "to": "lifestate=working; employerclass!=self"
+  },
+  {
+   "row": 1157,
+   "pool": "faith.volunteering",
+   "col": "Text",
+   "from": "took the job at the back of the fellowship hall, the one nobody talks during",
+   "to": "took the spot at the back of the fellowship hall, the one nobody talks during"
+  }
+ ],
+ "twins": [
+  [
+   "line",
+   "with.person",
+   "",
+   "stayed late at $EMPLOYER to finish the count with $CONTACT",
+   "1",
+   "lifestate=working; employerclass=biz; clock!=game",
+   "source:occupation,auth:es-1209,dial:drive:up,act:shift,place:employer,with:coworker,shared:both,when:evening",
+   "",
+   "yes"
+  ],
+  [
+   "line",
+   "with.person",
+   "",
+   "took a break with $CONTACT out back at $EMPLOYER and came in laughing",
+   "1",
+   "lifestate=working; employerclass=biz; clock!=game",
+   "source:occupation,auth:es-1209,dial:sociability:up,act:shift,place:employer,with:coworker,shared:both",
+   "",
+   "yes"
+  ]
+ ]
+}

@@ -518,9 +518,13 @@ function buildCyclePacket_(ctx) {
     lines.push('--- CRIME SNAPSHOT ---');
     lines.push('PropertyCrime: ' + round2(crimeCity.avgPropertyCrime || 0));
     lines.push('ViolentCrime: ' + round2(crimeCity.avgViolentCrime || 0));
-    lines.push('Incidents: ' + round2(crimeCity.totalIncidents || 0));
+    // engine.399 (builder 2026-12-12, "A," then "B"): the newsroom is shown the incidents called in and
+    // the city's arrests ÷ those incidents (careJusticeDemand_), never the full count or the engine's rate
+    var cjCity = (S.careJusticeDemand && S.careJusticeDemand.city) || {};
+    lines.push('Incidents: ' + round2(crimeCity.totalReportedIncidents || 0));
     lines.push('ResponseTime: ' + round2(crimeCity.avgResponseTime || 0) + 'min');
-    lines.push('ClearanceRate: ' + round2(crimeCity.avgClearanceRate || 0));
+    lines.push('ClearanceRate: ' + (cjCity.reportedClearance === '' || cjCity.reportedClearance == null
+      ? '(no incidents reported)' : round2(cjCity.reportedClearance)));
 
     var hotspots2 = crime.hotspots || [];
     if (hotspots2.length > 0) {
@@ -1126,7 +1130,20 @@ function persistCareJusticeCensus_(ctx) {
 
   var sheet = requireTab_(ctx.ss, 'Care_Justice_Census');
   var width = CARE_JUSTICE_CENSUS_HEADERS.length;
+  // engine.400: the short-week column self-arms, append-only — the grid is widened when it ends before
+  // the column, and the header is written only into a blank last cell behind 22 headers that all match
+  // (any other mismatch still throws below, before a cell is touched).
+  var gridCols = sheet.getMaxColumns();
+  if (gridCols < width) sheet.insertColumnsAfter(gridCols, width - gridCols);
   var header = sheet.getRange(1, 1, 1, width).getValues()[0];
+  if (String(header[width - 1] === null || header[width - 1] === undefined ? '' : header[width - 1]) === '') {
+    var priorOk = true;
+    for (var ph = 0; ph < width - 1; ph++) if (header[ph] !== CARE_JUSTICE_CENSUS_HEADERS[ph]) priorOk = false;
+    if (priorOk) {
+      sheet.getRange(1, width).setValue(CARE_JUSTICE_CENSUS_HEADERS[width - 1]);
+      header[width - 1] = CARE_JUSTICE_CENSUS_HEADERS[width - 1];
+    }
+  }
   for (var h = 0; h < width; h++) {
     if (header[h] !== CARE_JUSTICE_CENSUS_HEADERS[h]) {
       throw new Error('Care_Justice_Census.' + CARE_JUSTICE_CENSUS_HEADERS[h] + ' header missing at column ' + (h + 1));
@@ -1165,7 +1182,9 @@ function persistCareJusticeCensus_(ctx) {
     if (!demand.hoods.hasOwnProperty(String(person[lHood] || '').trim())) outsideTracked++;
   }
 
-  var blockRows = (hoodCount + 2) * 9;
+  // 9 rows a scope for the two systems (6 hospital types + all, arrest + all) and, engine.404, 2 for
+  // small visits (treated-and-released + all): each of hoods + unallocated + city.
+  var blockRows = (hoodCount + 2) * 11;
   var tailMax = blockRows * CARE_JUSTICE_TAIL_BLOCKS;
   // The tail is anchored on the last row that carries a Cycle in column A — not
   // on getLastRow(), which a stray cell far below the data would move, pushing
@@ -1198,6 +1217,7 @@ function persistCareJusticeCensus_(ctx) {
     cycle: cycle, demand: demand, ledgers: ledgers, tail: tailValues, stays: stays,
     outsideTracked: outsideTracked, writeStatus: S.careJusticeWriteStatus,
     events: { hospital: S.hospitalEvents || [], judicial: S.judicialEvents || [] },
+    visits: S.careVisitResult,   // engine.404: absent (the pass threw or did not run) = visit rows unavailable
     otherResidentOf: function(trackedByHood) { return careJusticeOtherResident_(demand, trackedByHood, true); }
   });
   if (plan.rows.length !== blockRows) {
@@ -1237,6 +1257,7 @@ function persistCareJusticeCensus_(ctx) {
   Logger.log('persistCareJusticeCensus_ C' + cycle + ': ' + done.action +
     (done.action === 'write' ? ' ' + done.values.length + ' rows at ' + done.startRow : '') +
     ' | hospital ' + plan.completeness.hospital + ' | judicial ' + plan.completeness.judicial +
+    ' | visit ' + plan.completeness.visit + (plan.visitReason ? ' (' + plan.visitReason + ')' : '') +
     (plan.firstCensus ? ' | first census' : '') +
     (plan.gapBlocks.length ? ' | gap Cycles ' + plan.gapBlocks.length : '') +
     ' | outside-table tracked ' + outsideTracked);

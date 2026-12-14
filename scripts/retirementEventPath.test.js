@@ -15,7 +15,7 @@ const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng, Utilities: { forma
   queueAppendIntent_: (ctx, tab, row) => { ctx.logRows.push(row); }, inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) };
 vm.createContext(sb);
-for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'phase05-citizens/educationCareerEngine.js',
+for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', 'phase05-citizens/educationCareerEngine.js',
   'phase05-citizens/runCivicRoleEngine.js', 'phase05-citizens/runCareerEngine.js', 'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js',
   'phase05-citizens/runHouseholdEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js',
   'utilities/citizenMemory.js', 'utilities/citizenDialMap.js', 'utilities/compressLifeHistory.js'])
@@ -24,7 +24,7 @@ const CYCLE = 8002;
 function make(over, cfg) {
   const ctx = { config: Object.assign({ cycleCount: CYCLE, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
     griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3,
-    pensionShare: 0.40, pensionShareMediaCivic: 0.60 }, cfg || {}),
+    pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", graduationFourYearAt: 8 }, cfg || {}),
     summary: { cycleId: CYCLE }, now: 'synthetic', rng: () => 0.6, logRows: [],
     ss: { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => BIZ.map(r => r.slice()) }) } : null } };
   const v = Object.assign({ POPID: 'SYNTH-RET', First: 'Synthetic', Last: 'Retiree', Tier: 4, ClockMode: 'ENGINE', LifeHistory: '', LastUpdated: '',

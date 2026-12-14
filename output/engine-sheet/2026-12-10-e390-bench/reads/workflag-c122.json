@@ -1,0 +1,29 @@
+{
+ "cycle": 122,
+ "stillUnemployedRows": 57,
+ "hiredRows": 0,
+ "linesOnStillUnemployed": 188,
+ "flaggedStill": [
+  {
+   "pop": "POP-01209",
+   "tag": "Neighborhood-Drive-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "picked up a stack of pressed shirts at Parkridge Cleaners",
+   "bond": false
+  },
+  {
+   "pop": "POP-01220",
+   "tag": "Neighborhood-Drive-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "dropped off a load at Fold Laundry",
+   "bond": false
+  }
+ ],
+ "linesOnHired": 0,
+ "flaggedHired": 0,
+ "flaggedHiredSample": []
+}

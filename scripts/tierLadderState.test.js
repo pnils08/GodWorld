@@ -18,6 +18,8 @@ const sandbox = {
 const vm = require('vm');
 const clCells = [];
 const cl = vm.createContext({ Logger: { log() {} }, Math, String, Number, Array, Object, JSON });
+// engine.392: a row moved with no sighting now gets trend / tier at the flush — load the pure helpers it calls, as the engine's global scope has them
+['phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js', 'phase03-population/updateCityTier.js'].forEach(f => vm.runInContext(R(f), cl));
 vm.runInContext(R('phase07-evening-media/culturalLedger.js'), cl);
 cl.queueCellIntent_ = (ctx, tab, r, c, v) => clCells.push([tab, r, c, v]);
 sandbox.paperFameDelta_ = cl.paperFameDelta_;
@@ -50,7 +52,7 @@ console.log('\n2. earned climb (state, not event):');
   check('cell 3 with 3 citations on record → Tier 3, no event needed', r.promoted === 1 && c.ledger.rows[0][3] === 3);
   check('LifeHistory carries the marker decay reads', /Updated to Tier 3/.test(c.ledger.rows[0][7]) && /Y3C4/.test(c.ledger.rows[0][7]));
   check('log intent carries the marker in column 4; ripple queued', intents.length === 1 && /Updated to Tier 3/.test(intents[0].row[4]) && ripples.length === 1 && ripples[0].effectType === 'tier-climb');
-  check('LastUpdated stamped, ledger dirty', c.ledger.rows[0][8] === 'C111' && c.ledger.dirty === true);
+  check('LastUpdated stamped in-world (the life line\'s Y3C4, not a bare C111 — infrastructure.22), ledger dirty', c.ledger.rows[0][8] === 'Y3C4' && c.ledger.dirty === true);
 }
 
 console.log('\n3. the gifted era holds:');

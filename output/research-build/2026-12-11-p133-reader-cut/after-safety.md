@@ -1,0 +1,226 @@
+# Sgt. Rachel Torres — public-safety slice
+
+Cycle **C119** · kind `beat-safety`
+
+## THE SLICE
+- Angle: the public safety record of C119
+- Hook: 
+- Prior cycle: PRIOR_CYCLE_ON_DISK (C118)
+
+## FACTS (each line is a row on the record)
+- Citywide reaction: last week's Tribune SAFETY coverage rated -4 (negative, 1 article, Sgt. Rachel Torres). — People on this seed (anyone the event reached, then others drawn from across the city; each line is from that person's own week): Maeve Pillai — read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots; Adriana Bello — started reading about something unfamiliar and quit at the second paragraph; Cedric Yamamoto — kept a small promise to themselves nobody else knew about; Brian Adams — disagreed with a Tribune column out loud to an empty kitchen  _[Story_Seed_Deck 3fc1cb6f C119]_
+- West Oakland: An arrest on the block — the booking, and the morning after for everyone who watched. — People on this seed (anyone the event reached, then others drawn from West Oakland; each line is from that person's own week): Jace Robinson — carried three boxes of canned goods from the pantry truck and felt it in their lower back; Calvin Mwangi — ran into Jerald Jensen at Flatland Cycles and ended up staying; Imani Delacroix — listened to a style of music they'd always skipped, twice; Tobias Nkemelu — said the previous meeting ran late to cover arriving after it started — Businesses on this seed (the event's own, then others in West Oakland): Mandela Data Works, Crane & Brick Taproom  _[Story_Seed_Deck 24ab2f3a C119]_
+- 134 incidents across 22 neighborhoods this cycle  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Adams Point: 9 incidents (+3 vs C118), response 9.8 min (was 10.9), clearance 20% (was 24%), property index 41, violent index 24 (was 26), pressure 0.96× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Baylight District: 2 incidents (+0 vs C118), response 11 min (was 10.6), clearance 24% (was 23%), property index 36, violent index 28, pressure 0.94× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Brooklyn: 6 incidents (-3 vs C118), response 10.9 min (was 10.8), clearance 22% (was 21%), property index 39, violent index 29 (was 30), pressure 1× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Chinatown: 6 incidents (-1 vs C118), response 10.4 min (was 10.6), clearance 19% (was 21%), property index 42, violent index 26 (was 28), pressure 1× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Dimond: 6 incidents (-1 vs C118), response 10.4 min (was 10), clearance 24% (was 21%), property index 42, violent index 29 (was 28), pressure 1.04× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Downtown: 8 incidents (+0 vs C118), response 9.7 min (was 9.5), clearance 19% (was 21%), property index 41, violent index 20, pressure 0.9× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- East Oakland: 9 incidents (+2 vs C118), response 10.3 min (was 10.8), clearance 22% (was 23%), property index 39, violent index 32 (was 33), pressure 1.04× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Eastlake: 5 incidents (-1 vs C118), response 10.6 min (was 9.5), clearance 21% (was 20%), property index 41, violent index 28 (was 25), pressure 1.01× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Fruitvale: 6 incidents (-1 vs C118), response 9.7 min (was 10.5), clearance 22% (was 18%), property index 39, violent index 31 (was 29), pressure 1.03× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Glenview: 7 incidents (+2 vs C118), response 10 min (was 10.1), clearance 20%, property index 45, violent index 30 (was 32), pressure 1.1× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Grand Lake: 6 incidents (+0 vs C118), response 10.8 min (was 9.9), clearance 23% (was 25%), property index 43, violent index 26 (was 27), pressure 1.01× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Ivy Hill: 6 incidents (+1 vs C118), response 10.9 min (was 9.8), clearance 20% (was 21%), property index 44, violent index 26, pressure 1.03× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Jack London: 9 incidents (+1 vs C118), response 10.5 min (was 11), clearance 19%, property index 36, violent index 18 (was 19), pressure 0.79× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- KONO: 2 incidents (-2 vs C118), response 10.1 min (was 9.6), clearance 25% (was 26%), property index 40, violent index 26 (was 25), pressure 0.97× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Lake Merritt: 2 incidents (+0 vs C118), response 10.5 min (was 10.8), clearance 23% (was 24%), property index 36, violent index 23, pressure 0.87× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Laurel: 7 incidents (+2 vs C118), response 9.9 min (was 10.1), clearance 24% (was 21%), property index 41, violent index 28 (was 26), pressure 1.01× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Piedmont Ave: 5 incidents (-1 vs C118), response 9.6 min (was 10.6), clearance 23% (was 26%), property index 34, violent index 25, pressure 0.87× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Rockridge: 5 incidents (-2 vs C118), response 9.7 min (was 10.8), clearance 27% (was 26%), property index 38, violent index 24, pressure 0.91× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- San Antonio: 7 incidents (+0 vs C118), response 10.5 min (was 10.2), clearance 24% (was 26%), property index 43, violent index 29 (was 28), pressure 1.06× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Temescal: 10 incidents (+1 vs C118), response 10.7 min (was 10.8), clearance 19% (was 22%), property index 51, violent index 25 (was 27), pressure 1.12× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Uptown: 3 incidents (-1 vs C118), response 10.3 min (was 10.4), clearance 22%, property index 37, violent index 24 (was 23), pressure 0.9× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- West Oakland: 8 incidents (-1 vs C118), response 10.4 min (was 10.5), clearance 26% (was 25%), property index 36, violent index 26 (was 27), pressure 0.91× the city median  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Hotspots this cycle (over the city's own bar): Temescal (1.12× the city median)  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Moved this cycle — rising: Downtown, Glenview; easing: none  _[output/beats/Crime_Metrics.jsonl @C119]_
+- Oakland Fire Department (Public Safety, City-wide) — 452 employees, the employer's average pay $79,948 a year, growing 8.0% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00023 @C119]_
+- Oakland Police Department (Public Safety, City-wide) — 701 employees, the employer's average pay $78,682 a year, growing 8.9% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00024 @C119]_
+- Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 employees, the employer's average pay $74,000 a year, growing 6.0% a year (Business_Ledger)  _[output/beats/Business_Ledger.jsonl BIZ-00095 @C119]_
+- Citywide custody this cycle: 30 arrests; 57 in custody at the open, 59 at the close; 28 left custody  _[output/beats/Care_Justice_Census.jsonl judicial @C119 city]_
+- San Antonio: 3 in custody at the open; 7 incidents → 2 arrests → 1 left custody → 4 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 San Antonio]_
+- Temescal: 4 in custody at the open; 10 incidents → 2 arrests → 2 left custody → 4 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Temescal]_
+- West Oakland: 4 in custody at the open; 8 incidents → 2 arrests → 2 left custody → 4 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 West Oakland]_
+- Adams Point: 2 in custody at the open; 9 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Adams Point]_
+- Chinatown: 2 in custody at the open; 6 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Chinatown]_
+- Dimond: 2 in custody at the open; 6 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Dimond]_
+- East Oakland: 3 in custody at the open; 9 incidents → 2 arrests → 2 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 East Oakland]_
+- Laurel: 2 in custody at the open; 7 incidents → 2 arrests → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Laurel]_
+- Brooklyn: 3 in custody at the open; 6 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Brooklyn]_
+- Downtown: 4 in custody at the open; 8 incidents → 1 arrest → 2 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Downtown]_
+- Grand Lake: 4 in custody at the open; 6 incidents → 1 arrest → 2 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Grand Lake]_
+- Jack London: 3 in custody at the open; 9 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Jack London]_
+- Piedmont Ave: 3 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Piedmont Ave]_
+- Rockridge: 3 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 3 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Rockridge]_
+- Eastlake: 2 in custody at the open; 5 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Eastlake]_
+- Fruitvale: 3 in custody at the open; 6 incidents → 1 arrest → 2 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Fruitvale]_
+- Glenview: 2 in custody at the open; 7 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Glenview]_
+- Ivy Hill: 2 in custody at the open; 6 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Ivy Hill]_
+- KONO: 2 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 KONO]_
+- Uptown: 2 in custody at the open; 3 incidents → 1 arrest → 1 left custody → 2 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Uptown]_
+- Baylight District: 1 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 1 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Baylight District]_
+- Lake Merritt: 1 in custody at the open; 2 incidents → 1 arrest → 1 left custody → 1 in custody at the close  _[output/beats/Care_Justice_Census.jsonl judicial @C119 Lake Merritt]_
+- Chaos car this cycle: oari van — welfare check → Fruitvale (moved the neighborhood's sentiment by +0.08)  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars oari_van)]_
+- Chaos car this cycle: cop car — ticket → East Oakland (moved the neighborhood's crime index by -0.13)  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars cop_car)]_
+- Chaos car this cycle: cop car — arrested → West Oakland (moved the neighborhood's crime index by -0.15) — An arrest on the block — the booking, and the morning after for everyone who watched.  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars cop_car)]_
+- Chaos car this cycle: street sweeper — parking ticket → Wesley Oduya (Jack London)  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars street_sweeper POP-01157)]_
+- Chaos car this cycle: cop car — pulled over warning → Piedmont Ave (moved the neighborhood's crime index by -0.14)  _[output/world_summary_c119.md ## Chaos Events (Chaos_Cars cop_car)]_
+
+## PEOPLE ON THE RECORD (your sources — real; never invent another)
+- Maeve Pillai — Plumber — Chinatown — Maeve Pillai — read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots — Maeve Pillai — read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots
+  - works at Mariner Construction (Construction, West Oakland) — 165 on staff; the employer's average pay $90,000 a year
+  - morning · grabbed coffee from the cart outside the hospital before the morning rush hit · one of 40 citizens on the record who drew this line this cycle, in 15 neighborhoods
+  - remembered a kindness never returned and decided it was too late to matter · one of 3 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots · one of 40 citizens on the record who drew this line this cycle, in 14 neighborhoods
+  - caught their partner humming the song they'd had stuck all day · one of 5 citizens on the record who drew this line this cycle, in 4 neighborhoods
+- Adriana Bello — Plumber — Glenview — Adriana Bello — started reading about something unfamiliar and quit at the second paragraph — Adriana Bello — started reading about something unfamiliar and quit at the second paragraph
+  - afternoon · stayed on the couch while the street fair started outside · one of 6 citizens on the record who drew this line this cycle, in 6 neighborhoods
+  - started reading about something unfamiliar and quit at the second paragraph · one of 4 citizens on the record who drew this line this cycle, in 3 neighborhoods
+  - folded a slip for Mason Miller and then would not look at the table
+- Cedric Yamamoto — Craft Brewery Owner — Uptown — Cedric Yamamoto — kept a small promise to themselves nobody else knew about — Cedric Yamamoto — kept a small promise to themselves nobody else knew about
+  - afternoon · saw Shawn Neighbor across the room and stayed on their own side of it · with Shawn Neighbor
+  - kept a small promise to themselves nobody else knew about · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+- Brian Adams — Janitor — Jack London — Brian Adams — disagreed with a Tribune column out loud to an empty kitchen — Brian Adams — disagreed with a Tribune column out loud to an empty kitchen
+  - afternoon · stayed after school with Evan Bing to finish the project due in the morning · with Evan Bing
+  - evening · split a plate with Evan Bing at Green & Gold Tavern and argued over the bill · at Green & Gold Tavern · with Evan Bing
+  - disagreed with a Tribune column out loud to an empty kitchen · one of 10 citizens on the record who drew this line this cycle, in 7 neighborhoods
+  - compared rent notes with a neighbor over the fence in Jack London · one of 4 citizens on the record who drew this line this cycle, in 1 neighborhood
+- Jace Robinson — Machine Learning Engineer (Oakmesh Systems) — West Oakland — Jace Robinson — carried three boxes of canned goods from the pantry truck and felt it in their lower back — Jace Robinson — carried three boxes of canned goods from the pantry truck and felt it in their lower back
+  - works at Oakmesh Systems (Civic Tech, West Oakland) — 46 on staff; the employer's average pay $135,000 a year
+  - morning · carried three boxes of canned goods from the pantry truck and felt it in their lower back · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - heard the rent talk on the block turn sharp · one of 16 citizens on the record who drew this line this cycle, in 6 neighborhoods
+- Calvin Mwangi — AC Transit Bus Driver — West Oakland — Calvin Mwangi — ran into Jerald Jensen at Flatland Cycles and ended up staying — Calvin Mwangi — ran into Jerald Jensen at Flatland Cycles and ended up staying
+  - works at AC Transit (Public Transit, Downtown) — 2,101 on staff; the employer's average pay $78,000 a year
+  - morning · put on their good suit for the Sunday service because some traditions still matter · one of 18 citizens on the record who drew this line this cycle, in 11 neighborhoods
+  - afternoon · ran into Jerald Jensen at Flatland Cycles and ended up staying · at Flatland Cycles · with Jerald Jensen
+  - afternoon · stood at the fence with Habiba Ward for a Saturday game at Keane Auxiliary Flag Football League · with Habiba Ward
+  - noticed the corner had a different crowd after dark · one of 11 citizens on the record who drew this line this cycle, in 4 neighborhoods
+- Imani Delacroix — Crisis Clinician — West Oakland — Imani Delacroix — listened to a style of music they'd always skipped, twice — Imani Delacroix — listened to a style of music they'd always skipped, twice
+  - works at Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 on staff; the employer's average pay $74,000 a year
+  - listened to a style of music they'd always skipped, twice · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - thought about an old friend on the walk home · one of 3 citizens on the record who drew this line this cycle, in 3 neighborhoods
+  - compared rent notes with a neighbor over the fence in West Oakland · one of 6 citizens on the record who drew this line this cycle, in 1 neighborhood
+- Tobias Nkemelu — Peer Responder — West Oakland — Tobias Nkemelu — said the previous meeting ran late to cover arriving after it started — Tobias Nkemelu — said the previous meeting ran late to cover arriving after it started
+  - works at Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 on staff; the employer's average pay $74,000 a year
+  - said the previous meeting ran late to cover arriving after it started · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - set up automatic transfers to the savings account and felt briefly like an adult · one of 3 citizens on the record who drew this line this cycle, in 3 neighborhoods
+- Rafael Montez — Police Chief — Oakland Police Department — age 45 — works at Oakland Police Department (Employment_Roster)
+  - works at Oakland Police Department (Public Safety, City-wide) — 701 on staff; the employer's average pay $78,682 a year
+  - evening · played catch with Darrin Davis until it got too dark to see the ball · with Darrin Davis
+  - called a neighbor's story boring halfway through the telling · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - told a friend the course was probably full without checking · one of 4 citizens on the record who drew this line this cycle, in 3 neighborhoods
+- Kimberly Cho — DEPUTY CHIEF OF OPERATIONS — Oakland Police Department — age 56 — works at Oakland Police Department (Employment_Roster)
+  - works at Oakland Police Department (Public Safety, City-wide) — 701 on staff; the employer's average pay $78,682 a year
+  - morning · crossed the street rather than pass Weston Herrin · with Weston Herrin
+  - evening · ate dinner standing in the kitchen instead of at the table with the others · one of 8 citizens on the record who drew this line this cycle, in 7 neighborhoods
+  - watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it · one of 3 citizens on the record who drew this line this cycle, in 3 neighborhoods
+- Leonard Briggs — DEPUTY CHIEF OF COMMUNITY ENGAGEMENT — Oakland Police Department — age 52 — works at Oakland Police Department (Employment_Roster)
+  - works at Oakland Police Department (Public Safety, City-wide) — 701 on staff; the employer's average pay $78,682 a year
+  - morning · dodged the running groups circling the lake and found a quiet bench near the pergola · one of 4 citizens on the record who drew this line this cycle, in 1 neighborhood
+  - heard Tobias Ramas's name come up and felt the old edge return [rivalry active]
+  - Merchants on the Lake Merritt corridor stopped them to say business is picking up.
+- Samantha Viteri — INTERNAL AFFAIRS DIVISION LEAD — Oakland Police Department — age 50 — works at Oakland Police Department (Employment_Roster)
+  - works at Oakland Police Department (Public Safety, City-wide) — 701 on staff; the employer's average pay $78,682 a year
+  - morning · put on their good suit for the Sunday service because some traditions still matter · one of 18 citizens on the record who drew this line this cycle, in 11 neighborhoods
+  - found a quiet minute at Gallery Night Lounge and a sense of anticipation hangs in the air · at Gallery Night Lounge
+  - took the long way around the block to miss the people on the corner · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - counted cranes on the skyline from the bus stop and got a different number than yesterday · one of 12 citizens on the record who drew this line this cycle, in 9 neighborhoods
+  - A florist in Uptown said weekday walk-ins used to be rare and now they are the day.
+- Vanessa Tran-Muñoz — OARI Program Director — Oakland Alternative Response Initiative — age 40 — works at Oakland Alternative Response Initiative (Employment_Roster)
+  - works at Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 on staff; the employer's average pay $74,000 a year
+  - evening · looked at the list of things to fix around the house and added to it · one of 3 citizens on the record who drew this line this cycle, in 3 neighborhoods
+  - took the same street home again and never once looked up · one of 4 citizens on the record who drew this line this cycle, in 4 neighborhoods
+- Dolores Nwachukwu — Police Captain — Oakland Police Department — age 48 — works at Oakland Police Department (Employment_Roster)
+  - works at Oakland Police Department (Public Safety, City-wide) — 701 on staff; the employer's average pay $78,682 a year
+  - told their sibling the gift was not what they had asked for · one of 5 citizens on the record who drew this line this cycle, in 4 neighborhoods
+- Tomas Reinholt — Police Lieutenant — Oakland Police Department — age 44 — works at Oakland Police Department (Employment_Roster)
+  - works at Oakland Police Department (Public Safety, City-wide) — 701 on staff; the employer's average pay $78,682 a year
+  - felt a quiet tradeoff settle into place · one of 5 citizens on the record who drew this line this cycle, in 5 neighborhoods
+  - braced for the sound of pile drivers and realized they had already started tuning it out · one of 13 citizens on the record who drew this line this cycle, in 7 neighborhoods
+  - felt energy from seasonal change · one of 6 citizens on the record who drew this line this cycle, in 4 neighborhoods
+  - watered every plant in the place but the one that had been a gift · one of 4 citizens on the record who drew this line this cycle, in 4 neighborhoods
+  - enjoyed the residential calm · one of 2 citizens on the record who drew this line this cycle, in 1 neighborhood
+- Grace Oyelaran — OARI Team Lead — Oakland Alternative Response Initiative — age 41 — works at Oakland Alternative Response Initiative (Employment_Roster)
+  - works at Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 on staff; the employer's average pay $74,000 a year
+  - evening · stayed in and watched Art of the City last night · one of 7 citizens on the record who drew this line this cycle, in 6 neighborhoods
+  - noticed the new streetlights went in before anyone had to ask · one of 15 citizens on the record who drew this line this cycle, in 6 neighborhoods
+- Rashida Coleman-Ortiz — OARI Team Lead — Oakland Alternative Response Initiative — age 38 — works at Oakland Alternative Response Initiative (Employment_Roster)
+  - works at Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 on staff; the employer's average pay $74,000 a year
+  - left a cousin's birthday card unsigned on the counter past the day · one of 4 citizens on the record who drew this line this cycle, in 4 neighborhoods
+  - went back over an old slight on the walk home and found it had kept every edge · one of 7 citizens on the record who drew this line this cycle, in 6 neighborhoods
+- Hector Quintanilla — OARI Team Lead — Oakland Alternative Response Initiative — age 43 — works at Oakland Alternative Response Initiative (Employment_Roster)
+  - works at Oakland Alternative Response Initiative (Public Safety / Crisis Response, Downtown) — 47 on staff; the employer's average pay $74,000 a year
+  - watched their teenager walk into school without looking back and remembered when they used to wave
+  - the kids could say Victor Han before they could say the mayor's name · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods · (a line about the city)
+  - cancelled the standing coffee date and sent nothing in its place · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+- Marcus Hollowell — FIRE CHIEF — Oakland Fire Department — age 53 — works at Oakland Fire Department (Employment_Roster)
+  - works at Oakland Fire Department (Public Safety, City-wide) — 452 on staff; the employer's average pay $79,948 a year
+  - morning · asked Jerome Pittman how they would handle it, and listened · with Jerome Pittman
+  - afternoon · saw Iris Baron across the room and stayed on their own side of it · with Iris Baron
+  - afternoon · met Erica Le for coffee at Piedmont Avenue Bistro and lost track of the hour · at Piedmont Avenue Bistro · with Erica Le
+  - answered 'how's it going' the exact same way for the fifth time this week · one of 8 citizens on the record who drew this line this cycle, in 6 neighborhoods
+  - Jerome Pittman became a real friend, not just a colleague · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+  - A barber in Piedmont Ave kept cutting and said he would believe it when he saw it.
+- Priya Narang — EMS DIRECTOR — Oakland Fire Department — age 47 — works at Oakland Fire Department (Employment_Roster)
+  - works at Oakland Fire Department (Public Safety, City-wide) — 452 on staff; the employer's average pay $79,948 a year
+  - walked past the renderings for the Temescal Community Health Center and decided it would never look like that · one of 38 citizens on the record who drew this line this cycle, in 16 neighborhoods
+  - A Uptown elder said this is what the neighborhood is supposed to feel like, and the porch applauded.
+- Luis Ferreira-Nash — Deputy Fire Chief — Oakland Fire Department — age 50 — works at Oakland Fire Department (Employment_Roster)
+  - works at Oakland Fire Department (Public Safety, City-wide) — 452 on staff; the employer's average pay $79,948 a year
+  - heard Slopeview Hardware let some staff go · (a line about the spot)
+- Ingrid Solberg — Battalion Chief — Oakland Fire Department — age 46 — works at Oakland Fire Department (Employment_Roster)
+  - works at Oakland Fire Department (Public Safety, City-wide) — 452 on staff; the employer's average pay $79,948 a year
+  - morning · split the last of the coffee and the morning's plans with their partner · one of 3 citizens on the record who drew this line this cycle, in 3 neighborhoods
+  - laughed at their kid's wish to plant something new and handed over the old rake
+- Omar Haddad — Fire Captain — Oakland Fire Department — age 42 — works at Oakland Fire Department (Employment_Roster)
+  - works at Oakland Fire Department (Public Safety, City-wide) — 452 on staff; the employer's average pay $79,948 a year
+  - watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves · one of 9 citizens on the record who drew this line this cycle, in 6 neighborhoods
+- Felicia Grandberry — Fire Lieutenant — Oakland Fire Department — age 39 — works at Oakland Fire Department (Employment_Roster)
+  - works at Oakland Fire Department (Public Safety, City-wide) — 452 on staff; the employer's average pay $79,948 a year
+  - overheard coworkers talking about last night's scene · one of 8 citizens on the record who drew this line this cycle, in 8 neighborhoods
+  - noticed increased cultural activity in the area · one of 12 citizens on the record who drew this line this cycle, in 7 neighborhoods
+- Kevin Ham — Second Baseman, Stockton Ports (A) — Uptown — C119 in Uptown: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. — age 22 — C119 in Uptown: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.
+  - works at Oakland Athletics (Sports Franchise, Baylight District) — 520 on staff; the employer's average pay $3,342,924 a year
+  - evening · had dinner with Ruth Gaines at Telegraph Supper Club · at Telegraph Supper Club · with Ruth Gaines
+  - braced for the sound of pile drivers and realized they had already started tuning it out · one of 13 citizens on the record who drew this line this cycle, in 7 neighborhoods
+  - read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots · one of 40 citizens on the record who drew this line this cycle, in 14 neighborhoods
+  - the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. · one of 25 citizens on the record who drew this line this cycle, in 14 neighborhoods
+- Brie Harris — Flower Shop Owner — Temescal — C119 in Temescal: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner — age 42 — C119 in Temescal: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner
+  - morning · stayed thirty minutes after the service just catching up in the parking lot · one of 11 citizens on the record who drew this line this cycle, in 6 neighborhoods
+  - afternoon · met Habiba Morales for coffee at Shafter Street Coffee and lost track of the hour · at Shafter Street Coffee · with Habiba Morales
+  - afternoon · stayed after school with Jahill West to finish the project due in the morning · with Jahill West · one of 2 citizens on the record who drew this line this cycle, in 1 neighborhood
+  - evening · took Charlene Gutierrez to the game and explained the infield fly rule twice · with Charlene Gutierrez
+  - felt quietly proud of how they handled something small · one of 5 citizens on the record who drew this line this cycle, in 4 neighborhoods
+  - saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner · one of 23 citizens on the record who drew this line this cycle, in 10 neighborhoods
+  - walked past the renderings for the Temescal Community Health Center and decided it would never look like that · one of 38 citizens on the record who drew this line this cycle, in 16 neighborhoods
+  - enjoyed holiday brunch with household
+- Melton Neilon — Sourdough Baker — Temescal — C119 in Temescal: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for — age 45 — C119 in Temescal: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for
+  - works at Da Dough (Services, Temescal) — 5 on staff; the employer's average pay $37,000 a year
+  - afternoon · met Jerome Pittman for coffee at Shafter Street Coffee and lost track of the hour · at Shafter Street Coffee · with Jerome Pittman
+  - recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for · one of 25 citizens on the record who drew this line this cycle, in 9 neighborhoods
+  - Jerome Pittman became a real friend, not just a colleague · one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods
+- Isla Sike — Domestic Violence Shelter Director — West Oakland — C119 in West Oakland: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner — age 52 — C119 in West Oakland: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner
+- Rigo Ryno — Vintage Clothing Store Owner — Temescal — C119 in Temescal: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. — age 62 — C119 in Temescal: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.
+- Melo Arnez — Plumber — Laurel — C119 in Laurel: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. — age 47 — C119 in Laurel: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.
+- Jerry Nelson — Janitor — Uptown — C119 in Uptown: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. — age 55 — C119 in Uptown: the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.
+- Trenton Nawan — Server — Jack London — C119 in Jack London: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for — age 52 — C119 in Jack London: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for
+- Colt Biker — Painter — West Oakland — C119 in West Oakland: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner — age 47 — C119 in West Oakland: saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner
+- Enzo Walker — Plumber — Lake Merritt — C119 in Lake Merritt: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for — age 55 — C119 in Lake Merritt: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for
+- Den Blue — Nurse aide — Piedmont Ave — C119 in Piedmont Ave: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for — age 60 — C119 in Piedmont Ave: recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for
+
+## THE ROOM IS YOURS
+
+
+## APPROACH
+ Facts on this slice: the names, places, roles and numbers listed. Those are real; do not invent people or places. Everything else about this beat — what it looks like, who is there, what they want and hate — is yours to paint.
+
+## FORBIDDEN
+- Do not invent a named person, place, station, school, clinic, congregation or number that is not on this slice
+- Do not contradict a role, employer or neighborhood listed here
+- Do not print internal IDs (POP-/BIZ-) or raw ledger decimals in prose
+
+## POINTERS
+- output/beats/Crime_Metrics.jsonl @C119
+
+_Facts are the rows; the room is the reporter's._

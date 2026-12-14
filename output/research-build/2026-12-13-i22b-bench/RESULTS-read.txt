@@ -1,0 +1,27 @@
+== arm a C120: verdict HALT, newEE [
+  "[120,\"Phase10-Checkpoint\",\"engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-1797176206559, 188 s elapsed, save 3 s, 151 chunk(s), 6017683 chars; resume trigger 72600014\"]
+== arm b C120: verdict PASS, newEE []
+
+== start state a-pre vs b-pre: tabs that differ 0 — one state
+
+== every tab a vs b: identical 84, same but time stamps 3, different 6
+   DIFFERENT: Engine_Errors (rows 12/10, only-a 2, only-b 0); Engine_Run_Log (rows 7/6, only-a 3, only-b 2); Riley_Digest (rows 118/118, only-a 1, only-b 1); Story_Hook_Deck (rows 2435/2435, only-a 65, only-b 65); World_Config (rows 410/410, only-a 1, only-b 1); _CycleCheckpoint (rows 0/0, only-a 0, only-b 0)
+   SAME-BUT-TIME: Carry_Forward_Store; Initiative_Tracker; WorldEvents_Ledger
+  ok   LifeHistory_Log a vs b: IDENTICAL
+  ok   Care_Justice_Census a vs b: IDENTICAL
+  ok   Crime_Metrics a vs b: IDENTICAL
+  ok   Judicial_Ledger a vs b: IDENTICAL
+  ok   Hospital_Ledger a vs b: IDENTICAL
+  ok   City_Treasury a vs b: IDENTICAL
+  ok   Household_Ledger a vs b: IDENTICAL
+  ok   Initiative_Tracker a vs b: SAME-BUT-TIME
+  ok   Dial_Moves a vs b: IDENTICAL
+  ok   WorldEvents_Ledger a vs b: SAME-BUT-TIME
+  ok   WorldEvents_V3_Ledger a vs b: IDENTICAL
+  ok   Media_Ledger a vs b: IDENTICAL
+  ok   Neighborhood_Map a vs b: IDENTICAL
+  ok   Story_Seed_Deck a vs b: IDENTICAL
+  Engine_Errors rows: a 13, b 11
+  ok   Simulation_Ledger a vs b: not DIFFERENT
+
+READ FAILS 0

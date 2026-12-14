@@ -24,6 +24,7 @@ const sb = { Logger: { log: () => {} }, Utilities: { getUuid: () => 'u' + (++uui
   Math, Object, Array, Number, String, JSON, Date, isFinite, isNaN, parseFloat, parseInt, console };
 vm.createContext(sb);
 load(sb, 'utilities/rosterLookup.js');
+load(sb, 'utilities/sportsWeekRecord.js');   // engine.387: playedClubPhase_
 load(sb, 'phase06-analysis/applyShockMonitor.js');
 load(sb, 'phase07-evening-media/storyHook.js');
 const roster = sb.getRoster_();
@@ -74,9 +75,11 @@ check('FAITH hooks stay on the culture desk (Luis off)', faith.every(h => !h.sug
 check('FAITH names Elliot Graye at least once', faith.some(h => h.suggestedJournalist === 'Elliot Graye'), faith.map(h => h.suggestedJournalist).join(','));
 
 console.log('moment triggers survive the phase hook (2026-09-19)');
+// engine.387: the phase hook fires on a played week (S.sportsWeek, Phase 2), so a phase word comes with its games
 function runSports(season, triggers) {
+  const played = season === 'off-season' ? {} : { "A's": { g: 1, gamePhase: season, gameDepth: 5 } };
   const ctx = { config: { cycleCount: 110 }, summary: { absoluteCycle: 110, cycleOfYear: 6, storyHooks: [], eventArcs: [],
-    sportsSeason: season, sportsEventTriggers: triggers } };
+    sportsSeason: season, sportsWeek: played, sportsEventTriggers: triggers } };
   sb.storyHookEngine_(ctx);
   return ctx.summary.storyHooks.filter(h => h.domain === 'SPORTS' && h.hookType === 'sports');
 }

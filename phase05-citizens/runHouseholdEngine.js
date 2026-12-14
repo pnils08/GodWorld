@@ -264,6 +264,11 @@ function runHouseholdEngine_(ctx) {
   var iMarital = idx('MaritalStatus');     // engine.32 T4 — circumstance-gated family pools
   var iNumChildren = idx('NumChildren');   // engine.32 T4
   var iStatus = idx('Status');             // engine.52 C2 — hospital-strain circumstance pool
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runHouseholdEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WORLD CONTEXT
@@ -525,7 +530,7 @@ function runHouseholdEngine_(ctx) {
   var gameNightPool = [];
   var gameNightTag = "Household-GameNight";
   var gameEntry = null;
-  var feed = S.sportsFeedEntries || [];
+  var feed = (typeof publicSportsFeedEntries_ === 'function' ? publicSportsFeedEntries_(S.sportsFeedEntries || []) : (S.sportsFeedEntries || []));   // engine.394: a question row never names game night
   // engine.331 (codex re-review F1): the first game row of a club that played this week (the city's
   // fan gate, generateCitizensEvents) — a blank, retired or unknown team is no club's night
   var gnTeam = '', gnWeek = null;
@@ -716,7 +721,7 @@ function runHouseholdEngine_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     queueAppendIntent_(
       ctx,

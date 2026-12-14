@@ -778,7 +778,8 @@ function ledgerRowForPop(pop) {
     try {
       const fs = require('fs');
       const path = require('path');
-      const file = path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl');
+      // GODWORLD_LEDGER_SNAPSHOT: a test's fixture path (infrastructure.22); unset everywhere live
+      const file = process.env.GODWORLD_LEDGER_SNAPSHOT || path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl');
       for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean)) {
         const row = JSON.parse(line);
         const pid = String(row.POPID || '').trim().toUpperCase();

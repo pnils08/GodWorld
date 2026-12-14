@@ -1,0 +1,261 @@
+{
+ "chaos.cop_car.ticket": [
+  "came back from the stop with a citation in their pocket and paid it out of money set aside for the week",
+  "stood at the curb while the fine was written and lost an hour they had already promised",
+  "folded the yellow citation into their wallet and cut a planned stop off the week",
+  "counted the fine at the kitchen table and watched the week's envelope get thin",
+  "handed cash across the window and walked away lighter than they had arrived"
+ ],
+ "chaos.cop_car.pulled_over_warning": [
+  "got stopped at the curb and had to explain the turn before they were waved on",
+  "sat with their hands visible and answered every question until the warning ended it",
+  "missed the thing they had crossed town for because the stop kept them talking",
+  "walked on after the warning, still turning their answers over",
+  "showed their papers on the sidewalk and took the lecture with their jaw tight"
+ ],
+ "chaos.cop_car.helped_by_police": [
+  "locked themselves out after dark, and an officer stayed until the door opened and they were safe inside",
+  "got their wallet back at the desk and walked home with their shoulders down",
+  "asked for help at the corner and were walked to their building once the fear had left",
+  "stopped shaking when someone in uniform waited with them until they could stand on their own",
+  "sat under a warm awning while an officer called their family and stayed until the ride arrived"
+ ],
+ "chaos.cop_car.arrested": [
+  "spent the night in holding and came out quiet, with nothing they would say about where they had been",
+  "stood for the booking photo and felt the day split in half behind them",
+  "left the street in cuffs and did not make it home for dinner",
+  "sat on the bench past the desk while their name went into the book",
+  "called from the holding phone and could not tell the person on the line what the morning had cost them"
+ ],
+ "chaos.ambulance.minor_injury": [
+  "iced a twisted ankle on the stoop and limped through the rest of their day",
+  "got a cut closed at the curb and went upstairs with a bandage and a sting",
+  "held a bruised wrist against their chest and finished the errand with their other hand",
+  "accepted a sling they did not want and kept the arm still through dinner",
+  "washed gravel out of a scrape, hissed at the soap, and still made their evening"
+ ],
+ "chaos.ambulance.medical_emergency": [
+  "collapsed on the sidewalk and woke to a ceiling they did not know",
+  "lost the afternoon to a gurney and a rush of questions they could not answer",
+  "felt their chest seize at the bus stop and left the day in other people's hands",
+  "came to among machines, in a silence where their plans had been",
+  "gripped a stranger's sleeve until the doors shut and the street was gone from them"
+ ],
+ "chaos.ambulance.workplace_accident": [
+  "went down on the job and woke in a hospital gown while the shift went on without them",
+  "left the floor on a stretcher and did not clock back in",
+  "caught a falling crate against their arm and spent the night in a ward",
+  "heard the saw stop, then heard only the hallway outside a treatment room",
+  "bled through a shop rag and watched the loading door shrink as they were taken out"
+ ],
+ "chaos.oari_van.welfare_check": [
+  "answered a knock they had been ignoring and let someone sit with them until the room felt bearable",
+  "admitted they had not eaten and took the meal offered at the door",
+  "talked through a bad afternoon and were steadier when the visit ended",
+  "unlocked the chain because the voice on the landing stayed patient with them",
+  "took a glass of water at the doorway and let their shoulders drop before the van pulled away"
+ ],
+ "chaos.oari_van.deescalated": [
+  "came down from the shouting and stood on the steps with their hands open and their breath back",
+  "let the talk go on until the urge to run left their legs",
+  "kept their fists down and finished the hour on the curb instead of in cuffs",
+  "heard their own name said softly until the crisis loosened",
+  "walked back inside on their own feet once the voices had dropped"
+ ],
+ "chaos.oari_van.substance_intervention": [
+  "took the offered ride and spent the night in a treatment chair instead of a cell",
+  "handed over what they had been using and went along when the van asked",
+  "nodded yes to help and left the corner with their head clearer than it had been",
+  "sat through the intake and let someone else hold the rest of their evening",
+  "chose the quiet room over the holding bench and stayed for that first conversation"
+ ],
+ "chaos.mail_truck.vital_document_delivered": [
+  "signed for a thick envelope and spent the evening filling what it demanded of them",
+  "opened a sealed envelope from the city and spent the afternoon sorting out what it asked for",
+  "carried a stamped form back to the porch and left it where the household could not miss it",
+  "read the notice at the mailbox and cleared their afternoon to answer it",
+  "set the document on the table and did not leave the chair until every blank was done"
+ ],
+ "chaos.mail_truck.lost_package": [
+  "waited past dark for a box that never came and went without what they had already paid for",
+  "checked the porch three times before dusk and had to borrow what the box was meant to bring",
+  "heard the parcel was gone for good and had to do without the thing they had been waiting on",
+  "refreshed the notice until the word lost was all it would say, and the thing they needed was gone",
+  "left a note where the box should have been and still had empty hands by night"
+ ],
+ "chaos.mail_truck.mail_theft_reported": [
+  "found the mailbox door bent back and the letter they needed already gone",
+  "reported the pried box and spent the day replacing papers that were no longer theirs",
+  "stood over a ripped envelope on the step and felt their trust in the slot go",
+  "picked torn scraps out of the hedge and realized the envelope they waited on was gone",
+  "came home to an open slot and nothing left inside where the week's mail should have been"
+ ],
+ "chaos.street_sweeper.parking_ticket": [
+  "came back to a ticket under the wiper and paid it before lunch",
+  "read the street-cleaning sign they had walked past and paid the penalty out of the afternoon's errand",
+  "missed the morning sweeping window by minutes and carried the citation home in their bag",
+  "argued with the posted rule in their head and paid anyway, short for the rest of the day",
+  "found the orange slip after the brushes had passed and gave up money they had saved for shoes"
+ ],
+ "chaos.street_sweeper.traffic_jam": [
+  "missed the bus connection while the sweeper held the lane and had to tell someone they were stuck",
+  "stood between bumpers while the brushes passed and felt their morning bunch up",
+  "took the side street when the lane stopped and arrived flushed and behind",
+  "waited out the orange brushes with their bag cutting into their shoulder",
+  "gave up the direct way and walked the long way around, annoyed and late"
+ ],
+ "chaos.bart_train.signal_failure": [
+  "stood on the platform while the signal stayed red and let the commute leave without them",
+  "heard the delay called overhead and changed their plan before the crowd locked",
+  "missed what they had crossed town for and stood with their phone dead in their hand",
+  "abandoned their commute in a station they had only meant to pass",
+  "asked what they were meant to do and took a bus they did not want"
+ ],
+ "chaos.bart_train.door_fault_holds_the_line": [
+  "waited in the doorway while the doors bounced and the people behind them sighed",
+  "lost their commute to a door that would not seal and had to start the trip over",
+  "held the pole and listened to the chime fail on the same stubborn gap",
+  "stepped back onto the platform when the doors refused them and felt the morning tilt",
+  "rode that fault from stop to stop and arrived with their patience gone"
+ ],
+ "chaos.bart_train.platform_overcrowding": [
+  "missed the doors because the platform was packed and had to take the train after",
+  "stood with a stranger's elbow in their back and let their commute happen in inches",
+  "could not reach the yellow line and felt their bag twist out of their grip",
+  "gave up the first boarding, heat in their face, and climbed toward air",
+  "waited where the crowd thinned by the stairs and still got on late"
+ ],
+ "chaos.bart_train.medical_hold_on_board": [
+  "sat through a medical hold and sent word that their commute had stopped between stations",
+  "stood clear when the crew asked and lost the platform change they had timed",
+  "waited in their seat while someone was helped and felt their day slide",
+  "heard the hold called and had to explain a lateness they could not help",
+  "kept the aisle clear and arrived with a stranger's worry still in their chest"
+ ],
+ "chaosScene.cop_car.arrested": [
+  "Cuffs close at the curb, and the block stays quiet after the lights pull away.",
+  "A booking desk takes the rest of the morning while the street outside pretends to be ordinary.",
+  "Neighbors watch from stoops as the walk to a waiting cruiser takes the last of the talk.",
+  "The holding door shuts, and the morning on the block has a hole in it."
+ ],
+ "chaosScene.fire_engine.major_blaze_contained": [
+  "Smoke hangs over the roofs after the flames drop, and the block smells wet ash.",
+  "Hoses lie across the gutter while steam lifts off a blackened window frame.",
+  "A ladder rests on the eave, and the shopfront under it drips.",
+  "Radios crackle on the wet sidewalk as the last of the blaze leaves the roof."
+ ],
+ "chaosScene.ambulance.medical_emergency": [
+  "Lights throw red across the curb while a stretcher pauses under an awning.",
+  "Sirens cut the block, and a doorway fills with people who do not know where to stand.",
+  "A gurney bumps the threshold, and the room behind it holds its breath.",
+  "Gloves snap open on the sidewalk, and the errand around them stops cold."
+ ],
+ "chaosScene.ambulance.workplace_accident": [
+  "The job floor goes still as a stretcher clears the loading door.",
+  "An apron lies in the aisle, and the bay door stands open on the daylight.",
+  "A saw winds down while people bunch at the dock and no one picks the tool back up.",
+  "Boot prints and a dropped clipboard trail out the back ramp toward the waiting lights."
+ ],
+ "chaosScene.oari_van.deescalated": [
+  "Voices stay low on a stoop until shoulders drop and the crisis leaves without cuffs.",
+  "OARI keeps the talk on the sidewalk, and the shouting thins to breath.",
+  "A loose circle replaces the scramble, hands visible, nobody face-down.",
+  "The porch light stays on while the argument unknots and people step back."
+ ],
+ "chaosScene.oari_van.substance_intervention": [
+  "A quiet ride leaves the curb for treatment, and the corner lets its breath out.",
+  "Soft talk replaces the siren at the door, and a treatment intake takes the place of a cell.",
+  "Climbing in happens without a struggle, and the night keeps its voice down.",
+  "The offer of help is taken in the open, with the street watching and no chase behind it."
+ ],
+ "chaosScene.building_inspector.code_violation_cited": [
+  "Fresh tape holds a citation to the glass, and the listed violation sits right behind it.",
+  "An inspector's clipboard waits at a cracked stair while the shop keeps its lights on.",
+  "Orange tape marks a blocked exit, and the notice flutters on the door pull.",
+  "The entry wears a fresh notice, and people step around a cone to read it."
+ ],
+ "chaosScene.building_inspector.forced_temporary_closure": [
+  "The door is locked at noon, and a closed sign fills the glass.",
+  "Chairs sit up on the tables, and the regulars find the pull unmoving.",
+  "Staff stand on the sidewalk with aprons still tied, shut out of their own shift.",
+  "Lights stay off behind the notice, and the lunch line breaks apart at the curb."
+ ],
+ "chaosScene.garbage_truck.sanitation_strike_delay": [
+  "Bags crowd the curb, and the whole block can smell the delay.",
+  "A missed lift leaves the alley buzzing, lids warped in the sun.",
+  "Tied sacks slump against a tree well, and the usual truck is not there.",
+  "Flies find the stack by the gate, and the windows above it stay shut."
+ ],
+ "chaosScene.mail_truck.mail_theft_reported": [
+  "Mailbox doors hang open along the block, and the letters in them are gone.",
+  "Pried metal and scattered envelopes mark the entry, a report already in hand.",
+  "Neighbors compare empty slots at the curb while a postal clerk notes the broken locks.",
+  "A row of forced boxes sits in the morning light, and no one trusts them with a letter."
+ ],
+ "chaosScene.mail_truck.tax_audit_notice": [
+  "An audit notice comes in with the morning mail, and the books come down off the shelf.",
+  "Ledgers spread across the counter before the shop is fully open.",
+  "Coffee goes cold beside the open folders, and the shop unlocks late around the paperwork.",
+  "The morning packet sits untouched for a long beat, then the back office fills with folders."
+ ],
+ "chaosScene.mail_truck.lawsuit_served": [
+  "Papers land on the counter, and the sale underneath them stops.",
+  "A process packet changes hands at the register, and the line behind it goes silent.",
+  "Legal pages fan out beside the tip jar, and the easy talk dies.",
+  "Service happens in front of the room, and every other errand waits."
+ ],
+ "chaosScene.mail_truck.lost_contract_notice": [
+  "A letter on the counter ends the biggest account, and the news sits there a long time.",
+  "Staff cluster around the cancellation letter before the lunch boards go up.",
+  "The largest line in the order book is crossed through, and the printer keeps running.",
+  "Silence follows a single envelope, and that work is already off the board."
+ ],
+ "chaosScene.pge_truck.power_outage_restored": [
+  "Lights return after a long dark, and the block blinks as if checking itself.",
+  "Fridges hum back on, and a cheer starts in more than one kitchen.",
+  "Signals take their color again, and relief sits next to the question of the dark.",
+  "Porch bulbs warm in a wave, and people step out to see the street come back."
+ ],
+ "chaosScene.pge_truck.transformer_blowout": [
+  "A transformer blows, and the block drops into dark, freezers thawing, registers dead.",
+  "White light jumps off a pole, and every window on the block goes black at once.",
+  "Sparks spit from the canister, and the intersection loses its lights.",
+  "The bang arrives before the dark, and a melted glow drips off the hardware overhead."
+ ],
+ "chaosScene.bart_train.stalled_train": [
+  "A train sits dead between stations, and riders walk the tunnel with their phones for light.",
+  "Interior lights die on the stalled train, and the track ahead shows only work lamps.",
+  "Doors open onto the track bed, and the morning becomes a single-file walk.",
+  "Announcements die at the mouth of the station, and the crowd there has no train to board."
+ ],
+ "chaosScene.cargo_ship.cargo_surge": [
+  "Cranes run all night at the port, and overtime stacks under the lights.",
+  "Containers rise in a fast rhythm, and the terminals hum with extra hands.",
+  "Trucks nose through the port gate in a long chain, hauling a rush of work onto the dock.",
+  "The night shift at the port does not thin, and weld-light keeps moving over steel."
+ ],
+ "chaosScene.cargo_ship.berth_delay": [
+  "Ships hold outside the breakwater, and the port's hooks hang empty.",
+  "A berth stays bare while the freight sits still past the channel.",
+  "Longshore crews stand down at the port, and the day's work remains on the water.",
+  "Shelves across town stay thin because the port is still waiting on hulls it can see."
+ ],
+ "chaosScene.cargo_ship.shipping_slowdown": [
+  "Fewer hulls nose into the port, and the first quiet lands on the docks.",
+  "Idle equipment lines the apron, and the corner shops feel the missing freight.",
+  "A thin run of calls leaves the port's gates easy and the work short.",
+  "The waterfront hears less horn and more wind, and extra shifts do not post."
+ ],
+ "chaosScene.cargo_ship.carrier_reroute": [
+  "A major carrier takes its calls to another port, and these berths go quiet.",
+  "The waterfront holds its breath as a familiar stack of containers fails to appear.",
+  "Gates for that line stay slack, and the port's labor board runs short.",
+  "Tug crews look at an empty approach, and that work is not on the dock."
+ ],
+ "chaosScene.ice_cream_truck.block_party_catalyst": [
+  "A block party opens around the ice-cream chime, with coolers up and chalk across the asphalt.",
+  "Speakers face the curb at a block party, and the service window stays busy.",
+  "Folding tables crowd a block party while sprinklers and sugar keep the afternoon loud.",
+  "String lights sag over a block party, and dancing takes the open street."
+ ]
+}

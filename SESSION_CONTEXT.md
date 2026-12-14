@@ -1,7 +1,7 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S822 | Day 248 | Canon C119 | PROD @242 (stage 107; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
+**PIN:** S860 | Day 252 | Canon C120 | PROD @282 (stage 147; history: DEPLOY_HISTORY §PROD) | next live fire C121 Sun 2026-12-20
 
-**NEXT[research-build]:** pipeline.131 → read Cut 5 Wed 12-09 06:15 + 18:15 vs plan §Live pass criteria; pass → merge p131-cut6 after 18:15. Next live day: merge p131-cut7 (agy SHIP; keep es's formerEmployerBizId read). Hold: engine.350; IA worker.
+**NEXT[research-build]:** pipeline.131 → Cut 8 (Ines' workplace line, branch p131-cut8-ines-work) merges to main Mon 12-14, outside her Wed–Sun wakes. pipeline.114 → Jax Wed 12-16. infrastructure.21 → Task 2 from Mon 12-14.
 
-**NEXT[engine-sheet]:** engine.369 → Task 3 (the 39 already retired). pipeline.129 → Wed 12-09 read: Tasks 8–9 first flight (handoff reason/retry lines, partial = not saved); nightly to Sat 12-12. Ready, plan first: engine.380–385, infrastructure.22. G-EC51: grok's fund line, builder's call. Mike: G-EC48; guards off; D5 trial 2. Hold engine.116.
+**NEXT[engine-sheet]:** engine.403 → read C120 (Ramone rent Friction on arrival; gap log G-EC47), close. engine.373 → bet life lines absent at C120 though 14 settled: check the writer. engine.397 → bench. pipeline.110 → read 12-14. infrastructure.19 → first seen lines at C121.

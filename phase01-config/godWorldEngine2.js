@@ -604,9 +604,13 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine271Config_(ss);  // engine.271 fine rates and caps, property and business tax rates, tax day, thin-hood floor, same self-arm contract
     ensureEngine290Config_(ss);  // engine.290 transit dials (ridership share, clocks, crew governor seeded 0, chaos train weight), same self-arm contract
     ensureEngine254Config_(ss);  // engine.254 Task 10 hospital talk-back window, band, gain, same self-arm contract
+    ensureEngine404Config_(ss);  // engine.404 small visits to care: the per-resident weekly visit share, same self-arm contract
     ensureEngine95Config_(ss);   // engine.95 wall budget, tail reserve, checkpoint save cost (seeded 0 = gate disarmed) + bench force/fault keys, same self-arm contract
     ensureEngine369Config_(ss);  // engine.369 pension shares (0.40; 0.60 media / civic), same self-arm contract
     ensurePipeline125Config_(ss); // pipeline.125 UNDOCKED cast size, game-points Cycle K (0 = off), pilot lines from the night (0 = off), same self-arm contract
+    ensureEngine387Config_(ss);  // engine.387 same-house slots for the night's spots and dinners, UNDOCKED on the TV slate, same self-arm contract
+    ensureEngine391Config_(ss);  // engine.391 the night draw's fame tilt, pilots, world count; the scandal roll's rate, weights, dials, band, exempt pillars
+    ensureEngine396Config_(ss);  // engine.396 the private path's school score; the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet
@@ -745,7 +749,7 @@ function runWorldCycleLocked_(ss, fire) {
   safePhaseCall_(ctx, 'Phase5-Career', function() { runCareerEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Education', function() { runEducationEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Household', function() { runHouseholdEngine_(ctx); });
-  safePhaseCall_(ctx, 'Phase5-Conduct', function() { runConductEngine_(ctx); }); // engine.32 T7 — moral tests (inert until DialState deploys)
+  safePhaseCall_(ctx, 'Phase5-Conduct', function() { runConductEngine_(ctx); }); // engine.32 T7 — moral tests; engine.400: a crime joins the hood's week and may open a case (before Phase5-Judicial)
   safePhaseCall_(ctx, 'Phase5-Generational', function() { runGenerationalEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Judicial', function() { runJudicialLifecycle_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Youth', function() { runYouthEngine_(ctx); });
@@ -772,6 +776,11 @@ function runWorldCycleLocked_(ss, fire) {
   safePhaseCall_(ctx, 'Phase5-EducationCareer', function() { processEducationCareer_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Trajectory', function() { processNeighborhoodTrajectory_(ctx); });
   safePhaseCall_(ctx, 'Phase5-MigrationTracking', function() { processMigrationTracking_(ctx); });
+  // engine.398: crime has victims — after conduct (a citizen's own crime is in the count) and right before the visit
+  // pass (a violent victim's clinic visit is counted there); its own seeded streams, no ctx.rng draw.
+  safePhaseCall_(ctx, 'Phase5-CrimeVictims', function() { runCrimeVictimPass_(ctx); });
+  // engine.404: small visits to care — last in Phase 5, so Phases 1-5 draw as they did; no draw at dial 0.
+  safePhaseCall_(ctx, 'Phase5-CareVisits', function() { runCareVisitPass_(ctx); });
 
   // ═══════════════════════════════════════════════════════════
   // PHASE 6: EVENT PROCESSING + ANALYSIS
@@ -840,6 +849,9 @@ function runWorldCycleLocked_(ss, fire) {
   safePhaseCall_(ctx, 'Phase7-Sports', function() { buildEveningSportsAndStreaming_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Food', function() { buildEveningFood_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Famous', function() { buildEveningFamous_(ctx); });
+  // engine.391 D3: a dial-weighted scandal on a citizen with a fact on the record this Cycle (pillars out). Before
+  // the flush so its fame hit lands in this Cycle's one FameScore write; its own phase so a throw keeps the night.
+  safePhaseCall_(ctx, 'Phase7-Scandal', function() { rollCitizenScandals_(ctx); });
   // engine.312 R2.1(d): its own phase, so a Famous-phase throw still persists the Phase-5
   // paper credit beside its Processed marks — one FameScore intent per touched Cultural_Ledger row.
   safePhaseCall_(ctx, 'Phase7-FameFlush', function() { flushCulturalFame_(ctx); });
@@ -1773,7 +1785,7 @@ function processIntake_(ctx) {
           lRow[idxL('BirthYear')] = by;
         }
       }
-      if (idxL('LastUpdated') >= 0) lRow[idxL('LastUpdated')] = ctx.now;
+      if (idxL('LastUpdated') >= 0) lRow[idxL('LastUpdated')] = stamp;  // infrastructure.22: in-world, not wall-clock
       ctx.ledger.dirty = true;
       if (edits.length && logSheet) {
         logSheet.appendRow([stamp, popIdE, first + ' ' + last, 'IntakeEdit',
@@ -2012,6 +2024,9 @@ function updateNamedCitizens_(ctx) {
   var iClock = idx('ClockMode');
   var iStatus = idx('Status');
   var iLast = idx('LastUpdated');
+  var stamp = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
+  // infrastructure.22: a missing column made row[-1] = ... a silent loss; refuse by name instead.
+  if (iLast < 0) throw new Error('updateNamedCitizens_: Simulation_Ledger missing LastUpdated');
 
   var updated = 0;
   for (var i = 0; i < rows.length; i++) {
@@ -2020,10 +2035,11 @@ function updateNamedCitizens_(ctx) {
     var mode = row[iClock] || 'ENGINE';
     var status = row[iStatus] || 'Active';
 
-    if (status === 'Deceased') continue;
+    // infrastructure.22: the ledger writes 'deceased' lowercase; the capital-D test re-stamped every dead row each fire
+    if (String(status).trim().toLowerCase() === 'deceased') continue;
     if (mode !== 'ENGINE') continue;
 
-    row[iLast] = ctx.now;
+    row[iLast] = stamp;
 
     rows[i] = row;
     ctx.summary.citizensUpdated++;
@@ -2473,7 +2489,7 @@ function runCyclePhases_(ctx) {
   safePhaseCall_(ctx, 'Phase5-Career', function() { runCareerEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Education', function() { runEducationEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Household', function() { runHouseholdEngine_(ctx); });
-  safePhaseCall_(ctx, 'Phase5-Conduct', function() { runConductEngine_(ctx); }); // engine.32 T7 — moral tests (inert until DialState deploys)
+  safePhaseCall_(ctx, 'Phase5-Conduct', function() { runConductEngine_(ctx); }); // engine.32 T7 — moral tests; engine.400: a crime joins the hood's week and may open a case (before Phase5-Judicial)
   safePhaseCall_(ctx, 'Phase5-Generational', function() { runGenerationalEngine_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Judicial', function() { runJudicialLifecycle_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Youth', function() { runYouthEngine_(ctx); });
@@ -2500,6 +2516,11 @@ function runCyclePhases_(ctx) {
   safePhaseCall_(ctx, 'Phase5-EducationCareer', function() { processEducationCareer_(ctx); });
   safePhaseCall_(ctx, 'Phase5-Trajectory', function() { processNeighborhoodTrajectory_(ctx); });
   safePhaseCall_(ctx, 'Phase5-MigrationTracking', function() { processMigrationTracking_(ctx); });
+  // engine.398: crime has victims — after conduct (a citizen's own crime is in the count) and right before the visit
+  // pass (a violent victim's clinic visit is counted there); its own seeded streams, no ctx.rng draw.
+  safePhaseCall_(ctx, 'Phase5-CrimeVictims', function() { runCrimeVictimPass_(ctx); });
+  // engine.404: small visits to care — last in Phase 5, so Phases 1-5 draw as they did; no draw at dial 0.
+  safePhaseCall_(ctx, 'Phase5-CareVisits', function() { runCareVisitPass_(ctx); });
 
   // ═══════════════════════════════════════════════════════════
   // PHASE 6: EVENT PROCESSING + ANALYSIS
@@ -2566,6 +2587,9 @@ function runCyclePhases_(ctx) {
   safePhaseCall_(ctx, 'Phase7-Sports', function() { buildEveningSportsAndStreaming_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Food', function() { buildEveningFood_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Famous', function() { buildEveningFamous_(ctx); });
+  // engine.391 D3: a dial-weighted scandal on a citizen with a fact on the record this Cycle (pillars out). Before
+  // the flush so its fame hit lands in this Cycle's one FameScore write; its own phase so a throw keeps the night.
+  safePhaseCall_(ctx, 'Phase7-Scandal', function() { rollCitizenScandals_(ctx); });
   // engine.312 R2.1(d): its own phase, so a Famous-phase throw still persists the Phase-5
   // paper credit beside its Processed marks — one FameScore intent per touched Cultural_Ledger row.
   safePhaseCall_(ctx, 'Phase7-FameFlush', function() { flushCulturalFame_(ctx); });

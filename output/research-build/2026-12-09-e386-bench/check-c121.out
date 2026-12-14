@@ -1,0 +1,53 @@
+businessTaxRate (bench World_Config, pre) = 0.01 · taxDayCyclePosition = 16
+  ok   C121: every non-revenue Business_Ledger cell identical (Growth_Rate, employees)
+  ok   C121: no second levy — each firm's revenue gap is the C120 levy carried (±2%)
+  ok   C121: no BUSINESS-TAX row
+  Income differs on 20 citizens:
+    POP-00048 Carlos Presti Income 186100 → 182444
+    POP-00169 Brie Harris Income 94161 → 92295
+    POP-01092 Desmond Achebe Income 85096779 → 84152855
+    POP-01095 Helena Voss-Adeyemi Income 36180095 → 35782591
+    POP-01096 Priyanka Raman Income 27796008 → 27486330
+    POP-01097 Theodore Lindqvist Income 19111611 → 18866056
+    POP-01098 Naomi Castellanos Income 13328657 → 13162281
+    POP-01099 Wendell Price Income 8265391 → 8166578
+    POP-01106 Priya Chandrasekaran Income 1046914 → 1023902
+    POP-01107 Daniel Yoon Income 205426 → 197903
+    POP-01108 Christine Nakamura Income 205426 → 197903
+    POP-01109 Marcus Tan Income 1836620 → 1787500
+    POP-01110 Amara Osei Income 2456889 → 2418044
+    POP-01111 Jasmine Torres Income 345204 → 339663
+    POP-01134 Camila Osman Income 645423 → 632758
+    POP-01248 Ximena Sasaki Income 116702 → 114187
+    POP-01249 Paloma Vasquez Income 361267 → 354176
+    POP-01258 Oscar Ruiz Income 1000361 → 980325
+    POP-01259 Ellis Shaw Income 1038124 → 1016124
+    POP-01260 Tara Kowalski Income 953923 → 935278
+  other Simulation_Ledger cells differing: 1107
+    POP-00001 Vinnie Keane LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00001 Vinnie Keane NetWorth 449542589 → 449542552
+    POP-00002 Amara Keane LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00003 Mark Aitken LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00004 Lucia Polito LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00005 Mags Corliss LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00007 Hal Richmond LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00008 P Slayer LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00009 Lena Carrow LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00010 Dana Reeve LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00011 Carmen Delaine LastUpdated 46365.09048108796 → 46365.10926003472
+    POP-00012 Elliot Graye LastUpdated 46365.09048108796 → 46365.10926003472
+  ok   C121: every Income that differs belongs to a POPID named in a firm's Key_Personnel, and is lower — 20 differ
+  C121 life lines: base-only 7, cand-only 7
+    ["POP-00001","Vinnie Keane","Business-Gain","Keane Mercantile returned $2058 to the line this week","Piedmont Ave",121,"",""]
+    ["POP-00018","Benji Dillon","Business-Gain","Dillon Clinic returned $7764 to the line this week","Piedmont Ave",121,"",""]
+    ["POP-00019","Isley Kelley","Business-Gain","Kelley Mercantile returned $2080 to the line this week","Rockridge",121,"",""]
+    ["POP-00789","Elias Varek","Business-Gain","Civis Systems returned $493286 to the line this week","West Oakland",121,"",""]
+    ["POP-00789","Elias Varek","Business-Gain","Varek Systems returned $36174 to the line this week","West Oakland",121,"",""]
+    ["POP-00001","Vinnie Keane","Business-Gain","Keane Mercantile returned $2021 to the line this week","Piedmont Ave",121,"",""]
+    ["POP-00018","Benji Dillon","Business-Gain","Dillon Clinic returned $7376 to the line this week","Piedmont Ave",121,"",""]
+    ["POP-00019","Isley Kelley","Business-Gain","Kelley Mercantile returned $2043 to the line this week","Rockridge",121,"",""]
+    ["POP-00789","Elias Varek","Business-Gain","Civis Systems returned $487457 to the line this week","West Oakland",121,"",""]
+    ["POP-00789","Elias Varek","Business-Gain","Varek Systems returned $35295 to the line this week","West Oakland",121,"",""]
+  C121 Neighborhood_Map rows differing: 0
+  FAIL 0 new Engine_Errors through C121
+FAILURES: 1

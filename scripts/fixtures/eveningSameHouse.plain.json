@@ -1,0 +1,344 @@
+{
+ "base": "57bd029df",
+ "plain": {
+  "0.13": {
+   "spots": [
+    {
+     "bizId": "BIZ-1",
+     "name": "Harbor Tap",
+     "neighborhood": "Jack London",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.29": {
+   "spots": [
+    {
+     "bizId": "BIZ-2",
+     "name": "Uptown Lounge",
+     "neighborhood": "Uptown",
+     "sector": "Lounge"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-12",
+     "name": "Rockridge Grill",
+     "neighborhood": "Rockridge",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-3",
+     "name": "Dock Diner",
+     "neighborhood": "Jack London",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.37": {
+   "spots": [
+    {
+     "bizId": "BIZ-6",
+     "name": "Fruitvale Cantina",
+     "neighborhood": "Fruitvale",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-3",
+     "name": "Dock Diner",
+     "neighborhood": "Jack London",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.41": {
+   "spots": [
+    {
+     "bizId": "BIZ-6",
+     "name": "Fruitvale Cantina",
+     "neighborhood": "Fruitvale",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.53": {
+   "spots": [
+    {
+     "bizId": "BIZ-8",
+     "name": "Temescal Taproom",
+     "neighborhood": "Temescal",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-5",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-3",
+     "name": "Dock Diner",
+     "neighborhood": "Jack London",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.61": {
+   "spots": [
+    {
+     "bizId": "BIZ-8",
+     "name": "Temescal Taproom",
+     "neighborhood": "Temescal",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-12",
+     "name": "Rockridge Grill",
+     "neighborhood": "Rockridge",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-3",
+     "name": "Dock Diner",
+     "neighborhood": "Jack London",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.71": {
+   "spots": [
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-3",
+     "name": "Dock Diner",
+     "neighborhood": "Jack London",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-12",
+     "name": "Rockridge Grill",
+     "neighborhood": "Rockridge",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.83": {
+   "spots": [
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-3",
+     "name": "Dock Diner",
+     "neighborhood": "Jack London",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.89": {
+   "spots": [
+    {
+     "bizId": "BIZ-13",
+     "name": "Adams Point Lounge",
+     "neighborhood": "Adams Point",
+     "sector": "Lounge"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  },
+  "0.97": {
+   "spots": [
+    {
+     "bizId": "BIZ-13",
+     "name": "Adams Point Lounge",
+     "neighborhood": "Adams Point",
+     "sector": "Lounge"
+    }
+   ],
+   "dinner": [
+    {
+     "bizId": "BIZ-12",
+     "name": "Rockridge Grill",
+     "neighborhood": "Rockridge",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-9",
+     "name": "Sports Bar & Dining",
+     "neighborhood": "Fruitvale",
+     "sector": "Sports Bar & Dining"
+    }
+   ],
+   "fast": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ]
+  }
+ },
+ "bandTopJackLondonDinners": 189
+}

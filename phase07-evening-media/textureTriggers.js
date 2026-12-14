@@ -58,6 +58,8 @@ function textureTriggerEngine_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || 'off-season';
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
 
   // Optional: recovery-aware texture rate (prevents "texture spam" on heavy days)
   var recoveryLevel = S.recoveryLevel || 'none';
@@ -269,16 +271,16 @@ function textureTriggerEngine_(ctx) {
     cappedPush(makeTrigger('COMMUNITY', 'Lake Merritt', 'community_gathering', 'Community gathering to celebrate Oakland', 'moderate'));
   }
 
-  if (sportsSeason === 'championship') {
+  if (playedPhase === 'championship') {
     cappedPush(makeTrigger('SPORTS', 'Jack London', 'championship_fever', 'Championship fever gripping the waterfront', 'high'));
     cappedPush(makeTrigger('SPORTS', 'Downtown', 'championship_anticipation', 'City-wide championship anticipation', 'high'));
     cappedPush(makeTrigger('SPORTS', '', 'team_colors_everywhere', 'Team colors visible on every block', 'high'));
     cappedPush(makeTrigger('COMMUNITY', '', 'united_fanbase', 'City united behind the team', 'high'));
-  } else if (sportsSeason === 'playoffs') {
+  } else if (playedPhase === 'playoffs') {
     cappedPush(makeTrigger('SPORTS', 'Jack London', 'playoff_energy', 'Playoff energy at sports bars and venues', 'high'));
     cappedPush(makeTrigger('SPORTS', 'Downtown', 'watch_party_crowds', 'Watch party crowds gathering', 'moderate'));
     cappedPush(makeTrigger('SPORTS', '', 'playoff_buzz', 'Playoff buzz in conversations citywide', 'moderate'));
-  } else if (sportsSeason === 'late-season') {
+  } else if (playedPhase === 'late-season') {
     cappedPush(makeTrigger('SPORTS', 'Jack London', 'pennant_race', 'Pennant race tension building', 'moderate'));
     cappedPush(makeTrigger('SPORTS', '', 'sports_chatter', 'Elevated sports chatter in the city', 'low'));
   }

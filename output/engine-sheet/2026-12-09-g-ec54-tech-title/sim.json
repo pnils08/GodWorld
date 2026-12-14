@@ -1,0 +1,582 @@
+{
+ "F1_tech_wholeword": {
+  "ledgerChanged": [],
+  "liveIncomeMovesNextFire": [],
+  "d3": {
+   "checked": 485,
+   "raised": 22,
+   "outOfSector": 117
+  },
+  "d4": {
+   "checked": 278,
+   "raised": 30
+  },
+  "businessChanged": [],
+  "genericChanged": [],
+  "settleChanged": []
+ },
+ "F2_no_sector_fallback": {
+  "ledgerChanged": [
+   {
+    "pop": "POP-00001",
+    "name": "Vinnie Keane",
+    "title": "Former Designated Hitter, Oakland A's Legend",
+    "status": "Active",
+    "tier": "1",
+    "emp": "BIZ-00005",
+    "tags": "athlete",
+    "income": "250000",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": null,
+    "priceBefore": 75400,
+    "priceAfter": null
+   },
+   {
+    "pop": "POP-00030",
+    "name": "Derek Simmons",
+    "title": "A's Marketing Director",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00005",
+    "tags": "Professional",
+    "income": "85480",
+    "fieldBefore": "Food & Culture",
+    "fieldAfter": null,
+    "priceBefore": 87700,
+    "priceAfter": 114100
+   },
+   {
+    "pop": "POP-00308",
+    "name": "Cathy Skeet",
+    "title": "Elder Tech Liaison",
+    "status": "Retired",
+    "tier": "4",
+    "emp": "BIZ-00034",
+    "tags": "The Vulnerable",
+    "income": "0",
+    "fieldBefore": "Tech & Innovation",
+    "fieldAfter": null,
+    "priceBefore": 185900,
+    "priceAfter": 70900
+   },
+   {
+    "pop": "POP-00316",
+    "name": "Chris Foster",
+    "title": "Grade Schooler",
+    "status": "Active",
+    "tier": "4",
+    "emp": "SELF_EMPLOYED",
+    "income": "0",
+    "fieldBefore": "Education",
+    "fieldAfter": null,
+    "priceBefore": null,
+    "priceAfter": null
+   },
+   {
+    "pop": "POP-00354",
+    "name": "Illy Jile",
+    "title": "Translation Services Provider",
+    "status": "Active",
+    "tier": "4",
+    "emp": "SELF_EMPLOYED",
+    "tags": "Professional",
+    "income": "76900",
+    "fieldBefore": "Small Business",
+    "fieldAfter": null,
+    "priceBefore": 76900,
+    "priceAfter": 111200
+   },
+   {
+    "pop": "POP-00554",
+    "name": "Patricia Nwosu",
+    "title": "Deputy Health Officer, Alameda County",
+    "status": "Active",
+    "tier": "4",
+    "emp": "BIZ-00022",
+    "tags": "Government & Civic",
+    "income": "123500",
+    "fieldBefore": "Healthcare",
+    "fieldAfter": null,
+    "priceBefore": 110100,
+    "priceAfter": 92800
+   },
+   {
+    "pop": "POP-00683",
+    "name": "Mark Fisher",
+    "title": "Smart City Infrastructure Planner",
+    "status": "Active",
+    "tier": "4",
+    "emp": "UNTRACKED",
+    "tags": "2041-Specific",
+    "income": "130600",
+    "fieldBefore": "Transit & Infrastructure",
+    "fieldAfter": null,
+    "priceBefore": 96400,
+    "priceAfter": 150700
+   },
+   {
+    "pop": "POP-00743",
+    "name": "Rick Dillon",
+    "title": "Grade Schooler",
+    "status": "Active",
+    "tier": "3",
+    "emp": "",
+    "tags": "student",
+    "income": "0",
+    "fieldBefore": "Education",
+    "fieldAfter": null,
+    "priceBefore": null,
+    "priceAfter": null
+   },
+   {
+    "pop": "POP-01049",
+    "name": "Sarah Huang",
+    "title": "Healthcare Director, Atlas Bay Architects",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00089",
+    "tags": "Healthcare",
+    "income": "110000",
+    "fieldBefore": "Healthcare",
+    "fieldAfter": null,
+    "priceBefore": 100100,
+    "priceAfter": 100100
+   },
+   {
+    "pop": "POP-01070",
+    "name": "Rosa Martinez",
+    "title": "Studio Assistant",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00183",
+    "tags": "Creative & Arts",
+    "income": "61500",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": null,
+    "priceBefore": 43000,
+    "priceAfter": 43000
+   },
+   {
+    "pop": "POP-01073",
+    "name": "Li Wei",
+    "title": "Studio Assistant",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00053",
+    "tags": "Creative & Arts",
+    "income": "81000",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": null,
+    "priceBefore": 42200,
+    "priceAfter": 42200
+   },
+   {
+    "pop": "POP-01092",
+    "name": "Desmond Achebe",
+    "title": "Managing Partner, Coastline Construction",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00056",
+    "tags": "Small Business",
+    "income": "84906815",
+    "fieldBefore": "Construction & Baylight",
+    "fieldAfter": null,
+    "priceBefore": 124900,
+    "priceAfter": 88000
+   },
+   {
+    "pop": "POP-01094",
+    "name": "Ignacio Zavala",
+    "title": "Managing Partner, Foothill Builders",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00059",
+    "tags": "Small Business",
+    "income": "44161742",
+    "fieldBefore": "Construction & Baylight",
+    "fieldAfter": null,
+    "priceBefore": 126600,
+    "priceAfter": 87700
+   },
+   {
+    "pop": "POP-01095",
+    "name": "Helena Voss-Adeyemi",
+    "title": "Managing Partner, Northgate Construction",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00060",
+    "tags": "Small Business",
+    "income": "36102694",
+    "fieldBefore": "Construction & Baylight",
+    "fieldAfter": null,
+    "priceBefore": 109400,
+    "priceAfter": 72700
+   },
+   {
+    "pop": "POP-01096",
+    "name": "Priyanka Raman",
+    "title": "Principal, Oakland Tech Collective",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00030",
+    "tags": "Tech & Innovation",
+    "income": "27628950",
+    "fieldBefore": "Tech & Innovation",
+    "fieldAfter": null,
+    "priceBefore": 193900,
+    "priceAfter": 193900
+   },
+   {
+    "pop": "POP-01097",
+    "name": "Theodore Lindqvist",
+    "title": "Principal, Pacific Standard Architecture",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00054",
+    "tags": "Creative & Arts",
+    "income": "19022914",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": null,
+    "priceBefore": 69300,
+    "priceAfter": 69300
+   },
+   {
+    "pop": "POP-01098",
+    "name": "Naomi Castellanos",
+    "title": "Principal, Ridgeline Studio",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00053",
+    "tags": "Small Business",
+    "income": "13248005",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": null,
+    "priceBefore": 69600,
+    "priceAfter": 77900
+   },
+   {
+    "pop": "POP-01099",
+    "name": "Wendell Price",
+    "title": "Principal, Coliseum District Development",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00029",
+    "tags": "Small Business",
+    "income": "8241179",
+    "fieldBefore": "Small Business",
+    "fieldAfter": null,
+    "priceBefore": 81700,
+    "priceAfter": 81700
+   },
+   {
+    "pop": "POP-01107",
+    "name": "Daniel Yoon",
+    "title": "Co-Founder, Gridiron Analytics",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00008",
+    "tags": "Tech & Innovation",
+    "income": "199017",
+    "fieldBefore": "Tech & Innovation",
+    "fieldAfter": null,
+    "priceBefore": 192700,
+    "priceAfter": 192700
+   },
+   {
+    "pop": "POP-01108",
+    "name": "Christine Nakamura",
+    "title": "Co-Founder, Gridiron Analytics",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00008",
+    "tags": "Tech & Innovation",
+    "income": "199017",
+    "fieldBefore": "Tech & Innovation",
+    "fieldAfter": null,
+    "priceBefore": 194400,
+    "priceAfter": 194400
+   },
+   {
+    "pop": "POP-01171",
+    "name": "Naomi Fairweather",
+    "title": "Chief Medical Officer",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00015",
+    "tags": "Healthcare",
+    "income": "127400",
+    "fieldBefore": "Healthcare",
+    "fieldAfter": null,
+    "priceBefore": 105100,
+    "priceAfter": 105100
+   },
+   {
+    "pop": "POP-01183",
+    "name": "Rosalind Achterberg",
+    "title": "Superintendent of Schools",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00016",
+    "tags": "Education",
+    "income": "96200",
+    "fieldBefore": "Education",
+    "fieldAfter": null,
+    "priceBefore": 108200,
+    "priceAfter": 108200
+   },
+   {
+    "pop": "POP-01187",
+    "name": "Thuy Pham-Larsen",
+    "title": "Special Education Director",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00016",
+    "tags": "Education",
+    "income": "102800",
+    "fieldBefore": "Education",
+    "fieldAfter": null,
+    "priceBefore": 86400,
+    "priceAfter": 86400
+   },
+   {
+    "pop": "POP-01212",
+    "name": "Marisol Quintero",
+    "title": "BART Train Conductor",
+    "status": "Active",
+    "tier": "4",
+    "emp": "BIZ-00014",
+    "tags": "Transit & Infrastructure",
+    "income": "111912",
+    "fieldBefore": "Transit & Infrastructure",
+    "fieldAfter": null,
+    "priceBefore": 80500,
+    "priceAfter": 80500
+   },
+   {
+    "pop": "POP-01213",
+    "name": "Darnell Oyelaran",
+    "title": "BART Train Operator",
+    "status": "Active",
+    "tier": "4",
+    "emp": "BIZ-00014",
+    "tags": "Transit & Infrastructure",
+    "income": "111912",
+    "fieldBefore": "Transit & Infrastructure",
+    "fieldAfter": null,
+    "priceBefore": 85600,
+    "priceAfter": 85600
+   }
+  ],
+  "liveIncomeMovesNextFire": [
+   {
+    "pop": "POP-00354",
+    "from": "76900",
+    "to": 111200
+   },
+   {
+    "pop": "POP-00683",
+    "from": "130600",
+    "to": 150700
+   }
+  ],
+  "d3": {
+   "checked": 485,
+   "raised": 22,
+   "outOfSector": 115
+  },
+  "d4": {
+   "checked": 278,
+   "raised": 32
+  },
+  "businessChanged": [],
+  "genericChanged": [
+   {
+    "occ": "Co-Founder, Gridiron Analytics",
+    "before": 180500,
+    "after": null
+   },
+   {
+    "occ": "Co-Founder, Gridiron Analytics",
+    "before": 182300,
+    "after": null
+   }
+  ],
+  "settleChanged": [
+   {
+    "t": "Hospital Orderly",
+    "fieldBefore": "Healthcare",
+    "fieldAfter": null,
+    "before": 90800,
+    "after": null
+   },
+   {
+    "t": "Food Bank Helper",
+    "fieldBefore": "Food & Culture",
+    "fieldAfter": null,
+    "before": 51600,
+    "after": null
+   },
+   {
+    "t": "Studio Assistant",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": null,
+    "before": 41300,
+    "after": null
+   }
+  ]
+ },
+ "F3_skilltags_before_keywords": {
+  "ledgerChanged": [
+   {
+    "pop": "POP-00030",
+    "name": "Derek Simmons",
+    "title": "A's Marketing Director",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00005",
+    "tags": "Professional",
+    "income": "85480",
+    "fieldBefore": "Food & Culture",
+    "fieldAfter": "Food & Culture",
+    "priceBefore": 87700,
+    "priceAfter": 114100
+   },
+   {
+    "pop": "POP-00308",
+    "name": "Cathy Skeet",
+    "title": "Elder Tech Liaison",
+    "status": "Retired",
+    "tier": "4",
+    "emp": "BIZ-00034",
+    "tags": "The Vulnerable",
+    "income": "0",
+    "fieldBefore": "Tech & Innovation",
+    "fieldAfter": "Tech & Innovation",
+    "priceBefore": 185900,
+    "priceAfter": 70900
+   },
+   {
+    "pop": "POP-00354",
+    "name": "Illy Jile",
+    "title": "Translation Services Provider",
+    "status": "Active",
+    "tier": "4",
+    "emp": "SELF_EMPLOYED",
+    "tags": "Professional",
+    "income": "76900",
+    "fieldBefore": "Small Business",
+    "fieldAfter": "Small Business",
+    "priceBefore": 76900,
+    "priceAfter": 111200
+   },
+   {
+    "pop": "POP-00554",
+    "name": "Patricia Nwosu",
+    "title": "Deputy Health Officer, Alameda County",
+    "status": "Active",
+    "tier": "4",
+    "emp": "BIZ-00022",
+    "tags": "Government & Civic",
+    "income": "123500",
+    "fieldBefore": "Healthcare",
+    "fieldAfter": "Healthcare",
+    "priceBefore": 110100,
+    "priceAfter": 92800
+   },
+   {
+    "pop": "POP-00683",
+    "name": "Mark Fisher",
+    "title": "Smart City Infrastructure Planner",
+    "status": "Active",
+    "tier": "4",
+    "emp": "UNTRACKED",
+    "tags": "2041-Specific",
+    "income": "130600",
+    "fieldBefore": "Transit & Infrastructure",
+    "fieldAfter": "Transit & Infrastructure",
+    "priceBefore": 96400,
+    "priceAfter": 150700
+   },
+   {
+    "pop": "POP-01092",
+    "name": "Desmond Achebe",
+    "title": "Managing Partner, Coastline Construction",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00056",
+    "tags": "Small Business",
+    "income": "84906815",
+    "fieldBefore": "Construction & Baylight",
+    "fieldAfter": "Construction & Baylight",
+    "priceBefore": 124900,
+    "priceAfter": 88000
+   },
+   {
+    "pop": "POP-01094",
+    "name": "Ignacio Zavala",
+    "title": "Managing Partner, Foothill Builders",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00059",
+    "tags": "Small Business",
+    "income": "44161742",
+    "fieldBefore": "Construction & Baylight",
+    "fieldAfter": "Construction & Baylight",
+    "priceBefore": 126600,
+    "priceAfter": 87700
+   },
+   {
+    "pop": "POP-01095",
+    "name": "Helena Voss-Adeyemi",
+    "title": "Managing Partner, Northgate Construction",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00060",
+    "tags": "Small Business",
+    "income": "36102694",
+    "fieldBefore": "Construction & Baylight",
+    "fieldAfter": "Construction & Baylight",
+    "priceBefore": 109400,
+    "priceAfter": 72700
+   },
+   {
+    "pop": "POP-01098",
+    "name": "Naomi Castellanos",
+    "title": "Principal, Ridgeline Studio",
+    "status": "Active",
+    "tier": "3",
+    "emp": "BIZ-00053",
+    "tags": "Small Business",
+    "income": "13248005",
+    "fieldBefore": "Creative & Arts",
+    "fieldAfter": "Creative & Arts",
+    "priceBefore": 69600,
+    "priceAfter": 77900
+   }
+  ],
+  "liveIncomeMovesNextFire": [
+   {
+    "pop": "POP-00354",
+    "from": "76900",
+    "to": 111200
+   },
+   {
+    "pop": "POP-00683",
+    "from": "130600",
+    "to": 150700
+   }
+  ],
+  "d3": {
+   "checked": 485,
+   "raised": 22,
+   "outOfSector": 117
+  },
+  "d4": {
+   "checked": 278,
+   "raised": 32
+  },
+  "businessChanged": [],
+  "genericChanged": [],
+  "settleChanged": []
+ }
+}

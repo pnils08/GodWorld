@@ -1,0 +1,31 @@
+live headers 19 | notes written: main 19 branch 19
+
+## Team Record
+- was: W-L after this event, e.g. 39-16 (a playoff series record like 3-1 is fine). Sets the base of the team's city sports sentiment. Required on game-result rows.
++ now: W-L after this event, e.g. 39-16 (a playoff series record like 3-1 is fine). Required on game-result rows. Sets the casino's odds on the next game and goes to the newsroom. City sports mood is priced from this Cycle's WeekRecord games, the round (SeasonType) and how the results went — this column does not enter it.
+
+## HomeNeighborhood
+- was: Optional. Where this event lands: that neighborhood counts as a game day for transit, and the team's game-day crowd goes there in the evening crowd map. Use one of the 22 map neighborhoods (Montclair is Piedmont Ave, Old Oakland is Downtown). For the crowd, a blank row keeps the team's last neighborhood; transit reads only this Cycle's rows.
++ now: Optional. Goes to the newsroom and the world-view map. The engine does not read it: game-day transit and the game-day crowd go to the club's own stadium on a home week, nowhere on an away week. Use one of the 22 map neighborhoods (Montclair is Piedmont Ave, Old Oakland is Downtown).
+
+## FanSentiment
+- was: How the fanbase feels. Moves city sports sentiment: electric/euphoric +, high/confident/excited slight +, uncertain/anxious slight −, low/apathetic/disappointed −, frustrated/angry/hostile − −; neutral/moderate 0.
++ now: How the fanbase feels. Goes to the newsroom. City sports mood is priced from this Cycle's WeekRecord games, the round (SeasonType) and how the results went — this column does not enter it.
+
+## FranchiseStability
+- was: Franchise health (stable … relocating). Goes to the newsroom. The engine parses it but nothing uses the result yet (sports plan Tasks 3–4).
++ now: Franchise health (stable … relocating). Goes to the newsroom; moves nothing in the engine.
+
+## EconomicFootprint
+- was: The team's economic pull (booming … declining). Adds or trims a little game-day crowd in the team's neighborhood; the rest goes to the newsroom.
++ now: The team's economic pull (booming … declining). Goes to the newsroom; moves nothing in the engine.
+
+## CommunityInvestment
+- was: How present the team is in the community (active … absent). Goes to the newsroom. The engine parses it but nothing uses the result yet (sports plan Tasks 3–4).
++ now: How present the team is in the community (active … absent). Goes to the newsroom; moves nothing in the engine.
+
+## MediaProfile
+- was: How far the story travels. Scales the team's city sports sentiment: local ×0.8, regional ×1.0, national/international ×1.5.
++ now: How far the story travels. Goes to the newsroom. City sports mood is priced from this Cycle's WeekRecord games, the round (SeasonType) and how the results went — this column does not enter it.
+
+unchanged notes: 12

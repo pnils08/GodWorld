@@ -27,7 +27,6 @@
  * Calculates:
  * - nightShiftLoad
  * - eveningTraffic
- * - nightlifeVolume
  * - eveningSafety
  * - weatherImpact
  * - crowdMap (Oakland neighborhoods)
@@ -209,7 +208,7 @@ function buildCityEveningSystems_(ctx) {
   S.weatherType = weather.type || "clear";
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // NIGHTLIFE VOLUME (0–10)
+  // EVENING VOLUME SCORE (0–10) — local; drives the crowd map and volumeScore
   // ═══════════════════════════════════════════════════════════════════════════
   var volume = 4;
 
@@ -258,7 +257,8 @@ function buildCityEveningSystems_(ctx) {
   if (culturalActivity >= 1.4) volume += 1;
 
   volume = clamp(volume, 0, 10);
-  S.nightlifeVolume = volume;
+  // engine.387: this score stays local (crowd map below, volumeScore). S.nightlifeVolume is the
+  // nightlife object's own number (buildNightLife.js), the one the vibe, food and streaming read.
 
   // ═══════════════════════════════════════════════════════════════════════════
   // EVENING SAFETY ATMOSPHERE
@@ -460,7 +460,7 @@ function buildCityEveningSystems_(ctx) {
  * Outputs:
  * - nightShiftLoad: Active night shift workers
  * - eveningTraffic: light | moderate | heavy | gridlock
- * - nightlifeVolume: 0-10 scale
+ * - eveningSystemsCalendarContext.volumeScore: 0-10 scale (local; S.nightlifeVolume is buildNightLife's, engine.387)
  * - eveningSafety: calm | normal | cautious | uneasy | tense | festive-crowded | celebratory | art-walk-energy
  * - weatherImpact: Weather impact modifier
  * - weatherType: Current weather type

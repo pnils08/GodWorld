@@ -212,10 +212,14 @@ function runGenerationalEngine_(ctx) {
   // Validate at engine entry so a missing key fails before a death can emit an
   // unpersistable/defaulted cascade. getGriefConfig_ caches on ctx.
   getGriefConfig_(ctx);
+  // engine.396 Task 1: the graduation line, read before any row moves (a graduation is a rare roll — a read
+  // inside it would let a missing dial pass most Cycles unseen).
+  var graduationFourYearAt = graduationFourYearAt_(ctx);
   // engine.369 Cut 2: both pension dials are read before any row moves. A throw inside the loop would leave a
   // citizen Retired at full pay (the phase wrapper logs the error and the Cycle goes on to commit).
   pensionShareFor_(ctx, 'ENGINE');
   pensionShareFor_(ctx, 'CIVIC');
+  var catchUpDials = retireeCatchUpDials_(ctx); // engine.369 Task 3: read with the pension dials, before any row moves
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return;
@@ -254,6 +258,12 @@ function runGenerationalEngine_(ctx) {
   var iIncomeRet = idx("Income"), iEmpRet = idx("EmployerBizId"), iFormerEmp = idx("FormerEmployerBizId");
   var iRoleRet = idx("RoleType"), iStageRet = idx("CareerStage");
   var iSpouseG = idx("SpouseId");   // engine.339 — a spouse on the ledger is a parent too; both inside the window
+  // infrastructure.22: Status, LifeHistory and LastUpdated are written unguarded below (and in applyMilestone_);
+  // a missing column made row[-1] = ... a silent loss. Refused by name before any row moves.
+  var mustCols22 = { Status: iStatus, LifeHistory: iLife, LastUpdated: iLastU };
+  var absent22 = [];
+  for (var mk22 in mustCols22) if (mustCols22.hasOwnProperty(mk22) && mustCols22[mk22] < 0) absent22.push(mk22);
+  if (absent22.length) throw new Error('runGenerationalEngine_: Simulation_Ledger missing ' + absent22.join(', '));
 
   // LifeHistory_Log handle removed S204 B2 — appends route through queueAppendIntent_.
   var cycle = (ctx.summary && ctx.summary.cycleId) || (ctx.config && ctx.config.cycleCount) || 0;
@@ -298,6 +308,19 @@ function runGenerationalEngine_(ctx) {
   };
 
   var updatedRows = {};
+
+  // engine.369 Task 3: the citizens already Retired come onto retirement terms at the one Cycle the dial names,
+  // before the event loop (so a row retired by the die this Cycle is not in it; its cells come from the event).
+  var catchUp = runRetireeCatchUp_(ctx, catchUpDials, {
+    pop: iPopID, status: iStatus, life: iLife, lastU: iLastU, first: iFirst, last: iLast, hood: iNeighborhood,
+    tier: iTier, clock: iClock, econ: idx("EconomicProfileKey"), income: iIncomeRet, employer: iEmpRet,
+    former: iFormerEmp, role: iRoleRet, stage: iStageRet, tags: iSkillTags
+  }, cycle, calendarContext);
+  for (var cu = 0; cu < catchUp.rows.length; cu++) updatedRows[catchUp.rows[cu]] = true;
+  if (catchUp.ran) {
+    ctx.summary.retireeCatchUp = catchUp.counts;
+    Logger.log('engine.369 Task 3 catch-up C' + cycle + ': ' + JSON.stringify(catchUp.counts));
+  }
 
   // ── engine.70 W-3 (S327): heat-wave health entry ─────────────────────────
   // A salient heat_wave (applyWeatherModel PART 13, Phase 2) hospitalizes 1-2
@@ -530,7 +553,7 @@ function runGenerationalEngine_(ctx) {
         // Education loop (S409): the event WRITES the credential — one writer,
         // one cell. applyMilestone_ appends the single LifeHistory line.
         if (iEducationLevel >= 0) {
-          var earned = graduationCredential_(row[iEducationLevel], iSchoolQuality >= 0 ? row[iSchoolQuality] : '', iSkillTags >= 0 ? row[iSkillTags] : '');
+          var earned = graduationCredential_(row[iEducationLevel], iSchoolQuality >= 0 ? row[iSchoolQuality] : '', iSkillTags >= 0 ? row[iSkillTags] : '', graduationFourYearAt);
           if (earned) { row[iEducationLevel] = earned; gradResult.credential = earned; }
         }
         ctx.summary.generationalEvents.push(applyMilestone_(
@@ -1013,12 +1036,24 @@ function graduationTradeTrack_(skillTags) {
   var first = String(skillTags || '').split('|')[0].trim();
   return !!(first && GRADUATION_TRADE_FIELDS_[first]);
 }
-function graduationCredential_(current, schoolQuality, skillTags) {
+// engine.396 Task 1: the four-year line is World_Config graduationFourYearAt (seeded 8, the value this
+// function carried). A missing, blank or out-of-range cell throws by name (ADR-0015).
+function graduationFourYearAt_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.graduationFourYearAt : null;
+  var v = (raw == null || String(raw).trim() === '' || typeof raw === 'boolean') ? NaN : Number(raw); // a blank cell is missing, not 0
+  if (!isFinite(v) || v < 0 || v > 11) {
+    throw new Error('engine.396: World_Config graduationFourYearAt missing or outside 0..11 (' + raw + ') — ensureEngine396Config_ did not run (ADR-0015)');
+  }
+  return v;
+}
+function graduationCredential_(current, schoolQuality, skillTags, fourYearAt) {
   var cur = String(current || '').trim();
   if (cur === 'hs-diploma') {
     if (graduationTradeTrack_(skillTags)) return 'trade-cert';   // engine.149: the field aims the credential
-    // The four-year track needs the school behind it; otherwise the associate's.
-    return (Number(schoolQuality) >= 8) ? 'bachelors' : 'associates';
+    // The four-year track needs the school behind it; otherwise the associate's. The line is the caller's
+    // dial read — no default here (a call without it throws rather than award on a guess).
+    if (typeof fourYearAt !== 'number' || !isFinite(fourYearAt)) throw new Error('graduationCredential_: fourYearAt required (World_Config graduationFourYearAt)');
+    return (Number(schoolQuality) >= fourYearAt) ? 'bachelors' : 'associates';
   }
   if (Object.prototype.hasOwnProperty.call(GRADUATION_LADDER_, cur)) return GRADUATION_LADDER_[cur];
   return null; // unknown token: record the event, never overwrite what we cannot read
@@ -1174,6 +1209,10 @@ function checkBirth_(ctx, popId, age, lifeHistory, cal, hasHousehold, marital, h
     c *= HERITAGE_BIRTH_MULT[hTier];
   }
 
+  // engine.286 N31: a stated CHILD aim weights this citizen's chance by the climb odds, before the
+  // floor (1 with no aim, a blocked aim, or Phase5-Maneuver not run). The draw is the same one.
+  if (typeof maneuverAimFactor_ === 'function') c *= maneuverAimFactor_(ctx, popId, 'child', 'child');
+
   if (c < 0.0005) c = 0.0005;
   if (!chance_(ctx, c)) return null;
 
@@ -1267,7 +1306,16 @@ function createChildRow_(ctx, parentRowIdx, cycle) {
   var addChild = function(pRow) {
     if (iChildren < 0 || !pRow) return;
     var list = [];
-    try { list = JSON.parse(pRow[iChildren] || "[]"); } catch (e) {}
+    // infrastructure.22: a ChildrenIds cell that will not parse was overwritten with this child alone — every earlier
+    // child dropped off the parent. Now the cell is left as it was and the missed link is logged (the child is still
+    // born and still carries ParentIds). A blank cell still starts the list.
+    try { list = JSON.parse(pRow[iChildren] || "[]"); } catch (e) {
+      var kidsUnread = new Error('ChildrenIds on ' + pRow[iPop] + ' does not parse (' + e.message + ') — ' + childId +
+        ' not added to it; the cell left as it was');
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Generational', kidsUnread);
+      else Logger.log(kidsUnread.message);
+      return;
+    }
     if (!Array.isArray(list)) list = [];
     list.push(childId);
     pRow[iChildren] = JSON.stringify(list);
@@ -1296,10 +1344,20 @@ function createChildRow_(ctx, parentRowIdx, cycle) {
         for (var hr = 1; hr < hv.length; hr++) {
           if (hv[hr][cId] !== hhId) continue;
           var mem = [];
-          try { mem = JSON.parse(hv[hr][cMem] || "[]"); } catch (e) {}
-          if (!Array.isArray(mem)) mem = [];
-          mem.push(childId);
-          hSheet.getRange(hr + 1, cMem + 1).setValue(JSON.stringify(mem));
+          // infrastructure.22: a Members cell that will not parse was overwritten with this child alone. Now that one
+          // write is skipped (the cell left as it was) and logged; the HouseholdType write below runs as before.
+          var memUnread = null;
+          try { mem = JSON.parse(hv[hr][cMem] || "[]"); } catch (e) { memUnread = e; }
+          if (memUnread) {
+            var memErr = new Error('Household_Ledger Members on ' + hhId + ' does not parse (' + memUnread.message + ') — ' +
+              childId + ' not added to it; the cell left as it was');
+            if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Generational', memErr);
+            else Logger.log(memErr.message);
+          } else {
+            if (!Array.isArray(mem)) mem = [];
+            mem.push(childId);
+            hSheet.getRange(hr + 1, cMem + 1).setValue(JSON.stringify(mem));
+          }
           if (cType >= 0) hSheet.getRange(hr + 1, cType + 1).setValue("family");
           break;
         }
@@ -1468,6 +1526,139 @@ function applyRetirementLife_(ctx, row, tier, ix) {
   }
   if (ix.stage >= 0) row[ix.stage] = 'retired';
   return out;
+}
+
+/**
+ * engine.369 Task 3 (builder rulings 1, 2, 7, 8, 9 on 2026-12-08; 12-15 on 2026-12-09) — the citizens already
+ * Retired are brought onto the terms a retirement now carries, once, at the Cycle World_Config retireeCatchUpCycle
+ * names. For every row with Status Retired at that fire:
+ *   line      no bare Retirement line in the cell, LifeHistory_Log or LifeHistory_Archive, and no line from this pass: one quiet
+ *             "[Retired] Retired from <old title>, some time back." ("no mood change": Retired is {} in the dial map;
+ *             the owed-wake reader keys on the bare Retirement tag only, so it wakes no one)
+ *   employer  a non-blank key moves to FormerEmployerBizId and blanks — not on a retireeKeepsJob row
+ *   title     "Retired <title>" unless it already begins retired / former / ex- — not on a retireeKeepsJob row
+ *   pension   Tier 3-4, not GAME / SPORTS_OVERRIDE: employer moved here and Income above 0 -> Income x share
+ *             (Simone Cleng, Inga Creator); Income 0 -> the old title's going rate on the row's own profile x share,
+ *             the SkillTags fallback placing a title the table cannot (ruling 14). Anything else: Income untouched.
+ *   stage     CareerStage retired
+ * Repeat-safe on a re-fire of the same Cycle: the line is in the cell, the key is already blank, Income is above 0.
+ * Reads LifeHistory_Log and LifeHistory_Archive (POPID through EventTag) at that Cycle only. Draws nothing from ctx.rng. Returns { rows: [indexes moved] }.
+ */
+function retireeCatchUpDials_(ctx) {
+  var c = ctx && ctx.config ? ctx.config : {};
+  var rawCycle = c.retireeCatchUpCycle;
+  var at = (rawCycle == null || String(rawCycle).trim() === '') ? NaN : Number(rawCycle);
+  if (isNaN(at) || at < 0 || Math.floor(at) !== at) throw new Error('engine.369: World_Config retireeCatchUpCycle missing or not a whole number — ensureEngine369Config_ did not run (ADR-0015)');
+  var rawKeep = c.retireeKeepsJob;
+  if (rawKeep == null || String(rawKeep).trim() === '') throw new Error('engine.369: World_Config retireeKeepsJob missing — ensureEngine369Config_ did not run (ADR-0015)');
+  var keep = {};
+  String(rawKeep).split(',').forEach(function (p) { p = p.trim(); if (p) keep[p] = true; });
+  return { cycle: at, keep: keep };
+}
+
+function retireeOldTitle_(title) {
+  var t = String(title == null ? '' : title).trim();
+  var prev = null;
+  while (t !== prev) { prev = t; t = t.replace(/^(retired|former|ex-)\s*/i, '').trim(); }
+  return t;
+}
+
+function retireeCatchUpLine_(title) {
+  var old = retireeOldTitle_(title);
+  return old ? 'Retired from ' + old + ', some time back.' : 'Retired some time back.';
+}
+
+// POPIDs with a bare Retirement / Retired row on LifeHistory_Log or LifeHistory_Archive. The cell folds old lines
+// away and the log's Phase-11 trim (archiveLifeHistory.js, past 12,000 rows) moves every Cycle older than 12 to the
+// archive — on C119 live the archive holds the only retirement line of six of the 41 (agy review 2026-12-08 §1).
+// The log is required; the archive exists only once a trim has run, so a missing archive is read as empty and
+// counted (archiveRead false), never guessed.
+function retireeLoggedRetirements_(ctx) {
+  var out = {}, read = { log: 0, archive: 0, archiveRead: false };
+  var tabs = ['LifeHistory_Log', 'LifeHistory_Archive'];
+  for (var k = 0; k < tabs.length; k++) {
+    var sh = ctx.ss ? ctx.ss.getSheetByName(tabs[k]) : null;
+    if (!sh) {
+      if (k === 0) throw new Error('engine.369 Task 3: LifeHistory_Log not found — the catch-up cannot tell who already has a line');
+      continue;
+    }
+    var lastRow = sh.getLastRow();
+    if (k === 1) read.archiveRead = true;
+    if (lastRow < 2) continue;
+    var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    var iP = head.indexOf('POPID'), iT = head.indexOf('EventTag');
+    if (iP < 0 || iT < 0) throw new Error('engine.369 Task 3: ' + tabs[k] + ' has no POPID / EventTag column');
+    var lo = Math.min(iP, iT), span = Math.abs(iP - iT) + 1;
+    var vals = sh.getRange(2, lo + 1, lastRow - 1, span).getValues();
+    for (var r = 0; r < vals.length; r++) {
+      var tag = String(vals[r][iT - lo] == null ? '' : vals[r][iT - lo]).trim();
+      if (/^(Retirement|Retired)$/i.test(tag)) { out[String(vals[r][iP - lo]).trim()] = true; if (k === 0) read.log++; else read.archive++; }
+    }
+  }
+  return { byPop: out, read: read };
+}
+
+function runRetireeCatchUp_(ctx, dials, ix, cycle, cal) {
+  var moved = [];
+  var counts = { retired: 0, lines: 0, employers: 0, titles: 0, pensions: 0, kept: 0, archiveRead: false };
+  if (!dials.cycle || Number(cycle) !== dials.cycle) return { rows: moved, counts: counts, ran: false };
+  var rows = ctx.ledger.rows, header = ctx.ledger.headers;
+  var found = retireeLoggedRetirements_(ctx), logged = found.byPop;
+  counts.archiveRead = found.read.archiveRead;
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    if (String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase() !== 'retired') continue;
+    counts.retired++;
+    var popId = String(row[ix.pop] || '').trim();
+    var changed = false;
+    var life = ix.life >= 0 ? String(row[ix.life] || '') : '';
+    var kept = !!dials.keep[popId];
+    if (kept) counts.kept++;
+    var titleBefore = ix.role >= 0 ? String(row[ix.role] == null ? '' : row[ix.role]).trim() : '';
+
+    // line
+    if (ix.life >= 0 && life.indexOf('[Retirement]') < 0 && life.indexOf('[Retired]') < 0 && !logged[popId]) {
+      var name = ((ix.first >= 0 ? row[ix.first] : '') + ' ' + (ix.last >= 0 ? row[ix.last] : '')).trim();
+      applyMilestone_(ctx, row, ix.life, ix.lastU, { tag: 'Retired', description: retireeCatchUpLine_(titleBefore) },
+        name, popId, ix.hood >= 0 ? row[ix.hood] : '', cycle, cal);
+      counts.lines++; changed = true;
+    }
+
+    // employer
+    var movedEmployer = false;
+    if (!kept && ix.employer >= 0 && ix.former >= 0) {
+      var key = String(row[ix.employer] == null ? '' : row[ix.employer]).trim();
+      if (key) { row[ix.former] = key; row[ix.employer] = ''; movedEmployer = true; counts.employers++; changed = true; }
+    }
+
+    // title
+    if (!kept && ix.role >= 0 && titleBefore && !/^(retired|former|ex-)/i.test(titleBefore)) {
+      row[ix.role] = 'Retired ' + titleBefore; counts.titles++; changed = true;
+    }
+
+    // pension
+    var mode = ix.clock >= 0 ? String(row[ix.clock] || '').trim().toUpperCase() : '';
+    var sports = mode === 'GAME' || (ix.econ >= 0 && String(row[ix.econ] || '').trim() === 'SPORTS_OVERRIDE');
+    var t = Number(row[ix.tier]);
+    if (ix.income >= 0 && !sports && t !== 1 && t !== 2) {
+      var income = Number(row[ix.income]) || 0;
+      var pension = null;
+      if (movedEmployer && income > 0) {
+        pension = Math.round(income * pensionShareFor_(ctx, mode));
+      } else if (income === 0) {
+        var ref = jobReferencePay_(retireeOldTitle_(titleBefore), ix.tags >= 0 ? row[ix.tags] : '', 'senior', popId,
+          payProfileFromRow_(header, row, null));
+        if (ref > 0) pension = Math.round(ref * pensionShareFor_(ctx, mode));
+      }
+      if (pension != null && pension !== income) { row[ix.income] = pension; counts.pensions++; changed = true; }
+    }
+
+    // stage
+    if (ix.stage >= 0 && String(row[ix.stage] || '').trim().toLowerCase() !== 'retired') { row[ix.stage] = 'retired'; changed = true; }
+
+    if (changed) moved.push(r);
+  }
+  return { rows: moved, counts: counts, ran: true };
 }
 
 function checkDeath_(ctx, popId, age, lifeHistory, tier, cal) {
@@ -1888,7 +2079,7 @@ function applyMilestone_(ctx, row, iLife, iLastU, milestone, name, popId, neighb
   var line = stamp + " — [" + milestone.tag + "] " + milestone.description;
 
   row[iLife] = existing ? existing + "\n" + line : line;
-  row[iLastU] = ctx.now;
+  row[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
 
   // S204 B2: queue baseline 7-col log entry. Holiday + season extras dropped
   // (cols H, I deliberately unnamed on LifeHistory_Log per Mike directive);

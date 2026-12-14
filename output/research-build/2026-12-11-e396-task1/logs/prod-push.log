@@ -1,0 +1,10 @@
+PROD pull = stage 116
+4 files changed vs stage 116; staged tree = the bench manifest (arm b); manifest /root/GodWorld/output/research-build/2026-12-11-e396-task1/stage117.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @251 - stage 116: engine.395 — chaos reaches the right desk; chaos lines from the line library (8 files at eaa89d007)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-11-e396-task1/stage117.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @252
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @252 - stage 117: engine.396 Task 1 — the child own school score; birthday bands and graduation line on World_Config (4 files at 861f4f405)
+PUSHED_AT Fri Dec 11 01:44:08 CST 2026

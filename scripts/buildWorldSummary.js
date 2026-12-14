@@ -146,15 +146,10 @@ function classifyDelta(curr, prev) {
 // SECTION EMITTERS
 // ============================================================================
 
-// The engine's S.sportsSeason is NOT a season — it is an atmosphere off-switch
-// that happens to be spelled "off-season" (applySportsSeason.js:77 forces it
-// whenever the feed HAS entries, so ~40 downstream files stop synthesizing
-// playoff texture; the companion boolean sportsAtmosphereEnabled carries the
-// same signal honestly). Printing that sentinel here told every reader of this
-// document — including every citizen-voice prompt via lib/mags.loadWorldState —
-// that there is no baseball, while the Sports section of the SAME file showed
-// the A's two games from the end of the year. Read the real label off the feed
-// rows this script already loads.
+// The engine's S.sportsSeason is one city-wide word: the deepest phase across
+// both clubs on a feed week, "off-season" when the feed has no rows this Cycle
+// (applySportsSeason_). It is not printed here; this header reads each club's
+// label off the feed rows this script already loads.
 // PER TEAM, never one global string. Oakland runs two franchises on separate
 // calendars — at C104 the A's are late-season while the Oaks are in preseason.
 // A single world-wide "sports season" value is wrong for at least one of them
@@ -225,22 +220,23 @@ function emitHeader(cycle, rileyCurr, calendar, sportsRows) {
  * same censusTrail the health slices use, so the summary and the desks' packets
  * carry one number per fact. Before this it counted open Hospital_Ledger rows —
  * tracked patients only — and printed "0 in care" over a census of 75 (C111).
- * No load %: the census counts the 22-hood table, and hospitalBaseCapacity (100)
- * is the tracked scale (2026-09-30 ruling: never read city-scale occupancy
+ * No load %: the census counts every resident of the 22 hoods (method cj-3,
+ * pipeline.133 — the hood table sums to the city), and hospitalBaseCapacity (100)
+ * is a tracked-scale number (2026-09-30 ruling: never read city-scale occupancy
  * against a tracked-scale capacity). Null when the cycle has no city row.
  */
 function hospitalCensusFor(censusRows, cycle) {
   const city = censusTrail(censusRows, cycle, 'hospital').city;
   if (!city) return null;
   if (!city.complete) return { complete: false, completeness: city.completeness };
-  return { complete: true, admissions: city.intakes, inCare: city.closing, tracked: city.trackedOcc, beds: city.beds };
+  // p133: the city's numbers only — the census's tracked count is not carried into the summary.
+  return { complete: true, admissions: city.intakes, inCare: city.closing, beds: city.beds };
 }
 
-/** The census in the care trail's words: "37 admissions, 75 in care at the close (0 tracked), 75 beds occupied". */
+/** The census in the care trail's words: "37 admissions, 75 in care at the close, 75 beds occupied". */
 function hospitalCensusText(h) {
   if (!h.complete) return `census ${h.completeness} this cycle — numbers withheld`;
   return `${h.admissions} admission${h.admissions === 1 ? '' : 's'}, ${h.inCare} in care at the close` +
-    (h.tracked != null ? ` (${h.tracked} tracked)` : '') +
     (h.beds != null ? `, ${h.beds} beds occupied` : '');
 }
 
@@ -491,7 +487,8 @@ function emitEveningTexture(rileyCurr) {
     `- **Evening media TV:** ${tvList}`,
     `- **Evening media movies:** ${moviesList}`,
     `- **Sports broadcast:** ${eveningMedia.sportsBroadcast || '—'}`,
-    `- **Streaming trend:** ${eveningMedia.streaming || '—'}`,
+    // engine.387: '(none)' is the producer's word for no stream (sportsStreaming.js); it prints as no value.
+    `- **Streaming trend:** ${(eveningMedia.streaming && eveningMedia.streaming !== '(none)') ? eveningMedia.streaming : '—'}`,
     `- **Food trend:** ${eveningFood.trend || '—'}`,
     ''
   ];

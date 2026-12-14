@@ -168,10 +168,14 @@ let lastVoiceTrace = [], lastVoiceModel = '';
 // 5 s), its log lines. One retry after a short wait: a provider error, timeout or empty reply is usually transient (the
 // 2026-10-12 midday wake lost its citizen to one); a key limit is not. The retry goes to the citizen's second model
 // (pipeline.124), so one family's outage does not cost the wake.
+// The raw call is the writer's own (required here as voiceOnce did): an anthropic/* model goes direct to Anthropic when
+// GODWORLD_CLAUDE_DIRECT=1, as before the move (Mags, POP-00005, on her own Sonnet). The interviews and the exchange do
+// not require the writer (agy F1: its argv / seat-file reads at load) and stay on the lib's OpenRouter call.
 const { speak } = require('../lib/citizenVoiceCall');
 async function generateVoice(system, user, maxTokens, popId) {
+  const dw = require('./cron-desk-writer');
   const r = await speak({ popId, system, user, maxTokens: maxTokens || VOICE_TOKENS, temperature: 0.85, memory: true,
-    models: voiceModelsFor(popId), cls: 'W1', timeoutMs: 120000, busyWaitsMs: [], log: logLine });
+    models: voiceModelsFor(popId), cls: 'W1', timeoutMs: 120000, busyWaitsMs: [], log: logLine, callRaw: dw.callOpenRouterRaw });
   lastVoiceTrace = r.searches; lastVoiceModel = r.model;
   return r.text;
 }

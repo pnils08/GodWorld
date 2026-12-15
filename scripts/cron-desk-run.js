@@ -1796,6 +1796,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
   const niaExec = (name, input) => name === 'undocked_history' ? require('./undockedHistory').readHistory(input, Number(cycle))
     : name === 'citizen_lookup' ? W.toolCitizenLookup({ name: input && input.name })
     : name === 'canon_recall' ? W.toolCanonRecall(input, Number(cycle)) : 'tool unavailable for Nia Rook';
+  const viaCredit = stageOnCredit('angle') && /^anthropic\//.test(String(model || ''));   // agy #1: named before the reset below
   W.setClaudeDirect(stageOnCredit('angle'));   // infrastructure.21 Task 11: this seat's morning on the Anthropic API when its package says so
   let r;
   try {
@@ -1804,7 +1805,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
       : W.OPENROUTER_TOOLS.concat([W.CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? [W.DOSSIER_TOOL] : [], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : []), exec: nia ? niaExec : exec, traceResults: true });
   } finally { W.setClaudeDirect(false); }
   if (seatReasoning()) log('morning thinking ' + seatReasoning() + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
-  if (typeof r.billedUsd === 'number') log('morning cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out) via ' + (stageOnCredit('angle') && W.claudeDirect(model) ? 'anthropic' : 'openrouter'));
+  if (typeof r.billedUsd === 'number') log('morning cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out) via ' + (viaCredit ? 'anthropic' : 'openrouter'));
   log('morning tools: ' + r.trace.length + ' call(s)' + (r.trace.length ? ' — ' + r.trace.map(c => c.tool + '(' + JSON.stringify(c.input).slice(0, 60) + ')').join('; ') : ''));
   SEAT_MORNING_TRACE = r.trace.map(({ resultHead, ...rest }) => rest);
   return { popId: asker.popid, name: asker.name, text: r.text,
@@ -4263,6 +4264,7 @@ module.exports = {
   buildWriterArgs,
   collectQuoteAsks,
   activateWakeContext,
+  stageOnCredit,
   stageRoute,
   loadLane,
   yesterdaysFilings,

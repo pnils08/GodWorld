@@ -744,6 +744,12 @@ function callAnthropicDirect(payloadObj, opts) {
       try { j = await once(); break; }
       catch (e) { if (attempt < 3 && (e.status === 429 || e.status === 529 || e.status === 500 || /ECONNRESET|no response within/.test(e.message))) { await new Promise(r => setTimeout(r, 2000 * (attempt + 1))); continue; } throw e; }
     }
+    // agy #2 (infrastructure.21 Task 11): a refusal or a paused turn fails by name — never read as an empty reply (which the
+    // writer's nudge would ask again) or as a finished one. No server tools are sent, so a pause is not expected.
+    if (j.stop_reason === 'refusal') {
+      const err = new Error('Anthropic: refusal' + (j.stop_details && j.stop_details.category ? ' (' + j.stop_details.category + ')' : '')); err.status = 200; throw err;
+    }
+    if (j.stop_reason === 'pause_turn') { const err = new Error('Anthropic: pause_turn (not handled on this route)'); err.status = 200; throw err; }
     const blocks = j.content || [];
     const text = blocks.filter(b => b.type === 'text').map(b => b.text).join('');
     const toolCalls = blocks.filter(b => b.type === 'tool_use').map(b => ({ id: b.id, type: 'function', function: { name: b.name, arguments: JSON.stringify(b.input || {}) } }));

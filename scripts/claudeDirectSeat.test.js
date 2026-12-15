@@ -95,3 +95,61 @@ test('the package rule: anthropicDirect only on model stages whose model is anth
   assert.throws(v('trevor-shimizu', pk['trevor-shimizu'], ['write']), /models.write is not an anthropic/);   // DeepSeek writer
   assert.doesNotThrow(v('hal-richmond', hal, ['write']));
 });
+
+test('agy #3.2: a thinking block (with its signature) is replayed unchanged on the next turn', async () => {
+  const think = { type: 'thinking', thinking: '', signature: 'sig-abc' };
+  const h = stubHttps((i) => i === 0
+    ? anth([think, { type: 'tool_use', id: 'tu9', name: 'canon_search', input: {} }], 'tool_use')
+    : anth([{ type: 'text', text: 'done' }], 'end_turn'));
+  W.setClaudeDirect(true);
+  try {
+    await W.openRouterToolLoop({ model: 'anthropic/claude-sonnet-5.5', system: 'S', user: 'U', maxToolCalls: 2, toolset, exec: async () => 'r',
+      body: { reasoning: { effort: 'medium' } } });
+    const asst = h.sent[1].body.messages.find(m => m.role === 'assistant');
+    assert.deepEqual(asst.content[0], think);
+    assert.equal(asst.content[1].type, 'tool_use');
+  } finally { W.setClaudeDirect(false); h.restore(); }
+});
+
+test('agy #3.3: no seat reasoning -> Sonnet between_tools, Haiku disabled; no effort sent', async () => {
+  for (const [model, type] of [['anthropic/claude-sonnet-5.5', 'between_tools'], ['anthropic/claude-haiku-5.5', 'disabled']]) {
+    const h = stubHttps(() => anth([{ type: 'text', text: 'x' }], 'end_turn'));
+    W.setClaudeDirect(true);
+    try {
+      await W.openRouterToolLoop({ model, system: 'S', user: 'U', maxToolCalls: 1, toolset, exec: async () => '' });
+      assert.deepEqual(h.sent[0].body.thinking, { type });
+      assert.equal(h.sent[0].body.output_config, undefined);
+    } finally { W.setClaudeDirect(false); h.restore(); }
+  }
+});
+
+test('agy #2: a refusal fails by name (never an empty reply the nudge asks again)', async () => {
+  const h = stubHttps(() => ({ content: [], stop_reason: 'refusal', stop_details: { category: 'general_harms' }, usage: { input_tokens: 1, output_tokens: 0 } }));
+  W.setClaudeDirect(true);
+  try {
+    await assert.rejects(W.openRouterToolLoop({ model: 'anthropic/claude-sonnet-5.5', system: 'S', user: 'U', maxToolCalls: 1, toolset,
+      exec: async () => '', composeNudge: 'Write it now.' }), /Anthropic: refusal \(general_harms\)/);
+    assert.equal(h.sent.length, 1, 'not retried');
+  } finally { W.setClaudeDirect(false); h.restore(); }
+});
+
+test('no key: the direct call fails by name, nothing sent', async () => {
+  const saved = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY;
+  const h = stubHttps(() => anth([{ type: 'text', text: 'x' }], 'end_turn'));
+  W.setClaudeDirect(true);
+  try {
+    await assert.rejects(W.openRouterToolLoop({ model: 'anthropic/claude-sonnet-5.5', system: 'S', user: 'U', maxToolCalls: 1, toolset, exec: async () => '' }),
+      /ANTHROPIC_API_KEY not set/);
+    assert.equal(h.sent.length, 0);
+  } finally { process.env.ANTHROPIC_API_KEY = saved; W.setClaudeDirect(false); h.restore(); }
+});
+
+test('agy #3.1: the wake reads each seat\'s stages off its package (the morning switch and the writer flag key on this)', () => {
+  const R = require('./cron-desk-run');
+  const on = (p) => { R.activateWakeContext({ persona: p }, p); return [R.stageOnCredit('angle'), R.stageOnCredit('write')]; };
+  assert.deepEqual(on('carmen-delaine'), [true, true]);
+  assert.deepEqual(on('anthony-raines'), [true, true]);
+  assert.deepEqual(on('hal-richmond'), [false, true]);
+  assert.deepEqual(on('trevor-shimizu'), [false, false]);
+  assert.deepEqual(on('business-desk'), [false, false]);
+});

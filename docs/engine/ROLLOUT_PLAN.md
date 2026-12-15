@@ -100,7 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
-| infrastructure.21 | Model map by class. Task 2 done 12-14. Task 9 trial ran 12-14; waits on his read. Read Tue 2026-12-15 18:15: the new write-now lines | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
+| infrastructure.21 | Model map by class. Task 2 done 12-14. 12 media seats off Sonnet 12-14 (DeepSeek / Inkling write, Haiku mornings). Read Tue 2026-12-15 06:15 + 18:15: first live | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 
 ## 4. Queue — ruled, not started (ready)
 

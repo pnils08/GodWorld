@@ -333,18 +333,21 @@ async function buildWake(opts) {
     let dials = null;
     try {
       const cfg = await tab('World_Config');
-      const val = (k) => { const r = cfg.find((x) => s(x[Object.keys(x)[0]]) === k); const v = r ? Number(r[Object.keys(r)[1]]) : NaN; return isFinite(v) && v >= 1 ? v : null; };
+      // agy 12-14 #6: by header (Key / Value), whole Cycles 1-52 as the engine's contract requires
+      const val = (k) => { const r = cfg.find((x) => s('Key' in x ? x.Key : x[Object.keys(x)[0]]) === k); const v = r ? Number('Value' in r ? r.Value : r[Object.keys(r)[1]]) : NaN; return Number.isInteger(v) && v >= 1 && v <= 52 ? v : null; };
       dials = { stall: val('civicStageStallCycles'), untended: val('civicStageUntendedStallCycles') };
       if (!dials.stall || !dials.untended) { unread.push('the stall clock\'s two settings are not on World_Config'); dials = null; }
     } catch (e) { unread.push('World_Config could not be read: ' + e.message); }
     const movesUnread = [];
-    const worked = new Set(foldedMoves(d.root, movesUnread).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase() && s(m.type) === 'work')
-      .map((m) => s((m.payload || {}).initiativeId)).filter(Boolean));
+    // agy 12-14 #3: a rejected work move is not work on it; #5: ids and seats matched without regard to case
+    const worked = new Set(foldedMoves(d.root, movesUnread).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase() && s(m.type) === 'work' && low(m.status) !== 'rejected')
+      .map((m) => low((m.payload || {}).initiativeId)).filter(Boolean));
     if (movesUnread.length) unread.push('your move record could not be read in full: ' + movesUnread.join('; '));
-    const mineRows = rows.filter((r) => s(r.ProposingOffice) === office.officeId || worked.has(s(r.InitiativeID)) ||
-      s(r.LastWorkSeat).split(/[,;]+/).map(s).includes(office.agentDir));
+    const inMyName = (r) => low(r.ProposingOffice) === low(office.officeId);
+    const mineRows = rows.filter((r) => inMyName(r) || worked.has(low(r.InitiativeID)) ||
+      s(r.LastWorkSeat).split(/[,;]+/).map(low).includes(low(office.agentDir)));
     const bringer = (r) => {
-      if (s(r.ProposingOffice) === office.officeId) return 'in your name';
+      if (inMyName(r)) return 'in your name';
       const off = s(r.ProposingOffice).toUpperCase();
       const title = /^MAYOR/.test(off) ? 'Mayor ' : /^COUNCIL-D\d$/.test(off) ? 'Councilmember ' : '';
       return 'brought by ' + (s(r.Proposer) ? title + s(r.Proposer) : 'the city') + '; you have worked on it';
@@ -353,7 +356,10 @@ async function buildWake(opts) {
     const state = (r) => {
       const stage = s(r.Stage), phase = s(r.ImplementationPhase), work = Number(r.LastWorkCycle);
       const worked = isFinite(work) && work >= 1 ? ' Last worked Cycle ' + work + '.' : '';
-      if (stage === 'Proposed' || low(r.Status) === 'proposed') return 'Proposed' + (s(r.ProposedCycle) ? ' Cycle ' + s(r.ProposedCycle) : '') + ', waiting on a vote.';
+      const st = low(r.Status);
+      // agy 12-14 #2: a vote that ended it (failed, vetoed, an override that failed) is said as the tracker says it, before any clock
+      if (['failed', 'vetoed', 'override-failed', 'rejected', 'withdrawn'].includes(st)) return words(st) + '.';
+      if (st === 'proposed' || st === 'pending-vote' || (stage === 'Proposed' && !st)) return 'Proposed' + (s(r.ProposedCycle) ? ' Cycle ' + s(r.ProposedCycle) : '') + ', waiting on a vote.';
       if (!dials) return (words(stage) || words(phase) || 'No stage on the tracker') + '.' + worked;
       const k = C.stallClock({ stage, phase, cycle, lastStageChangeCycle: r.LastStageChangeCycle, lastWorkCycle: r.LastWorkCycle, stallCycles: dials.stall, untendedStallCycles: dials.untended });
       if (k.clock === 'untended') return stage + '. Last tended Cycle ' + k.reference + '. ' + (k.stalled ? 'It has gone ' + k.elapsed + ' Cycles with no one tending it, past the ' + k.limit + ' that stall it.' : 'It stalls after ' + k.limit + ' Cycles with no one tending it: ' + (k.limit - k.elapsed) + ' left.');
@@ -361,8 +367,9 @@ async function buildWake(opts) {
       return (words(phase) || words(stage) || 'No stage on the tracker') + '.' + worked;
     };
     const lines = mineRows.map((r) => '- ' + s(r.InitiativeID) + ' "' + s(r.Name) + '" (' + bringer(r) + ')\n  ' + state(r));
-    const none = mineRows.some((r) => s(r.ProposingOffice) === office.officeId) ? '' : (lines.length ? '\n\n' : '') + 'None is in your name yet. One you bring to the floor is listed here as yours.';
-    const text = lines.join('\n') + none;
+    const none = mineRows.some(inMyName) ? '' : (lines.length ? '\n\n' : '') + 'None is in your name yet. One you bring to the floor is listed here as yours.';
+    // agy 12-14 #1: a part that could not be read is said in the block too, as blocks 5 and 8 do
+    const text = lines.join('\n') + none + (unread.length ? '\n(' + unread.join('; ') + ')' : '');
     return { pack: text, whole: text, unread };
   });
 

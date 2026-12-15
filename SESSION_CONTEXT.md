@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** infrastructure.21 → Task 2 done 12-14 (all three cuts live); next class trial on his pick, at the spend unlock. pipeline.114 → Jax Wed 12-16.
 
-**NEXT[engine-sheet]:** engine.393 → his allow on the switch write (careLinePoolsOn 1). civic.56 → plan to him (older initiatives with no stage). C121 reads per ROLLOUT §2.
+**NEXT[engine-sheet]:** civic.56 → plan to him (older initiatives with no stage). D5's Tue 12-15 wake read. C121 reads per ROLLOUT §2.

@@ -8,7 +8,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.393 | Line library with weight: LIVE @287; 72 rows + 3 pool weights on live 12-14, read back. Waits on him to allow the switch write (careLinePoolsOn 1) | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.407 | Club owners paid from owning the club (the Ramones, the A's). Waits on his finance page from the game screen; the owner-list fix held until then | needs-info | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |
 | civic.47 | Civic autonomy: the rest overtaken by the council rebuild (12-11). Open: district seats hear big city events; a citizen reacts to a passed motion | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
@@ -24,6 +23,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.393 | Line library with weight LIVE: 72 rows + weights on live, care switch on 12-14. Read C121 Sun 2026-12-20: sports-week draws, care lines only to those in care | live-observing | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | pipeline.110 | Role citizens wake as themselves: D5 steer LIVE 12-14 (district needs; her initiatives' stall clock). Read her Tue 12-15 05:45 wake | live-observing | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds fix pack LIVE @290 (stage 155, agy fold in). Read C121 Sun 2026-12-20: the seven keys seeded, feuds ended, courtships begun | live-observing | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | engine.409 | Work lines only for workers: LIVE @288 (stage 153), ECL 1107 / 1605 workers only. Read C121 Sun 2026-12-20: read.js on live, 0 on a citizen without work | live-observing | engine-sheet | [[../plans/2026-12-14-work-lines-only-for-workers]] |

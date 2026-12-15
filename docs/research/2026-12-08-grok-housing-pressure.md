@@ -197,3 +197,8 @@ Filed from `docs/for-claude-review/` on the builder's word ("archive the plans y
 **Verdict:** adopt.
 
 **Ignited plans:** engine.381 (a move's logged line is the memory — rulings 1, 5, 6), engine.382 (the fund — rulings 2–4), engine.383 (pressure reads as growth — ruling 7), engine.384 (housing events on both records). Plans are written at pickup.
+
+## Note — 2026-12-14 (engine-sheet) — superseded in part
+
+His later rulings on this ground: 12-12, the hood's HousingPressure is housing demand (how wanted the hood is), never displacement; rents do not rise; 12-14, no hardship, no one is broke. Put to him row by row 2026-12-14, his answers verbatim as the option labels: engine.382 (the fund for the priced-out, rulings 2–4 here) "Drop it" → wontfix; engine.383 (pressure eased by an initiative, ruling 7 here) "Drop it" → wontfix; engine.384 "Neutral events only" — a home sale, a purchase and the settled-in line on both records; the forced sale and the fund grant out.
+

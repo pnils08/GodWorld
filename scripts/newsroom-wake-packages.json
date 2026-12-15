@@ -19,10 +19,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "anthropic/claude-sonnet-5.5"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -90,10 +86,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -141,10 +133,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
       },
       "write": {
         "provider": "openrouter",
@@ -194,10 +182,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -244,10 +228,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -305,10 +285,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "anthropic/claude-sonnet-5.5"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -360,10 +336,6 @@
     "packetContract": "v2",
     "models": {
       "angle": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
-      "report": {
         "provider": "openrouter",
         "model": "deepseek/deepseek-v4.1-flash-1017"
       },
@@ -421,10 +393,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -493,10 +461,6 @@
         "provider": "openrouter",
         "model": "deepseek/deepseek-v4.1-flash-1017"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "x-ai/grok-4.3"
@@ -545,10 +509,6 @@
     "packetContract": "v2",
     "models": {
       "angle": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
-      "report": {
         "provider": "openrouter",
         "model": "deepseek/deepseek-v4.1-flash-1017"
       },
@@ -602,10 +562,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -652,10 +608,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -704,10 +656,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "x-ai/grok-4.3"
@@ -754,10 +702,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "openai/gpt-5.6-luna"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -806,10 +750,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -856,10 +796,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -908,10 +844,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -958,10 +890,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
       },
       "write": {
         "provider": "openrouter",
@@ -1010,10 +938,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -1061,10 +985,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
-      },
       "write": {
         "provider": "openrouter",
         "model": "x-ai/grok-4.3"
@@ -1111,10 +1031,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "openai/gpt-6-luna"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -1182,10 +1098,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "openai/gpt-6-luna"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -1255,10 +1167,6 @@
         "provider": "openrouter",
         "model": "meta-llama/llama-4-maverick"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
-      },
       "write": {
         "provider": "openrouter",
         "model": "openai/gpt-5.6-luna"
@@ -1318,10 +1226,6 @@
         "provider": "openrouter",
         "model": "openai/gpt-5.6-luna"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
-      },
       "write": {
         "provider": "openrouter",
         "model": "openai/gpt-5.6-luna"
@@ -1376,10 +1280,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-haiku-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
-      },
       "write": {
         "provider": "openrouter",
         "model": "x-ai/grok-4.3"
@@ -1427,10 +1327,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
       },
       "write": {
         "provider": "openrouter",
@@ -1492,10 +1388,6 @@
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
       },
-      "report": {
-        "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
-      },
       "write": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
@@ -1552,10 +1444,6 @@
       "angle": {
         "provider": "openrouter",
         "model": "anthropic/claude-sonnet-5.5"
-      },
-      "report": {
-        "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
       },
       "write": {
         "provider": "openrouter",

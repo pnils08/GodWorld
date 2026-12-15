@@ -166,7 +166,7 @@ const liveContext = activateWakeContext(personaAssignment, personaAssignment.per
 assert.equal(liveContext.packetContract, 'v2');
 assert.equal(liveContext.wakePackage.version, 'JAX-LEP2-4');
 assert.equal(stageRoute('civic', personaAssignment.persona, 'angle').model,
-  'x-ai/grok-4.3');   // pipeline.111 (builder 2026-11-24): "grok 1 sonnet 2 and 3"
+  'anthropic/claude-haiku-5.5');   // pipeline.119 2806a4b9d (TEST verdict, builder 2026-12-11): Jax's wake 1 Grok -> Haiku; wakes 2 and 3 stay Sonnet (was pipeline.111 "grok 1 sonnet 2 and 3")
 assert.equal(stageRoute('civic', personaAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 
@@ -186,8 +186,7 @@ for (const file of ['IDENTITY.md', 'LENS.md', 'RULES.md']) {
 }
 assert.equal(stageRoute('business', jordanAssignment.persona, 'angle').model,
   'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-22)
-assert.equal(stageRoute('business', jordanAssignment.persona, 'report').model,
-  'deepseek/deepseek-v4.1-flash-1017');
+assert.throws(() => stageRoute('business', jordanAssignment.persona, 'report'), /has no package model/);   // D9 (infrastructure.21 Task 2 cut 2): no report model — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
 assert.equal(stageRoute('business', jordanAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 
@@ -203,8 +202,7 @@ assert.equal(kaiContext.packetContract, 'v2');
 assert.equal(kaiContext.wakePackage.version, 'KAI-LEP2-2');
 assert.equal(stageRoute('culture', kaiAssignment.persona, 'angle').model,
   'anthropic/claude-haiku-5.5');   // pipeline.111 (builder 2026-11-22): morning on his writer's model
-assert.equal(stageRoute('culture', kaiAssignment.persona, 'report').model,
-  'meta-llama/llama-4-maverick');
+assert.throws(() => stageRoute('culture', kaiAssignment.persona, 'report'), /has no package model/);   // D9 (infrastructure.21 Task 2 cut 2): no report model — the citizen answers on their own model (was 'meta-llama/llama-4-maverick')
 assert.equal(stageRoute('culture', kaiAssignment.persona, 'write').model,
   'anthropic/claude-haiku-5.5');
 
@@ -217,8 +215,7 @@ assert.equal(lilaContext.packetContract, 'v2');
 assert.equal(lilaContext.wakePackage.version, 'LILA-LEP2-3');
 assert.equal(stageRoute('civic', lilaAssignment.persona, 'angle').model,
   'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-23)
-assert.equal(stageRoute('civic', lilaAssignment.persona, 'report').model,
-  'deepseek/deepseek-v4.1-flash-1017');
+assert.throws(() => stageRoute('civic', lilaAssignment.persona, 'report'), /has no package model/);   // D9 (infrastructure.21 Task 2 cut 2): no report model — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
 assert.equal(stageRoute('civic', lilaAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 
@@ -240,8 +237,7 @@ for (const file of [
 }
 assert.equal(stageRoute('civic', angelaAssignment.persona, 'angle').model,
   'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-23)
-assert.equal(stageRoute('civic', angelaAssignment.persona, 'report').model,
-  'deepseek/deepseek-v4.1-flash-1017');
+assert.throws(() => stageRoute('civic', angelaAssignment.persona, 'report'), /has no package model/);   // D9 (infrastructure.21 Task 2 cut 2): no report model — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
 assert.equal(stageRoute('civic', angelaAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 

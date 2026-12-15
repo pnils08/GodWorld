@@ -5,6 +5,10 @@ const path = require('path');
 
 const CONFIG_PATH = path.join(__dirname, 'newsroom-wake-packages.json');
 const WAKE_STAGES = Object.freeze(['angle', 'report', 'write']);
+// infrastructure.21 Task 2 cut 2 (D9): the stages a package names a model for. `report` stays a wake stage (seatSitsOut,
+// the --stage flag, the packet's stage) but has no model: since cut 1 the interviewed citizen answers on their own model
+// (lib/citizenModel through lib/citizenVoiceCall), so a package's report slot was read by nothing and left every package.
+const MODEL_STAGES = Object.freeze(['angle', 'write']);
 // One positive evidence join per sourcing mode; absent legacy entries use named.
 const SOURCING = Object.freeze(['records', 'offices', 'named', 'street', 'workplace']);
 
@@ -38,10 +42,18 @@ function validatePackage(key, value) {
     errors.push('version must be a stable uppercase package version ending in an integer');
   }
   if (value && value.packetContract !== 'v2') errors.push('packetContract must equal v2');
-  for (const stage of WAKE_STAGES) {
+  for (const stage of MODEL_STAGES) {
     const route = value && value.models && value.models[stage];
     if (!route || route.provider !== 'openrouter' || !String(route.model || '').includes('/')) {
       errors.push('models.' + stage + ' requires an explicit OpenRouter model');
+    }
+  }
+  // D9: no model slot outside the model stages — a report slot is dead config (the citizen answers on their own model)
+  const named = value && value.models && typeof value.models === 'object' ? Object.keys(value.models) : [];
+  for (const k of named) {
+    if (!MODEL_STAGES.includes(k)) {
+      errors.push('models.' + k + ' is not allowed (infrastructure.21 D9: a package names models for ' + MODEL_STAGES.join(' and ') +
+        ' only; the report answer is spoken on the citizen\'s own model)');
     }
   }
   // pipeline.75 — a seat whose form is short by design (a Lives notice, a Voices pair) sets its own
@@ -125,6 +137,7 @@ function activePackages(packages) {
 
 function routeFor(value, stage) {
   if (!WAKE_STAGES.includes(stage)) throw new Error('unknown wake stage: ' + stage);
+  if (!MODEL_STAGES.includes(stage)) throw new Error('wake stage ' + stage + ' has no package model: the citizen answers on their own model (lib/citizenModel)');
   if (!value || !value.models || !value.models[stage]) throw new Error('wake package has no ' + stage + ' model route');
   return value.models[stage];
 }
@@ -156,6 +169,7 @@ function gateAssignments(assignments, packages) {
 module.exports = {
   CONFIG_PATH,
   WAKE_STAGES,
+  MODEL_STAGES,
   SOURCING,
   slug,
   validatePackage,

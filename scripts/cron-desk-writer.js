@@ -1765,7 +1765,7 @@ async function main() {
       return m ? m[1] : r.text;
     })();
     if (unwrapped.trim()) toolWriteFile({ path: DESK + '_c' + cycle + '.md', content: unwrapped });
-    else log.warn('OpenRouter returned empty.');
+    else log.warn('OpenRouter returned empty. finish=' + (r.finishReason || 'unknown'));   // infrastructure.21 Task 9 (agy #3): why
   } else {
     // ANTHROPIC two-phase (Claude Code parity): bounded explore → forced compose.
     const client = new Anthropic({ apiKey });

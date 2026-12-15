@@ -9,7 +9,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.393 | Line library with weight: LIVE @287; 72 rows + 3 pool weights on live 12-14, read back. Waits on him to allow the switch write (careLinePoolsOn 1) | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
-| pipeline.110 | Role citizens wake as themselves: D5 LIVE; Mon 12-14 wake read — answered Mara, 0 rejected; still filing talk, no resident named. Waits on his read | needs-info | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.407 | Club owners paid from owning the club (the Ramones, the A's). Waits on his finance page from the game screen; the owner-list fix held until then | needs-info | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |
 | civic.47 | Civic autonomy: the rest overtaken by the council rebuild (12-11). Open: district seats hear big city events; a citizen reacts to a passed motion | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
@@ -25,6 +24,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| pipeline.110 | Role citizens wake as themselves: D5 steer LIVE 12-14 (district needs; her initiatives' stall clock). Read her Tue 12-15 05:45 wake | live-observing | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds fix pack LIVE @290 (stage 155, agy fold in). Read C121 Sun 2026-12-20: the seven keys seeded, feuds ended, courtships begun | live-observing | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | engine.409 | Work lines only for workers: LIVE @288 (stage 153), ECL 1107 / 1605 workers only. Read C121 Sun 2026-12-20: read.js on live, 0 on a citizen without work | live-observing | engine-sheet | [[../plans/2026-12-14-work-lines-only-for-workers]] |
 | engine.408 | Savings count toward a home, still the weekly chance: LIVE @285 (stage 150). Read C121 Sun 2026-12-20: the savings count and the buyers | live-observing | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
@@ -105,6 +105,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| civic.56 | Older initiatives with no stage (INIT-003, INIT-007): the stall clock never runs, work cannot revive them (opened on his word 12-14). Next: plan to him | ready | engine-sheet | — |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

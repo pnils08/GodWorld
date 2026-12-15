@@ -344,3 +344,23 @@ setTimeout(() => (async () => {
   }
   console.log('cron-desk-writer pipeline.121 seat sheet tests: PASS');
 })().catch(e => { console.error(e); process.exit(1); }), 300);
+
+// engine.394 (2026-12-14): the seats whose stance names As_Roster open the roster tabs; the shared tool is untouched
+{
+  const W = require('./cron-desk-writer');
+  const base = W.OPENROUTER_TOOLS.find(t => t.function.name === 'sheet_read');
+  const roster = W.rosterSheetTool(base);
+  assert.ok(/As_Roster and Oaks_Roster/.test(roster.function.description));
+  assert.ok(!/As_Roster/.test(base.function.description));
+  assert.strictEqual(W.rosterSheetTool(W.DOSSIER_TOOL), W.DOSSIER_TOOL);
+  assert.deepStrictEqual(W.ROSTER_TABS, ['As_Roster', 'Oaks_Roster']);
+  const pk = require('./newsroom-wake-packages.json');
+  const rows = (Array.isArray(pk) ? pk : Object.values(pk)).filter(p => p && p.rosterTabs === true).map(p => p.persona).sort();
+  assert.deepStrictEqual(rows, ['anthony-raines', 'elliot-marbury', 'p-slayer']);
+  const marbury = (Array.isArray(pk) ? pk : Object.values(pk)).find(p => p && p.persona === 'elliot-marbury');
+  const mj = JSON.stringify(marbury);
+  for (const gone of ['performs no arithmetic the Packet', 'advanced metric the Packet does not supply', 'source must come from the Packet']) {
+    assert.ok(!mj.includes(gone), 'removed on his word: ' + gone);
+  }
+  console.log('cron-desk-writer engine.394 roster tabs tests: PASS');
+}

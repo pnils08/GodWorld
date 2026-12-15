@@ -342,6 +342,11 @@ console.log('═══ T11 — pipeline.135 fold 2: approved lines, and more of 
     pastSentences(['Too short.', 'W'.repeat(141) + '.', 'a sentence that never ends and keeps going on', 'I banked $5900 and felt lighter about it all.', 'Back in C116 I said it would never change.']).length === 0);
   assert('T11i3 none in front of them -> nothing', only({ pastWords: [] }).tier === 'floor');
   assert('T11i4 a role-play reflection is never quoted (seen live 2026-12-14)', require('../lib/provocationBank').pastSentences(['*Sipping my coffee, I raise an eyebrow at Diego* \'Still got that knack for bringing up old news, huh?\'', '"Quiet nights are the best nights," she said to me once.']).length === 0);
+  { const PB = require('../lib/provocationBank');
+    assert('T12a a reason line with a dollar figure is not quotable (agy diff #1)', !PB.quotable('won $1,200 at the window and walked out grinning'));
+    assert('T12b carried: a statement, a stamp, a dollar figure are not quoted; a plain question is (agy diff #2)', JSON.stringify(PB.carriedQuestions(["Still don't know the date the closeout goes public.", 'What happened since C83?', 'Is $253 really all it cost?', 'Are Rosario and I drifting, or just resting?'])) === JSON.stringify(['Are Rosario and I drifting, or just resting?']));
+    assert('T12c hospitalized: no working-day question; Ex-Offender Reentry Counselor is work (agy diff #3)', PB.workOf({ occ: 'Appliance Repair Technician', status: 'Hospitalized' }) === null && !!PB.workOf({ occ: 'Ex-Offender Reentry Counselor', status: 'Active' }));
+    assert('T12d a sentence cut at Dr. is not quoted (agy diff #4)', PB.pastSentences(['I finally got around to calling Dr. Chen about the knee.']).length === 0); }
   assert('T11i5 a plain past sentence is still quoted', require('../lib/provocationBank').pastSentences(["I keep thinking the bar can run itself if I let it."]).length === 1);
   assert('T11j the new and moved types weigh 1 (standing tier)', ['city_sports', 'holiday_week', 'weather_week', 'carried_question', 'past_words'].every((id) => BANK.filter((t) => t.id === id)[0].tier === 2));
 }

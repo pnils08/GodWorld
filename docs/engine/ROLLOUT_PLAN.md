@@ -22,6 +22,9 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.384 | Home records on cell + log, forced-sale words, verdict by direction LIVE @293 (stage 158). Read C121 Sun 2026-12-20: Home rows on the log | live-observing | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
+| engine.411 | Move reason 'rent', risk number retired LIVE @293 (stage 158); 20 stamps → rent on live. Read C121 Sun 2026-12-20: no cost / displaced | live-observing | engine-sheet | branch `e411-move-reasons` |
+| engine.412 | Rent-burden crisis hook off, dissolution hook plain LIVE @293 (stage 158). Read C121 Sun 2026-12-20: 0 RENT_BURDEN_CRISIS hooks | live-observing | engine-sheet | branch `e412-hardship-words` |
 | engine.410 | Three coded money-strain lines out LIVE @292 (stage 157). Read C121 Sun 2026-12-20: 0 of the three texts on the live log | live-observing | engine-sheet | branch `e410-money-lines` · `a482dceb6` (owed) |
 | civic.56 | Older initiatives on the stage ladder LIVE @291, both rows converted 12-14. Read C121 Sun 2026-12-20: PREFUNDED $0 each, revive on work; stand-up C122 | live-observing | engine-sheet | [[../plans/2026-12-14-older-initiatives-join-the-stage-ladder]] |
 | engine.393 | Line library with weight LIVE: 72 rows + weights on live, care switch on 12-14. Read C121 Sun 2026-12-20: sports-week draws, care lines only to those in care | live-observing | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
@@ -98,9 +101,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
-| engine.384 | Home sale, purchase, settled-in on cell and log; forced-sale words; verdict by hood direction (ruled 12-14). Built on e384-home-records; bench, PROD | in-progress | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
-| engine.412 | Rent-burden crisis hook off, dissolution hook plain, two rent-strain lines out (ruled 12-14). Built on e412-hardship-words; bench after engine.384 | in-progress | engine-sheet | branch `e412-hardship-words` |
-| engine.411 | Move reason 'rent', never cost / displaced; the risk number retired (ruled 12-14). Built on e411-move-reasons (on e384); bench, PROD, 20 stamps on live | in-progress | engine-sheet | branch `e411-move-reasons` |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

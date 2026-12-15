@@ -1,0 +1,16 @@
+MODE base COMMIT f20645b0b FILES []
+STAGE_DIR /tmp/claude-0/-root-GodWorld/2bb97d77-bbea-4b96-80ae-3177a97cf020/scratchpad/e409push-base-1797316119/stage
+PROD pull = the PROD base (173 files)
+staged differs from the base in exactly 0 files: []
+manifest written: /root/GodWorld/output/engine-sheet/2026-12-15-c158-bench/bench-pushed-base.sha256 (173 files)
+PUSH TARGET scriptId (staged .clasp.json): "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2" — SANDBOX, prod id absent
+deployments before:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @512 - bench = PROD base stage157.sha256 + engine.397 engine.384+411+412 (5 files at f20645b0b)
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-15-c158-bench/bench-pushed-base.sha256
+DEPLOY TARGET scriptId: "scriptId":"1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2"
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @513
+deployments after:
+- AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @513 - bench = PROD base stage157.sha256 (engine.397 fold bench base), 2026-12-14
+PUSHED_AT 1797316166 Tue Dec 15 00:29:26 CST 2026

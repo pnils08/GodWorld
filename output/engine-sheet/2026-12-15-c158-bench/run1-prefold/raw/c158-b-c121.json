@@ -1,0 +1,975 @@
+{
+ "ok": true,
+ "ranMs": 216618,
+ "state": "checkpointed",
+ "lifecycle": "checkpointed",
+ "checkpoint": {
+  "lifecycle": "checkpointed",
+  "gen": "c121-1797315839041",
+  "cycle": 121,
+  "late": false,
+  "forced": false,
+  "saveMs": 3663,
+  "chars": 5276212,
+  "n": 132,
+  "triggerId": "806931737169887232",
+  "noTrigger": false,
+  "triggerError": null
+ },
+ "diag59": {
+  "cycle": 121,
+  "poolSize": 989,
+  "poolSample": [
+   "Tomás Villaseñor",
+   "Ebony Mendoza",
+   "Renée Cabrera"
+  ],
+  "bonds": 879,
+  "friendGrowths": 405,
+  "factors": [
+   "POP-00476xPOP-01036:1.016",
+   "POP-00017xPOP-00019:1.005",
+   "POP-00801xPOP-00818:0.995",
+   "POP-00759xPOP-00927:1.107",
+   "POP-00233xPOP-00885:1.049"
+  ],
+  "mapKeys": 1978,
+  "mapSample": [
+   "Tomás Villaseñor",
+   "POP-01215",
+   "Ebony Mendoza",
+   "POP-01103"
+  ],
+  "gatePass": 747,
+  "friendBondSample": [
+   "POP-00476>active",
+   "POP-01001>dormant",
+   "POP-00017>active"
+  ],
+  "enumFriendship": "friendship"
+ },
+ "diag61": {
+  "rate": 5.17,
+  "desc": "steady",
+  "prevRate": 5.4,
+  "mood": 50,
+  "nudge": 0,
+  "jitter": -0.19,
+  "loop": {
+   "accrued": 984,
+   "debtUp": 4,
+   "debtDown": 33,
+   "leanUp": 3,
+   "leanDown": 32,
+   "eventUp": 0,
+   "eventDown": 0,
+   "defaults": 1,
+   "unmarked": 0,
+   "expense": 5,
+   "windfall": 3
+  },
+  "propertyTax": {
+   "taxDay": false,
+   "households": 0,
+   "payers": 0,
+   "collected": 0,
+   "borrowed": 0,
+   "cityTotal": 0,
+   "businessTax": 0
+  },
+  "privateSchool": {
+   "quarter": false,
+   "families": 0,
+   "privateFamilies": 0,
+   "children": 0,
+   "payers": 0,
+   "collected": 0,
+   "borrowed": 0,
+   "pathChanges": 0
+  },
+  "mobility": {
+   "events": 1,
+   "up": 1,
+   "down": 0
+  }
+ },
+ "timing": {
+  "cycle": 121,
+  "totalMs": 192601,
+  "phaseCount": 132,
+  "slowest": [
+   {
+    "phase": "Phase5-CitizenEvents",
+    "ms": 29045,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Generational",
+    "ms": 16255,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Advancement",
+    "ms": 15575,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-ContractSeeds",
+    "ms": 12217,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenerationalWealth",
+    "ms": 9461,
+    "ok": true
+   }
+  ],
+  "timings": [
+   {
+    "phase": "Phase1-LoadConfig",
+    "ms": 213,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-CanonHoods",
+    "ms": 355,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-AdvanceTime",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-SeedRng",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-Calendar",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-ResetAudit",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-PrevEvening",
+    "ms": 74,
+    "ok": true
+   },
+   {
+    "phase": "Phase1-PrevCycleState",
+    "ms": 5748,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-SportsSeason",
+    "ms": 1708,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-SeasonalWeights",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-SportsFeed",
+    "ms": 745,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CivicSentiment",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-EditionCoverage",
+    "ms": 654,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CivicStageCohort",
+    "ms": 1373,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-InitiativeEffects",
+    "ms": 1108,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-Weather",
+    "ms": 8,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CommuteFlows",
+    "ms": 488,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-NeighborhoodState",
+    "ms": 285,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CityDynamics",
+    "ms": 597,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-ContentLedger",
+    "ms": 1198,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-CareRule",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-UndockedFeed",
+    "ms": 397,
+    "ok": true
+   },
+   {
+    "phase": "Phase2-Transit",
+    "ms": 1639,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-Population",
+    "ms": 805,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-Demographics",
+    "ms": 3263,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-CrisisSpikes",
+    "ms": 12,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-CrisisBuckets",
+    "ms": 20,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-Crime",
+    "ms": 5947,
+    "ok": true
+   },
+   {
+    "phase": "Phase3-NeighborhoodDemo",
+    "ms": 2236,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-CycleRecovery",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-DomainCooldowns",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-WorldEvents",
+    "ms": 1076,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-FaithEvents",
+    "ms": 1138,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-CareJusticeDemand",
+    "ms": 644,
+    "ok": true
+   },
+   {
+    "phase": "Phase4-ChaosCars",
+    "ms": 1350,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenericCitizens",
+    "ms": 1092,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenericMicroEvents",
+    "ms": 255,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GameModeMicroEvents",
+    "ms": 28,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GameNightMoments",
+    "ms": 297,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureEventsLedger",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureMediaLedger",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureEventsV3",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EnsureBonds",
+    "ms": 1072,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-LoadBonds",
+    "ms": 1019,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-SeedBonds",
+    "ms": 604,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-AllianceBenefits",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Relationships",
+    "ms": 128,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Neighborhoods",
+    "ms": 76,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Universe",
+    "ms": 21,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Initiatives",
+    "ms": 2393,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-ApprovalRatings",
+    "ms": 1402,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CivicModeEvents",
+    "ms": 692,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-MediaModeEvents",
+    "ms": 10,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-BusinessDynamics",
+    "ms": 1438,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CivicRoles",
+    "ms": 679,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Maneuver",
+    "ms": 1898,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Career",
+    "ms": 2020,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Education",
+    "ms": 5237,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Household",
+    "ms": 13,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Conduct",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Generational",
+    "ms": 16255,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Judicial",
+    "ms": 107,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Youth",
+    "ms": 1198,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Intake",
+    "ms": 932,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-NamedCitizens",
+    "ms": 12,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CitizenEvents",
+    "ms": 29045,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Promotions",
+    "ms": 1593,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Bonds",
+    "ms": 3390,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Advancement",
+    "ms": 15575,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-HouseholdFormation",
+    "ms": 9458,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-GenerationalWealth",
+    "ms": 9461,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-EducationCareer",
+    "ms": 2192,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-Trajectory",
+    "ms": 372,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-MigrationTracking",
+    "ms": 5085,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CrimeVictims",
+    "ms": 5,
+    "ok": true
+   },
+   {
+    "phase": "Phase5-CareVisits",
+    "ms": 7,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-FilterNoise",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Prioritize",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Spotlights",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-RecurringCitizens",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-CivicLoad",
+    "ms": 3,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-EconomicRipple",
+    "ms": 520,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-InitiativeRipple",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Migration",
+    "ms": 802,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-PatternDetect",
+    "ms": 1947,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-ShockMonitor",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-Textures",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase6-TransitSignals",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase6.5-Validation",
+    "ms": 3,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-CityEvents",
+    "ms": 609,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Nightlife",
+    "ms": 872,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Sports",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Food",
+    "ms": 546,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Famous",
+    "ms": 2363,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-Scandal",
+    "ms": 35,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-FameFlush",
+    "ms": 8,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-EveningMedia",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-CitySystems",
+    "ms": 384,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-MediaPacket",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-SeasonalSeeds",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-ChaosWeights",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-StorySeeds",
+    "ms": 645,
+    "ok": true
+   },
+   {
+    "phase": "Phase7-ContractSeeds",
+    "ms": 12217,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-V3Preload",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-V3Integration",
+    "ms": 77,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-CycleWeightSignal",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase8-DemographicDrift",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-DigestSummary",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-CompressLifeHistory",
+    "ms": 1769,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-FinalizePopulation",
+    "ms": 222,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-EveningSnapshot",
+    "ms": 3,
+    "ok": true
+   },
+   {
+    "phase": "Phase9-FinalizeCycleState",
+    "ms": 23,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-WriteDigest",
+    "ms": 0,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CycleWeather",
+    "ms": 233,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-RecordEvents25",
+    "ms": 19,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-RecordEventsV3",
+    "ms": 46,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-ChaosNbhdResolve",
+    "ms": 1116,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-NeighborhoodMap",
+    "ms": 1006,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Bonds",
+    "ms": 418,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-BondLedger",
+    "ms": 123,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Domains",
+    "ms": 2,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Seeds",
+    "ms": 941,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Hooks",
+    "ms": 4,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-Textures",
+    "ms": 16,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CyclePacket",
+    "ms": 2001,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CareJusticeCensus",
+    "ms": 6264,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-MediaLedger",
+    "ms": 698,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CycleSeed",
+    "ms": 3,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-EveningSnapshot",
+    "ms": 513,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CycleState",
+    "ms": 7956,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-PopIdHighWater",
+    "ms": 1,
+    "ok": true
+   },
+   {
+    "phase": "Phase10-CommitLedger",
+    "ms": 0,
+    "ok": true
+   }
+  ]
+ },
+ "diag187": {
+  "cycle": 121,
+  "flag": "none",
+  "prevFlag": "none",
+  "reasons": [],
+  "duration": 0,
+  "read": {
+   "chaos": 9,
+   "prevChaos": 8,
+   "chaosSaturationThreshold": 13,
+   "medium": 2,
+   "high": 1,
+   "migration": 1426,
+   "migrationThreshold": 2086,
+   "civicLoadScore": 6,
+   "sentiment": 0.10516,
+   "prevSentiment": 0.19,
+   "econMood": 50,
+   "weatherImpact": 1,
+   "comfortIndex": 0.75,
+   "conflictPotential": 0,
+   "peakArcs": 0,
+   "highTensionArcs": 0,
+   "coverageIntensity": null,
+   "crisisSaturation": null
+  }
+ },
+ "carryForward": [
+  {
+   "key": "PREV_EVENING_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_EVENING_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_CYCLE_STATE_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_CYCLE_STATE_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_HOOD_ECON_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_HOOD_ECON_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_ACTIVITY_OBS_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_ACTIVITY_OBS_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_STORY_SEEDS_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_STORY_SEEDS_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_CONTRACT_SEEDS_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_CONTRACT_SEEDS_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_CITY_DYN_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_CITY_DYN_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_RELOC_FLOW_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_RELOC_FLOW_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_ARREST_CARRY_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_ARREST_CARRY_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_VISIT_CARRY_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_VISIT_CARRY_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_FRANCHISE_WEIGHT_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "PREV_FRANCHISE_WEIGHT_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  },
+  {
+   "key": "CHAOS_NBHD_FOLD_JSON",
+   "event": "ghost-skipped",
+   "stamped": 121,
+   "cycleId": 121
+  },
+  {
+   "key": "CHAOS_NBHD_FOLD_JSON",
+   "event": "recovered-from-sheet",
+   "cycle": 120,
+   "cycleId": 121
+  }
+ ]
+}

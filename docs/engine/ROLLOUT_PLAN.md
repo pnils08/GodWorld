@@ -99,6 +99,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | engine.384 | Home sale, purchase, settled-in on cell and log; forced-sale words; verdict by hood direction (ruled 12-14). Built on e384-home-records; bench, PROD | in-progress | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
+| engine.412 | Rent-burden crisis hook off, dissolution hook plain, two rent-strain lines out (ruled 12-14). Built on e412-hardship-words; bench after engine.384 | in-progress | engine-sheet | branch `e412-hardship-words` |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

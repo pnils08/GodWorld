@@ -217,6 +217,7 @@
     "active": true,
     "requiredDaily": true,
     "persona": "p-slayer",
+    "rosterTabs": true,
     "sourcing": "street",
     "assignment": {
       "desk": "sports",
@@ -273,6 +274,7 @@
     "active": true,
     "requiredDaily": true,
     "persona": "anthony-raines",
+    "rosterTabs": true,
     "sourcing": "records",
     "assignment": {
       "desk": "sports",
@@ -328,6 +330,7 @@
     "active": true,
     "requiredDaily": true,
     "persona": "elliot-marbury",
+    "rosterTabs": true,
     "sourcing": "records",
     "assignment": {
       "desk": "sports",

@@ -258,6 +258,10 @@ const WRITER_TOOLS = Math.max(0, Math.min(8, parseInt(arg('--writer-tools', '0')
 const SEAT_FILE_PATH = arg('--seat-file', null);
 const TEST_SEAT = !!SEAT_FILE_PATH;
 const SEAT_MEMORY = TEST_SEAT && process.argv.includes('--seat-memory');
+// engine.394 (2026-12-14): a seat whose package carries rosterTabs, and whose stance names As_Roster, opens the
+// clubs' roster tabs with sheet_read; the TrueSource cards stay dossier_read's
+const ROSTER_TABS = ['As_Roster', 'Oaks_Roster'];
+const ROSTER_TABS_ON = process.argv.includes('--roster-tabs');
 const SEAT_DOSSIER = TEST_SEAT && process.argv.includes('--seat-dossier');   // pipeline.111 (Anthony step 3): dossier_read, the team cards   // pipeline.111 (builder 2026-11-24): memory_recall, his own page
 const SEAT_REASONING = /^(low|medium|high)$/.test(arg('--reasoning', '')) ? arg('--reasoning', '') : null;   // pipeline.111: the package's seatReasoning
 const TEST_SEAT_BOOT = TEST_SEAT ? fs.readFileSync(SEAT_FILE_PATH, 'utf8').trim() : '';
@@ -795,6 +799,13 @@ const OPENROUTER_TOOLS = [
 const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
 const UNDOCKED_HISTORY_TOOL = { type: 'function', function: { name: 'undocked_history', description: 'Earlier gate-approved UNDOCKED feed episodes. An exact pilot name narrows by citizen identity; omit it for the show-wide recent record. beforeCycle pages to earlier nights. The current Cycle is excluded.', parameters: { type: 'object', properties: { pilot: { type: 'string', description: 'optional exact pilot name from the show' }, beforeCycle: { type: 'integer', description: 'optional earlier Cycle for paging' } }, required: [] } } };
 const NIA_CITIZEN_TOOL = { type: 'function', function: { name: 'citizen_lookup', description: 'Exact ledger profile for a named pilot or other citizen; no life-history thread.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } } };
+// engine.394: the sheet_read tool as a rosterTabs seat sees it — the two roster tabs named in its list
+function rosterSheetTool(tool) {
+  if (!tool || tool.function.name !== 'sheet_read') return tool;
+  return { type: tool.type, function: Object.assign({}, tool.function, { description: tool.function.description.replace(/\.$/, '') +
+    ', and the clubs\' roster tabs As_Roster and Oaks_Roster (pass match, a player\'s name).' }) };
+}
+const withRosterTabs = ts => ROSTER_TABS_ON ? ts.map(rosterSheetTool) : ts;
 function isNiaSeat(persona) { return persona === 'nia-rook' || persona === 'nia-rook-weekly'; }
 function writerToolset(persona, recallOnly, canonRecall) {
   if (recallOnly) return [CANON_RECALL_TOOL];
@@ -1030,7 +1041,8 @@ async function toolSheetRead(input, opts) {
   const tab = String(input.tab || '').trim();
   // pipeline.111 (agy pass 2 #2.3): a seat reporter's morning passes { seat: true } — no process-wide env flag.
   const allow = (opts && opts.seat || TEST_SEAT ? SHEET_READ_ALLOWLIST.concat(SHEET_READ_ALLOWLIST.includes('Cultural_Ledger') ? [] : ['Cultural_Ledger'], SEAT_SHEET_TABS) : SHEET_READ_ALLOWLIST)
-    .concat(opts && opts.dossier && !SHEET_READ_ALLOWLIST.includes('As_Player_Data') ? ['As_Player_Data'] : []);
+    .concat(opts && opts.dossier && !SHEET_READ_ALLOWLIST.includes('As_Player_Data') ? ['As_Player_Data'] : [],
+      ROSTER_TABS_ON || (opts && opts.roster) ? ROSTER_TABS : []);
   if (!allow.includes(tab)) return 'tab not allowed. Allowed: ' + allow.join(', ');
   if (SHEET_READ_MATCH_ONLY.includes(tab) && !String(input.match || '').trim()) return tab + ' runs to thousands of rows — pass match (a name, a POPID) to read the rows that name it';
   try {
@@ -1061,7 +1073,7 @@ async function toolSheetRead(input, opts) {
         idCols.some(i => String(r[i] || '').toLowerCase().includes(m) && /^pop-\d+$/.test(m)) ||
         nameCols.some(i => String(r[i] || '').trim().toLowerCase() === m) ||
         (first >= 0 && last >= 0 && (String(r[first] || '').trim() + ' ' + String(r[last] || '').trim()).toLowerCase() === m));
-      const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().includes(match) || own(r));
+      const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().replace(/\s+/g, ' ').includes(m) || own(r));
       if (!rows.length) return 'no row in ' + tab + ' names "' + input.match + '" (' + Math.max(0, data.length - 1) + ' rows read)';
       // append-ordered tabs: the newest rows are the last ones. pipeline.121: taken newest-first inside the budget,
       // so the cap never drops the newest match (the feed's C117 Aitken signing was cut off the end).
@@ -1609,7 +1621,7 @@ async function main() {
             'The slice is your story and your claim. The tools are the board behind it. A tool call never changes the assignment.\n' +
             '- dossier_read(player, season?): the player\'s TrueSource card — every season line on file and the rates already worked from it. Pull it for the man you are evaluating and for a peer at the position.\n' +
             '- canon_search(query): the archive — his Statcast player card if one exists (search "STATCAST PLAYER CARD <name>"), the PANDAS method and Paper Cuts (reasoning shapes: they supply no number), prior Tribune coverage.\n' +
-            '- sheet_read(tab): Oakland_Sports_Feed for this cycle\'s line.\n' +
+            '- sheet_read(tab): Oakland_Sports_Feed for this cycle\'s line' + (ROSTER_TABS_ON ? '; As_Roster and Oaks_Roster for a player\'s roster line (pass match, his name)' : '') + '.\n' +
             '- citizen_lookup(name): one person\'s ledger profile — use it before you characterize anyone.\n' +
             'Every number you bring in from a tool is printed exactly as the tool returned it and named to its source ("his TrueSource card", "his Statcast card", "the feed"). Do no arithmetic on it. A method shapes the argument; it never invents a figure.\n' +
             '=== END TOOLS ==='
@@ -1622,7 +1634,7 @@ async function main() {
             '- dossier_read(player, season?): a player\'s season lines and the rates already worked from them — use it for another season or another peer at the position.\n' +
             '- canon_search(query): prior Tribune coverage and city records — use it for what the paper has already said about this player.\n' +
             '- citizen_lookup(name): one person\'s ledger profile — use it before you characterize anyone.\n' +
-            '- sheet_read(tab): a slice of a live city sheet (Oakland_Sports_Feed for this cycle\'s line).\n' +
+            '- sheet_read(tab): a slice of a live city sheet (Oakland_Sports_Feed for this cycle\'s line' + (ROSTER_TABS_ON ? '; As_Roster and Oaks_Roster for a player\'s roster line, pass match, his name' : '') + ').\n' +
             'Every number you bring in from a tool is printed exactly as the tool returned it and named to its source in the memo ("his dossier", "the feed"). Do no arithmetic on it.\n' +
             '=== END TOOLS ==='
           : '') +
@@ -1755,9 +1767,9 @@ async function main() {
       maxToolCalls: PACKET_ONLY && !TOOLS_AB ? WRITER_TOOLS : 6,
       traceResults: TOOLS_AB || WRITER_TOOLS > 0,
       keepResults: WRITER_TOOLS > 0,
-      ...(WRITER_TOOLS ? { toolset: TEST_SEAT && isNiaSeat(PERSONA) ? writerToolset(PERSONA, RECALL_ONLY, CANON_RECALL)   // pipeline.111: Nia keeps her aired-only tools
+      ...(WRITER_TOOLS ? { toolset: withRosterTabs(TEST_SEAT && isNiaSeat(PERSONA) ? writerToolset(PERSONA, RECALL_ONLY, CANON_RECALL)   // pipeline.111: Nia keeps her aired-only tools
         : TEST_SEAT ? OPENROUTER_TOOLS.concat([CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], SEAT_MEMORY ? MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : [], SEAT_DOSSIER ? [DOSSIER_TOOL] : [])
-        : writerToolset(PERSONA, RECALL_ONLY, CANON_RECALL) } : {}),
+        : writerToolset(PERSONA, RECALL_ONLY, CANON_RECALL)) } : {}),
       forceFirstTool: TOOLS_FORCED,
       // infrastructure.21 Task 9 (the 12-14 writing trial): a writer whose look-ups are spent and who answers with nothing,
       // or with one more look-up, is told once to write from what it has (Qwen asked again; DeepSeek, Inkling stopped empty)
@@ -1967,6 +1979,8 @@ module.exports = { privateRowsOff, CENSUS_SPLIT_COLS,
   toolMemoryRecall, MEMORY_TOOLS, DOSSIER_TOOL,   // pipeline.111: a seat's own memory (seatMemory)
   toolDossierRead, // pipeline.76
   toolSheetRead,
+  rosterSheetTool,
+  ROSTER_TABS,
   toolCanonRecall,
   toolCitizenLookup,
   writerToolset,

@@ -6,7 +6,7 @@ require('/root/GodWorld/lib/env');
 const fs = require('fs'), zlib = require('zlib'), crypto = require('crypto');
 const { google } = require('/root/GodWorld/node_modules/googleapis');
 const BENCH = '1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA', TITLE = 'Sandox_104_c109-live_Simulation_Narrative';
-const FULL = '/tmp/claude-0/-root-GodWorld/383ed0ca-66e9-46a8-9faa-74c20d407c6e/scratchpad/e409-snaps';
+const FULL = '/tmp/claude-0/-root-GodWorld/2bb97d77-bbea-4b96-80ae-3177a97cf020/scratchpad/e409-snaps';
 const label = process.argv[2]; if (!label) throw new Error('label');
 (async () => {
   if (BENCH === process.env.GODWORLD_SHEET_ID) throw new Error('bench = live');

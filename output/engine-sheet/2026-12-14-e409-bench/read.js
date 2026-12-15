@@ -15,9 +15,10 @@ const PLACE = [/had every chance to take credit for someone's work/, /locked the
 const HOUSE = [/the household juggled shifts to cover the hospital stay/, /the family traded hospital visits between work and school runs/];
 function count(arm) {
   const pre = obj(T(arm + '-pre', 'Simulation_Ledger')), byP = Object.fromEntries(pre.map(r => [s(r.POPID), r]));
-  const yr = 2041 + 0; // ages: BirthYear vs the sim year are not needed for adults; minors never reach these pools
-  const works = r => sb.worksAtAll_(r.EmployerBizId, r.RoleType, r.Status, null, r.UnemployedSinceCycle);
-  const fits = r => sb.workLineFits_(r.EmployerBizId, r.RoleType, r.Status, null, r.UnemployedSinceCycle);
+  const yr = 2039 + 3; // advisor 12-14: real ages (worldYearBase 2039 + SimYear 3, World_Config / Simulation_Calendar at a-pre) — education and youth reach teens
+  const ageOf = r => { const b = Number(r.BirthYear); return isFinite(b) && b > 0 ? yr - b : null; };
+  const works = r => sb.worksAtAll_(r.EmployerBizId, r.RoleType, r.Status, ageOf(r), r.UnemployedSinceCycle);
+  const fits = r => sb.workLineFits_(r.EmployerBizId, r.RoleType, r.Status, ageOf(r), r.UnemployedSinceCycle);
   const hhWorks = {}; pre.forEach(r => { const st = s(r.Status).toLowerCase(); if (['traded', 'pending', 'inactive'].includes(st)) return; const h = s(r.HouseholdId); if (h && works(r)) hhWorks[h] = true; });
   const lh = obj(T(arm + '-post', 'LifeHistory_Log')).filter(r => Number(r.Cycle) === 121);
   const bad = [];

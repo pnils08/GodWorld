@@ -273,6 +273,7 @@ function runEducationEngine_(ctx) {
   var iNeighborhood = idx('Neighborhood');
   var iDialState = idx('DialState'); // engine.32 T5 — Openness dial -> learning-event frequency
   var iStatus = idx('Status'); // engine.67 step 4 (S325) — engine had NO status read; the gone drew education events
+  var iEmp409 = idx('EmployerBizId'), iRole409 = idx('RoleType'); // engine.409: who has work at all
   // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
   // row[-1] = ... a silent loss. Refused by name before any row moves.
   if (iLife < 0 || iLastUpd < 0) {
@@ -556,7 +557,12 @@ function runEducationEngine_(ctx) {
     // engine.390 (U3, agy §6.3): someone out of work does not take a class "after a shift", learn "on the job" or read
     // "during the commute" — the work-line rule's filter, plus the two job phrases it does not hold. Only their pool.
     var iUnempSince390e = header.indexOf('UnemployedSinceCycle');
-    if (iStatus >= 0 && outOfWork_(row[iStatus], iUnempSince390e >= 0 ? row[iUnempSince390e] : '')) {
+    // engine.409 (ruled 2026-12-14: work lines only for workers): the same three lines are kept from anyone without work —
+    // a retiree, a 15–17 year old with no job, a titled adult with no employer — not only the out-of-work
+    var works409 = (typeof worksAtAll_ === 'function')
+      ? worksAtAll_(iEmp409 >= 0 ? row[iEmp409] : '', iRole409 >= 0 ? row[iRole409] : '', iStatus >= 0 ? row[iStatus] : '', age, iUnempSince390e >= 0 ? row[iUnempSince390e] : '')
+      : !(iStatus >= 0 && outOfWork_(row[iStatus], iUnempSince390e >= 0 ? row[iUnempSince390e] : ''));
+    if (!works409) {
       pool = workLinePool_(pool, false, false).filter(function (t) { return !/\bon the job\b|\bcommute\b/i.test(String(t)); });
       if (!pool.length) pool = basePool.slice();
     }

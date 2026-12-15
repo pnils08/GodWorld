@@ -2,7 +2,7 @@
 // Per tab: IDENTICAL (byte-equal values), SAME-BUT-TIME (equal once columns named like a time stamp are dropped and rows are
 // compared as a multiset), or DIFFERENT (rows only in A / only in B). Prints a summary line per tab and a JSON file.
 const fs = require('fs'), zlib = require('zlib');
-const FULL = '/tmp/claude-0/-root-GodWorld/383ed0ca-66e9-46a8-9faa-74c20d407c6e/scratchpad/e409-snaps';
+const FULL = '/tmp/claude-0/-root-GodWorld/2bb97d77-bbea-4b96-80ae-3177a97cf020/scratchpad/e409-snaps';
 const TIME = /^(timestamp|lastupdated|updatedat|startedat|createdat|lastrun|recordjson)$/i;
 const load = (l, t) => { const f = FULL + '/' + l + '/' + t; return fs.existsSync(f) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(f))) : null; };
 function cmp(a, b) {

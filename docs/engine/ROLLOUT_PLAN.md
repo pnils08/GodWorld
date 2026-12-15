@@ -96,6 +96,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
+| engine.410 | Three coded money-strain lines out (ruled 12-14: forced hardship, gates are not real burden). Built on e410-money-lines; bench after civic.56 | in-progress | engine-sheet | branch `e410-money-lines` · `a482dceb6` (owed) |
 | civic.56 | Older initiatives join the stage ladder: INIT-007 signed at C73, INIT-003 at C86 (ruled 12-14). Build the conversion, bench, live | in-progress | engine-sheet | [[../plans/2026-12-14-older-initiatives-join-the-stage-ladder]] |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|

@@ -3609,7 +3609,6 @@ function generateCitizensEvents_(ctx) {
   var HH_CRISIS_POOL = [
     "a burst pipe at dawn had the whole household hauling buckets and laughing about it by dark|crisis",
     "a health scare pulled everyone home early — it passed, but the house held its breath together|crisis",
-    "the landlord's notice on the door put the whole household around the table with the numbers|crisis",
     "a kitchen fire scorched one wall and rearranged everyone's week — nobody hurt, nothing the same|crisis",
     "word of a windfall reached the house and the whole household argued joyfully about what it meant|celebration",
     "an anniversary dinner grew past the table until half the block seemed to be in the kitchen|celebration",

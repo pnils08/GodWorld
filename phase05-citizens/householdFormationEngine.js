@@ -254,11 +254,9 @@ function processHouseholdFormation_(ctx) {
       hooks.push(generateHouseholdDissolvedHook_(dissolved[i]));
     }
 
-    for (var i = 0; i < stressedHouseholds.length; i++) {
-      if (stressedHouseholds[i].rentBurden >= RENT_BURDEN_CRISIS) {
-        hooks.push(generateRentBurdenHook_(stressedHouseholds[i]));
-      }
-    }
+    // engine.412 (builder 2026-12-14: 'Keep the event, drop the crisis words'): no weekly RENT_BURDEN_CRISIS hook to the
+    // newsroom. The burden test, results.rentBurdenCrisis and the dissolution roll are unchanged; generateRentBurdenHook_
+    // stays for its tests and any later caller.
 
     // Add hooks to context
     if (!S.storyHooks) S.storyHooks = [];
@@ -1849,7 +1847,8 @@ function generateHouseholdDissolvedHook_(household) {
     householdType: household.householdType,
     neighborhood: household.neighborhood,
     severity: 3,
-    description: 'Household dissolved in ' + household.neighborhood + ' due to economic hardship'
+    // engine.412 (builder 2026-12-14: 'Keep the event, drop the crisis words'): the break-up is said, not a hardship cause
+    description: 'Household broke up in ' + household.neighborhood
   };
 }
 

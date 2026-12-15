@@ -254,8 +254,7 @@ function runConductEngine_(ctx) {
     "kept the extra change the cashier handed back and said nothing",
     "called in sick on a day they were not sick",
     "let a coworker take the blame for a small mistake",
-    "rounded an expense report up and did not look at it again",
-    "told the landlord the check was already in the mail"
+    "rounded an expense report up and did not look at it again"
   ];
 
   var resistPool = [

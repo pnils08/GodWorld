@@ -10,7 +10,10 @@
  * from them by Cycle stamp.
  */
 
-var CARE_JUSTICE_METHOD_VERSION = 'cj-2';
+// cj-3 (pipeline.133, 2026-12-12): the hood table counts every resident, so CoveredPopulation,
+// admissions and in-care stock are city-size from the first cj-3 Cycle; the talk-back's middle
+// ends where the version changes (careJusticeHospitalStrain_).
+var CARE_JUSTICE_METHOD_VERSION = 'cj-3';
 
 var CARE_JUSTICE_CENSUS_HEADERS = [
   'Cycle', 'System', 'GeographicScope', 'Neighborhood', 'IntakeType',
@@ -18,7 +21,12 @@ var CARE_JUSTICE_CENSUS_HEADERS = [
   'TotalIntakes', 'TrackedIntakes', 'OtherResidentIntakes',
   'OccupancyMeasure', 'OpeningOccupancy', 'ClosingOccupancy',
   'TrackedOccupancy', 'OtherResidentOccupancy', 'BedsOccupied',
-  'TransfersIn', 'TransfersOut', 'Exits', 'Corrections'
+  'TransfersIn', 'TransfersOut', 'Exits', 'Corrections',
+  // engine.400 (builder 2026-12-10 "Mark short weeks"): on a judicial row, how many more tracked arrests
+  // the week held than the model made (the model came up short; the row's total was revised up to the
+  // tracked count). Blank on every other row. Not a count field: nothing sums or balances on it but the
+  // city row, and it is kept from readers with the tracked / other split (CENSUS_SPLIT_COLS).
+  'ModelShortBy'
 ];
 
 var CARE_JUSTICE_TYPES = {
@@ -111,7 +119,7 @@ function careJusticeBlankCell_() {
     trackedIntakes: 0, otherIntakes: 0,
     openingTracked: 0, openingOther: 0,
     closingOther: 0, otherGiven: false,
-    trackedOpen: 0, trackedBeds: 0, otherBeds: 0,
+    trackedOpen: 0, trackedBeds: 0, otherBeds: 0, shortBy: 0,
     intakes: 0, transfersIn: 0, transfersOut: 0, exits: 0, corrections: 0,
     otherMoves: { transfersIn: 0, transfersOut: 0, exits: 0, corrections: 0 }
   };
@@ -229,6 +237,7 @@ function buildCareJusticeCensus_(input) {
       xc[moves[m]] += mv; xc.otherMoves[moves[m]] += mv;
     }
     xc.otherBeds += Number(ot.beds) || 0;
+    xc.shortBy += Number(ot.shortBy) || 0;
   }
 
   var rows = [];
@@ -277,6 +286,10 @@ function buildCareJusticeCensus_(input) {
           row.TransfersOut = ce.transfersOut;
           row.Exits = ce.exits;
           row.Corrections = ce.corrections;
+          if (system === 'judicial' && ce.shortBy > 0) {
+            row.ModelShortBy = ce.shortBy;
+            allRow.ModelShortBy = (Number(allRow.ModelShortBy) || 0) + ce.shortBy;
+          }
           careJusticeAdd_(allRow, row);
         }
         typed.push(row);
@@ -286,7 +299,7 @@ function buildCareJusticeCensus_(input) {
       for (var w = 0; w < typed.length; w++) {
         var tr = typed[w];
         tr.Completeness = unavailable ? 'unavailable' : (scopeIncomplete ? 'incomplete' : 'complete');
-        if (unavailable) careJusticeBlank_(tr);
+        if (unavailable) { careJusticeBlank_(tr); tr.ModelShortBy = ''; }
         rows.push(tr);
         if (!cityByType[tr.IntakeType]) {
           cityByType[tr.IntakeType] = careJusticeRow_(cycle, system, 'city', '', tr.IntakeType, cityPop);
@@ -296,6 +309,7 @@ function buildCareJusticeCensus_(input) {
         if (unavailable) { cr.Completeness = 'unavailable'; careJusticeBlank_(cr); }
         else {
           careJusticeAdd_(cr, tr);
+          if (tr.ModelShortBy !== '') cr.ModelShortBy = (Number(cr.ModelShortBy) || 0) + tr.ModelShortBy;
           if (tr.Completeness === 'incomplete') cr.Completeness = 'incomplete';
         }
       }
@@ -313,7 +327,7 @@ function careJusticeRow_(cycle, system, scope, neighborhood, type, coveredPopula
     Cycle: cycle, System: system, GeographicScope: scope, Neighborhood: neighborhood || '',
     IntakeType: type, PopulationBasis: CARE_JUSTICE_BASIS[scope],
     CoveredPopulation: coveredPopulation, MethodVersion: CARE_JUSTICE_METHOD_VERSION,
-    Completeness: '', OccupancyMeasure: CARE_JUSTICE_MEASURE[system]
+    Completeness: '', OccupancyMeasure: CARE_JUSTICE_MEASURE[system], ModelShortBy: ''
   };
   for (var i = 0; i < CARE_JUSTICE_COUNT_FIELDS.length; i++) row[CARE_JUSTICE_COUNT_FIELDS[i]] = 0;
   if (system !== 'hospital') row.BedsOccupied = '';
@@ -331,6 +345,71 @@ function careJusticeAdd_(into, from) {
 // Unavailable is not zero: counts are blank.
 function careJusticeBlank_(row) {
   for (var i = 0; i < CARE_JUSTICE_COUNT_FIELDS.length; i++) row[CARE_JUSTICE_COUNT_FIELDS[i]] = '';
+}
+
+// engine.404 — small visits to care ride the census as their own System, so the city has one count of
+// people treated and sent home the same week and the followed few sit inside it. A visit holds no bed
+// and no stay: opening and closing are 0 and every visit leaves the week it came (Exits = TotalIntakes).
+// Kept out of CARE_JUSTICE_TYPES / _MEASURE on purpose — the hospital and judicial paths never see it.
+var CARE_JUSTICE_VISIT_SYSTEM = 'visit';
+var CARE_JUSTICE_VISIT_TYPE = 'treated-and-released';
+var CARE_JUSTICE_VISIT_MEASURE = 'same-week';
+
+/**
+ * One Cycle's visit rows: per scope the typed row and `all`, then the two city rows.
+ * `visits` is S.careVisitResult ({ status: 'ok', byHood: { <hood>: { modelled, tracked } } }); anything
+ * else — the pass threw, did not run, or left a hood out — is `unavailable`: blank, never zero.
+ * A hood's total is the larger of its modelled count and the followed residents seen (the
+ * other-resident rule, careJusticeOtherResident_). Never throws: a fault here must not cost the
+ * Cycle its hospital and judicial rows.
+ * @return {{rows: Array, completeness: String, reason: String}}
+ */
+function careJusticeVisitRows_(cycle, scopes, visits, blankCovered) {
+  var reason = '';
+  var counts = {};
+  try {
+    if (!visits || visits.status !== 'ok' || !visits.byHood) reason = 'the visit pass left no result';
+    for (var c = 0; !reason && c < scopes.length; c++) {
+      if (scopes[c].scope !== 'neighborhood') continue;
+      var cell = visits.byHood[scopes[c].neighborhood];
+      if (!cell) { reason = 'no visit count for ' + scopes[c].neighborhood; break; }
+      var modelled = cell.modelled, tracked = cell.tracked;
+      if (typeof modelled !== 'number' || typeof tracked !== 'number' || !isFinite(modelled) || !isFinite(tracked) ||
+          modelled < 0 || tracked < 0 || modelled !== Math.floor(modelled) || tracked !== Math.floor(tracked)) {
+        reason = 'visit count for ' + scopes[c].neighborhood + ' is not a whole number'; break;
+      }
+      counts[scopes[c].neighborhood] = { tracked: tracked, total: Math.max(modelled, tracked) };
+    }
+  } catch (e) {
+    reason = 'visit result unreadable (' + (e && e.message) + ')';
+  }
+  var ok = !reason;
+  var rows = [], cityPop = 0;
+  var types = [CARE_JUSTICE_VISIT_TYPE, 'all'];
+  var city = { tracked: 0, total: 0 };
+  function make(scope, neighborhood, type, covered, tracked, total) {
+    var row = careJusticeRow_(cycle, CARE_JUSTICE_VISIT_SYSTEM, scope, neighborhood, type, covered);
+    row.OccupancyMeasure = CARE_JUSTICE_VISIT_MEASURE;
+    row.BedsOccupied = '';
+    if (!ok) { row.Completeness = 'unavailable'; careJusticeBlank_(row); return row; }
+    row.Completeness = 'complete';
+    row.TotalIntakes = total; row.TrackedIntakes = tracked; row.OtherResidentIntakes = total - tracked;
+    row.Exits = total;
+    return row;
+  }
+  for (var d = 0; d < scopes.length; d++) {
+    var scp = scopes[d];
+    cityPop += Number(scp.coveredPopulation) || 0;
+    var cnt = (ok && scp.scope === 'neighborhood') ? counts[scp.neighborhood] : { tracked: 0, total: 0 };
+    city.tracked += cnt.tracked; city.total += cnt.total;
+    for (var t = 0; t < types.length; t++) {
+      rows.push(make(scp.scope, scp.neighborhood, types[t], blankCovered ? '' : scp.coveredPopulation, cnt.tracked, cnt.total));
+    }
+  }
+  for (var ct = 0; ct < types.length; ct++) {
+    rows.push(make('city', '', types[ct], blankCovered ? '' : cityPop, city.tracked, city.total));
+  }
+  return { rows: rows, completeness: ok ? 'complete' : 'unavailable', reason: reason };
 }
 
 /**
@@ -721,13 +800,21 @@ function planCareJusticeCensus_(args) {
       for (var back = stay - 1; back >= 1; back--) {
         var past = numbered[os][cycle - back];
         var pastRow = past && past[cellKey];
-        history.push(pastRow && !careJusticeIsBlank_(pastRow.OtherResidentIntakes) ? Number(pastRow.OtherResidentIntakes) : null);
+        // pipeline.133: a hospital Cycle counted on another census method (cj-2: the old hood table's sick) carries no
+        // number on this one — null, so the window estimates it at this Cycle's intakes and the stock is city-size
+        // from the first cj-3 Cycle; the difference from the opening lands in Corrections. Arrests do not come off
+        // the hood table, so the judicial window reads its history as before.
+        var otherMethod = os === 'hospital' && pastRow && !careJusticeIsBlank_(pastRow.MethodVersion) &&
+          String(pastRow.MethodVersion).replace(/^\s+|\s+$/g, '') !== CARE_JUSTICE_METHOD_VERSION;
+        history.push(pastRow && !otherMethod && !careJusticeIsBlank_(pastRow.OtherResidentIntakes) ? Number(pastRow.OtherResidentIntakes) : null);
       }
       var win = careJusticeOtherWindow_(opening[cellKey] ? opening[cellKey].other : 0, cellData.other, history);
       handled[cellKey] = true;
       otherResident.push({ system: os, scope: 'neighborhood', neighborhood: name, intakeType: type,
         intakes: cellData.other, exits: win.exits, corrections: win.corrections,
-        beds: os === 'hospital' ? win.closing : 0 });
+        beds: os === 'hospital' ? win.closing : 0,
+        // engine.400: the model came up short of the tracked arrests in this hood this Cycle
+        shortBy: (os === 'judicial' && cellData.overdrawn) ? cellData.tracked - cellData.modelledTotal : 0 });
     }
   }
   // Stock in a cell the model no longer feeds leaves this Cycle.
@@ -748,11 +835,22 @@ function planCareJusticeCensus_(args) {
   var bad = validateCareJusticeCensus_(built.rows);
   if (bad.length) throw new Error('careJusticeCensus: Cycle ' + cycle + ' does not balance — ' + bad.join('; '));
 
+  // engine.404: the visit rows close the block. They are built apart from the two systems above and
+  // checked on their own: a visit block that does not balance is written `unavailable`, never thrown.
+  var visit = careJusticeVisitRows_(cycle, scopes, args.visits, false);
+  var visitBad = visit.completeness === 'complete' ? validateCareJusticeCensus_(visit.rows) : [];
+  if (visitBad.length) {
+    visit = careJusticeVisitRows_(cycle, scopes, null, false);
+    visit.reason = 'visit rows do not balance — ' + visitBad.join('; ');
+  }
+  var allRows = built.rows.concat(visit.rows);
+
   var gapBlocks = [];
   for (var gb = 0; gb < gapCycles.length; gb++) {
     var gapRows = buildCareJusticeCensus_({ cycle: gapCycles[gb], scopes: scopes,
       sources: { hospital: 'missing', judicial: 'missing' } }).rows;
     for (var gr = 0; gr < gapRows.length; gr++) gapRows[gr].CoveredPopulation = ''; // that week's table is on no sheet
+    gapRows = gapRows.concat(careJusticeVisitRows_(gapCycles[gb], scopes, null, true).rows);
     gapBlocks.push({ cycle: gapCycles[gb], rows: gapRows });
   }
 
@@ -761,8 +859,9 @@ function planCareJusticeCensus_(args) {
     completeness[systems[cs]] = sources[systems[cs]] !== 'ok' ? 'unavailable' :
       (incomplete[systems[cs]] ? 'incomplete' : 'complete');
   }
-  return { rows: built.rows, gapBlocks: gapBlocks, completeness: completeness, restart: restart,
-    firstCensus: lastPrior === null, trackedCorrections: trackedCorrections };
+  completeness.visit = visit.completeness;
+  return { rows: allRows, gapBlocks: gapBlocks, completeness: completeness, restart: restart,
+    firstCensus: lastPrior === null, trackedCorrections: trackedCorrections, visitReason: visit.reason };
 }
 
 function careJusticeRowKey_(row) {
@@ -920,11 +1019,20 @@ function careJusticeWhole_(v) {
  * incomplete, malformed, warming, ok — only ok strains. `logError` marks the
  * states that write an Engine_Errors row.
  * @param {{cycleNow, anchorCycle, rows, window, band, gain}} input — `rows` are
- *   objects keyed Cycle, System, GeographicScope, IntakeType, Completeness,
- *   BedsOccupied for Cycles anchorCycle-window … anchorCycle; `anchorCycle` is
- *   column A of the anchor row, or null when the tab holds no census row
+ *   objects keyed Cycle, System, GeographicScope, IntakeType, MethodVersion,
+ *   Completeness, BedsOccupied for Cycles anchorCycle-window … anchorCycle;
+ *   `anchorCycle` is column A of the anchor row, or null when the tab holds no
+ *   census row. A row without a MethodVersion field is read with no version test.
  * @return {{state, cycleRead, beds, middle, ratio, applied, cyclesInMiddle, logError, reason}}
  */
+// A census row's MethodVersion as a trimmed string; null when the row object has
+// no MethodVersion field at all (a caller that does not read the column).
+function careJusticeMethodVersion_(row) {
+  if (!row || !Object.prototype.hasOwnProperty.call(row, 'MethodVersion')) return null;
+  var v = row.MethodVersion;
+  return String(v === null || v === undefined ? '' : v).replace(/^\s+|\s+$/g, '');
+}
+
 function careJusticeHospitalStrain_(input) {
   var out = { state: '', cycleRead: null, beds: null, middle: null, ratio: null, applied: 0,
               cyclesInMiddle: 0, logError: false, reason: '' };
@@ -978,17 +1086,24 @@ function careJusticeHospitalStrain_(input) {
   out.beds = head.beds;
 
   // The middle: contiguous complete Cycles before K, newest first; any
-  // non-complete Cycle, or no rows at all, ends the run.
-  var sum = 0, n = 0;
+  // non-complete Cycle, a Cycle counted on another census method than K's
+  // (pipeline.133: cj-2 beds are the old hood table's, cj-3 the city's), or no
+  // rows at all, ends the run.
+  var headVersion = careJusticeMethodVersion_(head.row);
+  var sum = 0, n = 0, endedAtVersion = '';
   for (var back = 1; back <= input.window; back++) {
     var cell = cityRow(K - back);
     if (!cell) break;
     if (cell.bad) return done('malformed', cell.bad, true);
+    if (headVersion !== null && careJusticeMethodVersion_(cell.row) !== headVersion) {
+      endedAtVersion = ' (Cycle ' + (K - back) + ' is method "' + careJusticeMethodVersion_(cell.row) + '", Cycle ' + K + ' is "' + headVersion + '")';
+      break;
+    }
     if (cell.completeness !== 'complete') break;
     sum += cell.beds; n++;
   }
   out.cyclesInMiddle = n;
-  if (n < HOSPITAL_STRAIN_MIN_CYCLES) return done('warming', n + ' complete Cycle(s) before ' + K);
+  if (n < HOSPITAL_STRAIN_MIN_CYCLES) return done('warming', n + ' complete Cycle(s) before ' + K + endedAtVersion);
   var middle = sum / n;
   out.middle = Math.round(middle * 100) / 100;
   if (middle < HOSPITAL_STRAIN_MIN_MIDDLE) return done('warming', 'middle ' + out.middle + ' beds under ' + HOSPITAL_STRAIN_MIN_MIDDLE);
@@ -1006,6 +1121,10 @@ if (typeof module !== 'undefined' && module.exports) {
     CARE_JUSTICE_METHOD_VERSION: CARE_JUSTICE_METHOD_VERSION,
     CARE_JUSTICE_CENSUS_HEADERS: CARE_JUSTICE_CENSUS_HEADERS,
     CARE_JUSTICE_TYPES: CARE_JUSTICE_TYPES,
+    CARE_JUSTICE_VISIT_SYSTEM: CARE_JUSTICE_VISIT_SYSTEM,
+    CARE_JUSTICE_VISIT_TYPE: CARE_JUSTICE_VISIT_TYPE,
+    CARE_JUSTICE_VISIT_MEASURE: CARE_JUSTICE_VISIT_MEASURE,
+    careJusticeVisitRows_: careJusticeVisitRows_,
     CARE_JUSTICE_BED_STATES: CARE_JUSTICE_BED_STATES,
     CARE_JUSTICE_CUSTODY_STATES: CARE_JUSTICE_CUSTODY_STATES,
     careJusticeCellKey_: careJusticeCellKey_,

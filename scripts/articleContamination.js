@@ -87,6 +87,10 @@ const BLIGHT = [
   { id: 'unnamed-bartender', re: /the bartender, a woman/i },
 ];
 
+// Builder 2026-12-14: the real-world gentrification frame (priced / pushed out, displacement, eviction, rents rising,
+// can't afford, broke) — one list shared with the daily show's pack and the citizen wakes (lib/displacementFrame.js).
+const { DISPLACEMENT, displacementIn } = require('../lib/displacementFrame');
+
 function proseOnly(text) {
   return String(text || '')
     .split(/^##\s+INTAKE\s*$/im)[0]
@@ -199,7 +203,8 @@ function rowByName(name) {
   if (_byName === null) {
     _byName = new Map();
     try {
-      const file = path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl');
+      // GODWORLD_LEDGER_SNAPSHOT: a test's fixture path (infrastructure.22); unset everywhere live
+      const file = process.env.GODWORLD_LEDGER_SNAPSHOT || path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl');
       for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean)) {
         const row = JSON.parse(line);
         const n = String(row.Name || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -239,6 +244,7 @@ function scan(text, opts) {
   findings.push(...scanLattice(prose));
   findings.push(...scanPatterns(prose, REAL_OAKLAND, 'real-oakland-leak', blob));
   findings.push(...scanPatterns(prose, BLIGHT, 'blight-import', blob));
+  findings.push(...scanPatterns(prose, DISPLACEMENT, 'displacement-import'));   // builder 2026-12-14: nothing grounds it
   findings.push(...scanPatterns(prose, REPAIR_CHROME, 'repair-chrome'));
   findings.push(...scanUnsuppliedAccess(prose, packet));
   findings.push(...scanVoices(prose, desk, packet));
@@ -257,4 +263,4 @@ function scanFile(file, opts) {
   return scan(fs.readFileSync(file, 'utf8'), opts);
 }
 
-module.exports = { scan, scanFile, proseOnly, LATTICE };
+module.exports = { scan, scanFile, proseOnly, LATTICE, displacementIn };

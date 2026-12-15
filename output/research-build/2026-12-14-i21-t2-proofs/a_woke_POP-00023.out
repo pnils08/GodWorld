@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com]
+[
+  {
+    "pop": "POP-00023",
+    "name": "Gregory Mims",
+    "quote": "Yeah, that happened. Drove the church van for the senior trip—three hours in that van, close enough to hear every conversation in the back. You wouldn't believe it. Nobody held back. Health problems, family feuds, who's dating who at the church, who owes who money, who's been acting strange—all of it, unfiltered.\n\nIt was loud, it was slow, and it was a little funny and a little sad at the same time. Those folks have been around a long time; they've earned the right to talk. I kept my eyes on the road and let it wash over me. By the end I knew more about my own neighborhood than I ever wanted to know.\n\nWould I do it again? Probably. It beats sitting at home, and somebody's got to drive.",
+    "disp": "draws people in, deep with them; quick to rattle; somewhat family-minded",
+    "recorded": false,
+    "fallback": null
+  }
+]

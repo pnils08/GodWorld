@@ -21,7 +21,7 @@ global.safeRand_ = function (ctx) { return ctx.rng; };
 // engine.148: the calendar file carries simYearOf_ / simYearFromCycle_ — loaded first, as the flat Apps Script namespace does
 const CAL = R('phase01-config/advanceSimulationCalendar.js') + '\n';
 
-const E = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
+const E = new Function(CAL + R('utilities/workLines.js') + R('utilities/unemployment.js') /* engine.390 */ + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
   'processEducationCareer_, deriveEducationLevels_, deriveMinorEducationStage_, schoolStageForAge_,' +
   'canonicalEducationWrite_, eduRank_, updateCareerProgression_, EDUCATION_LEVELS,' +
   'settleField_, settleYouthCounts_, settleFieldClause_, settleAdulthood_, buildSettleBizPool_,' +
@@ -49,7 +49,7 @@ const DIALS = { privateSchoolYearlyCost: 24000, privateSchoolQuality: 10, settle
   settleSchoolOneAt: 6, settleRoughDropoutShare: 0.15, graduationFourYearAt: 8 };
 const K8_DIALS = { schoolMissedK8Quality: 1, schoolMissedK8Chance: 0 };
 function ctxOf(rows, rng) {
-  return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, K8_DIALS), rng: rng || (() => 0.5),
+  return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' /* engine.390 dials */ }, DIALS, K8_DIALS), rng: rng || (() => 0.5),
     ss: { getSheetByName() { return null; } }, now: 'now' };
 }
 const kid = (age, edu, extra) => row(Object.assign({ POPID: 'POP-' + age, First: 'K', Last: String(age),
@@ -265,7 +265,7 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   check('deterministic, exactly one rng draw', d1.field === d2.field && d1.cause === d2.cause && rc.count() === 1);
 
   // end-to-end: settleAdulthood_ on a stub ctx with a parent, a hood, and Business_Ledger
-  const H2 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth']);
+  const H2 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth', 'UnemployedSinceCycle', 'LastPay']); // engine.390 columns
   const col2 = (n) => H2.indexOf(n);
   const row2 = (o) => { const r = H2.map(() => ''); Object.keys(o).forEach(k => { r[col2(k)] = o[k]; }); return r; };
   const sheets = {
@@ -277,7 +277,7 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   };
   const mkCtx = (rows, seq) => {
     let i = 0;
-    return { ledger: { headers: H2.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS),
+    return { ledger: { headers: H2.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' /* engine.390 dials */ }, DIALS),
       rng: () => seq[(i++) % seq.length], now: 'now',
       ss: { getSheetByName(n) { return sheets[n] ? { getDataRange() { return { getValues() { return sheets[n].map(r => r.slice()); } }; } } : null; } } };
   };
@@ -314,6 +314,11 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   res = E.settleAdulthood_(ctx, CYCLE, ctx.rng); k = ctx.ledger.rows[0];
   check('no source → legacy band role, no clause', res.settled === 1 && k[col2('RoleType')] !== '' && !/following|school years|neighborhood's trade/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('legacy tag still stamped from the role', k[col2('SkillTags')] !== '');
+  // engine.390 (U4): no tracked opening -> the 18-year-old starts Unemployed on the benefit off the pay just priced
+  check('engine.390: no seat -> Status Unemployed, LastPay the priced pay, the benefit 40% of it, the marker this Cycle, counted',
+    k[col2('Status')] === 'Unemployed' && Number(k[col2('LastPay')]) > 0 && Number(k[col2('Income')]) === Math.round(Number(k[col2('LastPay')]) * 0.40) &&
+    Number(k[col2('UnemployedSinceCycle')]) === CYCLE && res.unemployed === 1 && k[col2('EmployerBizId')] === '',
+    [k[col2('Status')], k[col2('Income')], k[col2('LastPay')], k[col2('UnemployedSinceCycle')], res.unemployed].join('/'));
   delete global.sectorCategory_; delete global.deriveDebtLevel_; delete global.deriveNetWorth_;
 }
 
@@ -323,7 +328,7 @@ console.log('\n9. engine.144 loop 4 — youth texture, the minors\' whole textur
   global.inWorldStamp_ = () => 'Y3C4';
   const intents = [];
   global.queueAppendIntent_ = (ctx, tab, row) => intents.push({ tab, row });
-  const Y = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
+  const Y = new Function(CAL + R('utilities/workLines.js') + R('utilities/unemployment.js') /* engine.390 */ + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
   const mul = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const YH = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'Neighborhood', 'LifeHistory', 'LastUpdated', 'DialState'];
   const yrow = (pop, by, hood) => { const r = YH.map(() => ''); r[0] = pop; r[1] = pop; r[2] = 'T'; r[3] = by; r[4] = 'active'; r[5] = 'ENGINE'; r[6] = hood || 'Temescal'; return r; };
@@ -459,12 +464,12 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   // the birthday bands steer — and at the seeds the draw is the one the code carried (block 8's end-to-end run)
   global.sectorCategory_ = () => 'Small Business'; global.deriveDebtLevel_ = () => 'low'; global.deriveNetWorth_ = () => 1000;
   global.economicParameters_ = () => JSON.parse(R('data/economic_parameters.json'));
-  const H3 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth']);
+  const H3 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth', 'UnemployedSinceCycle', 'LastPay']); // engine.390 columns (a no-room settle starts Unemployed)
   const r3 = (o) => { const r = H3.map(() => ''); Object.keys(o).forEach(k => { r[H3.indexOf(k)] = o[k]; }); return r; };
   const settle = (cfg, sq, inc) => {
     const tabs = { Household_Ledger: [['HouseholdId', 'HouseholdIncome', 'Status'], ['HH-1', inc, 'active']] };
     const ctx = { ledger: { headers: H3.slice(), rows: [r3({ POPID: 'POP-18', First: 'A', Last: 'B', BirthYear: SIM_YEAR - 18, Status: 'active', ClockMode: 'ENGINE', HouseholdId: 'HH-1', SchoolQuality: sq, Neighborhood: 'Temescal', LifeHistory: 'x' })], dirty: false },
-      summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, cfg || {}), rng: () => 0, now: 'now', ss: sheetOf(tabs) };
+      summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' /* engine.390 dials */ }, DIALS, cfg || {}), rng: () => 0, now: 'now', ss: sheetOf(tabs) };
     return E.settleAdulthood_(ctx, CYCLE, ctx.rng);
   };
   const s0 = settle(null, 7, 100000), s1 = settle({ settleSchoolTwoAt: 7, settleHouseholdTwoAt: 100000, settleSchoolOneAt: 5 }, 7, 100000);
@@ -474,7 +479,7 @@ console.log('\n13. the child\'s own school score (engine.396 Task 1):');
   check('lines out of reach: the same child draws rough', s2.rough === 1, JSON.stringify(s2));
   const drop = (share) => { const tabs = { Household_Ledger: [['HouseholdId', 'HouseholdIncome', 'Status'], ['HH-1', 0, 'active']] };
     const ctx = { ledger: { headers: H3.slice(), rows: [r3({ POPID: 'POP-18', First: 'A', Last: 'B', BirthYear: SIM_YEAR - 18, Status: 'active', ClockMode: 'ENGINE', HouseholdId: 'HH-1', SchoolQuality: 1, Neighborhood: 'Temescal', LifeHistory: 'x' })], dirty: false },
-      summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE }, DIALS, { settleRoughDropoutShare: share }), rng: () => 0.1, now: 'now', ss: sheetOf(tabs) };
+      summary: { cycleId: CYCLE }, config: Object.assign({ cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' /* engine.390 dials */ }, DIALS, { settleRoughDropoutShare: share }), rng: () => 0.1, now: 'now', ss: sheetOf(tabs) };
     E.settleAdulthood_(ctx, CYCLE, ctx.rng); return ctx.ledger.rows[0][H3.indexOf('EducationLevel')]; };
   check('dropout coin at the seed 0.15 (roll .1) -> hs-dropout; at 0 -> hs-diploma', drop(0.15) === 'hs-dropout' && drop(0) === 'hs-diploma', drop(0.15) + ' / ' + drop(0));
 

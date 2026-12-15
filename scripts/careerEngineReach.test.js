@@ -48,6 +48,7 @@ for (const rel of [
   'phase05-citizens/generationalWealthEngine.js',   // hospitalIncomeHit_ / setHospitalIncomeState_
   'phase05-citizens/runCivicRoleEngine.js',         // engine.286 Task 2: the promotion die's shared roll
   'utilities/workLines.js',                         // engine.380 Task 4
+  'utilities/unemployment.js',                      // engine.390
   'phase05-citizens/runCareerEngine.js'
 ]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), w, { filename: rel });
@@ -56,7 +57,7 @@ w.inWorldStamp_ = ctx => 'C' + ctx.summary.absoluteCycle;   // the calendar file
 
 const H = ['POPID', 'First', 'Last', 'Neighborhood', 'RoleType', 'Status', 'StatusStartCycle', 'Tier', 'BirthYear', 'CareerStage',
   'YearsInCareer', 'EducationLevel', 'LastPromotionCycle', 'LifeHistory', 'LastUpdated', 'ClockMode', 'EconomicProfileKey',
-  'Income', 'NetWorth', 'WealthLevel', 'EmployerBizId', 'SkillTags', 'UNI (y/n)', 'MED (y/n)', 'CIV (y/n)', 'TraitProfile', 'DialState'];
+  'Income', 'NetWorth', 'WealthLevel', 'EmployerBizId', 'SkillTags', 'UNI (y/n)', 'MED (y/n)', 'CIV (y/n)', 'TraitProfile', 'DialState', 'UnemployedSinceCycle', 'LastPay']; // engine.390 columns
 const I = n => H.indexOf(n);
 const BL = [['BIZ_ID', 'Name', 'Sector', 'Neighborhood', 'Employee_Count', 'Avg_Salary', 'Annual_Revenue', 'Growth_Rate'],
   ['BIZ-SYNTH', 'Synthetic Reach Employer', 'Bakery', 'Temescal', 500, 50000, 1000000, 0]];
@@ -98,7 +99,7 @@ function makeCtx(rows, cycle, rngFn) {
   const trace = { draws: 0 };
   return {
     trace,
-    mode: {}, config: { cycleCount: cycle, judicialDismissAfterCycles: 3, lifeEventFireChance: 0, lifeEventUpChance: 0.6, lifeEventPremiseLean: 0.2, lifeEventMediumOdds: 0.08, lifeEventLargeOdds: 0.01, lifeEventLiftCycles: 2, lifeEventPromotionLift: 1.5, lifeEventPromotionDrop: 0.5, lifeEventPromotionOwnChance: 0.05, lifeEventHomeRollBoost: 3, lifeEventHomeCarryBar: 0.5, homeLossChance: 0.00625 }, // engine.286 die keys, gate shut now: 'C' + cycle,
+    mode: {}, config: { cycleCount: cycle, judicialDismissAfterCycles: 3, lifeEventFireChance: 0, lifeEventUpChance: 0.6, lifeEventPremiseLean: 0.2, lifeEventMediumOdds: 0.08, lifeEventLargeOdds: 0.01, lifeEventLiftCycles: 2, lifeEventPromotionLift: 1.5, lifeEventPromotionDrop: 0.5, lifeEventPromotionOwnChance: 0.05, lifeEventHomeRollBoost: 3, lifeEventHomeCarryBar: 0.5, homeLossChance: 0.00625, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials; engine.286 die keys, gate shut now: 'C' + cycle,
     cache: { getData: tab => tab === 'Judicial_Ledger' ? { exists: true, values: [w.JUDICIAL_CASE_FIELDS_.slice()] } : { exists: false, values: [] } },
     summary: { absoluteCycle: cycle, simYear: 2042 },
     rng: () => { trace.draws++; return rngFn ? rngFn() : 0.0001; },      // 0.0001: every eligible row before the cap draws an event
@@ -302,7 +303,7 @@ console.log('═══ 6 — engine.307: the real rehire matcher at a sports org
   // One hiring sports franchise (520 × 50% / 52 ≈ 5 openings) and four jobless Small Business candidates, poorest first:
   // a 'basketball player' (ENGINE, the live POP-01058 shape), a coach, a GAME-clock row, then two staff. Only the staff are hired.
   const SBL = [BL[0], ['BIZ-SPORT', 'Oakland Athletics', 'Sports Franchise', 'Baylight District', 520, 3342924, 50000000, 50]];
-  const jobless = (id, o) => row(Object.assign({ POPID: id, EmployerBizId: '', SkillTags: 'Small Business', LifeHistory: SEED_LINE }, o));
+  const jobless = (id, o) => row(Object.assign({ POPID: id, Status: 'Unemployed' /* engine.390: the rehire pool is Status Unemployed */, EmployerBizId: '', SkillTags: 'Small Business', LifeHistory: SEED_LINE }, o));
   const rows = [
     jobless('SP-PLAYER', { RoleType: 'basketball player', Income: 10000 }),
     jobless('SP-COACH', { RoleType: 'Youth Basketball Coach', Income: 11000 }),
@@ -323,6 +324,30 @@ console.log('═══ 6 — engine.307: the real rehire matcher at a sports org
     ['SP-PLAYER', 'SP-COACH', 'SP-GAME', 'SP-Game', 'SP-CENTER'].map(emp).join('/'));
   assert('6.3 the hire lines name the franchise', writes.filter(x => /Hired at Oakland Athletics|hired at Oakland Athletics/.test(String(x.row[4]))).length === 2,
     JSON.stringify(writes.filter(x => /Career-/.test(String(x.row[3]))).map(x => x.row[1] + ' ' + x.row[4])));
+})();
+
+// ---------------------------------------------------------------------------
+console.log('═══ 7 — engine.390: the real matcher hires the Unemployed (U4), prices the wage off LastPay (agy §3.1), ends the status');
+(function () {
+  const SBL = [BL[0], ['BIZ-SPORT', 'Oakland Athletics', 'Sports Franchise', 'Baylight District', 520, 3342924, 50000000, 50]];
+  const base = (id, o) => row(Object.assign({ POPID: id, EmployerBizId: '', SkillTags: 'Small Business', RoleType: 'Retail Clerk', LifeHistory: SEED_LINE }, o));
+  const rows = [
+    base('U-LAST', { Status: 'Unemployed', Income: 20000, LastPay: 50000, UnemployedSinceCycle: 190 }),   // on the benefit since C190
+    base('U-TODAY', { Status: 'Unemployed', Income: 8000, LastPay: 20000, UnemployedSinceCycle: 201 }),   // laid off this Cycle
+    base('A-BLANK', { Status: 'Active', Income: 30000 }),                                                // Active, blank key: not the pool
+  ];
+  writes.length = 0; errors.length = 0;
+  const ctx = makeCtx(rows, 201, mulberry32(390));
+  ctx.ss = { getSheetByName: tab => tab === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => SBL.map(r => r.slice()) }) } : null };
+  w.runCareerEngine_(ctx);
+  const g = (id, c) => ctx.ledger.rows.find(r => r[I('POPID')] === id)[I(c)];
+  const inc = Number(g('U-LAST', 'Income'));
+  assert('7.1 the Unemployed citizen is hired, Status Active, both columns cleared',
+    g('U-LAST', 'EmployerBizId') === 'BIZ-SPORT' && g('U-LAST', 'Status') === 'Active' && g('U-LAST', 'UnemployedSinceCycle') === '' && g('U-LAST', 'LastPay') === '',
+    [g('U-LAST', 'EmployerBizId'), g('U-LAST', 'Status'), g('U-LAST', 'UnemployedSinceCycle'), g('U-LAST', 'LastPay')].join('/'));
+  assert('7.2 the wage is LastPay × the same-field 1.05–1.10, never the 20,000 benefit', inc >= 52500 && inc <= 55000, inc);
+  assert('7.3 a citizen laid off this Cycle sits it out (unemployment is a lived state)', g('U-TODAY', 'EmployerBizId') === '' && g('U-TODAY', 'Status') === 'Unemployed');
+  assert('7.4 an Active citizen with a blank key is not in the pool', g('A-BLANK', 'EmployerBizId') === '' && g('A-BLANK', 'Status') === 'Active');
 })();
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

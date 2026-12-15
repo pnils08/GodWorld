@@ -55,7 +55,7 @@ function mulberry32(seed) {
 
 // engine.164: only the calendar's two sim-year functions ride into this sandbox (the whole file would shadow the stubs above)
 const simYearSrc_ = () => { const s = fs.readFileSync(path.resolve(__dirname, '../phase01-config/advanceSimulationCalendar.js'), 'utf8'); return s.match(/function simYearFromCycle_[\s\S]*?\n}\n/)[0] + s.match(/function simYearOf_[\s\S]*?\n}\n/)[0]; };
-const genSrc = fs.readFileSync(path.resolve(__dirname, '../utilities/sportsWeekRecord.js'), 'utf8') + simYearSrc_() + fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/generateCitizensEvents.js'), 'utf8');
+const genSrc = fs.readFileSync(path.resolve(__dirname, '../utilities/sportsWeekRecord.js'), 'utf8') + simYearSrc_() + fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + fs.readFileSync(path.resolve(__dirname, '../utilities/unemployment.js'), 'utf8') /* engine.390 */ + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/generateCitizensEvents.js'), 'utf8');
 const generateCitizensEvents_ = new Function(genSrc + '\nreturn generateCitizensEvents_;')();
 const loaderSrc = fs.readFileSync(path.resolve(__dirname, '../phase02-world-state/loadEventContentLedger.js'), 'utf8');
 const loadEventContentLedger_ = new Function(loaderSrc + '\nreturn loadEventContentLedger_;')();
@@ -240,6 +240,32 @@ console.log('═══ Routing: ledger line primary tag');
   }
   assert('source:qol ledger line routes [QoL] primary (engine.299: graded by its own dial: tag)',
     taggedLine !== null && /\[QoL-Composure-Up-S\]/.test(taggedLine), taggedLine || 'never drawn in 200 seeds');
+}
+
+console.log('═══ engine.398: the crime victim pools never reach the everyday generator');
+{
+  // the 24 approved rows as the pool module writes them, each at Weight 5000 so a leak could not hide
+  const CV = require('./crimeVictimEclPool');
+  const ALL24 = Object.keys(CV.LINES).reduce((a, k) => a.concat(CV.LINES[k]), []);
+  const heavy = CV.toSheetValues().map(r => { const c = r.slice(); c[4] = '5000'; return c; });
+  const BASE = [LEDGER_HDR, ['line', 'test.qol', '', 'noticed the block feeling looked-after', '80', '', 'source:qol,dial:composure:up', '', '']];
+  let hits = 0, same = true, loaded = -1, skipped = -1;
+  for (let s = 1; s <= 60; s++) {
+    const rows = () => [makeRow('POP-V0'), makeRow('POP-V1', { status: 'retired' }), makeRow('POP-V2', { wealth: 2, hood: 'Fruitvale' })];
+    const a = makeCtx(rows(), mulberry32(s * 7907), BASE.concat(heavy));
+    const cl = a.summary.contentLedger;
+    loaded = Object.keys(cl.lines).filter(k => k.indexOf('crime.victim.') === 0).reduce((n, k) => n + cl.lines[k].length, 0);
+    skipped = cl.skipped;
+    generateCitizensEvents_(a);
+    const b = makeCtx(rows(), mulberry32(s * 7907), BASE);
+    generateCitizensEvents_(b);
+    const la = emittedLines(a), lb = emittedLines(b);
+    if (la.join('||') !== lb.join('||')) same = false;
+    for (const l of la) for (const t of ALL24) if (l.indexOf(t) >= 0) hits++;
+  }
+  assert('the 24 rows load (source:crimeVictim is whitelisted) and none is skipped', loaded === 24 && skipped === 0, 'loaded=' + loaded + ' skipped=' + skipped);
+  assert('the generator draws none of the 24 lines (Weight 5000 each, 60 seeds x 3 citizens)', hits === 0, 'hits=' + hits);
+  assert('with the 24 rows on the tab the everyday lines are byte-identical to a tab without them', same);
 }
 
 console.log('═══ engine.94 B.2a: memory rows route through the dial vocabulary');
@@ -861,6 +887,7 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
   function nightRun(seed, prev, ledger, opt) {
     const rows = [];
     for (const k of Object.keys(HOME_OF)) for (let i = 0; i < 12; i++) rows.push(makeRow('POP-' + k + i, { hood: HOME_OF[k] }));
+    if (opt && opt.extraRows) opt.extraRows.forEach(r => rows.push(r.slice()));
     const ctx = makeCtx(rows, mulberry32(seed), [LEDGER_HDR].concat(ledger || NIGHT_ROWS));
     const log = [];
     ctx.ss.getSheetByName = ((orig) => (name) => name === 'LifeHistory_Log' ? {
@@ -873,7 +900,7 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
     telemetry.length = 0;
     generateCitizensEvents_(ctx);
     // [now, POPID, Name, EventTag, EventText, Neighborhood, Cycle, PlaceId, WithPopId]
-    return { log: log.map(r => ({ pop: r[1], tags: String(r[3]).split('|'), text: String(r[4]), place: r[7] })), tel: telemetry[0] };
+    return { log: log.map(r => ({ pop: r[1], tags: String(r[3]).split('|'), text: String(r[4]), place: r[7], withPop: r[8] })), tel: telemetry[0] };
   }
   const SPOT = { 'Harbor Tap': { hood: 'Jack London', id: 'BIZ-1' }, 'Uptown Lounge': { hood: 'Uptown', id: 'BIZ-2' }, 'Shuttered Club': { hood: 'Jack London', id: 'BIZ-9' } };
   const all = [], nulls = {}, draws = {};
@@ -959,6 +986,48 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
     shutLog.some(l => l.text === 'spent last night at Harbor Tap' && l.place === 'BIZ-1'));
   assert('a sighting at a place closed before last night keeps the sighting, without the venue or a PlaceId',
     shutLog.some(l => l.text === 'saw Star Q out in the neighborhood last night' && !l.place));
+  // infrastructure.19 (who was seen): the carried sighting's citizen id rides the sighter's line as seen:<POPID> — only
+  // an id the carry itself holds, of a citizen on the ledger under exactly the name the sentence says. A sighting with
+  // no id, a blank one, a snapshot saved before the key existed, a value that is not a citizen id, an id off the
+  // ledger, or a row named otherwise than its citizen gives the sentence and no tag (never read out of the name). The
+  // tag is not the head, and the sentence, the place and the companion cell are as before. The harness names a
+  // citizen "Test <POPID>"; POP-00777 lives in Uptown, POP-00778 in Jack London (where the sighting is).
+  const SEENROWS = [makeRow('POP-00777', { hood: 'Uptown' }), makeRow('POP-00778', { hood: 'Jack London' })];
+  const STAR = 'Test POP-00777';
+  const seenRun = (famousSeen, opt, who, seeds) => { const p = PREV(); p.famousSeen = famousSeen; const o = [];
+    for (let seed = 1; seed <= (seeds || 12); seed++) o.push.apply(o, nightRun(seed * 7919, p, [], Object.assign({ extraRows: SEENROWS }, opt || {})).log);
+    return o.filter(l => l.text.indexOf('saw ' + (who || STAR) + ' ') === 0); };
+  const seenTag = l => l.tags.filter(t => t.indexOf('seen:') === 0);
+  const at = (over) => [Object.assign({ name: STAR, neighborhood: 'Jack London', venue: 'Harbor Tap', bizId: 'BIZ-1' }, over || {})];
+  const withId = seenRun(at({ pop: 'POP-00777' }));
+  assert('a sighting whose carry holds the id: every line carries exactly seen:POP-00777, after the head tags, PlaceId as before (' + withId.length + ' lines)',
+    withId.length > 0 && withId.every(l => seenTag(l).join() === 'seen:POP-00777' && l.tags.indexOf('seen:POP-00777') > 2 && l.tags[1] === 'source:prevEvening' &&
+      l.text === 'saw ' + STAR + ' at Harbor Tap last night' && l.place === 'BIZ-1' && !l.withPop), JSON.stringify(withId.slice(0, 1)));
+  // the three below pass before the change too (no tag existed): they hold the change to its limits
+  const noId = seenRun(at()).concat(seenRun(at({ pop: '' }))).concat(seenRun(at({ pop: '   ' })));
+  assert('a snapshot saved before the key existed, or a blank id: the line is written, no seen: tag (' + noId.length + ' lines)',
+    noId.length > 0 && noId.every(l => seenTag(l).length === 0 && l.text === 'saw ' + STAR + ' at Harbor Tap last night'), JSON.stringify(noId.slice(0, 1)));
+  const badId = seenRun(at({ pop: STAR })).concat(seenRun(at({ pop: 'POP-12|x' }))).concat(seenRun(at({ pop: { id: 'POP-00777' } })));
+  assert('a value that is not a citizen id gives no tag and breaks no tag string (' + badId.length + ' lines)',
+    badId.length > 0 && badId.every(l => seenTag(l).length === 0 && l.tags.every(t => t.indexOf('POP-12') < 0)), JSON.stringify(badId.slice(0, 1)));
+  const offLedger = seenRun(at({ pop: 'POP-99999' }));
+  assert('an id that is not on the ledger this Cycle gives no tag (' + offLedger.length + ' lines)',
+    offLedger.length > 0 && offLedger.every(l => seenTag(l).length === 0), JSON.stringify(offLedger.slice(0, 1)));
+  const alias = seenRun(at({ name: 'Muralist Q', pop: 'POP-00777' }), null, 'Muralist Q');
+  assert('a row named otherwise than its citizen (ledger: ' + STAR + ') gives the sentence and no tag (' + alias.length + ' lines)',
+    alias.length > 0 && alias.every(l => seenTag(l).length === 0 && l.text === 'saw Muralist Q at Harbor Tap last night'), JSON.stringify(alias.slice(0, 1)));
+  const shutId = seenRun(at({ venue: 'Shuttered Club', bizId: 'BIZ-9', pop: 'pop-00777' }), { open: { 'BIZ-2': 1, 'BIZ-3': 1 }, closures: CLOSURES });
+  assert('a sighting at a place closed before last night drops the venue and keeps who was seen (id upper-cased) (' + shutId.length + ' lines)',
+    shutId.length > 0 && shutId.every(l => l.text === 'saw ' + STAR + ' out in the neighborhood last night' && !l.place && seenTag(l).join() === 'seen:POP-00777'), JSON.stringify(shutId.slice(0, 1)));
+  const sameA = seenRun(at({ pop: 'POP-00777' })).map(l => l.pop + '|' + l.text).join('\n');
+  const sameB = seenRun(at()).map(l => l.pop + '|' + l.text).join('\n');
+  assert('the id changes who draws a sighting line for nobody else: same sighters, same words, with and without it', sameA === sameB && sameA.length > 0);
+  // nobody spots themselves, by id: POP-00778 lives where the sighting is; a row named otherwise than them carries their id
+  // (a sighting line is about 4 in 12 runs across 13 residents, so this pair runs 150 seeds to see the one resident draw it)
+  const selfAlias = seenRun(at({ name: 'Muralist Q', pop: 'POP-00778' }), null, 'Muralist Q', 150);
+  const selfNoId = seenRun(at({ name: 'Muralist Q' }), null, 'Muralist Q', 150);
+  assert('nobody spots themselves by id: with the id POP-00778 draws no such line (others still do: ' + selfAlias.length + '); without it they can (' + selfNoId.filter(l => l.pop === 'POP-00778').length + ')',
+    selfAlias.length > 0 && selfAlias.every(l => l.pop !== 'POP-00778') && selfNoId.some(l => l.pop === 'POP-00778'), JSON.stringify(selfAlias.filter(l => l.pop === 'POP-00778').slice(0, 1)));
   const d1 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
   const d2 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
   assert('night slot lines: same seed -> byte-identical', d1 === d2);

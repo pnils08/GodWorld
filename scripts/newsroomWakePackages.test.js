@@ -47,7 +47,7 @@ assert.equal(jax.requiredDaily, true);
 assert.equal(jax.assignment.name, 'Jax Caldera');
 assert.equal(jax.assignment.popid, 'POP-00799');
 assert.equal(jax.packetContract, 'v2');
-assert.equal(packagesApi.routeFor(jax, 'angle').model, 'x-ai/grok-4.3');   // builder 2026-11-24: "grok 1 sonnet 2 and 3"
+assert.equal(packagesApi.routeFor(jax, 'angle').model, 'anthropic/claude-haiku-5.5');   // 2026-12-11: Jax's wake 1 to Haiku like the other Grok seats; wakes 2 and 3 stay Sonnet (2026-11-24)
 assert.equal(jax.seatMemory, true);   // his own page, recall only
 assert.equal(packagesApi.routeFor(jax, 'report').model, 'anthropic/claude-sonnet-5.5');
 assert.equal(packagesApi.routeFor(jax, 'write').model, 'anthropic/claude-sonnet-5.5');

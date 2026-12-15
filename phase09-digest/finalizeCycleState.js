@@ -492,12 +492,16 @@ function snapshotEveningForCarryForward_(ctx) {
   for (var fsi = 0; fsi < Math.min(sightings.length, 3); fsi++) {
     var fs = sightings[fsi];
     if (fs && fs.name) {
-      snapshot.famousSeen.push({
+      var fsCarry = {
         name: String(fs.name),
         neighborhood: fs.neighborhood || '',
         venue: (fs.venue && fs.venue.name) ? String(fs.venue.name) : '',
         bizId: (fs.venue && fs.venue.bizId) ? String(fs.venue.bizId) : ''   // the venue is a Business_Ledger row (buildEveningFamous venuesByHood)
-      });
+      };
+      // infrastructure.19 (who was seen): the seen citizen's id, when the night's entry had one; no key otherwise
+      var fsPopCarry = String(fs.pop || '').trim();
+      if (fsPopCarry) fsCarry.pop = fsPopCarry;
+      snapshot.famousSeen.push(fsCarry);
     }
   }
 
@@ -548,6 +552,9 @@ function saveEveningSnapshot_(ctx) {
     Logger.log('saveEveningSnapshot_: Saved ' + json.length + ' bytes for cycle ' + snapshot.cycle);
   } catch (e) {
     Logger.log('saveEveningSnapshot_: Failed - ' + e.message);
+    // infrastructure.22: the failure was Logger-only — the next Cycle opened on no evening with no row saying why.
+    // Still not rethrown: the Cycle's later phases run as before.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase10-EveningSnapshot', e);
   }
 }
 
@@ -577,6 +584,9 @@ function compactHospitalAdmitCarry_(S) { return compactCareJusticeCarry_(S, 'hos
 
 /** compactArrestCarry_ (engine.365) — S.careJusticeDemand.arrestCarry, the same shape. */
 function compactArrestCarry_(S) { return compactCareJusticeCarry_(S, 'arrestCarry'); }
+
+/** compactCareVisitCarry_ (engine.404) — S.careJusticeDemand.visitCarry, the same shape. */
+function compactCareVisitCarry_(S) { return compactCareJusticeCarry_(S, 'visitCarry'); }
 
 function compactCareJusticeCarry_(S, field) {
   var src = S && S.careJusticeDemand && S.careJusticeDemand[field];
@@ -710,6 +720,14 @@ function savePreviousCycleState_(ctx) {
     } else {
       Logger.log('savePreviousCycleState_: no arrest carry this cycle (S.careJusticeDemand missing) — next cycle reads the newest older one');
     }
+    // engine.404: the small-visit remainder, its own key.
+    var visitCarry = compactCareVisitCarry_(S);
+    if (visitCarry) {
+      saveCarryForwardBlob_(ctx, 'PREV_VISIT_CARRY_JSON', JSON.stringify(visitCarry), snapshot.cycle);
+      Logger.log('savePreviousCycleState_: Saved visit carry (' + Object.keys(visitCarry.hoods).length + ' hoods) for cycle ' + snapshot.cycle);
+    } else {
+      Logger.log('savePreviousCycleState_: no visit carry this cycle (S.careJusticeDemand missing) — next cycle reads the newest older one');
+    }
     // engine.209: the franchise weight drifts on the week just played (results, tenure, fan
     // reach) and rides its OWN key (~2 franchises, ~120 chars). Phase 1 seeds S.franchiseWeight
     // from it; Phase 2 reads the week at that weight. Null = dials unusable, nothing saved.
@@ -729,6 +747,9 @@ function savePreviousCycleState_(ctx) {
     }
   } catch (e) {
     Logger.log('savePreviousCycleState_: Failed - ' + e.message);
+    // infrastructure.22: the failure was Logger-only — a partial save left the next Cycle's memory short with no
+    // row saying why. Still not rethrown: the Cycle's later phases run as before.
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase10-CycleState', e);
   }
 }
 

@@ -84,7 +84,7 @@ function culturalSightingBuckets_(ctx) {
       if (link.indexOf('POP-') === 0) {
         var cit = byPop[link];
         if (!cit || iLSt < 0) continue;
-        if (!/^(active|retired)$/i.test(String(cit[iLSt] || '').trim())) continue;
+        if (!/^(active|retired|unemployed)$/i.test(String(cit[iLSt] || '').trim())) continue; // engine.390: out of work is still out on the town
       }
       var home = link.indexOf('POP-') === 0 ? String(byPop[link][iNh] || '') : String(row[iHood] || '');
       // engine.391 (agy F1): the linked citizen rides with the entry, so the draw's fame lookup goes by POPID.
@@ -151,8 +151,8 @@ function buildEveningFamous_(ctx) {
   var BUSINESS = buckets.BUSINESS, ARTISTS = buckets.ARTISTS, CULTURAL_LEADERS = buckets.CULTURAL_LEADERS;
 
   // engine.296 (builder 2026-10-16): no hardcoded famous names. SPORTS_LEGENDS is the ledger's
-  // retired MLB-origin citizens, filled in the ledger read below; no literal fallback — an empty pool
-  // is an empty pool, and a traded player leaves it by leaving the ledger.
+  // living MLB-origin legends (retired, or active with a RoleType naming a legend — G-EC66), filled in
+  // the ledger read below; no literal fallback — an empty pool is an empty pool.
   var SPORTS_LEGENDS = [];
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -186,8 +186,11 @@ function buildEveningFamous_(ctx) {
 
           // engine.296: an MLB-origin citizen is an A's legend when the ledger says so — retired, or a
           // RoleType that names it (Darrin Davis: "Left Fielder, Oakland A's Legend", still playing).
+          // G-EC66: the file's rule (culturalSightingBuckets_) — out on the town only while living on the
+          // ledger, active or retired. A legend-by-role in any other Status (deceased, Traded, hospitalized,
+          // critical, detained, blank, ...) stays out: those rows sit in ctx.ledger until Phase 11 or longer.
           var pRole = (_iRole >= 0) ? (pr[_iRole] || "").toString() : "";
-          if (pOrig.indexOf("MLB") >= 0 && (pStat === "retired" || /\blegend\b/i.test(pRole))) {
+          if (pOrig.indexOf("MLB") >= 0 && (pStat === "retired" || (pStat === "active" && /\blegend\b/i.test(pRole)))) {
             var lFirst = (pr[_iFirst] || "").toString();
             var lLast = (pr[_iLast] || "").toString();
             var lName = (lFirst + " " + lLast).trim();
@@ -229,7 +232,8 @@ function buildEveningFamous_(ctx) {
         // engine.68 (S325, Mike doctrine: fame is its own attention — another
         // level of event promotion). The city SEES its own famous: any SL
         // citizen at the cultural fame bar (FameScore >= 25 via UniverseLinks,
-        // lagged cached read) joins the sighting pool alongside the athletes.
+        // lagged cached read) joins the sighting pool alongside the athletes —
+        // while Status is active, or retired for a player (athlete / sports-figure).
         if (typeof culturalStatusByPop_ === 'function') {
           var _iPop68 = slH.indexOf('POPID');
           var famousByPop = culturalStatusByPop_(ctx);
@@ -239,7 +243,12 @@ function buildEveningFamous_(ctx) {
             var cs68 = fPop68 && famousByPop[fPop68];
             if (!cs68) continue;
             var fStat68 = (fr68[_iStatus] || '').toString().trim().toLowerCase();
-            if (fStat68 !== 'active') continue;
+            // Owner ruling 2026-12-13: a retired player keeps his fame — seen out on any week while his fame row
+            // holds the bar, fading only as that fame fades (decayCulturalFame_). Players only: a fame row in
+            // athlete / sports-figure admits Status retired; every other category stays active-only.
+            var fCat68 = String(cs68.category || '').trim().toLowerCase();
+            var fPlayer68 = fCat68 === 'athlete' || fCat68 === 'sports-figure';
+            if (fStat68 !== 'active' && fStat68 !== 'unemployed' && !(fStat68 === 'retired' && fPlayer68)) continue; // engine.390: out of work is still out
             var fName68 = ((fr68[_iFirst] || '') + ' ' + (fr68[_iLast] || '')).toString().trim();
             if (!fName68 || fName68.indexOf(' ') < 0) continue;
             REAL_PLAYERS.push({
@@ -527,6 +536,10 @@ function buildEveningFamous_(ctx) {
       role: ent.role,
       neighborhood: neighborhood
     };
+    // infrastructure.19 (who was seen): the sighting keeps its entry's citizen id (engine.391 put `pop` on every pool
+    // entry that has one), so the sighter's line can say who. An entry with no id carries no key — never read by name.
+    var entPop = String(ent.pop || '').trim();
+    if (entPop) sighting.pop = entPop;
 
     // v2.5: Include trait and tier data for real players
     if (ent.role === "A's player") {
@@ -626,7 +639,7 @@ function buildEveningFamous_(ctx) {
  * - Linked homeNeighborhood comes from ctx.ledger; unlinked from the cultural row.
  * - One cached bucket read per ctx; empty categories have no literal fallback.
  * - ATHLETES is populated but not concatenated: athletePool stays REAL_PLAYERS.
- * - SPORTS_LEGENDS (dynamic from Simulation_Ledger: OriginGame MLB and Status Retired or a RoleType naming a legend) - engine.296
+ * - SPORTS_LEGENDS (dynamic from Simulation_Ledger: OriginGame MLB and Status Retired, or Status Active with a RoleType naming a legend) - engine.296, G-EC66
  *
  * REAL PLAYER INTEGRATION (v2.5):
  * - Reads Simulation_Ledger for ClockMode=GAME, Status=active, OriginGame=MLB

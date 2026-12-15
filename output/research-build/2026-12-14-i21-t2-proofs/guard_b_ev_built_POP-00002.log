@@ -1,0 +1,24 @@
+2026-12-14T06:57:16.582Z	3778009	guard	loaded	/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/scripts/citizenVoice.js --batch=/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/output/research-build/2026-12-14-i21-t2-proofs/inputs/ev_built_POP-00002.json | allow=/root/GodWorld/.claude/worktrees/agent-a76ded3a3216bdaad/output/research-build/2026-12-14-i21-t2-proofs
+2026-12-14T06:57:18.194Z	3778009	net	allowed	POST https://oauth2.googleapis.com/token
+2026-12-14T06:57:18.299Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:57:19.149Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Heritage_Ledger
+2026-12-14T06:57:19.393Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Household_Ledger
+2026-12-14T06:57:19.886Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Simulation_Ledger
+2026-12-14T06:57:19.887Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Oakland_Sports_Feed
+2026-12-14T06:57:19.890Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/LifeHistory_Log
+2026-12-14T06:57:19.892Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Relationship_Bonds
+2026-12-14T06:57:19.895Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Generic_Citizens
+2026-12-14T06:57:20.604Z	3778009	net	allowed	GET https://sheets.googleapis.com/v4/spreadsheets/1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk/values/Neighborhood_Map
+2026-12-14T06:57:21.210Z	3778009	net	allowed	POST https://api.supermemory.ai/v3/documents/list
+2026-12-14T06:57:21.400Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/JmsA5B48CQtgktaK3hdzWd
+2026-12-14T06:57:21.494Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/zyNLBXuWvKE5kQmYCB3ryA
+2026-12-14T06:57:21.626Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/ys1iLaJR9tKHDzKLkezpFc
+2026-12-14T06:57:21.722Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/Tu759T2ne8ZqKbdWgePK1X
+2026-12-14T06:57:21.812Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/DZcrkjfG1U9spAUxkbugUn
+2026-12-14T06:57:22.484Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/4pNhbN3B6PWuqXndqdgRpr
+2026-12-14T06:57:22.578Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/5sV1oECEDXupnABMzFQRCs
+2026-12-14T06:57:22.697Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/Y1H45RLMXmPrcZukmMG9DD
+2026-12-14T06:57:22.789Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/t4bB4nbYfptmErGAvdMVLg
+2026-12-14T06:57:22.943Z	3778009	net	allowed	GET https://api.supermemory.ai/v3/documents/TPpkZjfLTgFWnuwjwdFVkn
+2026-12-14T06:57:23.136Z	3778009	net	allowed	POST https://openrouter.ai/api/v1/chat/completions
+2026-12-14T06:57:23.192Z	3778009	net	allowed	POST https://openrouter.ai/api/v1/chat/completions

@@ -55,11 +55,19 @@ function loadNeighborhoodState_(ctx) {
   var S = ctx.summary || (ctx.summary = {});
   S.neighborhoodState = {};
 
-  var sheet = ctx.ss.getSheetByName('Neighborhood_Map');
-  if (!sheet) return;
+  // infrastructure.22: a missing tab, an empty tab and a missing Neighborhood column were silent returns — every
+  // hood opened the Cycle with no state and nothing said why. The tab and column exist live (22 hood rows), so
+  // none of these fires today. Missing tab / column now throw by name (safePhaseCall_ logs; S.neighborhoodState
+  // stays {} exactly as the return left it); the empty tab keeps its return and logs.
+  var sheet = requireTab_(ctx.ss, 'Neighborhood_Map');
 
   var values = sheet.getDataRange().getValues();
-  if (values.length < 2) return;
+  if (values.length < 2) {
+    var emptyMap = new Error('Neighborhood_Map has no hood rows — every hood opens the Cycle with no carried state');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase2-NeighborhoodState', emptyMap);
+    else Logger.log(emptyMap.message);
+    return;
+  }
 
   var header = values[0];
   function idx(n) { return header.indexOf(n); }
@@ -91,7 +99,7 @@ function loadNeighborhoodState_(ctx) {
   var iWMin = idx('WealthMin');
   var iWMax = idx('WealthMax');
 
-  if (iHood < 0) return;
+  if (iHood < 0) throw new Error('loadNeighborhoodState_: Neighborhood_Map has no Neighborhood column — no hood state loaded');
 
   // Writer is replace-pattern (one live row per hood), but filter to the max
   // Cycle value anyway — cheap insurance if the write pattern ever changes.

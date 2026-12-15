@@ -1,0 +1,44 @@
+{
+ "label": "b122-post",
+ "cycle": 122,
+ "simYear": 2042,
+ "logRows": 3549,
+ "workLines": 36,
+ "kept": {
+  "none+title": 1,
+  "biz+title": 2,
+  "untracked+title": 2,
+  "self+title": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-00981",
+   "cls": "none+title/minor",
+   "tag": "Civic-Warmth-Up-S",
+   "auth": "",
+   "t": "volunteered a shift at Elders in Place Program and stayed past it"
+  },
+  {
+   "why": "recipient not on the ledger",
+   "pop": "POP-00851",
+   "tag": "LifeEvent-Promotion-Up-S",
+   "t": "A coworker at Mariner Construction said the new hires keep getting pointed their way for a"
+  }
+ ],
+ "shared": [],
+ "bond": 28,
+ "careerState": {
+  "rows": 5,
+  "byEmployerKind": {
+   "self-employed": 3,
+   "named": 2
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer ENGINE/biz": 11,
+  "drawer CIVIC/biz": 3
+ }
+}

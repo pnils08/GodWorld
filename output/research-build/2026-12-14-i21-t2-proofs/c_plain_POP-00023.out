@@ -1,0 +1,14 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+{
+  "popId": "POP-00023",
+  "name": "Gregory Mims",
+  "nh": "West Oakland",
+  "occ": "Organized Crime",
+  "disposition": "draws people in, deep with them; quick to rattle; somewhat family-minded",
+  "text": "Busy one, honestly. Walked Elena to school a couple mornings and waited at the gate till the bell — you stand there long enough, you start knowing the other parents' faces. Wore my green-and-gold cap down to the corner store and got three nods for it, which around here tells you spring's coming and the A's are in camp. New catcher, new manager in his second year — we'll see.\n\nDrove the church van for the senior trip. Three hours of listening, mostly — folks don't ride that van to be quiet, and I don't mind. Best intelligence briefing in West Oakland, better than anything you'll read. Stopped by after and stayed longer than I meant to, which is usually how it goes.\n\nAnd then the county took its bite — paid the property tax on the place, near ten grand. That one stings every year no matter how many times you write the check.\n\nAround the neighborhood, the Stabilization Fund checks are landing and everybody's got a plan for theirs — fix the car, catch up on something, save it for the grandkids. Down at the Blue Lantern it's the same as always, nods and small talk, like nothing's changed. I'm glad for the money but I'm watching how it settles, same as everybody. Around here you learn to hope out loud and prepare quiet.\n\nIt's been a decent week, all told. Family close, bills paid, ball team winning. That's about as good as it gets.",
+  "usage": {
+    "completion": 605,
+    "maxTokens": 260,
+    "finish": "stop"
+  }
+}

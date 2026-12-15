@@ -465,6 +465,7 @@ function applyGameNightMoments_(ctx) {
   var iLife = idx('LifeHistory'), iStatus = idx('Status'), iNbhd = idx('Neighborhood');
   var iClock = idx('ClockMode'), iEmployer = idx('EmployerBizId'), iRole = idx('RoleType'), iDial = idx('DialState');
   var iBirth380 = idx('BirthYear'); // engine.380 R9: a minor fan has no workplace
+  var iUnempSince390 = idx('UnemployedSinceCycle'); // engine.390: nor a fan out of work
   var iLastU = (idx('LastUpdated') >= 0) ? idx('LastUpdated') : idx('Last Updated');
   // engine.333: the milestone cells
   var iEcon = idx('EconomicProfileKey'), iBio = idx('CitizenBio'), iStatusStart = idx('StatusStartCycle'), iHealthCause = idx('HealthCause');
@@ -503,7 +504,7 @@ function applyGameNightMoments_(ctx) {
     var row = rows[ri];
     var line = stamp + ' — [' + tag + '] ' + text;
     row[iLife] = row[iLife] ? row[iLife] + '\n' + line : line;
-    if (iLastU >= 0) row[iLastU] = ctx.now;
+    if (iLastU >= 0) row[iLastU] = stamp;  // infrastructure.22: in-world, not wall-clock
     logRows.push([ctx.now, row[iPop], ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(), logTag, text,
       (iNbhd >= 0 ? (row[iNbhd] || '') : ''), cycle]);
     touched[String(row[iPop])] = true;
@@ -607,6 +608,8 @@ function applyGameNightMoments_(ctx) {
   if (anySigned) {
     for (var rr = 0; rr < rows.length; rr++) {
       if (!living(rr)) continue;
+      // the named player's own injury lines (section 1) stay; the staff and fan week skips a citizen in care or custody
+      if (typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? rows[rr][iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
       var row2 = rows[rr];
       var isStaff = iClock >= 0 && String(row2[iClock] || '').toUpperCase() === 'GAME';
       var teams = {};
@@ -627,7 +630,8 @@ function applyGameNightMoments_(ctx) {
         // engine.380 R9 ("Anyone who works"): a fan who does not work never argues the team's case at work; one roll.
         var weekPool = isStaff ? SPORTS_WEEK_POOLS[who][cls]
           : workLinePool_(SPORTS_WEEK_POOLS[who][cls], true, worksAtAll_(iEmployer >= 0 ? row2[iEmployer] : '', iRole >= 0 ? row2[iRole] : '',
-              iStatus >= 0 ? row2[iStatus] : '', (iBirth380 >= 0 && Number(row2[iBirth380]) > 1900) ? simYearOf_(ctx) - Number(row2[iBirth380]) : null));
+              iStatus >= 0 ? row2[iStatus] : '', (iBirth380 >= 0 && Number(row2[iBirth380]) > 1900) ? simYearOf_(ctx) - Number(row2[iBirth380]) : null,
+              iUnempSince390 >= 0 ? row2[iUnempSince390] : ''));
         write(rr, SPORTS_WEEK_TAG_[cls], sportLineFor_(pick(weekPool), tm),
           SPORTS_WEEK_TAG_[cls] + '|source:sports|' + who + 'Week|team:' + tm + '|week:' + cls);
         counts[who]++;

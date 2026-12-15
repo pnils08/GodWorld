@@ -550,7 +550,7 @@ function buildCard(nbh, demo, businesses, citizens, appearances) {
   if (nbh.crimeIndex != null) stateParts.push('Crime index: ' + nbh.crimeIndex);
   if (nbh.retailVitality != null) stateParts.push('Retail vitality: ' + nbh.retailVitality);
   if (nbh.eventAttractiveness != null) stateParts.push('Event draw: ' + nbh.eventAttractiveness);
-  if (nbh.housingPressure) stateParts.push('Housing pressure: ' + nbh.housingPressure);
+  if (nbh.housingPressure) stateParts.push('Housing demand: ' + nbh.housingPressure);
   if (stateParts.length) lines.push(stateParts.join(' | '));
 
   // Demographic line

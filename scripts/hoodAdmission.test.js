@@ -38,7 +38,7 @@ assert('string WealthLevel coerces', hoodAdmits_(LM, '9') && !hoodAdmits_(LM, '7
 
 // ── wiring present in the two movers ────────────────────────────────────────
 const mig = fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'migrationTrackingEngine.js'), 'utf8');
-assert('processRelocations_ gates the destination loop', /hoodAdmits_\(admissionState\[name\], unitWealth\)/.test(mig));
+assert('processRelocations_ gates the destination loop (engine.402: through bestHoodForMoney_)', /hoodAdmits_\(\(admissionState \|\| \{\}\)\[name\], wealthLevel\)/.test(mig) && /bestHoodForMoney_\(hoods, hoodNames, unit\.income, unitWealth, admissionState, unit\.hood\)/.test(mig));
 assert('unit wealth = best-off member', /if \(wlU > unitWealth\) unitWealth = wlU;/.test(mig));
 const nbh = fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'runNeighborhoodEngine.js'), 'utf8');
 assert('pickDemographicNeighborhood_ filters the pool by the band', /hoodAdmits_\(ctx\.summary\.neighborhoodState\[neighborhoods\[af\]\], wlF\)/.test(nbh));

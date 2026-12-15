@@ -1,0 +1,51 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ enable debugging { debug: true }
+[
+  {
+    "pop": "POP-00045",
+    "name": "Eric Clove",
+    "quote": "I don't have any memory of that evening — I can't tell you what it was like, because as far as I can recall it didn't happen to me. If your note came from somewhere, I'd want to see it before I say a word about it. What I can tell you is that Kelvon's a close friend, and an evening like that sounds like something I'd enjoy, but I'm not going to describe a night I don't remember.",
+    "disp": "casually interested in the teams; somewhat curious; somewhat warm",
+    "recorded": false,
+    "fallback": null
+  },
+  {
+    "pop": "POP-00028",
+    "name": "Manfred Owens",
+    "quote": "Yeah, I remember that evening out on the estuary promenade. It was busier than a usual evening — more folks out walking the waterfront, taking the air, that sort of thing. I noticed the place had a different feel, kind of lively for that stretch of the day. Nothing dramatic, just more people than I’d expect down there.\n\nI’m the kind of guy who notices numbers and patterns, so I clocked that right away. It wasn’t the normal quiet pass by the water. There were folks strolling, a few stopping to look out at the estuary, more movement along the path than I’m used to seeing. But I couldn’t tell you who they were or where they were coming from. I wasn’t out there investigating anything — just out for the evening, same as anybody else.\n\nSo the honest answer is: it was crowded, relatively speaking, and it stood out because it wasn’t usual. That’s really all I can tell you from my own eyes.",
+    "disp": "casually interested in the teams",
+    "recorded": false,
+    "fallback": null
+  },
+  {
+    "pop": "POP-00048",
+    "name": "Carlos Presti",
+    "quote": "Tanya. Good to see you.\n\nYeah, Iris and I had dinner at Miso Metro that week. You have a good memory for the neighborhood — or maybe you were working that Easter piece about the street being busier than usual, I saw the crowds myself with everyone dressed up.\n\nWhat did we talk about? Mostly life, honestly. Iris is a close friend — one of the few people I can sit down with and just decompress. We got there late in the evening after the lunch rush was long gone, and she walked me through some stuff going on at her end, work pressures, family. I told her about my week — tax season is a grind this time of year, and I'd just sat down with a big property tax payment on the Downtown place, so I wasn't exactly in a laughing mood. She knows how I am; I balance the books by hand every Sunday night, ballgame on the radio, so when money's heavy I feel it physically.\n\nWe also talked kids, both of us comparing notes. And I asked her opinion on something I'd been turning over — whether new businesses moving into Downtown actually stick around or burn bright and vanish. She thinks differently than I do on that, always has. Nothing earth-shattering. Just two friends splitting miso and talking through the week.\n\nWas there something specific you were trying to pin down for your piece?",
+    "disp": "driven, hard to sit still; draws people in, deep with them; somewhat curious; somewhat inclined to go out; casually interested in the teams",
+    "recorded": false,
+    "fallback": null
+  },
+  {
+    "pop": "POP-00002",
+    "name": "Amara Keane",
+    "quote": "It happened — I saw it just a few weeks back, right on our corner here on Piedmont Ave. I was walking home from the clinic, and there was a young man clearly in distress, voice rising, people starting to slow down and gawk. And an OARI team got there — no sirens blaring, no crowd of officers. Two of them, calm, unhurried. They didn't rush him or box him in; they just talked. Low voices, patient, one of them just listening while he got it all out. Ten minutes, maybe, and the whole thing just... softened. He walked with them, no cuffs, no shouting, no scene.\n\nWhat struck me most was how quiet it was. Most people passing by probably never even knew what they'd witnessed. I've lived in Oakland my whole life, and I remember when that same corner would've ended very differently. I don't know where that young man is now — I hope someone's following up with him, not just moving him along. But what I saw that morning was care, done competently and without spectacle. That's worth noticing. That's worth keeping.",
+    "disp": "draws people in, deep with them; steady, hard to shake; a real fan, plans around games; somewhat warm; somewhat inclined to go out; somewhat ambitious",
+    "recorded": false,
+    "fallback": null
+  },
+  {
+    "pop": "POP-00023",
+    "name": "Gregory Mims",
+    "quote": "*chuckles low* Yeah, that one happened. I drove the church van for the senior trip, and it was exactly what you'd expect—three hours of unfiltered neighborhood gossip rolling down the highway. Folks talking over each other, somebody's grandson this, somebody's hip that, somebody's opinion on the sermon and somebody's opinion on everybody's business. I didn't say much. Just kept my hands on the wheel, kept the van steady, and let the tape roll. You learn a lot about a neighborhood riding that van—probably more than the preacher intended. Good ride. Loud, warm, and nobody wanted to turn around.",
+    "disp": "draws people in, deep with them; quick to rattle; somewhat family-minded",
+    "recorded": false,
+    "fallback": null
+  },
+  {
+    "pop": "POP-00020",
+    "name": "Elena Vásquez",
+    "quote": "It did happen — I was there.\n\nThe night at Warehouse Nine had that loose, unhurried quality you get when the room isn't trying too hard. I was up at the bar rather than sitting down, mostly because the DJ was working a slow, warm set and I didn't want to hold a table hostage to it. Nodded along more than danced, if I'm honest.\n\nPartway through, the replay came up on the bar TV — some A's game — and a few of us stopped to watch it standing up, glasses in hand, arguing about the third inning like we had a vote. That's the thing about that bar: nobody's watching alone.\n\nThen I went on to dinner with Celo at Estuary Oyster House afterward, which is where the real talking happened.\n\nIf you want specifics, I'll give them. If you're fishing for whether I was there and whether it was a good night — yes, and yes. I'd rather say that plainly than dress it up for a quote.",
+    "disp": "driven, hard to sit still; draws people in, deep with them; a real fan, plans around games; fairly steady; somewhat inclined to go out",
+    "recorded": false,
+    "fallback": null
+  }
+]

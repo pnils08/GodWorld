@@ -472,6 +472,8 @@ function contractSeedJournalist_(domain, usageCounts, excludeNames) {
     var themes = getThemeKeywordsForDomain_(domain, 'signal');
     return suggestStoryAngle_(themes, CONTRACT_SEED_SIGNAL[domain] || 'human_interest', usageCounts || null, excludeNames || null);
   } catch (e) {
+    // infrastructure.22: a matcher that threw looked the same as "no match" — say so. The seed still ships without.
+    Logger.log('contractSeedJournalist_: roster pre-match for ' + domain + ' threw (' + (e && e.message) + ') — seed ships with no suggestion');
     return null;
   }
 }

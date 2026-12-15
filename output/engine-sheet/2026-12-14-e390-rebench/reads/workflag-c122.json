@@ -1,0 +1,74 @@
+{
+ "cycle": 122,
+ "stillUnemployedRows": 61,
+ "hiredRows": 0,
+ "linesOnStillUnemployed": 225,
+ "flaggedStill": [
+  {
+   "pop": "POP-01102",
+   "tag": "Neighborhood-Sociability-Up-M",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "ran into Warren Ashford at Kelley Mercantile and ended up staying",
+   "bond": false
+  },
+  {
+   "pop": "POP-01085",
+   "tag": "PrevEvening-Outabout-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "grabbed a late bite at SpeedyBurger last night",
+   "bond": false
+  },
+  {
+   "pop": "POP-01105",
+   "tag": "Neighborhood-Outabout-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "ordered a bowl of pho from the counter at Lakeshore Pho House before the lunch rush",
+   "bond": false
+  },
+  {
+   "pop": "POP-01135",
+   "tag": "Neighborhood-Warmth-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "bought a flat of seedlings at East Lake Garden Supply",
+   "bond": false
+  },
+  {
+   "pop": "POP-01209",
+   "tag": "Neighborhood-Sociability-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "met a friend at Glenview Cafe for coffee",
+   "bond": false
+  },
+  {
+   "pop": "POP-01233",
+   "tag": "Neighborhood-Outabout-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "rented a kayak at Shoreline Kayak & Paddle before breakfast",
+   "bond": false
+  },
+  {
+   "pop": "POP-01235",
+   "tag": "Neighborhood-Composure-Down-S",
+   "why": [
+    "act:shift"
+   ],
+   "t": "counted the register twice before closing up, just in case",
+   "bond": false
+  }
+ ],
+ "linesOnHired": 0,
+ "flaggedHired": 0,
+ "flaggedHiredSample": []
+}

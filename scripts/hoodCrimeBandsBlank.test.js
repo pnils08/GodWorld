@@ -13,6 +13,8 @@ const load = (w, rel) => vm.runInContext(fs.readFileSync(path.join(ROOT, rel), '
 console.log('blank map cell reads as missing (loadNeighborhoodState_)');
 {
   const w = scope(); load(w, 'phase02-world-state/loadNeighborhoodState.js');
+  // infrastructure.22: the loader opens Neighborhood_Map through requireTab_ (utilities/utilityFunctions.js) — same contract
+  w.requireTab_ = (ss, name) => { const s = ss.getSheetByName(name); if (!s) throw new Error('tab "' + name + '" is missing'); return s; };
   const H = ['Cycle', 'Neighborhood', 'CrimeIndex', 'Sentiment', 'TrajectoryMomentum', 'MigrationFlow', 'MedianIncome', 'RetailVitality'];
   const rows = [H, [116, 'A', '', 0, '', 0, 90000, '  '], [116, 'B', 0.6, 0.1, 5, -2, 80000, 7]];
   const ctx = { config: { hoodRentShare: 0.3 }, summary: {}, ss: { getSheetByName: n => n === 'Neighborhood_Map' ? { getDataRange: () => ({ getValues: () => rows }) } : null } };

@@ -251,9 +251,86 @@ function latestCareerMoveIsLayoff_(lifeHistory) {
 // engine.254 Task 6b: the citizen side of losing a job, shared by the employer-success
 // layoff, the headcount reconcile and the custody dismissal. No rng, no Income, no
 // counter and no business signal in here — each caller keeps its own, where it had them.
-function careerRecordLayoff_(ctx, row, cols, cycle, text, logRows) {
+/**
+ * engine.390 catch-up (builder 2026-12-09, U9 / U11 / U14 / U15) — the titled Active adults with no employer (every
+ * one minted by checkForPromotions_ before it looked for an opening) are brought onto the status once, at the Cycle
+ * World_Config unemployedCatchUpCycle names (0 = never). Selection: ENGINE clock, Status Active, adult, a RoleType
+ * that names a job (MINT_NO_EMPLOYMENT_ROLE out — student, retired, hall of famer, "...resident"), EmployerBizId
+ * blank, not on unemployedCatchUpSkip. 65 and over retire (U11): Status Retired and applyRetirementLife_ (pension
+ * from current pay x share, "Retired <title>", stage retired) with one quiet [Retired] "Retired from <title>." (U14,
+ * no cascade, no owed wake). The rest begin unemployment off their current pay, one quiet [Unemployed] line.
+ * Runs first in the career phase, so UnemployedSinceCycle = this Cycle keeps them out of today's matcher. Repeat-safe:
+ * a re-fire finds no Active row left to select. Draws nothing from ctx.rng. Returns the counts, or null when off.
+ */
+function runUnemployedCatchUp_(ctx, cycle, logRows) {
+  var dials = unemployedCatchUpDials_(ctx);
+  if (!dials.cycle || Number(cycle) !== dials.cycle) return null;
+  var benefit = unemploymentDials_(ctx);
+  pensionShareFor_(ctx, 'ENGINE'); // the 65+ retire through applyRetirementLife_: its dial is read before any row moves
+  var header = ctx.ledger.headers, rows = ctx.ledger.rows;
+  var h = function (n) { return header.indexOf(n); };
+  var ux = unemploymentCols_(header);
+  requireUnemploymentCols_(ux, 'runUnemployedCatchUp_');
+  var ix = { pop: h('POPID'), first: h('First'), last: h('Last'), clock: h('ClockMode'), econ: h('EconomicProfileKey'),
+             income: ux.income, employer: ux.employer, former: ux.former, role: ux.role, stage: h('CareerStage'),
+             tier: h('Tier'), birth: h('BirthYear'), life: h('LifeHistory'), lastU: h('LastUpdated') };
+  if (ix.pop < 0 || ix.employer < 0 || ix.role < 0 || ix.life < 0) throw new Error('engine.390 catch-up: Simulation_Ledger lacks POPID / EmployerBizId / RoleType / LifeHistory');
+  var noJob = (typeof MINT_NO_EMPLOYMENT_ROLE !== 'undefined') ? MINT_NO_EMPLOYMENT_ROLE : /^student$|retired|hall of famer|\bresident$/i;
+  var simYear = simYearOf_(ctx, cycle);
+  var out = { selected: 0, retired: 0, unemployed: 0, skipped: 0 };
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    if (!row) continue;
+    if (String(row[ix.clock] == null ? '' : row[ix.clock]).trim().toUpperCase() !== 'ENGINE') continue;
+    if (String(row[ux.status] == null ? '' : row[ux.status]).trim().toLowerCase() !== 'active') continue;
+    if (String(row[ux.employer] == null ? '' : row[ux.employer]).trim() !== '') continue;
+    var role = String(row[ux.role] == null ? '' : row[ux.role]).trim();
+    if (!role || noJob.test(role)) continue;
+    // the sports layer and the stars are not this ruling's (advisor 2026-12-10): Tier 1-2, SPORTS_OVERRIDE, a Former / Ex- title
+    var tierC = ix.tier >= 0 ? Number(row[ix.tier]) : 4;
+    if (tierC === 1 || tierC === 2) continue;
+    if (ix.econ >= 0 && String(row[ix.econ] == null ? '' : row[ix.econ]).trim() === 'SPORTS_OVERRIDE') continue;
+    if (/^(former|ex-)/i.test(role)) continue;
+    var by = ix.birth >= 0 ? (Number(row[ix.birth]) || 0) : 0;
+    if (!(by > 0)) continue;              // no age on the row: not placed by this pass
+    var age = simYear - by;
+    if (age < 18) continue;
+    var popId = String(row[ix.pop] || '').trim();
+    if (dials.skip[popId]) { out.skipped++; continue; }
+    out.selected++;
+    var name = ((ix.first >= 0 ? row[ix.first] : '') + ' ' + (ix.last >= 0 ? row[ix.last] : '')).trim();
+    var line;
+    if (age >= 65) {
+      row[ux.status] = 'Retired';
+      applyRetirementLife_(ctx, row, ix.tier >= 0 ? row[ix.tier] : 4, ix);
+      line = { tag: 'Retired', text: 'Retired from ' + role + '.' };
+      out.retired++;
+    } else {
+      beginUnemployment_(row, ux, cycle, Number(row[ux.income]) || 0, benefit);
+      line = { tag: 'Unemployed', text: 'Still looking for steady work.' };
+      out.unemployed++;
+    }
+    appendCareerLifeLine_(ctx, row, ix.life, cycle, line.tag, line.text);
+    logRows.push([ctx.now, popId, name, line.tag, line.text, '', cycle]);
+    if (ix.lastU >= 0) row[ix.lastU] = ctx.now;
+  }
+  if (out.selected) ctx.ledger.dirty = true;
+  return out;
+}
+
+// engine.390 (builder 2026-12-09, U1/U5): payBefore is the pay before the job ended — the base of the benefit
+// (unemploymentBenefitShare of it, for unemploymentBenefitCycles) and of LastPay. Status -> Unemployed unless
+// the row is in custody or care (that Status stays; UnemployedSinceCycle carries it — beginUnemployment_).
+// The employer cleared here moves to FormerEmployerBizId ("formerly at", the engine.369 column).
+function careerRecordLayoff_(ctx, row, cols, cycle, text, logRows, payBefore) {
+  var ux390 = unemploymentCols_(ctx.ledger.headers);
+  var dials390 = unemploymentDials_(ctx); // throws before this row moves when the dial is missing
+  requireUnemploymentCols_(ux390, 'careerRecordLayoff_');
+  var heldKey = String(row[cols.iEmp] == null ? '' : row[cols.iEmp]).trim();
+  if (heldKey && ux390.former >= 0) row[ux390.former] = heldKey;
+  beginUnemployment_(row, ux390, cycle, payBefore, dials390);
   row[cols.iEmp] = '';
-  if (cols.iLastUpd >= 0) row[cols.iLastUpd] = ctx.now;
+  if (cols.iLastUpd >= 0) row[cols.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
   appendCareerLifeLine_(ctx, row, cols.iLife, cycle, 'Career-Layoff', text); // engine.201 W1a: the fold reads the cell, not the log
   noteRetrenchAfterFieldChange_(ctx, row, cols.iLife, cycle); // engine.201 Wave 2
   logRows.push([ctx.now, row[cols.iPop], '', 'Career-Layoff', text, '', cycle]);
@@ -372,12 +449,12 @@ function applyCustodyDismissals_(ctx, cycle, S, logRows) {
     // dismissal can never be what makes the reconcile fire someone else.
     var seatStands = biz.stated !== null && (biz.stated + net - 1 >= (activeAt[bizId] || 0));
     var income = Number(row[iIncome]) || 0;
-    var cut = income > 0 ? Math.round(income * (0.80 + seededRngFor_(cycle, 'custody-dismiss:' + entry.caseId)() * 0.08)) : income;
+    // engine.390: the benefit replaces the old 12-20% cut; the case's seeded draw is still taken (its own stream).
+    seededRngFor_(cycle, 'custody-dismiss:' + entry.caseId)();
     var weeks = cycle - entry.arrestCycle;
     var text = 'Dismissed by ' + biz.name + ' after ' + weeks + ' weeks in custody';
     // ── commit: assignments and pushes only ──
-    if (income > 0) row[iIncome] = cut;
-    careerRecordLayoff_(ctx, row, cols, cycle, text, logRows);
+    careerRecordLayoff_(ctx, row, cols, cycle, text, logRows, income);
     if (seatStands) {
       if (!delta) delta = S.careerSignals.businessDeltas[bizId] = { gained: 0, lost: 0 };
       delta.lost += 1;
@@ -459,18 +536,20 @@ function careerApplyPromotion_(ctx, S, row, c, cycle, roll, verb) {
   if (c.iLastPromo >= 0) row[c.iLastPromo] = cycle;
   if (typeof stampPromotion_ === 'function') {
     stampPromotion_(ctx, row, c.iLife, c.iLastUpd, c.iPop, c.iFirst, c.iLast, c.iNb, c.iRole, verb, Number(row[c.iYears]) || 0, cycle);
-  } else if (c.iLastUpd >= 0) row[c.iLastUpd] = ctx.now;
+  } else if (c.iLastUpd >= 0) row[c.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
   S.careerSignals.promotions += 1;
   S.careerSignals.transitions += 1;
   S.eventsGenerated = (S.eventsGenerated || 0) + 1;
   if (ctx.ledger) ctx.ledger.dirty = true;
 }
 
-// The writer of a layoff: Income −12–20% (the reconciliation's cut), then careerRecordLayoff_
-// (employer cleared, [Career-Layoff] line, the debt note), the business loses a head.
+// The writer of a layoff: careerRecordLayoff_ (Unemployed on the benefit, employer to former, [Career-Layoff]
+// line, the debt note), the business loses a head. engine.390: the benefit replaces the old −12–20% cut; its
+// roll() is still drawn so the shared stream does not shift for every draw after it.
 function careerApplyLayoff_(ctx, S, row, c, cycle, roll, text, logRows, bizId) {
-  row[c.iIncome] = Math.round((Number(row[c.iIncome]) || 0) * (0.80 + roll() * 0.08)); // −12–20%, the reconciliation's cut
-  careerRecordLayoff_(ctx, row, { iEmp: c.iEmp, iLastUpd: c.iLastUpd, iLife: c.iLife, iPop: c.iPop }, cycle, text, logRows);
+  roll();
+  careerRecordLayoff_(ctx, row, { iEmp: c.iEmp, iLastUpd: c.iLastUpd, iLife: c.iLife, iPop: c.iPop }, cycle, text, logRows,
+    Number(row[c.iIncome]) || 0);
   if (!S.careerSignals.businessDeltas[bizId]) S.careerSignals.businessDeltas[bizId] = { gained: 0, lost: 0 };
   S.careerSignals.businessDeltas[bizId].lost += 1;
   S.careerSignals.layoffs += 1;
@@ -592,7 +671,18 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     if (!(cfg.lifeEventFireChance > 0) || rng() >= cfg.lifeEventFireChance) continue; // a zero gate draws nothing
     var tierN = Number(row[c.iTier]);
     var aura = 1 + (tierN === 3 ? 0.15 : 0) + (driveThird[staff[i].ri] === 1 ? 0.2 : (driveThird[staff[i].ri] === -1 ? -0.1 : 0));
-    var ev = lifeEventRoll_(rng, cfg, growthThird[staff[i].bizId] || 0, aura);
+    // engine.286 N31: a stated WORK aim leans the sign one notch up, capped at +1 (0.6 → 0.8 at a
+    // mid-third employer); lifeEventRoll_ itself and its draws are unchanged.
+    var dieLean = growthThird[staff[i].bizId] || 0;
+    if (typeof maneuverAimHit_ === 'function') {
+      var dieHit = maneuverAimHit_(ctx, row[c.iPop], 'work', null);
+      if (dieHit === 'applied') {
+        var leanUp = Math.min(1, dieLean + 1);
+        if (leanUp > dieLean && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'work.die', 'applied'); // counted only when the lean rose
+        dieLean = leanUp;
+      } else if (dieHit === 'blocked' && typeof maneuverAimCount_ === 'function') maneuverAimCount_(ctx, 'work.die', 'blocked');
+    }
+    var ev = lifeEventRoll_(rng, cfg, dieLean, aura);
     if (ev.band === 'M' && !lifeEventCanHold_(row, c.iDS)) { ev.band = 'S'; out.demoted++; } // codex F2
     out.fired++; out[ev.dir]++; out[ev.band]++;
     var text = pick(ev.dir, ev.band, row, bz);
@@ -607,7 +697,7 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
     var tag = lifeEventTag_('Promotion', ev.dir, ev.band);
     appendCareerLifeLine_(ctx, row, c.iLife, cycle, tag, text);
     logRows.push([ctx.now, row[c.iPop], '', tag, text, '', cycle]);
-    if (c.iLastUpd >= 0) row[c.iLastUpd] = ctx.now;
+    if (c.iLastUpd >= 0) row[c.iLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
     if (ev.band === 'M') {
       var d = ev.dir === 'up' ? 1 : -1;
       lifeEventSetMark_(row, c.iDS, { k: 'promotion', d: d, c: cycle }); // lifeEventCanHold_ checked above
@@ -631,7 +721,18 @@ function applyEmployerSuccess_(ctx, cycle, roll, logRows, S, gapFactor) {
   var rows = book.rows, biz = book.biz, cols = book.cols;
   var iPop = cols.iPop, iIncome = cols.iIncome, iTier = cols.iTier, iLastPromo = cols.iLastPromo,
       iLife = cols.iLife, iEdu = cols.iEdu; // engine.144
-  var liftOf = function(r0) { return lifeEventLiftOf_(S, r0[iPop]); }; // engine.286 Task 2
+  // engine.286 N31: a stated WORK aim lifts the wait by the climb odds — the larger of a held
+  // medium break and the aim, never both. A held setback (a lift below 1, the die's medium
+  // down) stands: the aim does not lift over an outcome the engine gave, as a debt or standing
+  // retreat blocks it. Read once per citizen (the comparator calls this often).
+  var aimLift = {};
+  var liftOf = function(r0) { // engine.286 Task 2
+    var lf = lifeEventLiftOf_(S, r0[iPop]);
+    if (typeof maneuverAimHit_ !== 'function' || lf < 1) return lf;
+    var lp = String(r0[iPop] || '').trim();
+    if (!aimLift.hasOwnProperty(lp)) aimLift[lp] = maneuverAimHit_(ctx, lp, 'work', 'work.lift') === 'applied' ? maneuverClimbOdds_(ctx) : 0;
+    return aimLift[lp] > lf ? aimLift[lp] : lf;
+  };
   // codex review: a citizen the die already promoted or laid off this Cycle is not the budget's.
   var touched = S.lifeEventTouched || {};
   for (var tb in biz) {
@@ -994,6 +1095,7 @@ function runCareerEngine_(ctx) {
   var iBirthYear = idx('BirthYear'); // engine.67 step 4 (S325) — no careers for minors
   var iRoleW380 = idx('RoleType'); // engine.380: the job title, for whom a work line fits
   var iCareerStage = idx('CareerStage'); // engine.67 step 4 — first reader; 'retired' set at 65 by educationCareerEngine was never consumed
+  var iUnempSince390 = idx('UnemployedSinceCycle'); // engine.390: out-of-work marker (care / custody keep their own Status)
 
   if (iPopID < 0 || iTier < 0 || iClock < 0 || iLife < 0 || iLastUpd < 0) return;
 
@@ -1067,6 +1169,15 @@ function runCareerEngine_(ctx) {
       if (!S.careerSignals.businessDeltas[dk]) S.careerSignals.businessDeltas[dk] = { gained: 0, lost: 0 };
       S.careerSignals.businessDeltas[dk].lost += dn;
     }
+  }
+
+  // engine.390: the benefit dials are read before any row moves (a missing dial throws here, ADR-0015); the one-fire
+  // catch-up runs first, so its new Unemployed rows (UnemployedSinceCycle = this Cycle) sit out today's matcher.
+  unemploymentDials_(ctx);
+  var catchUp390 = runUnemployedCatchUp_(ctx, cycle, logRows);
+  if (catchUp390) {
+    S.unemployedCatchUp = catchUp390;
+    Logger.log('engine.390 catch-up C' + cycle + ': ' + JSON.stringify(catchUp390));
   }
 
   // engine.254 Task 6b: custody dismissals, before the citizen loop (whose event cap
@@ -1476,6 +1587,9 @@ function runCareerEngine_(ctx) {
     // CareerStage=retired above (either signal ends the career path).
     if (healthStatus === "traded" || healthStatus === "pending" || healthStatus === "detained" ||
         healthStatus === "deceased" || healthStatus === "retired") continue;
+    // engine.390 (U3, agy §6.1): out of work — Unemployed, or in care / custody carrying UnemployedSinceCycle — has no
+    // career to roll: no texture line, tenure, skill XP or CareerState, and no hospital pay cut taken off the benefit.
+    if (outOfWork_(healthStatus, iUnempSince390 >= 0 ? row[iUnempSince390] : '')) continue;
     if (healthStatus === "hospitalized" || healthStatus === "critical") {
       var admitC = iStatusStart >= 0 ? (Number(row[iStatusStart]) || 0) : 0;
       var hitMarker = "[IncomeHit A" + admitC + "]";
@@ -1495,12 +1609,17 @@ function runCareerEngine_(ctx) {
         var hitLine = inWorldStamp_(ctx) + " — [Career-Health] " + hitText + " " + hitMarker;
         row[iLife] = existing ? (existing + "\n" + hitLine) : hitLine;
         row[iLife] = setHospitalIncomeState_(row[iLife], admitC, admitC);
-        row[iLastUpd] = ctx.now;
+        row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
         logRows.push([ctx.now, row[iPopID], '', "Career-Health", hitText, '', cycle]);
         rows[r] = row;
       }
       continue;
     }
+
+    // engine.393 W3 ("Only their own lines"): a citizen under care (injured, serious-condition, recovering; the bed
+    // states left above) writes no overwork Strain and no workplace texture line while the switch is on. The career
+    // still turns — tenure, skill, CareerState — and every roll is taken, so only these citizens' lines change.
+    var careSkip393 = (typeof careGroupOf_ === 'function') && careGroupOf_(healthStatus, S.careRule) !== 'none';
 
     // engine.32 T5 — Drive dial scales career-event frequency (0.5..1.5).
     // null bands (no DialState) -> base rates unchanged.
@@ -1517,7 +1636,7 @@ function runCareerEngine_(ctx) {
     // cell from the stale copy and overwrote the Strain line just written.
     var overworkP = (dialBands && iLife >= 0)
       ? dialHigh_(dialBands.current.drive, 2) * (1 - dialHigh_(dialBands.current.composure, 1)) : 0;
-    if (overworkP > 0 && (overworkP >= 1 || roll() < overworkP)) {
+    if (overworkP > 0 && (overworkP >= 1 || roll() < overworkP) && !careSkip393) {
       emitPressureTag_(ctx, row, iLife, popId, 'overwork', pressureText_('overwork', cycle + r));
       existing = row[iLife] ? row[iLife].toString() : "";
     }
@@ -1651,7 +1770,7 @@ function runCareerEngine_(ctx) {
     st.careerMod = deriveCareerMod_(st.level, st.tenure);
     S.careerSignals.industries[st.industry] = (S.careerSignals.industries[st.industry] || 0) + 1;
 
-    var line = eventTag ? (stamp + " — [" + eventTag + "] " + pick) : "";
+    var line = (eventTag && !careSkip393) ? (stamp + " — [" + eventTag + "] " + pick) : "";
     var lifeOut = line ? (existing ? (existing + "\n" + line) : line) : existing;
 
     // v2.3: persist CareerState occasionally or always on transition
@@ -1673,7 +1792,7 @@ function runCareerEngine_(ctx) {
 
     if (line || shouldPersistState) {
       row[iLife] = lifeOut;
-      row[iLastUpd] = ctx.now;
+      row[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
     }
 
     // v2.3: batch logs (no appendRow inside loop)
@@ -1782,6 +1901,9 @@ function runCareerEngine_(ctx) {
     if (iEmployerBizId < 0) return;
     var iTags = idx('SkillTags');
     if (iTags < 0) { Logger.log('v2.7 rehire matcher skipped: SkillTags column missing'); return; }
+    // infrastructure.22: a hire's new pay is written to Income unguarded below; a missing column made
+    // row[-1] = ... a silent loss. Refused by name before any hire moves.
+    if (iIncome < 0) throw new Error('runCareerEngine_ rehire matcher: Simulation_Ledger missing Income');
     var iRoleM = idx('RoleType'); // engine.170: the hire's job follows the employer's field
 
     var bizSheet = ctx.ss ? ctx.ss.getSheetByName('Business_Ledger') : null;
@@ -1800,12 +1922,17 @@ function runCareerEngine_(ctx) {
     }
     if (bId < 0 || bCount < 0 || bGrow < 0) return;
 
-    // ── the unemployed pool: Active ENGINE adults (18-64), no employer, tagged ──
+    // ── the unemployed pool: Status Unemployed ENGINE adults (18-64), no employer, tagged ──
+    // engine.390 (U4, builder 2026-12-09): the pool is the Unemployed citizens — no longer "Active with a blank
+    // employer" — and not anyone laid off this Cycle (UnemployedSinceCycle = cycle): unemployment is a lived state,
+    // the rule the reconcile already keeps by running after this (agy §1.4).
     var simYear = simYearOf_(ctx, cycle);
+    var ux390m = unemploymentCols_(ctx.ledger.headers);
     var pool = [];
     for (var ur = 0; ur < rows.length; ur++) {
       var uRow = rows[ur];
-      if (safeStr(uRow[iStatus]).trim() !== 'Active') continue;
+      if (!isUnemployedStatus_(uRow[iStatus])) continue;
+      if (iUnempSince390 >= 0 && unemployedSinceOf_(uRow[iUnempSince390]) === Number(cycle)) continue;
       if (safeStr(uRow[iClock]).trim().toUpperCase() === 'GAME') continue; // engine.307 (codex gate 7): intake mints write 'Game'
       // engine.135 E3 (S401, builder direction points 5/14 — every old system
       // forcing employment ends): only a citizen WITHOUT a job is a candidate.
@@ -1856,7 +1983,9 @@ function runCareerEngine_(ctx) {
         if (!mTags) continue;
         if (typeof maneuverPostureOf_ !== 'function') continue;
         var mPosture = maneuverPostureOf_(ctx, safeStr(mRow[iPopID]));
-        if (!mPosture || mPosture.posture !== 'climb') continue;
+        // engine.286 N31: an unblocked WORK aim is admitted as at climb (maneuverAtClimb_)
+        if ((!mPosture || mPosture.posture !== 'climb') &&
+            !(typeof maneuverAtClimb_ === 'function' && maneuverAtClimb_(ctx, safeStr(mRow[iPopID]), 'work', 'work.movers'))) continue;
         civicMovers.push({ r: mr, tags: mTags.split('|'), income: Number(mRow[iIncome]) || 0, pop: safeStr(mRow[iPopID]),
           edu: iEduLevel >= 0 ? credentialRankOf_(mRow, iEduLevel) : 0, eduLabel: iEduLevel >= 0 ? safeStr(mRow[iEduLevel]).trim() : '',
           tier: Math.round(Number(mRow[iTier])) || 4, oldBizId: mEmp });
@@ -1971,6 +2100,12 @@ function runCareerEngine_(ctx) {
         var hIdx = slots[sv];
         var hRow = rows[pool[hIdx].r];
         var isCross = !tagsInCategory_(pool[hIdx].tags, cat);
+        // engine.390 (agy §3.1, re-review §2.3): the wage is priced as a wage — LastPay, else the title's going rate —
+        // BEFORE the field branch, so a priced cross-field entry job (np below) still wins and the same- / cross-field
+        // multiplier applies to whichever stands; a benefit is never the base of a wage. Then the hire ends the status.
+        var base390 = unemployedWageBase_(hRow, ux390m, ctx.ledger.headers, hRow[iPopID], iCareerStage >= 0 ? hRow[iCareerStage] : '');
+        if (base390 !== null) hRow[iIncome] = base390;
+        endUnemployment_(hRow, ux390m);
         hRow[iEmployerBizId] = bizId2;
         // engine.170 (2026-09-07, builder: business in its sector): a citizen hired
         // into a field their current job is not in takes an entry job IN that field
@@ -2001,7 +2136,7 @@ function runCareerEngine_(ctx) {
           // same-field rehire recovers ground (+5-10%); a career change starts flatter
           hRow[iIncome] = Math.round(hInc * (isCross ? (0.95 + roll() * 0.10) : (1.05 + roll() * 0.05)));
         }
-        hRow[iLastUpd] = ctx.now;
+        hRow[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
         var bizName = String(bNm >= 0 ? (bizData[br3][bNm] || bizId2) : bizId2);
         var hireTag = isCross ? 'Career-FieldChange' : 'Career-Hired';
         var hireText = isCross
@@ -2076,7 +2211,7 @@ function runCareerEngine_(ctx) {
             if (cInc > 0) {
               cRow[iIncome] = Math.round(cInc * (cIsCross ? (0.95 + roll() * 0.10) : (1.05 + roll() * 0.05)));
             }
-            cRow[iLastUpd] = ctx.now;
+            cRow[iLastUpd] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
             var civicTag = cIsCross ? 'Career-FieldChange' : 'Career-Hired';
             var civicText = cIsCross
               ? 'Changed fields — left ' + oldBizName + ' for an opening at ' + newBizName + ' (' + cat + ')'
@@ -2124,8 +2259,8 @@ function runCareerEngine_(ctx) {
       // codex review S449 P2: the layoff line can trim out of the raw window while the citizen is still
       // out of work, so an unbroken unemployed pressure run (DialState.pressure.unemployed held last cycle)
       // is the same evidence. A hire sets the employer and takes them out of this pool.
-      if (pool[up].income > 0 && !latestCareerMoveIsLayoff_(rows[pool[up].r][iLife]) &&
-          !unemployedRunHeldLastCycle_(iDialState >= 0 ? rows[pool[up].r][iDialState] : '', cycle)) continue;
+      // engine.390 (U3): the pool is Status Unemployed now, so every member the windows did not take is out of work
+      // by the record itself — the income / layoff-line evidence above is what stood in for the status before it.
       if (emitPressureTag_(ctx, rows[pool[up].r], iLife, pool[up].pop, 'unemployed', pressureText_('unemployed', cycle + up))) unmatched++;
     }
     S.careerSignals.rehires = { hired: hired, crossField: crossField, unemployedPool: pool.length, pressureTagged: unmatched };
@@ -2215,9 +2350,9 @@ function runCareerEngine_(ctx) {
       for (var fv = 0; fv < victims.length; fv++) {
         var vRow = rows[victims[fv]];
         var vIncome = (iIncome >= 0) ? (Number(vRow[iIncome]) || 0) : 0;
-        if (vIncome > 0) vRow[iIncome] = Math.round(vIncome * (0.80 + roll() * 0.08)); // same cut as the layoff path
+        if (vIncome > 0) roll(); // engine.390: the benefit replaces the old cut; the draw stays so the stream does not shift
         careerRecordLayoff_(ctx, vRow, { iEmp: iEmployerBizId, iLastUpd: iLastUpd, iLife: iLife, iPop: iPopID }, cycle,
-          'Lost their job when ' + fInfo.name + ' cut ' + shortfall + ' position' + (shortfall > 1 ? 's' : ''), logRows);
+          'Lost their job when ' + fInfo.name + ' cut ' + shortfall + ' position' + (shortfall > 1 ? 's' : ''), logRows, vIncome);
         if (!S.careerSignals.businessDeltas[fBizId]) S.careerSignals.businessDeltas[fBizId] = { gained: 0, lost: 0 };
         S.careerSignals.businessDeltas[fBizId].lost += 1; // Phase-6 ripple sees the contraction; stated is already reconciled
         S.careerSignals.layoffs += 1;

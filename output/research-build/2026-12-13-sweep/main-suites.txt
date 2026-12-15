@@ -1,0 +1,5 @@
+{"PASS":357,"FAIL":4,"SKIPPED-SPEND-GUARD":38}
+FAIL lib/mags.searchDisk.test.js — AssertionError [ERR_ASSERTION]: leaked sandbox path in live search: output/cron-compare/staged/lore_c119_ramon-vega-profile.staged.md:
+FAIL lib/wakePerception.test.js —   FAIL citizen-wake.js: the prompt opens on identityLine + stationLine
+FAIL scripts/testNeighborhoodLoop.js —   FAIL C2g3 every reaction line, venue-suffixed or not, is written with its own sign (Neighborhood-Outabout-Up|Down):  checked 2384 suffixed 0
+FAIL scripts/wakeHealthPerception.test.js —     throw new Error('unexpected require in wakePerception: ' + p);

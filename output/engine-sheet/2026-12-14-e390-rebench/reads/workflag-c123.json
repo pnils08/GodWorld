@@ -1,0 +1,97 @@
+{
+ "cycle": 123,
+ "stillUnemployedRows": 30,
+ "hiredRows": 32,
+ "linesOnStillUnemployed": 105,
+ "flaggedStill": [
+  {
+   "pop": "POP-00884",
+   "tag": "Neighborhood-Sociability-Up-M",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "had dinner with Andre Turner at SpeedyBurger",
+   "bond": false
+  },
+  {
+   "pop": "POP-01206",
+   "tag": "Neighborhood-Sociability-Up-M",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "met Mac Hillie for coffee at Art Walk Cafe and lost track of the hour",
+   "bond": false
+  },
+  {
+   "pop": "POP-01086",
+   "tag": "Neighborhood-Outabout-Down-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "found the counter at Sausal Creek Cafe already wiping down before the errand was done",
+   "bond": false
+  }
+ ],
+ "linesOnHired": 113,
+ "flaggedHired": 6,
+ "flaggedHiredSample": [
+  {
+   "pop": "POP-01138",
+   "why": [
+    "source:occupation",
+    "act:shift",
+    "with:coworker",
+    "place:BIZ"
+   ],
+   "t": "stayed late at Estuary Power & Gas to finish the count with Akua Adeyemi",
+   "emp": "BIZ-00032"
+  },
+  {
+   "pop": "POP-01246",
+   "why": [
+    "source:occupation",
+    "act:shift",
+    "with:coworker",
+    "place:BIZ"
+   ],
+   "t": "took a break with Manju Crenshaw out back at Oakland Hospital and came in laughing",
+   "emp": "BIZ-00015"
+  },
+  {
+   "pop": "POP-01090",
+   "why": [
+    "source:occupation",
+    "act:shift"
+   ],
+   "t": "took the long way once to avoid the backed-up bridge and explained why",
+   "emp": "BIZ-00019"
+  },
+  {
+   "pop": "POP-01100",
+   "why": [
+    "source:occupation",
+    "act:shift",
+    "with:coworker",
+    "place:BIZ"
+   ],
+   "t": "stayed late at AC Transit to finish the count with Ivy Tran",
+   "emp": "BIZ-00013"
+  },
+  {
+   "pop": "POP-01138",
+   "why": [
+    "act:shift"
+   ],
+   "t": "watched the morning shuttles roll along the waterfront into the Baylight District and time",
+   "emp": "BIZ-00032"
+  },
+  {
+   "pop": "POP-01226",
+   "why": [
+    "act:shift"
+   ],
+   "t": "grabbed coffee from the cart outside the hospital before the morning rush hit",
+   "emp": "BIZ-00057"
+  }
+ ]
+}

@@ -349,7 +349,7 @@ function street(story, slice, cycle, root, seat, opts = {}) {
   const out = [];
   const ledger = opts.ledgerRows || ledgerRows(root);
   for (const row of ledger) {
-    if (clean(row.Status).toLowerCase() !== 'active') continue;
+    if (!/^(active|unemployed)$/.test(clean(row.Status).toLowerCase())) continue; // engine.390 U7: reporters can source someone out of work
     for (const raw of String(row.LifeHistory || '').split(/\r?\n/)) {
       const life = parseLife(raw);
       if (!life || life.cycle !== Number(cycle) || !STREET_TAGS.has(streetKind_(life.tag))) continue;
@@ -391,7 +391,7 @@ function street(story, slice, cycle, root, seat, opts = {}) {
   }
   for (const row of ledger) {
     if (!pagesByPop.size) break;
-    if (clean(row.Status).toLowerCase() !== 'active') continue;
+    if (!/^(active|unemployed)$/.test(clean(row.Status).toLowerCase())) continue; // engine.390 U7: reporters can source someone out of work
     const pop = clean(row.POPID || row.PopId || row.POP_ID);
     if (lifePops.has(pop) || offStreet(row)) continue;
     let match = null;
@@ -427,7 +427,7 @@ function street(story, slice, cycle, root, seat, opts = {}) {
       turnsByPop.get(turn.popId).push(turn);
     }
     for (const row of ledger) {
-      if (clean(row.Status).toLowerCase() !== 'active') continue;
+      if (!/^(active|unemployed)$/.test(clean(row.Status).toLowerCase())) continue; // engine.390 U7
       const pop = clean(row.POPID || row.PopId || row.POP_ID);
       if (sourced.has(pop) || offStreet(row)) continue;
       let match = null;

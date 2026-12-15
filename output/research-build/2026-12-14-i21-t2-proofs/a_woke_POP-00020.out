@@ -1,0 +1,11 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+[
+  {
+    "pop": "POP-00020",
+    "name": "Elena Vásquez",
+    "quote": "It did happen. I was standing at the bar at Warehouse Nine Brewing, mostly just taking in the room. The DJ was working a set, and I was nodding along — the kind of night where you don't need to be anywhere else. The place had that low hum you get late in the evening, people talking over the music but not really against it.\n\nI stayed long enough to catch part of a game replay on the bar TV too, leaning against the counter. Nothing dramatic, honestly. Just a good night out, the kind where you leave feeling a little more like yourself than when you walked in.",
+    "disp": "driven, hard to sit still; draws people in, deep with them; a real fan, plans around games; fairly steady; somewhat inclined to go out",
+    "recorded": false,
+    "fallback": null
+  }
+]

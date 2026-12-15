@@ -287,7 +287,10 @@ function buildOffenders({ log, ecl, sources, resolver, cycle, sheet = 'live', ge
       // engine.299: owner-engine pools are excluded here exactly as owner-engine FILES are above — lifeEvent.* is the
       // promotion/home dice's own text, civicRole.* is what an official hears from a constituent (the event is theirs).
       const owner = /^(lifeEvent|civicRole)\./.test(pool);
-      lifeVerbs.push(owner ? { ...hit, allowed: true, reason: 'Owner-engine pool (' + pool.split('.')[0] + '.*): the life event belongs to its own engine, not a color pool.' } : hit);
+      // engine.393 (c): a care.* line is drawn only by a citizen whose Status is in its care group — the stay is their fact
+      const care = /^care\./.test(pool);
+      lifeVerbs.push(owner ? { ...hit, allowed: true, reason: 'Owner-engine pool (' + pool.split('.')[0] + '.*): the life event belongs to its own engine, not a color pool.' }
+        : care ? { ...hit, allowed: true, reason: 'Care pool (care.*): drawn only by a citizen whose Status is in its care group (engine.393).' } : hit);
     }
   }
   // engine.299 (builder 2026-10-18: no engine-words gate): premise acceptance counts PROSE that can reach a citizen

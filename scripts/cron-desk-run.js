@@ -1763,7 +1763,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
     : name === 'citizen_lookup' ? W.toolCitizenLookup(input)
     : name === 'sheet_read' ? W.toolSheetRead(input, { seat: true, dossier: !!(ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true) })   // Cultural_Ledger, as the seat writer reads it
     : name === 'memory_recall' && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.toolMemoryRecall(asker.popid, input)
-    : name === 'dossier_read' && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? W.toolDossierRead(input, { cards: true }).text   // pipeline.111: the team cards
+    : name === 'dossier_read' && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? W.toolDossierRead(input).text   // pipeline.111: the team cards
     : 'unknown tool ' + name;
   // pipeline.111: Nia keeps her aired-only tools at the morning too (the show's approved history, a citizen, past coverage)
   const nia = /^nia-rook/.test(personaSlugForSeat());
@@ -2387,6 +2387,7 @@ async function runAngle(assign) {
         const out = SEAT_FILE ? JSON.stringify(await seatMorningPlan(asker, ask, angleModel, seatReasoning() ? 8000 : 4000, cycle)) : execFileSync('node', [path.join(ROOT, 'scripts', 'citizenVoice.js'),
           '--pop=' + asker.popid, ...(askOnStdin ? ['--stdin'] : ['--ask=' + ask]), '--cycle=' + cycle, '--json',
           '--cls=W3',   // infrastructure.21 Task 3: the reporter's morning is billed as W3, not as a citizen speaking
+          '--reporter-morning',   // infrastructure.21 Task 2: her plan on the angle model (citizenVoice generate), not a citizen's answer
           // pipeline.111: the reporter's morning plan on her seat file, not her citizen life (citizenVoice --seat-file).
           ...(SEAT_FILE ? ['--seat-file=' + SEAT_FILE] : []),
           ...(SEAT_FILE && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatEssence === false ? ['--no-essence'] : []),   // bio = the seat file only
@@ -3141,7 +3142,7 @@ function injectPrintedCitizens(intake, draftText, byline) {
   const rows = fs.readFileSync(path.join(ROOT, 'output', 'simulation_ledger_snapshot.jsonl'), 'utf8');
   for (const line of rows.split('\n').filter(Boolean)) {
     const row = JSON.parse(line);
-    if (row.Status !== 'Active') continue;
+    if (row.Status !== 'Active' && row.Status !== 'Unemployed') continue; // engine.390 U7: reporters can source someone out of work
     activeIds.add(String(row.POPID || '').trim());
     for (const name of [row.Name, [row.First, row.Last].filter(Boolean).join(' ')]) {
       const key = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -3350,7 +3351,8 @@ async function runWrite(assign) {
     const input = JSON.parse(JSON.stringify(angle.inputPacket));
     if (input.task && input.task.creativeBrief) input.task.creativeBrief.facts = [];   // the roster stays at W1
     input.known = (input.known || [])
-      .concat(pages.map(f => ({ t: 'FACT', text: f.text.replace(/\s+/g, ' ').trim(), src: f.src })));
+      .concat(pages.map(f => ({ t: 'FACT', text: f.text.replace(/\s+/g, ' ').trim(), src: f.src })))
+      .concat(voices.workForPages(pages));   // pipeline.131 Cut 8: where each picked citizen works — name only, no count
     voicesPicked = { angleInput: input, pages };
     log('Voices: ' + new Set(pages.map(f => f.popid)).size + ' picked citizen(s), ' + pages.length + ' page(s) whole into the Packet');
   }

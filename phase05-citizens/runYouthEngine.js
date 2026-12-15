@@ -320,6 +320,9 @@ function pickYouthEvent_(type, rng, ageOrStage, hasJob) {
   var pools = YOUTH_TEXTURE_POOLS[stage] || YOUTH_TEXTURE_POOLS.teen;
   var pool = pools[type] || YOUTH_TEXTURE_POOLS.teen[type] || pools.academic;
   pool = workLinePool_(pool, hasJob === true);
+  // engine.409 (ruled 2026-12-14: work lines only for workers): 'worked the campus job and studied on the clock' needs the
+  // job too — the work-line filter does not hold either phrase. Same one roll, the shorter pool.
+  if (hasJob !== true) { var noJob409 = pool.filter(function (t) { return !/\bcampus job\b|\bon the clock\b/i.test(String(t)); }); if (noJob409.length) pool = noJob409; }
   return pool[Math.floor(rng() * pool.length)];
 }
 

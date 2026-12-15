@@ -273,6 +273,12 @@ function runEducationEngine_(ctx) {
   var iNeighborhood = idx('Neighborhood');
   var iDialState = idx('DialState'); // engine.32 T5 — Openness dial -> learning-event frequency
   var iStatus = idx('Status'); // engine.67 step 4 (S325) — engine had NO status read; the gone drew education events
+  var iEmp409 = idx('EmployerBizId'), iRole409 = idx('RoleType'); // engine.409: who has work at all
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runEducationEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WORLD CONTEXT
@@ -478,6 +484,7 @@ function runEducationEngine_(ctx) {
     if (iStatus >= 0) {
       var eduStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (eduStatus === "deceased" || eduStatus === "inactive" || eduStatus === "traded" || eduStatus === "pending") continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(eduStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     var birthYear = Number(row[iBirth] || 0);
@@ -547,6 +554,18 @@ function runEducationEngine_(ctx) {
 
     // Add neighborhood events
     pool = pool.concat(hoodTexturePool_(ctx, neighborhood, EDUCATION_TEXTURE_BY_CHARACTER_, EDUCATION_TEXTURE_BESPOKE_, 'runEducationEngine_'));
+    // engine.390 (U3, agy §6.3): someone out of work does not take a class "after a shift", learn "on the job" or read
+    // "during the commute" — the work-line rule's filter, plus the two job phrases it does not hold. Only their pool.
+    var iUnempSince390e = header.indexOf('UnemployedSinceCycle');
+    // engine.409 (ruled 2026-12-14: work lines only for workers): the same three lines are kept from anyone without work —
+    // a retiree, a 15–17 year old with no job, a titled adult with no employer — not only the out-of-work
+    var works409 = (typeof worksAtAll_ === 'function')
+      ? worksAtAll_(iEmp409 >= 0 ? row[iEmp409] : '', iRole409 >= 0 ? row[iRole409] : '', iStatus >= 0 ? row[iStatus] : '', age, iUnempSince390e >= 0 ? row[iUnempSince390e] : '')
+      : !(iStatus >= 0 && outOfWork_(row[iStatus], iUnempSince390e >= 0 ? row[iUnempSince390e] : ''));
+    if (!works409) {
+      pool = workLinePool_(pool, false, false).filter(function (t) { return !/\bon the job\b|\bcommute\b/i.test(String(t)); });
+      if (!pool.length) pool = basePool.slice();
+    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // PICK EVENT
@@ -574,7 +593,7 @@ function runEducationEngine_(ctx) {
     var line = stamp + " — [" + eventTag + "] " + pick;
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
     written++;
 
     if (logSheet) {

@@ -1,0 +1,2 @@
+voice: the reply reached the token cap (260)
+[tokens] call 1: model=qwen/qwen3.8-flash prompt=1950 completion=260

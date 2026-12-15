@@ -7,7 +7,8 @@ const assert = require('assert'), fs = require('fs'), path = require('path'), vm
 const ROOT = path.resolve(__dirname, '..');
 const H = ['POPID', 'First', 'Last', 'Tier', 'ClockMode', 'LifeHistory', 'LastUpdated', 'Neighborhood', 'RoleType', 'Income',
   'EconomicProfileKey', 'EmployerBizId', 'FormerEmployerBizId', 'EducationLevel', 'CareerStage', 'YearsInCareer', 'Status',
-  'StatusStartCycle', 'BirthYear', 'SkillTags', 'HealthCause', 'TraitProfile', 'DialState', 'CIV (y/n)', 'CareerMobility', 'LastPromotionCycle'];
+  'StatusStartCycle', 'BirthYear', 'SkillTags', 'HealthCause', 'TraitProfile', 'DialState', 'CIV (y/n)', 'CareerMobility', 'LastPromotionCycle',
+  'UnemployedSinceCycle', 'LastPay']; // engine.390
 const ix = n => H.indexOf(n);
 const BIZ = [['BIZ_ID', 'Name', 'Sector', 'Avg_Salary'], ['BIZ-999999', 'SYNTHETIC TEST EMPLOYER', 'Construction', 100000]];
 const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng, Utilities: { formatDate: () => 'synthetic', getUuid: () => 'synthetic' }, Session: { getScriptTimeZone: () => 'UTC' }, pushMissingConfigWarning_: () => {},
@@ -15,7 +16,7 @@ const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng, Utilities: { forma
   queueAppendIntent_: (ctx, tab, row) => { ctx.logRows.push(row); }, inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) };
 vm.createContext(sb);
-for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', 'phase05-citizens/educationCareerEngine.js',
+for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', 'utilities/unemployment.js' /* engine.390 */, 'phase05-citizens/educationCareerEngine.js',
   'phase05-citizens/runCivicRoleEngine.js', 'phase05-citizens/runCareerEngine.js', 'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js',
   'phase05-citizens/runHouseholdEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js',
   'utilities/citizenMemory.js', 'utilities/citizenDialMap.js', 'utilities/compressLifeHistory.js'])
@@ -24,13 +25,14 @@ const CYCLE = 8002;
 function make(over, cfg) {
   const ctx = { config: Object.assign({ cycleCount: CYCLE, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
     griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3,
-    pensionShare: 0.40, pensionShareMediaCivic: 0.60, graduationFourYearAt: 8 }, cfg || {}),
+    pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128", graduationFourYearAt: 8, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, cfg || {}),
     summary: { cycleId: CYCLE }, now: 'synthetic', rng: () => 0.6, logRows: [],
     ss: { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => BIZ.map(r => r.slice()) }) } : null } };
   const v = Object.assign({ POPID: 'SYNTH-RET', First: 'Synthetic', Last: 'Retiree', Tier: 4, ClockMode: 'ENGINE', LifeHistory: '', LastUpdated: '',
     Neighborhood: 'SYNTHETIC_TEST_HOOD', RoleType: 'Plumber', Income: 61234, EconomicProfileKey: 'synthetic-priced', EmployerBizId: 'BIZ-999999',
     FormerEmployerBizId: '', EducationLevel: 'trade-cert', CareerStage: 'senior', YearsInCareer: 40, Status: 'Active', StatusStartCycle: '',
-    BirthYear: sb.simYearOf_(ctx, CYCLE) - 70, SkillTags: '', HealthCause: '', TraitProfile: '', DialState: '', 'CIV (y/n)': 'n', CareerMobility: '', LastPromotionCycle: 7000 }, over || {});
+    BirthYear: sb.simYearOf_(ctx, CYCLE) - 70, SkillTags: '', HealthCause: '', TraitProfile: '', DialState: '', 'CIV (y/n)': 'n', CareerMobility: '', LastPromotionCycle: 7000,
+    UnemployedSinceCycle: '', LastPay: '' }, over || {}); // engine.390
   ctx.ledger = { headers: H.slice(), rows: [H.map(n => v[n])], dirty: false };
   ctx.cache = { getData: n => n === 'Hospital_Ledger' ? { exists: true, values: [['AdmissionId', 'POPID', 'Name', 'Neighborhood', 'Cause', 'AdmitCycle',
     'StatusNow', 'LastTransitionCycle', 'DischargeCycle', 'Outcome', 'CyclesInCare', 'IntakeType', 'SourceSystem', 'SourceEventId', 'TransferFromId', 'PriorStatus']] }
@@ -127,5 +129,15 @@ check('Cut 3: a heat wave admits a Retired 75-year-old; the intake carries Prior
   const intake = (ctx.summary.hospitalEvents || []).find(e => e.kind === 'intake');
   assert(intake && intake.priorStatus === 'Retired' && intake.intakeType === 'heat', JSON.stringify(intake));
   ctx.rng = () => 0.6; delete ctx._rng; wealth(ctx); assert.strictEqual(cells(ctx).income, 24494, 'the pension is untouched in hospital');
+});
+check('(u) engine.390 U6: an Unemployed 70-year-old retires through the same die; the pension is LastPay × share, not the benefit; the columns clear', () => {
+  const ctx = make({ Status: 'Unemployed', EmployerBizId: '', FormerEmployerBizId: 'BIZ-999999', Income: 24000, LastPay: 61234, UnemployedSinceCycle: CYCLE - 5,
+    EconomicProfileKey: '' });
+  fire(ctx, DIE); const c = cells(ctx), r = ctx.ledger.rows[0];
+  assert(/\[Retirement\]/.test(c.life), 'no [Retirement] line — the die did not land for an Unemployed row: ' + JSON.stringify(c));
+  assert.strictEqual(c.status, 'Retired'); assert.strictEqual(c.income, Math.round(61234 * 0.40), 'pension off LastPay, not the 24,000 benefit');
+  assert.strictEqual(c.former, 'BIZ-999999', 'the employer the layoff moved stays'); assert.strictEqual(c.emp, ''); assert.strictEqual(c.role, 'Retired Plumber');
+  assert.strictEqual(r[ix('UnemployedSinceCycle')], ''); assert.strictEqual(r[ix('LastPay')], '');
+  next(ctx, CYCLE + 1); fire(ctx, 0.6); assert.strictEqual(cells(ctx).income, Math.round(61234 * 0.40), 'held the next Cycle');
 });
 console.log('\n' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);

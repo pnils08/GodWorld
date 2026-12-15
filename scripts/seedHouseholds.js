@@ -410,6 +410,15 @@ async function main() {
     ];
   });
 
+  // infrastructure.22 (2026-12-13): this was the one-time C84 seed. It deletes Household_Ledger and rebuilds it with a
+  // 14-column header the live tab outgrew (HouseholdSavings, LastGrantCycle, LastGrantInitiativeID, LastGrantAmount) —
+  // run now it would wipe every live household. It refuses while the tab holds any household row; no flag overrides it.
+  let existingHh = [];
+  try { existingHh = await sheets.getSheetData('Household_Ledger'); } catch (e) { existingHh = []; }
+  if (existingHh.length > 1) {
+    throw new Error('seedHouseholds: Household_Ledger already holds ' + (existingHh.length - 1) + ' rows — this one-time seed would delete them. Refusing.');
+  }
+
   // Clear existing Household_Ledger by deleting and recreating
   try {
     await sheets.deleteSheet('Household_Ledger');

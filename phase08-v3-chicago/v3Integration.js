@@ -107,15 +107,23 @@ function v3Integration_(ctx) {
   };
 
   // Helper for safe function calls (no eval - uses registry lookup)
+  // infrastructure.22: a module that threw and a module that never loaded both came back false with at most a
+  // Logger line, so S.v3ModulesRan could not say which. Each now leaves its own Engine_Errors row (label
+  // 'Phase8-V3-<fn>'): "not loaded" by message, a throw with its own message and stack. Neither stops the phase.
   var safeCall = function(fnName) {
+    var fn = V3_FUNCTIONS[fnName];
+    if (typeof fn !== 'function') {
+      var notLoaded = new Error(fnName + ' not loaded (no function by that name in the project) — module did not run');
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase8-V3-' + fnName, notLoaded);
+      else Logger.log('v3Integration: ' + notLoaded.message);
+      return false;
+    }
     try {
-      var fn = V3_FUNCTIONS[fnName];
-      if (typeof fn === 'function') {
-        fn(ctx);
-        return true;
-      }
+      fn(ctx);
+      return true;
     } catch (e) {
       Logger.log('v3Integration: ' + fnName + ' skipped or error: ' + e.message);
+      if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase8-V3-' + fnName, e);
     }
     return false;
   };

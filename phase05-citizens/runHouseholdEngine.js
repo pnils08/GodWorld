@@ -264,6 +264,31 @@ function runHouseholdEngine_(ctx) {
   var iMarital = idx('MaritalStatus');     // engine.32 T4 — circumstance-gated family pools
   var iNumChildren = idx('NumChildren');   // engine.32 T4
   var iStatus = idx('Status');             // engine.52 C2 — hospital-strain circumstance pool
+  // engine.409 (ruled 2026-12-14: work lines only for workers): 'the household juggled shifts …' and '… between work and
+  // school runs' need someone in the household who works (worksAtAll_). One pass: household → any member at work; a
+  // citizen with no household reads their own row.
+  var iHH409 = idx('HouseholdId'), iEmp409 = idx('EmployerBizId'), iRole409 = idx('RoleType'), iBirth409 = idx('BirthYear'),
+      iSince409 = idx('UnemployedSinceCycle');
+  var simYear409 = (typeof simYearOf_ === 'function') ? simYearOf_(ctx, (ctx.summary && ctx.summary.cycleId) || (ctx.config && ctx.config.cycleCount) || 0) : 0;
+  var works409 = function (rw) {
+    if (typeof worksAtAll_ !== 'function') return true;
+    var by = iBirth409 >= 0 ? Number(rw[iBirth409]) || 0 : 0;
+    return worksAtAll_(iEmp409 >= 0 ? rw[iEmp409] : '', iRole409 >= 0 ? rw[iRole409] : '', iStatus >= 0 ? rw[iStatus] : '',
+      (by > 0 && simYear409) ? simYear409 - by : null, iSince409 >= 0 ? rw[iSince409] : '');
+  };
+  var hhWorks409 = {};
+  if (iHH409 >= 0) for (var w409 = 0; w409 < rows.length; w409++) {
+    var hk409 = String(rows[w409][iHH409] || '').trim();
+    var st409 = iStatus >= 0 ? String(rows[w409][iStatus] || '').trim().toLowerCase() : '';
+    if (st409 === 'traded' || st409 === 'pending' || st409 === 'inactive') continue; // agy e409 #1: a member gone from the city does not work for the house
+    if (hk409 && !hhWorks409[hk409] && works409(rows[w409])) hhWorks409[hk409] = true;
+  }
+  var WORK_SHIFT_LINE_409 = /juggled shifts|between work and/;
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpd < 0) {
+    throw new Error('runHouseholdEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpd < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WORLD CONTEXT
@@ -600,6 +625,8 @@ function runHouseholdEngine_(ctx) {
     if (iStatus >= 0) {
       var hhGateStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (hhGateStatus === "deceased" || hhGateStatus === "inactive" || hhGateStatus === "traded" || hhGateStatus === "pending" || hhGateStatus === "detained") continue;
+      // engine.393 W3 ("Only their own lines"): at switch on the hospital-strain pool below gives way to the care pools
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(hhGateStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -681,6 +708,12 @@ function runHouseholdEngine_(ctx) {
     if (hStatus === "hospitalized" || hStatus === "critical") {
       citizenPool = hospitalStrainPool.slice();
     }
+    // engine.409: the shift / work lines only for a household where someone works
+    var hk409r = iHH409 >= 0 ? String(row[iHH409] || '').trim() : '';
+    if (!(hk409r ? hhWorks409[hk409r] : works409(row))) {
+      var cp409 = citizenPool.filter(function (t) { return !WORK_SHIFT_LINE_409.test(String(t && t.text !== undefined ? t.text : t)); });
+      if (cp409.length) citizenPool = cp409;
+    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // PICK AND LOG
@@ -716,7 +749,7 @@ function runHouseholdEngine_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
 
     row[iLife] = existing ? existing + "\n" + line : line;
-    row[iLastUpd] = ctx.now;
+    row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     queueAppendIntent_(
       ctx,

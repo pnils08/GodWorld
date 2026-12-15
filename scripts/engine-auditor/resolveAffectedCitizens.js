@@ -44,7 +44,7 @@ function buildNeighborhoodIndex(ledgerRows) {
     const neighborhood = (row.Neighborhood || '').trim();
     if (!neighborhood) continue;
     const status = (row.Status || '').toLowerCase();
-    if (status && status !== 'active' && status !== '') continue;
+    if (status && status !== 'active' && status !== 'unemployed' && status !== '') continue; // engine.390 U7: an out-of-work citizen is often the one affected
     const tier = parseInt(row.Tier, 10);
     if (!Number.isFinite(tier) || tier < 1 || tier > 4) continue;
     const usage = parseInt(row.UsageCount, 10) || 0;

@@ -32,7 +32,7 @@
  *   L: PlayerMood      (NEW — dropdown)
  *   M: EventTrigger    (NEW — dropdown)
  *   N: HomeNeighborhood (NEW — dropdown, team-specific)
- *   O: Streak          (NEW — text, W6/L3 format — feeds engine sentiment)
+ *   O: Streak          (NEW — text, W6/L3 format — the week's run: hot / cold)
  *   P–T: FanSentiment, FranchiseStability, EconomicFootprint,
  *        CommunityInvestment, MediaProfile
  *   U: WeekRecord      (Oakland only — engine.202 weekly summary)
@@ -226,7 +226,8 @@ function publicSportsFeedEntries_(entries) {
 
 // P–T: exactly the words applySportsSeason.js parses (parseFanSentiment_,
 // parseFranchiseStability_, parseEconomicFootprint_,
-// parseCommunityInvestment_, parseMediaProfile_). Pinned by the same test.
+// parseCommunityInvestment_, parseMediaProfile_). Pinned by the same test
+// (sportsFeedContract.test.js) — the parsers are the vocabulary; none feeds the price.
 var FAN_SENTIMENT_VALUES = ['', 'electric', 'euphoric', 'high', 'confident', 'excited', 'neutral', 'moderate',
   'uncertain', 'anxious', 'low', 'apathetic', 'disappointed', 'frustrated', 'angry', 'hostile'];
 var FRANCHISE_STABILITY_VALUES = ['', 'stable', 'strong', 'growing', 'uncertain', 'unstable', 'crisis', 'relocating'];
@@ -274,8 +275,8 @@ var HEADER_NOTES = {
     'On a question row this cell IS the question, written to the named citizen(s) word for word; blank asks nothing.',
   'Stats': 'Stat line for this event, e.g. 22pts/8ast. Goes to the newsroom.\n' +
     "It does not change the roster's stat columns — use the dashboard's stat capture for that.",
-  'Team Record': 'W-L after this event, e.g. 39-16 (a playoff series record like 3-1 is fine).\n' +
-    "Sets the base of the team's city sports sentiment. Required on game-result rows.",
+  'Team Record': 'W-L after this event, e.g. 39-16 (a playoff series record like 3-1 is fine). Required on game-result rows.\n' +
+    "Sets the casino's odds on the next game and goes to the newsroom. City sports mood is priced from this Cycle's WeekRecord games, the round (SeasonType) and how the results went — this column does not enter it.",
   'VideoGameDate': 'DEAD COLUMN — deleted from Oakland_Sports_Feed 2026-09-19.',
   'VideoGame': 'DEAD COLUMN — deleted from Oakland_Sports_Feed 2026-09-19.',
   'StoryAngle': 'Your 10-word headline instinct.\nLeads the sports media line and the desk slices.\nExample: "Kessler gamble paying off in locker room"',
@@ -290,25 +291,20 @@ var HEADER_NOTES = {
     'championship when a game row of the week has SeasonType championship. Typed, those two streak words make nothing.\n' +
     'awards, draft, spring-training, blockbuster-trade and call-up read as award, draft-night, camp-opens, traded and debut; any other word makes no story.\n' +
     'question is the one word that makes no story: it hands the Notes cell to the citizen(s) in NamesUsed as a question — TeamsUsed may be blank — and the newsroom hears nothing until they answer.',
-  'HomeNeighborhood': 'Optional. Where this event lands: that neighborhood counts as a game day for transit,\n' +
-    "and the team's game-day crowd goes there in the evening crowd map.\n" +
-    'Use one of the 22 map neighborhoods (Montclair is Piedmont Ave, Old Oakland is Downtown).\n' +
-    "For the crowd, a blank row keeps the team's last neighborhood; transit reads only this Cycle's rows.",
+  'HomeNeighborhood': 'Optional. Goes to the newsroom and the world-view map. The engine does not read it:\n' +
+    "game-day transit and the game-day crowd go to the club's own stadium on a home week, nowhere on an away week.\n" +
+    'Use one of the 22 map neighborhoods (Montclair is Piedmont Ave, Old Oakland is Downtown).',
   'Streak': 'Team streak after this event: W5 or L3.\n' +
     "The week's run is the Streak on its LAST game-result row with an accepted WeekRecord — a Streak typed only on a feature or rumor row is no run.\n" +
     "A run at the World_Config sportsStreakHeadline bar (5) that the week's result agrees with makes the team hot or cold:\n" +
     "the business-desk headline, the newsroom's hot-/cold-streak story, and the streak lines for players, fans and households on game night.\n" +
     'A W or L on a game row sets that night win or loss; the casino settles on it when there is no WeekRecord.',
-  'FanSentiment': 'How the fanbase feels. Moves city sports sentiment:\n' +
-    'electric/euphoric +, high/confident/excited slight +, uncertain/anxious slight −,\n' +
-    'low/apathetic/disappointed −, frustrated/angry/hostile − −; neutral/moderate 0.',
-  'FranchiseStability': 'Franchise health (stable … relocating). Goes to the newsroom.\n' +
-    'The engine parses it but nothing uses the result yet (sports plan Tasks 3–4).',
-  'EconomicFootprint': "The team's economic pull (booming … declining).\n" +
-    "Adds or trims a little game-day crowd in the team's neighborhood; the rest goes to the newsroom.",
-  'CommunityInvestment': 'How present the team is in the community (active … absent). Goes to the newsroom.\n' +
-    'The engine parses it but nothing uses the result yet (sports plan Tasks 3–4).',
-  'MediaProfile': "How far the story travels. Scales the team's city sports sentiment:\nlocal ×0.8, regional ×1.0, national/international ×1.5.",
+  'FanSentiment': 'How the fanbase feels. Goes to the newsroom.\n' +
+    "City sports mood is priced from this Cycle's WeekRecord games, the round (SeasonType) and how the results went — this column does not enter it.",
+  'FranchiseStability': 'Franchise health (stable … relocating). Goes to the newsroom; moves nothing in the engine.',
+  'EconomicFootprint': "The team's economic pull (booming … declining). Goes to the newsroom; moves nothing in the engine.",
+  'CommunityInvestment': 'How present the team is in the community (active … absent). Goes to the newsroom; moves nothing in the engine.',
+  'MediaProfile': "How far the story travels. Goes to the newsroom.\nCity sports mood is priced from this Cycle's WeekRecord games, the round (SeasonType) and how the results went — this column does not enter it.",
   'WeekRecord': 'This franchise\'s games this Cycle, in played order.\nOne summary row per franchise per Cycle.\n' +
     'H:W = home win, H:L = home loss, A:W = away win, A:L = away loss.\nExample: H:W H:L A:W\n' +
     'Games need EventType game-result. none = no games this Cycle (EventType season-state).\n' +

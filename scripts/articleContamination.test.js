@@ -4,6 +4,16 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+// infrastructure.22: the ledger snapshot is refreshed from live each week, and the E102 fixture's athlete (Jose Colon,
+// POP-00599) was traded and archived at C120 — the invented-voice check skips a name it cannot resolve. The test reads the
+// live snapshot plus his row as it stood (Catcher, Oakland A's, Active), so the check runs on the case it was written for.
+const COLON = { Name: 'Jose Colon', POPID: 'POP-00599', First: 'Jose', Last: 'Colon', ClockMode: 'GAME', Tier: '3', RoleType: "Catcher, Oakland A's", Status: 'Active', Neighborhood: 'Chinatown' };
+const liveSnap = path.join(__dirname, '..', 'output', 'simulation_ledger_snapshot.jsonl');
+const liveRows = fs.existsSync(liveSnap) ? fs.readFileSync(liveSnap, 'utf8').split(/\r?\n/).filter(Boolean) : [];
+const fixture = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'contam-')), 'ledger.jsonl');
+fs.writeFileSync(fixture, liveRows.filter(l => JSON.parse(l).POPID !== COLON.POPID).concat(JSON.stringify(COLON)).join('\n') + '\n');
+process.env.GODWORLD_LEDGER_SNAPSHOT = fixture;
 const { scan, scanFile } = require('./articleContamination');
 
 const vacuum = fs.readFileSync(
@@ -141,6 +151,22 @@ assert.equal(texture.fail, false, 'anonymous texture must pass: ' + JSON.stringi
   assert.equal(scan(prose, { desk: 'culture', packet: { known: [elsewhere] } }).findings.filter(f => f.check === 'invented-voice').length, 1,
     'another citizen\'s page does not source this speaker');
 }
+
+// Builder 2026-12-14: no one is broke, no one is displaced, rents do not rise — the gentrification frame is held in prose
+// and in quotes; nothing grounds it. Lines from the C118–C119 staged pieces and the C120 show's material.
+const disp = (t) => scan(t, {}).findings.filter((f) => f.check === 'displacement-import').map((f) => f.issue);
+assert.deepEqual(disp('"The rents are climbing, and I see a lot of the old crew getting squeezed out."'), ['rent-rising'], 'a quoted rent rise is held');
+assert.deepEqual(disp('Carter proposed it because eviction filings were outpacing the relief.'), ['eviction']);
+assert.deepEqual(disp('A few folks who have been priced out of their old apartments are doubling up.'), ['priced-out']);
+assert.deepEqual(disp('The fund is the city\'s anti-displacement program for the neighborhood.'), ['displacement']);
+assert.deepEqual(disp('Families pushed out of East Oakland by the boom.'), ['pushed-out']);
+assert.deepEqual(disp('"Honestly, we\'re broke and living paycheck to paycheck."').sort(), ['broke', 'cant-afford']);
+assert.deepEqual(disp('It is rapid gentrification, essentially.'), ['gentrification']);
+// clean: sports, ordinary rent, a dislocated joint, money words that are not hardship
+assert.deepEqual(disp('He was pushed out of the rotation after the trade, and the Oaks broke a four-game skid.'), []);
+assert.deepEqual(disp('She displaced her shoulder in the second half.'), []);
+assert.deepEqual(disp('Kendra moved up to a rent that fits the household, and the shop signed a five-year lease.'), []);
+assert.deepEqual(disp('The record broke the old mark; nobody could afford to miss that game.'), []);
 
 console.log('articleContamination.test.js PASS');
 console.log('  vacuum findings:', v.findings.length);

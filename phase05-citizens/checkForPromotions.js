@@ -306,6 +306,7 @@ function checkForPromotions_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
   // MAIN LOOP
   // ═══════════════════════════════════════════════════════════════════════════
+  var place390 = { pool: undefined, tracked: {}, dials: unemploymentDials_(ctx) }; // engine.390: read before any row moves
   for (var r = 1; r < gVals.length; r++) {
 
     var row = gVals[r];
@@ -481,7 +482,7 @@ function checkForPromotions_(ctx) {
         : ("The record catches up: name kept surfacing until Cycle " + cycle + " made it official. Settled in " + neigh + ". " + context);
     }
     if (iCreatedAt >= 0) newRow[iCreatedAt] = ctx.now;
-    if (iLastUpdated >= 0) newRow[iLastUpdated] = ctx.now;
+    if (iLastUpdated >= 0) newRow[iLastUpdated] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
     if (iOriginVault >= 0) newRow[iOriginVault] = "Engine";
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -489,6 +490,11 @@ function checkForPromotions_(ctx) {
     // Phase 10 consolidated commit auto-extends the sheet (setValues beyond
     // current bounds writes new rows). No separate append intent (impl #18).
     // ═══════════════════════════════════════════════════════════════════════
+    // engine.390 U15 (builder 2026-12-09, "Look for an opening like any newcomer"): this door wrote a title and a priced
+    // Income and never an employer — 55 on the ledger, every one blank. An adult is placed by the intake mint's rule:
+    // hired where their field has room, else Unemployed off the pay just priced (U16: 65+ arrive Retired, their line
+    // after the arrival line — so this runs once the LifeHistory cell is written).
+    if (age >= 18) placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, dSeed, cycle, place390, age);
     ctx.ledger.rows.push(newRow);
     ctx.ledger.dirty = true;
 
@@ -639,6 +645,56 @@ function checkForPromotions_(ctx) {
 // this cycle's earlier picks), drawn uniformly among that hood's Active rows.
 // Returns { sheetRowIndex: hood }. Empty when the cell is 0 or nobody is
 // waiting in an under-floor hood.
+/**
+ * engine.390 U15 — the promotion door places an adult the way the intake mint does (pickMintEmployer_ over
+ * buildMintBizPool_, room = stated headcount over the tracked Active staff, reserved within the batch). A business:
+ * EmployerBizId, a headcount signal, the field tag. SELF_EMPLOYED / UNTRACKED (a self-employed title, a title with no
+ * field): the marker. No open seat: beginUnemployment_ off the row's Income. state carries the pool across one fire.
+ */
+function placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state, age) {
+  var iEmp = idxL('EmployerBizId'), iStat = idxL('Status'), iTags = idxL('SkillTags'), iInc = idxL('Income');
+  if (iEmp < 0) return null;
+  if (state.pool === undefined) {
+    state.pool = ctx.ss ? buildMintBizPool_(ctx.ss) : null; // processAdvancementIntake.js (shared scope); missing = a thrown error, never a silent no-op (agy diff §5.2)
+    state.tracked = {};
+    var rows = ctx.ledger.rows;
+    if (state.pool && iStat >= 0) {
+      for (var t = 0; t < rows.length; t++) {
+        var tr = rows[t];
+        if (!tr || String(tr[iStat] || 'active').trim().toLowerCase() !== 'active') continue;
+        var te = String(tr[iEmp] || '').trim();
+        if (te.indexOf('BIZ-') === 0) state.tracked[te] = (state.tracked[te] || 0) + 1;
+      }
+    }
+  }
+  var pool = state.pool, tracked = state.tracked;
+  var hasRoom = function (bid) {
+    if (!pool) return false;
+    var st = pool.statedById[bid];
+    return st !== null && st !== undefined && st > (tracked[bid] || 0);
+  };
+  var pick = pickMintEmployer_(occ, neigh, 'ENGINE', seed, pool, hasRoom);
+  if (pick.bizId) {
+    newRow[iEmp] = pick.bizId;
+    tracked[pick.bizId] = (tracked[pick.bizId] || 0) + 1;
+    var cs = ctx.summary && ctx.summary.careerSignals;
+    if (cs && cs.businessDeltas) {
+      if (!cs.businessDeltas[pick.bizId]) cs.businessDeltas[pick.bizId] = { gained: 0, lost: 0 };
+      cs.businessDeltas[pick.bizId].gained += 1;
+    }
+  } else if (pick.sentinel) {
+    newRow[iEmp] = pick.sentinel;
+  } else if (pick.seeking) {
+    beginNoSeatArrival_(ctx, newRow, ctx.ledger.headers, cycle, iInc >= 0 ? (Number(newRow[iInc]) || 0) : 0, state.dials, age); // U16: 65+ arrive Retired
+  }
+  if (iTags >= 0 && !String(newRow[iTags] || '').trim()) {
+    var f = (typeof roleFieldOf_ === 'function') ? roleFieldOf_(occ) : null;
+    if (!f && pick.bizId && pool && pool.fieldById) f = pool.fieldById[pick.bizId] || null;
+    if (f) newRow[iTags] = f;
+  }
+  return pick;
+}
+
 function selectFloorWaveRows_(ctx, gVals, gNeigh, gStat, gSex, gEmergedCycle, cycle, rng, gBirthYear, gAge) {
   var quota = ctx && ctx.config ? Number(ctx.config.hoodFloorPromotePerCycle) : NaN;
   if (!isFinite(quota)) {
@@ -702,7 +758,7 @@ function waveSexPreference_(ctx) {
   for (var r = 0; r < L.rows.length; r++) {
     var row = L.rows[r];
     if (!row) continue;
-    if (iS >= 0 && String(row[iS] || '').trim().toLowerCase() !== 'active') continue;
+    if (iS >= 0 && !/^(active|unemployed)$/.test(String(row[iS] || '').trim().toLowerCase())) continue; // engine.390: an Unemployed citizen is a living resident like any Active one
     var g = String(row[iG] || '').trim().toLowerCase();
     if (g === 'female') f++; else if (g === 'male') m++;
   }

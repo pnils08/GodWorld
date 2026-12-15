@@ -2,13 +2,14 @@
 /**
  * buildSafetySlice.js — Sgt. Rachel Torres's public-safety slice (pipeline.68 Task 4;
  * replaces the desk-signal-only build). Source: Crime_Metrics per neighborhood
- * (PropertyCrimeIndex, ViolentCrimeIndex, ResponseTimeAvg, ClearanceRate,
- * IncidentCount) with deltas vs output/beats/prev/ when it exists; public-safety
+ * (PropertyCrimeIndex, ViolentCrimeIndex, ResponseTimeAvg, and the reported pair —
+ * ReportedClearance, ReportedIncidents, engine.399) with deltas vs output/beats/prev/ when it exists; public-safety
  * staff from the roster (Public Safety / Crisis Response BIZ_IDs); the desk
  * signal's incident rows as pointers only; Story_Hook_Deck hooks.
  * engine.254 Task 10: the court (Judicial_Ledger joined to the fines on
  * City_Treasury) and the custody trail (Care_Justice_Census, judicial system:
- * incidents → arrests → in custody, per hood, tracked names or "none tracked").
+ * incidents → arrests → in custody, per hood, then the people held there by name;
+ * p133: no tracked / other-resident split reaches the line).
  * Artifacts: output/slices/c{N}/rachel-torres.md · output/cron-compare/safety_slice_c{N}.json
  */
 'use strict';
@@ -28,7 +29,8 @@ const SEAT = {
 function build(cycle, { root, beats, profiles }) {
   const rows = (beats.Crime_Metrics || []).map(r => ({
     hood: r.Neighborhood, property: K.num(r.PropertyCrimeIndex), violent: K.num(r.ViolentCrimeIndex), response: K.num(r.ResponseTimeAvg),
-    clearance: K.num(r.ClearanceRate), incidents: K.num(r.IncidentCount),
+    // engine.399: the incidents called in and arrests ÷ them (the reported pair) once the tab has them; before, as it was
+    clearance: K.reportedCrime(r).clearance, incidents: K.reportedCrime(r).incidents, reported: K.reportedCrime(r).reported,
     // engine.235: the engine's own read of the hood (Crime_Metrics K–M; blank before the first fire that arms them)
     trend: String(r.Trend || '').trim() || null, hotspot: K.num(r.Hotspot), pressure: K.num(r.PressureRatio)
   })).filter(r => r.hood && r.incidents != null)
@@ -38,15 +40,18 @@ function build(cycle, { root, beats, profiles }) {
   // unlabelled "(was …)" as if it were last week's
   const prevRaw = K.prevTabRows(root, 'Crime_Metrics');
   const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
-  const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), { incidents: K.num(r.IncidentCount), response: K.num(r.ResponseTimeAvg),
-    clearance: K.num(r.ClearanceRate), violent: K.num(r.ViolentCrimeIndex) }]));
+  // engine.399: last week's pair on its own basis; incidents and clearance compare only on the same basis, so the switch
+  // week (this week reported, last week the full count) prints no incident delta and no clearance "was"
+  const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), { incidents: K.reportedCrime(r).incidents, response: K.num(r.ResponseTimeAvg),
+    clearance: K.reportedCrime(r).clearance, reported: K.reportedCrime(r).reported, violent: K.num(r.ViolentCrimeIndex) }]));
   const src = 'output/beats/Crime_Metrics.jsonl @C' + cycle;
   const total = rows.reduce((a, r) => a + r.incidents, 0);
   const lead = rows[0];
   const slowest = rows.slice().sort((a, b) => (b.response || 0) - (a.response || 0))[0];
   const fmt = r => {
-    const pv = prevBy.get(K.hoodKey(r.hood));
-    return r.hood + ': ' + r.incidents + ' incidents' + (pv && pv.incidents != null ? ' (' + (r.incidents - pv.incidents >= 0 ? '+' : '') + (r.incidents - pv.incidents) + ' vs C' + prev.vs + ')' : '') +
+    const pv0 = prevBy.get(K.hoodKey(r.hood));
+    const pv = pv0 && pv0.reported !== r.reported ? Object.assign({}, pv0, { incidents: null, clearance: null }) : pv0;
+    return r.hood + ': ' + r.incidents + (r.incidents === 1 ? ' incident' : ' incidents') + (pv && pv.incidents != null ? ' (' + (r.incidents - pv.incidents >= 0 ? '+' : '') + (r.incidents - pv.incidents) + ' vs C' + prev.vs + ')' : '') +
       // pipeline.131 Cut 6: response, clearance and the violent index say where they were last cycle when they moved, and
       // every hood carries its pressure against the city median (the engine keeps it for all 22; only the hotspot showed it)
       (r.response != null ? ', response ' + r.response + ' min' + (pv && pv.response != null && pv.response !== r.response ? ' (was ' + pv.response + ')' : '') : '') +
@@ -95,10 +100,10 @@ function build(cycle, { root, beats, profiles }) {
   const fineFacts = K.receiptHookFacts(beats.Story_Hook_Deck, cycle, /^COURT_FINE$/, 'output/beats/Story_Hook_Deck.jsonl');
   for (const f of fineFacts) if (!court.cases.some(c => f.text.startsWith(c.name))) facts.push({ text: 'COURT: ' + f.text, src: f.src });
 
-  // The custody trail, one scope per line: incidents (Crime_Metrics IncidentCount — careJusticeService.js
-  // draws arrests from it, calling it charges inside the engine; pipeline.131 Cut 1 prints the sheet's word)
+  // The custody trail, one scope per line: incidents (engine.399: the reported count, Crime_Metrics ReportedIncidents —
+  // careJusticeService.js draws arrests from the full count; the reader is shown what was called in)
   // → arrests → in custody at the close, with
-  // the tracked names from the court record or an explicit "none tracked".
+  // the people held there by name off the court record (p133: city numbers only, no tracked split).
   const demandByHood = new Map(rows.map(r => [K.hoodKey(r.hood), r.incidents]));
   const trail = K.censusTrail(beats.Care_Justice_Census, cycle, 'judicial', { demandByHood, namesByHood: K.custodyNamesByHood(beats.Judicial_Ledger, profiles) });
   for (const f of K.censusFacts(trail, 'judicial', 'output/beats/Care_Justice_Census.jsonl judicial @C' + cycle, 30)) facts.push(f);   // every hood (pipeline.111)
@@ -125,7 +130,8 @@ function build(cycle, { root, beats, profiles }) {
   let lived = 0;
   // engine.395 (agy diff F2): a chaos car's life line now comes from the line library, its words vary — a police / OARI
   // hit or a named mail theft is read off its EventTag (`|chaos_cars|<vehicle>|chaosOutcome:<outcome>`), not the text
-  const SAFETY_CHAOS_TAG = /\|chaos_cars\|(?:cop_car|oari_van)\b|\|chaosOutcome:mail_theft_reported\b/;
+  // engine.398: a followed citizen who was the victim of one of the week's crimes (`<tag>|crime_victim|<kind>`) is the desk's too
+  const SAFETY_CHAOS_TAG = /\|chaos_cars\|(?:cop_car|oari_van)\b|\|chaosOutcome:mail_theft_reported\b|\|crime_victim\|/;
   for (const r of (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) &&
     (SAFETY_LINE.test(String(r.EventText || '')) || SAFETY_CHAOS_TAG.test(String(r.EventTag || ''))))) {
     if (lived >= 12) break;

@@ -496,7 +496,8 @@ function ensureBondEngineData_(ctx) {
                 UNI: lUNI >= 0 ? (lrow[lUNI] || '').toString().trim() : '',
                 MED: lMED >= 0 ? (lrow[lMED] || '').toString().trim() : '',
                 CIV: lCIV >= 0 ? (lrow[lCIV] || '').toString().trim() : '',
-                Occupation: lOcc >= 0 ? (lrow[lOcc] || '').toString().trim() : ''
+                Occupation: lOcc >= 0 ? (lrow[lOcc] || '').toString().trim() : '',
+                Status: status   // engine.393: the bond formation pool leaves out a citizen in care (below)
               };
 
               // v2.5: Build ID-to-name map
@@ -552,6 +553,10 @@ function ensureBondEngineData_(ctx) {
   ctx._bondActivePool = [];
   for (var bp = 0; bp < rawPool.length; bp++) {
     var resolvedName = resolveCitizenName_(ctx, rawPool[bp]);
+    // engine.393 W3 (agy diff F2): a citizen in care or custody who drew a care line is active this Cycle, but meets
+    // nobody new at a gallery crawl — out of the formation pool while the switch is on. Existing bonds still shift.
+    if (resolvedName && ctx._bondNameLookup[resolvedName] && typeof careGroupOf_ === 'function' &&
+        careGroupOf_(ctx._bondNameLookup[resolvedName].Status, ctx.summary && ctx.summary.careRule) !== 'none') continue;
     if (resolvedName && ctx._bondNameLookup[resolvedName] && !seenPool[resolvedName]) {
       seenPool[resolvedName] = true;
       ctx._bondActivePool.push(resolvedName);
@@ -880,6 +885,10 @@ function updateExistingBonds_(ctx) {
         boost *= courtshipTierBoost_(lkA ? lkA.tier : 4, lkB ? lkB.tier : 4);
         if (boost > 1) stepP = Math.max(stepP, Math.min(0.5, stepP * boost));   // engine.397: the 0.5 ceiling never lowers a chance already above it
       }
+      // engine.286 N31: a stated PARTNER aim on either side multiplies the step — pace only,
+      // inside the same 0.5 cap; 1 (the step as it is) when neither aims. Same draw (rr).
+      var aimPF = (typeof maneuverPairAimFactor_ === 'function') ? maneuverPairAimFactor_(ctx, bond.citizenA, bond.citizenB, bonds, 'partner.step') : 1;
+      if (aimPF !== 1) stepP = Math.min(0.5, stepP * aimPF);
       if (rr < 0.02) intensity += 1.0;              // the week that changes everything
       else if (rr < 0.02 + stepP) intensity += bondDial_('bondRomanceStep'); // a real step
       // else: an ordinary week — nothing moves
@@ -2445,7 +2454,7 @@ function buildBondLedgerIndex_(ctx) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
-    if (status !== 'active' && status !== 'retired') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult
+    if (status !== 'active' && status !== 'retired' && status !== 'unemployed') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult; engine.390: so does someone out of work
     map[row[iPop]] = {
       idx: r,
       name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(),
@@ -2581,7 +2590,8 @@ function processRomanceAndMarriage_(ctx) {
         Number(bond.intensity) >= bondDial_('bondRomanceAt') &&
         romCompat >= 6 &&
         bothCanCourt && ageOk && oppositeSex &&
-        rng() < bondDial_('bondRomanceChance') * tierFactor * pairFitness * bondFamilyFactor_(ctx, bond.citizenA, bond.citizenB)) {
+        rng() < bondDial_('bondRomanceChance') * tierFactor * pairFitness * bondFamilyFactor_(ctx, bond.citizenA, bond.citizenB) *
+          (typeof maneuverPairAimFactor_ === 'function' ? maneuverPairAimFactor_(ctx, bond.citizenA, bond.citizenB, bonds, 'partner.flip') : 1)) { // engine.286 N31: a stated PARTNER aim (x1 with none)
       bond.bondType = BOND_TYPES.ROMANTIC;
       // engine.397 (builder 2026-12-10, on courtship length: "10 cycles  is a bit long for and 1 cycle is
       // acceptable but maybe shouldn't be the norm ?" -> "About a month"): a new romance keeps only a share

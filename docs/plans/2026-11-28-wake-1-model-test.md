@@ -33,9 +33,9 @@ pointers:
 | 1 | Read the C117 week: tool use per seat and model (morning and writing wakes), beat-record size against lookups, price table | rb | done 2026-11-28 (Changelog) |
 | 2 | Scratch days with Haiku on wake 1 and the seat's own writer, under the write guard, nothing published: Mason, Celeste | rb | done 2026-11-28 — pieces sent to the builder (Mason on Discord) |
 | 3 | Noah's scratch day: his environment slice builder writes into the live folder, so the guard refuses it. Decide: make the builder honor the test folder, or skip him | rb | open — blocks Noah only |
-| 4 | The builder's read of the Mason and Celeste test pieces against the live ones | builder | waiting |
+| 4 | The builder's read of the Mason and Celeste test pieces against the live ones | builder | done 2026-11-28 (Changelog) |
 | 5 | Design the model test from that read: which seats, which models at wake 1 and at writing, how many days each; the builder reads the pieces | rb | not started — waits on 4 |
-| 6 | Wake 1 of the Grok seats to Haiku in `newsroom-wake-packages.json`: Mason, Celeste, Noah (Grok still writes them). Jax (freelance-firebrand) held: his Grok wake 1 is the builder's 11-24 ruling "grok 1 sonnet 2 and 3" | rb | done 2026-11-28 on his word; Jax waits on his say |
+| 6 | Wake 1 of the Grok seats to Haiku in `newsroom-wake-packages.json`: Mason, Celeste, Noah (Grok still writes them). Jax (freelance-firebrand) held: his Grok wake 1 is the builder's 11-24 ruling "grok 1 sonnet 2 and 3" | rb | done — Mason, Celeste, Noah 2026-11-28; Jax 2026-12-11 on the builder's word (wake 1 Haiku, wakes 2 and 3 stay Sonnet); packages test re-pinned, PASS. Read his first Haiku-planned morning Mon 2026-12-14 |
 
 ## Acceptance
 
@@ -80,4 +80,4 @@ pointers:
 - 2026-11-28 (research-build) — Builder read Mason's Haiku-planned piece: "the last Mason piece was better than the original". Celeste's piece sent on Discord; his read of it next. P2 holds on one sample for Mason.
 - 2026-11-28 (research-build) — Builder read Celeste's piece: "the runs using haiku for wake 1 read better". Celeste's UNDOCKED angle sits in her seat file and overlaps Nia's beat; he called it clever. P2 holds on one sample each for Mason and Celeste. No route changed yet.
 - 2026-11-28 (research-build) — Builder: "Switch all grok wake 1 to haiku, tell me which those are". Four seats had Grok on wake 1: Mason, Celeste, Noah, Jax. Switched the first three; routeFor reads Haiku, writers unchanged, packages test passes. Jax held (his 11-24 ruling). Live at their next runs.
-
+- 2026-12-11 (research-build S851) — Jax's wake 1 switched Grok → Haiku on the builder's word; all four former Grok mornings are on Haiku. Task 4 marked done (his 11-28 reads). Left: read Jax's Mon 12-14 morning; Task 5 (a wider model test) on his word.

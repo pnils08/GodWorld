@@ -247,22 +247,23 @@ function makeSS(sheets) {
   const col = name => H.indexOf(name);
   const wpHeaders = ['totalPopulation', 'illnessRate', 'employmentRate', 'migration', 'economy'];
 
-  function censusRow(cycle, system, scope, type, completeness, beds) {
+  function censusRow(cycle, system, scope, type, completeness, beds, version) {
     const r = H.map(() => 0);
     r[col('Cycle')] = cycle; r[col('System')] = system; r[col('GeographicScope')] = scope;
     r[col('Neighborhood')] = scope === 'neighborhood' ? 'Downtown' : ''; r[col('IntakeType')] = type;
     r[col('Completeness')] = completeness; r[col('BedsOccupied')] = beds;
+    if (version !== undefined) r[col('MethodVersion')] = version;   // pipeline.133; unset → the 0 every older case carries
     return r;
   }
   // One Cycle's block: a hood row, a typed city row (beds 9999 — must never be
   // read), the city `all` row, and a judicial city row.
-  function block(cycle, beds, completeness) {
+  function block(cycle, beds, completeness, version) {
     const c = completeness || 'complete';
     return [
-      censusRow(cycle, 'hospital', 'neighborhood', 'all', c, 1),
-      censusRow(cycle, 'hospital', 'city', 'illness', c, 9999),
-      censusRow(cycle, 'hospital', 'city', 'all', c, c === 'unavailable' ? '' : beds),
-      censusRow(cycle, 'judicial', 'city', 'all', c, '')
+      censusRow(cycle, 'hospital', 'neighborhood', 'all', c, 1, version),
+      censusRow(cycle, 'hospital', 'city', 'illness', c, 9999, version),
+      censusRow(cycle, 'hospital', 'city', 'all', c, c === 'unavailable' ? '' : beds, version),
+      censusRow(cycle, 'judicial', 'city', 'all', c, '', version)
     ];
   }
   function censusSheet(rows, opts) {
@@ -288,10 +289,10 @@ function makeSS(sheets) {
       })
     };
   }
-  // cycles: array of [cycle, beds, completeness]
+  // cycles: array of [cycle, beds, completeness, version]
   function censusRows(cycles) {
     let rows = [H.slice()];
-    cycles.forEach(c => { rows = rows.concat(block(c[0], c[1], c[2])); });
+    cycles.forEach(c => { rows = rows.concat(block(c[0], c[1], c[2], c[3])); });
     return rows;
   }
   const errs = [];
@@ -420,6 +421,51 @@ function makeSS(sheets) {
   r = run({ now: 115, census: rows });
   assert('D33 a Date in the Cycle column -> malformed + one error row, not ahead', r.tb.state === 'malformed' && r.errs.length === 1, JSON.stringify(r.tb));
   assert('D31 the record shape', JSON.stringify(Object.keys(r.tb)) === JSON.stringify(['state', 'cycleRead', 'beds', 'middle', 'ratio', 'applied']));
+
+  // pipeline.133 — the census method changes (cj-2 → cj-3, the hood table counts every
+  // resident): the middle ends at the change, the way it ends at a non-complete Cycle.
+  const v = (arr, ver) => arr.map(c => [c[0], c[1], c[2] || 'complete', ver]);
+  const old8 = v(flat(110, 117, 68), 'cj-2');
+  const ramp = [345, 620, 620, 620, 620, 620];
+  const seen = [];
+  for (let i = 0; i < ramp.length; i++) {
+    const tail = old8.concat(v(ramp.slice(0, i + 1).map((b, j) => [118 + j, b]), 'cj-3'));
+    const rr = run({ now: 119 + i, census: censusRows(tail) });
+    seen.push(rr);
+  }
+  assert('D34 switch week and the three after: warming with 0..3 cj-3 Cycles before the head, applied 0, no error row',
+    [0, 1, 2, 3].every(i => seen[i].tb.state === 'warming' && seen[i].tb.applied === 0 && seen[i].errs.length === 0 && seen[i].changes.indexOf('hospital-strain') < 0 && near(seen[i].ill, 0.05)),
+    JSON.stringify(seen.slice(0, 4).map(x => x.tb)));
+  assert('D34 the read after four cj-3 Cycles: ok, middle mean(345, 620, 620, 620), ratio 1.125 inside band 0.25, applied 0',
+    seen[4].tb.state === 'ok' && seen[4].tb.middle === 551.25 && seen[4].tb.ratio === 1.125 && seen[4].tb.applied === 0 && near(seen[4].ill, 0.05),
+    JSON.stringify(seen[4].tb));
+  assert('D34 the read after five: ok, applied 0', seen[5].tb.state === 'ok' && seen[5].tb.middle === 565 && seen[5].tb.applied === 0, JSON.stringify(seen[5].tb));
+  assert('D34 the warming reason names the method change', /method "cj-2", Cycle 118 is "cj-3"/.test(CJ.careJusticeHospitalStrain_(sandbox.readHospitalCensusTail_(seen[0].ctx, seen[0].ctx.config)).reason));
+  // Control: the same beds with no version change read as a surge — the guard is what holds it.
+  r = run({ now: 119, census: censusRows(v(flat(110, 117, 68), 'cj-2').concat(v([[118, 345]], 'cj-2'))) });
+  assert('D34 control: the same 68 → 345 on one method reads as strain (capped)', r.tb.state === 'ok' && r.tb.applied === 0.01, JSON.stringify(r.tb));
+  // An all-cj-2 tail reads exactly as the version-less cases above.
+  [[115, flat(110, 113, 80).concat([[114, 120]])], [115, flat(110, 114, 60)], [120, [[110, 1000]].concat(flat(111, 118, 80)).concat([[119, 80]])],
+   [119, [[110, 60], [111, 60], [112, 60], [113, '', 'unavailable'], [114, 60], [115, 60], [116, 60], [117, 60], [118, 60]]]].forEach(function(cse, i) {
+    const a = run({ now: cse[0], census: censusRows(cse[1]) });
+    const b = run({ now: cse[0], census: censusRows(v(cse[1], 'cj-2')) });
+    assert('D35.' + i + ' an all-cj-2 tail reads as it does without a version change', JSON.stringify(a.tb) === JSON.stringify(b.tb) && near(a.ill, b.ill) && a.errs.length === b.errs.length, JSON.stringify(a.tb) + ' vs ' + JSON.stringify(b.tb));
+  });
+  // A version cell padded with spaces is the same version.
+  r = run({ now: 115, census: censusRows(v(flat(110, 113, 80), 'cj-3').concat(v([[114, 120]], ' cj-3 '))) });
+  assert('D35 " cj-3 " and "cj-3" are one method', r.tb.state === 'ok' && r.tb.middle === 80, JSON.stringify(r.tb));
+  // MethodVersion header missing → unavailable (never a silent read across a change).
+  rows = censusRows(flat(110, 114, 60)); rows[0] = rows[0].slice(); rows[0][col('MethodVersion')] = 'Method';
+  r = run({ now: 115, census: rows });
+  assert('D36 MethodVersion header missing -> unavailable + one error row', r.tb.state === 'unavailable' && r.errs.length === 1 && /MethodVersion/.test(r.errs[0].msg), JSON.stringify(r.errs));
+  // The pure function: rows that carry no MethodVersion field at all read as before.
+  const pureRows = [];
+  [[110, 68], [111, 68], [112, 68], [113, 68], [114, 345]].forEach(c => pureRows.push({ Cycle: c[0], System: 'hospital', GeographicScope: 'city', IntakeType: 'all', Completeness: 'complete', BedsOccupied: c[1] }));
+  const pure = CJ.careJusticeHospitalStrain_({ cycleNow: 115, anchorCycle: 114, rows: pureRows, window: 8, band: 0.25, gain: 0.02 });
+  assert('D37 rows with no MethodVersion field: no version test (as before)', pure.state === 'ok' && pure.cyclesInMiddle === 4 && pure.applied === 0.01, JSON.stringify(pure));
+  const pureMixed = CJ.careJusticeHospitalStrain_({ cycleNow: 115, anchorCycle: 114, rows: pureRows.map((x, i) => Object.assign({}, x, { MethodVersion: i < 4 ? 'cj-2' : 'cj-3' })), window: 8, band: 0.25, gain: 0.02 });
+  assert('D37 the same rows with cj-2 / cj-3: warming, 0 in the middle', pureMixed.state === 'warming' && pureMixed.cyclesInMiddle === 0 && pureMixed.applied === 0, JSON.stringify(pureMixed));
+  assert('D38 the writer stamps cj-3', CJ.CARE_JUSTICE_METHOD_VERSION === 'cj-3');
   delete sandbox.logEngineError_;
 })();
 

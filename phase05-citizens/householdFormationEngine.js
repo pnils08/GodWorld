@@ -236,7 +236,7 @@ function processHouseholdFormation_(ctx) {
     applyDivorceEditsToHouseholds_(households, divorces); // engine.302: the reload reads the row, which the divorce left to next Cycle's reconcile
 
     // Detect household stress
-    var stressedHouseholds = detectHouseholdStress_(ss, households);
+    var stressedHouseholds = detectHouseholdStress_(ss, households, outOfWorkPopIds_(ctx.ledger && ctx.ledger.headers, ctx.ledger && ctx.ledger.rows)); // engine.390 U13
     results.rentBurdenCrisis = stressedHouseholds.filter(h => h.rentBurden >= RENT_BURDEN_CRISIS).length;
 
     // Dissolve stressed households
@@ -349,6 +349,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   var idx = function(n) { return headers.indexOf(n); };
   var iHH = idx('HouseholdId'), iInc = idx('Income'), iPop = idx('POPID');
   if (iHH < 0 || iPop < 0) return out;
+  var iNW = idx('NetWorth'), iSpF = idx('SpouseId'); // engine.406: a new row's savings; a reciprocal on-ledger spouse
 
   var sheet = ctx.ss.getSheetByName('Household_Ledger');
   if (!sheet) return out;
@@ -370,7 +371,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   // with families live here); Traded = departed Oakland, never forms (and is
   // slated to lose ALL events unless flipped back to Active — separate
   // iteration); pending = awaiting Mike's verification, waits.
-  var FORMS_STATUS = { active: true, retired: true, recovering: true };
+  var FORMS_STATUS = { active: true, retired: true, recovering: true, unemployed: true }; // engine.390: out of work forms and joins a household
   var iFirstC = idx('First'), iLastC = idx('Last'), iStatusC = idx('Status'),
       iBirthC = idx('BirthYear'), iNbhdC = idx('Neighborhood'),
       iMarC = idx('MaritalStatus'), iParC = idx('ParentIds'), iChC = idx('ChildrenIds'),
@@ -398,8 +399,26 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   for (var b = 0; b < citizens.length; b++) byPop[String(citizens[b].popId).trim()] = citizens[b];
   var popIdOf = function(v) { var mm = String(v || '').match(/POP-\d+/); return mm ? mm[0] : ''; };
   var liveHH = function(cz) { return String(rows[cz.ledgerIndex][iHH] || '').trim(); };
+  // engine.406 (2026-12-13): a row formed this Cycle misses this Cycle's income pass (the households list loads before
+  // formation), so it carries the figure that pass writes from the next Cycle: savings = the members' NetWorth sum
+  // (updateHouseholdIncomes_). Blank, the first week read the household as holding nothing against its rent.
+  var netWorthOf = function(pops) {
+    if (iNW < 0) return '';
+    var t = 0;
+    for (var q = 0; q < pops.length; q++) { var c0 = byPop[pops[q]]; if (c0) t += Number(String(rows[c0.ledgerIndex][iNW]).replace(/[$,\s]/g, '')) || 0; }
+    return t;
+  };
+  var incomeOf = function(c0) { return iInc >= 0 ? (Number(String(rows[c0.ledgerIndex][iInc]).replace(/[$,\s]/g, '')) || 0) : 0; };
+  // engine.406: the on-ledger spouse whose SpouseId names this citizen back (both married, both forming-status), else null
+  var reciprocalSpouse = function(c0) {
+    if (iSpF < 0) return null;
+    var sp = byPop[spousePopOf_(rows[c0.ledgerIndex][iSpF])];
+    if (!sp || String(sp.maritalStatus).toLowerCase() !== 'married') return null;
+    return spousePopOf_(rows[sp.ledgerIndex][iSpF]) === String(c0.popId).trim() ? sp : null;
+  };
   var seq = 0;
   var deadSet = null; // engine.304 D11: read once, only when an orphan forms
+  var formedRows = {}; // engine.406: hhId → { row, members, income } for rows this pass appended
 
   for (var i = 0; i < citizens.length; i++) {
     var cz = citizens[i];
@@ -440,7 +459,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
           Members: JSON.stringify([pop]), Neighborhood: cz.neighborhood || 'Downtown',
           HousingType: 'rented',
           MonthlyRent: estimateRent_(cz.neighborhood, ctx),
-          HouseholdIncome: ownInc, FormedCycle: cycle, Status: 'active'
+          HouseholdIncome: ownInc, HouseholdSavings: netWorthOf([pop]), FormedCycle: cycle, Status: 'active'
         };
         var soloRow = new Array(hHead.length).fill('');
         for (var sc = 0; sc < hHead.length; sc++) {
@@ -454,14 +473,42 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       continue;
     }
 
+    // engine.406: a spouse on the ledger is not off camera. Not housed → both in one new row, with both spouses'
+    // unhoused children. Already housed → this citizen (and their unhoused children) joins that household: a row this
+    // pass formed (the spouse came in as someone's child) takes them on the sheet now, so the Cycle's income, stress
+    // and dissolve reads see them (agy e406 #3); an older row takes the pointer, as guard 1 adopts, and the next
+    // reconcile rebuilds its Members (the reconcile's spouse pass runs first, so this branch is the rare one).
+    var onSpouse = married ? reciprocalSpouse(cz) : null;
+    if (onSpouse && liveHH(onSpouse)) {
+      var joinHid = liveHH(onSpouse), joiners = [pop].concat(onKids);
+      for (var jn = 0; jn < joiners.length; jn++) { var jc = byPop[joiners[jn]]; if (jc && !liveHH(jc)) rows[jc.ledgerIndex][iHH] = joinHid; }
+      var fr = formedRows[joinHid];
+      if (fr) {
+        for (var jm2 = 0; jm2 < joiners.length; jm2++) if (fr.members.indexOf(joiners[jm2]) < 0) fr.members.push(joiners[jm2]);
+        fr.income += ownInc; fr.savings = netWorthOf(fr.members);
+        var setCell = function (name, v) { var ci = hHead.indexOf(name); if (ci >= 0) sheet.getRange(fr.row, ci + 1).setValue(v); };
+        setCell('Members', JSON.stringify(fr.members)); setCell('HouseholdIncome', fr.income); setCell('HouseholdSavings', fr.savings);
+      }
+      ctx.ledger.dirty = true;
+      out.adopted++;
+      continue;
+    }
+    if (onSpouse) { // agy e406 #4: the spouse's own children come with them (the spouse is housed here, so never reached)
+      var spKids = onSpouse.childrenIds || [];
+      for (var sk = 0; sk < spKids.length; sk++) {
+        var skid = byPop[popIdOf(spKids[sk])], skPop = skid ? String(skid.popId).trim() : '';
+        if (skid && !liveHH(skid) && skPop !== pop && onKids.indexOf(skPop) < 0) onKids.push(skPop);
+      }
+    }
     var members = [pop];
     var income = ownInc;
     var type = 'couple';
     // An off-camera member has no job on record, so they earn the generic figure
     // (2026-09-07: the hood is out of the pay math — pay comes from a job).
     var offcamInc = GENERIC_OFFCAM_INCOME;
-    if (married) income += offcamInc;                       // off-camera spouse
-    if (age >= 18 && onKids.length) {
+    if (onSpouse) { members.push(String(onSpouse.popId).trim()); income += incomeOf(onSpouse); } // engine.406
+    else if (married) income += offcamInc;                  // off-camera spouse
+    if ((age >= 18 || onSpouse) && onKids.length) {
       type = 'family';
       for (var k2 = 0; k2 < onKids.length; k2++) members.push(onKids[k2]);
     }
@@ -476,13 +523,14 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       Members: JSON.stringify(members), Neighborhood: cz.neighborhood || 'Downtown',
       HousingType: 'rented',
       MonthlyRent: estimateRent_(cz.neighborhood, ctx),
-      HouseholdIncome: income, FormedCycle: cycle, Status: 'active'
+      HouseholdIncome: income, HouseholdSavings: netWorthOf(members), FormedCycle: cycle, Status: 'active'
     };
     var rowOut = new Array(hHead.length).fill('');
     for (var c = 0; c < hHead.length; c++) {
       if (vals[hHead[c]] !== undefined) rowOut[c] = vals[hHead[c]];
     }
     sheet.appendRow(rowOut); // append-only — existing rows never touched
+    formedRows[hhId] = { row: sheet.getLastRow(), members: members.slice(), income: income }; // engine.406: a spouse may join it this pass
     for (var m2 = 0; m2 < members.length; m2++) {
       var mc = byPop[members[m2]];
       if (mc && !liveHH(mc)) rows[mc.ledgerIndex][iHH] = hhId;
@@ -499,6 +547,11 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
       var husband = cz.gender === 'male' ? headLabel : '';
       var wife = cz.gender === 'female' ? headLabel : '';
       if (!husband && !wife) { husband = headLabel; } // unknown gender — head goes in col B
+      if (onSpouse) { // engine.406: the on-ledger spouse takes the other column
+        var spLabel = String(onSpouse.popId).trim() + (onSpouse.name ? ' ' + onSpouse.name : '');
+        if (onSpouse.gender === 'female' && !wife) wife = spLabel; else if (onSpouse.gender === 'male' && !husband) husband = spLabel;
+        else if (!wife) wife = spLabel; else if (!husband) husband = spLabel;
+      }
       var relType = married ? 'married' : 'single-parent';
       var childCells = ['', '', '', '', ''];
       for (var ck = 0; ck < onKids.length && ck < 5; ck++) {
@@ -563,7 +616,7 @@ function loadCitizens_(ctx) {
     // stores 'Active' (capital), so the === 'active' check matched ZERO
     // rows since Week 1 and the citizens.length===0 gate silently no-oped
     // this whole engine every cycle (reconcile included).
-    if (String(citizen.status).toLowerCase() === 'active') {
+    if (/^(active|unemployed)$/.test(String(citizen.status).trim().toLowerCase())) { // engine.390: an Unemployed citizen is a living resident like any Active one
       citizens.push(citizen);
     }
   }
@@ -631,6 +684,9 @@ function loadHouseholds_(ss) {
 
 var AUTO_HH_ID = /^HH-\d{4}-\d{3}$/; // formation-minted IDs (HH-<cycle>-<n>)
 
+// engine.406: the POPID a SpouseId cell names — the first POP- token (weddings write "POPID Name", intake a bare POPID)
+function spousePopOf_(v) { var m = String(v || '').match(/POP-\d+/); return m ? m[0] : ''; }
+
 function reconcileHouseholds_(ctx, cycle) {
   var ss = ctx.ss;
   var out = { merged: 0, rowsCreated: 0, membersRebuilt: 0, undissolved: 0, emptied: 0 };
@@ -644,6 +700,7 @@ function reconcileHouseholds_(ctx, cycle) {
       iNeighborhood = idx('Neighborhood'), iHH = idx('HouseholdId'),
       iMarital = idx('MaritalStatus'), iBirthYear = idx('BirthYear'),
       iTierRec = idx('Tier'), iIncomeRec = idx('Income'); // engine.73: solo typing
+  var iSpouseRec = idx('SpouseId'); // engine.406: reciprocal spouses pair first
   if (iPOPID < 0 || iHH < 0) return out;
   var simYear = simYearOf_(ctx, cycle);
 
@@ -661,6 +718,56 @@ function reconcileHouseholds_(ctx, cycle) {
     var h0 = rows[c][iHH];
     if (h0) memberCount[h0] = (memberCount[h0] || 0) + 1;
   }
+  // engine.406 (2026-12-13, ruled): two married citizens whose SpouseId names each other share one household. Paired
+  // before the name pass — four Ramones (two couples, one surname, one hood) read 'ambiguous' there and stayed in four
+  // one-member rows. Same absorb rule and target order as the name pass; both sides holding others → left alone.
+  var pickTarget = function (rowA, idxA, rowB, idxB) {
+    var hA = rowA[iHH] || '', hB = rowB[iHH] || '';
+    var cands = [
+      { target: hA, absorbIdx: idxB, absorbHH: hB },
+      { target: hB, absorbIdx: idxA, absorbHH: hA }
+    ].filter(function(o) { return o.target && (!o.absorbHH || (memberCount[o.absorbHH] || 0) <= 1); });
+    if (!cands.length) return null;
+    cands.sort(function(x, y) {
+      var xa = AUTO_HH_ID.test(x.target) ? 1 : 0, ya = AUTO_HH_ID.test(y.target) ? 1 : 0;
+      if (xa !== ya) return xa - ya;
+      var xm = memberCount[y.target] || 0, ym = memberCount[x.target] || 0;
+      if (xm !== ym) return xm - ym;
+      return x.target < y.target ? -1 : 1;
+    });
+    return cands[0];
+  };
+  var absorbInto = function (pick) {
+    var absorbRow = rows[pick.absorbIdx], oldHH = absorbRow[iHH];
+    absorbRow[iHH] = pick.target;
+    ctx.ledger.dirty = true;
+    memberCount[pick.target] = (memberCount[pick.target] || 0) + 1;
+    if (oldHH) memberCount[oldHH] = Math.max(0, (memberCount[oldHH] || 1) - 1);
+    out.merged++;
+  };
+  out.spousePaired = 0;
+  if (iSpouseRec >= 0 && iMarital >= 0) {
+    var rowOfPop = {};
+    for (var sp0 = 0; sp0 < rows.length; sp0++) if (rows[sp0] && rows[sp0][iPOPID]) rowOfPop[String(rows[sp0][iPOPID]).trim()] = sp0;
+    var gone406 = { deceased: true, inactive: true, traded: true, pending: true }; // agy e406 #2: processDivorces_'s set
+    var marriedAlive = function (r) { return !gone406[String(r[iStatus] || 'active').trim().toLowerCase()] && String(r[iMarital] || '').toLowerCase() === 'married'; };
+    for (var sp1 = 0; sp1 < rows.length; sp1++) {
+      var ra = rows[sp1];
+      if (!ra || !marriedAlive(ra)) continue;
+      var popA = String(ra[iPOPID] || '').trim(), popB = spousePopOf_(ra[iSpouseRec]);
+      if (!popB || popB <= popA) continue; // each pair once, from its lower POPID
+      var sp2 = rowOfPop[popB];
+      if (sp2 === undefined) continue;
+      var rb = rows[sp2];
+      if (!marriedAlive(rb) || spousePopOf_(rb[iSpouseRec]) !== popA) continue; // reciprocal pairs only
+      if ((ra[iHH] || '') === (rb[iHH] || '') && ra[iHH]) continue; // already together
+      var pickS = pickTarget(ra, sp1, rb, sp2);
+      if (!pickS) continue;
+      absorbInto(pickS);
+      out.spousePaired++;
+    }
+  }
+
   var pairGroups = {};
   if (iLast >= 0 && iMarital >= 0 && iNeighborhood >= 0) {
     for (var p = 0; p < rows.length; p++) {
@@ -668,6 +775,9 @@ function reconcileHouseholds_(ctx, cycle) {
       if (!alive(pr)) continue;
       var ms = String(pr[iMarital] || '').toLowerCase();
       if (ms !== 'married') continue;
+      // agy e406 #1: a citizen whose SpouseId names someone is placed by the spouse pass (or has a spouse elsewhere);
+      // the name pass is for married rows with no spouse on record
+      if (iSpouseRec >= 0 && spousePopOf_(pr[iSpouseRec])) continue;
       var last = String(pr[iLast] || '').trim();
       var hood = String(pr[iNeighborhood] || '').trim();
       if (!last || !hood) continue;
@@ -733,6 +843,9 @@ function reconcileHouseholds_(ctx, cycle) {
       lMembers = li('Members'), lHood = li('Neighborhood'), lStatus = li('Status'),
       lDissolved = li('DissolvedCycle'), lUpdated = li('LastUpdated');
   if (lHH < 0 || lMembers < 0) return out;
+  // infrastructure.22: a head moved to an adult member is written unguarded; a missing column made row[-1] = ...
+  // a silent loss. Refused by name before any ledger row is repaired.
+  if (lHead < 0) throw new Error('reconcileHouseholds_: Household_Ledger missing HeadOfHousehold');
 
   var seenHH = {};
   var changed = false;
@@ -1401,7 +1514,7 @@ function ensureFundGrantColumns_(sheet, header) {
 // Pure planner. header/rows are the Household_Ledger grid (rows = body, index 0 =
 // sheet row 2); program is one S.initiativeDisbursement entry; hoodOf folds a raw
 // hood string. Returns the ordered grants and every exclusion counted.
-function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf) {
+function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf, outOfWorkOf) {
   var idx = function (n) { return header.indexOf(n); };
   var iId = idx('HouseholdId'), iHead = idx('HeadOfHousehold'), iHood = idx('Neighborhood'),
       iRent = idx('MonthlyRent'), iInc = idx('HouseholdIncome'), iStatus = idx('Status'), iSav = idx('HouseholdSavings'), iLG = idx('LastGrantCycle'), iMem = idx('Members');
@@ -1434,7 +1547,9 @@ function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf) 
     var hood = hoodOf(String(row[iHood] == null ? '' : row[iHood]).trim());
     if (!hood || hoods.indexOf(hood) < 0) { out.skipped.offHood++; continue; }
     var rent = Number(row[iRent]), income = Number(row[iInc]);
-    if (!(rent > 0) || !(income > 0)) { out.skipped.invalid++; continue; }
+    // engine.390 U13: an income of 0 is real when an out-of-work member is why — weighed at the crisis burden, not skipped
+    var zeroOut390 = rent > 0 && Number(income) === 0 && typeof outOfWorkOf === 'function' && outOfWorkOf(iMem >= 0 ? row[iMem] : '', iHead >= 0 ? row[iHead] : '');
+    if (!(rent > 0) || (!(income > 0) && !zeroOut390)) { out.skipped.invalid++; continue; }
     var savings = Number(row[iSav]); if (!isFinite(savings) || savings < 0) savings = 0;
     // bench C110/C111: a household formed THIS Cycle carries HouseholdSavings 0 until the
     // income pass derives it from member NetWorth, while its head may hold six figures —
@@ -1444,7 +1559,7 @@ function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf) 
       var led = savingsOf(iMem >= 0 ? row[iMem] : '', iHead >= 0 ? row[iHead] : '');
       if (isFinite(led) && led > savings) savings = led;
     }
-    var burden = rent * 12 / income;
+    var burden = zeroOut390 ? ZERO_INCOME_RENT_BURDEN_ : rent * 12 / income;
     if (savings >= rent * SAVINGS_BUFFER_MONTHS || burden < RENT_BURDEN_WARNING) { out.skipped.unflagged++; continue; }
     var last = iLG >= 0 ? Number(row[iLG]) : 0;
     if (isFinite(last) && last > 0) {
@@ -1520,6 +1635,9 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
     for (var mi = 0; mi < ids.length; mi++) { var k = String(ids[mi]).trim(); if (Object.prototype.hasOwnProperty.call(nwByPop, k)) { sum += nwByPop[k]; seen = true; } }
     return seen ? sum : NaN;
   };
+  // engine.390 U13: who in the ledger is out of work, for households whose income is 0
+  var oow390 = outOfWorkPopIds_(ctx.ledger && ctx.ledger.headers, ctx.ledger && ctx.ledger.rows);
+  var outOfWorkOf390 = function (membersRaw, head) { return householdOutOfWork_(membersRaw, head, oow390); };
   var touched = false;
   for (var pi = 0; pi < programs.length; pi++) {
     var program = programs[pi];
@@ -1527,7 +1645,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
     if (Number(program.lastDisburseCycle) === Number(cycle)) { program.status = 'already-disbursed'; out.detail.push(program.initiativeId + ': already disbursed C' + cycle); continue; }
     if (!(program.tranche > 0)) { program.status = 'no-tranche'; continue; }
     // arm the receipt columns only when a grant is about to be written
-    var plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf);
+    var plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf, outOfWorkOf390);
     // Receipts stamped this Cycle (a crashed earlier attempt of THIS fire, or
     // another fund's grants over overlapping hoods) exclude those rows per-row
     // in the planner — they must NOT skip the program (2026-09-23, kimi): the
@@ -1542,7 +1660,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
       out.armed = true;
       header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
       data = sheet.getDataRange().getValues(); body = data.slice(1);
-      plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf);
+      plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf, outOfWorkOf390);
     }
     var iSav = header.indexOf('HouseholdSavings'), iLG = header.indexOf('LastGrantCycle'), iLI = header.indexOf('LastGrantInitiativeID'), iLA = header.indexOf('LastGrantAmount');
     for (var g = 0; g < plan.grants.length; g++) {
@@ -1556,7 +1674,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
           if (String(ctx.ledger.rows[lr][lPop]).trim() === gr.head) {
             var nw0 = Number(String(ctx.ledger.rows[lr][lNW]).replace(/[$,\s]/g, '')) || 0;
             ctx.ledger.rows[lr][lNW] = Math.round((nw0 + gr.amount) * 100) / 100;
-            if (lLastUpd >= 0) ctx.ledger.rows[lr][lLastUpd] = ctx.now;
+            if (lLastUpd >= 0) ctx.ledger.rows[lr][lLastUpd] = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);  // infrastructure.22: in-world, not wall-clock
             ctx.ledger.dirty = true;
             break;
           }
@@ -1606,13 +1724,15 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
   return out;
 }
 
-function detectHouseholdStress_(ss, households) {
+function detectHouseholdStress_(ss, households, outOfWork) {
   var stressed = [];
 
   for (var i = 0; i < households.length; i++) {
     var household = households[i];
 
-    if (household.householdIncome === 0) continue;
+    // engine.390 U13: a household at 0 is skipped as unknown — unless an out-of-work member is why; then it is weighed
+    var zeroOut390 = household.householdIncome === 0 && householdOutOfWork_(household.members, household.headOfHousehold, outOfWork);
+    if (household.householdIncome === 0 && !zeroOut390) continue;
 
     // Calculate housing burden. engine.159 (S414): MonthlyRent is the monthly
     // number for BOTH tenures — on a purchase trackHomeOwnership_ writes the
@@ -1623,7 +1743,7 @@ function detectHouseholdStress_(ss, households) {
     // bench C106–C118: 9–14 owned dissolutions per fire, every one a buyer.
     var monthlyCost = household.monthlyRent;
     var annualCost = monthlyCost * 12;
-    var rentBurden = annualCost / household.householdIncome;
+    var rentBurden = zeroOut390 ? (annualCost > 0 ? ZERO_INCOME_RENT_BURDEN_ : 0) : annualCost / household.householdIncome;
 
     // S316 savings wiring: reserves absorb the crisis — a household holding
     // SAVINGS_BUFFER_MONTHS of housing cost doesn't collapse from a burden

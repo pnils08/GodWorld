@@ -360,7 +360,7 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   const at59 = gcWorld({ ageA: 69, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(at59.ctx);
   // engine.369 Cut 3 (agy F1; builder 2026-12-08 "I'd have them be retired, unless the citizen is on ledger already and working")
-  const dial = w => { w.ctx.config = Object.assign({}, w.ctx.config, { pensionShare: 0.4, pensionShareMediaCivic: 0.6 }); return w; };
+  const dial = w => { w.ctx.config = Object.assign({}, w.ctx.config, { pensionShare: 0.4, pensionShareMediaCivic: 0.6, retireeCatchUpCycle: 0, retireeKeepsJob: "POP-00128" }); return w; };
   const gc66 = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 66, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   dial(gc66); B.processGCCourtship_(gc66.ctx);
   const c66 = k => gc66.rows[1] && gc66.rows[1][gc66.LH.indexOf(k)];
@@ -534,6 +534,46 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   const sheet = { getDataRange: () => ({ getValues: () => HV.map(r => r.slice()) }), getRange: () => ({ setValues: v => { v.forEach((r, i) => { HV[i] = r.slice(); }); } }), appendRow: () => {}, getLastRow: () => HV.length };
   HR.reconcileHouseholds_({ ss: { getSheetByName: n => n === 'Household_Ledger' ? sheet : null }, ledger: { headers: RH, rows: lrows }, summary: { simYear: 2042 }, config: { cycleCount: 120 } }, 120);
   assert('RC the reconcile re-heads a home its head left to an adult member, never the child', HV[1][1] === 'POP-00005', HV[1][1]);
+}
+
+// ── engine.286 N31 Task 3: a stated PARTNER aim at the real romance step and friendship flip ──
+{
+  const MAN = require('../phase05-citizens/maneuverEngine.js');
+  global.maneuverPairAimFactor_ = MAN.maneuverPairAimFactor_;
+  const MCFG = { maneuverClimbOdds: 1.5, maneuverRetreatOdds: 0.5, maneuverClimbBar: 60 };
+  const aimOn = (ctx, byPop) => { ctx.config = Object.assign({}, ctx.config, MCFG); ctx.summary.maneuver = { byPop, counts: {} }; return ctx; };
+  const hold = (aim, t, block) => Object.assign({ posture: 'hold', goal: 'establish' }, aim ? { aim, aimBlock: block || '' } : {}, t ? { aimT: t } : {});
+  // the step: both in the pool, stepP 0.2 → threshold 0.22; aimed 0.3 → 0.32. One constant draw.
+  const step = (rr, byPop) => { const b = bondRow('BR', 'POP-01', 'POP-02', 'romantic', 5); let n = 0;
+    const ctx = deepCtx([b], ['POP-01', 'POP-02']); ctx.rng = () => { n++; return rr; }; if (byPop) aimOn(ctx, byPop);
+    B.updateExistingBonds_(ctx); return { d: Math.round((b.intensity - 5) * 1000) / 1000, n, ctx }; };
+  const s0 = step(0.25), s1 = step(0.25, { 'POP-01': hold('partner') });
+  assert('N31 step: at 0.25 no aim → no step; POP-01 aims PARTNER → a step (0.2 → 0.3)', s0.d <= 0 && s1.d > s0.d, JSON.stringify([s0.d, s1.d]));
+  assert('N31 step: same number of draws with and without the aim', s0.n === s1.n, s0.n + ' vs ' + s1.n);
+  assert('N31 step: at 0.33 neither steps (0.3 is the aimed ceiling)', step(0.33).d === step(0.33, { 'POP-02': hold('partner') }).d);
+  assert('N31 step: with no aim anywhere the bond moves exactly as without the phase', step(0.21).d === step(0.21, {}).d && step(0.25).d === step(0.25, { 'POP-09': hold('partner') }).d);
+  assert('N31 step: a debt-blocked aim leaves the step as it is', step(0.25, { 'POP-01': hold('partner', '', 'debt') }).d === s0.d);
+  assert('N31 step: named at someone else (with a friendship there) → this pair is not weighted',
+    (() => { const b = bondRow('BR', 'POP-01', 'POP-02', 'romantic', 5); const fr = bondRow('BF', 'POP-01', 'POP-03', 'friendship', 3);
+      const ctx = deepCtx([b, fr], ['POP-01', 'POP-02', 'POP-03']); ctx.rng = () => 0.25; aimOn(ctx, { 'POP-01': hold('partner', 'POP-03') });
+      B.updateExistingBonds_(ctx); return b.intensity <= 5; })());
+  const gcStep = (byPop) => { const b = bondRow('BG', 'POP-01', 'GC:Rosa Lane', 'romantic', 5); const ctx = deepCtx([b], ['POP-01']); ctx.rng = () => 0.12; if (byPop) aimOn(ctx, byPop); B.updateExistingBonds_(ctx); return b.intensity; };
+  assert('N31 step: a GC courtship (GC: endpoint) is not paced by a PARTNER aim (§10)', gcStep() === gcStep({ 'POP-01': hold('partner') }), gcStep() + ' vs ' + gcStep({ 'POP-01': hold('partner') }));
+  const both = step(0.25, { 'POP-01': hold('partner'), 'POP-02': hold('partner') });
+  assert('R3 partner.step: both endpoints aim — counted once for the bond evaluation, not twice', both.ctx.summary.maneuver.counts.aim.sites['partner.step'].applied === 1 && s1.ctx.summary.maneuver.counts.aim.sites['partner.step'].applied === 1, JSON.stringify(both.ctx.summary.maneuver.counts.aim.sites));
+  assert('N31 step: counted at partner.step', s1.ctx.summary.maneuver.counts.aim.sites['partner.step'].applied >= 1);
+  // the flip: a friendship at 7 between opposite-sex singles, compat 10. Find the no-aim threshold, then show the aim moves it x1.5.
+  const flip = (v, byPop) => { const fb = bondRow('BX', 'POP-01', 'POP-02', 'friendship', 7); fb.notes = '[Deepened into friendship C112]';
+    const c = deepCtx([fb], ['POP-01', 'POP-02']); let n = 0; c.rng = () => { n++; return v; }; c._bondNameLookup = {};
+    c._bondCompatByKey = {}; c._bondCompatByKey[B.getBondKey_(fb.citizenA, fb.citizenB)] = 10; if (byPop) aimOn(c, byPop);
+    B.processRomanceAndMarriage_(c); return { flipped: fb.bondType === 'romantic', n }; };
+  let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (flip(mid).flipped) lo = mid; else hi = mid; }
+  const T0 = hi; // the no-aim flip chance
+  const aimed = { 'POP-02': hold('partner', 'POP-01') };
+  assert('N31 flip: no aim — flips under the chance, not over (T0 = ' + T0.toFixed(6) + ')', flip(T0 * 0.99).flipped && !flip(T0 * 1.01).flipped);
+  assert('N31 flip: POP-02 aims PARTNER naming POP-01 → the chance x1.5 (flips at 1.49 T0, not at 1.51 T0)', flip(T0 * 1.49, aimed).flipped && !flip(T0 * 1.51, aimed).flipped);
+  assert('N31 flip: same number of draws with and without the aim', flip(T0 * 1.2).n === flip(T0 * 1.2, aimed).n);
+  delete global.maneuverPairAimFactor_;
 }
 
 console.log(`\nengine302Marital: ${passed} passed, ${failed} failed`);

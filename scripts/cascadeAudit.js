@@ -268,7 +268,10 @@ async function computeCascadeAudit() {
       if (isSickStatus || healthCause) sl.sick++;
 
       const employer = employerCol.found ? String(row[employerCol.index] || '').trim() : '';
-      if (employer === '' && /^retired$/i.test(String(status).trim())) {
+      if (employer === '' && /^unemployed$/i.test(String(status).trim())) {
+        // engine.390: out of work — a blank key is the status itself, not a defect
+        sl.employment.unemployed = (sl.employment.unemployed || 0) + 1;
+      } else if (employer === '' && /^retired$/i.test(String(status).trim())) {
         // engine.369: a retiree's blank key is by design (FormerEmployerBizId holds the job they left)
         sl.employment.retired = (sl.employment.retired || 0) + 1;
       } else if (employer === '') {

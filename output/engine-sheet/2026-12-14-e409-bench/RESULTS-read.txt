@@ -1,0 +1,8 @@
+a: ruled-text lines 1, on a citizen without work 0
+b: ruled-text lines 4, on a citizen without work 0
+ok   b: no ruled work line or cause on a citizen without work — 0
+ok   Engine_Errors equal across arms — 10/10
+ok   b: rows 1107 / 1605 carry lifestate=working on the bench tab — lifestate=working / employerclass=biz|untracked; lifestate=working
+ghost-skipped in fire-a: 13
+ghost-skipped in fire-b: 13
+READ PASS

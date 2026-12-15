@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-14",
   "generator": "scripts/stubEngine.js",
-  "filesScanned": 181,
-  "functionsMapped": 1912,
+  "filesScanned": 186,
+  "functionsMapped": 2009,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -17,6 +17,7 @@
         "phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_",
         "phase03-population/applyDemographicDrift.js::readHospitalCensusTail_",
         "phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_",
+        "phase03-population/updateCrimeMetrics.js::crimeAddCitizenIncident_",
         "phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_",
         "phase04-events/careJusticeService.js::careJusticeOariHoods_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
@@ -24,9 +25,11 @@
         "phase04-events/faithEventsEngine.js::runFaithEventsEngine_",
         "phase04-events/worldEventsEngine.js::worldEventsEngine_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_",
         "phase05-citizens/civicInitiativeEngine.js::applyNeighborhoodRipple_",
         "phase05-citizens/civicInitiativeEngine.js::checkMayoralVeto_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
         "phase05-citizens/runAsUniversePipeline.js::runAsUniversePipeline_",
@@ -51,7 +54,6 @@
         "utilities/citizenDialMap.js::emitPressureTag_",
         "utilities/compressLifeHistory.js::compressLifeHistory_",
         "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_",
-        "utilities/ensureCrimeMetrics.js::updateCrimeMetrics_",
         "utilities/ensureFaithLedger.js::batchRecordFaithEvents_",
         "utilities/ensureFaithLedger.js::recordFaithEvent_",
         "utilities/ensureTransitMetrics.js::batchRecordTransitMetrics_",
@@ -478,6 +480,7 @@
         "phase04-events/faithEventsEngine.js::runFaithEventsEngine_",
         "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
         "phase04-events/generationalEventsEngine.js::runGenerationalEngine_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateGenericCitizens.js::generateGenericCitizens_",
@@ -676,6 +679,7 @@
         "phase03-population/finalizeWorldPopulation.js::finalizeWorldPopulation_",
         "phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_",
         "phase03-population/generateCrisisSpikes.js::generateCrisisSpikes_",
+        "phase03-population/updateCrimeMetrics.js::crimeAddCitizenIncident_",
         "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_",
         "phase04-events/buildCityEvents.js::buildCityEvents_",
         "phase04-events/careJusticeService.js::careJusticeOariHoods_",
@@ -706,6 +710,7 @@
         "phase05-citizens/bondEngine.js::updateExistingBonds_",
         "phase05-citizens/bondPersistence.js::purgeInactiveBonds_",
         "phase05-citizens/bondPersistence.js::saveRelationshipBonds_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",
         "phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_",
         "phase05-citizens/civicInitiativeEngine.js::applyCivicStageBaseline_",
@@ -715,6 +720,7 @@
         "phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_",
         "phase05-citizens/civicInitiativeEngine.js::getInitiativeSummaryForMedia_",
         "phase05-citizens/civicInitiativeEngine.js::runCivicInitiativeEngine_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/educationCareerEngine.js::processEducationCareer_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
@@ -726,6 +732,7 @@
         "phase05-citizens/householdFormationEngine.js::processHouseholdFormation_",
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
+        "phase05-citizens/maneuverEngine.js::maneuverAimRowFacts_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
         "phase05-citizens/migrationTrackingEngine.js::processMigrationTracking_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::processNeighborhoodTrajectory_",
@@ -795,6 +802,8 @@
         "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_",
         "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
         "phase05-citizens/applyBusinessDynamics.js::bizCoverageDeviation_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase06-analysis/applyShockMonitor.js::applyShockMonitor_",
         "phase07-evening-media/buildContractSeeds.js::buildContractSeeds_",
@@ -924,6 +933,29 @@
         "phase01-config/godWorldEngine2.js::runWorldCycleLocked_"
       ],
       "readers": []
+    },
+    "careRule": {
+      "writers": [
+        "utilities/careRule.js::loadCareRule_"
+      ],
+      "readers": [
+        "phase01-config/godWorldEngine2.js::runCyclePhases_",
+        "phase01-config/godWorldEngine2.js::runWorldCycleLocked_",
+        "phase04-events/generateGameModeMicroEvents.js::generateGameModeMicroEvents_",
+        "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
+        "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
+        "phase05-citizens/bondEngine.js::ensureBondEngineData_",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
+        "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
+        "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "phase05-citizens/runCareerEngine.js::runCareerEngine_",
+        "phase05-citizens/runConductEngine.js::runConductEngine_",
+        "phase05-citizens/runEducationEngine.js::runEducationEngine_",
+        "phase05-citizens/runHouseholdEngine.js::runHouseholdEngine_",
+        "phase05-citizens/runNeighborhoodEngine.js::runNeighborhoodEngine_",
+        "phase05-citizens/runRelationshipEngine.js::runRelationshipEngine_"
+      ]
     },
     "citizenEvents": {
       "writers": [
@@ -1094,6 +1126,7 @@
         "phase05-citizens/civicInitiativeEngine.js::generateOverrideStoryHook_",
         "phase05-citizens/civicInitiativeEngine.js::generateVetoStoryHook_",
         "phase05-citizens/civicInitiativeEngine.js::runCivicInitiativeEngine_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/educationCareerEngine.js::checkSchoolQuality_",
         "phase05-citizens/educationCareerEngine.js::detectCareerMobility_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
@@ -1133,6 +1166,7 @@
         "phase05-citizens/civicInitiativeEngine.js::generateOverrideStoryHook_",
         "phase05-citizens/civicInitiativeEngine.js::generateVetoStoryHook_",
         "phase05-citizens/civicInitiativeEngine.js::runCivicInitiativeEngine_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/educationCareerEngine.js::checkSchoolQuality_",
         "phase05-citizens/educationCareerEngine.js::detectCareerMobility_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
@@ -2011,6 +2045,7 @@
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/migrationTrackingEngine.js::processRelocations_",
         "phase05-citizens/migrationTrackingEngine.js::processSettledInCheck_",
+        "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
         "phase05-citizens/processAdvancementIntake.js::queueHouseholdIntake_",
         "phase05-citizens/runConductEngine.js::runConductEngine_",
         "phase05-citizens/runNeighborhoodEngine.js::hoodCrimeBar_",
@@ -2073,6 +2108,7 @@
       ],
       "readers": [
         "phase02-world-state/applyCityDynamics.js::applyCityDynamics_",
+        "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
         "phase04-events/generationalEventsEngine.js::checkHealthEvent_",
         "phase06-analysis/prioritizeEvents.js::prioritizeEvents_",
@@ -2263,8 +2299,10 @@
         "phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_",
         "phase03-population/generateCrisisSpikes.js::generateCrisisSpikes_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/generationalWealthEngine.js::businessProfit_",
         "phase05-citizens/runHouseholdEngine.js::runHouseholdEngine_",
         "phase06-analysis/economicRippleEngine.js::calculateNeighborhoodEconomies_",
         "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_",
@@ -2676,6 +2714,7 @@
       "readers": [
         "phase02-world-state/loadEventContentLedger.js::loadEventContentLedger_",
         "phase05-citizens/casinoLedgerEngine.js::casinoEclText_",
+        "phase05-citizens/crimeVictimEngine.js::crimeVictimPoolLines_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/runCivicRoleEngine.js::eclPoolLines_"
       ]
@@ -2926,13 +2965,16 @@
         "phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_"
       ],
       "readers": [
+        "phase03-population/updateCrimeMetrics.js::crimeAddCitizenIncident_",
         "phase03-population/updateNeighborhoodDemographics.js::buildHoodIllnessWeights_",
         "phase03-population/updateNeighborhoodDemographics.js::driftNeighborhoodEducation_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
         "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
         "phase05-citizens/runCivicRoleEngine.js::civicRolePremises_",
+        "phase05-citizens/runConductEngine.js::conductCountCrime_",
         "phase05-citizens/runConductEngine.js::runConductEngine_",
         "phase05-citizens/runYouthEngine.js::runYouthEngine_",
         "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_",
@@ -2947,6 +2989,40 @@
       "writers": [],
       "readers": [
         "phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_"
+      ]
+    },
+    "careJusticeDemand": {
+      "writers": [
+        "phase04-events/careJusticeService.js::runCareJusticeDemand_"
+      ],
+      "readers": [
+        "phase03-population/updateCrimeMetrics.js::crimeAddCitizenIncident_",
+        "phase04-events/careJusticeService.js::runCareJusticeDemand_",
+        "phase04-events/chaosCarsEngine.js::pickCareJusticeTarget_",
+        "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
+        "phase04-events/chaosCarsEngine.js::runChaosNamedPass_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
+        "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
+        "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
+        "phase09-digest/finalizeCycleState.js::compactArrestCarry_",
+        "phase09-digest/finalizeCycleState.js::compactCareJusticeCarry_",
+        "phase09-digest/finalizeCycleState.js::compactHospitalAdmitCarry_",
+        "phase09-digest/finalizeCycleState.js::savePreviousCycleState_",
+        "phase10-persistence/buildCyclePacket.js::buildCyclePacket_",
+        "phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_",
+        "utilities/careJusticeAccounting.js::planCareJusticeCensus_",
+        "utilities/exportCycleArtifacts.js::buildCycleContextPack_"
+      ]
+    },
+    "crimeMetricsRowCells": {
+      "writers": [
+        "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_"
+      ],
+      "readers": [
+        "phase03-population/updateCrimeMetrics.js::crimeAddCitizenIncident_",
+        "phase04-events/careJusticeService.js::runCareJusticeDemand_",
+        "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_"
       ]
     },
     "patrolStrategy": {
@@ -3019,25 +3095,13 @@
       ],
       "readers": []
     },
-    "careJusticeDemand": {
-      "writers": [
-        "phase04-events/careJusticeService.js::runCareJusticeDemand_"
-      ],
+    "previousArrestCarry": {
+      "writers": [],
       "readers": [
-        "phase04-events/careJusticeService.js::runCareJusticeDemand_",
-        "phase04-events/chaosCarsEngine.js::pickCareJusticeTarget_",
-        "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
-        "phase04-events/chaosCarsEngine.js::runChaosNamedPass_",
-        "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
-        "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
-        "phase09-digest/finalizeCycleState.js::compactCareJusticeCarry_",
-        "phase09-digest/finalizeCycleState.js::compactHospitalAdmitCarry_",
-        "phase09-digest/finalizeCycleState.js::savePreviousCycleState_",
-        "phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_",
-        "utilities/careJusticeAccounting.js::planCareJusticeCensus_"
+        "phase04-events/careJusticeService.js::runCareJusticeDemand_"
       ]
     },
-    "previousArrestCarry": {
+    "previousCareVisitCarry": {
       "writers": [],
       "readers": [
         "phase04-events/careJusticeService.js::runCareJusticeDemand_"
@@ -3136,13 +3200,15 @@
     "judicialEvents": {
       "writers": [
         "phase04-events/chaosCarsEngine.js::runChaosEvent_",
-        "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_"
+        "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
+        "phase05-citizens/runConductEngine.js::conductCountCrime_"
       ],
       "readers": [
         "phase04-events/chaosCarsEngine.js::runChaosEvent_",
         "phase05-citizens/judicialLifecycle.js::judicialCustodyClock_",
         "phase05-citizens/judicialLifecycle.js::judicialPriorStatusForCare_",
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
+        "phase05-citizens/runConductEngine.js::conductCountCrime_",
         "phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_",
         "phase10-persistence/buildCyclePacket.js::persistJudicialLedger_"
       ]
@@ -3242,6 +3308,12 @@
         "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_",
         "phase10-persistence/buildCyclePacket.js::buildCyclePacket_"
       ]
+    },
+    "retireeCatchUp": {
+      "writers": [
+        "phase04-events/generationalEventsEngine.js::runGenerationalEngine_"
+      ],
+      "readers": []
     },
     "pendingCascades": {
       "writers": [
@@ -3611,6 +3683,40 @@
         "phase05-citizens/updateCivicApprovalRatings.js::demotionGrudge_"
       ]
     },
+    "careVisitEclDraws": {
+      "writers": [
+        "phase05-citizens/careVisitEngine.js::careVisitLine_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::careVisitLine_"
+      ]
+    },
+    "careVisitResult": {
+      "writers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
+        "phase10-persistence/buildCyclePacket.js::persistCareJusticeCensus_"
+      ]
+    },
+    "careVisits": {
+      "writers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_"
+      ]
+    },
+    "careVisitSources": {
+      "writers": [
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ],
+      "readers": [
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ]
+    },
     "undockedNextCast": {
       "writers": [
         "phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_"
@@ -3657,6 +3763,24 @@
       ],
       "readers": [
         "phase09-digest/applyCompressionDigestSummary.js::applyCompressedDigestSummary_"
+      ]
+    },
+    "careerSignals": {
+      "writers": [
+        "phase05-citizens/runCareerEngine.js::runCareerEngine_"
+      ],
+      "readers": [
+        "phase05-citizens/checkForPromotions.js::placePromotedAdult390_",
+        "phase05-citizens/educationCareerEngine.js::settleAdulthood_",
+        "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
+        "phase05-citizens/runCareerEngine.js::applyCustodyDismissals_",
+        "phase05-citizens/runCareerEngine.js::applyEmployerSuccess_",
+        "phase05-citizens/runCareerEngine.js::careerApplyLayoff_",
+        "phase05-citizens/runCareerEngine.js::careerApplyPromotion_",
+        "phase05-citizens/runCareerEngine.js::runCareerEngine_",
+        "phase06-analysis/economicRippleEngine.js::detectCareerRipples_",
+        "phase06-analysis/economicRippleEngine.js::hoodOfJobMoves_",
+        "phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_"
       ]
     },
     "civicDemographicContext": {
@@ -3759,6 +3883,40 @@
         "phase05-citizens/civicInitiativeEngine.js::civicStageCohortFor_"
       ]
     },
+    "crimeVictimDraws": {
+      "writers": [
+        "phase05-citizens/crimeVictimEngine.js::crimeVictimLine_"
+      ],
+      "readers": [
+        "phase05-citizens/crimeVictimEngine.js::crimeVictimLine_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ]
+    },
+    "crimeVictimResult": {
+      "writers": [
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ],
+      "readers": [
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ]
+    },
+    "crimeVictims": {
+      "writers": [
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ],
+      "readers": [
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_"
+      ]
+    },
+    "conductEvents": {
+      "writers": [
+        "phase05-citizens/runConductEngine.js::runConductEngine_"
+      ],
+      "readers": [
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
+        "phase05-citizens/runConductEngine.js::runConductEngine_"
+      ]
+    },
     "heritage": {
       "writers": [
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_"
@@ -3766,23 +3924,6 @@
       "readers": [
         "phase05-citizens/educationCareerEngine.js::updateMinorSchoolQuality_",
         "phase05-citizens/generationalWealthEngine.js::sellHouseholdHome_"
-      ]
-    },
-    "careerSignals": {
-      "writers": [
-        "phase05-citizens/runCareerEngine.js::runCareerEngine_"
-      ],
-      "readers": [
-        "phase05-citizens/educationCareerEngine.js::settleAdulthood_",
-        "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
-        "phase05-citizens/runCareerEngine.js::applyCustodyDismissals_",
-        "phase05-citizens/runCareerEngine.js::applyEmployerSuccess_",
-        "phase05-citizens/runCareerEngine.js::careerApplyLayoff_",
-        "phase05-citizens/runCareerEngine.js::careerApplyPromotion_",
-        "phase05-citizens/runCareerEngine.js::runCareerEngine_",
-        "phase06-analysis/economicRippleEngine.js::detectCareerRipples_",
-        "phase06-analysis/economicRippleEngine.js::hoodOfJobMoves_",
-        "phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_"
       ]
     },
     "biasIntents": {
@@ -3795,6 +3936,14 @@
       ]
     },
     "citizenEventMemory": {
+      "writers": [
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+      ],
+      "readers": [
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+      ]
+    },
+    "engine393": {
       "writers": [
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
       ],
@@ -3957,8 +4106,13 @@
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_"
       ],
       "readers": [
+        "phase05-citizens/maneuverEngine.js::maneuverAimCount_",
+        "phase05-citizens/maneuverEngine.js::maneuverAimHit_",
+        "phase05-citizens/maneuverEngine.js::maneuverPartnerHit_",
         "phase05-citizens/maneuverEngine.js::maneuverPostureOf_",
-        "phase05-citizens/maneuverEngine.js::runManeuverEngine_"
+        "phase05-citizens/maneuverEngine.js::maneuverStoreAimAtDrain_",
+        "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
       ]
     },
     "neighborhoodTrajectory": {
@@ -3969,6 +4123,14 @@
         "phase05-citizens/migrationTrackingEngine.js::buildRelocationHoodState_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_",
         "phase07-evening-media/buildEveningFamous.js::nightWorldCount_"
+      ]
+    },
+    "moveLines": {
+      "writers": [
+        "phase05-citizens/migrationTrackingEngine.js::moveLine_"
+      ],
+      "readers": [
+        "phase05-citizens/migrationTrackingEngine.js::moveLine_"
       ]
     },
     "relocationPressureDeltas": {
@@ -3987,6 +4149,15 @@
         "phase05-citizens/processAdvancementIntake.js::processMediaUsage_",
         "phase07-evening-media/culturalLedger.js::flushCulturalFame_",
         "phase07-evening-media/culturalLedger.js::registerCulturalEntity_"
+      ]
+    },
+    "paperLastCycleByPop": {
+      "writers": [
+        "phase05-citizens/processAdvancementIntake.js::processMediaUsage_"
+      ],
+      "readers": [
+        "phase05-citizens/processAdvancementIntake.js::processMediaUsage_",
+        "phase07-evening-media/culturalLedger.js::decayCulturalFame_"
       ]
     },
     "tierLadder": {
@@ -4037,19 +4208,17 @@
       ],
       "readers": []
     },
+    "unemployedCatchUp": {
+      "writers": [
+        "phase05-citizens/runCareerEngine.js::runCareerEngine_"
+      ],
+      "readers": []
+    },
     "civicRoleDraws": {
       "writers": [
         "phase05-citizens/runCivicRoleEngine.js::runCivicRoleEngine_"
       ],
       "readers": []
-    },
-    "conductEvents": {
-      "writers": [
-        "phase05-citizens/runConductEngine.js::runConductEngine_"
-      ],
-      "readers": [
-        "phase05-citizens/runConductEngine.js::runConductEngine_"
-      ]
     },
     "educationEvents": {
       "writers": [
@@ -4740,7 +4909,9 @@
       "writers": [
         "phase08-v3-chicago/v3Integration.js::v3Integration_"
       ],
-      "readers": []
+      "readers": [
+        "phase08-v3-chicago/v3Integration.js::v3Integration_"
+      ]
     },
     "v3Arcs": {
       "writers": [],
@@ -4901,7 +5072,9 @@
       "writers": [
         "utilities/compressLifeHistory.js::compressLifeHistory_"
       ],
-      "readers": []
+      "readers": [
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ]
     },
     "frequentCitizens": {
       "writers": [],
@@ -4931,7 +5104,6 @@
         "phase05-citizens/bondEngine.js::loadNeighborhoodsFromSheet_",
         "phase05-citizens/civicInitiativeEngine.js::engineClockHold_",
         "phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_",
-        "phase05-citizens/migrationTrackingEngine.js::buildNeighborhoodPressureMap_",
         "phase05-citizens/migrationTrackingEngine.js::buildRelocationHoodState_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_",
         "phase06-analysis/applyMigrationDrift.js::applyMigrationDrift_",
@@ -4967,8 +5139,11 @@
         "phase01-config/engine94SheetContract.js::ensureEngine356Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine369Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine387Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine390Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine391Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine393Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine396Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine404Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",
@@ -4983,6 +5158,7 @@
     },
     "Civic_Office_Ledger": {
       "writers": [
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_"
       ],
@@ -5089,11 +5265,14 @@
         "phase04-events/generationalEventsEngine.js::applyMilestone_",
         "phase04-events/generationalEventsEngine.js::createChildRow_",
         "phase05-citizens/bondEngine.js::appendBondLifeLine_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/educationCareerEngine.js::stampPromotion_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
         "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
+        "phase05-citizens/generationalWealthEngine.js::endUnemploymentBenefits_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleFine_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleLostPay_",
@@ -5121,16 +5300,20 @@
         "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
         "phase04-events/generationalEventsEngine.js::applyMilestone_",
         "phase04-events/generationalEventsEngine.js::createChildRow_",
+        "phase04-events/generationalEventsEngine.js::retireeLoggedRetirements_",
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/bondEngine.js::appendBondLifeLine_",
+        "phase05-citizens/careVisitEngine.js::runCareVisitPass_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",
         "phase05-citizens/citizenContextBuilder.js::diagnoseLedgerStructure",
         "phase05-citizens/citizenContextBuilder.js::getLifeHistory_",
+        "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/educationCareerEngine.js::stampPromotion_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
         "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
+        "phase05-citizens/generationalWealthEngine.js::endUnemploymentBenefits_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleFine_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleLostPay_",
@@ -5223,6 +5406,7 @@
     "Initiative_Tracker": {
       "writers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/civicInitiativeEngine.js::createInitiative_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/runCareerEngine.js::runCareerEngine_",
@@ -5261,6 +5445,7 @@
     "Business_Ledger": {
       "writers": [
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
         "phase05-citizens/civicInitiativeEngine.js::civicStandUp_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
@@ -5575,26 +5760,26 @@
         "phase05-citizens/generateMonthlyCivicSweep.js::generateMonthlyCivicSweep"
       ]
     },
-    "Advancement_Intake1": {
-      "writers": [],
-      "readers": [
-        "phase05-citizens/processAdvancementIntake.js::checkFamilyMatchPromotions_",
-        "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
-        "phase07-evening-media/mediaRoomIntake.js::flagCitizenForTierReview_",
-        "phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_",
-        "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_"
-      ]
-    },
     "Reflection_Intake": {
       "writers": [
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
         "utilities/compressLifeHistory.js::compressLifeHistory_"
       ],
       "readers": [
+        "phase05-citizens/maneuverEngine.js::maneuverPeekAims_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
         "utilities/compressLifeHistory.js::compressLifeHistory_",
         "utilities/compressLifeHistory.js::getGriefConfig_",
         "utilities/compressLifeHistory.js::readPendingReflections_"
+      ]
+    },
+    "Advancement_Intake1": {
+      "writers": [],
+      "readers": [
+        "phase05-citizens/processAdvancementIntake.js::checkFamilyMatchPromotions_",
+        "phase05-citizens/processAdvancementIntake.js::processAdvancementRowsBody_",
+        "phase07-evening-media/mediaRoomIntake.js::processCategoryEntries_",
+        "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_"
       ]
     },
     "Story_Seed_Deck": {
@@ -5724,13 +5909,11 @@
     },
     "Crime_Metrics": {
       "writers": [
-        "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_",
-        "utilities/ensureCrimeMetrics.js::updateCrimeMetrics_"
+        "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_"
       ],
       "readers": [
         "utilities/ensureCrimeMetrics.js::batchUpdateCrimeMetrics_",
-        "utilities/ensureCrimeMetrics.js::getCrimeMetrics_",
-        "utilities/ensureCrimeMetrics.js::updateCrimeMetrics_"
+        "utilities/ensureCrimeMetrics.js::getCrimeMetrics_"
       ]
     },
     "Faith_Ledger": {

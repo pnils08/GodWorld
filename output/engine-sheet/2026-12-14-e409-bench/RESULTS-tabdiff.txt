@@ -1,0 +1,35 @@
+a-post vs b-post: IDENTICAL 59, SAME-BUT-TIME 2, DIFFERENT 32, MISSING 0
+IDENTICAL: Advancement_Intake1, Arc_Ledger, As_Player_Data, As_Roster, Bay_Tribune_Oakland, Business_Archive, Business_Intake, Chaos_Cars, Chicago_Citizens, Chicago_Feed, Chicago_Sports_Feed, Citizen_Archive, Citizen_Media_Usage, Citizen_Usage_Intake, City_Treasury, Civic_Office_Ledger, Civic_Sweep_Report, Community_Programs, Crime_Metrics, Cycle_Weather, Dashboard, Domain_Tracker, Economic_Parameters, Edition_Coverage_Ratings, Election_Log, Employment_Roster, Engine_Errors, Event_Arc_Ledger, Event_Wiring_Ledger, Faith_Ledger, Health_Cause_Queue, Hospital_Ledger, Intake, Judicial_Ledger, LifeHistory_Archive, MLB_Game_Intake, Media_Briefing, Media_Intake, NBA_Game_Intake, Neighborhood_Demographics, Oakland_Sports_Feed, Oaks_Roster, Press_Drafts, Reflection_Intake, Relationship_Bond_Archive, School_Roll, Simulation_Calendar, Sports_Calendar, Spot_Diag, Spot_Picks, Story_Seed_Deck_Archive, Story_Seed_Deck_v3_legacy, Storyline_Ledger, Transit_Metrics, Undocked_Feed, Undocked_Standings, World_Drift_Report, Youth_Events, _CycleCheckpoint
+SAME-BUT-TIME: Engine_Run_Log[StartedAt/RecordJSON], Initiative_Tracker[LastUpdated]
+DIFFERENT Business_Ledger: rows 292/293, only-A 1, only-B 2
+DIFFERENT Care_Justice_Census: rows 2688/2688, only-A 8, only-B 8
+DIFFERENT Carry_Forward_Store: rows 38/38, only-A 7, only-B 7
+DIFFERENT Casino_Ledger: rows 363/359, only-A 26, only-B 22
+DIFFERENT Content_Telemetry: rows 19/19, only-A 1, only-B 1
+DIFFERENT Cultural_Ledger: rows 59/59, only-A 7, only-B 7
+DIFFERENT Cycle_Packet: rows 80/80, only-A 1, only-B 1
+DIFFERENT Cycle_Seeds: rows 44/44, only-A 1, only-B 1
+DIFFERENT Dial_Moves: rows 2793/2749, only-A 2208, only-B 2164
+DIFFERENT Dial_Pulse: rows 5/5, only-A 1, only-B 1
+DIFFERENT Event_Content_Ledger: rows 1634/1634, only-A 2, only-B 2
+DIFFERENT Faith_Organizations: rows 16/16, only-A 1, only-B 1
+DIFFERENT Family_Relationships: rows 183/183, only-A 1, only-B 1
+DIFFERENT Generic_Citizens: rows 456/457, only-A 0, only-B 1
+DIFFERENT Heritage_Ledger: rows 14/14, only-A 13, only-B 13
+DIFFERENT Household_Ledger: rows 991/991, only-A 20, only-B 20
+DIFFERENT LifeHistory_Log: rows 34170/34124, only-A 2721, only-B 2675
+DIFFERENT Media_Ledger: rows 146/146, only-A 3, only-B 3
+DIFFERENT Neighborhood_Map: rows 22/22, only-A 22, only-B 22
+DIFFERENT Relationship_Bond_Ledger: rows 4540/4550, only-A 50, only-B 60
+DIFFERENT Relationship_Bonds: rows 905/916, only-A 282, only-B 293
+DIFFERENT Riley_Digest: rows 119/119, only-A 1, only-B 1
+DIFFERENT Ripple_Ledger: rows 1370/1372, only-A 13, only-B 15
+DIFFERENT Simulation_Ledger: rows 1083/1082, only-A 1042, only-B 1041
+DIFFERENT Story_Hook_Deck: rows 2484/2486, only-A 44, only-B 46
+DIFFERENT Story_Seed_Deck: rows 911/912, only-A 52, only-B 53
+DIFFERENT Texture_Trigger_Log: rows 943/938, only-A 8, only-B 3
+DIFFERENT Undocked_Draw: rows 99/99, only-A 9, only-B 9
+DIFFERENT WorldEvents_Ledger: rows 1125/1125, only-A 9, only-B 9
+DIFFERENT WorldEvents_V3_Ledger: rows 532/532, only-A 3, only-B 3
+DIFFERENT World_Config: rows 417/417, only-A 3, only-B 3
+DIFFERENT World_Population: rows 1/1, only-A 1, only-B 1

@@ -1,0 +1,14 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{
+  "popId": "POP-00045",
+  "name": "Eric Clove",
+  "nh": "Rockridge",
+  "occ": "Ethics Commission",
+  "disposition": "casually interested in the teams; somewhat curious; somewhat warm",
+  "text": "I'll start with the small stuff, because that's mostly what it was. I tried a new recipe this week — nothing fancy, just something I'd been meaning to get to — and it mostly worked, which is about the best I ever hope for in the kitchen. We ate late and the kitchen still smells like it.\n\nI noticed a familiar face missing from the morning routine. Someone I'd nod to most days on the way out, and this week the nod wasn't there. I don't even know his name, which bothers me more than it probably should. There's a \"Sold\" sign up on a house nearby, and down the block a family was hauling boxes out of a rental truck into a smaller place. Neighborhood's quiet otherwise — just the usual foot traffic to the shops. That's the kind of week it's been, quiet in a way that makes you pay attention to things.\n\nThe good parts were good. I played catch with Kelvon until it got too dark to see the ball, which is the correct time to stop and also the only time we ever stop. And Tara and I split a plate at Claremont Table and then argued over the bill for a while, mostly for sport.\n\nAnd spring training started, so the A's are back in",
+  "usage": {
+    "completion": 260,
+    "maxTokens": 260,
+    "finish": "length"
+  }
+}

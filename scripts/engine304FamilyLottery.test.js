@@ -252,7 +252,7 @@ const sandbox2 = {
 const clBox = vm.createContext({ Logger: { log() {} }, Math, String, Number, Array, Object, JSON, queueCellIntent_: () => {} });
 load(clBox, 'phase07-evening-media/culturalLedger.js');
 for (const fn of ['paperFameDelta_', 'culturalFameAccum_', 'culturalFameAddPaper_', 'culturalFameMarkFloor_']) sandbox2[fn] = clBox[fn];
-const E2 = new Function(...Object.keys(sandbox2), src('phase01-config/advanceSimulationCalendar.js') + '\n' + src('utilities/citizenDerivation.js') + '\n' + src('phase05-citizens/processAdvancementIntake.js') +
+const E2 = new Function(...Object.keys(sandbox2), src('phase01-config/advanceSimulationCalendar.js') + '\n' + src('utilities/citizenDerivation.js') + '\n' + src('utilities/unemployment.js') /* engine.390 */ + '\n' + src('phase05-citizens/processAdvancementIntake.js') +
   '\nreturn { checkFamilyMatchPromotions_, checkEmergencePromotions_, processAdvancementRows_, familySpotsOpen_, familyLedgerCols_, gcFamilyLinks_, simYearFromCycle_, processMediaUsage_, earnedCitationsByKey_, isFamilyUsage_, markAsEmergedInGeneric_, familyAnchorOf_, wireFamilyMatch_ };')(...Object.values(sandbox2));
 const SL2 = ['POPID','First','MaidenName','Last','ClockMode','Tier','RoleType','Status','BirthYear','LifeHistory','SpouseId','UsageCount','Neighborhood','HouseholdId','MaritalStatus','NumChildren','ParentIds','ChildrenIds','Income','NetWorth','DebtLevel','EducationLevel','CareerStage','YearsInCareer','EmployerBizId','Gender','SkillTags'];
 const c2 = n => SL2.indexOf(n);
@@ -273,7 +273,7 @@ function world2(ledgerRows, gcRows, rngFn) {
   };
   const ctx = {
     ledger: { headers: SL2.slice(), rows: ledgerRows, dirty: false },
-    summary: { cycleId: C2, simYear: Y2, storyHooks: [] }, config: { cycleCount: C2 },
+    summary: { cycleId: C2, simYear: Y2, storyHooks: [] }, config: { cycleCount: C2, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' } /* engine.390 dials */,
     rng: rngFn || (() => 0),
     ss: { getSheetByName: n => sheets[n] || null },
   };
@@ -701,7 +701,7 @@ t('the wave mint reads an explicit Age 0 (blank BirthYear) as a newborn, not 30'
 console.log('C9 D11 — the dead keep their family (builder statement 13)');
 const ARCH = {};
 sandbox2.citizenArchiveLatestByPop_ = () => ARCH; // the real view's shape: { POPID: { row, reason, exitCycle } }
-const E3 = new Function(...Object.keys(sandbox2), src('phase01-config/advanceSimulationCalendar.js') + '\n' + src('utilities/citizenDerivation.js') + '\n' + src('phase05-citizens/processAdvancementIntake.js') +
+const E3 = new Function(...Object.keys(sandbox2), src('phase01-config/advanceSimulationCalendar.js') + '\n' + src('utilities/citizenDerivation.js') + '\n' + src('utilities/unemployment.js') /* engine.390 */ + '\n' + src('phase05-citizens/processAdvancementIntake.js') +
   '\nreturn { checkFamilyMatchPromotions_, checkEmergencePromotions_, processAdvancementRows_, familyAnchorOf_, familyLedgerCols_ };')(...Object.values(sandbox2));
 const deadEli = () => sl2({ POPID: 'POP-00768', First: 'Eleanor', Last: 'Bishop', Tier: 4, Status: 'Deceased', BirthYear: Y2 - 70, Neighborhood: 'Temescal', MaritalStatus: 'married', SpouseId: 'POP-00769', NumChildren: 2, ChildrenIds: '["POP-00770"]', HouseholdId: 'HH-9', Gender: 'female' });
 t('the resolver: Active is alive, deceased on the ledger or archived as a death is dead, a trade or no record is nobody', () => {
@@ -788,7 +788,7 @@ const HF2 = new Function('citizenArchiveLatestByPop_', 'Logger', 'safeRand_', 'e
   HFsrc + '\nreturn { formCriteriaHouseholds_ };')(() => ARCH, { log() {} }, (c) => c.rng, () => 2000, () => Y2);
 function hhWorld(rows) {
   const sheets = { Household_Ledger: mkSheet([HHH.slice()]), Family_Relationships: mkSheet([['HouseholdId','Husband','Wife','RelationshipType','SinceCycle','Status','Child1','Child2','Child3','Child4','Child5']]) };
-  return { sheets, ctx: { ledger: { headers: SL2.slice(), rows, dirty: false }, summary: { cycleId: C2, simYear: Y2, neighborhoodState: { Temescal: { medianRent: 2000 } } }, config: { cycleCount: C2 }, rng: () => 0.99, ss: { getSheetByName: n => sheets[n] || null } } };
+  return { sheets, ctx: { ledger: { headers: SL2.slice(), rows, dirty: false }, summary: { cycleId: C2, simYear: Y2, neighborhoodState: { Temescal: { medianRent: 2000 } } }, config: { cycleCount: C2, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' } /* engine.390 dials */, rng: () => 0.99, ss: { getSheetByName: n => sheets[n] || null } } };
 }
 t('formCriteriaHouseholds_: an unhoused child of a dead parent gets a family home paid one living parent; of two dead parents, none; a traded parent leaves the child as before', () => {
   ARCH['POP-00768'] = { row: [], reason: 'deceased' }; ARCH['POP-00769'] = { row: [], reason: 'deceased' }; ARCH['POP-00888'] = { row: [], reason: 'traded-away' };

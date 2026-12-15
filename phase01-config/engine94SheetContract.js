@@ -282,7 +282,6 @@ var ENGINE396_CONFIG_SEEDS = [
   ['schoolQuarterCycles', 13, 'engine.396 the school quarter: school money moves on the weeks of the sim year where (week - schoolQuarterOffset) divides by this; 0 = school money never moves', 0, 52, true],
   ['schoolQuarterOffset', 0, 'engine.396 the school quarter: weeks the quarter is shifted by (0 with 13 = weeks 13, 26, 39, 52)', 0, 51, true],
   ['publicSchoolYearlyCostPerChild', 0, 'engine.396 the city\'s yearly public-school spend per student at a city-median-rent hood (a hood pays this x its rent ratio, a quarter at a time, as one City_Treasury EXPENSE PUBLIC-SCHOOLS); what was paid per student becomes the hood Funding. 0 = nothing is paid and Funding is untouched', 0, 1000000, false],
-  ['schoolPressureWeight', 0.2, 'engine.396 school drift: weight of a hood\'s HousingPressure over the city median against its schools (0.2 = the divide-by-5 the code carried; 0 = pressure does not touch schools)', 0, 5, false],
   ['schoolFundingWeight', 2, 'engine.396 school drift: weight of a hood\'s Funding over the reference (the city median, or schoolFullFundingPerChild when set)', 0, 20, false],
   ['schoolInitiativeWeight', 10, 'engine.396 school drift: weight of a school-quality effect landing on the hood (a delivering education initiative, a passed school motion, a standing school)', 0, 100, false],
   ['schoolFundingFloor', 1, 'engine.396 school drift: the lowest level (1-10) money alone can pull a hood\'s schools toward; 1 = no floor above the scale\'s own', 1, 10, false],
@@ -452,7 +451,9 @@ function ensureEngine275Config_(ss) {
 
 var ENGINE369_CONFIG_SEEDS = [
   ['pensionShare', 0.40, 'engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)', 0, 1, false],
-  ['pensionShareMediaCivic', 0.60, 'engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)', 0, 1, false]
+  ['pensionShareMediaCivic', 0.60, 'engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)', 0, 1, false],
+  ['retireeCatchUpCycle', 121, 'engine.369 Task 3: the one Cycle at which every Retired citizen is brought onto retirement terms (quiet line, former employer, title, pension). 0 = never. Runs at this Cycle only', 0, 100000, true],
+  ['retireeKeepsJob', 'POP-00128,POP-00129,POP-00755', 'engine.369 Task 3: Retired citizens who still hold a job and keep their employer and title at the catch-up (builder 2026-12-08 Bubic, Rushing; 2026-12-09 Vermeer)', 'string', /^POP-\d+(\s*,\s*POP-\d+)*$/]
 ];
 
 function ensureEngine369Config_(ss) {
@@ -466,6 +467,27 @@ function ensureEngine369Config_(ss) {
     if (verified.additions.length > 0) throw new Error('engine.369 config: post-write verification failed');
   }
   Logger.log('engine.369 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
+var ENGINE390_CONFIG_SEEDS = [
+  ['unemploymentBenefitShare', 0.40, 'engine.390 share of last pay an Unemployed citizen draws as a benefit (builder 2026-12-09: "40% for 26 Cycles")', 0, 1, false],
+  ['unemploymentBenefitCycles', 26, 'engine.390 Cycles the benefit runs from UnemployedSinceCycle; then Income 0 and savings carry them (builder 2026-12-09)', 0, 520, true],
+  ['unemployedCatchUpCycle', 0, 'engine.390: the one Cycle at which the titled Active adults with no employer are brought onto the status (65+ retire, the rest Unemployed; builder U9, U11). 0 = never; set to the ship Cycle', 0, 100000, true],
+  ['unemployedCatchUpSkip', 'POP-00508,POP-00509,POP-00510,POP-01058', 'engine.390: citizens the catch-up leaves as they are (builder 2026-12-09 U10: the four ex-players)', 'string', /^(none|POP-\d+(\s*,\s*POP-\d+)*)$/]
+];
+
+function ensureEngine390Config_(ss) {
+  if (!ss) throw new Error('engine.390 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.390 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE390_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE390_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.390 config: post-write verification failed');
+  }
+  Logger.log('engine.390 config ready: seeded ' + plan.additions.length + ' row(s)');
   return { configSeeded: plan.additions.length };
 }
 
@@ -681,6 +703,37 @@ function ensureEngine391Config_(ss) {
     if (verified.additions.length > 0) throw new Error('engine.391 config: post-write verification failed');
   }
   Logger.log('engine.391 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
+// engine.393 (c) (docs/plans/2026-12-10-ecl-is-the-source-with-weight.md; builder 2026-12-10 W2-W4): the care and
+// custody line pools. Seeded 0: every citizen reads care=none and the week is today's. At 1 a citizen in hospital,
+// mending or custody draws only their own care.<group> lines and the week's other moment writers skip them
+// (utilities/careRule.js). Set to 1 only after the care rows are on Event_Content_Ledger (plan §Order step 4).
+var ENGINE393_CONFIG_SEEDS = [
+  ['careLinePoolsOn', 0, 'engine.393 1 = a citizen in hospital, mending or custody draws only their own care.<group> lines that week and nobody else\'s line names them; 0 = off, today\'s week', 0, 1, true]
+];
+
+function ensureEngine393Config_(ss) {
+  if (!ss) throw new Error('engine.393 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.393 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE393_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE393_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.393 config: post-write verification failed');
+  }
+  // agy diff F1 + re-review: inspectEngine94Config_ throws by name on a value outside 0/1, but reads a cell of spaces
+  // as 0 (Number('   ')). That shared reader is left as it is (every ensure reads through it); this key's own cell is
+  // checked here, so a blank-looking switch stops the fire at open — never a silent off at Phase2-CareRule.
+  var cfgVals = configSheet.getDataRange().getValues();
+  for (var cv = 1; cv < cfgVals.length; cv++) {
+    if (String(cfgVals[cv][0] || '').trim() !== 'careLinePoolsOn') continue;
+    var cvRaw = cfgVals[cv][1];
+    if (typeof cvRaw === 'string' && cvRaw.trim() === '') throw new Error('engine.393 config: World_Config careLinePoolsOn is blank (0 or 1)');
+  }
+  Logger.log('engine.393 config ready: seeded ' + plan.additions.length + ' row(s)');
   return { configSeeded: plan.additions.length };
 }
 
@@ -1004,6 +1057,27 @@ function ensureEngine254Config_(ss) {
     if (verified.additions.length > 0) throw new Error('engine.254 config: post-write verification failed');
   }
   Logger.log('engine.254 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
+// engine.404 — small visits to care: the share of a hood's residents treated and sent home in a
+// week. Seeded at the ruled ordinary week (2026-12-12): about 417 citywide. The cap 0.01 keeps a
+// mistyped cell from reading as one resident in a hundred seen every week.
+var ENGINE404_CONFIG_SEEDS = [
+  ['careVisitPerResident', 0.001, 'engine.404 share of a neighborhood\'s residents treated for something small and sent home the same week (0.001 = about 417 citywide a week). 0 = no modelled visits', 0, 0.01, false]
+];
+
+function ensureEngine404Config_(ss) {
+  if (!ss) throw new Error('engine.404 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.404 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE404_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE404_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.404 config: post-write verification failed');
+  }
+  Logger.log('engine.404 config ready: seeded ' + plan.additions.length + ' row(s)');
   return { configSeeded: plan.additions.length };
 }
 

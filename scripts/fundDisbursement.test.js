@@ -30,6 +30,7 @@ const SRC = [
   '../phase01-config/advanceSimulationCalendar.js',
   '../phase01-config/engine94SheetContract.js',   // civic.51 M20: the standing-row helpers
   '../phase02-world-state/applyInitiativeImplementationEffects.js',
+  '../utilities/unemployment.js',                  // engine.390: who is out of work (U13)
   '../phase05-citizens/householdFormationEngine.js',
   '../phase05-citizens/civicInitiativeEngine.js',
 ].map(read).join('\n');

@@ -328,7 +328,7 @@ function countTrackedByHood_(ctx) {
   for (var r = 0; r < L.rows.length; r++) {
     var row = L.rows[r];
     if (!row) continue;
-    if (iS >= 0 && String(row[iS] || '').trim().toLowerCase() !== 'active') continue;
+    if (iS >= 0 && !/^(active|unemployed)$/.test(String(row[iS] || '').trim().toLowerCase())) continue; // engine.390: an Unemployed citizen is a living resident like any Active one
     var raw = String(row[iN] || '').trim();
     if (!raw) continue;
     var hood = resolveHoodOrChild_(ctx, raw);

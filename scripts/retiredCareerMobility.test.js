@@ -8,8 +8,10 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const sandbox = { console, Logger: { log() {} } };
 vm.createContext(sandbox);
-const p = path.join(__dirname, '..', 'phase05-citizens', 'educationCareerEngine.js');
-vm.runInContext(fs.readFileSync(p, 'utf8'), sandbox, { filename: p });
+for (const rel of [['utilities', 'unemployment.js'] /* engine.390 */, ['phase05-citizens', 'educationCareerEngine.js']]) {
+  const p = path.join(__dirname, '..', ...rel);
+  vm.runInContext(fs.readFileSync(p, 'utf8'), sandbox, { filename: p });
+}
 
 let pass = 0, fail = 0;
 const check = (n, c, d) => { if (c) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (d ? ' — ' + d : '')); } };

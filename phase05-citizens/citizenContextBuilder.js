@@ -80,7 +80,14 @@ function deriveLifeState_(f) {
   // Cut 3: or the stage the event set — a retiree titled "Former …" / "Ex-…" has no "Retired" prefix.
   var retiredInCare = statusNorm !== "" && statusNorm !== "active" &&
     (/^retired\b/.test(roleLc) || /^retired\b/i.test(occ) || String(f.careerStage || "").trim().toLowerCase() === "retired");
-  if (statusNorm === "retired" || retiredInCare) working = "retired";
+  // engine.390 (U3, agy §6.2, re-review §2.5): out of work — Status Unemployed, or in care / custody with the
+  // UnemployedSinceCycle marker (f.unemployedSince; every caller passes the cell) — has no workplace. Read before the
+  // retired-in-care branch: a citizen out of work whose stage says retired is still looking, not retired.
+  var sinceN390 = Number(String(f.unemployedSince == null ? "" : f.unemployedSince).trim());
+  var outOfWork390 = statusNorm === "unemployed" || (sinceN390 > 0 && Math.floor(sinceN390) === sinceN390);
+  if (statusNorm === "retired") working = "retired";
+  else if (outOfWork390 && band !== "child" && band !== "teen") working = "unemployed";
+  else if (retiredInCare) working = "retired";
   else if (band === "child" || band === "teen" || roleLc === "student" || occ.toLowerCase() === "student") working = "student";
   else if (occ) working = "working";
   else working = "none";

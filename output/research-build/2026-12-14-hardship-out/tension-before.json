@@ -1,0 +1,5028 @@
+{
+  "POP-00263": [
+    {
+      "q": "Will the familiar faces who've been here all along still be around, or will it all be strangers?",
+      "cy": 112,
+      "status": "resolved",
+      "resolvedCy": 112
+    },
+    {
+      "q": "Is the neighborhood shifting away from the people who've been here all along?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why does this change feel different from the others I've already watched happen here?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will the people who've been here all along still be able to stay in Uptown as the for-rent signs keep multiplying?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00018": [
+    {
+      "q": "Are we both too afraid to be the first to speak the truth?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Will we ever get back to those simple, honest nights we used to have?",
+      "cy": 108,
+      "status": "resolved",
+      "resolvedCy": 109
+    },
+    {
+      "q": "Can I keep doing what I do and not let all this attention change me?",
+      "cy": 115,
+      "status": "resolved",
+      "resolvedCy": 116
+    },
+    {
+      "q": "Will helping from the bullpen feel like finishing, or like hanging on?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "How long is this \"see you later\" really going to last before Mark comes back?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Can I still find my rhythm out there, and will it mean enough to keep pitching?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00007": [
+    {
+      "q": "Is this fund real protection, or just a Band-Aid while rents keep climbing?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00528": [
+    {
+      "q": "If luck isn't a system, what would make sure the people in those six beds get checked on?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Will Benji decide he has one more run in him, or do we have to plan like he's gone for good?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "If gaps like this don't close by themselves, who is going to close this one, and how do we get those folks named?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00136": [
+    {
+      "q": "Where is the chain breaking, and how do I ask my people without them hearing blame?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "How do I make a 26% clearance rate mean something to the families still waiting on their cases?",
+      "cy": 115,
+      "status": "resolved",
+      "resolvedCy": 118
+    },
+    {
+      "q": "Can every family really get a named detective with one phone call when we're stretched this thin?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "How do I keep the 26% from standing in for the families still waiting on their cases?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00789": [
+    {
+      "q": "Am I fighting for the block itself, or just the version of it that still fits inside those chalk lines?",
+      "cy": 111,
+      "status": "resolved",
+      "resolvedCy": 111
+    },
+    {
+      "q": "I'm still trying to understand what Civis Systems' flat stability really means for us.",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "How long before the neighborhood around the stadium is finished enough for people here to actually feel it?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Will the roads hold game-day traffic, and can the guy renting here for twenty years still afford to stay?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00799": [
+    {
+      "q": "Whose silence is this when the lunch spot shuts and the roster says nothing: the city's, or ours?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "If the hospital's far and a day off costs a shift, who's supposed to catch the fever before it's an emergency?",
+      "cy": 114,
+      "status": "resolved",
+      "resolvedCy": 115
+    },
+    {
+      "q": "Who keeps these books when the people who know the names move away or stop answering their doors?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "If business is good on Telegraph, why is the rent squeezing KONO, and who is doing the squeezing?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00017": [
+    {
+      "q": "Will Clark's line hold once it is actually tested?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Benji Dillon is still the big name here, so where do I fit in Rockridge's story?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00207": [
+    {
+      "q": "Am I missing something bigger that I can't name?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00001": [
+    {
+      "q": "How will this impact the team's strategy for the rest of the season?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "How is the A's player-feature trend impacting local businesses and fan engagement?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "What's next for Pablo Almanzar after this impressive debut?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "How does the team's focus on player development impact our chances in the postseason?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "How Pablo Almanzar adjusts his routine between starts after historic debut",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "Why has the energy faded in a place that once felt so alive?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 106
+    },
+    {
+      "q": "I'm still getting used to not being as active with the A's. Where do I fit now?",
+      "cy": 112,
+      "status": "resolved",
+      "resolvedCy": 112
+    },
+    {
+      "q": "What's next for the A's, and who's going to catch for them?",
+      "cy": 115,
+      "status": "resolved",
+      "resolvedCy": 115
+    },
+    {
+      "q": "Who am I now that I'm no longer on the field every day?",
+      "cy": 115,
+      "status": "resolved",
+      "resolvedCy": 116
+    },
+    {
+      "q": "Will Benji listen to what he actually wants, or will the calendar decide for him?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Will the city's expectations reach our house before we're ready, or can we keep this on our own time?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "I read the lineup and see where I used to fit, and I'm still working out what I am to this club now that I'm watching fr",
+      "cy": 119,
+      "status": "resolved",
+      "resolvedCy": 119
+    },
+    {
+      "q": "Did Benji tell Mike straight? I'd rather hear it from him than from a hallway.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00636": [
+    {
+      "q": "If the pipeline is running, why is the count still not moving?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "So what is still waiting now that the vote is recorded?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why has the youth apprenticeship pipeline stalled for three cycles without a single move forward?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00155": [
+    {
+      "q": "Why hasn’t the transit initiative advanced in Fruitvale after 9 cycles?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "If Coliseum lost 799 riders with no event on its row, what pulled them away from the station?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "The rows don't say why Nineteenth Street filled up. What is pulling riders there now?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "If the roads didn't pick up those 2,313 riders, where did they actually go, and why did they leave?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00016": [],
+  "POP-00014": [
+    {
+      "q": "Which single sports fact should open the piece instead of the background facts?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Where did that ball actually land? Maybe I find out tomorrow, maybe I never do.",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the work ever feel sharp enough, or is this itch just how I am now?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-01039": [
+    {
+      "q": "How are we supposed to fix the bigger messes around here if we can't even rinse out a mug?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Morton's fire or Rosado's calm: which one do we trust with left field, and can whoever we pick handle the nightly second",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do we move that many people without the schedule paying for it?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00170": [
+    {
+      "q": "What’s driving people away from Dimond—rents, safety, or something else?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "I still don't really know what to make of the Oaks analysis.",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "Dimond is still a mystery to me, and I'd love to learn what's really happening there.",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "What does Mark Aitken leaving really mean for the A's and the community?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00198": [
+    {
+      "q": "Are rising rents pushing out businesses in Dimond?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Why is there no accountability for the transit hub delays?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "Why do council promises never lead to real change in our neighborhood?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 106
+    },
+    {
+      "q": "Why aren't there more initiatives to bring the neighborhood together?",
+      "cy": 108,
+      "status": "resolved",
+      "resolvedCy": 108
+    },
+    {
+      "q": "Will anyone ever knock on these 314 kids' doors and ask what they need?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Why hasn't the Pipeline found its way to the families who need it most? That's the question I keep sitting with.",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "How do we reach the families too tired to find the door, when the program only reaches those who already know the system",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00201": [
+    {
+      "q": "What's really going on at Nightline Station at night?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Why are people avoiding Dimond's stores compared to other neighborhoods?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "What's really going on behind the scenes at Nightline Station?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Where are Dimond residents redirecting their shopping and dining spending?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "How will the TV slate affect local businesses and events in West Oakland?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "Why is Wanjiru Liu's episode causing such widespread unease among people?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Who is actually responsible for the delays in the Fruitvale plans?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Why does it feel like no matter how much we hustle, the ground keeps shifting under us?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00210": [
+    {
+      "q": "Why are people not staying to shop in Dimond despite visiting?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "What's the story behind the people who produce these shows?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "Why is there so much confusion about who’s in charge of the Fruitvale Transit Hub Phase II project?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "What will happen next after Wanjiru Liu's episode?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Why isn’t anyone taking responsibility for the delays?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00224": [
+    {
+      "q": "What's really going on with Pablo Almanzar's no-hitter?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Is this a fluke or a new era for the A's?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "What will happen next in the city after Merkin Jumper's episode?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "Why is there such a difference in police response times between downtown and East Oakland?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Can I still afford to stay here, or will rising rents force me to leave the Downtown energy I love?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00225": [
+    {
+      "q": "Why can't we get equal police response across all of Oakland?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "How can we restore trust and calm in the neighborhood after Soo Loo's episode?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Does a team cap worn backward on the line really count for something, or is it just habit?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00212": [
+    {
+      "q": "Maybe there's more to the story than we're being told",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Why is everyone blindly excited about Pablo Almanzar's no-hitter?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Can one person really make a difference in a neighborhood this neglected?",
+      "cy": 106,
+      "status": "resolved",
+      "resolvedCy": 106
+    },
+    {
+      "q": "Will this guardedness in the city lead to deeper social divides or eventual healing?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Why does Oakland fail to prioritize struggling neighborhoods like Fruitvale?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Can the Oaks turn their season around after this loss?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00288": [
+    {
+      "q": "Why is the funding moving so slow when people need help now?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Will we all be okay, and why won't anyone say what's shifting under this neighborhood?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Who is actually going to look out for the folks around here who are barely holding on?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00794": [
+    {
+      "q": "Why has Nightline Station been so quiet lately?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Why is the city's response so slow when people are struggling?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Will the Oaks actually show up on my block, or is this just more noise?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Will anyone from the team ever stay long enough to hear what's actually going on here?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00722": [
+    {
+      "q": "Should the Tribune check if everything is okay at Nightline Station?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Is the Stabilization Fund really making a difference in the neighborhood?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "Who is truly benefiting from the funds, and why is it so unclear?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "How will the city's response ultimately impact our neighborhood?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Will the Oaks actually get more involved locally, or is this just a nice idea?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00730": [
+    {
+      "q": "Are smaller, family-run businesses being overlooked in the retail vitality metrics?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Why do we keep comparing neighborhoods instead of appreciating them as they are?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00004": [
+    {
+      "q": "Why doesn't the initiative's status match the safety concerns in Fruitvale?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "Why is there a gap between the initiative's actions and the real safety concerns in Fruitvale?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-01029": [
+    {
+      "q": "Will Fruitvale lose its roots as it gets a fresh breath?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00296": [
+    {
+      "q": "Why can’t I shake this compulsion to check the door lock over and over?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00504": [
+    {
+      "q": "Why isn't College Avenue foot traffic turning into sales, and can landlords be held to the same accountability as the te",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00253": [
+    {
+      "q": "Will Benji Dillon bounce back after this demotion?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00527": [
+    {
+      "q": "How can we balance player health and game performance without losing either?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "Who stays and who goes? Am I ready to make those calls before the moment slips away?",
+      "cy": 111,
+      "status": "resolved",
+      "resolvedCy": 115
+    },
+    {
+      "q": "Who will win the third base job among Hernandez, Clark, and Quintero?",
+      "cy": 116,
+      "status": "resolved",
+      "resolvedCy": 116
+    },
+    {
+      "q": "Can we learn to close out games when we have the lead after three? We have to fix it before it costs us more.",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Can this bullpen absorb losing Devine and Bautista with only Ka, Cross and Rosales coming back?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Can we really make this move a two-way street for Henry's family, or are we just telling ourselves so?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00328": [],
+  "POP-00231": [
+    {
+      "q": "How can we get more community involvement to address the civic gap?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Why ain't nobody working on the transit hub if they serious about it?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "What's the plan to get more community input on city decisions?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Why does the planning money move but nothing gets built?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Why isn't anyone pushing for the transit initiative to move forward?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00598": [
+    {
+      "q": "How is the civic gap affecting different neighborhoods like Fruitvale?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Will Paulson pick me for the outfield, or will Morton and Reyna get the spots?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will the decision get made fast, and will whoever gets moved land somewhere they can actually play?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00744": [
+    {
+      "q": "How are community leaders and local organizations addressing the civic gap in their areas?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "How can we get more people involved in making decisions that affect our neighborhoods?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "What's really going on beneath the surface with Clarissa Dane's UNDOCKED episode?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "What will happen next with Clarissa Dane's lead in Fruitvale?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "Why is the tension in Fruitvale so palpable and what's causing it?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "What does Martin Richards's episode mean for the UNDOCKED leaderboard?",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-00010": [
+    {
+      "q": "What are the root causes of this civic gap and how can we work together to fill it?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Did we need one more conversation to make the project sing, or is it time to just call it done?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00269": [
+    {
+      "q": "How's a guy who works my hours supposed to get in there without losing a shift he can't afford?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Is there any clinic open when I'm not on the line, or do I just keep skipping the doctor?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00666": [
+    {
+      "q": "Will the health center have enough bilingual doctors for Spanish and Vietnamese speakers?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00290": [
+    {
+      "q": "Do the health center folks ever notice the small stuff, like that crooked grate?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Will anybody actually fix that crooked grate, or just build around it?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00781": [
+    {
+      "q": "Is Benji Dillon dealing with an undisclosed injury?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00783": [
+    {
+      "q": "Why fix what isn't broken? What does the manager see that we don't?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Is Benji Dillon dealing with an undisclosed injury or issue?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-01045": [
+    {
+      "q": "Is there an undisclosed injury or personal reason behind Benji Dillon's move to the bullpen?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Why change a winning pitcher's role during a streak?",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-01023": [
+    {
+      "q": "Still figuring out how we fit together; can we build on this one win and keep the rhythm going?",
+      "cy": 112,
+      "status": "resolved",
+      "resolvedCy": 118
+    },
+    {
+      "q": "I wonder what this team can really do once the season gets going.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "How do we stop going stagnant and settling when the pressure rises in the fourth quarter?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00273": [
+    {
+      "q": "Why can't the rest of the team pull out wins when the big numbers are already there?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Are the Oaks really turning it around, or is this just a hot streak?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Can I keep reading the room fast enough as this crowd and its rhythm keep changing?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00642": [
+    {
+      "q": "Why is the city still struggling to figure things out?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "What’s causing the tension around Jack London since Belle Lopez’s episode?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Dame and me, the silence is getting heavier. Who's supposed to break it first?",
+      "cy": 112,
+      "status": "resolved",
+      "resolvedCy": 113
+    }
+  ],
+  "POP-00643": [
+    {
+      "q": "Why is everyone feeling so on edge lately?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 108
+    },
+    {
+      "q": "Why is Belle Lopez's situation causing so much tension in the city?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "How much longer can people like Tre Mingo afford to stay here before rent pushes them out?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Nobody knows how this public mess ends, and I'm not sure my regulars will still be here when it does.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00961": [
+    {
+      "q": "Maybe they should look into what's changed in the neighborhood",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "What's really going on behind the scenes at Nightline Station?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "How is the West Oakland Stabilization Fund being tracked and distributed?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Where is the Stabilization Fund money actually being spent?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00034": [
+    {
+      "q": "How can we keep supporting people like Paloma, and what other stories can we learn from?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Can I rewire a system built to reward the loudest ZIP code before the quiet ones stop waiting?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00124": [
+    {
+      "q": "Am I doing enough for Ellie, and will I ever reconnect with the parts of myself I've put aside?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "How do we close the gap when life keeps pulling us in different directions?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00644": [
+    {
+      "q": "What is Clarissa Dane hiding in her UNDOCKED episode?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "What will happen next with the UNDOCKED leaderboard?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Will the transit hub ever open, or is \"coming soon\" going to be forever?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00226": [
+    {
+      "q": "Who is listing Piedmont Heights as a restaurant in Piedmont Ave?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Who's going around saying I bet $253 at a casino, and why would they make that up?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00168": [
+    {
+      "q": "Who owns or operates Piedmont Heights, and is it actually on Piedmont Ave?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Has Sandra's work schedule or home situation changed recently?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Did we give up too soon on Martin Richards?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00216": [
+    {
+      "q": "Who owns Piedmont Heights and why is it opening now?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Does Darrin have one more full season left in his body, or has it already betrayed him for good?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00217": [
+    {
+      "q": "Why is the Tribune spreading false info about our neighborhood?",
+      "cy": 103,
+      "status": "resolved",
+      "resolvedCy": 103
+    },
+    {
+      "q": "Why is the Tribune spreading false info about our neighborhood?",
+      "cy": 103,
+      "status": "open"
+    },
+    {
+      "q": "Have I let my friendships drift too far to fix?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00008": [
+    {
+      "q": "Why do I keep fixing that board when I already know it isn't really about the board?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00160": [],
+  "POP-00153": [
+    {
+      "q": "Who is Temescal's Ledger actually growing for?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "What is Enzo Walker counting that the board's 9.5 percent figure leaves out?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00281": [
+    {
+      "q": "Maybe I'm just tired of carrying what doesn't matter.",
+      "cy": 103,
+      "status": "open"
+    }
+  ],
+  "POP-00758": [
+    {
+      "q": "Will the city ever give my folks straight answers instead of timelines?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00143": [
+    {
+      "q": "Are we truly rebuilding the community or just covering up the wounds?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "How can I ensure my work in Fruitvale is seen as genuine and impactful?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 106
+    },
+    {
+      "q": "How can I better amplify the quieter voices in the Transit Hub plans?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Will the OARI protocols actually hold up when things get tough in West Oakland?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Can new investment bring jobs back without pushing out the families who never left West Oakland?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00277": [
+    {
+      "q": "Will today be overwhelming chaos or painful silence?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00135": [
+    {
+      "q": "Will Deacon ever see the water the way I do, or will he always be measuring?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "What are we going to miss now that it's only me watching the water?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00830": [],
+  "POP-00745": [
+    {
+      "q": "How can we improve communication and follow-through in civic initiatives?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Why is it getting harder to feel at home in my neighborhood?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Do Beatrix and I still know what to do with each other, and is \"okay\" enough with Jessica?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00761": [
+    {
+      "q": "Why isn't the energy from church meetings translating into visible change on Telegraph?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "How can we build trust and unity to move good ideas forward?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Why is the neighborhood losing its charm and what can be done to stop it?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00775": [
+    {
+      "q": "Why isn't the energy on the ground translating into action?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "How can we align priorities when everyone's urgency differs?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "How can we preserve the character of the neighborhood amidst rising rents and closures?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Does my reporting still matter the way it used to, and how do people perceive me?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00050": [
+    {
+      "q": "Is Vinnie Keane feeling the pressure of the playoffs?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "What specific adjustments did Pablo Almanzar make between his debut and second start?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 109
+    },
+    {
+      "q": "How can we break this cold streak and regain our winning momentum?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Can I actually make the switch to first base and deliver what the team needs from me there?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Can I fill more than Mark's lineup spot, the presence he left behind at first?",
+      "cy": 117,
+      "status": "resolved",
+      "resolvedCy": 117
+    },
+    {
+      "q": "Do I have the standing in this clubhouse yet to hold the younger guys to the standard?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00002": [
+    {
+      "q": "Why is the energy shifting away from once-buzzing places?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Why is there no clear plan to address the slow unraveling of the neighborhood?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Will whatever they decide keep the neighborhood's heart intact?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00989": [],
+  "POP-00157": [
+    {
+      "q": "Why can't I get the temperature right in my kitchen?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Why did this mild day not reach everyone around me?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00185": [],
+  "POP-00013": [
+    {
+      "q": "How do the Lab, the lease sign, and the beds Downtown fit into one story?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Which of these three programs actually holds the rent bill up, and who gets to count what holds?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why has the pantry stayed since C83 while the fund's founder lives across a bridge of himself?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01047": [
+    {
+      "q": "Why aren't the support systems keeping up with our students' needs?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "Why do education programs keep getting disrupted before they can take root?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-01055": [
+    {
+      "q": "If the referrals keep coming, who is actually pushing this forward?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Why does being myself only feel possible up on that platform, and not at the desk all day?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00782": [
+    {
+      "q": "I keep wondering where my Tuesday burger guy is going to find a dentist who takes his insurance.",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00645": [
+    {
+      "q": "What does Mark Aitken's presence at the church signify?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00648": [
+    {
+      "q": "Who is Mark Aitken and why was he at the church?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00798": [
+    {
+      "q": "What does Mark Aitken's presence at the church mean for the neighborhood?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "What does Mark Aitken's visit signify for Adams Point?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "How might Benji Dillon's presence affect small businesses like mine?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00871": [
+    {
+      "q": "Am I really telling the messy truth like I scribbled on that note?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00265": [],
+  "POP-00283": [
+    {
+      "q": "Is this the year we finally break through?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00186": [
+    {
+      "q": "Who is Jett, and why do they think I'm the Ray Samson they're looking for?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Why do I keep muscling through with the wrong tool instead of walking off to get the right one?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00729": [
+    {
+      "q": "Are we really preparing students for life after school, or just handing out diplomas?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Why does the district grow everywhere else while Temescal just sits, and what happens to the kids left behind?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do you make a number see the girl reading to her little brother every night, or the boy fixing the loose hinge?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00307": [
+    {
+      "q": "Is it him pulling back or me doing the same?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00792": [
+    {
+      "q": "Who's actually getting those jobs: the kid who grew up here, or somebody commuting in from the hills?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Can I really promise Mrs. Okafor the 6:01 door before the building is even up?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00259": [
+    {
+      "q": "How much longer can we hold onto the Oakland we remember before it's gone for good?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-01033": [
+    {
+      "q": "Can the store keep up with a block that's moving faster than it is, and who will still come through the door?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00244": [],
+  "POP-00287": [
+    {
+      "q": "Does Anthony feel the same distance between us, or is it just me?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Should I call Anthony or keep sitting with this ache?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-01024": [
+    {
+      "q": "How do I learn the difference between being tough and being careless, when I've been confusing them?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00037": [
+    {
+      "q": "When will the council's verification date finally be locked, so I can give Farrah a real answer?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "If the Mayor's office never delivers the placement analysis, who is actually going to own it?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Is my refusal to seek the spotlight just a shield I've been hiding behind?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00337": [
+    {
+      "q": "Why can't I let go of the past when my present is good?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00171": [
+    {
+      "q": "Why can't I stay present in small moments that matter?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00267": [],
+  "POP-00651": [
+    {
+      "q": "Is the increased business just seasonal, or is the neighborhood really improving?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 105
+    }
+  ],
+  "POP-00292": [
+    {
+      "q": "How do I reconnect with Kaila and Brody when life keeps pulling us apart?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    },
+    {
+      "q": "Maybe today's the day I fix the door, or maybe I just learn to live with it.",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00167": [],
+  "POP-00159": [
+    {
+      "q": "Why did the name stop arriving, and am I still waiting for it to come back?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "When a name fades, who still says hello?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Why did the piece fail to open with the Packet-supplied venue condition, and what would have framed it right?",
+      "cy": 114,
+      "status": "resolved",
+      "resolvedCy": 115
+    }
+  ],
+  "POP-01076": [
+    {
+      "q": "What will happen next with Marcus Walker's UNDOCKED episode?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "What will come of the latest UNDOC discussions?",
+      "cy": 106,
+      "status": "resolved",
+      "resolvedCy": 106
+    },
+    {
+      "q": "Am I just a witness to this city, or can I become part of the story it's telling?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Who closes the ledger on Cristina Booker's night, and who is left holding it open?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why is Daphne Stafford still sitting where the UNDOCKED board left her?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00327": [
+    {
+      "q": "Will I actually fix the faucet tomorrow or keep putting it off?",
+      "cy": 104,
+      "status": "resolved",
+      "resolvedCy": 104
+    }
+  ],
+  "POP-00300": [
+    {
+      "q": "How are all these different things affecting our community?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "How will the city's dynamics evolve alongside my personal journey?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Will the A's trust their farm system and build something lasting, or chase flashy names with the money?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00962": [
+    {
+      "q": "What will the city figure out next?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "What's causing the unease in Jack London?",
+      "cy": 105,
+      "status": "open"
+    },
+    {
+      "q": "What's really causing the unease in the air?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00880": [],
+  "POP-00158": [],
+  "POP-00204": [
+    {
+      "q": "How do I build something solid for my kid when the ground keeps shifting and I'm just holding the pieces together?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00235": [
+    {
+      "q": "Is all this excitement just a distraction from how much harder things are getting here?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "What is Oakland waiting for, or is it just me projecting?",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "What am I keeping my mind off, and what happens when I finally stop moving?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00656": [
+    {
+      "q": "How long can the old ways hold out against the relentless march of progress?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00688": [
+    {
+      "q": "What does this episode ultimately mean for our city?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 106
+    },
+    {
+      "q": "How can we create more initiatives to address the issues in our neighborhood?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "If there's a gap between the building and the approval, who's going to address it, and will anyone?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00539": [
+    {
+      "q": "Is that coverage just part of life, or is it starting to change how people see me?",
+      "cy": 112,
+      "status": "resolved",
+      "resolvedCy": 114
+    },
+    {
+      "q": "Is Marisol's fading standing just a natural cycle, or a sign she has truly lost momentum?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will Wendell Carter Jr. actually tell me anything about Anthony Raines?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00041": [
+    {
+      "q": "Will what we build actually work for the people who live here, and will the soil results come in time?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Who will hold Marine Systems accountable for the people they let go, and will they get severance or a way back in?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "What if the district isn't ready when the fans walk in, and I'm the one who told them it would be?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00195": [
+    {
+      "q": "Will the city fix the sinking sidewalk before someone gets hurt?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "When will this endless fog finally lift and let me see clearly again?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "If I don't notice the cracks, who the hell will? Am I the only one still watching?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00011": [
+    {
+      "q": "Where is the West Oakland Stabilization Fund actually making an impact?",
+      "cy": 108,
+      "status": "resolved",
+      "resolvedCy": 114
+    },
+    {
+      "q": "Who are the two households on the public record, and what did the $6.6 million actually do for them?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Where is the other $21 million, and when will it actually reach the households?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Who verifies the Fund's closeout if the tracker can't confirm it's actually published?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00937": [],
+  "POP-00659": [
+    {
+      "q": "Did I miss something in the STEM grant paperwork?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00279": [
+    {
+      "q": "What's Oakland without the A's?",
+      "cy": 104,
+      "status": "open"
+    }
+  ],
+  "POP-00223": [
+    {
+      "q": "Why does the quiet I once craved now feel so empty?",
+      "cy": 104,
+      "status": "open"
+    },
+    {
+      "q": "Why does the mood outlast the sun, and why is it on me to go find people?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00227": [
+    {
+      "q": "What’s weighing on everyone, or is it just the season shifting us all?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 109
+    }
+  ],
+  "POP-00286": [
+    {
+      "q": "When did I start worrying so much about things being perfect?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00670": [],
+  "POP-00003": [
+    {
+      "q": "What's next for us now? I don't know, and none of us do, and that's where the weight sits.",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Can I keep the East Oakland program and my kids' city home in my life while I play in Colorado?",
+      "cy": 117,
+      "status": "resolved",
+      "resolvedCy": 117
+    },
+    {
+      "q": "How do I be a father to my kids from a thousand miles away during the season?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00019": [],
+  "POP-01025": [],
+  "POP-01022": [
+    {
+      "q": "Can we keep this rhythm once the young guys face the tougher teams later in the season?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "When the matchups demand it, do I shake up the first unit, and what does that do to Ty's role?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Why did it hit me so hard that he saw what I wouldn't look at in the city?",
+      "cy": 119,
+      "status": "resolved",
+      "resolvedCy": 119
+    },
+    {
+      "q": "What is the part of myself and this city I keep in the shadows, and what will I find if I look?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01026": [
+    {
+      "q": "How can the Oaks improve their preseason performance?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00057": [
+    {
+      "q": "How do I keep everyone safe when new faces show up every week and the old ones vanish?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Why does the report still say \"steady\" when Eastlake is leading the city in incidents?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Who answers for the four in five incidents that never get cleared, when the table only names the leader?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00012": [],
+  "POP-00588": [],
+  "POP-01057": [
+    {
+      "q": "Will Oakland ever finish what it starts?",
+      "cy": 105,
+      "status": "open"
+    },
+    {
+      "q": "Am I missing what's happening in Baylight's arts scene because I'm so focused on Fruitvale?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00766": [],
+  "POP-00156": [
+    {
+      "q": "Why did the district's growth skip our school, and who gets to decide where it goes?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00137": [
+    {
+      "q": "Are we both clinging to an old grudge because it’s easier than admitting we’re not so different?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "Am I failing the people on those blocks by choosing which cases to chase first?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Who actually owns follow-up on Fruitvale cases that look closed on paper but are still moving?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00661": [
+    {
+      "q": "I still don't know that neighbor's name. Should I find out who's starting their day right alongside me?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00234": [
+    {
+      "q": "What else am I missing when I'm too busy rushing to the next job?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00754": [
+    {
+      "q": "Why is there a disconnect between reported progress and community safety concerns?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00756": [
+    {
+      "q": "Why is there a disconnect between the initiative's progress and community safety concerns?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 105
+    },
+    {
+      "q": "Why does the initiative's progress not match what we see in our neighborhood?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00494": [
+    {
+      "q": "Am I just as naive, thinking something can be saved if I just keep talking about it enough?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00154": [
+    {
+      "q": "How will Chinatown recover from the illness toll and maintain its tight-knit spirit?",
+      "cy": 107,
+      "status": "resolved",
+      "resolvedCy": 108
+    },
+    {
+      "q": "Why does the care trail stop short of the bed for our Chinatown neighbors?",
+      "cy": 110,
+      "status": "resolved",
+      "resolvedCy": 113
+    },
+    {
+      "q": "Which record do I still need to back my opening with a Packet-sourced health-service access fact?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Why are most of the sick in Chinatown being kept in kitchens when only six beds exist for them?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "If they're counted by the hundred, why am I the only one writing their names down?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00790": [
+    {
+      "q": "Are we processing these applications fast enough to make a difference in people's lives?",
+      "cy": 112,
+      "status": "resolved",
+      "resolvedCy": 119
+    },
+    {
+      "q": "Will the final vote actually get construction moving, or will it just spin its wheels?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will the charter language hold in committee, and can we keep this going past Cycle 119?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00202": [
+    {
+      "q": "What will Oakland's identity be without the A's as a constant?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00255": [
+    {
+      "q": "Why does everything feel like it's piling up on me lately?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-00262": [],
+  "POP-00251": [
+    {
+      "q": "Will anyone ever notice the work I've done?",
+      "cy": 105,
+      "status": "open"
+    },
+    {
+      "q": "Does it still count if nobody ever clocks what I'm keeping an eye on?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00665": [],
+  "POP-00313": [
+    {
+      "q": "Why does the artificial smoothness of the concrete bother me so much?",
+      "cy": 105,
+      "status": "open"
+    }
+  ],
+  "POP-01011": [],
+  "POP-00232": [],
+  "POP-00134": [
+    {
+      "q": "Why does this place feel like home even without Tomas?",
+      "cy": 105,
+      "status": "resolved",
+      "resolvedCy": 108
+    },
+    {
+      "q": "If the boom isn't landing on everyone the same way, what do we owe the people still standing next to us?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00315": [
+    {
+      "q": "Will the numbers work on this MacArthur spot, or do I need to find another corner in the neighborhood?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00183": [
+    {
+      "q": "Why do I keep putting off fixing the small stuff when I know it matters?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00184": [
+    {
+      "q": "Is this just life getting louder, or are Martin and I really drifting apart? I have to believe it's the first.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "When did I start keeping a plant at work because I'm here more than I'm home?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Why does this place never go quiet, and when did I stop being able to leave it at a decent hour?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00188": [
+    {
+      "q": "Can I learn to do nothing, or will even my rest keep a to-do list?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00342": [
+    {
+      "q": "Are we truly reaching the folks who need it most?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00036": [
+    {
+      "q": "What's slipping through the cracks when even the council member can't dodge it?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "Are our economic development plans actually reaching the people struggling on the ground, or just the loudest voices?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00194": [
+    {
+      "q": "How do I ever repay the people who carried me before I even fell?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "How do I keep getting back on my feet when every setback piles onto everything else?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Why do I have a bed with my name on it when so many folks in this city don't, and what do I owe them?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00801": [
+    {
+      "q": "What does that card statement actually say, and how bad is it going to be?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "What does it take before I'm allowed to stop and get well without losing everything?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "How long until I stop being careful and trust my strength again?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00617": [
+    {
+      "q": "Where did the Coliseum riders actually go, and what's stacking up behind the drop I can't see?",
+      "cy": 114,
+      "status": "resolved",
+      "resolvedCy": 116
+    },
+    {
+      "q": "If the delay shows up in the next train's count, how do I tell a late crowd from a lost one?",
+      "cy": 116,
+      "status": "resolved",
+      "resolvedCy": 118
+    },
+    {
+      "q": "What's really going on at MacArthur and Rockridge? I don't have eyes on those from here.",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00218": [
+    {
+      "q": "Why are fewer people at 12th Street station when the buses run better, and is Baylight behind it?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00280": [
+    {
+      "q": "Will I lose the part of me that still helps Danny, even if he won't look at me?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Am I really ready to be the one in charge, the one holding the lead clipboard?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "What gives people a reason to come back when the crowds start thinning out?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00338": [
+    {
+      "q": "Is giving up this much time really worth staying around longer? The time part still stings.",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00031": [
+    {
+      "q": "Will I have to uproot my life and start over somewhere new?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "Will I ever find stability in my career, or is constant change the only way forward?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "Will I ever truly feel like I belong here, or will I always be searching for my place?",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-01021": [
+    {
+      "q": "Should I say something to the barista about her safety, or would that make it about me?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "How can we prevent communities from competing for safety resources?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Will the March 10 D5 audit date actually hold once council confirms it?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-01036": [
+    {
+      "q": "Did the index slip because we're stretched too thin, or is something else behind it?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Is waiting enough when the classroom has to keep moving forward without these kids?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00742": [
+    {
+      "q": "Are we actually serving every kid in that building, not just the ones already on track?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "How do we keep community spirit strong while Rockridge changes around us?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00743": [
+    {
+      "q": "I still don't get the number stuff, so how am I supposed to keep up with everyone?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00341": [
+    {
+      "q": "If I'm not needed on a schedule anymore, what am I for? How do I become a person instead of a place?",
+      "cy": 120,
+      "status": "open"
+    }
+  ],
+  "POP-00015": [],
+  "POP-00753": [],
+  "POP-01061": [
+    {
+      "q": "Will the housing pressure and the smoke-damaged block keep up with all the neighbors looking out for each other?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00291": [
+    {
+      "q": "Why does Paul still make me feel like I’m not measuring up, even after all these years?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Why does the city prioritize new buildings over the needs of the people already here?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Does anyone signing the checks even notice who's not at the table anymore?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00178": [
+    {
+      "q": "When will the sun come back and lift the mood?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00776": [
+    {
+      "q": "What are we handing off to our kids as the city changes?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00042": [
+    {
+      "q": "Was leaning into the developer's side on Fruitvale the right compromise, or did I get it wrong?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Am I being honest enough with myself about which of the two I'm actually doing right now?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Why has my gym bag sat by the door for two weeks, and when will I chase my own passion again?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00043": [
+    {
+      "q": "If the Pipeline never signs off, will the Administrator's office actually file those dates with the Council?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "If nothing comes in writing by Friday, can I say the ball's in their court without it sounding like a bluff?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the Pipeline's publishing office ever give me a written date for the placement-gap analysis?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00763": [
+    {
+      "q": "How do I reach the people too proud, scared, or tired to be counted?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "I'm not sure what Foothill Baptist Tabernacle's activities and events actually look like.",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "What's on the other side of reaching out, and who makes the first move?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00759": [],
+  "POP-00592": [
+    {
+      "q": "Is the Oaks' four-game run a real story, and will Uptown ever stop deciding?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why does the name Harry Hayward keep following me around San Antonio?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "How do I let the people in the room speak on what the city really thinks of the franchise?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00169": [
+    {
+      "q": "Am I pushing myself too hard, ignoring my own needs like the wilting hydrangeas?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00878": [],
+  "POP-00960": [],
+  "POP-00172": [
+    {
+      "q": "What am I building, what’s gonna outlast me?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00591": [
+    {
+      "q": "Will the Oakland Oaks improve their performance in the next game?",
+      "cy": 108,
+      "status": "resolved",
+      "resolvedCy": 109
+    },
+    {
+      "q": "Why was the board read blank? What does this mean for the project?",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "Will the Oaks' Draymond question actually get answered by this build, or is it still open?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Has anyone actually prepared Kevin Clark for what third base means off the field?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00174": [
+    {
+      "q": "Will we ever clear the air about Hazel, or just keep pretending?",
+      "cy": 106,
+      "status": "open"
+    },
+    {
+      "q": "Will you finally let me come fix that squeak, or keep running it into the ground?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00863": [],
+  "POP-00175": [],
+  "POP-00176": [
+    {
+      "q": "Why do small things like this pile up until I'm clenched over nothing?",
+      "cy": 106,
+      "status": "open"
+    }
+  ],
+  "POP-00191": [
+    {
+      "q": "When did I become the guy counting losses instead of ups?",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-00133": [],
+  "POP-00347": [],
+  "POP-00449": [],
+  "POP-00033": [
+    {
+      "q": "How do we handle the pressure and expectations from the fans?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00597": [
+    {
+      "q": "Is the game a sanctuary for me, or just another competition?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Why is Maya asking where we stand, and is something wrong on her end?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Will the front office get cute with the numbers and let him slip away?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00211": [],
+  "POP-00847": [
+    {
+      "q": "Why aren't the teachers and principals getting the support they need?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "How do the numbers capture what families in Uptown are really going through as rents keep climbing?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00222": [
+    {
+      "q": "Will Mags ever be the same friend again?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Will the rhythm we're building hold up as well as that porch night did?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00520": [
+    {
+      "q": "What's going to happen to our neighborhood?",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-01112": [
+    {
+      "q": "Why is Chinatown being left behind while other areas change?",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-00142": [
+    {
+      "q": "Why isn't more being done to help Chinatown?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Are the streets in Chinatown actually getting worse, or is it just my perception?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Does this flyer make me hopeful, or am I just tired?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00214": [],
+  "POP-00731": [],
+  "POP-00240": [
+    {
+      "q": "Is quiet even possible here?",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-00764": [
+    {
+      "q": "Is Aitken really gone? And is that a bigger loss than anyone's saying out loud?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00180": [],
+  "POP-00051": [
+    {
+      "q": "Will my 5-tool potential be enough to win an outfield spot over Danny and Vladimir?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "When will the coaches finally give me a clear answer about left field?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-01087": [],
+  "POP-01089": [],
+  "POP-00495": [
+    {
+      "q": "Will anyone at city hall ever actually ask us small business owners what Laurel needs?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00786": [],
+  "POP-01019": [],
+  "POP-00533": [],
+  "POP-00052": [
+    {
+      "q": "Was getting called up in October a real sign I belong here, or just a one-time debut?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00325": [
+    {
+      "q": "Do I owe Milo a friendly hello, or is it fine to keep our distance now?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "How do I make sure my kids grow up knowing this street, these people, is theirs too?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00682": [],
+  "POP-00721": [],
+  "POP-00905": [
+    {
+      "q": "Why did I stand there staring at that van a second longer than I should have?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00532": [
+    {
+      "q": "Where did Darnell go, and how do I tell his little brother I don't know?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "How do I keep these kids from getting swept up when all I can offer is a court and a ball?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Who from here will go to these kids, and how do they get to the programs without cars?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00119": [],
+  "POP-01092": [
+    {
+      "q": "When will Oakland feel that sense of unity and excitement again?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Can the people doing the work actually afford to stay in the neighborhood they're rebuilding?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01093": [
+    {
+      "q": "What do I do about the crews who can't afford the units we're building?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-01095": [
+    {
+      "q": "What if all this effort doesn’t pay off and I’ve sacrificed too much?",
+      "cy": 107,
+      "status": "open"
+    },
+    {
+      "q": "Am I sure slow and steady won't leave us behind while Coastline keeps pulling ahead?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01096": [
+    {
+      "q": "Maybe that’s the thing—I’m always moving, but not always toward anything.",
+      "cy": 107,
+      "status": "open"
+    }
+  ],
+  "POP-00746": [
+    {
+      "q": "How do we keep the families who've been here for years from getting priced out before the hub finishes?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00264": [
+    {
+      "q": "How do I keep my head down and still stand up for what's right?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00481": [],
+  "POP-00228": [
+    {
+      "q": "How can we support Chinatown and its people during this difficult time?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-01041": [],
+  "POP-00022": [
+    {
+      "q": "Who gets left field, and how do I tell the other two it isn't them without losing them?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00025": [],
+  "POP-00663": [
+    {
+      "q": "How do I find the balance between pushing through and taking care of myself?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Should I shut the screen and join her, or stay in this stillness a little longer?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00312": [],
+  "POP-01098": [],
+  "POP-00796": [
+    {
+      "q": "How safe is my neighborhood really?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Is KONO actually struggling? I don't really know the specifics, and I keep wondering what the new faces mean.",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-01054": [
+    {
+      "q": "Why are the people who wrote these comments always the last to know what happens to them?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00827": [
+    {
+      "q": "Where exactly are we slipping: is it the cohort, or is it resources?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "How do we make sure every new child finds that one trusted adult by the end of the first week?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-01018": [],
+  "POP-01027": [
+    {
+      "q": "Will we be ready when the season starts?",
+      "cy": 108,
+      "status": "resolved",
+      "resolvedCy": 108
+    },
+    {
+      "q": "Will we be ready when the season starts?",
+      "cy": 108,
+      "status": "resolved",
+      "resolvedCy": 109
+    },
+    {
+      "q": "Will the team be able to turn things around and start winning?",
+      "cy": 109,
+      "status": "resolved",
+      "resolvedCy": 113
+    },
+    {
+      "q": "Is the Reaves Line Transit Fund still doing what I set it up to do for Temescal?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "What are we still figuring out, and will it all click before the season moves on?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Where will the roles land once that conversation finally finishes, and will I have earned my spot?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-01099": [
+    {
+      "q": "How much of this run is about Oakland, and how much is about the franchise chasing history?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00271": [
+    {
+      "q": "What’s everyone waiting for, and why does it feel so uneasy?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00953": [
+    {
+      "q": "Why aren’t we taking action to fix the issues in our neighborhood?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00541": [],
+  "POP-00254": [
+    {
+      "q": "What if it’s just another day where nothing changes, nothing breaks through?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00241": [],
+  "POP-01078": [
+    {
+      "q": "Will the front office sort out the roster, and what happens to Carmen's spot and mine?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00842": [],
+  "POP-00295": [
+    {
+      "q": "What will give out first – these buildings or the people still hustling inside them?",
+      "cy": 108,
+      "status": "open"
+    }
+  ],
+  "POP-00765": [],
+  "POP-00021": [],
+  "POP-00236": [
+    {
+      "q": "What’s the block holding its breath for? What’s next?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Why did Danny walk past twice without stopping in? That's not like him at all.",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00916": [],
+  "POP-00948": [],
+  "POP-00546": [
+    {
+      "q": "I'm not sure what you meant. What did you mean by that?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Am I influencing any Oakland trends, or is the activity I'm seeing in Rockridge connected to something larger?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Am I doing anything remarkable or influential at all, or just the ordinary work of covering local news?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00537": [],
+  "POP-00769": [
+    {
+      "q": "What events shaped the lives of those 11 people I was watching from the window?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How is my own life being reshaped as my kids grow up and this community changes around us?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00632": [
+    {
+      "q": "I'm not sure how all this buzz is actually affecting my work.",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00164": [],
+  "POP-00252": [],
+  "POP-00302": [
+    {
+      "q": "Am I truly listening or just performing the role of listener for my own need to feel needed?",
+      "cy": 108,
+      "status": "open"
+    },
+    {
+      "q": "Who am I when I'm not the director, when I'm not the one holding the room together?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "What do I do with all these mornings now that the room doesn't need me to show up?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00189": [
+    {
+      "q": "Will Paul and I ever talk about the real stuff?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Can the port's infrastructure really keep up with this growth without serious upgrades?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-01030": [
+    {
+      "q": "When will the Stabilization Fund actually make a difference here?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Maybe it's helping other blocks, but how would I even know?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00445": [],
+  "POP-00368": [],
+  "POP-00209": [],
+  "POP-00599": [
+    {
+      "q": "Will Mike Paulson still see me as part of the plan once those young catchers push past me?",
+      "cy": 115,
+      "status": "resolved",
+      "resolvedCy": 118
+    },
+    {
+      "q": "Can I get back to who I am before Mike decides what the next five years look like?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will Oakland remember that I gave everything I had out there, even with the dip in my numbers?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00667": [
+    {
+      "q": "Are students truly prepared for what comes after graduation?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Do my kid and I still really know each other, or are we just drifting past in each other's weeks?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do we keep the human contact alive when the paperwork swallows the kids who need it most?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00994": [
+    {
+      "q": "Why does this one dumb lace bug me so much when it's just a string?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00975": [
+    {
+      "q": "Are we actually gonna be okay next year? Nobody knows what we're doing yet.",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-01079": [
+    {
+      "q": "Can we learn to hold a lead before May, or will we keep letting games slip in the fourth?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will folks ever look past the box score and see the guts we play with?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00320": [
+    {
+      "q": "Maybe I just miss having someone to hand the wrench to when my hands are full.",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00270": [
+    {
+      "q": "Why does the neighborhood feel quieter now, even though nothing’s really changed?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Why does the block feel so quiet lately, like we’re all waiting for something?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00335": [
+    {
+      "q": "Are we truly valued in this community, or just in demand?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00190": [
+    {
+      "q": "How can we make the city's response work for everyone?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00294": [
+    {
+      "q": "Is it just the drip, or is everything else wearing me down too?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Why can't I get this upstairs drip to quiet down before it drives me mad?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00795": [],
+  "POP-00324": [],
+  "POP-00873": [],
+  "POP-00206": [
+    {
+      "q": "Who's going to get the left field nod, and will they keep the chatter out of their head?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00221": [
+    {
+      "q": "What is the quiet waiting for?",
+      "cy": 109,
+      "status": "open"
+    }
+  ],
+  "POP-00215": [
+    {
+      "q": "Wonder if the super’s even awake yet to hear me cuss at it.",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Will Boyd actually pan out, or is this just another \"maybe\" on a spreadsheet?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Will this new kid even pan out, or will he be gone in two years like the rest of them?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00141": [
+    {
+      "q": "How can I better prevent injuries and support the families affected by these tough cases?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Did we really do everything we could for people like Marcus Webb and Yu Zen?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00332": [
+    {
+      "q": "Where do I fit in this changing neighborhood?",
+      "cy": 109,
+      "status": "resolved",
+      "resolvedCy": 110
+    },
+    {
+      "q": "Can our steady shops keep holding on as more places around us close?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00316": [
+    {
+      "q": "Why does Melony look at me like I’m a puzzle she’s trying to solve?",
+      "cy": 109,
+      "status": "open"
+    },
+    {
+      "q": "Does Melony ever feel like we could get back to how it was, just sitting together with no weight?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00317": [
+    {
+      "q": "How do we bridge this growing distance between us?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00812": [
+    {
+      "q": "Why are the older folks on Selena's block staying in more? Is something wrong?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00816": [
+    {
+      "q": "Am I giving back as much as I take from Miguel and Eshe?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Does any of my effort actually change where I end up?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do I stop getting caught up in the little stuff and actually show up when it counts?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00770": [],
+  "POP-00239": [
+    {
+      "q": "Will we ever get back to how things were with Yael?",
+      "cy": 110,
+      "status": "resolved",
+      "resolvedCy": 110
+    }
+  ],
+  "POP-00321": [
+    {
+      "q": "How can we bridge the funding gap and share resources more equitably across neighborhoods?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00040": [
+    {
+      "q": "Still don't know the exact date the C114 closeout and held items will become public.",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00760": [],
+  "POP-00274": [],
+  "POP-00531": [
+    {
+      "q": "Can I ever really stop calculating, or does the work-me follow me even into the record shop?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Can I still find style in a world that's now all about what's practical?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00304": [],
+  "POP-00219": [
+    {
+      "q": "Am I failing my kids by not making that leap, or am I just tired of being tired?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00208": [
+    {
+      "q": "Will it be the team, the neighbors, or us that gets priced out next?",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "Nobody's answering at the church or union hall, so who's gonna help Mrs. Chen before she's out?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-01056": [],
+  "POP-00876": [
+    {
+      "q": "Did Mrs. Chen find another place yet? I still don't know if she'll be able to stay around here.",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00233": [
+    {
+      "q": "What's next after this win? And how do we stop pushing Benji to the brink before something gives?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00691": [
+    {
+      "q": "Can this block keep being ours while the city keeps trying to price us out?",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "Is steady enough, or will I be the guy priced out of the story?",
+      "cy": 120,
+      "status": "open"
+    }
+  ],
+  "POP-00024": [
+    {
+      "q": "What if I can't keep delivering that for the kids, or wake up one day and not recognize home?",
+      "cy": 110,
+      "status": "open"
+    }
+  ],
+  "POP-00193": [
+    {
+      "q": "What is Mark carrying that he isn't ready to share, and will he let me in?",
+      "cy": 110,
+      "status": "open"
+    },
+    {
+      "q": "Who will benefit from all these glass towers, and who in Jack London is going to get left behind?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00348": [
+    {
+      "q": "Can we still carve out our quiet time again, even with everything so noisy?",
+      "cy": 111,
+      "status": "resolved",
+      "resolvedCy": 119
+    },
+    {
+      "q": "Am I designing for my clients, or just the clothes I want to wear myself?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00177": [
+    {
+      "q": "Why does not having to move feel like I'm skipping out on something?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Why does my alarm still go off at 4:30 when I have nowhere to be?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Who gets to stay in this place as the cost of living climbs, and what do the rest of us owe them?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00276": [
+    {
+      "q": "Why didn't the UNDOCKED bet pay out, and what happened to my 559?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00951": [],
+  "POP-00977": [
+    {
+      "q": "Why do some people look at the clinic line and just walk away without waiting?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00448": [
+    {
+      "q": "Where has the energy gone? It's quieter here, but I can't tell where it shifted.",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00573": [],
+  "POP-00200": [
+    {
+      "q": "Are the on-time numbers measuring the wrong thing if riders are quietly giving up on the bus?",
+      "cy": 111,
+      "status": "resolved",
+      "resolvedCy": 114
+    },
+    {
+      "q": "Are The A's actually engaging with West Oakland, or just driving past it to the Coliseum?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Why do the A's only seem to show up in West Oakland when there's a game or event going on?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Why are people keeping to themselves more since the A's trade news broke?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-01053": [
+    {
+      "q": "Will the community stay loud enough to hold these promises up when the loopholes appear?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the CBA hold up against contractor preferences once design lifts, or will the paper promises give way?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Will anyone's spreadsheet ever count the families still sitting at the kitchen table each year?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00272": [
+    {
+      "q": "I'm not sure what comes next, and I'm still getting used to this new role.",
+      "cy": 117,
+      "status": "resolved",
+      "resolvedCy": 117
+    },
+    {
+      "q": "Will I ever get that supply closet under control, or is it always going to be a slow bleed?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00285": [
+    {
+      "q": "Why does Freddie keep crossing my mind, and can I really take on this mortgage?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-01107": [],
+  "POP-00145": [
+    {
+      "q": "Will I actually make it out to catch a game or two this season?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00196": [],
+  "POP-00926": [
+    {
+      "q": "Everything went smoothly, so why won't the books balance? I don't know how to reconcile that.",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Why is it easier to be annoyed about a baseball player than to face my own books?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00982": [
+    {
+      "q": "Who's the someone everyone's whispering about, and is this going to be another store closing?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Why has the block gone so quiet this week, and what are people not saying?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00892": [
+    {
+      "q": "Is it normal that I keep checking on the baby, just to make sure she's still there?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will it really come around again, or am I just telling myself that?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00166": [
+    {
+      "q": "Is Keane's strikeout spike a new baseline, or just 127 at-bats of noise? Next season will tell.",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00470": [
+    {
+      "q": "What am I when I'm not listening to other people's lives? I don't have the words yet for what this is.",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Where do I fit now that no one is waiting on me to see them?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Still getting used to my days without patients. What do I do with all that listening now?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00046": [],
+  "POP-00488": [
+    {
+      "q": "Why did it take a new title for people to start asking what I think?",
+      "cy": 111,
+      "status": "resolved",
+      "resolvedCy": 112
+    }
+  ],
+  "POP-01063": [
+    {
+      "q": "I still don't have a clear view of what's going on in Rockridge or who Tara Ellison is.",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Will the First Friday crowds change what this block becomes, or only the sound outside my door?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Can the crowds bring more hands instead of just more eyes, so the sound and the work become one thing?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00351": [],
+  "POP-00148": [
+    {
+      "q": "Who are these new places downtown actually for, with rent going up like this?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00048": [
+    {
+      "q": "Will this new spot downtown actually stick around like the others?",
+      "cy": 111,
+      "status": "open"
+    },
+    {
+      "q": "Will any of the ideas from that session actually show up in the next draft?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the kids working after school to pay rent ever even see these flyers?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00993": [],
+  "POP-00301": [
+    {
+      "q": "Have I forgotten how to sit with my own empty hands without filling them with work?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00309": [
+    {
+      "q": "Will I let Mags see how thin I'm stretched, or keep the silence going a while longer?",
+      "cy": 111,
+      "status": "open"
+    }
+  ],
+  "POP-00181": [],
+  "POP-00755": [
+    {
+      "q": "I keep waiting for the phone to ring. Am I allowed to just be still?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "What am I going to do with all my time now that the church no longer fills my days?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00256": [],
+  "POP-00543": [
+    {
+      "q": "Do the small spots feel the same push we do, or are they just holding on?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00785": [
+    {
+      "q": "I don't know who's in those hospital beds, and we don't always ask why some of them aren't here.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Will they actually get a real answer on the clinic bus route, or was that just a planner's promise?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00442": [
+    {
+      "q": "Did I make the right call holding those doors, when the on-time number can't tell me either way?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-01210": [],
+  "POP-00238": [
+    {
+      "q": "I don't know where Darrin and I stand, or if he sees me as more than the guy who fixes his shoulder.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "How do I keep backing my gut on Mason without touching the grocery money again?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01141": [
+    {
+      "q": "How do we get witnesses to talk when the person's gone by the time we arrive, and what would make Eastlake less stretche",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do we clear property cases with no witness and no easy lead when we're this stretched thin?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "How do I show movement on the board without rushed closes that come back on us or cost the community's trust?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-01143": [
+    {
+      "q": "Is the quiet enough? Most nights, yes. What about the nights it isn't?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00275": [],
+  "POP-00859": [
+    {
+      "q": "Who gets to stay on this block as it turns upward, and who gets priced out?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "What does it cost a place to stop being yours, and will anyone notice before it's already gone?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "If nobody can stop it, does anyone noticing the block change still count for anything?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00934": [],
+  "POP-00867": [
+    {
+      "q": "Is this renewal or neglect, or just my perspective as someone who's been around a while?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "How do I celebrate the boom when I can see who it's pushing out, and still keep both in view?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01203": [
+    {
+      "q": "Will the waterfront end up struggling too, like KONO?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "I'm not sure how the credit change actually impacted them.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Will the crew in the back ever get named on the roster, or stay invisible while the managers get the credit?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00258": [
+    {
+      "q": "Will I ever be ready to walk out into the light, or stay in this fog?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Should I let my family keep giving me space in this fog, or reach out while it lasts?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00649": [],
+  "POP-00182": [
+    {
+      "q": "How long can I keep running on fumes before it costs more than these moments are worth?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-01077": [
+    {
+      "q": "How much longer can I keep stretching the money before something has to give?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "What's my plan if one bad month hits? I still don't have one, and that scares me.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01211": [
+    {
+      "q": "Do I say something to the neighbor downstairs about that 6 a.m. grinder, or just keep putting up with it?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Why can't I switch off? I keep thinking about the folks around me.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "What are people whispering about on this block, and who are they talking about?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00242": [
+    {
+      "q": "Is the machine really what's wearing me down, or is it something bigger I'm not naming?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00603": [],
+  "POP-00055": [
+    {
+      "q": "Was I really the one who got sent packing, or was it always going to be Rosales in my spot?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Will that call ever come saying it was a clerical error, or am I just a piece on a board?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00950": [
+    {
+      "q": "Can I ever really trust her, or is this just a civil truce that happens to be holding for now?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00545": [
+    {
+      "q": "I'm not sure how I feel about her fading fame when I don't even know where she stands now.",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "I'm not really sure how West Oakland's energy connects to everything else happening here.",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00540": [
+    {
+      "q": "I don't know if Tank and I are friends or just two people who orbit the same work.",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Is it the people or the contracts that actually keep me here?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Am I using small broken things to avoid naming the bigger weight I'm carrying?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00150": [
+    {
+      "q": "Can we really decide how we stand in the tide, or are we just watching the block change without us?",
+      "cy": 112,
+      "status": "open"
+    },
+    {
+      "q": "Will my kids and I find our footing here as the neighborhood keeps changing around us?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Was David Okonkwo actually in the room when the shipping and rent decisions got made?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00060": [
+    {
+      "q": "Where do we actually stand, Arturo, if you barely call anymore?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00981": [
+    {
+      "q": "Is feeling less invisible enough, or do I want to become the one who notices?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00791": [
+    {
+      "q": "Will BART and AC Transit share the schematics in a format we can verify before the review cycle closes?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "When will Council's date get locked, and will the comment record be finished before it's set?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the planning director's sign-off actually land, or will the record slip past C120?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01202": [
+    {
+      "q": "Did I actually do something wrong, or is it just a bag of chips the machine dropped on me?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00336": [
+    {
+      "q": "I'm not sure how I feel about them painting over the old murals by the bar patio.",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00621": [
+    {
+      "q": "Why am I pretending it's fine when I'm just tired of squeezing into this space?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-01017": [
+    {
+      "q": "Should I take Ollie up on his offer if the house budget gets too tangled?",
+      "cy": 112,
+      "status": "open"
+    }
+  ],
+  "POP-00855": [
+    {
+      "q": "Which neighborhood place is going to be the next one to close, and will I be the one taping up the notice?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00230": [
+    {
+      "q": "Am I coming back here for her, or just because it's the only place where nobody needs anything from me?",
+      "cy": 117,
+      "status": "resolved",
+      "resolvedCy": 117
+    },
+    {
+      "q": "Am I playing for the stars or the points, and why does one more jump keep pulling me back?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00698": [
+    {
+      "q": "Who covers the shifts for all 140? I don't have names for most of them.",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Who's delivering meds and checking in on everyone while the rest of us are stretched this thin?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do I keep carrying all 140 people without losing the part of me that still feels like myself?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00716": [
+    {
+      "q": "How do we keep the care trail from ending at the curb when someone gets sick and disappears into a hospital?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Who covers the shifts and the kids when someone ends up in the hospital and family can't step in?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00366": [
+    {
+      "q": "What do I actually do with all these hours now that the schedule is gone?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "I'm not really connected to the team anymore. So what do I actually stay connected to now?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00028": [
+    {
+      "q": "What's really behind the sharp talk about rent on our block, and should I be worried about it?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How long can those of us still on the floor keep holding the line before the cuts reach us too?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Who's going to be next out the door, and will the cuts reach the rest of us?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00634": [
+    {
+      "q": "How can I contribute to this community through my art?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "What kind of community do we really have here, and how do I fit into it?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Who's going to tell the new folks' stories now that the old walls are going blank?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00987": [
+    {
+      "q": "Do I have the guts to call a truce with Augusta, or am I just holding on because I hate losing?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Am I being nicer to Augusta because I actually want to, or just because my mom keeps saying so?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "How do I get Darrin to really see me without making a fool of myself?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00138": [
+    {
+      "q": "What's actually driving Eastlake's jump in incidents, and can we close the loop on more cases?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why are five of every six incidents downtown still going unclosed, and who answers those people who called?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00187": [
+    {
+      "q": "Will this place ever feel like mine, now that I'm starting over on my own?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why does a humming fence keep pulling me in when a building full of people needs me to keep it together?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Am I drawn to the fence because it asks nothing of me, and is that a failing?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00836": [
+    {
+      "q": "What is this \"dead even performance\" you're referring to? I honestly don't know what I'm being asked about.",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Why did that cracked sidewalk stick with me when everyone else just walked past it?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00436": [
+    {
+      "q": "Is the dust and the asthma flare-ups real, or just the usual city noise we're all hearing?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01005": [],
+  "POP-00440": [
+    {
+      "q": "Will the guilt eventually show up, or is this quiet really mine to keep?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Who's going to fill Aitken's shoes if he really leaves the city?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00439": [
+    {
+      "q": "Is this neighborhood changing for the worse, and is it going to keep getting like this?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00635": [
+    {
+      "q": "Are our local businesses going to make it, and will the safer feeling on our streets last?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Who gets left out when the crowd only comes for the famous name, and how do I keep the door open?",
+      "cy": 117,
+      "status": "resolved",
+      "resolvedCy": 119
+    },
+    {
+      "q": "Can I keep the door open when the losses keep coming and the crowd still won't turn its head?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01128": [
+    {
+      "q": "What's actually going on with Chinatown? I only know what I've heard from friends.",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-01137": [
+    {
+      "q": "Is anyone paying attention to what's going on in Chinatown? I don't know what's happening there.",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00509": [],
+  "POP-00079": [
+    {
+      "q": "Will my power hitting be enough to earn one of the three spots?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will the lineup really need a power bat more than it needs Desmond or JR?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00334": [],
+  "POP-00590": [
+    {
+      "q": "Will my neighbors of twenty years end up packing up, and what happens to Fruitvale if they do?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "If my neighbors pack up, will my shop's trust survive, or does the soul of the work go with them?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00446": [],
+  "POP-00968": [
+    {
+      "q": "Do I bet on the kid who makes me hold my breath, or stick with the solid one this town forgets?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00806": [
+    {
+      "q": "What's this rent notice gonna say once I finally open it, and how am I gonna cover it?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00346": [
+    {
+      "q": "I don't know if my losses on the book have affected my views on the neighborhood changes.",
+      "cy": 113,
+      "status": "resolved",
+      "resolvedCy": 114
+    },
+    {
+      "q": "What exactly is changing in my neighborhood, and how do I feel about it?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "What is it about the neighborhood changes that keeps pulling my thoughts back?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00837": [
+    {
+      "q": "Who was saying that goodbye at the corner, and is it as final as it sounded?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00078": [
+    {
+      "q": "Am I going to blink and miss a single catch, on the field or off it?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will my 77 overall actually hold up when the games count, or is it just paper?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00121": [
+    {
+      "q": "Was that stillness just a one-off, or something I could find more of?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00646": [],
+  "POP-01134": [],
+  "POP-00023": [
+    {
+      "q": "Will this program actually stick, or is it just another one that fades away like the rest?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-01071": [
+    {
+      "q": "What's actually going on over in West Oakland? I really don't know.",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00009": [
+    {
+      "q": "If this keeps the taqueria and the family repair shop in the picture, not just the new coffee spot, will I stand with th",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00734": [
+    {
+      "q": "Will Mrs. Calderon's son ever call her back, and were my words of prayer worth anything at all?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Is steady enough to beat explosive players like Cristina, or do I need bigger swings?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will the Transit Hub push out the families who made Fruitvale what it is?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01160": [
+    {
+      "q": "Is all this steady grinding actually getting me somewhere, or am I just treading water?",
+      "cy": 113,
+      "status": "open"
+    },
+    {
+      "q": "Will the rent math keep getting tighter, or can I finally get ahead of it?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Do I actually have what it takes to teach the new recruits what I know?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00518": [
+    {
+      "q": "Will we stay ahead of the house costs, or is one bad month going to tip everything over?",
+      "cy": 113,
+      "status": "open"
+    }
+  ],
+  "POP-00923": [],
+  "POP-00298": [
+    {
+      "q": "Why do the big contracts go to guys who don't earn their spot, when the mess I clean up is the same either way?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Can I actually swing a place of my own near Fruitvale, or is it just rent math on a napkin?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Do I put half down and eat rice and beans for ten years, or wait one more cycle and keep saving?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00787": [
+    {
+      "q": "Am I going to keep holding back from Andrew, or check in with my friends before it's too late?",
+      "cy": 114,
+      "status": "resolved",
+      "resolvedCy": 114
+    },
+    {
+      "q": "Maybe I ought to get out more, like Colt is doing.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01109": [
+    {
+      "q": "How do we keep growing without pushing anyone out, and what does the neighborhood owe us back?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00803": [],
+  "POP-00357": [],
+  "POP-00530": [],
+  "POP-00741": [
+    {
+      "q": "Are Chandni and I actually friends, or just two people who got used to being in the same room?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Will Chandni actually say yes to that coffee on Telegraph?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00514": [
+    {
+      "q": "Should I be the one to make the first move with Paul, or keep waiting like he is?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01142": [
+    {
+      "q": "How do we close the gap between what the stats show and what actually happens on the street?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00675": [],
+  "POP-00647": [
+    {
+      "q": "Maybe we never asked each other for favors is just the truth of it, or maybe it's something I'm avoiding.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01179": [],
+  "POP-00677": [],
+  "POP-00447": [
+    {
+      "q": "Were the decisions I made the right ones? I can't stop wondering about them.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00460": [],
+  "POP-00344": [
+    {
+      "q": "Will these spots actually reach the kids who need them most, or just the ones already ahead?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00278": [],
+  "POP-00005": [
+    {
+      "q": "Is Paulson's silence patience, or has the A's decision already been made?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Who decided what, and in what order, behind the West Oakland fund gap?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Which scan history is the true one? I'm not calling it a contradiction until I see the chart.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01144": [],
+  "POP-01094": [],
+  "POP-00697": [],
+  "POP-01224": [
+    {
+      "q": "Will Paulson move one of those big contracts before Saryan's rookie deal, or keep paying for past production?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00658": [],
+  "POP-00848": [
+    {
+      "q": "What is Lena's new place on Piedmont Ave actually like?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00912": [],
+  "POP-00497": [
+    {
+      "q": "How do I answer my youngest about why I live so far from their mom's place? I still don't have a good answer.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01062": [
+    {
+      "q": "Is Lena just busy, or has she really pulled back from the community for good?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00038": [],
+  "POP-01068": [],
+  "POP-00687": [],
+  "POP-00058": [],
+  "POP-01086": [],
+  "POP-00943": [
+    {
+      "q": "Who's really gonna get out of these workshops? Will anything actually change this time?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "How does the A's winning actually help my community? I've never really thought about it that way.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00998": [
+    {
+      "q": "Is something ending on this block, like my mom being tired or the A's leaving? How do I hold onto the good parts?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "I don't know how the A's are doing or how their success affects our neighborhood, and I want to understand it.",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-00431": [
+    {
+      "q": "What am I supposed to do with all this stillness now that nothing is calling me back?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00922": [],
+  "POP-00441": [
+    {
+      "q": "Is Yolanda really okay with the rent math? I said I'd help, but I'm not sure what she needs yet.",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Is this street still mine, or am I just worn down and reading too much into the silence?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00308": [
+    {
+      "q": "Have I got the timing right, or am I just tired of renting at my age?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01009": [
+    {
+      "q": "Would Dad even know what to do with it if I told him how my days really go?",
+      "cy": 114,
+      "status": "open"
+    }
+  ],
+  "POP-01106": [
+    {
+      "q": "Does that fence guy ever feel done, or does he just keep going because stopping is worse?",
+      "cy": 114,
+      "status": "open"
+    },
+    {
+      "q": "Can I stop keeping the brush moving long enough to look at what I've actually made?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00085": [
+    {
+      "q": "Will Toto really stay around, or will they disappear from the neighborhood entirely once they step back?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will I ever get to call Oakland home the same way again?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-01195": [
+    {
+      "q": "Does that porch light always flicker, or have I just never looked up long enough to see it?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00554": [
+    {
+      "q": "Who actually gets those apprenticeship spots? I still don't have an honest answer for my kids.",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "What is the other shoe I keep bracing for, and when is it going to drop?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00507": [
+    {
+      "q": "Will being transparent about my C115 directive be enough to show I acted on principle?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00711": [],
+  "POP-01165": [
+    {
+      "q": "Is OARI checking on the people who watched? I haven't seen it on my blocks. Maybe it's happening elsewhere.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01214": [],
+  "POP-01223": [
+    {
+      "q": "Am I rushing back for the team, or can I trust the 1-2 weeks and still have this arm at 32?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "How do I stay useful to the team from the sideline while the rhythm of my days is gone?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Was I careful with this shoulder, or was I just lucky? I want it to be true that I was careful.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00840": [
+    {
+      "q": "Should I finally say more than hello to Maurice, or just keep nodding?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00526": [
+    {
+      "q": "I still don't know what to make of Maurice moving to Rockridge, or whether I've let us drift too far apart.",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Do I stay put while so many of my neighbors are thinking about leaving?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00784": [
+    {
+      "q": "Does this fund actually lock rent for years, or is it just a band-aid before the building gets sold again?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00903": [],
+  "POP-01083": [
+    {
+      "q": "Can the block stay the block if the new people keep coming, or is the lineup already changing for good?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "I've been sitting with Ian's release all winter, and I still can't make sense of it.",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "How do I hold onto this steadiness when so much this winter, the moves and the uncertainty, keeps shifting under me?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00844": [],
+  "POP-01108": [],
+  "POP-00969": [],
+  "POP-00544": [],
+  "POP-00536": [],
+  "POP-01184": [
+    {
+      "q": "I keep hearing Lena Marchetti's name around town, but what is this person actually like?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00996": [
+    {
+      "q": "I wonder what Lena Marchetti is actually like as a person.",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-00709": [],
+  "POP-00498": [
+    {
+      "q": "Does it still feel like ours, now that the neighborhood grew up while we weren't looking?",
+      "cy": 115,
+      "status": "open"
+    },
+    {
+      "q": "Will I actually take Ricky up on the fence job, or will we just keep trading memories about the old mornings?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01229": [
+    {
+      "q": "Is steady the same as waiting for something I haven't named yet?",
+      "cy": 115,
+      "status": "open"
+    }
+  ],
+  "POP-01188": [
+    {
+      "q": "Should I push for the lead position or stay put?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00123": [
+    {
+      "q": "Will any of us who work here still be able to stay, or is this development happening without us?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Will my three kids be able to afford to grow up in this neighborhood at all?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00678": [
+    {
+      "q": "Will Mark stick around after the championship, or is he heading south? I hope his roots here keep him.",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00918": [],
+  "POP-00282": [
+    {
+      "q": "Mark Aitken leaving is getting to me, but I'm trying to focus on my own game. How do I keep my head there?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00714": [],
+  "POP-01046": [],
+  "POP-00972": [
+    {
+      "q": "Is this place still ours, even as everything else keeps shifting?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-01111": [
+    {
+      "q": "Is the neighborhood's off vibe real, or just me missing Mark Aitken? Can the city balance housing and retail?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Are we doing it right? I still don't know if the off vibe is the neighborhood changing or just me.",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00596": [
+    {
+      "q": "What's being lost as the neighborhood changes?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00053": [
+    {
+      "q": "Will Hernandez take my spot at third base, and can I really be okay if he does?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Did Ty hear back from the program, and do I really want to know?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00081": [],
+  "POP-00860": [],
+  "POP-00889": [],
+  "POP-00815": [],
+  "POP-01212": [],
+  "POP-00902": [],
+  "POP-00757": [
+    {
+      "q": "What do we do when the fund runs dry and more families come asking?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-01247": [],
+  "POP-00703": [],
+  "POP-00213": [
+    {
+      "q": "Does a city's loss of someone who made it feel like ours matter, when my own life is fine? Things keep slipping away.",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00832": [
+    {
+      "q": "Did I make the right call years back, and who was I really arguing with on that bench?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-01110": [],
+  "POP-00980": [
+    {
+      "q": "How do I serve people when I can see the weight they carry and can't lighten it?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-01249": [],
+  "POP-00706": [
+    {
+      "q": "Why can't I stop checking that the door is locked, when I already know it is?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00466": [],
+  "POP-00503": [
+    {
+      "q": "Can I actually keep construction from outrunning the people's say?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Will the comment-and-response record get on the table before we all sit in that room?",
+      "cy": 118,
+      "status": "resolved",
+      "resolvedCy": 118
+    },
+    {
+      "q": "When Rick asks how I'm really doing, what's the clean answer I don't have yet?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the county actually fund the anti-displacement fund, or are we just patching one family at a time?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00669": [
+    {
+      "q": "Who's going to be here next year, and who's already looking at moving on?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-00044": [
+    {
+      "q": "Can we keep Uptown residents from being priced out while our corridors stay vital?",
+      "cy": 116,
+      "status": "open"
+    },
+    {
+      "q": "Will Baylight's ledger reach my desk in 30 days, or do I lose the renewal vote?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00897": [
+    {
+      "q": "Is it really just waving and small talk between Arturo and me, or is there more I'm not saying?",
+      "cy": 116,
+      "status": "open"
+    }
+  ],
+  "POP-01209": [
+    {
+      "q": "Will this block ever feel alive again, or is this quiet just how it is now?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Is it enough that I still feel like I'm moving out there while the city outside stays shuttered?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00027": [
+    {
+      "q": "I don't know what that says about who gains from the casino.",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00523": [],
+  "POP-00547": [
+    {
+      "q": "Still figuring out how Travis and I make this household work while everything is so new.",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "How do Travis and I settle the laundry folding? He shoves everything in drawers and I fold it tight.",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Why do I hesitate on the things in my own neighborhood when I'm so generous with my time at work?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-01251": [
+    {
+      "q": "Can I get through today without seeing that look in his eyes?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00732": [
+    {
+      "q": "Will my neighbors who work two jobs still be here next year?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00139": [],
+  "POP-00739": [
+    {
+      "q": "Who will see Marcus as more than his stats before the cold sets in?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "When do I know a kid is steady enough to hand them that application, when the lights keep going out?",
+      "cy": 118,
+      "status": "resolved",
+      "resolvedCy": 118
+    },
+    {
+      "q": "How do I hand a future to a kid who isn't sure they'll have a warm place tonight?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "How do I make New Covenant feel like it belongs to the kids I counsel, not just to their grandmothers?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00128": [
+    {
+      "q": "Can I belong by the lake and still be a West Oakland guy?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "What do I do with a goodbye that wasn't mine to keep, and I still carried it down the block?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00979": [],
+  "POP-00957": [
+    {
+      "q": "Who is this city really being built for, if the people who fought for it keep moving on?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Who's left to hold the door for the next wave, once the ones who stayed have packed up their vans?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-01014": [
+    {
+      "q": "Is it okay to not know where I'm going, or is it not okay? I'm still figuring out which.",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00515": [
+    {
+      "q": "Is it really the hinge bothering me, or just the only part of being this tired I can point to?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00685": [],
+  "POP-00192": [],
+  "POP-00161": [],
+  "POP-01147": [],
+  "POP-00250": [],
+  "POP-00268": [],
+  "POP-01048": [],
+  "POP-01001": [
+    {
+      "q": "Why would Anthony waste his time on a 14-year-old like me? Am I scared to even try being real friends?",
+      "cy": 117,
+      "status": "open"
+    },
+    {
+      "q": "Dad's stressing about bills, so will the money worry start hitting me too?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-01031": [
+    {
+      "q": "Does a forgotten strip the city hasn't caught up to still have a place in the house we're working toward?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00991": [],
+  "POP-00974": [
+    {
+      "q": "Is it really the bus, or am I just tired and letting the little stuff pile up until nobody seems to notice?",
+      "cy": 117,
+      "status": "open"
+    }
+  ],
+  "POP-00127": [],
+  "POP-01020": [
+    {
+      "q": "Who gets to stay in a neighborhood that's already full, when everyone is stretching just to keep a place in it?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Am I doing enough, being one of the lucky ones who can see this and still stay put?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00266": [
+    {
+      "q": "There's always been something underneath, and I don't know if he still feels it too.",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the numbers work, and will you actually come by the store this week?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00151": [],
+  "POP-00618": [
+    {
+      "q": "Does Reggie actually know I'd be there for him, if we never say it out loud?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "How long can some of us actually keep up with these rents?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Will the younger families on our block leave for Stockton or the Valley before the next rent bump even hits?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00904": [],
+  "POP-00434": [
+    {
+      "q": "Part of me still wants to say something to that guy who cuts in line, even though I told myself it doesn't matter.",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-01258": [
+    {
+      "q": "How do I ever repay Hal for showing up at my counter when the Blue Lantern was just getting started?",
+      "cy": 118,
+      "status": "open"
+    },
+    {
+      "q": "Does Hal even know what he gave me, or will he never see the weight of it?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00355": [],
+  "POP-00173": [],
+  "POP-00247": [],
+  "POP-00311": [],
+  "POP-01236": [],
+  "POP-00802": [
+    {
+      "q": "Will KONO ever feel fully mine, or am I still waiting for it to happen?",
+      "cy": 118,
+      "status": "open"
+    }
+  ],
+  "POP-00818": [
+    {
+      "q": "What else does this game reward, besides mining? I still don't know which direction to try.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00929": [
+    {
+      "q": "Will the A's find real replacements, or is this another trade with no plan behind it?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Who from the minors can actually catch and hit, and have they told the fans why?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00700": [
+    {
+      "q": "Will the city put transit notices where the people who ride the line every day will actually see them?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Will anyone with a dashboard ever see what almost happened at Mrs. Okonkwo's kitchen table?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "How many people quietly give up on a portal like that, and nobody ever counts them?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00511": [
+    {
+      "q": "Is there anyone out there who's actually gotten help from these funds? I still can't point to one person.",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "How do I keep sending people to a fund I can't confirm has ever helped anyone, when they're still waiting?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Did Marcus get the help, or did he give up or feel too embarrassed to tell me it failed?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00797": [],
+  "POP-00512": [
+    {
+      "q": "How do I make \"relief is coming\" mean something to the people who are still waiting on it?",
+      "cy": 119,
+      "status": "resolved",
+      "resolvedCy": 119
+    },
+    {
+      "q": "What do I do when staying on hold isn't enough to keep these families in their homes?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "How long can I keep telling them \"relief is coming\" before that promise becomes a lie?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00483": [],
+  "POP-00825": [
+    {
+      "q": "What happens to the families who stop coming in October, when the schedule shifts and we can't fix it?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00823": [
+    {
+      "q": "Do I say something about the porch light now, or wait until I've slept and see if it still bothers me?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00152": [],
+  "POP-01082": [
+    {
+      "q": "Why did they take Clark Saryan over me when I had the numbers?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01185": [],
+  "POP-00091": [
+    {
+      "q": "How do I tell my wife and Carter I'm tired, when the milk is the easier thing to say?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Can I just get out of this apartment without having to explain why I need to?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01155": [
+    {
+      "q": "Is this where my family belongs, or was it just one good Easter morning?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01149": [],
+  "POP-01177": [
+    {
+      "q": "Where did the story that I moved actually come from?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01240": [
+    {
+      "q": "Fruitvale's been home. How do I pack that up and leave it behind for Toronto?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00693": [
+    {
+      "q": "I should probably ask DeShawn how he's actually doing, but is a nod and a chat enough for now?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00513": [
+    {
+      "q": "Does the city actually listen, or was this one patch just luck? And am I being nosy about the new neighbors?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-01066": [
+    {
+      "q": "Will they leave enough room for the people who built the walls, or just the ones taking selfies?",
+      "cy": 119,
+      "status": "open"
+    },
+    {
+      "q": "Who gets to decide whose story stays in the brick when the next coat of paint goes on?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00738": [],
+  "POP-01158": [],
+  "POP-00535": [],
+  "POP-01259": [
+    {
+      "q": "Was signing Lake Merritt smart, or just my dad's ghost talking? I can't tell, and the West Oakland rent is already eatin",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00845": [
+    {
+      "q": "Is Emiko really holding up okay, or is she just running on empty? Did she ever get the dish?",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00774": [
+    {
+      "q": "Are Rosario and I drifting, or just resting? I keep meaning to check in and haven't.",
+      "cy": 119,
+      "status": "open"
+    }
+  ],
+  "POP-00318": [],
+  "POP-00856": [],
+  "POP-01173": [
+    {
+      "q": "Will Benji Dillon sign or retire, and will these arms hold up for another run?",
+      "cy": 120,
+      "status": "open"
+    }
+  ]
+}

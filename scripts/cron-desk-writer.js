@@ -737,37 +737,13 @@ function callAnthropicDirect(payloadObj, opts) {
   })();
 }
 
+// infrastructure.21 Task 2 cut 1 (D1): the OpenRouter call lives in lib/openRouterLoop.js; this file keeps its Claude-direct
+// route in front of it (GODWORLD_CLAUDE_DIRECT, above), and hands this function to the lib loop as `callRaw`, so the
+// switch holds for every caller of this file's loop.
+const orLoop = require('../lib/openRouterLoop');
 function callOpenRouterRaw(payloadObj, opts) {
   if (claudeDirect(payloadObj.model)) return callAnthropicDirect(payloadObj, opts);
-  const timeoutMs = opts && opts.timeoutMs;
-  // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off
-  if (/^deepseek\/deepseek-v4/.test(payloadObj.model) && !payloadObj.reasoning) payloadObj = Object.assign({ reasoning: { enabled: false } }, payloadObj);
-  return new Promise((resolve, reject) => {
-    const payload = JSON.stringify(Object.assign({ user: require('../lib/orKey').tagFor(opts && opts.cls) }, payloadObj));   // the class as the request's user (Task 3)
-    const req = https.request({
-      hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(payload),
-        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor(opts && opts.cls),   // infrastructure.21 Task 3: the class's key
-        'HTTP-Referer': 'https://godworld.local',
-        'X-Title': 'GodWorld headless desk-writer test'
-      }
-    }, (res) => {
-      let data = '';
-      res.on('data', c => (data += c));
-      res.on('end', () => {
-        try {
-          const j = JSON.parse(data);
-          if (j.error) return reject(new Error('OpenRouter: ' + (j.error.message || JSON.stringify(j.error))));
-          resolve(j);
-        } catch (e) { reject(new Error('OpenRouter parse: ' + e.message + ' | ' + data.slice(0, 300))); }
-      });
-    });
-    req.on('error', reject);
-    if (timeoutMs) req.setTimeout(timeoutMs, () => req.destroy(new Error('OpenRouter: no response within ' + timeoutMs + 'ms')));
-    req.write(payload); req.end();
-  });
+  return orLoop.callOpenRouterRaw(payloadObj, opts);
 }
 
 // ---------------------------------------------------------------------------
@@ -791,7 +767,7 @@ const OPENROUTER_TOOLS = [
 // pipeline.76 — the stats surface: a dossier player's season lines and the rates worked in code,
 // the same lines and arithmetic as the data-desk slice (buildMarburySlice), so the memo still
 // does no arithmetic of its own.
-const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. A player no current card holds answers from the older dossiers (season lines and the rates worked from them). Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
+const DOSSIER_TOOL = { type: 'function', function: { name: 'dossier_read', description: 'Read one player\'s card: profile, ratings, every season on file, career, contract by year, roster status and options, awards. Optional season narrows to one year.', parameters: { type: 'object', properties: { player: { type: 'string', description: 'player name, e.g. "Arturo Ramos"' }, season: { type: 'string', description: 'optional four-digit year' } }, required: ['player'] } } };
 const UNDOCKED_HISTORY_TOOL = { type: 'function', function: { name: 'undocked_history', description: 'Earlier gate-approved UNDOCKED feed episodes. An exact pilot name narrows by citizen identity; omit it for the show-wide recent record. beforeCycle pages to earlier nights. The current Cycle is excluded.', parameters: { type: 'object', properties: { pilot: { type: 'string', description: 'optional exact pilot name from the show' }, beforeCycle: { type: 'integer', description: 'optional earlier Cycle for paging' } }, required: [] } } };
 const NIA_CITIZEN_TOOL = { type: 'function', function: { name: 'citizen_lookup', description: 'Exact ledger profile for a named pilot or other citizen; no life-history thread.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } } };
 function isNiaSeat(persona) { return persona === 'nia-rook' || persona === 'nia-rook-weekly'; }
@@ -956,47 +932,21 @@ const MEMORY_TOOLS = [
 ];
 
 // Returns { text, lines:[{text, src}] } — lines are the fact candidates (pipeline.76).
-function toolDossierRead(input, opts) {
-  const want = String(input && input.player || '').trim().toLowerCase();
+// engine.394 Task 5 (the cards everywhere): every caller reads the team cards (output/gridiron/cards.json) —
+// profile, ratings, every season, contract by year, options, awards. The September dossier mirror is no longer read.
+function toolDossierRead(input) {
+  const want = String(input && input.player || '').trim();
   const season = String(input && input.season || '').trim();
   if (!want) return { text: 'dossier_read needs a player name.', lines: [] };
-  // pipeline.111 (Anthony step 3): a seat that holds the team cards (seatDossier) reads them first — profile, ratings,
-  // every season, contract by year, options, awards (output/gridiron/cards.json); a player no current card holds falls
-  // back to the older dossiers below. Every other reader (Hal, Marbury on their own paths) keeps the older dossiers as
-  // before: their prompts promise worked rates and their blockers bar ratings and contracts (agy step 3 #1).
-  if (opts && opts.cards) try {
-    const G = require('./gridiron');
-    const hit = G.cardFor(input.player);
-    if (hit && hit.ambiguous) return { text: '"' + input.player + '" matches ' + hit.ambiguous.length + ' cards: ' + hit.ambiguous.join(', ') + '. Ask again by full name.', lines: [] };
-    if (hit && hit.staff) return { text: hit.staff + '.', lines: [] };
-    if (hit) {
-      const src = 'tool:dossier_read:' + hit.name + (season ? ':' + season : '') + ' (team card)';
-      const lines = G.cardLines(hit, season || null).map((text) => ({ text, src }));
-      return { text: lines.map((l) => l.text).join('\n'), lines };
-    }
-  } catch (e) { /* no team cards on disk: the older dossiers answer */ }
   try {
-    const M = require('./buildMarburySlice');
-    const mirror = JSON.parse(fs.readFileSync(path.join(ROOT, 'output', 'player_truesource_mirror.json'), 'utf8'));
-    const cards = Object.values(mirror).map(M.parseCard).filter(Boolean);
-    // codex pipeline.76 #4: exact name, or a partial that matches exactly one card; never the first of many.
-    let card = cards.find(c => c.name.toLowerCase() === want);
-    if (!card) {
-      const hits = cards.filter(c => c.name.toLowerCase().includes(want) || want.includes(c.name.toLowerCase()));
-      if (hits.length > 1) return { text: '"' + input.player + '" matches ' + hits.length + ' dossiers: ' + hits.map(c => c.name).join(', ') + '. Ask again by full name.', lines: [] };
-      card = hits[0];
-    }
-    if (!card) return { text: 'No dossier for "' + input.player + '". Dossiers on file: ' + cards.map(c => c.name).join(', '), lines: [] };
-    const src = 'tool:dossier_read:' + card.name + (season ? ':' + season : '');
-    const seasons = season ? card.seasons.filter(x => x.year === season) : card.seasons;
-    if (!seasons.length) return { text: card.name + ' has no ' + season + ' season on the dossier. Seasons: ' + card.seasons.map(x => x.year).join(', '), lines: [] };
-    const lines = [{ text: card.name + ' — ' + [card.position, card.team].filter(Boolean).join(', ') + '; ' + card.seasons.length + ' season' + (card.seasons.length === 1 ? '' : 's') + ' on the dossier', src }];
-    for (const x of seasons) lines.push({ text: card.name + ' ' + M.seasonLine(card, x), src });
-    for (const x of seasons) {
-      const r = M.rateLine(card, x);
-      if (r) lines.push({ text: card.name + ' ' + r + ' (worked from the season line)', src });
-    }
-    return { text: lines.map(l => l.text).join('\n'), lines };
+    const G = require('./gridiron');
+    const hit = G.cardFor(want);
+    if (hit && hit.ambiguous) return { text: '"' + want + '" matches ' + hit.ambiguous.length + ' cards: ' + hit.ambiguous.join(', ') + '. Ask again by full name.', lines: [] };
+    if (hit && hit.staff) return { text: hit.staff + '.', lines: [] };
+    if (!hit) return { text: 'No team card for "' + want + '".', lines: [] };
+    const src = 'tool:dossier_read:' + hit.name + (season ? ':' + season : '') + ' (team card)';
+    const lines = G.cardLines(hit, season || null).map((text) => ({ text, src }));
+    return { text: lines.map((l) => l.text).join('\n'), lines };
   } catch (e) { return { text: '(dossier read failed: ' + e.message + ')', lines: [] }; }
 }
 
@@ -1009,8 +959,30 @@ function toolCitizenLookup(input) {
   } catch (e) { return '(citizen lookup failed: ' + e.message + ')'; }
 }
 
-// The feed's private rows (engine.338) off a raw read of Oakland_Sports_Feed; any other tab as read.
+// p133 (2026-12-11): the census's split between the residents the city's measuring firm follows by name and the rest
+// never reaches a reader — a reader is a life in the world and is handed the city's numbers only. The dump and the sheet
+// keep the columns; the reporters' and the workers' sheet_read (workerWake.sheetRead) both come through here.
+// PopulationBasis goes with them: its unallocated rows read "tracked-outside-table".
+const CENSUS_SPLIT_COLS = ['TrackedIntakes', 'OtherResidentIntakes', 'TrackedOccupancy', 'OtherResidentOccupancy', 'PopulationBasis', 'ModelShortBy'];
+function crimeEngineColsOff(data) {
+  if (!Array.isArray(data) || !data.length) return data;
+  if ((data[0] || []).indexOf('ReportedIncidents') < 0) return data;   // before the engine writes the reported pair: as it was
+  const { CRIME_ENGINE_COLS } = require('./beatSliceKit');
+  const drop = new Set(CRIME_ENGINE_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
+  return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;
+}
+function censusSplitOff(data) {
+  if (!Array.isArray(data) || !data.length) return data;
+  const drop = new Set(CENSUS_SPLIT_COLS.map(c => (data[0] || []).indexOf(c)).filter(i => i >= 0));
+  return drop.size ? data.map(r => (r || []).filter((_, i) => !drop.has(i))) : data;
+}
+// The feed's private rows (engine.338) off a raw read of Oakland_Sports_Feed; the census split (p133) off
+// Care_Justice_Census; any other tab as read.
 function privateRowsOff(tab, data) {
+  if (tab === 'Care_Justice_Census') return censusSplitOff(data);
+  // engine.399 (builder 2026-12-12, "A,"): the crime tab without the engine's IncidentCount, ClearanceRate, ReportingRate —
+  // the reporters' and the workers' sheet_read both come through here
+  if (tab === 'Crime_Metrics') return crimeEngineColsOff(data);
   if (tab !== 'Oakland_Sports_Feed' || !Array.isArray(data) || !data.length) return data;
   const fp = require('../lib/feedPrivacy');
   const it = (data[0] || []).indexOf('EventTrigger');
@@ -1203,7 +1175,7 @@ async function execOpenRouterTool(name, input, memCtx, cycleNow) {
   if (name === 'undocked_history') return isNiaSeat(PERSONA)
     ? require('./undockedHistory').readHistory(input, cycleNow)
     : 'undocked_history is only available to Nia Rook';
-  if (name === 'dossier_read') return toolDossierRead(input, { cards: SEAT_DOSSIER });
+  if (name === 'dossier_read') return toolDossierRead(input);
   if (name === 'memory_note' && memCtx && memCtx.dryNote) return 'noted (test run — not saved): ' + String(input && input.note || '').slice(0, 200);
   if (name === 'canon_recall') return toolCanonRecall(input);
   if (name === 'canon_search') return toolSearchWorld({ query: input.query });
@@ -1215,71 +1187,21 @@ async function execOpenRouterTool(name, input, memCtx, cycleNow) {
   return 'unknown tool ' + name;
 }
 
-// Bounded explore-then-compose loop. Returns { text, usageIn, usageOut, trace }.
-// trace: [{tool, input, resultChars}] — read-only tools only, cap enforced.
-function resolveMaxToolCalls(value) {
-  return Number.isInteger(value) && value >= 0 ? value : 6;
-}
+// Bounded explore-then-compose loop — lib/openRouterLoop.js (infrastructure.21 Task 2 cut 1, D1), with this file's
+// defaults: the run's model and token cap, the newsroom toolset (plus the memory pair with opts.memCtx), the newsroom
+// executor, and the raw call with the Claude-direct route. Returns { text, usageIn, usageOut, thinkingOut, trace,
+// billedUsd, finishReason }; every opt the lib takes passes through.
+const resolveMaxToolCalls = orLoop.resolveMaxToolCalls;
 
 async function openRouterToolLoop(opts) {
-  const model = opts.model || MODEL;
-  // Zero is a deliberate fail-closed budget for typed Packet runs. Do not use
-  // truthiness here: `0 || 6` silently re-enables the live research tools.
-  const maxCalls = resolveMaxToolCalls(opts.maxToolCalls);
   // memCtx {popId, cycle}: enables the reporter's own-page memory tool pair.
-  const toolset = opts.toolset || (opts.memCtx ? OPENROUTER_TOOLS.concat(MEMORY_TOOLS) : OPENROUTER_TOOLS);
-  const messages = [{ role: 'system', content: opts.system }, { role: 'user', content: opts.user }];
-  const trace = [];
-  // civic.47 M1: opts.exec replaces the desk tool executor (another seat's
-  // tools), opts.resultCap overrides the 8,000-character tool-result cut
-  // (Infinity = whole result), opts.body adds request fields (reasoning,
-  // usage accounting), opts.timeoutMs bounds each request. Omitted: as before.
-  const resultCap = opts.resultCap != null ? opts.resultCap : 8000;
-  let usageIn = 0, usageOut = 0, calls = 0, billedUsd = 0, billed = true;
-  let thinkingOut = 0;   // pipeline.111: the reasoning tokens inside usageOut (a seat with seatReasoning)
-  for (let turn = 0; turn < maxCalls + 2; turn++) {
-    const toolsOn = calls < maxCalls;
-    const j = await callOpenRouterRaw({
-      model, max_tokens: opts.maxTokens || MAX_TOKENS, messages,
-      ...(opts.body || {}),
-      ...(toolsOn ? { tools: toolset } : {}),
-      ...(toolsOn && opts.forceFirstTool && calls === 0 ? { tool_choice: 'required' } : {})
-    }, { timeoutMs: opts.timeoutMs, cls: opts.cls });   // opts.cls: the wake class billed (lib/orKey)
-    const choice = (j.choices && j.choices[0]) || {};
-    const msg = choice.message || {};
-    const u = j.usage || {};
-    usageIn += u.prompt_tokens || 0; usageOut += u.completion_tokens || 0;
-    thinkingOut += (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0;
-    if (typeof u.cost === 'number') billedUsd += u.cost; else billed = false;
-    const usageCost = () => ({ billedUsd: billed ? +billedUsd.toFixed(4) : null, finishReason: choice.finish_reason || null });
-    if (toolsOn && Array.isArray(msg.tool_calls) && msg.tool_calls.length) {
-      messages.push(msg);
-      for (const tc of msg.tool_calls) {
-        let input = {};
-        try { input = JSON.parse(tc.function.arguments || '{}'); } catch (_) {}
-        const raw = calls < maxCalls
-          ? await (opts.exec ? opts.exec(tc.function.name, input) : execOpenRouterTool(tc.function.name, input, opts.memCtx, opts.cycle))
-          : 'tool budget exhausted — compose from what you have.';
-        // dossier_read returns { text, lines }; every other tool returns its text.
-        const result = String(raw && typeof raw === 'object' ? raw.text : raw);
-        calls++;
-        trace.push({ tool: tc.function.name, input, resultChars: result.length,
-          ...(opts.traceResults ? { resultHead: result.slice(0, 600) } : {}),
-          ...(opts.keepResults ? { result, lines: raw && typeof raw === 'object' ? raw.lines : null } : {}) });
-        messages.push({ role: 'tool', tool_call_id: tc.id, content: cap(result, resultCap) });
-      }
-      continue;
-    }
-    // opts.answerLateToolCalls (the worker wake only): a model that asks for a read after its reads are spent is told so
-    // and asked again, in place of its half-sentence being returned as its reply (2026-11-16, the emergency director).
-    if (!toolsOn && opts.answerLateToolCalls && Array.isArray(msg.tool_calls) && msg.tool_calls.length) {
-      messages.push(msg);
-      for (const tc of msg.tool_calls) messages.push({ role: 'tool', tool_call_id: tc.id, content: opts.answerLateToolCalls });
-      continue;
-    }
-    return { text: msg.content || '', usageIn, usageOut, thinkingOut, trace, ...usageCost() };
-  }
-  return { text: '', usageIn, usageOut, thinkingOut, trace, billedUsd: billed ? +billedUsd.toFixed(4) : null, finishReason: 'tool-turns-exhausted' };
+  return orLoop.openRouterToolLoop(Object.assign({}, opts, {
+    model: opts.model || MODEL,
+    maxTokens: opts.maxTokens || MAX_TOKENS,
+    toolset: opts.toolset || (opts.memCtx ? OPENROUTER_TOOLS.concat(MEMORY_TOOLS) : OPENROUTER_TOOLS),
+    exec: opts.exec || ((name, input) => execOpenRouterTool(name, input, opts.memCtx, opts.cycle)),
+    callRaw: opts.callRaw || callOpenRouterRaw,
+  }));
 }
 
 // OpenRouter compose call (kept for the scorer + fact-selection callers).
@@ -2011,7 +1933,7 @@ if (require.main === module) {
   main().catch(err => { log.error('Fatal: ' + err.message); process.exit(1); });
 }
 
-module.exports = { privateRowsOff,
+module.exports = { privateRowsOff, CENSUS_SPLIT_COLS,
   UNDOCKED_HISTORY_TOOL,   // pipeline.111: Nia's seat-file morning
   toolMemoryRecall, MEMORY_TOOLS, DOSSIER_TOOL,   // pipeline.111: a seat's own memory (seatMemory)
   toolDossierRead, // pipeline.76

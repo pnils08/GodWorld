@@ -396,6 +396,7 @@ function generateCivicModeEvents_(ctx) {
 
     if (mode !== "CIVIC") continue;
     if (status === "inactive" || status === "deceased" || status === "traded" || status === "pending" || status === "detained") continue; // engine.254: custody cannot participate
+    if (typeof careGroupOf_ === 'function' && careGroupOf_(status, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     if (!first || !popId) continue;
 
     // Hospitalized/recovering citizens get reduced event chance but aren't skipped
@@ -493,7 +494,7 @@ function generateCivicModeEvents_(ctx) {
     var existing = row[iLife] ? row[iLife].toString() : "";
     row[iLife] = existing ? existing + "\n" + line : line;
 
-    if (iLastUpd >= 0) row[iLastUpd] = ctx.now;
+    if (iLastUpd >= 0) row[iLastUpd] = stamp;  // infrastructure.22: in-world, not wall-clock
 
     // Log schema: [Date, POPID, Name, Category, Text, citizenType, cycle]
     if (logSheet) {

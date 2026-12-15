@@ -1,0 +1,26 @@
+== arm a C120: verdict PASS, newEE []
+== arm b C120: verdict PASS, newEE []
+
+== start state a-pre vs b-pre: tabs that differ 0 — one state
+
+== every tab a vs b: identical 84, same but time stamps 6, different 3
+   DIFFERENT: Riley_Digest (rows 118/118, only-a 1, only-b 1); Story_Hook_Deck (rows 2435/2435, only-a 65, only-b 65); World_Config (rows 410/410, only-a 1, only-b 1)
+   SAME-BUT-TIME: Carry_Forward_Store; Citizen_Archive; Engine_Run_Log; Initiative_Tracker; Simulation_Ledger; WorldEvents_Ledger
+  ok   Simulation_Ledger: same header, same rows
+  ok   Simulation_Ledger: the only column that differs is LastUpdated (1077 cells)
+  LastUpdated a: {"date":1068,"C-cycle":7,"in-world":1,"blank":2}  b: {"in-world":1078}
+  ok   b: no new blank LastUpdated cell
+  ok   b: every living ENGINE row carries an in-world LastUpdated (920 rows)
+  ok   b: no deceased row re-stamped by the weekly updater
+  ok   LifeHistory_Log a vs b: IDENTICAL
+  ok   Care_Justice_Census a vs b: IDENTICAL
+  ok   Crime_Metrics a vs b: IDENTICAL
+  ok   Judicial_Ledger a vs b: IDENTICAL
+  ok   Hospital_Ledger a vs b: IDENTICAL
+  ok   City_Treasury a vs b: IDENTICAL
+  ok   Household_Ledger a vs b: IDENTICAL
+  ok   Initiative_Tracker a vs b: SAME-BUT-TIME
+  ok   Dial_Moves a vs b: IDENTICAL
+  Engine_Errors rows: a 11, b 11
+
+READ FAILS 0

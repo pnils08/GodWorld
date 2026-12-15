@@ -331,10 +331,11 @@ function processCitizenUsageIntake_(ss, cycle, cal) {
       cal.sportsSeason        // L  SportsSeason
     ]);
 
-    // If profiled or featured, flag for tier review
-    if (u.usageType === 'profiled' || u.usageType === 'featured') {
-      flagCitizenForTierReview_(ss, u.citizenName, cycle, u.usageType);
-    }
+    // infrastructure.22 (owner 2026-12-13): a profiled / featured usage no longer queues an
+    // Advancement_Intake1 row (flagCitizenForTierReview_ wrote [full name, …, 'pending', note] into
+    // First / Middle / Last / RoleType / Tier / ClockMode / CIV / MED — held as incomplete, or minted
+    // as a second person). This copy keeps its UsageType, so the row reaches the one door next
+    // Cycle: Phase 5 processMediaUsage_ writes the citizen's own line from Citizen_Media_Usage.
   }
 
   // engine.312 R2.1(a): this copy carries no print check (arbitrary intake
@@ -645,20 +646,7 @@ function setupArticleValidation_(sheet) {
   sheet.setColumnWidth(6, 150);
 }
 
-function setupStorylineValidation_(sheet) {
-  // v2.1: Added holiday-related storyline types
-  var types = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['arc', 'question', 'thread', 'mystery', 'developing', 'seasonal', 'festival', 'sports'])
-    .build();
-  sheet.getRange('A2:A100').setDataValidation(types);
-
-  var priorities = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['urgent', 'high', 'normal', 'low', 'background'])
-    .build();
-  sheet.getRange('E2:E100').setDataValidation(priorities);
-
-  sheet.setColumnWidth(2, 300);
-}
+// setupStorylineValidation_ — removed pipeline.134 (2026-12-13): no caller; the Storyline_Tracker tab it set up is gone.
 
 function setupUsageValidation_(sheet) {
   var types = SpreadsheetApp.newDataValidation()
@@ -740,30 +728,6 @@ function logCulturalMention_(ss, cycle, journalist, entityName, cal) {
     cal.season, cal.holiday, cal.holidayPriority,
     cal.isFirstFriday, cal.isCreationDay, cal.sportsSeason, cal.month
   ]);
-}
-
-
-function flagCitizenForTierReview_(ss, citizenName, cycle, usageType) {
-  // Add to Advancement_Intake1 if profiled/featured
-  var advSheet = ss.getSheetByName('Advancement_Intake1');
-  if (!advSheet) return;
-
-  // Check if already flagged
-  var data = advSheet.getDataRange().getValues();
-  for (var i = 1; i < data.length; i++) {
-    if (data[i][0] === citizenName || data[i][1] === citizenName) {
-      // Already in list, update notes
-      var notesCol = data[0].indexOf('Notes');
-      if (notesCol === -1) notesCol = data[0].length - 1;
-      var existingNotes = data[i][notesCol] || '';
-      advSheet.getRange(i + 1, notesCol + 1).setValue(existingNotes + ' [Media ' + usageType + ' C' + cycle + ']');
-      return;
-    }
-  }
-
-  // Add new entry
-  advSheet.appendRow([citizenName, '', '', '', '', '', 'pending', 'Media ' + usageType + ' C' + cycle]);
-  Logger.log('flagCitizenForTierReview_: ' + citizenName + ' flagged for tier review');
 }
 
 

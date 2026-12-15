@@ -1,0 +1,87 @@
+{
+ "header": [
+  "Kind",
+  "PoolKey",
+  "Slot",
+  "Text",
+  "Weight",
+  "Conditions",
+  "Tags",
+  "Grain",
+  "Active"
+ ],
+ "rows": [
+  {
+   "row": 22,
+   "pool": "work.community-organizer",
+   "text": "translated a landlord dispute into three sentences the whole room could rally behind",
+   "active": "yes"
+  },
+  {
+   "row": 123,
+   "pool": "econ.tight",
+   "text": "stretched the grocery list across two stores for the better prices",
+   "active": "yes"
+  },
+  {
+   "row": 124,
+   "pool": "econ.tight",
+   "text": "patched a jacket sleeve instead of replacing it and called it fine",
+   "active": "yes"
+  },
+  {
+   "row": 125,
+   "pool": "econ.tight",
+   "text": "split a bill three ways down to the coin and made it work",
+   "active": "yes"
+  },
+  {
+   "row": 126,
+   "pool": "econ.tight",
+   "text": "put half the paycheck toward the past-due notice and breathed easier",
+   "active": "yes"
+  },
+  {
+   "row": 127,
+   "pool": "econ.middle",
+   "text": "weighed a weekend trip against the water heater and picked the water heater",
+   "active": "yes"
+  },
+  {
+   "row": 129,
+   "pool": "econ.middle",
+   "text": "moved money between two accounts to cover a bill without anyone noticing",
+   "active": "yes"
+  },
+  {
+   "row": 183,
+   "pool": "econ.tight",
+   "text": "calculated the exact total of the groceries before reaching the register to avoid any surprises",
+   "active": "yes"
+  },
+  {
+   "row": 184,
+   "pool": "econ.tight",
+   "text": "ignored the check engine light for another week because rent was due on Tuesday",
+   "active": "yes"
+  },
+  {
+   "row": 376,
+   "pool": "civicRole.business.down",
+   "text": "A merchant in {hood} cornered them about rent and thin foot traffic.",
+   "active": "yes"
+  },
+  {
+   "row": 564,
+   "pool": "civicRole.everyday.down",
+   "text": "Someone in {hood} said they would leave the block if they could afford to, and let that sit.",
+   "active": "yes"
+  },
+  {
+   "row": 811,
+   "pool": "lifeEvent.home.down.M",
+   "text": "An unexpected bill emptied the house fund they had been building for {hood}.",
+   "active": "yes"
+  }
+ ]
+}

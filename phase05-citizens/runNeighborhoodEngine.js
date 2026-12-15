@@ -333,6 +333,11 @@ function runNeighborhoodEngine_(ctx) {
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState'); // engine.32 T5 — Out-and-About dial -> neighborhood-event frequency
   var iStatus = idx('Status'); // engine.67 step 4 (S325) — engine had NO status read; the gone drew neighborhood drift
+  // infrastructure.22: LifeHistory and LastUpdated are written unguarded below; a missing column made
+  // row[-1] = ... a silent loss. Refused by name before any row moves.
+  if (iLife < 0 || iLastUpdated < 0) {
+    throw new Error('runNeighborhoodEngine_: Simulation_Ledger missing ' + [iLife < 0 ? 'LifeHistory' : '', iLastUpdated < 0 ? 'LastUpdated' : ''].filter(String).join(', '));
+  }
 
   // engine.99 Cohort 2 — core-sim hoods from Neighborhood_Map CoreSimRank (ADR-0016)
   var neighborhoods = getCoreSimNeighborhoods_(ctx);
@@ -520,6 +525,7 @@ function runNeighborhoodEngine_(ctx) {
     if (iStatus >= 0) {
       var nbStatus = (row[iStatus] || '').toString().trim().toLowerCase();
       if (nbStatus === 'deceased' || nbStatus === 'inactive' || nbStatus === 'traded' || nbStatus === 'pending') continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(nbStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -533,7 +539,7 @@ function runNeighborhoodEngine_(ctx) {
       if (iNeighborhood >= 0) {
         row[iNeighborhood] = neighborhood;
       }
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
       assignmentsCount++;
     }
 
@@ -692,18 +698,20 @@ function runNeighborhoodEngine_(ctx) {
       var entry = picked.t;
       var entryDial = picked.d;
 
-      // engine.176 (S438): a hood under PERSISTED pressure (Neighborhood_Map via
+      // engine.176 (S438): a hood over the PERSISTED crime bar (Neighborhood_Map via
       // S.neighborhoodState — never the same-cycle pulse) tints this citizen's
       // neighborhood line to a pressure tag instead of the ordinary sociability
       // line. Claims the citizen's one pressure tag for the cycle (Neighborhoods
       // runs before Career/Money/Migration), so the collision emitters skip.
+      // engine.403 (ruled 2026-12-12): the hood's HousingPressure is housing demand and
+      // never tints — it used to, at dialHoodPressureBar (39 lines at C119, none from
+      // crime). That World_Config key now has no reader. Crime is the one trigger left.
       var hoodSt = S.neighborhoodState ? S.neighborhoodState[neighborhood] : null;
-      if (hoodSt && ((Number(hoodSt.housingPressure) >= pressureBar_(ctx, 'dialHoodPressureBar')) ||
-                     (Number(hoodSt.crimeIndex) >= hoodCrimeBar_(ctx, S)))) {
+      if (hoodSt && (Number(hoodSt.crimeIndex) >= hoodCrimeBar_(ctx, S))) {
         var tintTag = emitPressureTag_(ctx, row, iLife, String(row[iPopID] || ''), 'hood', pressureText_('hood', cycle + r),
           { name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(), hood: neighborhood });
         if (tintTag) {
-          row[iLastUpdated] = ctx.now;
+          row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
           neighborhoodDriftEvents.push({ citizen: (row[iFirst] + " " + row[iLast]).trim(), neighborhood: neighborhood, event: pressureText_('hood', cycle + r), tag: tintTag });
           globalEvents++;
           S.eventsGenerated = (S.eventsGenerated || 0) + 1;
@@ -738,7 +746,7 @@ function runNeighborhoodEngine_(ctx) {
       var line = stamp + " — [" + eventTag + "] " + entry;
 
       row[iLife] = existing ? existing + "\n" + line : line;
-      row[iLastUpdated] = ctx.now;
+      row[iLastUpdated] = stamp;  // infrastructure.22: in-world, not wall-clock
 
       // Log to LifeHistory_Log
       queueAppendIntent_(

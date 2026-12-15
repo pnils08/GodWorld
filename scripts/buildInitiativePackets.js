@@ -54,12 +54,11 @@ const INITIATIVE_CONFIG = {
     packetKey: 'stabilization_fund',
     officeName: 'Office of Economic and Workforce Development (OEWD)',
     policyDomains: ['economic', 'housing', 'workforce'],
-    // Low-income neighborhoods with displacement pressure
     neighborhoods: ['West Oakland', 'East Oakland', 'Fruitvale', 'San Antonio', 'Coliseum', 'Elmhurst', 'Brooklyn'],
     // Citizens directly linked to this initiative (applicants, stakeholders)
     linkedCitizens: ['POP-00772'], // Beverly Hayes — first applicant
     budgetField: 'Budget',
-    description: 'Neighborhood Stabilization Fund — $28M for housing stability, small business support, and workforce development in displacement-risk neighborhoods'
+    description: 'West Oakland Stabilization Fund — $28M economic fund for West Oakland, passed 6-3 in Cycle 78; while it pays out, the city\'s economy reading in West Oakland rises'
   },
   'INIT-002': {
     agentName: 'oari',

@@ -8,10 +8,11 @@ const fs = require('fs');
 const path = require('path');
 const HERE = __dirname;
 const ROOT = '/root/GodWorld';
+const SFX = process.argv[2] ? '-' + process.argv[2].replace(/[^a-z0-9]/g, '') : '';   // `node summarize.js food` reads runs-food.tsv
 const nameCheck = require(ROOT + '/scripts/canon-name-check');
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rows = fs.readFileSync(path.join(HERE, 'runs.tsv'), 'utf8').split('\n').filter(Boolean).map(l => {
+const rows = fs.readFileSync(path.join(HERE, 'runs' + SFX + '.tsv'), 'utf8').split('\n').filter(Boolean).map(l => {
   const [persona, cycle, model, dir] = l.split('\t');
   return { persona, cycle, model, dir };
 });
@@ -43,7 +44,7 @@ function readRun(r) {
 }
 
 const results = rows.map(readRun);
-fs.writeFileSync(path.join(HERE, 'results.json'), JSON.stringify(results, null, 2));
+fs.writeFileSync(path.join(HERE, 'results' + SFX + '.json'), JSON.stringify(results, null, 2));
 
 const seats = [...new Set(results.map(r => r.persona))];
 const sections = seats.map(p => {
@@ -72,5 +73,5 @@ summary{cursor:pointer;font-weight:600;margin:.4rem 0}.err{color:#a00}h2{margin-
 </style></head><body><h1>Writing trial — citizen models on three desks</h1>
 <p>Each desk's real day, written once on the seat's own model and once on each of the six citizen models, in the test shell (nothing published, no fact-check gate on either side; both sides can recall the reporter's own memory, neither writes to it; Anthony's seat thinks at medium on every model, as it runs live). Cost is the provider's bill per piece.</p>
 ${sections}</body></html>`;
-fs.writeFileSync(path.join(HERE, 'page.html'), html);
+fs.writeFileSync(path.join(HERE, 'page' + SFX + '.html'), html);
 console.log('results.json + page.html: ' + results.length + ' runs, ' + results.filter(r => r.ok).length + ' pieces');

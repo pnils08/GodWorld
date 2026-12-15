@@ -100,6 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | engine.384 | Home sale, purchase, settled-in on cell and log; forced-sale words; verdict by hood direction (ruled 12-14). Built on e384-home-records; bench, PROD | in-progress | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.412 | Rent-burden crisis hook off, dissolution hook plain, two rent-strain lines out (ruled 12-14). Built on e412-hardship-words; bench after engine.384 | in-progress | engine-sheet | branch `e412-hardship-words` |
+| engine.411 | Move reason 'rent', never cost / displaced; the risk number retired (ruled 12-14). Built on e411-move-reasons (on e384); bench, PROD, 20 stamps on live | in-progress | engine-sheet | branch `e411-move-reasons` |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
@@ -110,7 +111,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.411 | Retire the move reasons 'cost' and 'displaced' and what feeds them (opened 12-14: a move is up or down). Plan to him first | ready | engine-sheet | `phase05-citizens/migrationTrackingEngine.js` ~:838-860 · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

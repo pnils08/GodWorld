@@ -101,12 +101,12 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | infrastructure.21 | Model map by class. Task 2 done 12-14. Media off Sonnet; 3 Sonnet seats on the credit. Reads: Tue 2026-12-15 06:15+18:15, Thu 12-17 credit, Fri 12-18 food trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
+| pipeline.135 | What a citizen is asked: every wake question from their own week and record. Plan drafted; his calls next, then agy | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| pipeline.135 | What a citizen is asked: the wakes' whole question system, each question true to that citizen's life (hard-coded rent questions seen). Plan at pickup | ready | research-build | plan at pickup (the citizen wake prompt, perception and frame libs) |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

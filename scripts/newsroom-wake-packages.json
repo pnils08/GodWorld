@@ -81,6 +81,7 @@
       "beatDomain": "CIVIC"
     },
     "packetContract": "v2",
+    "anthropicDirect": ["angle", "write"],
     "models": {
       "angle": {
         "provider": "openrouter",
@@ -280,6 +281,7 @@
       "beatDomain": "SPORTS_ANALYTICS"
     },
     "packetContract": "v2",
+    "anthropicDirect": ["angle", "write"],
     "models": {
       "angle": {
         "provider": "openrouter",
@@ -389,6 +391,7 @@
       "beatDomain": "SPORTS_HISTORY"
     },
     "packetContract": "v2",
+    "anthropicDirect": ["write"],
     "models": {
       "angle": {
         "provider": "openrouter",

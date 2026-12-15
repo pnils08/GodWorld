@@ -56,6 +56,19 @@ function validatePackage(key, value) {
         ' only; the report answer is spoken on the citizen\'s own model)');
     }
   }
+  // infrastructure.21 Task 11 (ruled 2026-12-14): anthropicDirect names the stages sent to the Anthropic API; each must be a
+  // model stage whose model is an anthropic/* model.
+  if (value && value.anthropicDirect !== undefined) {
+    const ad = value.anthropicDirect;
+    if (!Array.isArray(ad) || !ad.length || ad.some(st => !MODEL_STAGES.includes(st)) || new Set(ad).size !== ad.length) {
+      errors.push('anthropicDirect must be a list of model stages (' + MODEL_STAGES.join(', ') + ')');
+    } else {
+      for (const st of ad) {
+        const m = value.models && value.models[st] && value.models[st].model;
+        if (!/^anthropic\//.test(String(m || ''))) errors.push('anthropicDirect: models.' + st + ' is not an anthropic/* model');
+      }
+    }
+  }
   // pipeline.75 — a seat whose form is short by design (a Lives notice, a Voices pair) sets its own
   // thin floor; absent, cron-desk-run's 150-word default applies.
   if (value && value.thinFloor !== undefined && !(Number.isInteger(value.thinFloor) && value.thinFloor > 0)) {

@@ -661,7 +661,12 @@ function anthropicCost(modelId, u) {
   const [pin, pout] = inTok > 100000 ? t.long : t.std;
   return ((u.input_tokens || 0) * pin + (u.cache_read_input_tokens || 0) * pin * 0.1 + (u.cache_creation_input_tokens || 0) * pin * 1.25 + (u.output_tokens || 0) * pout) / 1e6;
 }
-function claudeDirect(model) { return process.env.GODWORLD_CLAUDE_DIRECT === '1' && /^anthropic\//.test(String(model || '')); }
+// infrastructure.21 Task 11 (ruled 2026-12-14: the Sonnet writers onto the Anthropic API): a seat's package names the stages
+// that run on the credit (anthropicDirect); the write stage passes --claude-direct to this process, the in-process morning
+// sets it with setClaudeDirect for its own call. Only an anthropic/* model is ever sent direct.
+let CLAUDE_DIRECT_SEAT = process.argv.includes('--claude-direct');
+function setClaudeDirect(on) { CLAUDE_DIRECT_SEAT = !!on; }
+function claudeDirect(model) { return (process.env.GODWORLD_CLAUDE_DIRECT === '1' || CLAUDE_DIRECT_SEAT) && /^anthropic\//.test(String(model || '')); }
 function anthropicModelId(model) { return String(model).replace(/^anthropic\//, '').replace(/(\d)\.(\d)/g, '$1-$2'); }
 function toAnthropicMessages(messages) {
   const out = []; let system = '';
@@ -700,6 +705,14 @@ function callAnthropicDirect(payloadObj, opts) {
   if (payloadObj.tools && payloadObj.tools.length) {
     body.tools = payloadObj.tools.map(t => ({ name: t.function.name, description: t.function.description || '', input_schema: t.function.parameters || { type: 'object', properties: {} } }));
     // forced tool_choice (any/tool) is a 400 on the current Claude models: a first-call lookup is asked for in the prompt, not forced here
+  } else if (messages.some(m => Array.isArray(m.content) && m.content.some(b => b.type === 'tool_use' || b.type === 'tool_result'))) {
+    // The loop's compose turn drops the toolset while the history still holds tool calls. The direct API is sent the tools
+    // those calls named, with tool_choice none (the shape mags-discord-bot's final round sends): the model answers in words.
+    const named = [...new Set(messages.flatMap(m => Array.isArray(m.content) ? m.content.filter(b => b.type === 'tool_use').map(b => b.name) : []))];
+    if (named.length) {
+      body.tools = named.map(name => ({ name, description: '', input_schema: { type: 'object', properties: {} } }));
+      body.tool_choice = { type: 'none' };
+    }
   }
   const effort = payloadObj.reasoning && /^(low|medium|high)$/.test(payloadObj.reasoning.effort || '') ? payloadObj.reasoning.effort : null;
   if (effort) { body.thinking = { type: 'adaptive' }; body.output_config = { effort }; }
@@ -1749,7 +1762,7 @@ async function main() {
         : BYLINE_POPID ? { popId: BYLINE_POPID, cycle }
         : (abPop ? { popId: abPop, cycle, dryNote: true } : null) });
     usageIn += r.usageIn; usageOut += r.usageOut; turns = 1 + r.trace.length;
-    if (typeof r.billedUsd === 'number') console.error('[writer] cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out)');
+    if (typeof r.billedUsd === 'number') console.error('[writer] cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out) via ' + (claudeDirect(MODEL) ? 'anthropic' : 'openrouter'));
     if (SEAT_REASONING) console.error('[writer] thinking ' + SEAT_REASONING + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
     try {
       // codex pipeline.76 #6: one trace per seat — a desk+tag name was overwritten by the next
@@ -1966,4 +1979,5 @@ module.exports = { privateRowsOff, CENSUS_SPLIT_COLS,
   openRouterToolLoop,      // Task 2.5.5 — shared by the wake-1 fact selection (cron-desk-run.js)
   toolSearchWorld,         // pipeline.111 — the seat-file reporter's morning tools (cron-desk-run.js seatMorningPlan)
   callOpenRouterRaw,
+  setClaudeDirect, claudeDirect,
 };

@@ -288,6 +288,10 @@ function deskRoute(desk, persona) {
   if (persona && m[persona]) return m[persona];
   return m[desk] || m._default;
 }
+// infrastructure.21 Task 11 (ruled 2026-12-14): the stages this seat's package sends to the Anthropic API (its Sonnet seats).
+function stageOnCredit(stage) {
+  return !!(ACTIVE_WAKE_PACKAGE && Array.isArray(ACTIVE_WAKE_PACKAGE.anthropicDirect) && ACTIVE_WAKE_PACKAGE.anthropicDirect.includes(stage));
+}
 function stageRoute(desk, persona, stage) {
   return ACTIVE_WAKE_PACKAGE
     ? wakePackages.routeFor(ACTIVE_WAKE_PACKAGE, stage)
@@ -1792,11 +1796,15 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
   const niaExec = (name, input) => name === 'undocked_history' ? require('./undockedHistory').readHistory(input, Number(cycle))
     : name === 'citizen_lookup' ? W.toolCitizenLookup({ name: input && input.name })
     : name === 'canon_recall' ? W.toolCanonRecall(input, Number(cycle)) : 'tool unavailable for Nia Rook';
-  const r = await W.openRouterToolLoop({ cls: 'W3', model, system, user: ask + '\n\nReturn ONLY the JSON requested by packet.output.',
+  W.setClaudeDirect(stageOnCredit('angle'));   // infrastructure.21 Task 11: this seat's morning on the Anthropic API when its package says so
+  let r;
+  try {
+  r = await W.openRouterToolLoop({ cls: 'W3', model, system, user: ask + '\n\nReturn ONLY the JSON requested by packet.output.',
     maxToolCalls: SEAT_MORNING_CALLS, maxTokens, timeoutMs: 180000, ...(seatReasoning() ? { body: { reasoning: { effort: seatReasoning() } } } : {}), toolset: nia ? [W.UNDOCKED_HISTORY_TOOL, W.OPENROUTER_TOOLS.find(t => t.function.name === 'citizen_lookup'), W.CANON_RECALL_TOOL]
       : W.OPENROUTER_TOOLS.concat([W.CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? [W.DOSSIER_TOOL] : [], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : []), exec: nia ? niaExec : exec, traceResults: true });
+  } finally { W.setClaudeDirect(false); }
   if (seatReasoning()) log('morning thinking ' + seatReasoning() + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
-  if (typeof r.billedUsd === 'number') log('morning cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out)');
+  if (typeof r.billedUsd === 'number') log('morning cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out) via ' + (stageOnCredit('angle') && W.claudeDirect(model) ? 'anthropic' : 'openrouter'));
   log('morning tools: ' + r.trace.length + ' call(s)' + (r.trace.length ? ' — ' + r.trace.map(c => c.tool + '(' + JSON.stringify(c.input).slice(0, 60) + ')').join('; ') : ''));
   SEAT_MORNING_TRACE = r.trace.map(({ resultHead, ...rest }) => rest);
   return { popId: asker.popid, name: asker.name, text: r.text,
@@ -3429,6 +3437,7 @@ async function runWrite(assign) {
   if (PACKET_ACTIVE) writerArgs.push('--strict-source-hygiene', '--packet-only');
   if (SEAT_FILE) writerArgs.push('--seat-file', SEAT_FILE);
   if (SEAT_FILE && seatReasoning()) writerArgs.push('--reasoning', seatReasoning());
+  if (stageOnCredit('write')) writerArgs.push('--claude-direct');   // infrastructure.21 Task 11: the write (and a send-back) on the Anthropic API
   if (SEAT_FILE && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true) writerArgs.push('--seat-memory');
   if (SEAT_FILE && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true) writerArgs.push('--seat-dossier');   // pipeline.111: the team cards   // pipeline.111: the seat prompt
   if (SEAT_FILE && angle && Number(angle.workerAsksUsed) > 0) writerArgs.push('--asks-used', String(Number(angle.workerAsksUsed)));   // the ask cap is per wake

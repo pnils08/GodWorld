@@ -1,0 +1,47 @@
+{
+ "business-desk|baseline": {
+  "quotes": 13,
+  "unsourced": []
+ },
+ "business-desk|deepseek/deepseek-v4.1-flash-1017": {
+  "quotes": 12,
+  "unsourced": []
+ },
+ "business-desk|qwen/qwen3.8-flash": {
+  "quotes": 17,
+  "unsourced": [
+   "That 'high mobility' thing everyone's talking about? That's my income disappearing."
+  ]
+ },
+ "business-desk|z-ai/glm-5.3-flash": {
+  "quotes": 9,
+  "unsourced": [
+   "a gap I want closed, not a story I can explain away.",
+   "Three businesses with real revenue on the books, zero reported headcount, and no closure in the archive is a gap I want closed, not a story I can explain away."
+  ]
+ },
+ "business-desk|thinkingmachines/inkling-2-small": {
+  "quotes": 8,
+  "unsourced": []
+ },
+ "anthony-raines|baseline": {
+  "quotes": 0,
+  "unsourced": []
+ },
+ "anthony-raines|deepseek/deepseek-v4.1-flash-1017": {
+  "quotes": 0,
+  "unsourced": []
+ },
+ "anthony-raines|qwen/qwen3.8-flash": {
+  "quotes": 0,
+  "unsourced": []
+ },
+ "anthony-raines|z-ai/glm-5.3-flash": {
+  "quotes": 0,
+  "unsourced": []
+ },
+ "anthony-raines|thinkingmachines/inkling-2-small": {
+  "quotes": 0,
+  "unsourced": []
+ }
+}

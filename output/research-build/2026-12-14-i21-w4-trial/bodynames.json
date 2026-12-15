@@ -1,0 +1,155 @@
+{
+ "business-desk|baseline": {
+  "onLedger": 7,
+  "names": [
+   "Adriana Bello",
+   "Jax Caldera",
+   "Jordan Velez",
+   "Marcus Osei",
+   "Solveig Anand",
+   "Tara Mehta",
+   "Wren Choi"
+  ]
+ },
+ "business-desk|deepseek/deepseek-v4.1-flash-1017": {
+  "onLedger": 6,
+  "names": [
+   "Adriana Bello",
+   "Jordan Velez",
+   "Marcus Osei",
+   "Solveig Anand",
+   "Tara Mehta",
+   "Wren Choi"
+  ]
+ },
+ "business-desk|tencent/hy4-flash": {
+  "onLedger": 0,
+  "names": []
+ },
+ "business-desk|qwen/qwen3.8-flash": {
+  "onLedger": 7,
+  "names": [
+   "Adriana Bello",
+   "Colin Perez",
+   "Jordan Velez",
+   "Marcus Osei",
+   "Solveig Anand",
+   "Tara Mehta",
+   "Wren Choi"
+  ]
+ },
+ "business-desk|z-ai/glm-5.3-flash": {
+  "onLedger": 6,
+  "names": [
+   "Adriana Bello",
+   "Jax Caldera",
+   "Marcus Osei",
+   "Solveig Anand",
+   "Tara Mehta",
+   "Wren Choi"
+  ]
+ },
+ "business-desk|thinkingmachines/inkling-2-small": {
+  "onLedger": 5,
+  "names": [
+   "Adriana Bello",
+   "Marcus Osei",
+   "Solveig Anand",
+   "Tara Mehta",
+   "Wren Choi"
+  ]
+ },
+ "business-desk|minimax/minimax-m3.1-flash": {
+  "onLedger": 0,
+  "names": []
+ },
+ "anthony-raines|baseline": {
+  "onLedger": 3,
+  "names": [
+   "Darrin Davis",
+   "Henry Rivas",
+   "Mike Paulson"
+  ]
+ },
+ "anthony-raines|deepseek/deepseek-v4.1-flash-1017": {
+  "onLedger": 14,
+  "names": [
+   "Arturo Ramos",
+   "Danny Horn",
+   "Darrin Davis",
+   "Eric Taveras",
+   "Henry Calzado",
+   "Henry Rivas",
+   "John Ellis",
+   "Jose Colon",
+   "Leo Valdez",
+   "Marco Fabregas",
+   "Mariano Rosales",
+   "Mike Paulson",
+   "Sergio Aybar",
+   "Travis Coles"
+  ]
+ },
+ "anthony-raines|tencent/hy4-flash": {
+  "onLedger": 0,
+  "names": []
+ },
+ "anthony-raines|qwen/qwen3.8-flash": {
+  "onLedger": 18,
+  "names": [
+   "Anthony Raines",
+   "Antone Bautista",
+   "Arturo Ramos",
+   "Benji Dillon",
+   "Carmen Mesa",
+   "Clark Saryan",
+   "Darrin Davis",
+   "Deacon Seymour",
+   "Fernando Lima",
+   "Henry Rivas",
+   "Hitoki Ka",
+   "Ian Devine",
+   "John Ellis",
+   "Leo Valdez",
+   "Louis Cross",
+   "Mariano Rosales",
+   "Mike Paulson",
+   "Travis Coles"
+  ]
+ },
+ "anthony-raines|z-ai/glm-5.3-flash": {
+  "onLedger": 15,
+  "names": [
+   "Arturo Ramos",
+   "Daniel Yoon",
+   "Danny Horn",
+   "Darrin Davis",
+   "Eric Taveras",
+   "Ernesto Quintero",
+   "Henry Rivas",
+   "Hitoki Ka",
+   "Isley Kelley",
+   "John Ellis",
+   "Leo Valdez",
+   "Mariano Rosales",
+   "Mike Paulson",
+   "Travis Coles",
+   "Vladimir Gonzalez"
+  ]
+ },
+ "anthony-raines|thinkingmachines/inkling-2-small": {
+  "onLedger": 6,
+  "names": [
+   "Anthony Raines",
+   "Daniel Yoon",
+   "Darrin Davis",
+   "Henry Rivas",
+   "John Ellis",
+   "Mark Aitken"
+  ]
+ },
+ "anthony-raines|minimax/minimax-m3.1-flash": {
+  "onLedger": 0,
+  "names": []
+ }
+}

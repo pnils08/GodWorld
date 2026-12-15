@@ -1,0 +1,6 @@
+a {"cells":21,"log":0,"matched":0,"orphanLog":0,"verdicts":15,"badHooks":0}
+b {"cells":21,"log":21,"matched":21,"orphanLog":0,"verdicts":[{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"Lake Merritt","t":"steady","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"Jack London","t":"growth","up":true,"ok":true},{"h":"East Oakland","t":"steady","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"West Oakland","t":"growth","up":true,"ok":true},{"h":"Jack London","t":"growth","up":true,"ok":true},{"h":"Fruitvale","t":"growth","up":true,"ok":true},{"h":"Jack London","t":"growth","up":true,"ok":true}],"badHooks":0}
+ok   b: every in-scope cell line has its one log twin — 21/21, orphan log 0
+ok   b: every settled-in verdict agrees with its hood's trajectory (where the map carries one) — []
+ok   b: no hook with the hardship words — 0
+READ PASS

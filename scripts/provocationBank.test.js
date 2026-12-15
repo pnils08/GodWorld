@@ -341,6 +341,8 @@ console.log('═══ T11 — pipeline.135 fold 2: approved lines, and more of 
   assert('T11i2 too short, too long, unfinished, a dollar figure, a stamp -> not a latch',
     pastSentences(['Too short.', 'W'.repeat(141) + '.', 'a sentence that never ends and keeps going on', 'I banked $5900 and felt lighter about it all.', 'Back in C116 I said it would never change.']).length === 0);
   assert('T11i3 none in front of them -> nothing', only({ pastWords: [] }).tier === 'floor');
+  assert('T11i4 a role-play reflection is never quoted (seen live 2026-12-14)', require('../lib/provocationBank').pastSentences(['*Sipping my coffee, I raise an eyebrow at Diego* \'Still got that knack for bringing up old news, huh?\'', '"Quiet nights are the best nights," she said to me once.']).length === 0);
+  assert('T11i5 a plain past sentence is still quoted', require('../lib/provocationBank').pastSentences(["I keep thinking the bar can run itself if I let it."]).length === 1);
   assert('T11j the new and moved types weigh 1 (standing tier)', ['city_sports', 'holiday_week', 'weather_week', 'carried_question', 'past_words'].every((id) => BANK.filter((t) => t.id === id)[0].tier === 2));
 }
 

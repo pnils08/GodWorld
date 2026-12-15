@@ -96,6 +96,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
+| civic.56 | Older initiatives join the stage ladder: INIT-007 signed at C73, INIT-003 at C86 (ruled 12-14). Build the conversion, bench, live | in-progress | engine-sheet | [[../plans/2026-12-14-older-initiatives-join-the-stage-ladder]] |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
@@ -105,7 +106,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| civic.56 | Older initiatives with no stage (INIT-003, INIT-007): the stall clock never runs, work cannot revive them (opened on his word 12-14). Next: plan to him | ready | engine-sheet | — |
 | engine.403 | Housing demand: all readers settled, LIVE @274. C120 read PASS 2026-12-13 (plan changelog); closed | done-pending-archive | engine-sheet | [[../plans/2026-12-11-housing-pressure-from-what-the-sim-tracks]] |
 | infrastructure.22 | Broken code sweep: stages 141–142 + 147 (media-seen line) LIVE; suite on main 351/0, 51 guard-skipped. Done 2026-12-13 | done-pending-archive | research-build | [[../plans/2026-12-13-broken-code-sweep]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

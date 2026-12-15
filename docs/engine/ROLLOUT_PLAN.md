@@ -18,13 +18,14 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.132 | Crime readers: the explanation approach withdrawn (builder 12-10, a cron is a life); waits on pipeline.133's design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | needs-info | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | research.27 | UNDOCKED stations: Bayline 6 / Oakland 12 seats still open; the wait they named (pipeline.73) closed 12-11. Next: his call on who staffs them | needs-info | research-build | [[../plans/2026-08-07-spacemolt-game-show]] §3.2 + §Post-ship (e)  |
-| infrastructure.21 | Model map by class. Task 2 done 12-14 (all three cuts live). Next: his pick of the next class trial (W3 / W5 / W6 / W9), at the spend unlock | needs-info | research-build | [[../plans/2026-12-03-model-map]] |
+| engine.394 | The sports week reads true: Tasks 1-5 live. Waits on his word on each stance / bag / package line, shown one by one before it lands | needs-info | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.397 | Relationship bonds fix pack LIVE @289 (stage 154). Read C121 Sun 2026-12-20: the seven keys seeded, feuds ended, courtships begun; agy diff review out | live-observing | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | engine.409 | Work lines only for workers: LIVE @288 (stage 153), ECL 1107 / 1605 workers only. Read C121 Sun 2026-12-20: read.js on live, 0 on a citizen without work | live-observing | engine-sheet | [[../plans/2026-12-14-work-lines-only-for-workers]] |
 | engine.408 | Savings count toward a home, still the weekly chance: LIVE @285 (stage 150). Read C121 Sun 2026-12-20: the savings count and the buyers | live-observing | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
 | engine.406 | Married citizens both on the ledger share one household: LIVE @284 (stage 149). Read C121 Sun 2026-12-20: the Ramones in two rows | live-observing | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
@@ -49,7 +50,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.320 | An off-map intake hood refuses the whole queue up front. LIVE @166. C118–C120: every mint on the map, no refusal. Read C121 Sun 2026-12-20 | live-observing | engine-sheet | [[../plans/2026-07-27-employment-living-system]] Task 11 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.95 | Checkpoint/resume LIVE, G-EC101 fixed stage 101. C120 ran unbroken (166.4 s, trim ran, no checkpoint). Read C121 Sun 2026-12-20 | live-observing | engine-sheet | [[../plans/2026-07-31-platform-ceiling-resilience]] §Changelog 2026-11-16 · `output/production_log_run_cycle_c116_gaps.md` §C114–C116 watch re-reads · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | pipeline.125 | UNDOCKED budget LIVE stage 100. C120: 14 episodes aired, 6 pilots; board and week cost not read at the close. Read C121 Sun 2026-12-20 | live-observing | engine-sheet | [[../plans/2026-12-04-undocked-spends-its-budget]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| engine.53 | Organic: the first exchange-line candidate in a street pool. Path live (daily exchanges, street packages); none through C119. Read each Cycle's packets | live-observing | research-build | [[../plans/2026-07-11-agent-exchange-engine]] |
+| engine.53 | Organic: the first exchange-line candidate in a street pool. Path live; none through C120. Read C121 Sun 2026-12-20 | live-observing | research-build | [[../plans/2026-07-11-agent-exchange-engine]] |
 | engine.201 | Fixed-cohort proof: does a dial change produce a different later choice. Not read at the C120 close. Read C121 Sun 2026-12-20 | live-observing | engine-sheet | [[../plans/2026-09-10-inactivity-is-regression]] §BUILD SPEC · `output/production_log_run_cycle_c116_gaps.md` §C114–C116 watch re-reads |
 | engine.197 | Wakes have no rules: the journal drain's share of Mags's dial moves. Not read at the C120 close. Read C121 Sun 2026-12-20 | live-observing | engine-sheet | [[../plans/2026-09-10-inactivity-is-regression]] §Changelog 2026-10-22 · `output/production_log_run_cycle_c116_gaps.md` §C114–C116 watch re-reads |
 | engine.308 | Heritage business cap + cadence (builder 10-22): LIVE PROD stage 21, C113 check PASS. Read: the first opening, Dillon C121 | live-observing | engine-sheet | DEPLOY_HISTORY §PROD stage 21; [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8, engine.308 design; `output/engine_review_c113.md` §C113 re-reads |
@@ -79,7 +80,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.51 | Floor ON 12-07, crons back 12-10. C119 closed with the floor empty; the C120 hall has not run yet. Read C121 Sun 2026-12-20: the floor's first week | live-observing | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | civic.52 | City hall ACTIVE, monitored + debugged (builder 12-10); runs before the fire. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121 | live-observing | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): night clock live 12-11; Fri 12-11 read done. Read Sat 2026-12-12: the clock's first flights | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
-| engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
+| engine.386 | Business tax leaves the firm: LIVE @244; C120 read PASS (285 firms = treasury 98,141,911; desk lines). Read C121 Sun 2026-12-20: owners' draws | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. C120: evening saved (3 hotspots), 120 last-night lines. Read C121 Sun 2026-12-20 (L1). Then Task 9 rows, Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 | engine.381 | Moves without drama: LIVE @257. C120 PASS: 0 errors, 1 move, deck line '1 moved: 1 to a richer neighborhood'. Read C121 Sun 2026-12-20: a busier week | live-observing | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 | engine.295 | Club books + owner's loss LIVE @261. C120 tax day: Oaks books profit −757,827, logged. Read C121 Sun 2026-12-20. Then loss lines (Task 6) | live-observing | research-build | [[../plans/2026-12-11-an-owners-loss-and-the-club-books]] · [[../plans/2026-10-16-the-money-game]] |
@@ -90,17 +91,15 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.398 | Crime has victims LIVE @275. C120: incidents p46/v33/d56, expected 0.36 named, 0 named. Read C121 Sun 2026-12-20: the first named victim | live-observing | research-build | [[../plans/2026-12-13-crime-has-victims]] |
 | pipeline.134 | Storyline loop slim: all tasks done, LIVE stage 147; C120 registry PASS. Read Sat 2026-12-19: Saturday upsert clean, then close | live-observing | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 | pipeline.131 | Reporters get what the sheets hold: all 9 cuts live (Cut 8 merged 12-13). Read Wed 2026-12-16: Ines' first write with Cut 8, then close | live-observing | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
+| pipeline.114 | Flagged piece back to its writer: live 12-11; 12-14 Carmen sent back once (eviction) and staged. Read Wed 2026-12-16: Jax's next piece | live-observing | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
+| engine.375 | A business's week is kept: LIVE @259; C120 read PASS (292/292 cells, desk lines). Read Fri 2026-12-18: Mason's first slice; organic: first owner wake | live-observing | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
-| engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
-| pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
-| engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.375 | A business's week is kept: LIVE @259; the desks and the owner's wake (4b, main 12-12) read it. Read C120 Sun 2026-12-13 | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
-| engine.286 | The wake is a turn: the aim LIVE stage 128 @263 (12-12), inert until a wake writes the word. Next: Task 7, the wake writes it; then the 4-Cycle read | in-progress | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |
+| infrastructure.21 | Model map by class. Task 2 done 12-14. Task 9 now: the writing trial (business, sports, food seats on the six citizen models); agy review, then his spend unlock | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -156,3 +155,4 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.120 | Reporters need to see the new cards (builder 11-28): stat readers read the one-file TrueSource card, then --team-folders --apply. Plan at pickup | ready | engine-sheet | [[../../world-view/README]] §The locker room |
 | run-cycle.c118 | RUN-CYCLE C118 GAP LOG — S798 (engine-sheet), 36 entries, 2 HIGH. G-EC86 cleaned on live 11-29; the gaps are governance.63 | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c118_gaps.md` |
 | engine.389 | People-title loose words: every title ruled 12-09 (R5 adds five moves to e389b); bench and PROD after engine.388 (post-C121); hold release shown first | ready | engine-sheet | [[../plans/2026-12-09-people-title-loose-words]] |
+| engine.286 | The wake is a turn: the aim LIVE stage 128 @263, inert. Next: Task 6 suite at the test unlock, then Task 7 (the wake writes the aim) | ready | research-build | [[../plans/2026-12-11-the-wake-is-a-turn]] · [[../plans/2026-10-08-engine-286-game-of-life-events]] |

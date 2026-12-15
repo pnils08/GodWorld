@@ -1,0 +1,16 @@
+a {"keys":{"bondRomanceCarry":null,"bondRomanceStepChanceOffRecord":null,"bondFeudEndChance":null,"bondFeudTruceShare":null,"bondFeudSeverShare":null,"bondFeudAllyShare":null,"bondAllyBoostScale":null},"at":5.5,"rom":[{"id":"BOND-044E1BEC","pre":10,"now":10}],"ended":[],"feudHooks":0,"romHooks":1,"married":1,"marriedText":["Jorry Cula and Teri Mitchell married in Uptown"],"bondLines":50}
+b {"keys":{"bondRomanceCarry":1,"bondRomanceStepChanceOffRecord":0.1,"bondFeudEndChance":0,"bondFeudTruceShare":0.55,"bondFeudSeverShare":0.35,"bondFeudAllyShare":0.1,"bondAllyBoostScale":0},"at":5.5,"rom":[{"id":"BOND-044E1BEC","pre":10,"now":10}],"ended":[],"feudHooks":0,"romHooks":1,"married":1,"marriedText":["Jorry Cula and Teri Mitchell married in Uptown"],"bondLines":50}
+c {"keys":{"bondRomanceCarry":0.5,"bondRomanceStepChanceOffRecord":0.7,"bondFeudEndChance":0.25,"bondFeudTruceShare":0.55,"bondFeudSeverShare":0.35,"bondFeudAllyShare":0.1,"bondAllyBoostScale":0.5},"at":5.5,"rom":[{"id":"BOND-044E1BEC","pre":10,"now":7.75}],"ended":[["8katl94c","sports_rival→tension/active"],["qd65k0ss","rivalry→alliance/active"],["dcl4t62f","rivalry→tension/active"]],"feudHooks":3,"romHooks":1,"married":1,"marriedText":["Jorry Cula and Teri Mitchell married in Uptown"],"bondLines":50}
+ok   a: fire PASS, no new Engine_Errors
+ok   b: fire PASS, no new Engine_Errors
+ok   c: fire PASS, no new Engine_Errors
+ok   b: seven keys at neutral, once each — {"bondRomanceCarry":1,"bondRomanceStepChanceOffRecord":0.1,"bondFeudEndChance":0,"bondFeudTruceShare":0.55,"bondFeudSeverShare":0.35,"bondFeudAllyShare":0.1,"bondAllyBoostScale":0}
+ok   b: 0 FEUD_ENDED, 0 rivalries ended — 0 / 0
+ok   b: every C121 romance keeps its friendship Intensity — [{"id":"BOND-044E1BEC","pre":10,"now":10}]
+ok   c: seven keys at the seeds, once each — {"bondRomanceCarry":0.5,"bondRomanceStepChanceOffRecord":0.7,"bondFeudEndChance":0.25,"bondFeudTruceShare":0.55,"bondFeudSeverShare":0.35,"bondFeudAllyShare":0.1,"bondAllyBoostScale":0.5}
+ok   c: every C121 romance = at + (pre − at) × 0.5 — [{"id":"BOND-044E1BEC","pre":10,"now":7.75}] at 5.5
+ok   c: FEUD_ENDED hooks = rivalries ended — 3 / 3 [["8katl94c","sports_rival→tension/active"],["qd65k0ss","rivalry→alliance/active"],["dcl4t62f","rivalry→tension/active"]]
+status a {"family/active":65,"family/dormant":13,"family/ended":2,"friendship/active":474,"romantic/active":12,"professional/active":101,"friendship/dormant":10,"professional/dormant":8,"rivalry/active":59,"alliance/active":13,"neighbor/dormant":1,"mentorship/active":1,"sports_rival/active":6,"neighbor/active":140,"tension/active":11}
+status b {"family/active":65,"family/dormant":13,"family/ended":2,"friendship/active":474,"romantic/active":12,"professional/active":101,"friendship/dormant":10,"professional/dormant":8,"rivalry/active":59,"alliance/active":13,"neighbor/dormant":1,"mentorship/active":1,"sports_rival/active":6,"neighbor/active":140,"tension/active":11,"friendship/severed":1}
+status c {"family/active":65,"family/dormant":13,"family/ended":2,"friendship/active":474,"romantic/active":12,"professional/active":101,"friendship/dormant":10,"professional/dormant":8,"rivalry/active":57,"alliance/active":14,"neighbor/dormant":1,"mentorship/active":1,"sports_rival/active":5,"tension/active":13,"neighbor/active":140,"friendship/severed":1}
+READ PASS

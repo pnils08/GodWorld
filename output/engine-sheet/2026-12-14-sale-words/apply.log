@@ -1,0 +1,4 @@
+row 820 Active "yes" -> "no" | Had to sell the place in {hood}; renting in the same neighborhood now
+row 822 Active "yes" -> "no" | Sold up in {hood} to get out from under the payments and rented nearby
+row 824 Active "yes" -> "no" | Sold the home in {hood} before the bank made the decision for them
+READBACK 3/3 off; lifeEvent.home.down.L still on: 3 — Sold the house in {hood} and signed a lease three blocks over | Let the house in {hood} go and moved into a rental down the street | Gave up the deed in {hood} and kept the neighborhood, renting

@@ -1740,6 +1740,10 @@ async function main() {
         : TEST_SEAT ? OPENROUTER_TOOLS.concat([CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], SEAT_MEMORY ? MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : [], SEAT_DOSSIER ? [DOSSIER_TOOL] : [])
         : writerToolset(PERSONA, RECALL_ONLY, CANON_RECALL) } : {}),
       forceFirstTool: TOOLS_FORCED,
+      // infrastructure.21 Task 9 (the 12-14 writing trial): a writer whose look-ups are spent and who answers with nothing,
+      // or with one more look-up, is told once to write from what it has (Qwen asked again; DeepSeek, Inkling stopped empty)
+      answerLateToolCalls: 'No more look-ups. Write the article now, from what you have.',
+      composeNudge: 'Your look-ups are done. Write the article now, from what you have. Output ONLY the section.',
       cycle,
       memCtx: SEAT_MEMORY && PERSONA_POPID ? { popId: PERSONA_POPID, cycle, dryNote: true }   // recall only; no note is offered
         : BYLINE_POPID ? { popId: BYLINE_POPID, cycle }

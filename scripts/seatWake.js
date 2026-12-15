@@ -119,7 +119,11 @@ function seatOffice(officeId, officeMap) {
 function jobSentence(office) {
   return 'You hold District ' + office.n + ' on the city council — ' + andList(office.hoods) + '. Your job is your district: what its people need, how it is ' +
     'doing, and what the city builds and runs there. You bring motions for your district to the council floor and you cast a ballot on every motion ' +
-    'put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district\'s judgment of you.';
+    'put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district\'s judgment of you. ' +
+    // pipeline.110 D5 steer (builder 2026-12-14: "She should be steered to what benefits her district, what's the needs are,
+    // making sure an iniative in her name doesn't get stuck"; the words approved as drafted)
+    'Spend your week on what will benefit your district: what its people need, read from what they lived and put on the record. ' +
+    'Keep any initiative in your name moving; one that sits too long without progress stalls.';
 }
 // The words her memory is searched on when nobody has asked her anything: her seat's own nouns, nothing picked out of the data.
 const memoryKey = (office) => 'District ' + office.n + ', ' + office.hoods.join(', ') + ', the city council';
@@ -317,6 +321,49 @@ async function buildWake(opts) {
       (t.length ? t.map((r) => fields(r, skip)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
       '\n\nThe city treasury\'s expenses filed to District ' + office.n + ':\n' + spend;
     return { pack: text(CHAIN_PROSE_COLS), whole: text(), unread: [c2pIssue, treasuryIssue].filter(Boolean) };
+  });
+
+  // 5b her initiatives (pipeline.110 D5 steer, builder 2026-12-14; words approved as drafted): every tracker row brought by
+  // her seat (ProposingOffice) or carrying her work (her work moves, or LastWorkSeat naming her office), each with the
+  // city's own stall clock (lib/initiativePhaseContract.js stallClock = the engine's civicStallClock_) and the two dials.
+  await add('Your initiatives', async () => {
+    const C = require('../lib/initiativePhaseContract');
+    const rows = await tab('Initiative_Tracker');
+    const unread = [];
+    let dials = null;
+    try {
+      const cfg = await tab('World_Config');
+      const val = (k) => { const r = cfg.find((x) => s(x[Object.keys(x)[0]]) === k); const v = r ? Number(r[Object.keys(r)[1]]) : NaN; return isFinite(v) && v >= 1 ? v : null; };
+      dials = { stall: val('civicStageStallCycles'), untended: val('civicStageUntendedStallCycles') };
+      if (!dials.stall || !dials.untended) { unread.push('the stall clock\'s two settings are not on World_Config'); dials = null; }
+    } catch (e) { unread.push('World_Config could not be read: ' + e.message); }
+    const movesUnread = [];
+    const worked = new Set(foldedMoves(d.root, movesUnread).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase() && s(m.type) === 'work')
+      .map((m) => s((m.payload || {}).initiativeId)).filter(Boolean));
+    if (movesUnread.length) unread.push('your move record could not be read in full: ' + movesUnread.join('; '));
+    const mineRows = rows.filter((r) => s(r.ProposingOffice) === office.officeId || worked.has(s(r.InitiativeID)) ||
+      s(r.LastWorkSeat).split(/[,;]+/).map(s).includes(office.agentDir));
+    const bringer = (r) => {
+      if (s(r.ProposingOffice) === office.officeId) return 'in your name';
+      const off = s(r.ProposingOffice).toUpperCase();
+      const title = /^MAYOR/.test(off) ? 'Mayor ' : /^COUNCIL-D\d$/.test(off) ? 'Councilmember ' : '';
+      return 'brought by ' + (s(r.Proposer) ? title + s(r.Proposer) : 'the city') + '; you have worked on it';
+    };
+    const words = (x) => { const t = s(x).replace(/-/g, ' '); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; };
+    const state = (r) => {
+      const stage = s(r.Stage), phase = s(r.ImplementationPhase), work = Number(r.LastWorkCycle);
+      const worked = isFinite(work) && work >= 1 ? ' Last worked Cycle ' + work + '.' : '';
+      if (stage === 'Proposed' || low(r.Status) === 'proposed') return 'Proposed' + (s(r.ProposedCycle) ? ' Cycle ' + s(r.ProposedCycle) : '') + ', waiting on a vote.';
+      if (!dials) return (words(stage) || words(phase) || 'No stage on the tracker') + '.' + worked;
+      const k = C.stallClock({ stage, phase, cycle, lastStageChangeCycle: r.LastStageChangeCycle, lastWorkCycle: r.LastWorkCycle, stallCycles: dials.stall, untendedStallCycles: dials.untended });
+      if (k.clock === 'untended') return stage + '. Last tended Cycle ' + k.reference + '. ' + (k.stalled ? 'It has gone ' + k.elapsed + ' Cycles with no one tending it, past the ' + k.limit + ' that stall it.' : 'It stalls after ' + k.limit + ' Cycles with no one tending it: ' + (k.limit - k.elapsed) + ' left.');
+      if (k.clock === 'funded') return 'Funded since Cycle ' + k.reference + '. ' + (k.stalled ? 'It has gone ' + k.elapsed + ' Cycles without its next stage, past the ' + k.limit + ' that stall it.' : 'It stalls after ' + k.limit + ' Cycles without reaching its next stage: ' + (k.limit - k.elapsed) + ' left.');
+      return (words(phase) || words(stage) || 'No stage on the tracker') + '.' + worked;
+    };
+    const lines = mineRows.map((r) => '- ' + s(r.InitiativeID) + ' "' + s(r.Name) + '" (' + bringer(r) + ')\n  ' + state(r));
+    const none = mineRows.some((r) => s(r.ProposingOffice) === office.officeId) ? '' : (lines.length ? '\n\n' : '') + 'None is in your name yet. One you bring to the floor is listed here as yours.';
+    const text = lines.join('\n') + none;
+    return { pack: text, whole: text, unread };
   });
 
   // 6 the council floor: with the molds on, the motions waiting a vote, each kind and the city's money; off, the eight

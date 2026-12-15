@@ -12,7 +12,7 @@ const ww = require('./workerWake');
 
 const D5 = { officeId: 'COUNCIL-D5', title: 'City Council District 5', holder: 'Janae Rivers', popid: 'POP-00043', district: 'D5', faction: 'OPP', agentDir: 'civic-office-council-d5', model: 'm' };
 const OFFICE_MAP = { offices: [D5, { officeId: 'CHIEF-POLICE', popid: 'POP-00136', holder: 'Rafael Montez', title: 'Police Chief', agentDir: 'civic-office-police-chief' }], projects: [] };
-const JOB_D5 = 'You hold District 5 on the city council — East Oakland. Your job is your district: what its people need, how it is doing, and what the city builds and runs there. You bring motions for your district to the council floor and you cast a ballot on every motion put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district\'s judgment of you.';
+const JOB_D5 = 'You hold District 5 on the city council — East Oakland. Your job is your district: what its people need, how it is doing, and what the city builds and runs there. You bring motions for your district to the council floor and you cast a ballot on every motion put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district\'s judgment of you. Spend your week on what will benefit your district: what its people need, read from what they lived and put on the record. Keep any initiative in your name moving; one that sits too long without progress stalls.';
 
 const TABS = {
   Civic_Office_Ledger: [{ OfficeId: 'COUNCIL-D5', Holder: 'Janae Rivers', Faction: 'OPP', Approval: '58' }, { OfficeId: 'COUNCIL-D1', Approval: '95' }],
@@ -37,6 +37,7 @@ const TABS = {
     { InitiativeID: 'INIT-004', Name: 'Elsewhere', Status: 'passed', AffectedNeighborhoods: 'Temescal' },
     { InitiativeID: 'INIT-020', Name: 'Coliseum Night Market', Type: 'motion', Status: 'pending-vote', Mold: 'event', AffectedNeighborhoods: 'Coliseum', Ballots: '{"COUNCIL-D5":"YES","COUNCIL-D1":"NO"}' },
     { InitiativeID: 'INIT-021', Name: 'Old Park', Type: 'motion', Status: 'passed', Mold: 'park', AffectedNeighborhoods: 'Dimond', Ballots: '{"COUNCIL-D5":"NO"}' }],
+  World_Config: [{ Key: 'civicStageStallCycles', Value: 5 }, { Key: 'civicStageUntendedStallCycles', Value: 12 }],
   City_Treasury: [
     { Cycle: '117', Entry: 'REVENUE', Amount: '5000000', Counterparty: 'WEEKLY-ALLOCATION', BalanceAfter: '136753831', Note: 'weekly budget allocation' },
     { Cycle: '117', Entry: 'EXPENSE', Amount: '250000', Counterparty: 'INIT-003', BalanceAfter: '136503831', Note: 'D5 transit loop disbursement' },
@@ -110,7 +111,7 @@ test('the wake: sheet line, blank, job + record duty, memory — no persona, fac
   assert.equal(sys[4], 'From your own memory:');
   assert.ok(!/OPP|Progressive|faction|persona|IDENTITY/i.test(w.system));
   assert.deepEqual(w.blocks.map((b) => b.title), ['Your approval', 'East Oakland, Cycle 117', 'Its people', 'What East Oakland\'s residents put on the record',
-    'What East Oakland\'s residents lived out in the neighborhood, Cycle 117', 'What the city runs in your district', 'The council floor', 'What you have done and said on the record']);
+    'What East Oakland\'s residents lived out in the neighborhood, Cycle 117', 'What the city runs in your district', 'Your initiatives', 'The council floor', 'What you have done and said on the record']);
   assert.ok(w.user.endsWith('\n\nCycle 117, a working day in your seat. Your reply goes on the record as your statement, exactly as you give it.'));
   // every block is a record she can open whole
   assert.deepEqual(Object.keys(w.records), w.blocks.map((b) => b.title));
@@ -165,11 +166,11 @@ test('block 5, what the city runs there: tracker rows naming her hoods (child ar
 
 test('block 6, the floor: closed — the eight categories and their bands; open — the motions waiting, each kind\'s line, the city\'s money', async () => workspace(async (root) => {
   const closed = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-  const c = closed.blocks[6].text.split('\n');
+  const c = closed.blocks[7].text.split('\n');
   assert.equal(c.length, 9);
   assert.equal(c[1], '- health — clinics, care: $5M–$100M');
   const open = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate({ moldCfg: MOLDS }), deps: deps(root) });
-  const t = open.blocks[6].text;
+  const t = open.blocks[7].text;
   assert.match(t, /^Motions waiting on a vote:\nInitiativeID: INIT-020/);
   assert.ok(!/INIT-021/.test(t));
   assert.match(t, /The kinds a motion is brought as \(5 YES votes of nine pass a motion\):\n- event — \$2M from the treasury, runs 2 Cycles\./);
@@ -183,7 +184,39 @@ test('block 7, Mara\'s question: only while one is open to her — her ask and h
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate({ confrontations: [CONF] }), deps: deps(root) });
   const b = w.blocks.find((x) => x.title === 'Mara\'s question to you');
   assert.equal(b.text, 'What is the plan for the loop? It stalled.');
-  assert.equal(w.blocks.indexOf(b), 7);
+  assert.equal(w.blocks.indexOf(b), 8);
+}));
+
+test('block 5b, your initiatives (D5 steer 2026-12-14, words approved): hers by ProposingOffice, her work moves or LastWorkSeat; the city\'s stall clock; others\' out', async () => workspace(async (root) => {
+  const TR = [
+    { InitiativeID: 'INIT-030', Name: 'Elmhurst Rec Center', Status: 'passed', Stage: 'Funded', LastStageChangeCycle: '115', ProposingOffice: 'COUNCIL-D5', Proposer: 'Janae Rivers' },
+    { InitiativeID: 'INIT-031', Name: 'Eastmont Library Hours', Status: 'proposed', Stage: 'Proposed', ProposedCycle: '116', ProposingOffice: 'COUNCIL-D5', Proposer: 'Janae Rivers' },
+    { InitiativeID: 'INIT-032', Name: 'Citywide Crossing Guards', Status: 'passed', Stage: 'Standing', LastStageChangeCycle: '100', LastWorkCycle: '104', LastWorkSeat: 'civic-office-council-d1, civic-office-council-d5', ProposingOffice: 'MAYOR-01', Proposer: 'Avery Santana' },
+    { InitiativeID: 'INIT-033', Name: 'Not Hers', Status: 'passed', Stage: 'Standing', LastWorkCycle: '116', LastWorkSeat: 'civic-office-council-d1', ProposingOffice: 'COUNCIL-D1', Proposer: 'Denise Carter' },
+    { InitiativeID: 'INIT-034', Name: 'Old Pipeline', Status: 'passed', ImplementationPhase: 'stalled', LastWorkCycle: '116', LastWorkSeat: 'civic-office-council-d5', ProposingOffice: 'MAYOR-01', Proposer: 'Avery Santana' }];
+  const dd = deps(root, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? TR : TABS[tab] || []).map((r) => Object.assign({}, r)) } });
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: dd });
+  const b = w.blocks.find((x) => x.title === 'Your initiatives');
+  assert.equal(w.blocks.indexOf(b), 6);
+  assert.equal(b.text, [
+    '- INIT-030 "Elmhurst Rec Center" (in your name)',
+    '  Funded since Cycle 115. It stalls after 5 Cycles without reaching its next stage: 3 left.',
+    '- INIT-031 "Eastmont Library Hours" (in your name)',
+    '  Proposed Cycle 116, waiting on a vote.',
+    '- INIT-032 "Citywide Crossing Guards" (brought by Mayor Avery Santana; you have worked on it)',
+    '  Standing. Last tended Cycle 104. It has gone 13 Cycles with no one tending it, past the 12 that stall it.',
+    '- INIT-034 "Old Pipeline" (brought by Mayor Avery Santana; you have worked on it)',
+    '  Stalled. Last worked Cycle 116.'].join('\n'));
+  assert.ok(!w.unreadable.some((u) => /Your initiatives/.test(u)), JSON.stringify(w.unreadable));
+  // none in her name: the closing line; no dials on World_Config: said in unreadable, the rows still listed without a clock
+  const none = deps(root, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? TR.slice(2) : tab === 'World_Config' ? [] : TABS[tab] || []).map((r) => Object.assign({}, r)) } });
+  const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: none });
+  const b2 = w2.blocks.find((x) => x.title === 'Your initiatives');
+  assert.match(b2.text, /^- INIT-032 "Citywide Crossing Guards" \(brought by Mayor Avery Santana; you have worked on it\)\n  Standing\. Last worked Cycle 104\.\n/);
+  assert.ok(b2.text.endsWith('\n\nNone is in your name yet. One you bring to the floor is listed here as yours.'));
+  assert.ok(w2.unreadable.some((u) => /Your initiatives: the stall clock/.test(u)), JSON.stringify(w2.unreadable));
+  // the job sentence carries the steer
+  assert.ok(w.system.includes('Spend your week on what will benefit your district: what its people need, read from what they lived and put on the record. Keep any initiative in your name moving; one that sits too long without progress stalls.'));
 }));
 
 test('block 8, her record: her moves by POPID folded last-line-wins with each status, her ballots with each motion\'s Status, her last statement', async () => workspace(async (root) => {
@@ -196,13 +229,13 @@ test('block 8, her record: her moves by POPID folded last-line-wins with each st
   fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'datawake', 'civic-office-council-d5_2026-11-25.json'),
     JSON.stringify({ template: 'seat/1', finishReason: 'stop', cycle: 116, statement: 'The loop comes first.' }));
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, date: '2026-12-01', gate: gate(), deps: deps(root) });
-  const t = w.blocks[7].text;
+  const t = w.blocks[8].text;
   assert.ok(!/2026-/.test(t), 'Cycles only, never a calendar date');
   assert.match(t, /^Your moves:\n- Cycle 116, work: initiativeId: INIT-003 — applied \(LastWorkCycle 117\)\n\nYour ballots:\n/);
   assert.ok(!/INIT-9/.test(t));
   assert.match(t, /- INIT-020 "Coliseum Night Market": YES \(Status: pending-vote\)\n- INIT-021 "Old Park": NO \(Status: passed\)/);
   assert.match(t, /Your last statement on the record \(Cycle 116\):\nThe loop comes first\.$/);
-  const fresh = await workspace(async (r2) => (await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(r2, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? [] : TABS[tab] || []) } }) })).blocks[7].text);
+  const fresh = await workspace(async (r2) => (await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(r2, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? [] : TABS[tab] || []) } }) })).blocks[8].text);
   assert.equal(fresh, 'Your moves:\nnone yet\n\nYour ballots:\nnone yet\n\nYour last statement on the record:\nnone yet');
 }));
 
@@ -522,11 +555,11 @@ test('her moves: no moves folder is none yet; a listed file that cannot be read,
     const dir = path.join(root, 'output', 'cron-civic', 'moves');
     fs.writeFileSync(path.join(dir, 'moves_c115.jsonl'), '{torn\n');
     const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-    assert.match(w.blocks[7].text, /^Your moves:\nunavailable \(your move record could not be read: Cycle 115 \(the file is damaged\)\)\n/);
+    assert.match(w.blocks[8].text, /^Your moves:\nunavailable \(your move record could not be read: Cycle 115 \(the file is damaged\)\)\n/);
     assert.ok(w.unreadable.includes('What you have done and said on the record: your move record could not be read in full: Cycle 115 (the file is damaged)'));
     fs.writeFileSync(path.join(dir, 'moves_c116.jsonl'), JSON.stringify({ moveId: 'MV-1', cycle: 116, popid: 'POP-00043', type: 'work', payload: { initiativeId: 'INIT-003' }, status: 'pending' }) + '\n');
     const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-    assert.match(w2.blocks[7].text, /work: initiativeId: INIT-003 — pending\n\(your move record could not be read in full: Cycle 115 \(the file is damaged\)\)/);
+    assert.match(w2.blocks[8].text, /work: initiativeId: INIT-003 — pending\n\(your move record could not be read in full: Cycle 115 \(the file is damaged\)\)/);
   });
 });
 
@@ -544,7 +577,7 @@ test('child areas that cannot be read: the residents block is unreadable and the
 test('a Ballots cell that will not parse is named in her ballots, not passed over', async () => workspace(async (root) => {
   const torn = { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? TABS.Initiative_Tracker.concat([{ InitiativeID: 'INIT-022', Name: 'Torn', Type: 'motion', Status: 'passed', AffectedNeighborhoods: 'Dimond', Ballots: '{"COUNCIL-D5":"YE' }]) : (TABS[tab] || []).map((r) => Object.assign({}, r))) };
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { sheets: torn }) });
-  assert.match(w.blocks[7].text, /\n- INIT-022: ballots could not be read\n/);
+  assert.match(w.blocks[8].text, /\n- INIT-022: ballots could not be read\n/);
   assert.ok(w.unreadable.includes('What you have done and said on the record: INIT-022: ballots could not be read'));
 }));
 

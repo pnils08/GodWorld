@@ -183,7 +183,7 @@ console.log('═══ T7 — pipeline.135 standing-life gates (tier 2) and the 
     JSON.stringify(notWork.filter((c) => workOf(c) !== null)));
   assert('T7e real work and an office are work', workOf({ occ: 'Electrician', age: 40 }).title === 'Electrician' && workOf({ occ: 'x', office: { title: 'Mayor of Oakland' } }).office === true);
   const w = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { citizen: { name: 'A B', occ: 'Electrician', nh: 'Glenview', age: 40 } }));
-  assert('T7f work_day: "an Electrician"', w.id === 'work_day' && w.text === 'What is your work as an Electrician like for you these days?', w.text);
+  assert('T7f work_day (DRAFT p135c)', w.id === 'work_day' && w.text === 'Your work: Electrician. What is it like for you these days?', w.text);
   const home = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { home: { type: 'owned', hood: 'Glenview', monthly: 0 } }));
   assert('T7g home_record states only the record (owned, the hood) — no money, no strain', home.id === 'home_record' && home.text === 'You own your home in Glenview. What does that place mean to you?', home.text);
   const money = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { record: { tier: '3', income: '52000', netWorth: '9000', debtLevel: '2' } }));
@@ -314,7 +314,7 @@ console.log('═══ T11 — pipeline.135 fold 2: approved lines, and more of 
   const ms = only({ lifeArc: 'married Jocelyn Santo; a household begins in Lake Merritt' });
   assert('T11b self_milestone approved', ms.text === 'From further back in your life: married Jocelyn Santo; a household begins in Lake Merritt. What does it mean to you now?', ms.text);
   const sd = BANK.filter((t) => t.id === 'self_disposition')[0].fill({ citizen: { disp: 'restless but steady' } }, '');
-  assert('T11c self_disposition approved', sd === "Lately you've been restless but steady. Where does that come from?", sd);
+  assert('T11c self_disposition (DRAFT p135c)', sd === 'Your temperament lately: restless but steady. Where does that come from?', sd);
   assert('T11d likes_delight approved', BANK.filter((t) => t.id === 'likes_delight')[0].fill({}, '') === 'Did anything small catch you today — good or bad? What was it?');
   // city_sports now in their life
   const cs = only({ sportsLine: "The A's took two of three at the Coliseum" });

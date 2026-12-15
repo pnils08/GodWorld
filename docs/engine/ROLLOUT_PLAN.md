@@ -16,7 +16,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.132 | Crime readers: the explanation approach withdrawn (builder 12-10, a cron is a life); waits on pipeline.133's design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | needs-info | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | research.27 | UNDOCKED stations: Bayline 6 / Oakland 12 seats still open; the wait they named (pipeline.73) closed 12-11. Next: his call on who staffs them | needs-info | research-build | [[../plans/2026-08-07-spacemolt-game-show]] §3.2 + §Post-ship (e)  |
-| engine.394 | The sports week reads true: Tasks 1-5 live. Waits on his word on each stance / bag / package line, shown one by one before it lands | needs-info | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -34,6 +33,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | engine.254 | Census timing: C118 3.7 s, C119 5.2 s, C120 6.7 s (264 rows written at row 2,162) — not flat. Read C121 Sun 2026-12-20: bound the tail read if it moves again | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | infrastructure.19 (seen tag) | Who was seen LIVE @278. Read C121 (the fire after the first on it): sighting lines carry `seen:<POPID>`, name = ledger name. No sighting line = re-date | live-observing | engine-sheet | [[../reference/DEPLOY]] §Current · `output/engine-sheet/2026-12-13-i19-seen/read.js` |
+| engine.394 | Sports week reads true: held lines ruled 12-14; roster tabs for 3 seats, Marbury's Packet rules out (e394-roster-tabs). Read Wed 2026-12-16: Marbury's piece | live-observing | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 | engine.377 | One life: Status Retired LIVE @239. C120: one retirement (Wurford), Status Retired, pension 29,818; 43 Retired. Read C121 Sun 2026-12-20, owner's close | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.395 | Chaos reaches the right desk: LIVE @251. C120: 15 chaos events, 5 businesses hit; desk routing not read at the close. Read C121 Sun 2026-12-20 | live-observing | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
 | engine.396 | Schools: HOLD, untouched. LIVE @255 as is | live-observing | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
@@ -106,6 +106,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | infrastructure.21 | Model map by class. Task 2 done 12-14. Media off Sonnet; 3 Sonnet seats on the credit. Reads: Tue 2026-12-15 06:15+18:15, Thu 12-17 credit, Fri 12-18 food trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
+| pipeline.126 | Every sports writer a seat: Selena, Marbury, Tanya, Simon from their molds (11-29), same tools for all. Next: Task 1 wiring, Selena's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -122,7 +123,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.385 | Event rows say what they are (builder 12-08): real type on the row; faith and flavor lines off transit load; no invented hood; office packets get the line | ready | engine-sheet | `docs/research/2026-12-08-grok-world-events-ledgers.md` · `output/production_log_run_cycle_c119_gaps.md` G-EC51 |
 | engine.401 | Bonds go deeper (builder 12-10): breakups, bitter divorce, all nine dials in who clicks and clashes, bond lines on the line library. Plan first | ready | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] §New concepts · `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` §3 |
 | engine.388 | A person's title never reads the business word list (G-EC54): built on e388b, grok fold done 12-09; bench on a post-C121 sync, PROD after C121 | ready | engine-sheet | [[../plans/2026-12-09-person-title-never-reads-business-words]] |
-| pipeline.126 | Selena, Marbury, Tanya, Simon get a SEAT.md built from the molds (drafts deleted 11-29). Same job as pipeline.111 Task 35. No plan | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |
 | engine.368 | World_Config centralization (builder 11-25): tuning numbers out of code onto the sheet, cut by cut. Inventory drafted; no cut approved | ready | engine-sheet | [[../plans/2026-11-24-world-config-centralization]] |
 | engine.363 | The gap log's four runtime checks (phase-skip, phase-ordering, cohort-collision, silent-fail) built on Engine_Run_Log, now the run-log ingest path | ready | engine-sheet | `output/production_log_run_cycle_c117_gaps.md` G-EC32–36 · [[../plans/2026-11-23-engine-writes-its-run-record]] |

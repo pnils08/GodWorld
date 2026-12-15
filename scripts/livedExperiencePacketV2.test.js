@@ -243,6 +243,24 @@ for (const desk of ['undocked', 'undocked-digest']) {
   assert.equal(amended.added.length, 1);
   assert.ok(amended.packet.manifest.approvedFacts.some(f => f.src === prior.src));
   assert.deepStrictEqual(p.selectUsedToolLines('TEST-ONLY Pilot has a history.', [prior], niaW3), []);
+  // engine.394 (agy 2026-12-15 #1): a club roster row anchors on the surname; one of its own numbers is enough
+  const rosterRow = { text: 'Testonly Ramos — As_Roster: Tier 2; Position 3B; Team Oakland A\'s; AB 512; AVG 0.287; HR 28; Year 2041',
+    src: 'tool:sheet_read:As_Roster Testonly Ramos (roster row)' };
+  assert.deepStrictEqual(p.selectUsedToolLines('Ramos hit 28 home runs.', [rosterRow], niaW3), [rosterRow]);
+  assert.deepStrictEqual(p.selectUsedToolLines('Someone hit 28 home runs.', [rosterRow], niaW3), []);
+  assert.deepStrictEqual(p.selectUsedToolLines('Ramos hit 29 home runs.', [rosterRow], niaW3), []);
+  // agy re-review #1: whole word, a shared surname needs the full name, a suffix is not the surname
+  const twin = { text: 'Testother Ramos — As_Roster: AB 300; HR 12; Year 2041', src: 'tool:sheet_read:As_Roster Testother Ramos (roster row)' };
+  assert.deepStrictEqual(p.selectUsedToolLines('Testonly Ramos played 300 games.', [rosterRow, twin], niaW3), []);
+  assert.deepStrictEqual(p.selectUsedToolLines('Testother Ramos hit 12 home runs.', [rosterRow, twin], niaW3), [twin]);
+  assert.deepStrictEqual(p.selectUsedToolLines('Ramos hit 12 home runs.', [rosterRow, twin], niaW3), []);
+  const lee = { text: 'Testonly Lee — As_Roster: HR 12', src: 'tool:sheet_read:As_Roster Testonly Lee (roster row)' };
+  assert.deepStrictEqual(p.selectUsedToolLines('Simon Leary counted 12 banners.', [lee], niaW3), []);
+  const jr = { text: 'Testonly Cruz Jr. — As_Roster: HR 14', src: 'tool:sheet_read:As_Roster Testonly Cruz Jr. (roster row)' };
+  assert.deepStrictEqual(p.selectUsedToolLines('Cruz hit 14 home runs.', [jr], niaW3), [jr]);
+  const rAmended = p.appendToolFacts(niaW3, [rosterRow]).packet;
+  const rAudit = p.auditArticle('Ramos hit 28 home runs in 512 at-bats.', rAmended);
+  assert.ok(!JSON.stringify(rAudit).match(/UNAPPROVED_NUMBER[^\]]*"(28|512)"/), JSON.stringify(rAudit));
   assert.deepStrictEqual(p.selectUsedToolLines('In Cycle 998, TEST-ONLY Pilot earned 0 credits.', [prior], niaW3), [],
     'zero combat or mishaps cannot validate a wrong credits claim');
   assert.deepStrictEqual(p.selectUsedToolLines('In Cycle 997, TEST-ONLY Pilot earned 42 credits.', [prior], niaW3), [],

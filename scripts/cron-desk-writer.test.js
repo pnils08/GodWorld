@@ -344,3 +344,48 @@ setTimeout(() => (async () => {
   }
   console.log('cron-desk-writer pipeline.121 seat sheet tests: PASS');
 })().catch(e => { console.error(e); process.exit(1); }), 300);
+
+// engine.394 (2026-12-14): the seats whose stance names As_Roster open the roster tabs; the shared tool is untouched
+{
+  const W = require('./cron-desk-writer');
+  const base = W.OPENROUTER_TOOLS.find(t => t.function.name === 'sheet_read');
+  const roster = W.rosterSheetTool(base);
+  assert.ok(/As_Roster and Oaks_Roster/.test(roster.function.description));
+  assert.ok(!/As_Roster/.test(base.function.description));
+  assert.strictEqual(W.rosterSheetTool(W.DOSSIER_TOOL), W.DOSSIER_TOOL);
+  assert.deepStrictEqual(W.ROSTER_TABS, ['As_Roster', 'Oaks_Roster']);
+  const pk = require('./newsroom-wake-packages.json');
+  const rows = (Array.isArray(pk) ? pk : Object.values(pk)).filter(p => p && p.rosterTabs === true).map(p => p.persona).sort();
+  assert.deepStrictEqual(rows, ['anthony-raines', 'elliot-marbury', 'p-slayer']);
+  const marbury = (Array.isArray(pk) ? pk : Object.values(pk)).find(p => p && p.persona === 'elliot-marbury');
+  const mj = JSON.stringify(marbury);
+  for (const gone of ['performs no arithmetic the Packet', 'advanced metric the Packet does not supply', 'source must come from the Packet']) {
+    assert.ok(!mj.includes(gone), 'removed on his word: ' + gone);
+  }
+  console.log('cron-desk-writer engine.394 roster tabs tests: PASS');
+}
+
+// engine.394 (agy 2026-12-15 #2): the roster tabs open only with the switch, a full name reads across an empty Middle,
+// and a row becomes a fact line led by the player's name (after the other sheet stubs: they share lib/sheets in require.cache)
+setTimeout(() => (async () => {
+  const sheetsPath = require.resolve('../lib/sheets');
+  const real = require.cache[sheetsPath];
+  const rows = [['POPID', 'First', 'Middle', 'Last', 'Position', 'Team', 'AB', 'HR', 'Year'],
+    ['POP-99901', 'Testonly', '', 'Kelley', 'Shortstop', "Oakland A's", '563', '31', '2041'],
+    ['POP-99902', 'Testonly', '', 'Other', 'Catcher', "Oakland A's", '', '', '2041']];
+  require.cache[sheetsPath] = { id: sheetsPath, filename: sheetsPath, loaded: true, exports: { getRawSheetData: async () => rows } };
+  try {
+    const W = require('./cron-desk-writer');
+    assert.match(await W.toolSheetRead({ tab: 'As_Roster', match: 'Testonly Kelley' }), /tab not allowed/);
+    assert.match(await W.toolSheetRead({ tab: 'Oaks_Roster' }, { seat: true }), /tab not allowed/);
+    const hit = await W.toolSheetRead({ tab: 'As_Roster', match: 'Testonly Kelley' }, { roster: true });
+    assert.ok(hit.includes('POP-99901') && !hit.includes('POP-99902'), hit);
+    const lines = W.rosterFactLines(hit, 'As_Roster');
+    assert.deepStrictEqual(lines, [{ text: "Testonly Kelley — As_Roster: Position Shortstop; Team Oakland A's; AB 563; HR 31; Year 2041",
+      src: 'tool:sheet_read:As_Roster Testonly Kelley (roster row)' }]);
+    assert.deepStrictEqual(W.rosterFactLines('tab not allowed. Allowed: x', 'As_Roster'), []);
+  } finally {
+    if (real) require.cache[sheetsPath] = real; else delete require.cache[sheetsPath];
+  }
+  console.log('cron-desk-writer engine.394 roster read tests: PASS');
+})().catch(e => { console.error(e); process.exit(1); }), 1000);

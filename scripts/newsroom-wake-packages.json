@@ -217,6 +217,7 @@
     "active": true,
     "requiredDaily": true,
     "persona": "p-slayer",
+    "rosterTabs": true,
     "sourcing": "street",
     "assignment": {
       "desk": "sports",
@@ -273,6 +274,7 @@
     "active": true,
     "requiredDaily": true,
     "persona": "anthony-raines",
+    "rosterTabs": true,
     "sourcing": "records",
     "assignment": {
       "desk": "sports",
@@ -328,6 +330,7 @@
     "active": true,
     "requiredDaily": true,
     "persona": "elliot-marbury",
+    "rosterTabs": true,
     "sourcing": "records",
     "assignment": {
       "desk": "sports",
@@ -349,12 +352,12 @@
     "reviewProfile": {
       "id": "marbury-data-desk-v1",
       "canonPolicy": "load-bearing",
-      "purpose": "Put one audit-grade claim in the paper: a single player's Packet-backed season lines, the rates the Packet has already worked from them, and the peer band, with the sample stated. The memo is the proof. One falsifiable claim the numbers carry is success; a quote, a scene, fan heat, elegy, or a number the Packet does not hold is not.",
+      "purpose": "One audit-grade claim from the record: a single player's season lines, the rates worked from them, and the peer band, with the sample stated — each number named to its source and kept with its own player. One falsifiable claim the numbers carry is success; a quote, a scene, fan heat, elegy, or a number the record does not hold is not.",
       "articleContract": {
         "renderMode": "SOURCE_BRIEF",
         "voice": "dry third-person data-desk memo, source-forward",
         "targetWords": "evidence-bounded; 350-600",
-        "opening": "the one Packet-backed season line or rate that carries the claim",
+        "opening": "the one season line or rate on the record that carries the claim",
         "closing": "the number next season that would disprove the claim"
       },
       "authorizedTexture": [
@@ -363,14 +366,11 @@
         "a blank or thin sample named as blank or thin rather than filled in"
       ],
       "textureConditions": [
-        "every named player, team, position, season, and source must come from the Packet",
-        "every statistic and rate must be a Packet figure as supplied; the memo performs no arithmetic the Packet has not already worked",
         "a season year belongs to the player's dossier as supplied and is never moved, merged, or projected forward",
         "the piece interviews nobody and attributes no statement, mood, or intention to any player, coach, or front office"
       ],
       "canonBlockers": [
         "a statistic or rate attributed to the wrong player or the wrong season, or two players' lines merged into one subject",
-        "a rate, split, projection, or advanced metric the Packet does not supply",
         "an invented award, contract, salary, injury, roster move, result, quote, interview, or front-office act",
         "a named player, team, venue, institution, league, organization, or real-world entity not found in the supplied record",
         "a one-season or thin-sample line presented as settled identity"

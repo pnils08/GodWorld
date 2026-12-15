@@ -241,7 +241,7 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     const r = run(owned, [who('POP-E', 100000), who('POP-F', 200000)], [0.0, 0.0]); // 300,000 saved < 320,000 owed
     ok('forced sale: household rents in its own hood at the market rent, cost cleared', r.hh[col(HH_HEAD, 'HousingType')] === 'rented' && r.hh[col(HH_HEAD, 'MonthlyRent')] === 2000 && r.hh[col(HH_HEAD, 'HousingCost')] === 0 && r.hh[col(HH_HEAD, 'Neighborhood')] === 'Testhood', JSON.stringify(r.hh));
     ok('forced sale: proceeds (528,000 − 320,000) split by NetWorth share', r.ctx.ledger.rows[0][col(SL_HEAD, 'NetWorth')] === 169333.33 && r.ctx.ledger.rows[1][col(SL_HEAD, 'NetWorth')] === 338666.67, JSON.stringify([r.ctx.ledger.rows[0][col(SL_HEAD, 'NetWorth')], r.ctx.ledger.rows[1][col(SL_HEAD, 'NetWorth')]]));
-    ok('forced sale: one [LifeEvent-Home-Down-L] line per adult with their share, no [Home] line', /\[LifeEvent-Home-Down-L\] Had to sell the house in Testhood and rent on the same streets — \$69333 back from the sale$/.test(lastLine(r.ctx.ledger.rows[0])) && !/\[Home\]/.test(r.ctx.ledger.rows[0][col(SL_HEAD, 'LifeHistory')]), lastLine(r.ctx.ledger.rows[0]));
+    ok('forced sale: one [LifeEvent-Home-Down-L] line per adult with their share, no [Home] line', /\[LifeEvent-Home-Down-L\] Sold the house in Testhood and rented on the same streets — \$69333 back from the sale$/.test(lastLine(r.ctx.ledger.rows[0])) && !/\[Home\]/.test(r.ctx.ledger.rows[0][col(SL_HEAD, 'LifeHistory')]), lastLine(r.ctx.ledger.rows[0]));
     ok('forced sale counted', r.die.sold === 1 && r.die.atRisk === 1);
   }
   // An owner inside the carry bar is not at risk: no draw
@@ -261,7 +261,7 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     const owned = ['HH-D5', 'POP-E', 'family', '["POP-E"]', 'Testhood', 'owned', 6000, 400000, 100000, 101, '', 'active', 0];
     const r = run(owned, [who('POP-E', 100000)], [0.0, 0.0]);
     const hooks = r.ctx.summary.storyHooks.filter(h => h.hookType === 'HOME_SALE');
-    ok('forced sale: exactly one HOME_SALE hook, forced cause, never the dissolution wording', hooks.length === 1 && /had to sell their home in Testhood — the payments outran the income/.test(hooks[0].description) && !/broke up/.test(hooks[0].description), JSON.stringify(r.ctx.summary.storyHooks));
+    ok('forced sale: exactly one HOME_SALE hook, forced cause, never the dissolution wording', hooks.length === 1 && /sold their home in Testhood and are renting on the same streets now/.test(hooks[0].description) && !/payments outran|stretched|had to sell/.test(hooks[0].description + ' ' + hooks[0].text) && !/broke up/.test(hooks[0].description), JSON.stringify(r.ctx.summary.storyHooks));
   }
   // codex F1: the household row does not turn — no payout, no line, no hook, a visible error; the retry pays once
   {

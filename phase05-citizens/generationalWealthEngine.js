@@ -2506,11 +2506,11 @@ function collectPropertyTax_(ss, ctx, cycle) {
 // ════════════════════════════════════════════════════════════════════════════
 var LIFE_EVENT_HOME_TEXT_ = {
   up: ['Saw a place for sale in {hood} that felt like it could be home.'],
-  down: ['Another landlord letter in {hood}; the savings did not stretch the way they hoped.'],
+  down: ['A house in {hood} they had been watching sold to someone else.'],   // builder 2026-12-14: the hardship words out
   'up.M': ['A broker in {hood} called with a listing that fits the budget.'],
   'down.M': ['The listing in {hood} went to another buyer at the last minute.'],
   'up.L': ['Closed on a place in {hood}'],
-  'down.L': ['Had to sell the house in {hood} and rent on the same streets']
+  'down.L': ['Sold the house in {hood} and rented on the same streets']
 };
 
 function homeLifeEventLines_(ctx, members, iLife, iBirth, cycle, tag, text) {
@@ -2804,11 +2804,13 @@ function homeDieOwned_(ctx, hv, rowByPop, cycle, rng, cfg, die, dieText, hc, ic,
     var who = ((members[0][ic.iFirst] || '') + ' ' + (members[0][ic.iLast] || '')).trim() || 'A household';
     var forcedHook = {
       hookType: 'HOME_SALE', severity: 4, priority: 3, domain: 'COMMUNITY',
-      description: who + (members.length > 1 ? ' and family' : '') + ' had to sell their home in ' + (hood || 'Oakland') +
-        ' — the payments outran the income; renting on the same streets now — $' + (sale ? sale.price : 0) +
+      // builder 2026-12-14 ("Keep the sale, drop the hardship words"; the words approved as drafted): the sim never charges
+      // the payment the at-risk test reads, so the hook says the sale and the move, not a strain nobody lived
+      description: who + (members.length > 1 ? ' and family' : '') + ' sold their home in ' + (hood || 'Oakland') +
+        ' and are renting on the same streets now — $' + (sale ? sale.price : 0) +
         (sale && sale.proceeds > 0 ? ', $' + sale.proceeds + ' back' : ', the mortgage took it all'),
       cycleGenerated: cycle, neighborhood: hood,
-      text: 'A stretched family sold their home in ' + (hood || 'Oakland')
+      text: 'A family sold their home in ' + (hood || 'Oakland')
     };
     ctx.summary.storyHooks.push(forcedHook);
     if (typeof recordHookRipple_ === 'function') recordHookRipple_(ctx, 'household', forcedHook, 'generationalWealthEngine');

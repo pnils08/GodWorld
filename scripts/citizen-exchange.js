@@ -76,9 +76,8 @@ function openTensionsFor(state, popId, cycle) {
       if (list[i].status === 'open' && (cycle - (Number(list[i].cy) || 0)) >= TENSION_EXPIRY_CYCLES) list.splice(i, 1);
     }
   }
-  // builder 2026-12-14 (no one is broke; rents do not rise): a stored question carrying the real-world displacement frame
-  // is not handed back to the citizen; it stays on their record (lib/displacementFrame.js)
-  return list.filter((t) => t.status === 'open' && !require('../lib/displacementFrame').hardshipQuestion(t.q)).slice(-TENSION_CAP);
+  // pipeline.135 (2026-12-14): every open question the citizen wrote is handed back, whatever it is about
+  return list.filter((t) => t.status === 'open').slice(-TENSION_CAP);
 }
 
 const usageTotals = { calls: 0, prompt: 0, completion: 0 };
@@ -207,14 +206,12 @@ async function recordParticipant(c, ownText, daypart, cycle, tensionState, bondT
     await page.appendReflection_(c.popId, t.q, { cycle, daypart, day, key: 'tension-resolved', extra: { type: 'tension', kind: 'resolved' } });
   }
   if (cls.tension && !tlist.some((t) => t.status === 'open' && t.q.toLowerCase() === cls.tension.toLowerCase())) {
-    // builder 2026-12-14: a rent / housing / displacement / hardship question is not carried to the next wake (the page keeps it)
-    const framedQ = require('../lib/displacementFrame').hardshipQuestion(cls.tension);
-    const openNow = framedQ ? [] : tlist.filter((t) => t.status === 'open');
+    const openNow = tlist.filter((t) => t.status === 'open');
     if (openNow.length >= TENSION_CAP) {
       const oldest = openNow.reduce((a, b) => ((Number(a.cy) || 0) <= (Number(b.cy) || 0) ? a : b));
       tlist.splice(tlist.indexOf(oldest), 1);
     }
-    if (!framedQ) tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
+    tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
     await page.appendReflection_(c.popId, cls.tension, { cycle, daypart, day, key: 'tension', extra: { type: 'tension', kind: 'open' } });
   }
   if (cls.event || cls.affect) {
@@ -390,9 +387,10 @@ async function formatDebate(pool, cycle, forcedPops, state) {
     // (b) tension shared by >=2 citizens (keyword overlap on open tensions)
     const tensionState = loadJson(TENSION_FILE, {});
     const open = [];
-    for (const [pop, list] of Object.entries(tensionState)) {
+    for (const pop of Object.keys(tensionState)) {
       if (!pool.find((p) => p.popId === pop)) continue;
-      for (const t of (list || [])) if (t.status === 'open') open.push({ pop, q: String(t.q) });
+      // pipeline.135: the same open questions the wake hands back (12-Cycle expiry, newest 3); local copy, not saved here
+      for (const t of openTensionsFor(tensionState, pop, cycle)) open.push({ pop, q: String(t.q) });
     }
     outer: for (let i = 0; i < open.length; i++) {
       for (let j = i + 1; j < open.length; j++) {

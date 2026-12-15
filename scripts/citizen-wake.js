@@ -37,6 +37,7 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
   loadBonds, loadFamily, loadHealthState, loadOwnPageReadback, dialTrajectory,
   loadCardAnchor, loadVoiceTexture, renderStanding, renderOwnRecord, loadOwnFeedLines, stationLine, loadOfficeHolders, identityLine,
   loadLivedEvents, renderLivedLine, livedFor, recordLivedSpend, selectWakeCitizen, wakeSeedKey,
+  wakeReasonOf, recordLastProv, lastProvFor, // pipeline.135 — the reason leads the question; the last pool pick is not asked again
   lifeTailOf, loadWeek, shownLifeOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
   SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent,
   SPOT_RESERVE, spotCandidates, spotWakesUsed } = require('/root/GodWorld/lib/wakePerception');
@@ -371,6 +372,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   const week = cycle ? await loadWeek(c.popId, cycle, c.lifeLines || []) : { lines: [] };
   if (week.error) logLine('life log read failed (non-fatal, the week is the ledger cell\'s lines only): ' + week.error);
   c.life = shownLifeOf(c.life, c.lifeLines || [], week.lines);
+  c.weekLines = week.lines; // pipeline.135 — this Cycle's own lines, the question's first tier (the bank leaves bookkeeping out)
   logLine(`week: ${week.lines.length} line(s) of C${cycle} for ${c.popId}`);
   const owedAdmit = mineOwed.find((e) => e.kind === 'hospital');
   const lived = cycle ? livedFor(c.popId, livedList, state, owedAdmit ? owedLivedPrefer(owedAdmit) : undefined) : null;
@@ -442,13 +444,18 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   const tensionBlock = openTensions.length
     ? memoryFence.wrap(openTensions.map((t) => t.q).join('\n'), 'citizen-tension:' + c.popId)
     : '';
-  const { system, user: userBase, disp, prov } = buildVoicePrompts(c, neighbors, sportsLine, lifeArc, textureLine, bondsLine, familyLine, healthLine, pageMemory, cycle, tensionBlock, editionLine, rippleLine, cardBlock, voiceLine, livedLine, showFenced, question);
-
   // engine.356 cut C (builder 2026-11-26: "Let's build it and see how it looks") — a citizen whose own words named
   // a place of their hood is shown the hood's places at their next wake and may end on a SPOT line. Off until
   // logs/citizen-spot-ask-state.json exists (made with the Spot_Picks tab); --spot-ask with --dry-run shows the ask to any citizen.
+  // pipeline.135: prepared before the prompt, so an ask actually put to them can lead the question (agy review #2).
   let spot = null;
   try { spot = spotPick.prepare(c, { force: DRY && ARGV.includes('--spot-ask') }); } catch (e) { logLine('spot: the hood\'s places could not be read (non-fatal, no ask this wake): ' + e.message); }
+  // pipeline.135 Task 2 — the reason they were woken leads the question (after a [Question] and the lived line): a mark this
+  // wake puts in front of them — an owed event shown, the show mark spent, a spot ask in the prompt. Task 3 — the citizen's
+  // last pool pick rides in, so the bank does not ask it again.
+  c.wakeReason = wakeReasonOf({ slot: picked.slot, shownOwed, lifeBlock: c.life, lived, livedLine, shownShow, spot, cycle });
+  c.lastProv = lastProvFor(state, c.popId);
+  const { system, user: userBase, disp, prov } = buildVoicePrompts(c, neighbors, sportsLine, lifeArc, textureLine, bondsLine, familyLine, healthLine, pageMemory, cycle, tensionBlock, editionLine, rippleLine, cardBlock, voiceLine, livedLine, showFenced, question);
   const user = spot && spot.ask ? userBase + '\n\n' + spot.block : userBase;
   // engine.356 cut C — an ask in front of the citizen receipts their spot mark (any slot); settle spends the ask itself.
   // agy 2026-12-04 #2: a reserved spot wake that could not put the ask in front of them (prepare failed or found no ask)
@@ -485,7 +492,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
     }) + '\n');
   } catch (e) { logLine('offered-names log failed (non-fatal): ' + e.message); }
 
-  logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}${shownSpot.length ? ' spot-ask=' + shownSpot.map((e) => e.id).join(',') : ''}`);
+  logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} tier=${prov.tier == null ? '-' : prov.tier}${c.wakeReason ? ' reason=' + c.wakeReason.kind : ''} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}${shownSpot.length ? ' spot-ask=' + shownSpot.map((e) => e.id).join(',') : ''}`);
   if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
   if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');
   const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS, c.popId);
@@ -621,6 +628,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   // that named a place owes the next one the ask. A failure here is logged and never fails the wake.
   try { for (const l of await spotPick.settle(spot, c, cycle, spotParsed, reflection, { sheets })) logLine(l); } catch (e) { logLine('spot: not settled (non-fatal): ' + e.message); }
   const spentKey = recordLivedSpend(state, lived, c.popId, cycle);
+  recordLastProv(state, c.popId, prov, cycle, WAKE); // pipeline.135 — a pool pick only; after the page landed, live runs only
   saveState(state);
   if (spentKey && !((loadState().livedSpent || {})[spentKey])) {
     logLine(`LIVED STATE NOT SAVED — ${spentKey} will render again (the page already holds this reflection)`);

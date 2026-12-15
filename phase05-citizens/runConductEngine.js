@@ -255,6 +255,7 @@ function runConductEngine_(ctx) {
     "called in sick on a day they were not sick",
     "let a coworker take the blame for a small mistake",
     "rounded an expense report up and did not look at it again"
+    // engine.412 (builder 2026-12-14: "Take both out"): 'told the landlord the check was already in the mail' removed
   ];
 
   var resistPool = [

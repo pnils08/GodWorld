@@ -352,12 +352,12 @@
     "reviewProfile": {
       "id": "marbury-data-desk-v1",
       "canonPolicy": "load-bearing",
-      "purpose": "Put one audit-grade claim in the paper: a single player's Packet-backed season lines, the rates the Packet has already worked from them, and the peer band, with the sample stated. The memo is the proof. One falsifiable claim the numbers carry is success; a quote, a scene, fan heat, elegy, or a number the Packet does not hold is not.",
+      "purpose": "One audit-grade claim from the record: a single player's season lines, the rates worked from them, and the peer band, with the sample stated — each number named to its source and kept with its own player. One falsifiable claim the numbers carry is success; a quote, a scene, fan heat, elegy, or a number the record does not hold is not.",
       "articleContract": {
         "renderMode": "SOURCE_BRIEF",
         "voice": "dry third-person data-desk memo, source-forward",
         "targetWords": "evidence-bounded; 350-600",
-        "opening": "the one Packet-backed season line or rate that carries the claim",
+        "opening": "the one season line or rate on the record that carries the claim",
         "closing": "the number next season that would disprove the claim"
       },
       "authorizedTexture": [

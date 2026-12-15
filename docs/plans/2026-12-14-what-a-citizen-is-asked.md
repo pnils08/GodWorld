@@ -45,12 +45,12 @@ Out: questions other seats write (a reporter's interview question, a council can
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Lift the stored-question filter: remove the `hardshipQuestion` hand-back and carry checks at the six call sites (F10); the lib stays for the newsroom gate. Suites: citizenVoice.voiceOne, exchange.turns, wake.voiceRoute. | rb | not started |
+| 1 | Lift the stored-question filter: remove the `hardshipQuestion` hand-back and carry checks at the six call sites (F10); the lib stays for the newsroom gate. Restore the 42 deleted questions from tension-removed.json as they were (status, Cycle), between wakes, read back. The page read-back filter (wakePerception.js:626) comes off too. Suites: citizenVoice.voiceOne, exchange.turns, wake.voiceRoute. | rb | not started |
 | 2 | The reason they were woken leads: the show slot asks about their UNDOCKED night, the spot slot about their place, an owed milestone about that milestone — the same override shape as the lived event. Signals passed from citizen-wake into selectProvocation. | rb | not started |
 | 3 | The pool comes from their week: one template per thing the wake shows (F5), each gated on that signal being present for this citizen; the pick draws own-life templates first, the generic ones only when nothing of theirs is present; the same template is not asked of the same citizen twice running (last pick kept in the wake state file). | rb | not started |
-| 4 | Every template passes the truth test: it presupposes only what this citizen's record and week hold (F6 fixed: no "worn down" / "dreading" premise, retired and out-of-work citizens get their own words, a co-resident is named as a neighbour, not a history). | rb | not started |
+| 4 | Every template passes the truth test: it presupposes only what this citizen's record and week hold (F6 fixed: no "worn down" / "dreading" premise, retired and out-of-work citizens get their own words, a co-resident is named as a neighbour, not a history). The record line drops "— over half" (wakePerception.js:1030); rent, share and income stay. Suite: wakePerception. | rb | not started |
 | 5 | The words: every new or changed question line drafted and shown to him word for word, with one citizen's wake before and after as the picture; only approved lines land. | rb | not started |
-| 6 | His calls, one at a time (Open questions below); each answer becomes a task here or is logged. | rb | not started |
+| 6 | His calls, one at a time; each answer becomes a task here or is logged. | rb | done (Changelog 2026-12-14) |
 | 7 | Proof without a model call: a script builds the C121 question for every citizen in the wake pool (live sheets, no generate) and counts by template: own-life share before vs after, 0 citizens asked about a thing their record lacks. Then the next three live wakes read at the log. | rb | not started |
 
 ## Acceptance
@@ -89,12 +89,13 @@ Out: questions other seats write (a reporter's interview question, a council can
 
 ## Open questions
 
-- Restore the 42 questions deleted 2026-12-14 (36 still inside the 12-Cycle window; backup kept)? — Task 6.
-- Lift the page read-back filter too (a past reflection with priced-out words not read back into a new wake)? — Task 6.
-- The record's "— over half" phrase on rent above half of household income (42 citizens): keep or drop? — Task 6.
-- The engine money-strain life lines owed from 12-14 ("did rent math on the back of an envelope" at debt level 4+, generateCitizensEvents.js:4211): still to go, or keep? No row owns them today. — Task 6.
-- The 12 Event_Content_Ledger hardship lines switched off 12-14: stay off? — Task 6.
+- None open. Question wording comes to him at Task 5.
 
 ## Changelog
 
 - 2026-12-14 (research-build) — Created from the code read, the wake logs and a live-record measure; the stored-question filter lift approved at pickup.
+- 2026-12-14 (research-build) — Restore of the 42 deleted questions left to rb: restored (their own words; the lift keeps the same kind from now on; each ages out at 12 Cycles). Into Task 1.
+- 2026-12-14 (research-build) — "— over half" left to rb: dropped, the numbers stay (the record states facts; no evaluative phrase). Into Task 4.
+- 2026-12-14 (research-build) — The owed engine money-strain life lines are engine.410 (engine-sheet, branch e410-money-lines); out of this plan.
+- 2026-12-14 (research-build) — Page read-back filter: his yes, lifted. Into Task 1.
+- 2026-12-14 (research-build) — The 12 ECL lines off since 12-14, his yes: 11 stay off (8 fire on a wealth band alone; 2 state a rent world; 1 reports a savings loss that does not happen); the community organizer's work line back on — Event_Content_Ledger row 22 Active yes, read back, every other row unchanged (output/research-build/2026-12-14-p135/ecl-on.js).

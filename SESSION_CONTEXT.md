@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** infrastructure.21 → Task 2 done 12-14 (all three cuts live); next class trial on his pick, at the spend unlock. pipeline.114 → Jax Wed 12-16.
 
-**NEXT[engine-sheet]:** engine.397 → fold agy's diff review (`output/antigravity/2026-12-14-review-e397-bonds.md`) when it lands. pipeline.110 + engine.393 → his word. C121 reads per ROLLOUT §2.
+**NEXT[engine-sheet]:** bonds pack → fold agy's diff review (`output/antigravity/2026-12-14-review-e397-bonds.md`) when it lands. pipeline.110 + engine.393 → his word. C121 reads per ROLLOUT §2.

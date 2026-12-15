@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-15 00:1x – , engine-sheet, stage-158 candidate: engine.384 (+ its agy fold) + engine.411 + engine.412 — SANDBOX 1004 BOOKED):** a = PROD stage 157, b = + 5 files at `f20645b0b` (branch e411-move-reasons, which carries e384 and e412). One C121 fire each from a fresh live sync. Pass rule `read.js` (header). Kit `output/engine-sheet/2026-12-15-c158-bench/`.
+**Bench (2026-12-15 00:1x – , engine-sheet, stage-158 candidate: engine.384 (+ its agy fold) + engine.411 + engine.412 — SANDBOX 1004 BOOKED):** a = PROD stage 157, b = + 5 files at `3fa537e82` (branch e411-move-reasons, which carries e384 and e412; agy folds in; the pre-fold run at `f20645b0b` READ PASS, kept in run1-prefold/). One C121 fire each from a fresh live sync. Pass rule `read.js` (header). Kit `output/engine-sheet/2026-12-15-c158-bench/`.
 
 **Bench (2026-12-14 23:10 – 2026-12-15 00:00, engine-sheet, engine.384 home records — done):** a = PROD stage 157, b = + 2 files at `a58f2c224`; the 23:2x run died on an HTTP 500 from the web app in arm a (base code, no checkpoint; rerun). Rerun: one C121 fire each from a fresh live sync, both PASS, 0 new Engine_Errors. `read.js` READ PASS: 21/21 sale / purchase / verdict cell lines with their one log twin (a: 0 on the log), 15 verdicts all agree with their hood's trajectory (no verdict flipped this week: all 15 were opportunity moves), no hardship-word hook. a vs b 84 identical, 4 by time stamps, 5 differ (the 21 log rows, ids, digest). Base restored, final live sync verified, C121–C124 cleared. Kit `output/engine-sheet/2026-12-14-e384-bench/`.
 

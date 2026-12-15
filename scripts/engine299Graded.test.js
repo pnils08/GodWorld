@@ -176,6 +176,25 @@ console.log('  T9 skips by source:', JSON.stringify(calSkips));
   assert('T10 the comfortable citizen in the same hood draws money lines that read Up, never the debt lines', tally.comfortable.up > 0 && tally.comfortable.down === 0 && tally.comfortable.debtLines === 0, JSON.stringify(tally.comfortable));
 }
 
+// engine.410 (ruled 2026-12-14): the two low-wealth strain lines and the rent-math line no longer reach anyone —
+// a stretched citizen (DebtLevel 5, WealthLevel 2) over 600 seeds never draws them; the listing-price line still can.
+{
+  global.hoodTexturePool_ = () => [];
+  const H2 = HEADERS.concat(['DebtLevel', 'WealthLevel']);
+  const mk = (pop) => ['POP-' + pop, 'Synthetic', pop, 3, 'ENGINE', '', '', 'Temescal', 1990, 'teacher', '', '', '', 0, '', 'active', C.serializeDialState_(E.newCitizen_()), 5, 2];
+  let gone = 0, listing = 0;
+  for (let seed = 1; seed <= 600; seed++) {
+    const ctx = ctxFor(seed, 0);
+    ctx.ledger.headers = H2.slice(); ctx.ledger.rows = [mk('stretched410')];
+    ctx.summary.cycleActiveCitizens = ['POP-stretched410'];
+    GEN.generateCitizensEvents_(ctx);
+    const life = String(ctx.ledger.rows[0][5] || '');
+    if (/did the math twice at the register|moved a bill to next month|rent math on the back of an envelope/.test(life)) gone++;
+    if (/listing price on a place like theirs/.test(life)) listing++;
+  }
+  assert('engine.410 the three strain lines reach no one (0 in 600 weeks); the listing-price line still draws', gone === 0 && listing > 0, gone + ' / ' + listing);
+}
+
 // T11 (engine.301 F1): the crime carry reaches a citizen through the real Phase-5 pool — offered only for the
 // citizen's own hood at a level >= 1 (S.crimeByNeighborhood, published by Phase 2), weighted up the ladder; the
 // lines are written as graded watchful lines. Same seeds per level, so the counts compare like for like.

@@ -1,0 +1,5 @@
+a {"n":3395,"gone":7,"list":0} EE121 0
+b {"n":3404,"gone":0,"list":2} EE121 0
+ok   b: 0 life lines with the three texts — 0 (a: 7)
+ok   Engine_Errors at C121 besides checkpoint rows: b <= a — 0 / 0
+READ PASS

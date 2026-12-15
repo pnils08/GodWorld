@@ -103,6 +103,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| civic.55 | The mayor acts in the game (builder 12-11): build what she does for team and city, not a deletion. Mapping her runs; plan to him next | in-progress | engine-sheet | `output/civic-voice/mayor_open_c119.json` · `utilities/setupCivicLedgerColumns.js:11` |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | infrastructure.21 | Model map by class. Task 2 done 12-14. Media off Sonnet; 3 Sonnet seats on the credit. Reads: Tue 2026-12-15 06:15+18:15, Thu 12-17 credit, Fri 12-18 food trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
@@ -129,7 +130,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.352 | Authored citizens' dials and June essence entries vs what he wrote of them (43). First ask him whether anything is wrong; each row then changes on his word | ready | research-build | `output/production_log_run_cycle_c116_gaps.md` G-EC56 |
 | engine.348 | Workers' records the engine does not yet produce (builder 11-16), e.g. the fire chief's one record. Worker template approved 11-14; own session, plan at pickup | ready | engine-sheet | [[../research/2026-11-15-worker-records-all-tabs]] |
 | civic.50 | Council seats act beyond initiatives (builder 11-14): every move they hold works through one, canvass sets nothing. Design is the builder's; plan at pickup | ready | engine-sheet | [[../reference/AGENT_BOOT_TEMPLATES]] §2 The gap |
-| civic.55 | The mayor acts in the game (builder 12-11): no act on record, C119 statements all paperwork. Build what she does for team and city, not a deletion. Plan first | ready | engine-sheet | `output/civic-voice/mayor_open_c119.json` · `utilities/setupCivicLedgerColumns.js:11` |
 | engine.342 | Media grading plays into the sim (builder 11-14): approval reads one press number for all seats, not how the paper covered each seat. Plan at pickup | ready | engine-sheet | `phase05-citizens/updateCivicApprovalRatings.js` `mediaScore_` (the §2 page that held the ruling was cut, `878230135`) |
 | engine.343 | Street direction scale (builder 11-15): decay is scored against the city average, not a street's own weeks; a notch only when it got worse. Plan at pickup | ready | research-build | `output/production_log_run_cycle_c115_gaps.md` G-EC67, G-EC68 |
 | engine.344 | Bond tab loose ends (builder 11-15): a bond written with a bare name when two citizens share it; two carry a status the engine lacks. Plan at pickup | ready | research-build | `output/production_log_run_cycle_c115_gaps.md` G-EC69, G-EC70 |

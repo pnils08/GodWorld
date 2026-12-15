@@ -636,7 +636,8 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   // that named a place owes the next one the ask. A failure here is logged and never fails the wake.
   try { for (const l of await spotPick.settle(spot, c, cycle, spotParsed, reflection, { sheets })) logLine(l); } catch (e) { logLine('spot: not settled (non-fatal): ' + e.message); }
   const spentKey = recordLivedSpend(state, lived, c.popId, cycle);
-  recordLastProv(state, c.popId, prov, cycle, WAKE); // pipeline.135 — a pool pick only; after the page landed, live runs only
+  // pipeline.135 — a pool pick only; after the page landed, live runs only. Never throws past here: a failure must not cost the lived spend's save.
+  try { recordLastProv(state, c.popId, prov, cycle, WAKE); } catch (e) { logLine('last question not recorded (non-fatal; it may be asked again next wake): ' + e.message); }
   saveState(state);
   if (spentKey && !((loadState().livedSpent || {})[spentKey])) {
     logLine(`LIVED STATE NOT SAVED — ${spentKey} will render again (the page already holds this reflection)`);

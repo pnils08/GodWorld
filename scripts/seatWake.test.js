@@ -213,8 +213,34 @@ test('block 5b, your initiatives (D5 steer 2026-12-14, words approved): hers by 
   const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: none });
   const b2 = w2.blocks.find((x) => x.title === 'Your initiatives');
   assert.match(b2.text, /^- INIT-032 "Citywide Crossing Guards" \(brought by Mayor Avery Santana; you have worked on it\)\n  Standing\. Last worked Cycle 104\.\n/);
-  assert.ok(b2.text.endsWith('\n\nNone is in your name yet. One you bring to the floor is listed here as yours.'));
+  assert.ok(b2.text.endsWith('\n\nNone is in your name yet. One you bring to the floor is listed here as yours.\n(the stall clock\'s two settings are not on World_Config)'), b2.text);
   assert.ok(w2.unreadable.some((u) => /Your initiatives: the stall clock/.test(u)), JSON.stringify(w2.unreadable));
+  // agy 12-14: a failed / vetoed one says so (never "waiting on a vote"); a work move alone counts (a rejected one does not); case-blind
+  const dir = path.join(root, 'output', 'cron-civic', 'moves');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'moves_c117.jsonl'), [
+    { moveId: 'MV-a', cycle: 117, agentDir: 'civic-office-council-d5', popid: 'POP-00043', type: 'work', payload: { initiativeId: 'init-040' }, status: 'applied' },
+    { moveId: 'MV-b', cycle: 117, agentDir: 'civic-office-council-d5', popid: 'POP-00043', type: 'work', payload: { initiativeId: 'INIT-041' }, status: 'rejected' },
+  ].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  const TR3 = [
+    { InitiativeID: 'INIT-035', Name: 'Failed One', Status: 'failed', Stage: 'Proposed', ProposedCycle: '110', ProposingOffice: 'council-d5', Proposer: 'Janae Rivers' },
+    { InitiativeID: 'INIT-036', Name: 'Vetoed One', Status: 'vetoed', Stage: 'Proposed', ProposingOffice: 'COUNCIL-D5', Proposer: 'Janae Rivers' },
+    { InitiativeID: 'INIT-040', Name: 'By Her Move', Status: 'passed', Stage: 'Standing', LastWorkCycle: '117', LastWorkSeat: 'civic-office-council-d1', ProposingOffice: 'MAYOR-01', Proposer: 'Avery Santana' },
+    { InitiativeID: 'INIT-041', Name: 'Rejected Work', Status: 'passed', Stage: 'Standing', LastWorkCycle: '117', LastWorkSeat: 'civic-office-council-d1', ProposingOffice: 'MAYOR-01', Proposer: 'Avery Santana' },
+    { InitiativeID: 'INIT-042', Name: 'Seat In Caps', Status: 'passed', ImplementationPhase: 'stalled', LastWorkCycle: '115', LastWorkSeat: 'Civic-Office-Council-D5', ProposingOffice: 'MAYOR-01', Proposer: 'Avery Santana' }];
+  const d3 = deps(root, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? TR3 : TABS[tab] || []).map((r) => Object.assign({}, r)) } });
+  const b3 = (await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: d3 })).blocks.find((x) => x.title === 'Your initiatives');
+  assert.equal(b3.text, [
+    '- INIT-035 "Failed One" (in your name)', '  Failed.',
+    '- INIT-036 "Vetoed One" (in your name)', '  Vetoed.',
+    '- INIT-040 "By Her Move" (brought by Mayor Avery Santana; you have worked on it)', '  Standing. Last tended Cycle 117. It stalls after 12 Cycles with no one tending it: 12 left.',
+    '- INIT-042 "Seat In Caps" (brought by Mayor Avery Santana; you have worked on it)', '  Stalled. Last worked Cycle 115.'].join('\n'));
+  // a moves-folder fault is said in the block, not only in unreadable
+  fs.writeFileSync(path.join(dir, 'moves_c116.jsonl'), '{not json\n');
+  const w4 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: d3 });
+  const b4 = w4.blocks.find((x) => x.title === 'Your initiatives');
+  assert.match(b4.text, /\n\(your move record could not be read in full: Cycle 116 /);
+  assert.ok(w4.unreadable.some((u) => /^Your initiatives: your move record could not be read in full/.test(u)), JSON.stringify(w4.unreadable));
   // the job sentence carries the steer
   assert.ok(w.system.includes('Spend your week on what will benefit your district: what its people need, read from what they lived and put on the record. Keep any initiative in your name moving; one that sits too long without progress stalls.'));
 }));

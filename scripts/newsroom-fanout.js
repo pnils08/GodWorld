@@ -449,7 +449,7 @@ const BEAT_BUILDERS = {
   'freelance-firebrand': 'buildJaxRecordSlice',   // pipeline.111 (builder 2026-11-24)
   'sharon-okafor': 'buildLifestyleSlice',
   'maria-keen': 'buildNeighborhoodSlice',
-  'selena-grant': 'buildOaksBeatSlice',
+  'selena-grant': 'buildSelenaRecord',   // pipeline.126 (2026-12-15): her seat from Anthony's mold; the Oaks, read live; off buildOaksBeatSlice's scored pick
   'talia-finch': 'buildTaliaRecord',   // pipeline.111 (builder 2026-11-25): the Oaks, read live
   'celeste-tran': 'buildTrendsSlice',
   'tamsin-pruitt': 'buildLivesSlice',   // pipeline.73

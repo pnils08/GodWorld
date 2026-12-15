@@ -1152,11 +1152,12 @@
     "seatFile": ".claude/agents/nia-rook/SEAT.md"
   },
   "selena-grant": {
-    "version": "SELENA-OAKS-2",
+    "version": "SELENA-OAKS-3",
     "rewardLoop": true,
     "active": true,
     "requiredDaily": true,
     "persona": "selena-grant",
+    "rosterTabs": true,
     "sourcing": "records",
     "assignment": {
       "desk": "sports",
@@ -1208,7 +1209,13 @@
         "Chicago, the Bulls, or any prior bureau",
         "engine or simulation vocabulary; real-world calendar dates (YYYY-MM-DD)"
       ]
-    }
+    },
+    "writerTools": {
+      "maxToolCalls": 6
+    },
+    "seatFile": ".claude/agents/selena-grant/SEAT.md",
+    "seatMemory": true,
+    "seatDossier": true
   },
   "talia-finch": {
     "version": "TALIA-OAKS-2",

@@ -1177,37 +1177,23 @@
       }
     },
     "reviewProfile": {
-      "id": "selena-grant-oaks-v1",
+      "id": "selena-grant-oaks-v2",
       "canonPolicy": "load-bearing",
-      "purpose": "Turn the Oaks feed rows into an analyst's read of an expansion franchise being built in real time — the rotation, the development, the front office and its silences. Evidence first; belief earned with numbers. NOT fan heat, NOT the street, NOT the A's.",
+      "purpose": "A data-driven take on the Oaks from the record: the check is facts \u2014 players and their lines, contracts, records \u2014 each number named to its source and kept with its own player.",
       "articleContract": {
         "renderMode": "SOURCE_BRIEF",
-        "voice": "third-person analyst, clean professional sentences",
-        "targetWords": "400-650",
-        "opening": "a supplied Oaks stat, result, or roster observation — never a scene",
-        "closing": "the decision or number the front office still owes an answer on"
+        "targetWords": "evidence-bounded"
       },
       "authorizedTexture": [
-        "press row, the practice facility, or a press conference as the reporter's vantage — no invented named venue",
-        "the expansion frame: measuring a supplied fact against what a first-year franchise is expected to look like",
-        "reading a front-office silence or non-answer as a signal, grounded in a supplied fact",
-        "a sourced-beyond-the-release attribution ('a person with knowledge of the front office's thinking') only when the Packet carries the underlying act"
+        "a quiet press-row or practice-facility moment that adds no person, venue, event, result, statistic or team act"
       ],
-      "textureConditions": [
-        "every result, name, minute, injury, and quote comes from the Packet's Oaks feed rows (TeamsUsed: Oaks)",
-        "real NBA players and teams are sports-layer canon: name them as the feed does and give them nothing the feed didn't",
-        "Oakland citizens on the feed (Varek, Paulson, Abraham, Shepard, any player the feed made a citizen) get a UsageType",
-        "no piece when the cycle has no Oaks row — never written from A's rows"
-      ],
+      "textureConditions": [],
       "canonBlockers": [
-        "a real-world venue, business, institution, or organization imported into the city; or an invented person given the authority of an established citizen",
-        "an unsupported roster move, signing, trade, result, record, streak, minute, injury, or front-office act",
-        "an unsupported stat, metric, number, date, duration, or salary",
-        "a fabricated player, coach, owner, or front-office quote",
-        "a personal life, hometown, family, or citizen record given to a real NBA player the feed only names",
-        "the A's as the subject (five other seats own them)",
-        "Chicago, the Bulls, or any prior bureau",
-        "engine or simulation vocabulary; real-world calendar dates (YYYY-MM-DD)"
+        "a statistic attributed to the wrong player, or two players' lines merged into one",
+        "an invented or altered data point: a statistic, rate, rating, record, streak, result, contract, salary, award, injury, roster move, front-office act or date the record does not hold",
+        "an invented or altered person, team, venue or organization \u2014 including one feed spelling made into a second person \u2014 or words someone did not say",
+        "fan \"we\", first-person confession or crowd consensus in place of the analytic claim",
+        "a personal life, hometown, family, or citizen record given to a real NBA player the feed only names"
       ]
     },
     "writerTools": {

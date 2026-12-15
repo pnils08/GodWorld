@@ -820,7 +820,8 @@ function boardStageView(row, context) {
   const phase = String(row.ImplementationPhase || '');
   const petitionPending = String(row.Status || '') === 'proposed' && !String(row.VoteCycle || '').trim();
   let text;
-  if (phase === 'stalled') text = 'stalled — one work move revives it';
+  // civic.56: a blank-Stage row has no revival path (reviveDecision reads 'legacy-row'), so the board does not promise one
+  if (phase === 'stalled') text = 'stalled';
   else if (petitionPending) {
     // The board does not know whether a petition band has been configured.
     // Describe both paths accurately and leave the counter to decide which is

@@ -1731,6 +1731,11 @@ test('T9.5: Live stageRequirement & boardNeedText enforce closing-Cycle equality
   assert.strictEqual(reqNoWork.text, 'Funded — one work move stands it up');
 });
 
+test('civic.56: a blank-Stage stalled row is said as stalled, never promised a revival it has no path to', () => {
+  assert.strictEqual(civicSlice.boardNeedText({ Stage: '', ImplementationPhase: 'stalled', Status: 'passed' }), 'stalled');
+  assert.strictEqual(civicSlice.boardNeedText({ Stage: 'Funded', ImplementationPhase: 'stalled' }), 'stalled — one work move revives it');
+});
+
 test('T9.6: Live stageRequirement & boardNeedText distinguish stalled revival from unrecoverable blocked/suspended/defunded phases and unplayable domains', () => {
   // Stalled phase allows generic revival via work move
   const stalled = { Stage: 'Funded', ImplementationPhase: 'stalled' };

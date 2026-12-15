@@ -23,6 +23,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.409 | Work lines only for workers: LIVE @288 (stage 153), ECL 1107 / 1605 workers only. Read C121 Sun 2026-12-20: read.js on live, 0 on a citizen without work | live-observing | engine-sheet | [[../plans/2026-12-14-work-lines-only-for-workers]] |
 | engine.408 | Savings count toward a home, still the weekly chance: LIVE @285 (stage 150). Read C121 Sun 2026-12-20: the savings count and the buyers | live-observing | engine-sheet | [[../plans/2026-12-14-savings-count-toward-a-home]] |
 | engine.406 | Married citizens both on the ledger share one household: LIVE @284 (stage 149). Read C121 Sun 2026-12-20: the Ramones in two rows | live-observing | engine-sheet | [[../plans/2026-12-13-married-citizens-share-one-household]] |
 | engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
@@ -93,7 +94,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.409 | Work lines only for workers (ruled 12-14): 12 coded lines at 7 sites + ECL rows 1107 / 1605 reach no one without a job. Build, bench after engine.393 | in-progress | engine-sheet | [[../plans/2026-12-14-work-lines-only-for-workers]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |

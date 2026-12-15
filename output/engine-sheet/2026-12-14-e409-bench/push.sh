@@ -24,7 +24,7 @@ esac
 FILES=""; [ "$MODE" != base ] && FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
 echo "MODE $MODE COMMIT $COMMIT FILES [$FILES]"
 [ "$MODE" = base ] || [ "$FILES" = "phase04-events/generationalEventsEngine.js phase05-citizens/generateCitizensEvents.js phase05-citizens/runConductEngine.js phase05-citizens/runEducationEngine.js phase05-citizens/runHouseholdEngine.js phase05-citizens/runYouthEngine.js utilities/workLines.js " ] || { echo "expected the seven files, got [$FILES] — stop"; exit 1; }
-W=/tmp/claude-0/-root-GodWorld/383ed0ca-66e9-46a8-9faa-74c20d407c6e/scratchpad/e409push-$MODE-$(date +%s); mkdir -p "$W/stage" "$W/pullback"; echo "STAGE_DIR $W/stage"
+W=/tmp/claude-0/-root-GodWorld/2bb97d77-bbea-4b96-80ae-3177a97cf020/scratchpad/e409push-$MODE-$(date +%s); mkdir -p "$W/stage" "$W/pullback"; echo "STAGE_DIR $W/stage"
 tree() { ( cd "$1" && find . -type f ! -name .clasp.json | sort | xargs sha256sum ); }
 ( cd "$W/stage" && printf '{"scriptId":"%s","rootDir":""}' "$PROD_ID" > .clasp.json && "$CLASP" pull >/dev/null )
 tree "$W/stage" > "$OUT/prod-pull-$MODE.sha256"

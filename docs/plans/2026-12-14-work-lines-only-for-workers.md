@@ -25,9 +25,9 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Gate the twelve coded lines on the two work rules (`worksAtAll_` own work; `workLineFits_` a workplace with coworkers), one roll kept at each site: A crime carry register (act:shift) `generateCitizensEvents.js`; B game-week 'to work' / 'with coworkers' (media line, same file); C education night class / on the job / commute `runEducationEngine.js`; D youth campus job `runYouthEngine.js`; E conduct take-credit `runConductEngine.js`; F household hospital shift / work lines `runHouseholdEngine.js` (a household where someone works); G 'a workplace accident' injury cause `generationalEventsEngine.js` | es | done `b84416362` — suite 18/18, 51 suites pass |
-| 2 | Event_Content_Ledger rows 1107 ('signed up for the shift …', lifestate=retired) and 1605 ('locked the work door early … coworkers', employerclass=biz\|untracked): working citizens only (`lifestate=working`) — bench plant, then the live write after PROD | es | not started |
-| 3 | agy diff review | es | not started |
-| 4 | Bench after engine.393's: a = PROD, b = candidate (+ the two rows on the bench tab), C121: none of the twelve texts on a row without work; 0 new Engine_Errors; then PROD | es | not started |
+| 2 | Event_Content_Ledger rows 1107 ('signed up for the shift …', lifestate=retired) and 1605 ('locked the work door early … coworkers', employerclass=biz\|untracked): working citizens only (`lifestate=working`) — bench plant, then the live write after PROD | es | done — bench plant in arm b; live write 19:0x after PROD, read back exact |
+| 3 | agy diff review | es | done — HOLD, FIX #1–#3 folded `6d12ca35d`; test B follows engine.393 `36f3c31a9` (23/23) |
+| 4 | Bench after engine.393's: a = PROD, b = candidate (+ the two rows on the bench tab), C121: none of the twelve texts on a row without work; 0 new Engine_Errors; then PROD | es | done — rerun 17:33–18:15 PASS (a / b / c, `output/engine-sheet/2026-12-14-e409-bench/RESULTS.md`); PROD stage 153 @288 19:03 |
 
 ## Acceptance
 
@@ -63,4 +63,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-14 (engine-sheet) — Bench rerun 17:33 on his go after the 13:21 run was stopped: PASS; a code-only arm c showed the code keeps the draw count (one life line apart from a), the a/b cascade is the row-1107 plant. PROD stage 153 @288; live rows 1107 / 1605 written. Read C121.
 - 2026-12-14 (engine-sheet, S861) — Created on his ruling; Task 1 built on `e409-work-lines` (`b84416362`).

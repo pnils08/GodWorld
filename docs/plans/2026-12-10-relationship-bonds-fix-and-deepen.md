@@ -120,6 +120,8 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 
 ## Changelog
 
+- 2026-12-14 (engine-sheet, later) — agy diff review (HOLD) checked at the line and folded: #1 a severed pair could take a new bond from the demotion grudge before the key set exists; #2 an all-severed tab skipped its save; #3 a gloomy city heated a truce (a shared arc still does: crossed paths). Notes #4 (a friendship at 8.5+ can still wed the week after it turns, ~1 in 5, the ruled carry), #5, #6: no change. 67/67. Bench PASS (identical lives and bonds). PROD stage 155 @290.
+
 - 2026-12-14 (engine-sheet) — Merged main (stage 153; stub maps regenerated). Bench a / b / c C121 PASS, READ PASS (b neutral = a but the designed bond rows; c: romance at 7.75, 3 feuds ended with lines on both lives, ally lift 268 citizens ×1.05–1.16). householdReconcile's source check follows the cap line. PROD stage 154 @289. agy diff review sent. Read C121.
 
 - 2026-12-11 (engine-sheet) — The paid dry run of the wake wording offered: builder "No I'm not spending any more money to tests things". Dropped, not re-offered; Task 5 stands on the live-row read already done. e397 caught up with main (stub maps regenerated); engine397Bonds 64/64, engine302Marital 115/115.

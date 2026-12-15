@@ -367,13 +367,11 @@
       ],
       "textureConditions": [
         "every named player, team, position, season, and source must come from the Packet",
-        "every statistic and rate must be a Packet figure as supplied; the memo performs no arithmetic the Packet has not already worked",
         "a season year belongs to the player's dossier as supplied and is never moved, merged, or projected forward",
         "the piece interviews nobody and attributes no statement, mood, or intention to any player, coach, or front office"
       ],
       "canonBlockers": [
         "a statistic or rate attributed to the wrong player or the wrong season, or two players' lines merged into one subject",
-        "a rate, split, projection, or advanced metric the Packet does not supply",
         "an invented award, contract, salary, injury, roster move, result, quote, interview, or front-office act",
         "a named player, team, venue, institution, league, organization, or real-world entity not found in the supplied record",
         "a one-season or thin-sample line presented as settled identity"

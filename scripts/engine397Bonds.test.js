@@ -44,7 +44,7 @@ global.__BOND_CFG = {};
 const SEEDS = new Function(R('../phase01-config/engine94SheetContract.js') + '\nreturn ENGINE356_CONFIG_SEEDS;')();
 SEEDS.forEach(s => { global.__BOND_CFG[s[0]] = s[1]; });
 const B = load('../phase05-citizens/bondEngine.js', ['BOND_TYPES', 'updateExistingBonds_', 'processRomanceAndMarriage_', 'bondDial_', 'loadBondDials_', 'getBondKey_',
-  'checkConfrontationTriggers_', 'applyAllianceBenefits_', 'bondUnderTruce_', 'loadRelationshipBonds_', 'saveRelationshipBonds_', 'buildBondKeySet_'],
+  'checkConfrontationTriggers_', 'applyAllianceBenefits_', 'bondUnderTruce_', 'loadRelationshipBonds_', 'saveRelationshipBonds_', 'buildBondKeySet_', 'bondExists_'],
   'loadBondDials_({ config: global.__BOND_CFG }); bondWarmthFactor_ = function () { return 1; }; bondFamilyFactor_ = function () { return 1; }; bondDialPos_ = function (ctx, p, d) { return (global.__POS && global.__POS[d]) || 0; }; requireTab_ = function (ss, n) { return ss.getSheetByName(n); }; initializePersistContext_ = function () {}; queueReplaceIntent_ = function (ctx, tab, rows) { global.__REPLACE = { tab: tab, rows: rows }; }; marryCitizens_ = function () { global.__WED = (global.__WED || 0) + 1; };',
   ['../utilities/safeRand.js', '../phase05-citizens/bondPersistence.js', '../phase04-events/generationalEventsEngine.js']);
 const setDials = over => B.loadBondDials_({ config: Object.assign({}, global.__BOND_CFG, over || {}) });
@@ -186,6 +186,13 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   const plain = bondRow('T2', 'POP-03', 'POP-04', 'tension', 3);
   B.updateExistingBonds_(mkCtx([truced, plain], ['POP-01', 'POP-02', 'POP-03', 'POP-04']));
   assert('F1 a truce takes no weekly growth in a shared week; a plain tension gains bondWeeklyRival', truced.intensity === 3 && plain.intensity === 3 + B.bondDial_('bondWeeklyRival'), truced.intensity + ' / ' + plain.intensity);
+  { // agy 12-14 #3: the city's mood does not heat a truce; it still heats a plain tension
+    const t4 = bondRow('T4', 'POP-01', 'POP-02', 'tension', 3); t4.notes = '[Uneasy truce C119]';
+    const t5 = bondRow('T5', 'POP-03', 'POP-04', 'tension', 3);
+    const c = mkCtx([t4, t5], ['POP-01', 'POP-02', 'POP-03', 'POP-04']); c.summary.cityDynamics = { sentiment: -0.5 };
+    B.updateExistingBonds_(c);
+    assert('F1 a gloomy city (sentiment -0.5) leaves a truce at 3; a plain tension takes the weekly step and +0.3', t4.intensity === 3 && Math.abs(t5.intensity - (3 + B.bondDial_('bondWeeklyRival') + 0.3)) < 1e-9, t4.intensity + ' / ' + t5.intensity);
+  }
   const back = bondRow('T3', 'POP-01', 'POP-02', 'tension', 6); back.notes = '[Uneasy truce C110]';
   B.updateExistingBonds_(mkCtx([back], ['POP-01', 'POP-02']));
   assert('F1 a truce heated back to 6 is a rivalry again', back.bondType === 'rivalry');
@@ -207,6 +214,16 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   global.__REPLACE = null; B.saveRelationshipBonds_(ctx);
   const out = global.__REPLACE && global.__REPLACE.rows;
   assert('S1 the saver writes header + live + severed, the severed row whole', !!out && out.length === 3 && out[1][0] === 'B1' && out[2][0] === 'B2' && out[2][5] === 'severed' && out[2][1] === 'POP-00003', JSON.stringify(out && out.slice(1)));
+  { // agy 12-14 #1: before the key set exists, a severed pair still counts as bonded
+    const c = { summary: { relationshipBonds: [], relationshipBondsSevered: [{ citizenA: 'POP-00003', citizenB: 'POP-00004', status: 'severed' }] } };
+    assert('S1 bondExists_ with no key set finds the severed pair (either order), not a stranger', B.bondExists_(c, 'POP-00004', 'POP-00003') && B.bondExists_(c, 'POP-00003', 'POP-00004') && !B.bondExists_(c, 'POP-00001', 'POP-00003'));
+  }
+  { // agy 12-14 #2: a tab whose every loaded row is severed is still written back
+    const c2 = { ss: { getSheetByName: () => sheet }, summary: { cycleId: 120, relationshipBondsLoaded: true, relationshipBonds: [], relationshipBondsSevered: [S.relationshipBondsSevered[0]] }, config: { cycleCount: 120 }, persist: {} };
+    global.__REPLACE = null; B.saveRelationshipBonds_(c2);
+    const o2 = global.__REPLACE && global.__REPLACE.rows;
+    assert('S1 no working bonds, one severed: the saver writes header + the severed row', !!o2 && o2.length === 2 && o2[1][0] === 'B2' && o2[1][5] === 'severed', JSON.stringify(o2));
+  }
   const src = R('../phase05-citizens/bondEngine.js');
   assert('S1 runBondEngine_ builds its key set from both', /_bondKeySet = buildBondKeySet_\(ctx\.summary\.relationshipBonds\.concat\(ctx\.summary\.relationshipBondsSevered \|\| \[\]\)\)/.test(src));
 }

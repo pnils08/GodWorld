@@ -299,7 +299,7 @@ function saveRelationshipBonds_(ctx) {
   var currentCycle = S.cycleId || (ctx.config && ctx.config.cycleCount) || 0;
 
   // Safety: don't wipe existing bonds if ctx has empty array
-  if (bonds.length === 0 && sheet) {
+  if (bonds.length === 0 && !(S.relationshipBondsSevered && S.relationshipBondsSevered.length) && sheet) {   // engine.397 (agy 12-14 #2): the severed rows set aside count
     var existingRows = sheet.getLastRow();
     if (existingRows > 1) {
       Logger.log('saveRelationshipBonds_ v2.3: WARNING — ctx has 0 bonds but sheet has ' + (existingRows - 1) + ' rows. Skipping save to prevent wipe.');

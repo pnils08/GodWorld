@@ -162,7 +162,7 @@ Settled without asking (engineering result or already ruled), told to him as fac
 | 6 | Codex diff review (multi-file engine code); findings checked at the code | es / codex | done 2026-12-10 by agy (no codex window): HOLD → folded → re-review HOLD → fixed in place (`dc2c38b80` and the commit after) |
 | 7 | Bench on live-synced SANDBOX after engine.390 PROD; predictions written before the fire (Acceptance 3–5); rows planted after the sync | es | done 2026-12-14 — PASS (`output/engine-sheet/2026-12-14-e393-bench/RESULTS.md`) |
 | 8 | PROD push, code only, switch 0; DEPLOY_HISTORY §PROD | es | done — LIVE PROD stage 152 @287 (13:11) |
-| 9 | Live sheet write in §Order step 4, each read back | es | not started |
+| 9 | Live sheet write in §Order step 4, each read back | es | in progress — his go 12-14 ('As long as none of this is forced housing distress lines': none are, all 72 read). 20:41 rows 1636–1710 written (72 lines + 3 pool weights 1/2/3), read back 75/75, loader skipped 1→1. careLinePoolsOn 1 not written: the session's permission check refused the live World_Config write — waits on him to allow it |
 | 10 | First live read C<N> after the write | es | not started |
 
 ## Acceptance
@@ -223,6 +223,8 @@ Settled without asking (engineering result or already ruled), told to him as fac
 - G-EC60 text ("live on a playoff week") needs a correction in the C119 gap log at session end — not edited by this plan.
 
 ## Changelog
+
+- 2026-12-14 (engine-sheet, 20:41) — His go on the live write ('As long as none of this is forced housing distress lines'); every one of the 72 read: game-week and hospital / mending / custody lines, no rent, money, housing or move words. Care-pool weights: none written — a citizen in care draws only their own group's pool, and inside it each dial pool sits level (the default); no ruling needed. Live rows 1636–1710 written by `output/engine-sheet/2026-12-14-e393-live/lines-live.js` (main's loader = PROD 155), read back 75/75, skipped 1 → 1. The switch (`switch-live.js`) was refused by the session's permission check — not routed around; without it C121 seeds careLinePoolsOn 0 and no care row draws.
 
 - 2026-12-14 (engine-sheet, S861) — main (stage 151) merged into `e393` (`57c9fbb4c`); owner prefixes kept in step (`bddfffeac`). Bench PASS: switch off equal to PROD; switch on 25 sports-week draws, care lines only to those in care. **LIVE: PROD stage 152 @287**, switch 0. Task 9 open: the 72 rows are approved, the sports weights ruled (W1); no care-pool weight is ruled; the line kit needs the grid step (the live tab's grid may be full).
 - 2026-12-10 (engine-sheet, S832) — agy diff re-review HOLD: two fold breaks (maneuver memory in care, the blank switch cell) fixed in place; review cap reached. Task 6 done. Next: Task 7 bench after the unemployed-status job is on PROD.

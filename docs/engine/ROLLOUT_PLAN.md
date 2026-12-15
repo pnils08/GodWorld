@@ -8,7 +8,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.393 | Line library with weight: LIVE @287 (stage 152), switch 0. Waits on his word: care-pool weights, and the go for the 72-row live write + switch on | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
+| engine.393 | Line library with weight: LIVE @287; 72 rows + 3 pool weights on live 12-14, read back. Waits on him to allow the switch write (careLinePoolsOn 1) | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE; Mon 12-14 wake read — answered Mara, 0 rejected; still filing talk, no resident named. Waits on his read | needs-info | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.407 | Club owners paid from owning the club (the Ramones, the A's). Waits on his finance page from the game screen; the owner-list fix held until then | needs-info | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |

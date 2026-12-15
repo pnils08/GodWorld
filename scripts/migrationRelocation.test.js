@@ -522,6 +522,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
   assert('trade-up: still owned, mortgage on the new price', t.type === 'owned' && t.rent === 4620 && t.cost === 990000, [t.type, t.rent, t.cost].join(','));
   assert('trade-up: NetWorth = 400,000 + 59,400 − 198,000', t.nw === 261400, String(t.nw));
   assert('trade-up: one [Home] line names both hoods', /\[Home\] sold the place in Lowmarket and bought in Highgate/.test(t.life), t.life);
+  assert('engine.384 trade-up: the [Home] line is on the log, cell text exactly', appendIntents.some(x => x.tab === 'LifeHistory_Log' && x.row[3] === 'Home' && /^sold the place in Lowmarket and bought in Highgate — \$\d+ down on \$\d+$/.test(x.row[4]) && t.life.includes('] ' + x.row[4])), JSON.stringify(appendIntents.filter(x => x.tab === 'LifeHistory_Log').map(x => x.row.slice(3, 5))));
   // engine.299: the move itself lands on the citizen's own record with its dial (moving up → drive up).
   assert('engine.299 trade-up: the cell carries [Relocation-Drive-Up-M] moved from Lowmarket to Highgate', /\[Relocation-Drive-Up-M\] moved from Lowmarket to Highgate/.test(t.life), t.life);
   assert('trade-up: HomesOwned unchanged (sell one, buy one)', t.homes === 2, String(t.homes));
@@ -576,6 +577,8 @@ console.log('═══ engine.299 — settled-in verdict');
   assert('cost move with no housing pressure: no verdict written', verdict('cost', {}) === '');
   assert('cost move, pressure 8: composure down', /\[Home-Composure-Down-S\]/.test(verdict('cost', { housingPressure: 8 })));
   assert('cost move, pressure 2: composure up', /\[Home-Composure-Up-S\]/.test(verdict('cost', { housingPressure: 2 })));
+  appendIntents = []; const vline = verdict('opportunity', { trajectory: 'growth' });
+  assert('engine.384 the verdict is on the log: same tag and text as the cell, the hood', appendIntents.length === 1 && appendIntents[0].tab === 'LifeHistory_Log' && appendIntents[0].row[1] === 'POP-V1' && appendIntents[0].row[3] === 'Home-Composure-Up-S' && appendIntents[0].row[4] === 'ten weeks in Dest — the move worked' && appendIntents[0].row[5] === 'Dest' && vline.endsWith('] ' + appendIntents[0].row[4]), JSON.stringify(appendIntents));
 }
 
 // engine.299 (codex 2026-10-18): a graded move reaches branch memory as its kind, and the wake summary names it.

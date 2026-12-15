@@ -484,6 +484,12 @@ function processSettledInCheck_(ctx, cycle) {
       '[Home-Composure-Up-S] ten weeks in ' + hood + ' — the move worked' :
       '[Home-Composure-Down-S] ten weeks in ' + hood + ' — same problems, new address';
     row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + stamp + ' — ' + line;
+    // engine.384 (ruled 2026-12-14): the verdict goes on the log too — the same tag and text as the cell
+    if (typeof queueAppendIntent_ === 'function') {
+      var vPop = String(row[header.indexOf('POPID')] || '').trim();
+      var vm = /^\[([^\]]+)\] (.*)$/.exec(line);
+      if (vPop && vm) queueAppendIntent_(ctx, 'LifeHistory_Log', [ctx.now, vPop, '', vm[1], vm[2], hood, cycle], 'engine.384 settled-in verdict', 'citizens', 5);
+    }
     checked++;
   }
 

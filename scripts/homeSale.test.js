@@ -17,7 +17,7 @@ global.safeRand_ = (ctx) => ctx.rng || (() => 0.5);
 global.recordRipple_ = () => {};
 let rippleCalls = [];
 global.recordHookRipple_ = (ctx, cls, hook, src) => { rippleCalls.push({ cls, hook, src }); };
-global.queueAppendIntent_ = () => {};
+const logRows384 = []; global.queueAppendIntent_ = (ctx, tab, row) => { if (tab === 'LifeHistory_Log') logRows384.push(row); };
 global.queueCellIntent_ = () => {};
 global.requireTab_ = (ss, n) => ss.getSheetByName(n);
 let engineErrors = [];
@@ -84,6 +84,8 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
   ok('proceeds back proportional to NetWorth (52,000 / 156,000 of 208,000)', ctx.ledger.rows[0][col(SL_HEAD, 'NetWorth')] === 152000 && ctx.ledger.rows[1][col(SL_HEAD, 'NetWorth')] === 456000,
     ctx.ledger.rows[0][col(SL_HEAD, 'NetWorth')] + ' / ' + ctx.ledger.rows[1][col(SL_HEAD, 'NetWorth')]);
   ok('[Home] sale line on both adults with each share', /\[Home\] sold the place in Testhood — \$52000 back from the sale/.test(ctx.ledger.rows[0][col(SL_HEAD, 'LifeHistory')]) && /\$156000 back from the sale/.test(ctx.ledger.rows[1][col(SL_HEAD, 'LifeHistory')]), ctx.ledger.rows[0][col(SL_HEAD, 'LifeHistory')]);
+  // engine.384: the sale is on the log too, for the same adults, the same tag and text as the cell
+  ok('engine.384 sale line on the log for both adults, cell text exactly', ['POP-A', 'POP-B'].every((p, k) => { const lr = logRows384.filter(r => r[1] === p && r[3] === 'Home'); const cell = String(ctx.ledger.rows[k][col(SL_HEAD, 'LifeHistory')]); return lr.length === 1 && cell.endsWith('] ' + lr[0][4]) && /^sold the place in Testhood — \$\d+ back from the sale$/.test(lr[0][4]); }), JSON.stringify(logRows384));
   ok('HOME_SALE hook with price and proceeds', ctx.summary.storyHooks.some(h => h.hookType === 'HOME_SALE' && /528000/.test(h.description) && /208000 back/.test(h.description)), JSON.stringify(ctx.summary.storyHooks));
   ok('hook reached the ripple recorder', rippleCalls.some(c => c.hook.hookType === 'HOME_SALE' && c.src === 'generationalWealthEngine'));
   ok('homesSoldByLine published once for the line', ctx.summary.homesSoldByLine && ctx.summary.homesSoldByLine['LIN-00001'] === 1, JSON.stringify(ctx.summary.homesSoldByLine));
@@ -183,6 +185,7 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     const r = run(rented(), [who('POP-D', 300000)], [0.0, 0.0, 0.0, 0.0]);
     ok('home die L up: the household buys this Cycle (roll skipped, gates held)', r.hh[col(HH_HEAD, 'HousingType')] === 'owned' && r.die.bought === 1, String(r.hh[col(HH_HEAD, 'HousingType')]));
     ok('home die L up: one [LifeEvent-Home-Up-L] line with the down payment', /\[LifeEvent-Home-Up-L\] Closed on a place in Testhood — \$105600 down on \$528000$/.test(lastLine(r.ctx.ledger.rows[0])) && !/\[Home\]/.test(r.ctx.ledger.rows[0][col(SL_HEAD, 'LifeHistory')]), lastLine(r.ctx.ledger.rows[0]));
+    ok('engine.384 the L purchase is on the log with its graded tag', logRows384.some(r => r[3] === 'LifeEvent-Home-Up-L' && /^Closed on a place in Testhood — \$\d+ down on \$\d+$/.test(r[4])), JSON.stringify(logRows384.slice(-3)));
   }
   // M down: this Cycle's roll is zeroed — a roll of 0.0 that would have bought does not
   {

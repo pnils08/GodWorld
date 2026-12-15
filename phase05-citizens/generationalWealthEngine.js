@@ -2673,12 +2673,13 @@ function trackHomeOwnership_(ss, ctx, cycle) {
       if (iLife >= 0 && !(mByH > 1900 && (simYearH - mByH) < 18)) {
         var lifeH = String(members[m2][iLife] || '');
         if (dieBuy) { // engine.286 Task 2: a large break IS the purchase — one line, the graded tag
-          members[m2][iLife] = (lifeH ? lifeH + '\n' : '') + stamp + ' — [' + lifeEventTag_('Home', 'up', 'L') + '] ' +
-            dieBuy + ' — $' + down + ' down on $' + price;
+          var buyTag384 = lifeEventTag_('Home', 'up', 'L'), buyText384 = dieBuy + ' — $' + down + ' down on $' + price;
+          members[m2][iLife] = (lifeH ? lifeH + '\n' : '') + stamp + ' — [' + buyTag384 + '] ' + buyText384;
+          logHomeLine_(ctx, members[m2], buyTag384, buyText384, hv[q][cHood], cycle);
         } else if (lifeH.indexOf(stamp + ' — [Home]') < 0) {
-          members[m2][iLife] = (lifeH ? lifeH + '\n' : '') + stamp +
-            ' — [Home] bought the place in ' + String(hv[q][cHood] || 'the neighborhood') +
-            ' — keys in hand, rent checks done';
+          var homeText384 = 'bought the place in ' + String(hv[q][cHood] || 'the neighborhood') + ' — keys in hand, rent checks done';
+          members[m2][iLife] = (lifeH ? lifeH + '\n' : '') + stamp + ' — [Home] ' + homeText384;
+          logHomeLine_(ctx, members[m2], 'Home', homeText384, hv[q][cHood], cycle);
         }
       }
     }
@@ -2818,6 +2819,17 @@ function homeDieOwned_(ctx, hv, rowByPop, cycle, rng, cfg, die, dieText, hc, ic,
   }
 }
 
+// engine.384 (ruled 2026-12-14, neutral events only): a home sale, a purchase and (migrationTrackingEngine) the settled-in
+// verdict go on the LifeHistory_Log as well as the citizen's cell — the same tag and the same text, so the wake's week
+// block reads them once (it drops a log row whose text a cell line already ends with). Name / hood filled by the executor.
+function logHomeLine_(ctx, row, tag, text, hood, cycle) {
+  if (typeof queueAppendIntent_ !== 'function' || !ctx || !ctx.ledger || !row) return;
+  var iPop = ctx.ledger.headers.indexOf('POPID');
+  var pop = iPop >= 0 ? String(row[iPop] || '').trim() : '';
+  if (!pop) return;
+  queueAppendIntent_(ctx, 'LifeHistory_Log', [ctx.now, pop, '', tag, text, String(hood || ''), cycle], 'engine.384 home record', 'citizens', 5);
+}
+
 // ── the sale price and what the members keep (builder 2026-09-24) ─────────
 // A house is a status rung, not a wealth store: the sim keeps no home value,
 // no loan balance, and never deducts a payment. So a sale returns only what
@@ -2892,8 +2904,10 @@ function sellHouseholdHome_(ctx, household, memberPopIds, cycle, opts) {
     if (iLife < 0) break;
     var life = String(members[m3][iLife] || '');
     var shareM = combined > 0 ? nw0[m3] / combined : 1 / members.length;
-    members[m3][iLife] = (life ? life + '\n' : '') + stamp + ' — [Home] sold the place in ' + (hood || 'the neighborhood') +
+    var saleText384 = 'sold the place in ' + (hood || 'the neighborhood') +
       (proceeds > 0 ? ' — $' + Math.round(proceeds * shareM) + ' back from the sale' : ' — the sale only cleared the mortgage');
+    members[m3][iLife] = (life ? life + '\n' : '') + stamp + ' — [Home] ' + saleText384;
+    logHomeLine_(ctx, members[m3], 'Home', saleText384, hood, cycle);   // engine.384
   }
   var soldByLine = {};
   for (var m4 = 0; m4 < members.length; m4++) {
@@ -3014,6 +3028,7 @@ function executeOwnerMove_(ctx, plan, household, memberRows, destHood, cycle) {
     if (by > 1900 && simY && (simY - by) < 18) continue; // minors share the house, not the sentence
     var life = String(memberRows[c][iLife] || '');
     memberRows[c][iLife] = (life ? life + '\n' : '') + stamp + ' — ' + line;
+    logHomeLine_(ctx, memberRows[c], 'Home', line.replace(/^\[Home\] /, ''), destHood, cycle);   // engine.384
   }
   return {
     housingType: tradeUp ? 'owned' : 'rented',

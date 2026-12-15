@@ -321,7 +321,7 @@ console.log('engine.151 the rung pays on the courtship step and the home-buy rol
   assert('courtship: the pair\'s best rung pays — (3,4) 1.15, (4,1) 1.5, (4,4) 1, blanks 1', BE.courtshipTierBoost_(3, 4) === 1.15 && BE.courtshipTierBoost_(4, 1) === 1.5 && BE.courtshipTierBoost_(4, 4) === 1 && BE.courtshipTierBoost_(undefined, '') === 1);
   const BE0 = new Function('Logger', bsrc + '\nreturn { courtshipTierBoost_ };')({ log() {} });
   assert('courtship: no helper in scope → ×1', BE0.courtshipTierBoost_(1, 1) === 1);
-  assert('the step site multiplies the housing boost by the rung, under the same 0.5 cap', /boost \*= courtshipTierBoost_\(lkA \? lkA\.tier : 4, lkB \? lkB\.tier : 4\);\n\s*if \(boost > 1\) stepP = Math\.min\(0\.5, stepP \* boost\);/.test(bsrc));
+  assert('the step site multiplies the housing boost by the rung, under the same 0.5 cap (never below the chance it had, engine.397)', /boost \*= courtshipTierBoost_\(lkA \? lkA\.tier : 4, lkB \? lkB\.tier : 4\);\n\s*if \(boost > 1\) stepP = Math\.max\(stepP, Math\.min\(0\.5, stepP \* boost\)\);/.test(bsrc));  // engine.397: the cap never lowers a chance already above it
   assert('the GC draw stays an unweighted lottery (doctrine 10)', /var pid2 = singles\[Math\.floor\(rng\(\) \* singles\.length\)\];/.test(bsrc));
   assert('the engine.59 flip orbit stays as ruled', /var tierFactor = \(A\.tier \+ B\.tier\) \/ 8;/.test(bsrc));
   const wsrc = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/generationalWealthEngine.js'), 'utf8');

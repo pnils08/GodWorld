@@ -27,11 +27,13 @@ function richSignals(name, occ, nh) {
 }
 const sparse = { citizen: { name: 'Quiet Soul', occ: 'clerk', nh: 'Glenview', disp: 'even' }, neighbors: [], sportsLine: '', lifeArc: '', textureLine: '', bondsLine: '', traj: '' };
 
-console.log('═══ T5a — same citizen across 3 cycles -> 3 different provocation-types');
+// pipeline.135 fold 2: city_sports joined their life, so richSignals has five life types; three seeded draws can meet
+// twice. The bar is now 3 distinct across 5 Cycles (was 3 across 3).
+console.log('═══ T5a — same citizen across 5 cycles -> at least 3 different provocation-types');
 {
-  const ids = [100, 101, 102].map((cy) => selectProvocation('POP-00042', cy, 'evening', richSignals('Ray Tomlin', 'machinist', 'Fruitvale')).id);
+  const ids = [100, 101, 102, 103, 104].map((cy) => selectProvocation('POP-00042', cy, 'evening', richSignals('Ray Tomlin', 'machinist', 'Fruitvale')).id);
   console.log('   ids: ' + ids.join(', '));
-  assert('T5a 3 cycles yield 3 distinct types', new Set(ids).size === 3, ids.join(','));
+  assert('T5a 5 cycles yield at least 3 distinct types', new Set(ids).size >= 3, ids.join(','));
 }
 
 console.log('═══ T5b — provocations render real signal values, no placeholders');
@@ -150,7 +152,7 @@ function sparse0() { return { citizen: { name: 'Quiet Soul', occ: '', nh: 'Glenv
   // each tier-1 gate on its raw field
   const t1cases = [
     ['ripple_met', { rippleLine: 'You crossed paths with Lena Ortiz recently; they seemed warm.' }, /^You crossed paths with Lena Ortiz recently\. /],
-    ['own_feed', { ownFeed: 'What the sports feed put on the record about you this cycle — these happened:\n- [Game] x' }, /^Your week in sports/],
+    ['own_feed', { ownFeed: 'What the sports feed put on the record about you this cycle — these happened:\n- [Game] x' }, /^You made the sports news this week\. How did it go, from where you stood\?$/],
     ['business_week', { ownsWeek: { 'Bubic Burgers': 'Foot traffic up 4% this cycle' } }, /^You own Bubic Burgers\. /],
     ['health_now', { healthLine: 'You are currently recovering from an injury (sprain), since cycle 119.' }, /^You are recovering from an injury right now\. /],
   ];
@@ -299,6 +301,47 @@ console.log('═══ T10 — pipeline.135 fold: a full week does not crowd out
   assert('T10b week_line under half the wakes', (dist.week_line || 0) < seq.length / 2, String(dist.week_line));
   assert('T10c family, work and home each asked at least once', dist.family_person > 0 && dist.work_day > 0 && dist.home_record > 0, JSON.stringify(dist));
   assert('T10d never the floor while their life has anything', !seq.some((id) => ['likes_delight', 'likes_irritation', 'self_disposition', 'leisure_spot', 'leisure_night', 'block_notice', 'morning_ahead', 'night_behind'].indexOf(id) >= 0));
+}
+
+console.log('═══ T11 — pipeline.135 fold 2: approved lines, and more of their world in the life pool');
+{
+  const { bondEntries, carriedQuestions, pastSentences, weatherWords, WEATHER_WORDS } = require('../lib/provocationBank');
+  const only = (extra, cy) => pick('POP-00099', cy || 121, 'evening', Object.assign(sparse0(), extra));
+  // approved wording
+  const bond = only({ bondsLine: 'Deacon Seymour, a close friend; Lena Ortiz, someone you butt heads with' });
+  assert('T11a people_bond latches ONE bond', bond.id === 'people_bond' && /^(Deacon Seymour, a close friend|Lena Ortiz, someone you butt heads with)\. Where do the two of you stand right now\?$/.test(bond.text), bond.text);
+  assert('T11a2 bondEntries splits the line into whole bonds', JSON.stringify(bondEntries('A B, a friend; C D, family.')) === JSON.stringify(['A B, a friend', 'C D, family']));
+  const ms = only({ lifeArc: 'married Jocelyn Santo; a household begins in Lake Merritt' });
+  assert('T11b self_milestone approved', ms.text === 'From further back in your life: married Jocelyn Santo; a household begins in Lake Merritt. What does it mean to you now?', ms.text);
+  const sd = BANK.filter((t) => t.id === 'self_disposition')[0].fill({ citizen: { disp: 'restless but steady' } }, '');
+  assert('T11c self_disposition approved', sd === "Lately you've been restless but steady. Where does that come from?", sd);
+  assert('T11d likes_delight approved', BANK.filter((t) => t.id === 'likes_delight')[0].fill({}, '') === 'Did anything small catch you today — good or bad? What was it?');
+  // city_sports now in their life
+  const cs = only({ sportsLine: "The A's took two of three at the Coliseum" });
+  assert('T11e city_sports is their life now (not the floor), text unchanged', cs.id === 'city_sports' && cs.tier === 'life' && cs.text === "The A's took two of three at the Coliseum — what's your take on it, as someone who actually lives here?", cs.id + '/' + cs.tier);
+  assert('T11e2 no sports line -> no city_sports', only({ sportsLine: '' }).tier === 'floor');
+  // holiday (the label arrives on c from wakePerception.loadHoliday; 'none' and unknown names arrive as '')
+  const hol = only({ holiday: 'Easter' });
+  assert('T11f holiday_week', hol.id === 'holiday_week' && hol.tier === 'life' && hol.text === "It's Easter this week. How are you spending it?", hol.text);
+  assert('T11f2 no holiday -> nothing', only({ holiday: '' }).tier === 'floor');
+  // weather
+  const wx = only({ weather: { type: 'fog', temp: 57.6 } });
+  assert('T11g weather_week: a known type in plain words, the temperature rounded', wx.id === 'weather_week' && wx.text === "It's been foggy and 58° this week. What did it change about your days?", wx.text);
+  assert('T11g2 an unknown type asks nothing (never a raw engine word)', weatherWords({ type: 'first_snow', temp: 30 }) === '' && only({ weather: { type: 'MARINE', temp: 58 } }).tier === 'floor');
+  assert('T11g3 a missing or non-number temperature asks nothing', weatherWords({ type: 'clear', temp: null }) === '' && weatherWords({ type: 'clear', temp: '' }) === '' && weatherWords({ type: 'clear', temp: 'warm' }) === '');
+  assert('T11g4 every type the weather model writes is mapped', ['clear', 'mild', 'breeze', 'overcast', 'cool', 'fog', 'wind', 'rain', 'hot', 'humid', 'cold', 'snow'].every((t) => !!WEATHER_WORDS[t]));
+  // carried questions
+  const cq = only({ openQuestions: ['Why does the "new" bakery close so early?'] });
+  assert('T11h carried_question quotes their own question (inner quotes made single)', cq.id === 'carried_question' && cq.text === `You've been asking yourself: "Why does the 'new' bakery close so early?" Where are you with it now?`, cq.text);
+  assert('T11h2 none open -> nothing; one over 140 characters -> not a latch', only({ openQuestions: [] }).tier === 'floor' && carriedQuestions(['Q'.repeat(141) + '?']).length === 0 && carriedQuestions(['Q'.repeat(139) + '?']).length === 1);
+  assert('T11h3 no theme filter: a rent question is asked back like any other', carriedQuestions(['Will the rent on my place go up again next year?']).length === 1);
+  // past words
+  const pw = only({ pastWords: ['I keep thinking the block got quieter when the bakery closed. Nobody says it out loud.'] });
+  assert('T11i past_words quotes the first whole sentence', pw.id === 'past_words' && pw.text === 'You wrote a while back: "I keep thinking the block got quieter when the bakery closed." Is that still how you see it?', pw.text);
+  assert('T11i2 too short, too long, unfinished, a dollar figure, a stamp -> not a latch',
+    pastSentences(['Too short.', 'W'.repeat(141) + '.', 'a sentence that never ends and keeps going on', 'I banked $5900 and felt lighter about it all.', 'Back in C116 I said it would never change.']).length === 0);
+  assert('T11i3 none in front of them -> nothing', only({ pastWords: [] }).tier === 'floor');
+  assert('T11j the new and moved types weigh 1 (standing tier)', ['city_sports', 'holiday_week', 'weather_week', 'carried_question', 'past_words'].every((id) => BANK.filter((t) => t.id === id)[0].tier === 2));
 }
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

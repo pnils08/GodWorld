@@ -37,7 +37,7 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
   loadBonds, loadFamily, loadHealthState, loadOwnPageReadback, dialTrajectory,
   loadCardAnchor, loadVoiceTexture, renderStanding, renderOwnRecord, loadOwnFeedLines, stationLine, loadOfficeHolders, identityLine,
   loadLivedEvents, renderLivedLine, livedFor, recordLivedSpend, selectWakeCitizen, wakeSeedKey,
-  wakeReasonOf, recordLastProv, lastProvFor, // pipeline.135 — the reason leads the question; the last pool pick is not asked again
+  wakeReasonOf, recordLastProv, lastProvFor, loadHoliday, // pipeline.135 — the reason leads the question; the last pool pick is not asked again
   lifeTailOf, loadWeek, shownLifeOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
   SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent,
   SPOT_RESERVE, spotCandidates, spotWakesUsed } = require('/root/GodWorld/lib/wakePerception');
@@ -455,6 +455,14 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   // last pool pick rides in, so the bank does not ask it again.
   c.wakeReason = wakeReasonOf({ slot: picked.slot, shownOwed, lifeBlock: c.life, lived, livedLine, shownShow, spot, cycle });
   c.lastProv = lastProvFor(state, c.popId);
+  // pipeline.135 — more of their world for the question: this Cycle's holiday and weather, the open questions handed back above, the past
+  // reflections the read-back chose (their own words, fence tags stripped; the bank quotes one sentence)
+  const hol = cycle ? loadHoliday(cycle) : { label: '', weather: null };
+  if (hol.error) logLine('world state not read (non-fatal, no holiday or weather question this wake): ' + hol.error);
+  c.holiday = hol.label;
+  c.weather = hol.weather; // raw { type, temp }; the bank words only the types it knows
+  c.openQuestions = openTensions.map((t) => memoryFence.sanitize(String(t.q || '')));
+  c.pastWords = (pageRead.words || []).map((w) => memoryFence.sanitize(String(w || '')));
   const { system, user: userBase, disp, prov } = buildVoicePrompts(c, neighbors, sportsLine, lifeArc, textureLine, bondsLine, familyLine, healthLine, pageMemory, cycle, tensionBlock, editionLine, rippleLine, cardBlock, voiceLine, livedLine, showFenced, question);
   const user = spot && spot.ask ? userBase + '\n\n' + spot.block : userBase;
   // engine.356 cut C — an ask in front of the citizen receipts their spot mark (any slot); settle spends the ask itself.

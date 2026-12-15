@@ -74,10 +74,11 @@ var MIGRATION_INTENT = {
 var MIGRATION_REASONS = {
   JOB: 'job',
   FAMILY: 'family',
-  COST: 'cost',
   CRIME: 'crime',
   OPPORTUNITY: 'opportunity',
-  DISPLACED: 'displaced'
+  // engine.411 (builder 2026-12-14: "'rent'"): a move on the rent leave flag is recorded as rent — 'cost' and
+  // 'displaced' are never written (a move is up or down; the old stamps rewritten on live the same night)
+  RENT: 'rent'
 };
 
 var EVENT_TYPES = {
@@ -100,13 +101,6 @@ var SAVINGS_BUFFER_MONTHS = 12;
 var RELOCATION_PRESSURE_IN = 0.1;
 var RELOCATION_PRESSURE_OUT = -0.05;
 
-// Displacement risk weights
-var RISK_WEIGHTS = {
-  RENT_BURDEN_HIGH: 4,        // Rent >50% income
-  RENTER: 2,                  // Renter vs owner
-  INCOME_BELOW_MEDIAN: 3,     // Income < neighborhood median
-  RENT_INCREASE_SEVERE: 5     // Rent increase >20% in 1 year
-};
 
 // engine.55 — intra-city relocation (S316). Resolves the intent ladder WITHIN
 // the permanent-nodes rule: planning-to-leave -> moved-within, never an exit.
@@ -190,10 +184,11 @@ function assessDisplacementRisk_(ctx, cycle) {
   var idx = function(n) { return simHeader.indexOf(n); };
   var iStatus = idx('Status');
   var iNeighborhood = idx('Neighborhood');
-  var iDisplRisk = idx('DisplacementRisk');
   var iHouseholdId = idx('HouseholdId');
 
-  if (iDisplRisk < 0) return { assessed: 0, highRisk: 0 };
+  // engine.411 (builder 2026-12-14: "Retire it"): DisplacementRisk is no longer computed or written — the column stays
+  // on the sheet, unwritten. This pass still reads each renting household's burden (the intent step and the rent
+  // pressure line use it).
 
   // engine.403 step 1 (2026-12-11): the leaving score counts money only — the household's rent against its
   // live income, and whether it holds a year of rent saved. The hood's HousingPressure, schooling and age are
@@ -234,8 +229,6 @@ function assessDisplacementRisk_(ctx, cycle) {
     var neighborhood = row[iNeighborhood] || '';
     var householdId = iHouseholdId >= 0 ? (row[iHouseholdId] || '') : '';
 
-    // Calculate displacement risk
-    var risk = 0;
 
     // Rent burden — renters only (S316 fix: owners were getting +5 risk off
     // a housing cost they don't pay as rent), live member income sum first.
@@ -250,8 +243,6 @@ function assessDisplacementRisk_(ctx, cycle) {
         var zeroOut390 = annualIncome === 0 && !!outOfWorkHH390[householdId];
         if (!buffered && (annualIncome > 0 || zeroOut390)) {
           var rentBurden = zeroOut390 ? ZERO_INCOME_RENT_BURDEN_ * 100 : Math.round((hInfo.rent * 12 / annualIncome) * 100);
-          if (rentBurden > 50) risk += RISK_WEIGHTS.RENT_BURDEN_HIGH;
-          if (rentBurden > 30) risk += 1;
           // engine.161: the burden itself is the cause the intent step reads —
           // a household paying half its income in rent plans to leave whatever
           // its education or its hood's pressure says. Same-cycle, ctx-scoped.
@@ -267,15 +258,7 @@ function assessDisplacementRisk_(ctx, cycle) {
       }
     }
 
-    // Cap at 10
-    risk = Math.min(risk, 10);
-
-    row[iDisplRisk] = risk;
     assessed++;
-
-    if (risk >= 7) {
-      highRisk++;
-    }
   }
 
   if (assessed > 0) {
@@ -341,19 +324,18 @@ function buildHouseholdHousingMap_(ss) {
 // ════════════════════════════════════════════════════════════════════════════
 
 function updateMigrationIntent_(ctx, cycle) {
-  // Phase 42 §5.6: read/mutate ctx.ledger.rows; sees DisplacementRisk values
-  // assessDisplacementRisk_ just wrote earlier in this engine.
+  // Phase 42 §5.6: read/mutate ctx.ledger.rows; reads the household burden assessDisplacementRisk_ just set
+  // on ctx._unitBurden earlier in this engine (engine.411: the DisplacementRisk number is retired).
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return { updated: 0 };
 
   var idx = function(n) { return header.indexOf(n); };
   var iStatus = idx('Status');
-  var iDisplRisk = idx('DisplacementRisk');
   var iMigIntent = idx('MigrationIntent');
   var iHH = idx('HouseholdId');
 
-  if (iMigIntent < 0 || iDisplRisk < 0) return { updated: 0 };
+  if (iMigIntent < 0) return { updated: 0 };
 
   // engine.161: the household engine's own lines (RENT_BURDEN_CRISIS 0.50 /
   // RENT_BURDEN_WARNING 0.40, householdFormationEngine.js) — a household at
@@ -370,7 +352,6 @@ function updateMigrationIntent_(ctx, cycle) {
     var status = (row[iStatus] || 'active').toString().toLowerCase();
     if (status === 'deceased' || status === 'traded') continue; // engine.90 Commit 8: a traded-away player carries no Oakland displacement risk or move intent
 
-    var displRisk = Number(row[iDisplRisk]) || 0;
     var currentIntent = (row[iMigIntent] || 'staying').toString().toLowerCase();
     var hhKey = iHH >= 0 ? String(row[iHH] || '').trim() : '';
     var burden = hhKey && unitBurden[hhKey] !== undefined ? unitBurden[hhKey] : 0;
@@ -378,9 +359,9 @@ function updateMigrationIntent_(ctx, cycle) {
     // Update intent based on risk — and, engine.161, on the burden itself
     var newIntent = currentIntent;
 
-    if (displRisk >= 8 || burden >= burdenPlan) {
+    if (burden >= burdenPlan) {   // engine.411: the burden alone (the risk number is retired)
       newIntent = MIGRATION_INTENT.PLANNING;
-    } else if (displRisk >= 5 || burden >= burdenConsider) {
+    } else if (burden >= burdenConsider) {
       newIntent = MIGRATION_INTENT.CONSIDERING;
     } else {
       newIntent = MIGRATION_INTENT.STAYING;
@@ -419,9 +400,7 @@ function processMigrationEvents_(ctx, cycle) {
   // MigratedCycle get their first readers.
   results.settledIn = processSettledInCheck_(ctx, cycle);
 
-  // Check for citizens with very high displacement risk
-  var displaced = checkForDisplacedCitizens_(ctx, cycle);
-  results.displaced = displaced.count;
+  results.displaced = 0;   // engine.411: the risk number is retired (checkForDisplacedCitizens_ counted 0 since engine.403; removed)
 
   return results;
 }
@@ -672,7 +651,7 @@ function processRelocations_(ctx, cycle) {
   var iPOPID = idx('POPID'), iFirst = idx('First'), iLast = idx('Last'),
       iStatus = idx('Status'), iNeighborhood = idx('Neighborhood'),
       iIncome = idx('Income'), iHouseholdId = idx('HouseholdId'),
-      iDisplRisk = idx('DisplacementRisk'), iMigIntent = idx('MigrationIntent'),
+      iMigIntent = idx('MigrationIntent'),
       iMigReason = idx('MigrationReason'), iMigDest = idx('MigrationDestination'),
       iMigCycle = idx('MigratedCycle'),
       iWealthLevel = idx('WealthLevel'), // engine.135 F — admission band
@@ -684,7 +663,7 @@ function processRelocations_(ctx, cycle) {
   var admissionState = (ctx.summary && ctx.summary.neighborhoodState) || {};
 
   // ── Build move units: household groups + solo citizens, in row order ──────
-  var units = [];       // { key, rowIdxs[], hood, income, planning, maxRisk }
+  var units = [];       // { key, rowIdxs[], hood, income, planning }
   var byHousehold = {}; // householdId -> unit
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
@@ -694,11 +673,10 @@ function processRelocations_(ctx, cycle) {
     var hhId = iHouseholdId >= 0 ? (row[iHouseholdId] || '') : '';
     var income = Number(row[iIncome]) || 0;
     var planning = String(row[iMigIntent] || '').toLowerCase() === MIGRATION_INTENT.PLANNING;
-    var risk = iDisplRisk >= 0 ? (Number(row[iDisplRisk]) || 0) : 0;
     if (hhId) {
       var u = byHousehold[hhId];
       if (!u) {
-        u = { key: hhId, rowIdxs: [], hood: hood, income: 0, planning: false, maxRisk: 0 };
+        u = { key: hhId, rowIdxs: [], hood: hood, income: 0, planning: false };
         byHousehold[hhId] = u;
         units.push(u);
       }
@@ -706,10 +684,9 @@ function processRelocations_(ctx, cycle) {
       u.rowIdxs.push(r);
       u.income += income; // unit income = summed member income
       u.planning = u.planning || planning;
-      u.maxRisk = Math.max(u.maxRisk, risk);
     } else {
       units.push({ key: 'POP:' + (row[iPOPID] || r), rowIdxs: [r], hood: hood,
-                   income: income, planning: planning, maxRisk: risk });
+                   income: income, planning: planning });
     }
   }
 
@@ -845,11 +822,8 @@ function processRelocations_(ctx, cycle) {
     if (earnsUp) {
       reason = MIGRATION_REASONS.OPPORTUNITY;
       moveTag = upward ? 'Relocation-Drive-Up-M' : 'Relocation-Composure-Up-M';
-    } else if (unit.maxRisk >= 9) {
-      reason = MIGRATION_REASONS.DISPLACED;
-      moveTag = 'Relocation-Composure-Down-M';
     } else if (lane === 'pressure') {
-      reason = MIGRATION_REASONS.COST;
+      reason = MIGRATION_REASONS.RENT;
       moveTag = 'Relocation-Composure-Down-M';
     } else {
       reason = MIGRATION_REASONS.OPPORTUNITY;
@@ -1055,38 +1029,6 @@ function updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerR
   }
 }
 
-function checkForDisplacedCitizens_(ctx, cycle) {
-  // Phase 42 §5.6: read-only — reads ctx.ledger.rows so it sees the
-  // DisplacementRisk + MigrationIntent values written upstream.
-  var header = ctx.ledger.headers;
-  var rows = ctx.ledger.rows;
-  if (!rows.length) return { count: 0 };
-
-  var idx = function(n) { return header.indexOf(n); };
-  var iStatus = idx('Status');
-  var iDisplRisk = idx('DisplacementRisk');
-  var iMigIntent = idx('MigrationIntent');
-
-  if (iDisplRisk < 0) return { count: 0 };
-
-  var count = 0;
-
-  for (var r = 0; r < rows.length; r++) {
-    var row = rows[r];
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
-    if (status === 'deceased' || status === 'traded') continue; // engine.90 Commit 8: a traded-away player carries no Oakland displacement risk or move intent
-
-    var displRisk = Number(row[iDisplRisk]) || 0;
-    var migIntent = (row[iMigIntent] || 'staying').toString().toLowerCase();
-
-    // Count citizens at severe displacement risk
-    if (displRisk >= 8 && migIntent === MIGRATION_INTENT.PLANNING) {
-      count++;
-    }
-  }
-
-  return { count: count };
-}
 
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -1095,7 +1037,7 @@ function checkForDisplacedCitizens_(ctx, cycle) {
 
 function generateMigrationHooks_(ctx, cycle) {
   // Phase 42 §5.6: read-only — reads ctx.ledger.rows so hooks reference
-  // the DisplacementRisk + MigrationIntent values written upstream.
+  // the MigrationIntent values written upstream (engine.411: DisplacementRisk retired).
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return { alerts: 0 };
@@ -1106,7 +1048,6 @@ function generateMigrationHooks_(ctx, cycle) {
   var iLast = idx('Last');
   var iStatus = idx('Status');
   var iNeighborhood = idx('Neighborhood');
-  var iDisplRisk = idx('DisplacementRisk');
   var iMigIntent = idx('MigrationIntent');
 
   var alerts = 0;
@@ -1121,7 +1062,6 @@ function generateMigrationHooks_(ctx, cycle) {
     var first = row[iFirst] || '';
     var last = row[iLast] || '';
     var neighborhood = row[iNeighborhood] || '';
-    var displRisk = Number(row[iDisplRisk]) || 0;
     var migIntent = (row[iMigIntent] || 'staying').toString().toLowerCase();
 
     // Track displacement by neighborhood — count actual planning intent
@@ -1132,24 +1072,7 @@ function generateMigrationHooks_(ctx, cycle) {
       displacementByNeighborhood[neighborhood] = (displacementByNeighborhood[neighborhood] || 0) + 1;
     }
 
-    // FORCED_MIGRATION (individual at severe risk)
-    if (displRisk >= 9 && migIntent === MIGRATION_INTENT.PLANNING) {
-      ctx.summary.storyHooks = ctx.summary.storyHooks || [];
-      var forcedHook = {
-        hookType: 'FORCED_MIGRATION',
-        domain: 'COMMUNITY',
-        severity: 7,
-        description: first + ' ' + last + ' planning a move from ' + neighborhood + ' toward a better household-income fit',
-        cycleGenerated: cycle,
-        popid: popid,
-        neighborhood: neighborhood,
-        displacementRisk: displRisk
-      };
-      ctx.summary.storyHooks.push(forcedHook);
-      // engine.45 T1: hooks carried cause-in-description but never reached a sheet (trace E4)
-      if (typeof recordHookRipple_ === 'function') recordHookRipple_(ctx, 'migration', forcedHook, 'migrationTrackingEngine');
-      alerts++;
-    }
+    // engine.411: FORCED_MIGRATION retired with the risk number (unreachable since engine.403: the score topped out at 5)
   }
 
   // MASS_EXODUS (5+ residents planning to leave the same neighborhood)

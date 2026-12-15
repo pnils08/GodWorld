@@ -175,12 +175,8 @@ function buildCitizenSummary(citizens) {
       tier: parseInt(c.Tier),
       role: c.RoleType || '',
       neighborhood: c.Neighborhood || '',
-      displacementRisk: parseNum(c.DisplacementRisk),
       migrationIntent: c.MigrationIntent || 'staying'
     }));
-
-  // Citizens at displacement risk
-  const atRisk = citizens.filter(c => parseNum(c.DisplacementRisk) > 0);
 
   return {
     total: citizens.length,
@@ -188,7 +184,6 @@ function buildCitizenSummary(citizens) {
     statusBreakdown: statusCounts,
     avgIncome: wealthCount > 0 ? Math.round(totalWealth / wealthCount) : null,
     notableCitizens: notable,
-    atDisplacementRisk: atRisk.length,
     withMigrationIntent: citizens.filter(c => c.MigrationIntent && c.MigrationIntent !== 'staying' && c.MigrationIntent !== '').length
   };
 }

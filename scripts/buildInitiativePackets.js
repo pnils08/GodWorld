@@ -322,7 +322,6 @@ function buildInitiativeCitizenData(citizens, linkedPopIds) {
       income: parseNum(c.Income),
       householdId: c.HouseholdId || '',
       maritalStatus: c.MaritalStatus || '',
-      displacementRisk: parseNum(c.DisplacementRisk),
       migrationIntent: c.MigrationIntent || 'staying',
       healthStatus: c.HealthStatus || '',
       notes: c.Notes || ''
@@ -337,19 +336,16 @@ function buildInitiativeCitizenData(citizens, linkedPopIds) {
       tier: parseInt(c.Tier),
       neighborhood: c.Neighborhood || '',
       occupation: c.Occupation || '',
-      displacementRisk: parseNum(c.DisplacementRisk)
     }));
 
   // Aggregate stats
   const incomes = citizens.filter(c => c.Income).map(c => parseNum(c.Income));
-  const atRisk = citizens.filter(c => parseNum(c.DisplacementRisk) > 0);
 
   return {
     total: citizens.length,
     tierBreakdown: tierCounts,
     avgIncome: incomes.length > 0 ? Math.round(incomes.reduce((a, b) => a + b, 0) / incomes.length) : null,
     medianIncome: incomes.length > 0 ? incomes.sort((a, b) => a - b)[Math.floor(incomes.length / 2)] : null,
-    atDisplacementRisk: atRisk.length,
     linkedProfiles,
     notableCitizens: notable.slice(0, 20)
   };

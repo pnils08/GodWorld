@@ -2675,11 +2675,11 @@ function trackHomeOwnership_(ss, ctx, cycle) {
         if (dieBuy) { // engine.286 Task 2: a large break IS the purchase — one line, the graded tag
           var buyTag384 = lifeEventTag_('Home', 'up', 'L'), buyText384 = dieBuy + ' — $' + down + ' down on $' + price;
           members[m2][iLife] = (lifeH ? lifeH + '\n' : '') + stamp + ' — [' + buyTag384 + '] ' + buyText384;
-          logHomeLine_(ctx, members[m2], buyTag384, buyText384, hv[q][cHood], cycle);
+          logHomeLine_(ctx, members[m2], buyTag384, buyText384, hood, cycle);   // agy e384 #3: the trimmed hood
         } else if (lifeH.indexOf(stamp + ' — [Home]') < 0) {
-          var homeText384 = 'bought the place in ' + String(hv[q][cHood] || 'the neighborhood') + ' — keys in hand, rent checks done';
+          var homeText384 = 'bought the place in ' + (hood || 'the neighborhood') + ' — keys in hand, rent checks done';   // agy e384 #3
           members[m2][iLife] = (lifeH ? lifeH + '\n' : '') + stamp + ' — [Home] ' + homeText384;
-          logHomeLine_(ctx, members[m2], 'Home', homeText384, hv[q][cHood], cycle);
+          logHomeLine_(ctx, members[m2], 'Home', homeText384, hood, cycle);
         }
       }
     }

@@ -168,7 +168,7 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
   const DH = SL_HEAD.concat(['Tier', 'DialState']);
   const who = (popid, nw, tier) => person(popid, nw, 1990, '').concat([tier || 4, '{"base":{}}']);
   const run = (hhRow, members, seq, extra) => {
-    let i = 0, calls = 0;
+    let i = 0, calls = 0; logRows384.length = 0;   // agy e384 #5: each case reads only its own log rows
     const sheets = { Household_Ledger: mockSheet([HH_HEAD.slice(), hhRow]) };
     const ctx = { ss: { getSheetByName: (n) => sheets[n] || null }, ledger: { headers: DH.slice(), rows: members, dirty: false },
       summary: { cycleId: 109, storyHooks: [], neighborhoodState: { Testhood: { medianRent: 2000 } }, contentLedger: { lines: {} } },
@@ -185,7 +185,7 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     const r = run(rented(), [who('POP-D', 300000)], [0.0, 0.0, 0.0, 0.0]);
     ok('home die L up: the household buys this Cycle (roll skipped, gates held)', r.hh[col(HH_HEAD, 'HousingType')] === 'owned' && r.die.bought === 1, String(r.hh[col(HH_HEAD, 'HousingType')]));
     ok('home die L up: one [LifeEvent-Home-Up-L] line with the down payment', /\[LifeEvent-Home-Up-L\] Closed on a place in Testhood — \$105600 down on \$528000$/.test(lastLine(r.ctx.ledger.rows[0])) && !/\[Home\]/.test(r.ctx.ledger.rows[0][col(SL_HEAD, 'LifeHistory')]), lastLine(r.ctx.ledger.rows[0]));
-    ok('engine.384 the L purchase is on the log with its graded tag', logRows384.some(r => r[3] === 'LifeEvent-Home-Up-L' && /^Closed on a place in Testhood — \$\d+ down on \$\d+$/.test(r[4])), JSON.stringify(logRows384.slice(-3)));
+    ok('engine.384 the L purchase is on the log with its graded tag (POPID, hood, Cycle, cell text exactly)', logRows384.length === 1 && logRows384[0][1] === 'POP-D' && logRows384[0][3] === 'LifeEvent-Home-Up-L' && logRows384[0][5] === 'Testhood' && logRows384[0][6] === 109 && lastLine(r.ctx.ledger.rows[0]).endsWith('] ' + logRows384[0][4]), JSON.stringify(logRows384));
   }
   // M down: this Cycle's roll is zeroed — a roll of 0.0 that would have bought does not
   {
@@ -198,6 +198,9 @@ const ownedRow = ['HH-S1', 'POP-A', 'family', '["POP-A","POP-B"]', 'Testhood', '
     const plain = run(rented(), [who('POP-D', 300000)], [0.9, 0.025]);
     const boosted = run(rented(), [who('POP-D', 300000)], [0.0, 0.0, 0.05, 0.0, 0.025]);
     ok('home die M up: same roll, plain misses, boosted buys', plain.hh[col(HH_HEAD, 'HousingType')] === 'rented' && boosted.hh[col(HH_HEAD, 'HousingType')] === 'owned' && boosted.die.boosted === 1);
+    // agy e384 #2: the ordinary purchase's [Home] line is on the log, same text as the cell
+    const homeRows = logRows384.filter(x => x[3] === 'Home');
+    ok('engine.384 the ordinary purchase [Home] line is on the log (POPID, hood, Cycle, cell text exactly)', homeRows.length === 1 && homeRows[0][1] === 'POP-D' && homeRows[0][4] === 'bought the place in Testhood — keys in hand, rent checks done' && homeRows[0][5] === 'Testhood' && homeRows[0][6] === 109 && lastLine(boosted.ctx.ledger.rows[0]).endsWith('] ' + homeRows[0][4]), JSON.stringify(logRows384));
   }
   // Acceptance 1: identical forced rolls, different citizens, different band (the rung is aura)
   {

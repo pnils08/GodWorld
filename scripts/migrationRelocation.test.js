@@ -533,6 +533,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
   assert('rent-up: moved, now renting at the destination level', r.hood === 'Highgate' && r.type === 'rented' && r.cost === 0 && r.rent > 0, [r.hood, r.type, r.rent, r.cost].join(','));
   assert('rent-up: equity banked (100,000 + 59,400)', r.nw === 159400, String(r.nw));
   assert('rent-up: [Home] line says renting until buying is in reach', /sold the place in Lowmarket — \$59400 in the bank, renting in Highgate/.test(r.life), r.life);
+  assert('engine.384 rent-up: the [Home] line is on the log, cell text exactly', appendIntents.some(x => x.tab === 'LifeHistory_Log' && x.row[3] === 'Home' && x.row[4] === 'sold the place in Lowmarket — $59400 in the bank, renting in Highgate until buying there is in reach' && r.life.includes('] ' + x.row[4])), JSON.stringify(appendIntents.filter(x => x.tab === 'LifeHistory_Log').map(x => x.row.slice(3, 5))));
   assert('rent-up: a sale after Step 7 comes off HomesOwned on the sheet', r.homes === 1, String(r.homes));
   // No clock or tier is protected: a GAME-clock owner moves on the same rules.
   const a = run(400000, 200000, 'GAME', true);

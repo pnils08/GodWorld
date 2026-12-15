@@ -34,14 +34,14 @@ function mockSheet(values) {
   };
 }
 const HEAD = ['InitiativeID', 'Name', 'Status', 'PolicyDomain', 'AffectedNeighborhoods', 'ImplementationPhase', 'Budget', 'MayoralAction',
-  'Stage', 'LastWorkCycle', 'LastStageChangeCycle', 'BudgetTotal', 'BudgetRemaining', 'LastDisburseCycle', 'MilestoneNotes'];
+  'Stage', 'LastWorkCycle', 'LastStageChangeCycle', 'BudgetTotal', 'BudgetRemaining', 'LastDisburseCycle', 'MilestoneNotes', 'MayoralActionCycle', 'VoteCycle'];
 const col = (n) => HEAD.indexOf(n) + 1;
 const CONFIG = { civicTendGraceCycles: 6, civicTendDecayPerCycle: 0.15, civicTendFloor: 0.3, civicDisburseTranche: 400000,
   civicGrantCapMonths: 12, civicGrantHeadroomMonths: 1, civicGrantCooldownCycles: 26, civicCapitalShare: 0.6, civicOperatingWeeks: 52,
   civicBuildCycles_health: 8, civicBuildCycles_education: 8, civicBuildCycles_transit: 10, civicBuildCycles_sports: 12, civicBuildCycles_environment: 6,
   treasuryOpeningBalance: 100000000, treasuryWeeklyAllocation: 5000000 };
 const ROW = (o) => [o.id, o.name || ('Program ' + o.id), o.status || 'passed', o.domain || 'health', 'Temescal', o.phase || '', '$', o.mayoral || 'signed',
-  'Standing', 109, 109, o.total, o.remaining == null ? o.total : o.remaining, '', ''];
+  o.stage || 'Standing', 109, 109, o.total, o.remaining == null ? o.total : o.remaining, '', '', o.signCycle == null ? '' : o.signCycle, o.voteCycle == null ? '' : o.voteCycle];
 const TR_HEAD = ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note'];
 function fire(rows, ledger, cycle) {
   cells.length = 0; appends.length = 0;
@@ -86,6 +86,27 @@ console.log('engine.262 — city treasury');
   fire([{ id: 'INIT-012', total: 12500000 }], ledger, 110);
   ok(!tr().some(r => r[3] === 'INIT-012'), 'a program is charged once (ledger remembers it)');
   ok(!tr().some(r => r[1] === 'REVENUE'), 'the weekly allocation lands once per Cycle (a re-fire does not double it)');
+}
+{
+  // civic.56 (ruled 2026-12-14): two older bills staged after the fund opened (C110), their signing recorded at C86 / C73 —
+  // funded before the treasury, recorded as their peers were, never charged; a bill signed after the opening still is
+  const ledger = [[110, 'OPENING', 100000000, 'GENERAL-FUND', 100000000, ''], [110, 'PREFUNDED', 0, 'INIT-001', 100000000, 'funded before the treasury'],
+    [121, 'REVENUE', 5000000, 'WEEKLY-ALLOCATION', 105000000, '']];
+  const ctx = fire([
+    { id: 'INIT-003', domain: 'transit', stage: 'Funded', total: 230000000, signCycle: 86, voteCycle: 86 },
+    { id: 'INIT-007', domain: 'workforce', stage: 'Funded', total: 12500000, signCycle: 73 },
+    { id: 'INIT-020', total: 3000000, signCycle: 115, voteCycle: 115 },
+    { id: 'INIT-021', total: 1000000, voteCycle: 100 },
+  ], ledger, 121);
+  const rows = tr();
+  ok(rows.some(r => r[1] === 'PREFUNDED' && r[3] === 'INIT-003' && r[2] === 0 && r[5] === 'funded before the treasury') &&
+     rows.some(r => r[1] === 'PREFUNDED' && r[3] === 'INIT-007' && r[2] === 0), 'civic.56 signed before the opening (C86, C73): recorded PREFUNDED $0');
+  ok(!rows.some(r => r[1] === 'APPROPRIATION' && (r[3] === 'INIT-003' || r[3] === 'INIT-007')), 'civic.56 and never charged');
+  ok(rows.some(r => r[1] === 'APPROPRIATION' && r[3] === 'INIT-020' && r[2] === -3000000), 'civic.56 a bill signed after the opening (C115) is charged as before');
+  ok(rows.some(r => r[1] === 'PREFUNDED' && r[3] === 'INIT-021'), 'civic.56 no signing Cycle: the vote Cycle (C100) decides');
+  ok(ctx.summary.treasury.balance === 102000000, 'civic.56 balance = 105M less only the newer bill (' + ctx.summary.treasury.balance + ')');
+  fire([{ id: 'INIT-003', domain: 'transit', stage: 'Funded', total: 230000000, signCycle: 86 }], ledger.concat([[121, 'PREFUNDED', 0, 'INIT-003', 105000000, 'funded before the treasury']]), 122);
+  ok(!tr().some(r => r[3] === 'INIT-003'), 'civic.56 recorded once (the ledger remembers it)');
 }
 {
   const d = E.treasuryDraw_(10, 25);

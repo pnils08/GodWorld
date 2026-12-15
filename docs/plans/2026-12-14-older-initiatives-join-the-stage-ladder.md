@@ -49,11 +49,11 @@ The 2026-09-22 conversion path, extended — no engine change:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | lib: the two table entries, `signCycle`, the stall Cycle for a stalled row; suite (the existing conversion tests + both rows) | es | not started |
-| 2 | Board text: blank-Stage stalled reads `stalled` | es | not started |
-| 3 | agy diff review | es | not started |
-| 4 | Bench: sandbox live-synced, convert both rows there, plant a work move on each at C121; fire C121 and C122: C121 revives each (phase leaves stalled), C122 stands each up; 0 new Engine_Errors | es | not started |
-| 5 | Live: the runner dry → apply on the two rows (his rulings are the go), read back; read C121 / C122 | es | not started |
+| 1 | lib: the two table entries, `signCycle`, the stall Cycle for a stalled row; suite (the existing conversion tests + both rows) | es | done `3269028ab` |
+| 2 | Board text: blank-Stage stalled reads `stalled` | es | done `3269028ab` |
+| 3 | agy diff review | es | done — HOLD #1 (the treasury would charge both as newly voted) confirmed on the bench and fixed; #2 note (C121 work alone stands it up at C122) recorded; #3 no change |
+| 4 | Bench | es | done — three runs (DEPLOY §Current 2026-12-14): revive C121, stand up C122; the charge found and fixed (PREFUNDED $0, `7ae610db8`) |
+| 5 | Live | es | done — PROD stage 156 @291 (treasury fix) 22:36, then both rows converted on live, read back; read C121 / C122 |
 
 ## Acceptance
 
@@ -72,5 +72,7 @@ The 2026-09-22 conversion path, extended — no engine change:
 - None — PriorPhase is left blank, so a revived row takes the engine's Funded default (`vote-ready`).
 
 ## Changelog
+
+- 2026-12-14 (engine-sheet, 22:3x) — Bench: revive C121, stand up C122; agy HOLD #1 confirmed (the conversion made the treasury charge $242.5M at C121) and fixed in the engine (a bill signed before the C110 opening is PREFUNDED $0). PROD stage 156 @291, then both rows converted on live, read back. Read C121 / C122.
 
 - 2026-12-14 (engine-sheet) — Created on his rulings (INIT-007 passed and signed at its C73 announcement; INIT-003 signed at C86). Design: extend the 2026-09-22 conversion; keep the gavel's `stalled`, enter it on the engine's revive path.

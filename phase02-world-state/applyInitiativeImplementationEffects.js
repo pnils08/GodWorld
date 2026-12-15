@@ -292,6 +292,7 @@ function applyInitiativeImplementationEffects_(ctx) {
   var iTypeImpl = findImplCol_(headers, ['Type']);
   var iMoldImpl = findImplCol_(headers, ['Mold']);
   var iVoteCycleImpl = findImplCol_(headers, ['VoteCycle']);
+  var iMayoralCycleT = findImplCol_(headers, ['MayoralActionCycle']);   // civic.56: when it was signed
   var motionsLanded = 0;
   // civic.51 M16: what each motion landed this fire, for the approval step (Phase 5, the same fire) — the
   // strength Phase 2 really applied, the share paid included. Rebuilt every fire; never carried.
@@ -316,6 +317,7 @@ function applyInitiativeImplementationEffects_(ctx) {
       if (!(opening >= 0)) opening = 100000000;
       treasury.balance = opening;
       trPost('OPENING', opening, 'GENERAL-FUND', 'general fund opens (Baylight apart — its own tax-increment district)');
+      treasury.openedCycle = trCycle;
       // Programs the council funded before the treasury existed keep their money: recorded, not charged.
       for (var tp = 1; tp < data.length; tp++) {
         var tpName = iName !== -1 ? String(data[tp][iName] || '') : '';
@@ -568,7 +570,13 @@ function applyInitiativeImplementationEffects_(ctx) {
     // cover opens underfunded (BudgetRemaining capped at what was paid).
     if (treasury && iInitId !== -1 && iBudgetTotal !== -1 && iBudgetRemaining !== -1 && !isBaylightInitiative_(name)) {
       var apId = String(row[iInitId] || '').trim();
-      if (apId && !treasury.appropriated[apId] && treasuryIsVotedProgram_(status, iMayoral !== -1 ? row[iMayoral] : '')) {
+      if (apId && !treasury.appropriated[apId] && treasuryIsVotedProgram_(status, iMayoral !== -1 ? row[iMayoral] : '') &&
+          treasuryFundedBeforeOpening_(treasury.openedCycle, iMayoralCycleT !== -1 ? row[iMayoralCycleT] : '', iVoteCycleImpl !== -1 ? row[iVoteCycleImpl] : '')) {
+        // civic.56: a program whose signing is recorded before the fund opened (an older bill staged later, ruled
+        // 2026-12-14) is one the council funded before the treasury — recorded as its peers were at the opening, not charged
+        treasury.appropriated[apId] = true;
+        treasury.post('PREFUNDED', 0, apId, 'funded before the treasury');
+      } else if (apId && !treasury.appropriated[apId] && treasuryIsVotedProgram_(status, iMayoral !== -1 ? row[iMayoral] : '')) {
         var apWant = Number(row[iBudgetTotal]) || 0;
         var ap = treasuryDraw_(treasury.balance, apWant);
         treasury.balance = ap.balance;
@@ -1311,7 +1319,7 @@ var TREASURY_HEADERS_ = ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAft
 
 /** Read the ledger: balance, and which counterparties were ever appropriated. Pure over rows. */
 function readTreasuryLedger_(rows) {
-  var out = { balance: 0, empty: true, appropriated: {}, revenueCycles: {}, taxLanded: false, lastTaxCycle: 0, lastBusinessTaxCycle: 0, lastSchoolCycle: 0 };
+  var out = { balance: 0, empty: true, appropriated: {}, revenueCycles: {}, taxLanded: false, lastTaxCycle: 0, lastBusinessTaxCycle: 0, lastSchoolCycle: 0, openedCycle: 0 };
   if (!rows || rows.length < 2) return out;
   var h = rows[0];
   var iC = h.indexOf('Cycle'), iE = h.indexOf('Entry'), iP = h.indexOf('Counterparty'), iB = h.indexOf('BalanceAfter');
@@ -1327,6 +1335,8 @@ function readTreasuryLedger_(rows) {
     if (isFinite(bal)) out.balance = bal;
     var cp = String(rows[r][iP] || '').trim();
     if ((e === 'APPROPRIATION' || e === 'PREFUNDED') && cp) out.appropriated[cp] = true;
+    // civic.56: the Cycle the fund opened — a program signed before it was funded before the treasury, never charged
+    if (e === 'OPENING' && !out.openedCycle) out.openedCycle = Number(rows[r][iC]) || 0;
     // engine.271: only the allocation's own row marks its Cycle paid — a court or
     // ticket row posted the same Cycle is revenue too and must not stand in for it.
     if (e === 'REVENUE' && (cp === 'WEEKLY-ALLOCATION' || cp === '')) out.revenueCycles[String(rows[r][iC])] = true;
@@ -1590,6 +1600,15 @@ function treasuryMoney_(n) {
   if (n >= 1e6) return '$' + (Math.round(n / 1e5) / 10) + 'M';
   if (n >= 1e3) return '$' + Math.round(n / 1e3) + 'K';
   return '$' + Math.round(n);
+}
+
+/** civic.56: signed (else voted) before the Cycle the fund opened → funded before the treasury. Pure. */
+function treasuryFundedBeforeOpening_(openedCycle, signCycle, voteCycle) {
+  var o = Number(openedCycle);
+  if (!(o >= 1)) return false;
+  var c = Number(signCycle);
+  if (!(isFinite(c) && c >= 1)) c = Number(voteCycle);
+  return isFinite(c) && c >= 1 && c < o;
 }
 
 /** A program the council funded: passed + signed, or passed over a veto. */

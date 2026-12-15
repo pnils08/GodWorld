@@ -23,6 +23,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| civic.56 | Older initiatives on the stage ladder LIVE @291, both rows converted 12-14. Read C121 Sun 2026-12-20: PREFUNDED $0 each, revive on work; stand-up C122 | live-observing | engine-sheet | [[../plans/2026-12-14-older-initiatives-join-the-stage-ladder]] |
 | engine.393 | Line library with weight LIVE: 72 rows + weights on live, care switch on 12-14. Read C121 Sun 2026-12-20: sports-week draws, care lines only to those in care | live-observing | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | pipeline.110 | Role citizens wake as themselves: D5 steer LIVE 12-14 (district needs; her initiatives' stall clock). Read her Tue 12-15 05:45 wake | live-observing | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds fix pack LIVE @290 (stage 155, agy fold in). Read C121 Sun 2026-12-20: the seven keys seeded, feuds ended, courtships begun | live-observing | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
@@ -96,7 +97,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
-| civic.56 | Older initiatives join the stage ladder: INIT-007 signed at C73, INIT-003 at C86 (ruled 12-14). Build the conversion, bench, live | in-progress | engine-sheet | [[../plans/2026-12-14-older-initiatives-join-the-stage-ladder]] |
+| engine.410 | Three coded money-strain lines out (ruled 12-14: forced hardship, gates are not real burden). Built on e410-money-lines; bench after civic.56 | in-progress | engine-sheet | branch `e410-money-lines` · `a482dceb6` (owed) |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

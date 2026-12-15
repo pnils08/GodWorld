@@ -9,6 +9,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.393 | Line library with weight: LIVE @287 (stage 152), switch 0. Waits on his word: care-pool weights, and the go for the 72-row live write + switch on | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
+| pipeline.110 | Role citizens wake as themselves: D5 LIVE; Mon 12-14 wake read — answered Mara, 0 rejected; still filing talk, no resident named. Waits on his read | needs-info | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.407 | Club owners paid from owning the club (the Ramones, the A's). Waits on his finance page from the game screen; the owner-list fix held until then | needs-info | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` G-EC47 |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |
 | civic.47 | Civic autonomy: the rest overtaken by the council rebuild (12-11). Open: district seats hear big city events; a citizen reacts to a passed motion | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
@@ -95,7 +96,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
-| pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11 (0 flagged that night). Read the first live round and Jax's next piece, Wed 2026-12-16 | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | engine.394 | The sports week reads true: Tasks 1-4 live (2 on main 12-12 17:30, first wake 21:30); stance lines not approved | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |

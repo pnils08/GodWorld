@@ -412,7 +412,8 @@ function processMigrationEvents_(ctx, cycle) {
 // happened, the why evaporated. Ten cycles after MigratedCycle, look at the
 // neighborhood the citizen actually landed in (S.neighborhoodState, one-cycle
 // lag) and write the verdict their cron-wake should know: did the move work?
-// Fires exactly once — only at the exact cycle offset. Reads all three columns.
+// Fires exactly once — only at the exact cycle offset. Reads MigratedCycle and MigrationDestination (engine.384, ruled
+// 2026-12-14: every move is judged on the hood's direction, so MigrationReason is no longer read here).
 // ════════════════════════════════════════════════════════════════════════════
 var SETTLED_IN_CYCLES = 10;
 
@@ -420,7 +421,7 @@ function processSettledInCheck_(ctx, cycle) {
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   var idx = function(n) { return header.indexOf(n); };
-  var iMigCycle = idx('MigratedCycle'), iMigReason = idx('MigrationReason'),
+  var iMigCycle = idx('MigratedCycle'),
       iMigDest = idx('MigrationDestination'), iHood = idx('Neighborhood'),
       iLife = idx('LifeHistory'), iStatus = idx('Status');
   if (iMigCycle < 0 || iLife < 0) return 0;

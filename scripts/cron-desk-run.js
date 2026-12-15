@@ -51,6 +51,25 @@ const TEST_ANGLE = TEST_SHELL ? (process.env.GODWORLD_TEST_ANGLE || null) : null
 if (TEST_ANGLE && !['free-rows', 'free-week'].includes(TEST_ANGLE)) {
   throw new Error('GODWORLD_TEST_ANGLE must be free-rows or free-week');
 }
+// Test shell only (infrastructure.21 Tasks 5 / 9, the class trials): GODWORLD_TEST_MODELS='{"write":"org/model"}' (or
+// "angle") runs the seat's package on another model for that stage. Read only with the test folder set, so a scheduled
+// run can never take it; a stage outside the package's model stages or a model without an org/ prefix throws.
+const TEST_MODELS = (() => {
+  const raw = TEST_SHELL ? process.env.GODWORLD_TEST_MODELS : null;
+  if (!raw) return null;
+  const parsed = JSON.parse(raw);
+  for (const [stage, model] of Object.entries(parsed)) {
+    if (!['angle', 'write'].includes(stage)) throw new Error('GODWORLD_TEST_MODELS: no model stage ' + stage);
+    if (!/^[a-z0-9-]+\/[A-Za-z0-9._:-]+$/.test(String(model))) throw new Error('GODWORLD_TEST_MODELS: bad model ' + model);
+  }
+  return parsed;
+})();
+function withTestModels(pkg) {
+  if (!TEST_MODELS || !pkg) return pkg;
+  const models = Object.assign({}, pkg.models);
+  for (const [stage, model] of Object.entries(TEST_MODELS)) models[stage] = { provider: 'openrouter', model };
+  return Object.assign({}, pkg, { models });
+}
 const PUBLISHED = path.join(COMPARE, 'published');
 const FLAGGED = path.join(COMPARE, 'flagged');
 const STAGED = path.join(COMPARE, 'staged');   // Phase 2 probation wall (S332): M–F articles stage here, NOT canon-ingested
@@ -214,6 +233,10 @@ function activateWakeContext(assign, personaSlug) {
     ACTIVE_WAKE_PACKAGE = candidate;
   } else {
     ACTIVE_WAKE_PACKAGE = wakePackages.packageForAssignment(packageAssignment);
+  }
+  if (TEST_MODELS && ACTIVE_WAKE_PACKAGE) {
+    ACTIVE_WAKE_PACKAGE = withTestModels(ACTIVE_WAKE_PACKAGE);
+    console.error('[test-shell] package models: ' + JSON.stringify(TEST_MODELS));
   }
   PACKET_CONTRACT = PACKET_CONTRACT_FLAG ||
     (ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.packetContract) || null;

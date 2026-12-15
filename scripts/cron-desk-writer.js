@@ -285,6 +285,12 @@ const RATES = {
   'x-ai/grok-4.3': [1.25, 2.50],
   'deepseek/deepseek-v4-flash-0731': [0.016, 0.64],
   'deepseek/deepseek-v4.1-flash-1017': [0.02, 0.20],   // infrastructure.21 (price list 2026-12-02)
+  // infrastructure.21 Task 9 (the writing trial): the citizen pool's families, price list 2026-12-02. Inkling 2 Small is
+  // not on that list and takes _default here; the run's logged cost is OpenRouter's billed usage, not this table.
+  'tencent/hy4-flash': [0.07, 0.281],
+  'qwen/qwen3.8-flash': [0.15, 0.47],
+  'z-ai/glm-5.3-flash': [0.15, 0.50],
+  'minimax/minimax-m3.1-flash': [0.15, 0.60],
   'meta-llama/llama-4-maverick': [0.188, 0.652],
   _default: [0.5, 1.5]
 };

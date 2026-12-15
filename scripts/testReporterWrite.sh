@@ -13,7 +13,7 @@
 # cron-rhea-gate.js). It spends one writer model call.
 #
 # Usage:
-#   scripts/testReporterWrite.sh <desk> <persona> [cycle] [live|light|bare]
+#   scripts/testReporterWrite.sh <desk> <persona> [cycle] [live|light|bare] [org/write-model]
 #   scripts/testReporterWrite.sh civic trevor-shimizu
 #   scripts/testReporterWrite.sh culture noah-tan 115 light
 # "light" is the lightest prompt (persona, packet, no-invention line, INTAKE footer; no rubric, no job
@@ -22,6 +22,8 @@
 # evening packet that carries no article shape, no "who should answer" slot, no self-score footer, no seat
 # contract (purpose, voice, opening, length, texture), no slice approach and no handed scene: the same story,
 # facts, quotes and people as the live piece, and nothing on how to write it.
+# A fifth argument (infrastructure.21 Task 9, the writing trial) writes the piece on that model in place of the
+# seat's package write model (GODWORLD_TEST_MODELS, which cron-desk-run reads only inside the shell).
 set -euo pipefail
 
 ROOT=/root/GodWorld
@@ -33,7 +35,15 @@ CYCLE="${3:-$(ls "$LIVE" | sed -n "s/^${DESK}_c\([0-9]\+\)_${PERSONA}_.*/\1/p" |
 
 VARIANT="${4:-live}"
 [ "$VARIANT" = live ] || [ "$VARIANT" = light ] || [ "$VARIANT" = bare ] || { echo "variant must be live, light or bare"; exit 1; }
-STAMP="$(date +%Y%m%d-%H%M%S)-${PERSONA}-${VARIANT}"
+WRITE_MODEL="${5:-}"
+TEST_MODELS_JSON=""
+MODEL_TAG=""
+if [ -n "$WRITE_MODEL" ]; then
+  printf '%s' "$WRITE_MODEL" | grep -Eq '^[a-z0-9-]+/[A-Za-z0-9._:-]+$' || { echo "write model must be org/model"; exit 1; }
+  TEST_MODELS_JSON=$(printf '{"write":"%s"}' "$WRITE_MODEL")
+  MODEL_TAG="-$(printf '%s' "$WRITE_MODEL" | tr '/.:' '---')"
+fi
+STAMP="$(date +%Y%m%d-%H%M%S)-${PERSONA}-${VARIANT}${MODEL_TAG}"
 SHELL_DIR="$ROOT/output/test-shell/$STAMP"
 mkdir -p "$SHELL_DIR/samples" "$SHELL_DIR/staged" "$SHELL_DIR/flagged"
 
@@ -49,6 +59,7 @@ echo "test shell: $SHELL_DIR (cycle $CYCLE, $COPIED files copied)"
 
 cd "$ROOT"
 set +e
+GODWORLD_TEST_MODELS="$TEST_MODELS_JSON" \
 GODWORLD_TEST_COMPARE_DIR="$SHELL_DIR" GODWORLD_TEST_PROMPT="$VARIANT" /usr/bin/node scripts/cron-desk-run.js \
   --stage=write --desk "$DESK" --persona "$PERSONA" --cycle "$CYCLE" --no-gate > "$SHELL_DIR/run.log" 2>&1
 STATUS=$?

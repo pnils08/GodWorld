@@ -742,9 +742,12 @@ function selectUsedToolLines(draftText, candidates, packet) {
     // season year — the line is anchored on the player's surname, and one of its own numbers in the sentence is enough
     const teamCard = dossier && /\(team card\)$/.test(src);
     const cardWho = teamCard ? (src.match(/^tool:dossier_read:([^:(]+?)(?::\d{4})?\s*\(team card\)$/) || [])[1] : null;
+    // engine.394 (agy 2026-12-15 #1): a club roster row, anchored on the player's surname like a team card line
+    const rosterWho = (src.match(/^tool:sheet_read:(?:As_Roster|Oaks_Roster) (.+?) \(roster row\)$/) || [])[1] || null;
     const year = dossier && !teamCard ? (text.match(/\b(19|20)\d{2}\b/) || [])[0] : null;
     const name = dossier ? null : (text.match(/\b[A-Z][a-z'’-]+ [A-Z][a-z'’-]+\b/) || [])[0];
-    const anchor = teamCard ? (cardWho ? cardWho.trim().split(/\s+/).slice(-1)[0] : null) : (year || name);
+    const anchor = teamCard ? (cardWho ? cardWho.trim().split(/\s+/).slice(-1)[0] : null)
+      : rosterWho ? rosterWho.trim().split(/\s+/).slice(-1)[0] : (year || name);
     if (!anchor) continue;
     const nums = significantNumbers(text).filter(v => v !== anchor);
     // a team card's labelled numbers ("clutch 99", "arm 84"): a sentence that says "his clutch rating is 99" in a piece that names him
@@ -752,7 +755,7 @@ function selectUsedToolLines(draftText, candidates, packet) {
       ? [...text.matchAll(/([a-z][a-z /-]{2,}?)\s+([+-]?\d[\d.]*)/gi)].map(m => [m[1].trim().split(/\s+/).slice(-1)[0].toLowerCase(), m[2].replace(/^\+/, '')]) : [];
     const byLabel = labelled.length && units.some((u, i) => labelled.some(([w, v]) => u.toLowerCase().includes(w) && unitNums[i].has(v) && !allowed.has(v)));
     const hit = byLabel || units.some((u, i) => u.includes(anchor) &&
-      nums.filter(v => unitNums[i].has(v)).length >= (teamCard ? 1 : 2) &&
+      nums.filter(v => unitNums[i].has(v)).length >= (teamCard || rosterWho ? 1 : 2) &&
       nums.some(v => unitNums[i].has(v) && !allowed.has(v)));
     if (hit) { seen.add(text); out.push({ text, src }); }
   }

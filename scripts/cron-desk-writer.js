@@ -806,6 +806,25 @@ function rosterSheetTool(tool) {
     ', and the clubs\' roster tabs As_Roster and Oaks_Roster (pass match, a player\'s name).' }) };
 }
 const withRosterTabs = ts => ROSTER_TABS_ON ? ts.map(rosterSheetTool) : ts;
+// engine.394 (agy 2026-12-15 #1): a roster row as the fact line the manifest anchors on — the player's name first
+// (First / Middle / Last are separate cells, so the joined row never carried "First Last"), then each filled cell
+// under its header. src marks it a roster row, anchored on the surname like a team card line.
+function rosterFactLines(text, tab) {
+  const rows = String(text || '').split('\n').map(l => l.split(' | '));
+  const head = rows[0] || [];
+  const ix = h => head.indexOf(h);
+  if (ix('First') < 0 || ix('Last') < 0) return [];
+  const skip = new Set(['POPID', 'First', 'Middle', 'Last']);
+  const out = [];
+  for (const r of rows.slice(1)) {
+    if (r.length !== head.length) continue;
+    const who = (String(r[ix('First')] || '').trim() + ' ' + String(r[ix('Last')] || '').trim()).trim();
+    if (!who.includes(' ')) continue;
+    const cells = head.map((h, i) => skip.has(h) || !String(r[i] || '').trim() ? null : h + ' ' + String(r[i]).trim()).filter(Boolean);
+    out.push({ text: who + ' — ' + tab + ': ' + cells.join('; '), src: 'tool:sheet_read:' + tab + ' ' + who + ' (roster row)' });
+  }
+  return out;
+}
 function isNiaSeat(persona) { return persona === 'nia-rook' || persona === 'nia-rook-weekly'; }
 function writerToolset(persona, recallOnly, canonRecall) {
   if (recallOnly) return [CANON_RECALL_TOOL];
@@ -1071,8 +1090,8 @@ async function toolSheetRead(input, opts) {
       const m = match.replace(/\s+/g, ' ');
       const own = r => SHEET_READ_MATCH_ONLY.includes(tab) && (
         idCols.some(i => String(r[i] || '').toLowerCase().includes(m) && /^pop-\d+$/.test(m)) ||
-        nameCols.some(i => String(r[i] || '').trim().toLowerCase() === m) ||
-        (first >= 0 && last >= 0 && (String(r[first] || '').trim() + ' ' + String(r[last] || '').trim()).toLowerCase() === m));
+        nameCols.some(i => String(r[i] || '').trim().toLowerCase().replace(/\s+/g, ' ') === m) ||
+        (first >= 0 && last >= 0 && (String(r[first] || '').trim() + ' ' + String(r[last] || '').trim()).toLowerCase().replace(/\s+/g, ' ') === m));
       const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().replace(/\s+/g, ' ').includes(m) || own(r));
       if (!rows.length) return 'no row in ' + tab + ' names "' + input.match + '" (' + Math.max(0, data.length - 1) + ' rows read)';
       // append-ordered tabs: the newest rows are the last ones. pipeline.121: taken newest-first inside the budget,
@@ -1217,6 +1236,10 @@ async function execOpenRouterTool(name, input, memCtx, cycleNow) {
   if (name === 'canon_recall') return toolCanonRecall(input);
   if (name === 'canon_search') return toolSearchWorld({ query: input.query });
   if (name === 'citizen_lookup') return toolCitizenLookup(isNiaSeat(PERSONA) ? { name: input.name } : input);
+  if (name === 'sheet_read' && ROSTER_TABS_ON && ROSTER_TABS.includes(String(input && input.tab || '').trim())) {
+    const text = await toolSheetRead(input);
+    return { text, lines: rosterFactLines(text, String(input.tab).trim()) };
+  }
   if (name === 'sheet_read') return toolSheetRead(input);
   if (name === 'ask_worker' && SEAT_ASK) return SEAT_ASK.run(input);   // pipeline.111: the seat reporter asks a city worker
   if (name === 'memory_recall' && memCtx) return toolMemoryRecall(memCtx.popId, input);
@@ -1980,6 +2003,7 @@ module.exports = { privateRowsOff, CENSUS_SPLIT_COLS,
   toolDossierRead, // pipeline.76
   toolSheetRead,
   rosterSheetTool,
+  rosterFactLines,
   ROSTER_TABS,
   toolCanonRecall,
   toolCitizenLookup,

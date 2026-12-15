@@ -213,6 +213,7 @@ assert.equal(packages['celeste-tran'].seatEssence, undefined);
 assert.equal(packages['celeste-tran'].seatFile, '.claude/agents/celeste-tran/SEAT.md');
 assert.equal(packagesApi.routeFor(packages['celeste-tran'], 'angle').model, 'anthropic/claude-haiku-5.5');
 assert.throws(() => packagesApi.validatePackage('kai-marston', Object.assign({}, packages['kai-marston'], { seatEssence: true })), /seatEssence/);
+assert.throws(() => packagesApi.validatePackage('elliot-marbury', Object.assign({}, packages['elliot-marbury'], { rosterTabs: false })), /rosterTabs/);   // engine.394
 // pipeline.111 (builder 2026-11-24): thinking effort per seat — low/medium/high, only on a seat-file seat
 assert.throws(() => packagesApi.validatePackage('kai-marston', Object.assign({}, packages['kai-marston'], { seatReasoning: 'max' })), /seatReasoning/);
 assert.throws(() => packagesApi.validatePackage('noah-tan', Object.assign({}, packages['noah-tan'], { seatFile: undefined, seatMemory: true })), /seatMemory/);

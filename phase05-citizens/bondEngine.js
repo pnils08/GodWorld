@@ -918,7 +918,7 @@ function updateExistingBonds_(ctx) {
     if (S.cityDynamics && typeof S.cityDynamics.sentiment === 'number') {
       sentiment = S.cityDynamics.sentiment;
     }
-    if (sentiment <= -0.3 && bond.bondType === BOND_TYPES.TENSION) {
+    if (sentiment <= -0.3 && bond.bondType === BOND_TYPES.TENSION && !bondUnderTruce_(bond)) {   // engine.397 (agy 12-14 #3): a truce does not heat on the city's mood — 'in their hands'
       intensity += 0.3;
     }
     if (sentiment >= 0.3 && bond.bondType === BOND_TYPES.ALLIANCE) {
@@ -1975,8 +1975,10 @@ function bondExists_(ctx, citizenA, citizenB) {
     return !!ctx._bondKeySet[key];
   }
 
-  // Fallback to linear search
-  var bonds = ctx.summary.relationshipBonds || [];
+  // Fallback to linear search. engine.397 (agy 12-14 #1): the severed rows the loader set aside count too, so a
+  // pair that cut each other off is not handed a new bond by a caller that runs before runBondEngine_ builds the
+  // key set (Phase5-ApprovalRatings' demotion grudge).
+  var bonds = (ctx.summary.relationshipBonds || []).concat(ctx.summary.relationshipBondsSevered || []);
   for (var i = 0; i < bonds.length; i++) {
     var b = bonds[i];
     if (b && (

@@ -213,8 +213,9 @@ console.log('A2b owner household exempt from rent burden');
   const sl = [citizen('POP-3', 'Own', 'Er', 'Middleton', 40000, { hh: 'HH-T2', edu: 'bachelors' })];
   const ctx = buildCtx(sl, hh, () => 0.99);
   runBoth(ctx);
-  assert('owner gets zero burden risk', sl[0][col('DisplacementRisk')] === 0,
-    String(sl[0][col('DisplacementRisk')]));
+  // agy e411 #1: the risk column is no longer written, so the owner exemption is read off the burden and the intent
+  assert('owner carries no rent burden and stays put', !((ctx._unitBurden || {})['HH-T2'] > 0) && /staying/i.test(String(sl[0][col('MigrationIntent')])),
+    JSON.stringify(ctx._unitBurden) + ' ' + sl[0][col('MigrationIntent')]);
 }
 
 // ═══ A2c: stale ledger income ignored when live member income exists ═════════
@@ -227,8 +228,9 @@ console.log('A2c live member income beats stale HouseholdIncome');
   const sl = [citizen('POP-4', 'Ste', 'Phan', 'Middleton', 192245, { hh: 'HH-T3', edu: 'masters' })];
   const ctx = buildCtx(sl, hh, () => 0.99);
   runBoth(ctx);
-  assert('high earner not flagged off stale ledger income', sl[0][col('DisplacementRisk')] === 0,
-    String(sl[0][col('DisplacementRisk')]));
+  // agy e411 #1: live member income (192k) sets the burden (0.26), not the stale ledger 50k (1.01)
+  assert('high earner not flagged off stale ledger income', Math.abs(((ctx._unitBurden || {})['HH-T3'] || 0) - 0.26) < 0.01 && /staying/i.test(String(sl[0][col('MigrationIntent')])),
+    JSON.stringify(ctx._unitBurden) + ' ' + sl[0][col('MigrationIntent')]);
 }
 
 // ═══ A2d: savings buffer absorbs rent-burden risk (S316 wiring) ══════════════
@@ -385,7 +387,14 @@ console.log('A5b burden → intent → the escape');
   const hh = [['HH-B1', 'POP-60', 'solo', '["POP-60"]', 'Middleton', 'rented', 2000, 0, 40000, 100, '', 'active', '', '']];
   const ctx = buildCtx(sl, hh, () => 0.0);
   runBoth(ctx);
-  assert('risk stays under the old >=8 planning gate', Number(sl[0][col('DisplacementRisk')]) < 8, String(sl[0][col('DisplacementRisk')]));
+  assert('engine.411: the 60 % burden is read and nothing else plans (risk column unwritten)', Math.abs(((ctx._unitBurden || {})['HH-B1'] || 0) - 0.6) < 0.01 && Number(sl[0][col('DisplacementRisk')]) === 0, JSON.stringify(ctx._unitBurden));
+  // agy e411 #1: a seeded high risk number with no burden no longer plans (it planned at >= 8 before)
+  {
+    const sl2 = [citizen('POP-61', 'Hi', 'Risk', 'Middleton', 90000, { edu: 'masters', risk: 9 })];
+    const c2 = buildCtx(sl2, [], () => 0.99);
+    runBoth(c2);
+    assert('engine.411: a risk number of 9 with no rent burden does not plan', /staying/i.test(String(sl2[0][col('MigrationIntent')])), String(sl2[0][col('MigrationIntent')]));
+  }
   assert('the 60 % burden alone moved the household (engine.411: reason rent)', sl[0][col('Neighborhood')] !== 'Middleton' && sl[0][col('MigrationReason')] === 'rent', sl[0][col('Neighborhood')] + ' / ' + sl[0][col('MigrationReason')]);
   const sl2 = [citizen('POP-61', 'War', 'Ning', 'Middleton', 40000, { edu: 'masters', hh: 'HH-B2' })];
   const hh2 = [['HH-B2', 'POP-61', 'solo', '["POP-61"]', 'Middleton', 'rented', 1500, 0, 40000, 100, '', 'active', '', '']];

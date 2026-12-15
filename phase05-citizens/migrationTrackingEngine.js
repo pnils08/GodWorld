@@ -180,6 +180,8 @@ function assessDisplacementRisk_(ctx, cycle) {
   var simHeader = ctx.ledger.headers;
   var simRows = ctx.ledger.rows;
   if (!simRows.length) return { assessed: 0, highRisk: 0 };
+  ctx._unitBurden = {};   // agy e411 #3: this Cycle's burdens only, never a carried map
+  var wroteTag411 = false;
 
   var idx = function(n) { return simHeader.indexOf(n); };
   var iStatus = idx('Status');
@@ -246,13 +248,13 @@ function assessDisplacementRisk_(ctx, cycle) {
           // engine.161: the burden itself is the cause the intent step reads —
           // a household paying half its income in rent plans to leave whatever
           // its education or its hood's pressure says. Same-cycle, ctx-scoped.
-          if (!ctx._unitBurden) ctx._unitBurden = {};
           ctx._unitBurden[householdId] = rentBurden / 100;
           // engine.176 (S438): the rent collision is a cause the dials read — one
           // pressure tag on the row (Friction first, Strain ongoing, adapts after 6).
           if (rentBurden > pressureBar_(ctx, 'dialFrictionRentBurden')) {
             var iLifeP = idx('LifeHistory'), iPopP = idx('POPID');
             emitPressureTag_(ctx, row, iLifeP, String(row[iPopP] || ''), 'rent', pressureText_('rent', cycle + r), { hood: neighborhood });
+            wroteTag411 = true;
           }
         }
       }
@@ -261,7 +263,7 @@ function assessDisplacementRisk_(ctx, cycle) {
     assessed++;
   }
 
-  if (assessed > 0) {
+  if (wroteTag411) {   // agy e411 #3: the ledger is dirty only when a row was written (the risk column no longer is)
     ctx.ledger.dirty = true;
   }
 
@@ -1044,9 +1046,6 @@ function generateMigrationHooks_(ctx, cycle) {
   if (!rows.length) return { alerts: 0 };
 
   var idx = function(n) { return header.indexOf(n); };
-  var iPOPID = idx('POPID');
-  var iFirst = idx('First');
-  var iLast = idx('Last');
   var iStatus = idx('Status');
   var iNeighborhood = idx('Neighborhood');
   var iMigIntent = idx('MigrationIntent');
@@ -1059,9 +1058,6 @@ function generateMigrationHooks_(ctx, cycle) {
     var status = (row[iStatus] || 'active').toString().toLowerCase();
     if (status === 'deceased' || status === 'traded') continue; // engine.90 Commit 8: a traded-away player carries no Oakland displacement risk or move intent
 
-    var popid = row[iPOPID];
-    var first = row[iFirst] || '';
-    var last = row[iLast] || '';
     var neighborhood = row[iNeighborhood] || '';
     var migIntent = (row[iMigIntent] || 'staying').toString().toLowerCase();
 

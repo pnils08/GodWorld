@@ -139,8 +139,6 @@ const ALLOWLIST = [
     reason: 'An avoidFramings entry: tells the desks NOT to use this framing (anti-premise).' },
   { file: 'phase05-citizens/generateCitizensEvents.js', re: /^displacement$/,
     reason: 'UNLIVED_RHYME keyword matched against tags already stored in a citizen\'s history; never written as text.' },
-  { file: 'phase05-citizens/migrationTrackingEngine.js', re: /^displaced$/,
-    reason: 'MIGRATION_REASONS enum value — builder 2026-10-18 kept the enum ("engine words are not gates").' },
   { file: 'phase06-analysis/applyMigrationDrift.js', re: /^(severe-weather|chaos|high-chaos)-displacement$/,
     reason: 'Drift factor label; humanizeDriver_ maps it to weather / instability before any readable text.' }
 ];

@@ -18,6 +18,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.132 | Crime readers: the explanation approach withdrawn (builder 12-10, a cron is a life); waits on pipeline.133's design session | needs-info | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | needs-info | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | research.27 | UNDOCKED stations: Bayline 6 / Oakland 12 seats still open; the wait they named (pipeline.73) closed 12-11. Next: his call on who staffs them | needs-info | research-build | [[../plans/2026-08-07-spacemolt-game-show]] §3.2 + §Post-ship (e)  |
+| infrastructure.21 | Model map by class. Task 2 done 12-14 (all three cuts live). Next: his pick of the next class trial (W3 / W5 / W6 / W9), at the spend unlock | needs-info | research-build | [[../plans/2026-12-03-model-map]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -30,7 +31,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.369 | Retirement, a whole life: Task 3 LIVE @283 (stage 148). Read C121 Sun 2026-12-20: catch-up 43 / 25 lines / 33 pensions on the live ledger | live-observing | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | engine.254 | Census timing: C118 3.7 s, C119 5.2 s, C120 6.7 s (264 rows written at row 2,162) — not flat. Read C121 Sun 2026-12-20: bound the tail read if it moves again | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | infrastructure.19 (seen tag) | Who was seen LIVE @278. Read C121 (the fire after the first on it): sighting lines carry `seen:<POPID>`, name = ledger name. No sighting line = re-date | live-observing | engine-sheet | [[../reference/DEPLOY]] §Current · `output/engine-sheet/2026-12-13-i19-seen/read.js` |
-| infrastructure.21 | Model map by class. Task 2 cuts 1, 3 live 12-14; day's reads PASS. Read Mon 2026-12-14: the 18:15 write, then cut 2 lands | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | One life: Status Retired LIVE @239. C120: one retirement (Wurford), Status Retired, pension 29,818; 43 Retired. Read C121 Sun 2026-12-20, owner's close | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.395 | Chaos reaches the right desk: LIVE @251. C120: 15 chaos events, 5 businesses hit; desk routing not read at the close. Read C121 Sun 2026-12-20 | live-observing | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
 | engine.396 | Schools: HOLD, untouched. LIVE @255 as is | live-observing | research-build | [[../plans/2026-12-10-schools-public-and-private]] |

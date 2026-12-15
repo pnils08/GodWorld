@@ -50,7 +50,7 @@ assert.equal(jax.packetContract, 'v2');
 assert.equal(packagesApi.routeFor(jax, 'angle').model, 'anthropic/claude-haiku-5.5');   // 2026-12-11: Jax's wake 1 to Haiku like the other Grok seats; wakes 2 and 3 stay Sonnet (2026-11-24)
 assert.equal(jax.seatMemory, true);   // his own page, recall only
 assert.equal(jax.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'anthropic/claude-sonnet-5.5')
-assert.equal(packagesApi.routeFor(jax, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(jax, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(jax.reviewProfile.canonPolicy, 'load-bearing');
 assert.equal(jax.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 // Gate axis: real-world Oakland landmarks (Frank Ogawa), not "already on a sheet",
@@ -124,10 +124,10 @@ assert.equal(trevor.assignment.name, 'Trevor Shimizu');
 assert.equal(trevor.assignment.popid, 'POP-00155');
 assert.equal(trevor.assignment.beatDomain, 'INFRASTRUCTURE');
 assert.equal(trevor.packetContract, 'v2');
-assert.equal(packagesApi.routeFor(trevor, 'angle').model, 'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-23)
+assert.equal(packagesApi.routeFor(trevor, 'angle').model, 'anthropic/claude-haiku-5.5');   // pipeline.111 (builder 2026-11-23)   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(trevor.seatFile, '.claude/agents/trevor-shimizu/SEAT.md');
 assert.equal(trevor.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
-assert.equal(packagesApi.routeFor(trevor, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(trevor, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(trevor.reviewProfile.canonPolicy, 'load-bearing');
 assert.equal(trevor.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.deepStrictEqual(trevor.reviewProfile.textureConditions, []);
@@ -227,7 +227,7 @@ assert.equal(packages['carmen-delaine'].writerTools.maxToolCalls, 6);
 const noToolsPkg = packages['simon-leary'];   // Noah (2026-11-23) and P Slayer (2026-11-25) gained tools (pipeline.111); Simon holds none
 assert.throws(() => packagesApi.validatePackage(noToolsPkg.persona, Object.assign({}, noToolsPkg, { writerTools: { maxToolCalls: 6 } })), /writerTools is granted only to/);
 assert.equal(marbury.assignment.popid, 'POP-00166');
-assert.equal(packagesApi.routeFor(marbury, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(marbury, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(hal.active, true);
 assert.equal(hal.requiredDaily, true);
 assert.equal(hal.assignment.desk, 'sports');
@@ -272,7 +272,8 @@ assert.equal(maria.active, true);
 assert.equal(maria.assignment.popid, 'POP-00013');
 assert.equal(maria.assignment.beatDomain, 'CULTURE_GROUND');
 // pipeline.111 (builder 2026-11-21: "following the Sharon mold"): seat file, morning on her writer's model, the fact reviewer.
-assert.equal(packagesApi.routeFor(maria, 'angle').model, packagesApi.routeFor(maria, 'write').model);
+assert.equal(packagesApi.routeFor(maria, 'angle').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 media models (ruled 2026-12-14): morning on Haiku, write on DeepSeek V4.1 (was: morning on her writer's model)
+assert.equal(packagesApi.routeFor(maria, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');
 assert.equal(maria.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'meta-llama/llama-4-maverick')
 assert.equal(maria.seatFile, '.claude/agents/maria-keen/SEAT.md');
 assert.equal(maria.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
@@ -287,7 +288,7 @@ assert.equal(graye.active, true);
 assert.equal(graye.assignment.popid, 'POP-00012');
 assert.equal(graye.assignment.beatDomain, 'COMMUNITY');
 // pipeline.111 (builder 2026-11-23: "1 - keep it 2 go 3 go"): seat file, morning on his writer's model, the fact reviewer.
-assert.equal(packagesApi.routeFor(graye, 'angle').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(graye, 'angle').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(graye.seatFile, '.claude/agents/elliot-graye/SEAT.md');
 assert.equal(graye.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.deepStrictEqual(graye.reviewProfile.textureConditions, []);
@@ -335,9 +336,9 @@ assert.equal(jordan.assignment.popid, 'POP-00153');
 assert.equal(jordan.assignment.beatDomain, 'ECONOMIC');
 assert.equal(jordan.packetContract, 'v2');
 // pipeline.111 (builder 2026-11-22: "be curius if sonnet 5.5 would be sufficient? yes follow pattern"): morning and write on Sonnet 5.5.
-assert.equal(packagesApi.routeFor(jordan, 'angle').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(jordan, 'angle').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(jordan.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
-assert.equal(packagesApi.routeFor(jordan, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(jordan, 'write').model, 'thinkingmachines/inkling-2-small');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(jordan.seatFile, '.claude/agents/business-desk/SEAT.md');
 assert.equal(jordan.reviewProfile.canonPolicy, 'load-bearing');
 assert.equal(jordan.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
@@ -367,10 +368,10 @@ assert.equal(kai.rewardLoop, true);
 const rachel = packages['rachel-torres'];
 assert.equal(rachel.version, 'RACHEL-LEP2-3');
 assert.equal(rachel.seatFile, '.claude/agents/rachel-torres/SEAT.md');   // pipeline.111 (builder 2026-11-23)
-assert.equal(packagesApi.routeFor(rachel, 'angle').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(rachel, 'angle').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(rachel.assignment.popid, 'POP-00057');
 assert.equal(rachel.assignment.beatDomain, 'SAFETY');
-assert.equal(packagesApi.routeFor(rachel, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(rachel, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(rachel.reviewProfile.canonPolicy, 'load-bearing');
 assert.equal(rachel.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.ok(rachel.reviewProfile.canonBlockers.some(v => v.includes('an invented or altered data point')));
@@ -381,10 +382,10 @@ assert.equal(lila.requiredDaily, true);
 assert.equal(lila.assignment.name, 'Dr. Lila Mezran');
 assert.equal(lila.assignment.popid, 'POP-00154');
 assert.equal(lila.assignment.beatDomain, 'HEALTH');
-assert.equal(packagesApi.routeFor(lila, 'angle').model, 'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-23)
+assert.equal(packagesApi.routeFor(lila, 'angle').model, 'anthropic/claude-haiku-5.5');   // pipeline.111 (builder 2026-11-23)   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(lila.seatFile, '.claude/agents/lila-mezran/SEAT.md');
 assert.equal(lila.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
-assert.equal(packagesApi.routeFor(lila, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(lila, 'write').model, 'thinkingmachines/inkling-2-small');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(lila.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.deepStrictEqual(lila.reviewProfile.textureConditions, []);
 
@@ -395,9 +396,9 @@ assert.equal(angela.requiredDaily, true);
 assert.equal(angela.assignment.name, 'Angela Reyes');
 assert.equal(angela.assignment.popid, 'POP-00156');
 assert.equal(angela.assignment.beatDomain, 'EDUCATION');
-assert.equal(packagesApi.routeFor(angela, 'angle').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(angela, 'angle').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(angela.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'deepseek/deepseek-v4.1-flash-1017')
-assert.equal(packagesApi.routeFor(angela, 'write').model, 'anthropic/claude-sonnet-5.5');
+assert.equal(packagesApi.routeFor(angela, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(angela.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.deepStrictEqual(angela.reviewProfile.textureConditions, []);
 

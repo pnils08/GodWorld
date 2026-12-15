@@ -23,6 +23,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.410 | Three coded money-strain lines out LIVE @292 (stage 157). Read C121 Sun 2026-12-20: 0 of the three texts on the live log | live-observing | engine-sheet | branch `e410-money-lines` · `a482dceb6` (owed) |
 | civic.56 | Older initiatives on the stage ladder LIVE @291, both rows converted 12-14. Read C121 Sun 2026-12-20: PREFUNDED $0 each, revive on work; stand-up C122 | live-observing | engine-sheet | [[../plans/2026-12-14-older-initiatives-join-the-stage-ladder]] |
 | engine.393 | Line library with weight LIVE: 72 rows + weights on live, care switch on 12-14. Read C121 Sun 2026-12-20: sports-week draws, care lines only to those in care | live-observing | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | pipeline.110 | Role citizens wake as themselves: D5 steer LIVE 12-14 (district needs; her initiatives' stall clock). Read her Tue 12-15 05:45 wake | live-observing | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
@@ -97,7 +98,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
-| engine.410 | Three coded money-strain lines out (ruled 12-14: forced hardship, gates are not real burden). Built on e410-money-lines; bench after civic.56 | in-progress | engine-sheet | branch `e410-money-lines` · `a482dceb6` (owed) |
+| engine.384 | Home sale, purchase, settled-in on cell and log; forced-sale words; verdict by hood direction (ruled 12-14). Built on e384-home-records; bench, PROD | in-progress | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
@@ -108,6 +109,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.411 | Retire the move reasons 'cost' and 'displaced' and what feeds them (opened 12-14: a move is up or down). Plan to him first | ready | engine-sheet | `phase05-citizens/migrationTrackingEngine.js` ~:838-860 · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
@@ -116,7 +118,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.382 | Tenant fund for the priced-out: dropped 12-14 — no one is priced out (rulings 12-12, 12-14) | wontfix | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.383 | Pressure eases with an initiative: dropped 12-14 — pressure is housing demand since 12-12 | wontfix | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
-| engine.384 | A home sale, a purchase and settling in after a move on both records, cell and log (ruled 12-14: neutral events only). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.385 | Event rows say what they are (builder 12-08): real type on the row; faith and flavor lines off transit load; no invented hood; office packets get the line | ready | engine-sheet | `docs/research/2026-12-08-grok-world-events-ledgers.md` · `output/production_log_run_cycle_c119_gaps.md` G-EC51 |
 | engine.401 | Bonds go deeper (builder 12-10): breakups, bitter divorce, all nine dials in who clicks and clashes, bond lines on the line library. Plan first | ready | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] §New concepts · `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` §3 |
 | engine.388 | A person's title never reads the business word list (G-EC54): built on e388b, grok fold done 12-09; bench on a post-C121 sync, PROD after C121 | ready | engine-sheet | [[../plans/2026-12-09-person-title-never-reads-business-words]] |

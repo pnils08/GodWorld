@@ -88,7 +88,7 @@ const BLIGHT = [
 ];
 
 // Builder 2026-12-14: the real-world gentrification frame (priced / pushed out, displacement, eviction, rents rising,
-// can't afford, broke) — one list shared with the daily show's pack and the citizen wakes (lib/displacementFrame.js).
+// can't afford, broke) — one list shared with the daily show's pack (lib/displacementFrame.js).
 const { DISPLACEMENT, displacementIn } = require('../lib/displacementFrame');
 
 function proseOnly(text) {

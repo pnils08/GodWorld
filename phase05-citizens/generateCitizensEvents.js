@@ -4195,10 +4195,12 @@ function generateCitizensEvents_(ctx) {
     // carries the strain, the negative-valence dial supply stays gated on
     // engine.38 B3 (source:economy → Daily fold, unchanged).
     var wealthLvl = (iWealth >= 0 && row[iWealth] !== "" && row[iWealth] != null) ? Number(row[iWealth]) : null;
-    if (wealthLvl !== null && wealthLvl <= 3) {
-      pool.push(makeEntry("did the math twice at the register and put one thing back", mergeTags(["source:economy", "econ:tight", "act:errand"], calendarTags), 1.05, false));
-      pool.push(makeEntry("moved a bill to next month and tried not to think about it", mergeTags(["source:economy", "econ:tight"], calendarTags), 1.0, false));
-    } else if (wealthLvl !== null && wealthLvl >= 8) {
+    // engine.410 (builder 2026-12-14, on the two low-wealth strain lines and the rent-math line: "1, 2 and 3 are forced
+    // hardship if these just fire randomly, I can see if these fires on someone that is having financial burden but don't
+    // think ours works like that"): WealthLevel is a standing tier and DebtLevel a number rolled once at mint
+    // (deriveDebtLevel_: income band, age, a random swing) — neither is a burden the citizen is living — so the three
+    // are out. The comfortable lines stay; the listing-price line stays (not ruled out).
+    if (wealthLvl !== null && wealthLvl >= 8) {
       pool.push(makeEntry("quietly covered the table's coffee and waved off the thanks", mergeTags(["source:economy", "econ:comfortable", "act:meal", "when:morning", "when:afternoon"], calendarTags), 0.95, false));
       pool.push(makeEntry("spent an hour moving money around to work a little harder", mergeTags(["source:economy", "econ:comfortable"], calendarTags), 0.9, false));
     }
@@ -4208,7 +4210,6 @@ function generateCitizensEvents_(ctx) {
     var displRisk = (iDisplRisk >= 0) ? (Number(row[iDisplRisk]) || 0) : 0;   // still a DSL field for ECL conditions (the column's fate is the builder's — Task 7 §6)
     var debtLvl = (iDebtLevel >= 0 && row[iDebtLevel] !== "" && row[iDebtLevel] != null) ? Number(row[iDebtLevel]) : null;
     if (debtLvl !== null && debtLvl >= 4) {
-      pool.push(makeEntry("did rent math on the back of an envelope and sat back hard", mergeTags(["source:economy", "econ:tight", "debt:high"], calendarTags), 1.15, false));
       pool.push(makeEntry("noticed the listing price on a place like theirs and read it twice", mergeTags(["source:economy", "econ:tight", "debt:high"], calendarTags), 1.1, false));
     }
 

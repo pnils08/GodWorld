@@ -89,3 +89,4 @@ pointers:
 - 2026-11-20 (research-build) — Shell run on Tamsin's flagged C116 piece: sent back with its one finding, the fix passed the gate 0 findings, 3/3; ≈ $0.20. A round on a Sonnet seat is ~$0.18, not the ~$0.06 average.
 - 2026-11-20 (research-build) — Tasks 1–5 built, flagged pieces only (the builder's call still open); tests 349/349; live from Fri 18:15. A write run takes ~7 min, Discord 18:45: a few rounds still land.
 - 2026-11-20 (research-build) — Plan written from the builder's words and the pipeline.77 / .79 / .83 records; nothing built. Sent for one review before the build.
+- 2026-12-14 (research-build S861) — First send-back round: 18:15 write, Carmen Delaine's civic piece held on the displacement-frame blocker (eviction), sent back once, 21 of 22 paragraphs kept, staged without the word (contract 3/3, rheaPass null in the round record). Acceptance with the Rhea gate flagging a piece still unproven. Read Wed 12-16: Jax.

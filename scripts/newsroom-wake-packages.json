@@ -366,7 +366,6 @@
         "a blank or thin sample named as blank or thin rather than filled in"
       ],
       "textureConditions": [
-        "every named player, team, position, season, and source must come from the Packet",
         "a season year belongs to the player's dossier as supplied and is never moved, merged, or projected forward",
         "the piece interviews nobody and attributes no statement, mood, or intention to any player, coach, or front office"
       ],

@@ -183,6 +183,10 @@ console.log('═══ T7 — pipeline.135 standing-life gates (tier 2) and the 
   assert('T7f work_day: "an Electrician"', w.id === 'work_day' && w.text === 'What is your work as an Electrician like for you these days?', w.text);
   const home = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { home: { type: 'owned', hood: 'Glenview', monthly: 0 } }));
   assert('T7g home_record states only the record (owned, the hood) — no money, no strain', home.id === 'home_record' && home.text === 'You own your home in Glenview. What does that place mean to you?', home.text);
+  const money = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { record: { tier: '3', income: '52000', netWorth: '', debtLevel: '' } }));
+  assert('T7g2 money_record gates on a number on the record; no figure, no judgment in the words', money.id === 'money_record' && money.text === 'What is money like in your life these days?' && !/\d|\$/.test(money.text), money.text);
+  const noMoney = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { record: { tier: '3', income: '', netWorth: 'n/a', debtLevel: '' } }));
+  assert('T7g3 no income, savings or debt number -> no money question', noMoney.tier === 3, noMoney.id);
   const noHome = pick('POP-00099', 121, 'evening', Object.assign(sparse0(), { home: { type: '', hood: 'Glenview' } }));
   assert('T7h a home with no owned / rented type is not a record to ask about', noHome.tier === 3, noHome.id);
   // Task 4 — the floor's four fixed lines, every daypart, every citizen shape
@@ -224,8 +228,17 @@ console.log('═══ T8 — pipeline.135 Task 2: the reason leads (after his q
   }
   const lived = pick('POP-00042', 121, 'night', Object.assign({}, base, { livedLine: 'This week you retired', wakeReason: reasons[0][1] }));
   assert('T8 the lived line leads a reason', lived.id === 'lived_event', lived.id);
-  const empty = pick('POP-00042', 121, 'night', Object.assign({}, base, { wakeReason: { kind: 'chaos', line: '', cycle: 121 } }));
-  assert('T8 a reason with nothing to show them asks nothing -> the pool', empty.tier === 1, empty.id);
+  const empty = pick('POP-00042', 121, 'night', Object.assign({}, base, { wakeReason: { kind: 'hospital', line: '', cycle: 121 } }));
+  assert('T8 a hospital reason with no lived line asks nothing -> the pool', empty.tier === 1, empty.id);
+  // a pinned line that cannot be quoted whole and clean still leads, without the quote (the snapshot's own retirement line)
+  const ret = pick('POP-00042', 121, 'night', Object.assign({}, base, { wakeReason: { kind: 'retirement', cycle: 121,
+    line: "retired from the A's, announced C115 — the playing salary ends; appearances and the name pay $250,000 a year" } }));
+  assert('T8 an engine-word line is not quoted; the reason still leads', ret.id === 'reason_retirement' && ret.text === 'You retired this week. What do your days look like now?', ret.text);
+  const long = 'x'.repeat(150);
+  const noQ = ['chaos', 'casino', 'judicial'].map((k) => pick('POP-00042', 121, 'night', Object.assign({}, base, { wakeReason: { kind: k, line: long, cycle: 120 } })).text);
+  assert('T8 a line over the cap is never clipped into a quote', noQ.every((t) => t.indexOf('xxx') < 0) && noQ[0] === 'Something happened to you last week, and it is on your record. What happened, the way you would tell it?'
+    && noQ[1] === 'Your bet settled last week. What was that like for you?' && noQ[2] === 'You were arrested last week. What happened, the way you would tell it?', noQ.join(' | '));
+  assert('T8 a week line over the cap is not a latch', weekLatches(['Y3C17 — [Personal] ' + long]).length === 0);
   assert('T8 every reason kind has its words', ['chaos', 'casino', 'hospital', 'judicial', 'retirement', 'show', 'spot'].every((k) => typeof REASONS[k] === 'function'));
 }
 

@@ -791,21 +791,11 @@ function buildDailySources(input) {
     // Drafts the gate held back are not news (builder 2026-10-17); they ride
     // the ops report's gate desk file, added after the audio is created.
     if (report.classification === 'FLAGGED') continue;
-    if (report.classification === 'CIVIS_JOURNAL') {
-      drafts.push({
-        kind: 'journal',
-        label: 'Civis Systems journal',
-        text: String(report.body).trim(),
-        path: report.relativePath,
-      });
-      continue;
-    }
+    // Builder 2026-12-16: "There should be only articles given to notebook." The show is the day's articles and nothing
+    // else: no Civis journal, no canon look-ups, no overheard exchanges, no citizens' interview answers, no world record.
+    if (report.classification === 'CIVIS_JOURNAL') continue;
     drafts.push(articleSource(report));
   }
-  drafts.push(...(input.canon || []));
-  drafts.push(...(input.exchanges || []));
-  drafts.push(...reflectionSources(input.citizenDigest && input.citizenDigest.citizens));
-  if (input.firstMorning || input.worldEveryDay) drafts.push(...worldRecordSources(input.worldSummary, input.cycle));
 
   // Builder 2026-12-14 ("no one is broke in this city, not one citizen is struggling"): the hosts built a 50-minute show on
   // real-world Oakland's displacement story from a handful of lines. A passage (a paragraph, a quoted reflection, a world
@@ -945,15 +935,13 @@ function artifactStatus(notebookId, artifactId) {
   }
 }
 
-// Matches every title the daily run has ever written into the working notebook:
-// the v2.0 per-source titles, the v1.x glued pack, and the retired direction
-// guide. Hand-added sources never match. Never run on the permanent notebook.
-const DAILY_SOURCE_TITLE = /^(The Bay Tribune Daily C\d+ — |00_AUDIO_DIRECTION_GUIDE — daily — )/;
-
+// The working notebook's sources that are not today's. Never run on the permanent notebook.
+// Builder 2026-12-16 ("only articles given to notebook"): every source not kept for today goes, whatever its title — a
+// hand-added or untitled leftover (C117's Rachel Torres piece sat in the notebook as '02-article.md' and fed C120's show).
 function staleDailySourceIds(listJson, keepIds) {
   const keep = new Set(keepIds);
   return sourceRecords(listJson)
-    .filter((source) => DAILY_SOURCE_TITLE.test(source.title || '') && !keep.has(source.id))
+    .filter((source) => !keep.has(source.id))
     .map((source) => source.id);
 }
 
@@ -1335,7 +1323,7 @@ async function run(argv) {
     cycle,
     exchanges: exchangesToday,
     reports: newsroom.reports,
-    canon: args.dryRun || dailyConfig.canonSearch === false ? [] : canonSources(newsroom.reports),
+    canon: [],   // builder 2026-12-16: only articles reach the notebook; no canon look-ups are run for it
     citizenDigest,
     worldSummary,
     firstMorning: newsroom.firstMorning === true,

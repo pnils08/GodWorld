@@ -393,9 +393,9 @@ const syntheticDigest = {
   assert.deepStrictEqual(sections.map((x) => x.label), ['Cycle 999 opens — City State', 'Cycle 999 opens — Sports']);
   assert(sections[1].text.includes('fresh') && !sections[1].text.includes('stale'), 'only the current Cycle of the sports feed');
   const weekday = buildDailySources({ cycle: 999, worldSummary: world, reports: [], citizenDigest: { citizens } });
-  assert.deepStrictEqual(weekday.map((x) => x.kind), ['reflections', 'reflections']);
+  assert.deepStrictEqual(weekday.map((x) => x.kind), [], 'builder 2026-12-16: only articles reach the notebook');
   const monday = buildDailySources({ cycle: 999, worldSummary: world, reports: [], citizenDigest: { citizens }, firstMorning: true });
-  assert.deepStrictEqual(monday.map((x) => x.kind), ['reflections', 'reflections', 'world', 'world']);
+  assert.deepStrictEqual(monday.map((x) => x.kind), [], 'no world record on a first morning either');
 }
 
 
@@ -566,7 +566,8 @@ const syntheticDigest = {
     { id: 'story', title: 'The Bay Tribune Daily C998 — Someone: The gate desk file story' },
   ])), ['held']);
   const stale = staleDailySourceIds(list, ['today-src', 'today-guide']);
-  assert.deepStrictEqual(stale.sort(), ['old-guide', 'old-src']);
+  assert.deepStrictEqual(stale.sort(), ['old-guide', 'old-src', 'other'], 'builder 2026-12-16: any leftover goes, whatever its title');
+  assert.deepStrictEqual(staleDailySourceIds([{ id: 'x', title: '02-article.md' }], []), ['x'], 'an untitled leftover goes');
 }
 
 {
@@ -628,7 +629,8 @@ const syntheticDigest = {
   assert(talks[0].text.includes('**Synthetic Two:** there') && !/POP-|trigger/.test(talks[0].text));
   assert.strictEqual(exchangeSources(root, now - 36 * 3600e3, new Map([[talks[0].path, now]])).length, 0, 'a conversation a show carried is not carried again');
   assert.strictEqual(exchangeSources(root, now + 1000, new Map()).length, 0);
-  assert.deepStrictEqual(buildDailySources({ cycle: 777, reports: [], exchanges: talks }).map((x) => x.kind), ['exchange']);
+  assert.deepStrictEqual(buildDailySources({ cycle: 777, reports: [], exchanges: talks }).map((x) => x.kind), [], 'no overheard exchange in the notebook');
+  assert.deepStrictEqual(buildDailySources({ cycle: 777, reports: onEditionDay.reports }).map((x) => x.kind), ['article'], 'the Civis journal stays out; the staged article goes in');
 
   // Airs once (pipeline.108): a piece a delivered show carried on an earlier
   // day is not carried again unless the file changed; a previous-Cycle piece
@@ -738,7 +740,7 @@ const syntheticDigest = {
   assert.strictEqual(out[0].kind, 'canon');
   assert.ok(out[0].text.includes('answer for focus A'));
   const built = buildDailySources({ cycle: 999, reports: [reports[0]], canon: out });
-  assert.deepStrictEqual(built.map((s) => s.kind), ['article', 'canon']);
+  assert.deepStrictEqual(built.map((s) => s.kind), ['article'], 'no canon look-up in the notebook');
 }
 
 console.log('notebooklmDailyNews tests: PASS');

@@ -22,6 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.385 | Event rows say what they are LIVE @294 (stage 159). Read C121 Sun 2026-12-20: V3 types, texture hoodless; C122: transit skips faith + texture | live-observing | engine-sheet | [[../plans/2026-12-15-event-rows-say-what-they-are]] |
 | engine.384 | Home records on cell + log, forced-sale words, verdict by direction LIVE @293 (stage 158). Read C121 Sun 2026-12-20: Home rows on the log | live-observing | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.411 | Move reason 'rent', risk number retired LIVE @293 (stage 158); 20 stamps → rent on live. Read C121 Sun 2026-12-20: no cost / displaced | live-observing | engine-sheet | branch `e411-move-reasons` |
 | engine.412 | Rent-burden crisis hook off, dissolution hook plain LIVE @293 (stage 158). Read C121 Sun 2026-12-20: 0 RENT_BURDEN_CRISIS hooks | live-observing | engine-sheet | branch `e412-hardship-words` |
@@ -104,7 +105,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
-| engine.385 | Event rows say what they are (builder 12-08): producer type, no rolled flavor hood, faith/flavor off transit, packets get the line. Next: build, bench | in-progress | engine-sheet | [[../plans/2026-12-15-event-rows-say-what-they-are]] |
 | infrastructure.21 | Model map by class. Task 2 done 12-14. Media off Sonnet; 3 Sonnet seats on the credit. Reads: Tue 2026-12-15 06:15+18:15, Thu 12-17 credit, Fri 12-18 food trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat: Selena, Marbury, Tanya, Simon from their molds (11-29), same tools for all. Next: Task 1 wiring, Selena's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |

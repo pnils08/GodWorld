@@ -39,7 +39,7 @@ pointers:
 | 2 | `recordWorldEventsv3.js`: a `texture` row keeps a blank Neighborhood (the engine.240c roll stays for any other hoodless event). The draw still happens and is discarded, so the shared `ctx.rng` stream (safeRand_, :72) is untouched for the Phase 10 steps after it. Test | es | done `ce8868946` |
 | 3 | `updateTransitMetrics.js` `loadPreviousCycleEvents_`: read EventType; skip Domain FAITH and EventType `texture`, so neither fills a station nor counts as major. Rows written before Task 1 carry `misc-event` — C121's transit read (C120 rows) still counts them; from C122 on the skip is whole. Test | es | done `ce8868946` |
 | 4 | `scripts/buildCivicVoicePackets.js:250, :555`: read `EventDescription` first. Test on the C120 dump | es | done `ce8868946` + `a12fc05c6` |
-| 5 | Sandbox: per arm (stage 158, candidate) two consecutive fires from one live sync, no resync between — transit reads the previous Cycle's rows, so only the second fire reads new-typed rows. Read: V3 rows typed, texture rows hoodless, the second fire's transit tally and major count before/after, every other tab equal. 0 new Engine_Errors. Then PROD | es | not started |
+| 5 | Sandbox: per arm (stage 158, candidate) two consecutive fires from one live sync, no resync between — transit reads the previous Cycle's rows, so only the second fire reads new-typed rows. Read: V3 rows typed, texture rows hoodless, the second fire's transit tally and major count before/after, every other tab equal. 0 new Engine_Errors. Then PROD | es | done `c21aeea0b`; PROD stage 159 @294 |
 
 ## Acceptance
 
@@ -86,6 +86,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-15 (engine-sheet) — Bench READ PASS (`c21aeea0b`); PROD stage 159 @294 at 19:59. Acceptance reads at C121 / C122.
 - 2026-12-15 (engine-sheet) — Created from the 12-08 ruling; code read 12-15.
 - 2026-12-15 (engine-sheet) — Tasks 1–4 built on branch e385-event-rows; agy PASS, NOTE 2 folded; bench (Task 5) running at session close.
 - 2026-12-15 (engine-sheet) — Advisor folded: two fires per arm, rng draw kept, C120 counts, P2 readers.

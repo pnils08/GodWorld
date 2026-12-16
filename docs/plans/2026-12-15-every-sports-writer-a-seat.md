@@ -40,8 +40,8 @@ Each seat follows the sports mold (reporters-wake plan :45) in order: read what 
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Shared wiring: Selena, Tanya, Simon into WRITER_TOOLS_SEATS and OWN_TOOL_SEATS; suites. | rb | not started |
-| 2 | Selena (Tue) from Anthony's mold, on the Oaks: Oaks_Roster where Anthony has As_Player_Data; record on makeSportsRecord with the Oaks. | rb | not started |
+| 1 | Shared wiring: Selena, Tanya, Simon into WRITER_TOOLS_SEATS and OWN_TOOL_SEATS; suites. | rb | Selena done with Task 2 (2026-12-16); Tanya, Simon at their tasks |
+| 2 | Selena (Tue) from Anthony's mold, on the Oaks: Oaks_Roster where Anthony has As_Player_Data; record on makeSportsRecord with the Oaks. | rb | on main 2026-12-16 (`4af575f01`); first live Tue 2026-12-22, read at Task 7 |
 | 3 | Marbury (Wed) from Anthony's mold, on the A's: cards, his own pick; the shared Packet lines (F2) stop reaching him with the seat file. | rb | not started |
 | 4 | Tanya (Wed) from Talia's mold, on the A's: people and picks; mornings per pipeline.119. | rb | not started |
 | 5 | Simon (Thu) from Hal's long-form mold, his interviews kept, the A's. | rb | not started |
@@ -85,3 +85,4 @@ Each seat follows the sports mold (reporters-wake plan :45) in order: read what 
 ## Changelog
 
 - 2026-12-15 (research-build) — Created on his yes to pipeline.126 next, from the molds, the 11-29 mapping and the 12-15 same-tools ruling; models stay as set 12-14.
+- 2026-12-16 (research-build) — Task 2 on main (`4af575f01`, fast-forward from p126-selena-seat). agy SHIP-WITH-FIXES (output/antigravity/2026-12-15-review-p126-selena-seat.md) folded: pinned test lists carry her; the delivery log reads selena_record_slice; buildSelenaRecord.test.js (20: Oaks rows C-1..C+1, colleagues and her own filed pieces, sits out on empty / missing / stale feed, Tuesday grid, builder maps, OWN_TOOL_SEATS, delivery path; each check broken by hand and failing). Her morning Llama 4 Maverick → Haiku 5.5 on OpenRouter (builder 2026-12-16: "Yes it should move to haiku"); write stays GPT 5.6 Luna. agy re-review SHIP (output/antigravity/2026-12-16-review-p126-selena-fold.md), six suites exit 0 on its run (spend guard blocks two of them here). Left: a people:true flip is unseen by the test (needs a ledger fixture). No test day (no paid test runs); her first live Tuesday is the read.

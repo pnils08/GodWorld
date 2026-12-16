@@ -2090,8 +2090,12 @@ function endFeud_(ctx, bond, outcome, cycle) {
   if (!ctx._bondDialIndex) ctx._bondDialIndex = buildBondLedgerIndex_(ctx) || {};
   var aId = normalizeBondCitizenId_(ctx, bond.citizenA), bId = normalizeBondCitizenId_(ctx, bond.citizenB);
   var a = ctx._bondDialIndex[aId], b = ctx._bondDialIndex[bId];
-  if (a) appendBondLifeLine_(ctx, a.idx, 'Bond', FEUD_END_TEXT[outcome]((b && b.name) || 'them'), cycle, bId);
-  if (b) appendBondLifeLine_(ctx, b.idx, 'Bond', FEUD_END_TEXT[outcome]((a && a.name) || 'them'), cycle, aId);
+  // engine.401 J12 (ruled 2026-12-15, "Yes, cut-off only"): a cut-off is a falling-out, not a tie made — TrustGuarded
+  // (warmth -1, utilities/citizenDialMap.js; the hard-week colour in the city view). 'Bond' is warmth +1: before this, a
+  // citizen who cut ties for good grew warmer. Truce and allies keep 'Bond'. Words unchanged.
+  var endTag = outcome === 'severed' ? 'TrustGuarded' : 'Bond';
+  if (a) appendBondLifeLine_(ctx, a.idx, endTag, FEUD_END_TEXT[outcome]((b && b.name) || 'them'), cycle, bId);
+  if (b) appendBondLifeLine_(ctx, b.idx, endTag, FEUD_END_TEXT[outcome]((a && a.name) || 'them'), cycle, aId);
   if (a && b) {
     var how = outcome === 'truce' ? 'have called a truce' : (outcome === 'severed' ? 'have cut each other off for good' : 'have ended up on the same side');
     S.storyHooks = S.storyHooks || [];

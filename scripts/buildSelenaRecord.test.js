@@ -30,10 +30,13 @@ const feed = { readAt: new Date().toISOString(), rows: [
   row(11, CYCLE, "A's", 'A\'s walk-off'),
   row(12, CYCLE - 5, 'Oaks', 'Oaks old loss'),
   row(13, CYCLE - 1, 'Oaks, Warriors', 'Oaks drop the road trip opener'),
+  row(14, CYCLE + 1, 'Oaks', 'Oaks next week preview'),
+  row(15, CYCLE + 2, 'Oaks', 'Oaks two weeks out'),
 ] };
 const staged = {
   'sports_c120_anthony-raines_packet-v2.staged.md': '# The A\'s Bullpen Holds\n\nbody',
   'sports_c120_selena-grant_packet-v2.staged.md': '# The Oaks Rotation Settles\n\nbody',
+  'sports_c120_hal-richmond_packet-v2.staged-1830.md': '# The Long Road In\n\nbody',
 };
 const root = tempRoot(feed, staged);
 const slice = S.SEAT.build(CYCLE, { root });
@@ -41,7 +44,9 @@ const texts = slice.facts.map((f) => f.text);
 ok('not empty with Oaks rows', !slice.empty);
 ok('Oaks rows in', texts.some((t) => /Oaks win at home/.test(t)) && texts.some((t) => /road trip opener/.test(t)));
 ok("an A's-only row stays out", !texts.some((t) => /walk-off/.test(t)));
-ok('a row outside C-1..C+1 stays out', !texts.some((t) => /old loss/.test(t)));
+ok('a row outside C-1..C+1 stays out', !texts.some((t) => /old loss/.test(t)) && !texts.some((t) => /two weeks out/.test(t)));
+ok('the next Cycle row rides (C+1)', texts.some((t) => /next week preview/.test(t)));
+ok('a suffixed staged file (a second filing) still rides', texts.some((t) => t === 'Filed this Cycle by Hal Richmond: "The Long Road In"'));
 ok('newest feed row before older', texts.findIndex((t) => /road trip opener/.test(t)) < texts.findIndex((t) => /win at home/.test(t)));
 ok('her own filed piece leads', /^Your piece already filed this Cycle: "The Oaks Rotation Settles"/.test(texts[0]));
 ok("a colleague's piece rides, by name", texts.some((t) => t === 'Filed this Cycle by Anthony Raines: "The A\'s Bullpen Holds"'));
@@ -61,6 +66,8 @@ const src = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 for (const f of ['cron-desk-run.js', 'newsroom-fanout.js']) {
   ok(f + ': BEAT_BUILDERS selena-grant → buildSelenaRecord', /'selena-grant':\s*'buildSelenaRecord'/.test(src(f)));
 }
+const grid = src('newsroom-fanout.js').match(/\n\s*2: \[([^\]]*)\]/);
+ok('on the Tuesday grid', grid && /'selena-grant'/.test(grid[1]));
 const own = src('cron-desk-writer.js').match(/const OWN_TOOL_SEATS = \[([^\]]*)\]/);
 ok('OWN_TOOL_SEATS holds selena-grant', own && /'selena-grant'/.test(own[1]));
 const delivery = src('sportsSubstrate.js').match(/'Selena Grant': \[([^\]]*)\]/);

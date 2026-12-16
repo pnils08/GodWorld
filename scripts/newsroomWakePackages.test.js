@@ -372,7 +372,7 @@ assert.equal(rachel.seatFile, '.claude/agents/rachel-torres/SEAT.md');   // pipe
 assert.equal(packagesApi.routeFor(rachel, 'angle').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 media models (ruled 2026-12-14)
 assert.equal(rachel.assignment.popid, 'POP-00057');
 assert.equal(rachel.assignment.beatDomain, 'SAFETY');
-assert.equal(packagesApi.routeFor(rachel, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
+assert.equal(packagesApi.routeFor(rachel, 'write').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 (ruled 2026-12-15: Haiku on the Anthropic API after her DeepSeek read)
 assert.equal(rachel.reviewProfile.canonPolicy, 'load-bearing');
 assert.equal(rachel.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.ok(rachel.reviewProfile.canonBlockers.some(v => v.includes('an invented or altered data point')));

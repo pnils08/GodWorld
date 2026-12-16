@@ -139,11 +139,11 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 
 **Order:** A, then B + C together (both end a bond), then D. Each: wiring card, build in a worktree, test, agy diff review, bench on SANDBOX, PROD.
 
-**Builder calls (J8-J10), open:** J8 breakups for dating bonds at all, and a hot one leaves a tension; J9 a cooled marriage counts as one divorce reason, never alone; J10 the order, A first or B + C first.
+**Builder calls:** J8 → "Yes, calm part clean, hot leave tension (Recommended)" (2026-12-15) — a cooled dating bond can end by chance weighted by the pair's dials; both lives get a line; a hot pair keeps a tension; the same bitter-split tension on divorce. J9 → "Yes, one more reason, never alone (Recommended)" (2026-12-15) — a cooled marriage counts as one more divorce kind, never a major. J10 order: es default A, then B + C, then D (A is neutral-by-default and proves the dial plumbing); stands unless he says otherwise.
 
 ## Changelog
 
-- 2026-12-15 (engine-sheet, S864) — engine.401 design written: N3 and the divorce / line-library premises checked at the line (§engine.401 design); five cuts A-E; J8-J10 open; build waits on the C121 read.
+- 2026-12-15 (engine-sheet, S864) — engine.401 design written: N3 and the divorce / line-library premises checked at the line (§engine.401 design); five cuts A-E; J8, J9 ruled; build waits on the C121 read.
 
 - 2026-12-14 (engine-sheet, later) — agy diff review (HOLD) checked at the line and folded: #1 a severed pair could take a new bond from the demotion grudge before the key set exists; #2 an all-severed tab skipped its save; #3 a gloomy city heated a truce (a shared arc still does: crossed paths). Notes #4 (a friendship at 8.5+ can still wed the week after it turns, ~1 in 5, the ruled carry), #5, #6: no change. 67/67. Bench PASS (identical lives and bonds). PROD stage 155 @290.
 

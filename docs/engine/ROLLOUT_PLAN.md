@@ -105,7 +105,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
-| infrastructure.21 | Model map by class. Rachel, Nia to Haiku on the credit 12-15. Reads: Wed 2026-12-16 first credit runs, Thu 12-17 credit, Fri 12-18 food trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
+| infrastructure.21 | Model map by class. Rachel, Nia on Haiku credit; headline cut live. Reads: Wed 2026-12-16 credit runs + 18:15 cut, Thu 12-17 credit, Fri 12-18 food trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat: Selena, Marbury, Tanya, Simon from their molds (11-29), same tools for all. Next: Task 1 wiring, Selena's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
 

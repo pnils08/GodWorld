@@ -1903,7 +1903,10 @@ async function main() {
       fs.writeFileSync(resolveInRepo(STATE_FILE), JSON.stringify(packet, null, 2));
       log.info('worker answers → manifest: ' + amended.added.length + ' quote(s) (' + SEAT_ASK.answers.map(a => a.name).join(', ') + ')');
     }
-    let normalized = renderPacketIntake(fs.readFileSync(savedFiles[0], 'utf8'), packet, { noSelfScore: RUBRIC });
+    // infrastructure.21 (ruled 2026-12-15): the writer's own talk above the headline is cut before the draft is saved
+    const drafted = require('../lib/headlineTalk').cutTalkAboveHeadline(fs.readFileSync(savedFiles[0], 'utf8'));
+    if (drafted.cut) log.info('talk above the headline cut (' + drafted.cut.split(' ').length + ' words): ' + drafted.cut.slice(0, 120));
+    let normalized = renderPacketIntake(drafted.text, packet, { noSelfScore: RUBRIC });
     fs.writeFileSync(savedFiles[0], normalized);
     const parsed = require('../lib/articleIntake').parse(normalized);
     if (!parsed.found || parsed.errors.length) {

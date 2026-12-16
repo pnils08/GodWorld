@@ -35,10 +35,10 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | `recordWorldEventsv3.js`: EventType = `ev.subdomain` or `ev.subtype` when the producer set one; the domain switch only for an object with neither. Test: one row per producer word | es | not started |
-| 2 | `recordWorldEventsv3.js`: a `texture` row keeps a blank Neighborhood (the engine.240c roll stays for any other hoodless event). The draw still happens and is discarded, so the shared `ctx.rng` stream (safeRand_, :72) is untouched for the Phase 10 steps after it. Test | es | not started |
-| 3 | `updateTransitMetrics.js` `loadPreviousCycleEvents_`: read EventType; skip Domain FAITH and EventType `texture`, so neither fills a station nor counts as major. Rows written before Task 1 carry `misc-event` — C121's transit read (C120 rows) still counts them; from C122 on the skip is whole. Test | es | not started |
-| 4 | `scripts/buildCivicVoicePackets.js:250, :555`: read `EventDescription` first. Test on the C120 dump | es | not started |
+| 1 | `recordWorldEventsv3.js`: EventType = `ev.subdomain` or `ev.subtype` when the producer set one; the domain switch only for an object with neither. Test: one row per producer word | es | done `ce8868946` |
+| 2 | `recordWorldEventsv3.js`: a `texture` row keeps a blank Neighborhood (the engine.240c roll stays for any other hoodless event). The draw still happens and is discarded, so the shared `ctx.rng` stream (safeRand_, :72) is untouched for the Phase 10 steps after it. Test | es | done `ce8868946` |
+| 3 | `updateTransitMetrics.js` `loadPreviousCycleEvents_`: read EventType; skip Domain FAITH and EventType `texture`, so neither fills a station nor counts as major. Rows written before Task 1 carry `misc-event` — C121's transit read (C120 rows) still counts them; from C122 on the skip is whole. Test | es | done `ce8868946` |
+| 4 | `scripts/buildCivicVoicePackets.js:250, :555`: read `EventDescription` first. Test on the C120 dump | es | done `ce8868946` + `a12fc05c6` |
 | 5 | Sandbox: per arm (stage 158, candidate) two consecutive fires from one live sync, no resync between — transit reads the previous Cycle's rows, so only the second fire reads new-typed rows. Read: V3 rows typed, texture rows hoodless, the second fire's transit tally and major count before/after, every other tab equal. 0 new Engine_Errors. Then PROD | es | not started |
 
 ## Acceptance
@@ -53,6 +53,7 @@ pointers:
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | grok world-events review | grok | [[../research/2026-12-08-grok-world-events-ledgers]] | read-only; 1–4 ruled yes |
+| agy diff review | agy | `output/antigravity/2026-12-15-review-e385-event-rows.md` | PASS; NOTE 2 folded `a12fc05c6` (six office maps carry the sentence); NOTE 1 regex-only packet test, NOTE 3 stale `transitCauses.test.js` V3 header — held |
 | claim-check of it | es (Sonnet agent) | `output/production_log_run_cycle_c119_gaps.md` G-EC51 | corrections folded above |
 
 ### Agreed
@@ -86,4 +87,5 @@ pointers:
 ## Changelog
 
 - 2026-12-15 (engine-sheet) — Created from the 12-08 ruling; code read 12-15.
+- 2026-12-15 (engine-sheet) — Tasks 1–4 built on branch e385-event-rows; agy PASS, NOTE 2 folded; bench (Task 5) running at session close.
 - 2026-12-15 (engine-sheet) — Advisor folded: two fires per arm, rng draw kept, C120 counts, P2 readers.

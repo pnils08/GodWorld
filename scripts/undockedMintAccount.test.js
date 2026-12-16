@@ -38,5 +38,17 @@ check('angle-bracket paste stripped', M.cleanClerkKey('<ak_ABC123>') === 'ak_ABC
 check('quoted key stripped', M.cleanClerkKey('"ak_ABC123"') === 'ak_ABC123');
 check('bare key untouched', M.cleanClerkKey(' ak_ABC123 ') === 'ak_ABC123');
 
+// pipeline.129: the last sign-up is the newest credentials.json in the sessions folder.
+{
+  const older = path.join(fixture, 'sessions', M.sessionNameFor('POP-00962'), 'credentials.json');
+  const newerDir = path.join(fixture, 'sessions', M.sessionNameFor('POP-00963'));
+  fs.mkdirSync(newerDir, { recursive: true });
+  fs.mkdirSync(path.join(fixture, 'sessions', M.sessionNameFor('POP-00964')), { recursive: true }); // no creds: ignored
+  fs.writeFileSync(path.join(newerDir, 'credentials.json'), '{}');
+  fs.utimesSync(older, new Date(1000000), new Date(1000000));
+  fs.utimesSync(path.join(newerDir, 'credentials.json'), new Date(2000000), new Date(2000000));
+  check('last sign-up = newest credentials file', M.lastSignUpMs() === 2000000, String(M.lastSignUpMs()));
+}
+
 if (failed) { console.error('undockedMintAccount: ' + failed + ' FAIL'); process.exit(1); }
 console.log('undockedMintAccount: ok');

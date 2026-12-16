@@ -17,7 +17,9 @@
  *   node scripts/undockedMintAccount.js --popid POP-01076 --name "First Last" [--empire solarian] [--dry-run]
  *
  * Exit 0 = credentials exist (minted now or already present). Exit 1 = mint
- * failed (caller falls to the next alternate). Never prints credentials.
+ * failed (caller falls to the next alternate). Exit 3 = the game refused the
+ * sign-up under its one-new-character-an-hour rule (pipeline.129, 2026-12-16):
+ * the caller stops minting for the hour. Never prints credentials.
  */
 
 const fs = require('fs');
@@ -31,6 +33,12 @@ const COMMANDER = process.env.UNDOCKED_COMMANDER_DIR ? path.resolve(process.env.
   : path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'commander');
 const MINT_TS = path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'mint-pilot.ts');
 
+// pipeline.129 (2026-12-16): since 12-15 the game allows one new character an hour per account
+// ("Wait one hour after your last successful registration before creating another character on this account.").
+const EXIT_HOUR_LIMIT = 3;
+const HOUR_LIMIT_RE = /wait one hour after your last successful registration/i;
+function isHourLimit(text) { return HOUR_LIMIT_RE.test(String(text || '')); }
+
 function sessionNameFor(popid) {
   return 'undocked-' + String(popid).toLowerCase().replace(/-/g, '');
 }
@@ -41,6 +49,20 @@ function sessionDirFor(popid) {
 
 function credentialsExist(popid) {
   return fs.existsSync(path.join(sessionDirFor(popid), 'credentials.json'));
+}
+
+// When the last successful sign-up landed: the newest credentials.json under the sessions folder (ms, 0 = none).
+// mint-pilot.ts writes the file only on a successful register and never overwrites it, and the client refuses to
+// overwrite it too, so its mtime is the registration's time.
+function lastSignUpMs() {
+  const dir = path.join(COMMANDER, 'sessions');
+  let newest = 0;
+  let names = [];
+  try { names = fs.readdirSync(dir); } catch (_) { return 0; }
+  for (const n of names) {
+    try { newest = Math.max(newest, fs.statSync(path.join(dir, n, 'credentials.json')).mtimeMs); } catch (_) { /* no creds */ }
+  }
+  return newest;
 }
 
 // "Clarissa Dane" -> "ClarissaDane"; fallback candidate appends the POPID
@@ -115,7 +137,12 @@ function main() {
       '--candidates', candidates.join(',')],
       { cwd: path.dirname(MINT_TS), env: { ...process.env, SPACEMOLT_CLERK_API_KEY: key }, encoding: 'utf8' });
   } catch (e) {
-    console.error('[mint] FAILED for ' + session + ': ' + ((e.stderr || e.message || e) + '').trim().split('\n').pop());
+    const errText = ((e.stderr || e.message || e) + '').trim();
+    if (isHourLimit(errText)) {
+      console.error('[mint] REFUSED for ' + session + ': the game allows one new character an hour');
+      process.exit(EXIT_HOUR_LIMIT);
+    }
+    console.error('[mint] FAILED for ' + session + ': ' + errText.split('\n').pop());
     process.exit(1);
   }
 
@@ -139,7 +166,8 @@ function main() {
     ', playerId ' + written.playerId + ', empire ' + written.empire);
 }
 
-module.exports = { sessionNameFor, sessionDirFor, credentialsExist, usernameCandidates, loadClerkKey, cleanClerkKey };
+module.exports = { sessionNameFor, sessionDirFor, credentialsExist, usernameCandidates, loadClerkKey, cleanClerkKey,
+  isHourLimit, lastSignUpMs, EXIT_HOUR_LIMIT };
 
 if (require.main === module) {
   try { main(); } catch (e) { console.error('[mint] FATAL: ' + (e && e.message || e)); process.exit(1); }

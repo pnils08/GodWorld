@@ -247,6 +247,73 @@ check('--minutes overrides the window', R.windowMinutes(['--minutes', '5']) === 
     check('p129: nothing approved -> no push', !calls.some(c => c[0] === 'push'));
   }
 
+  // pipeline.129 (2026-12-16): the game allows one new character an hour.
+  {
+    const P = (id, n) => ({ popid: id, name: n, slot: '' });
+    const r = { cast: [P('POP-90001', 'Cast A'), P('POP-90002', 'Cast B')],
+      alternates: [P('POP-90101', 'Alt A'), P('POP-90102', 'Alt B'), P('POP-90103', 'Alt C')] };
+    const firstOf = (cast, cyc, seen) => cast.find(c => !(seen && seen.has(c.popid))) || null;
+    const quiet = () => {};
+    // Stop the walk: a refused sign-up mints no one else; an alternate who holds credentials still flies.
+    let minted = [];
+    const refuse = c => { minted.push(c.popid); return 'hour-limit'; };
+    let threw = null;
+    try {
+      O.resolvePilot(r, 9999, {}, new Set(), { pick: firstOf, hasCredentials: () => false, ensureCredentials: refuse, ensureBrief: () => 'b', log: quiet });
+    } catch (e) { threw = e; }
+    check('p129 sign-up: one refusal, no further mint attempts (12-15 walked four)', minted.join(',') === 'POP-90001', minted.join(','));
+    check('p129 sign-up: the error names the hour rule', threw && /one new character an hour/.test(threw.message));
+    minted = [];
+    const got = O.resolvePilot(r, 9999, {}, new Set(), { pick: firstOf, hasCredentials: c => c.popid === 'POP-90102',
+      ensureCredentials: c => { minted.push(c.popid); return c.popid === 'POP-90102' ? 'ok' : 'hour-limit'; }, ensureBrief: () => 'b', log: quiet });
+    check('p129 sign-up: a credentialed alternate still flies after a refusal', got.pilot.popid === 'POP-90102' && minted.join(',') === 'POP-90001,POP-90102', minted.join(','));
+    minted = [];
+    const got2 = O.resolvePilot(r, 9999, {}, new Set(), { pick: firstOf, hasCredentials: () => false,
+      ensureCredentials: c => { minted.push(c.popid); return c.popid === 'POP-90001' ? 'failed' : 'ok'; }, ensureBrief: () => 'b', log: quiet });
+    check('p129 sign-up: a plain failure still falls to the next alternate (unchanged)', got2.pilot.popid === 'POP-90101' && minted.join(',') === 'POP-90001,POP-90101');
+
+    // signUpNext: the next night's first pick, an hour past the last sign-up.
+    const H = O.HOUR_MS, M2 = O.SIGN_UP_MARGIN_MS, T0 = 1e12;
+    const base = (over) => Object.assign({ pick: firstOf, hasCredentials: () => false, lastSignUpMs: () => T0,
+      now: () => T0 + 30 * 60000, sleep: () => {}, log: quiet }, over);
+    let slept = null, calls = [];
+    let res = await O.signUpNext({ roster: r, cycle: 9999, wait: true }, base({ sleep: ms => { slept = ms; },
+      ensureCredentials: c => { calls.push(c.popid); return 'ok'; } }));
+    check('p129 sign-up: after the night, waits to an hour (+margin) past the last sign-up, then signs up the pick',
+      slept === H + M2 - 30 * 60000 && calls.join(',') === 'POP-90001' && res.status === 'signed-up-now', slept + ' ' + calls);
+    calls = []; slept = null;
+    res = await O.signUpNext({ roster: r, cycle: 9999, wait: false }, base({ sleep: ms => { slept = ms; },
+      ensureCredentials: c => { calls.push(c.popid); return 'ok'; } }));
+    check('p129 sign-up: the afternoon cron never waits; too soon = no attempt', res.status === 'too-soon' && slept === null && !calls.length);
+    calls = [];
+    res = await O.signUpNext({ roster: r, cycle: 9999, wait: false }, base({ now: () => T0 + H + M2,
+      ensureCredentials: c => { calls.push(c.popid); return 'ok'; } }));
+    check('p129 sign-up: the afternoon cron signs up once the hour is past', res.status === 'signed-up-now' && calls.join(',') === 'POP-90001');
+    calls = [];
+    res = await O.signUpNext({ roster: r, cycle: 9999, wait: true }, base({ hasCredentials: () => true,
+      ensureCredentials: c => { calls.push(c.popid); return 'ok'; } }));
+    check('p129 sign-up: a pick who already holds credentials -> nothing', res.status === 'signed-up' && !calls.length);
+    res = await O.signUpNext({ roster: r, cycle: 9999, wait: false }, base({ pick: () => null }));
+    check('p129 sign-up: no pick -> nothing', res.status === 'none');
+    slept = null;
+    res = await O.signUpNext({ roster: r, cycle: 9999, wait: true }, base({ lastSignUpMs: () => T0 + 5 * H, sleep: ms => { slept = ms; },
+      ensureCredentials: () => 'ok' }));
+    check('p129 sign-up: a last sign-up stamped in the future waits at most an hour + margin', slept === H + M2, String(slept));
+    res = await O.signUpNext({ roster: r, cycle: 9999, wait: true }, base({ now: () => T0 + 2 * H, ensureCredentials: () => 'hour-limit' }));
+    check('p129 sign-up: a refusal is reported, not thrown', res.status === 'hour-limit');
+    // The pick is the run's own rotation: pickPilot with no exclusions (the next run's first pick).
+    let pickArgs = null;
+    await O.signUpNext({ roster: r, cycle: 77, wait: false }, base({ pick: (cast, cyc, ex) => { pickArgs = [cast, cyc, ex]; return null; } }));
+    check('p129 sign-up: picks from the cast at the flown cycle, nothing excluded', pickArgs[0] === r.cast && pickArgs[1] === 77 && !pickArgs[2]);
+  }
+  {
+    const M = require('./undockedMintAccount');
+    check('p129 mint: the game\'s refusal text is the hour limit',
+      M.isHourLimit('[mint-pilot] register failed for JiaReyes907: Wait one hour after your last successful registration before creating another character on this account.'));
+    check('p129 mint: another failure is not', !M.isHourLimit('[mint-pilot] register failed for X: username taken'));
+    check('p129 mint: the hour-limit exit is its own code', M.EXIT_HOUR_LIMIT === 3);
+  }
+
   if (failed) { console.error('cron-undocked-run: ' + failed + ' FAIL'); process.exit(1); }
   console.log('cron-undocked-run: ok');
 })();

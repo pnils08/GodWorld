@@ -28,6 +28,9 @@
  *   8. pages     — pipeline.95: every applied night with no receipt goes to its
  *                  pilot's citizen page as a show record (undockedShowRecord);
  *                  a failed write logs loudly and retries the next night
+ *   9. sign-up   — pipeline.129: the next night's first pick is signed up an
+ *                  hour past the last sign-up (the game allows one an hour);
+ *                  --sign-up-next does only this, for the afternoon cron
  *
  * A parked (invalid) episode is the gate WORKING, not a failure: the run still
  * exits 0 and says PARKED loudly. Missing creds/mission for a drawn pilot is a
@@ -39,7 +42,7 @@
  * last. A pilot whose stage fails is logged and the next one flies; the run
  * exits 1 at the end. The window is undockedWindowMinutes unless --minutes.
  *
- * Usage: node scripts/cron-undocked-run.js [--minutes 20] [--dry-run]
+ * Usage: node scripts/cron-undocked-run.js [--minutes 20] [--dry-run] | --sign-up-next
  *   --dry-run: resolve cycle + pilots, print the plan, run nothing.
  */
 
@@ -179,18 +182,24 @@ function pickPilot(cast, cycle, exclude) {
 // order, and we say so in the log. Minting and brief generation are lazy —
 // only the pilot about to fly gets either.
 
+// Returns 'ok' (credentials exist, minted now or before), 'hour-limit' (the game refused the sign-up under its
+// one-new-character-an-hour rule, pipeline.129 2026-12-16; the mint script exits EXIT_HOUR_LIMIT) or 'failed'.
 function ensureCredentials(pilot) {
   const M = require('./undockedMintAccount');
-  if (M.credentialsExist(pilot.popid)) return true;
+  if (M.credentialsExist(pilot.popid)) return 'ok';
   log('preflight: no credentials for ' + pilot.name + ' (' + pilot.popid + ') — minting');
   try {
     execFileSync('node', [path.join(ROOT, 'scripts', 'undockedMintAccount.js'),
       '--popid', pilot.popid, '--name', pilot.name], { cwd: ROOT, stdio: 'inherit' });
   } catch (e) {
+    if (e && e.status === M.EXIT_HOUR_LIMIT) {
+      log('preflight: sign-up REFUSED for ' + pilot.popid + ' — the game allows one new character an hour');
+      return 'hour-limit';
+    }
     log('preflight: mint FAILED for ' + pilot.popid + ' — ' + (e && e.message || e));
-    return false;
+    return 'failed';
   }
-  return M.credentialsExist(pilot.popid);
+  return M.credentialsExist(pilot.popid) ? 'ok' : 'failed';
 }
 
 // briefOpts: {minutes, nights, board} — the dials the brief is written under.
@@ -229,28 +238,91 @@ const ARRIVAL_WAIT_S = 300; // latest of 39 unlocks: 176 s after landing, and a 
 
 // tried: POPIDs already taken this run (flown, failed or fallen through
 // preflight) — never offered again tonight, cast or alternate.
-function resolvePilot(roster, cycle, briefOpts, tried) {
+// pipeline.129 (2026-12-16): once the game refuses a sign-up under its one-an-hour rule, no candidate is minted for the
+// rest of the walk — every further sign-up would be refused the same way (12-14 and 12-15 walked all four alternates
+// into it). A candidate who already holds credentials needs no sign-up and can still fly.
+// io (tests): { pick, hasCredentials, ensureCredentials, ensureBrief, log }.
+function resolvePilot(roster, cycle, briefOpts, tried, io) {
+  const say = (io && io.log) || log;
+  const pick = (io && io.pick) || pickPilot;
+  const hasCreds = (io && io.hasCredentials) || (c => require('./undockedMintAccount').credentialsExist(c.popid));
+  const creds = (io && io.ensureCredentials) || ensureCredentials;
+  const brief = (io && io.ensureBrief) || ensureBrief;
   const seen = tried || new Set();
-  const first = pickPilot(roster.cast, cycle, seen);
+  const first = pick(roster.cast, cycle, seen);
   const candidates = (first ? [first] : []).concat(roster.alternates || [])
     .filter(c => !seen.has(String(c.popid).toUpperCase()));
+  let hourLimit = false;
   for (const c of candidates) {
     const session = sessionName(c.popid);
     seen.add(String(c.popid).toUpperCase());
-    if (!ensureCredentials(c)) {
-      log('preflight: ' + c.name + ' (' + session + ') cannot fly tonight — falling to next candidate');
+    if (hourLimit && !hasCreds(c)) {
+      say('preflight: ' + c.name + ' (' + session + ') not signed up — the game\'s one-an-hour refusal holds; next candidate');
+      continue;
+    }
+    const got = creds(c);
+    if (got !== 'ok') {
+      if (got === 'hour-limit') hourLimit = true;
+      say('preflight: ' + c.name + ' (' + session + ') cannot fly tonight — falling to next candidate');
       continue;
     }
     let missionFile;
     try {
-      missionFile = ensureBrief(c, briefOpts);
+      missionFile = brief(c, briefOpts);
     } catch (e) {
-      log('preflight: brief generation failed for ' + session + ' — ' + (e && e.message || e) + ' — falling to next candidate');
+      say('preflight: brief generation failed for ' + session + ' — ' + (e && e.message || e) + ' — falling to next candidate');
       continue;
     }
     return { pilot: c, session, missionFile };
   }
-  throw new Error('no flyable pilot: every cast/alternate candidate failed preflight');
+  throw new Error(hourLimit
+    ? 'no flyable pilot: the game refused a sign-up (one new character an hour) and no later candidate holds credentials'
+    : 'no flyable pilot: every cast/alternate candidate failed preflight');
+}
+
+// ---- pipeline.129: sign up the next night's first pick ahead of the night ---
+// Builder 2026-12-16 ("we will fix the sign up"): the game allows one new character an hour, and two new pilots on
+// one night are signed up ~25 min apart, so the second was refused (12-14, 12-15). The next night's first pick
+// (pickPilot with tonight's flights counted — the pick the next run makes) is signed up ahead, an hour past the last
+// sign-up, so a night needs at most one sign-up of its own. Two callers: the nightly run after its flights (wait:
+// true — it waits out the hour), and the --sign-up-next cron in the afternoon (wait: false — too soon = a later
+// hour's run), which covers the first night after a fire: that cast is drawn by the fire, after Saturday's run.
+// Only a cast pick is signed up ahead; an alternate is signed up only on the night it is needed.
+// io (tests): { pick, hasCredentials, ensureCredentials, lastSignUpMs, now, sleep, log }.
+const HOUR_MS = 60 * 60 * 1000;
+const SIGN_UP_MARGIN_MS = 2 * 60 * 1000;
+
+async function signUpNext(o, io) {
+  const { roster, cycle, wait } = o;
+  const say = (io && io.log) || log;
+  const pick = (io && io.pick) || pickPilot;
+  const M = require('./undockedMintAccount');
+  const hasCreds = (io && io.hasCredentials) || (c => M.credentialsExist(c.popid));
+  const creds = (io && io.ensureCredentials) || ensureCredentials;
+  const lastMs = (io && io.lastSignUpMs) || M.lastSignUpMs;
+  const now = (io && io.now) || Date.now;
+  const sleep = (io && io.sleep) || (ms => execFileSync('sleep', [String(Math.ceil(ms / 1000))]));
+
+  const c = pick(roster.cast, cycle, null);
+  if (!c) { say('sign-up: no cast pick for the next night'); return { status: 'none' }; }
+  const who = c.name + ' (' + c.popid + ')';
+  if (hasCreds(c)) { say('sign-up: the next night\'s first pick, ' + who + ', is already signed up'); return { status: 'signed-up', pilot: c }; }
+  const last = lastMs();
+  const due = last + HOUR_MS + SIGN_UP_MARGIN_MS;
+  const t = now();
+  if (t < due) {
+    const waitMs = Math.min(due - t, HOUR_MS + SIGN_UP_MARGIN_MS);
+    if (!wait) {
+      say('sign-up: ' + who + ' waits — the last sign-up was ' + Math.round((t - last) / 60000) + ' min ago; a later run signs up');
+      return { status: 'too-soon', pilot: c };
+    }
+    say('sign-up: waiting ' + Math.ceil(waitMs / 60000) + ' min (an hour past the last sign-up) to sign up ' + who);
+    sleep(waitMs);
+  }
+  const got = creds(c);
+  say('sign-up: ' + who + ' — ' + (got === 'ok' ? 'signed up for the next night' : got === 'hour-limit'
+    ? 'refused (one an hour); a later run tries again' : 'FAILED; the night\'s own preflight tries again'));
+  return { status: got === 'ok' ? 'signed-up-now' : got, pilot: c };
 }
 
 async function currentCycle() {
@@ -451,8 +523,8 @@ async function main() {
         (k + 1 < pilotsN ? ' — the next pilot flies' : ''));
     }
   }
-  // No pilot flew: stop as a one-pilot night always has (no standings, no pages).
-  if (!flown) throw failures[0];
+  // No pilot flew: stop as a one-pilot night always has (no standings, no pages) — after the next night's sign-up.
+  if (!flown) { await signUpAfterNight({ roster, cycle }); throw failures[0]; }
 
   // 7. standings — recompute if the standings script has landed.
   const standings = path.join(ROOT, 'scripts', 'undockedStandings.js');
@@ -465,11 +537,31 @@ async function main() {
     try { await pageNights({}); } catch (e) { log('pages: STAGE FAILED (the show is out; the next run retries): ' + (e && e.message || e)); }
   }
 
+  await signUpAfterNight({ roster, cycle });
+
   if (failures.length) {
     throw new Error(failures.length + ' of ' + pilotsN + ' pilot(s) failed tonight: ' +
       failures.map(e => (e && e.message) || String(e)).join(' | '));
   }
   log('done');
+}
+
+// 9. sign-up (pipeline.129) — the next night's first pick, an hour past the last sign-up. Never fails the night.
+async function signUpAfterNight(o) {
+  try { await signUpNext({ roster: o.roster, cycle: o.cycle, wait: true }); }
+  catch (e) { log('sign-up: STAGE FAILED (the night\'s own preflight signs up): ' + (e && e.message || e)); }
+}
+
+// --sign-up-next (the afternoon cron): sign up tonight's first pick if the hour allows; nothing else. Stands down
+// while the nightly run holds its lock.
+async function signUpCli() {
+  const E = require('./undockedEpisode');
+  if (E.lockHeld(LOCK, '[undocked-run]')) { log('sign-up: the nightly run holds its lock — standing down'); return; }
+  const cycle = await currentCycle();
+  const roster = await loadCast(cycle);
+  fs.writeFileSync(LOCK, String(process.pid));
+  process.on('exit', () => { try { fs.unlinkSync(LOCK); } catch (_) {} });
+  await signUpNext({ roster, cycle, wait: false });
 }
 
 // Steps 2–6 for one pilot: resolve (rotation + preflight), before-read, flight,
@@ -573,10 +665,10 @@ async function gateAndPush(o, io) {
 }
 
 module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights,
-  loadCast, ensureBrief, CAST_READ_TRIES, gateAndPush };
+  loadCast, ensureBrief, CAST_READ_TRIES, gateAndPush, resolvePilot, signUpNext, HOUR_MS, SIGN_UP_MARGIN_MS };
 
 if (require.main === module) {
-  main().catch(e => {
+  (process.argv.includes('--sign-up-next') ? signUpCli() : main()).catch(e => {
     console.error('[undocked-run] FATAL: ' + (e && e.message || e));
     process.exit(1);
   });

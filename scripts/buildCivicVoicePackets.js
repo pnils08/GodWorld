@@ -590,7 +590,8 @@ async function main() {
     faithOrgs: getFaithOrgs(oppNeighborhoods),
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     districtMap: buildDistrictMap(oppDistricts),
@@ -632,7 +633,8 @@ async function main() {
     faithOrgs: getFaithOrgs(crcNeighborhoods),
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     districtMap: buildDistrictMap(crcDistricts),
@@ -671,7 +673,8 @@ async function main() {
     faithOrgs: getFaithOrgs(indNeighborhoods),
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     districtMap: buildDistrictMap(indDistricts),
@@ -743,7 +746,8 @@ async function main() {
     faithOrgs: null,
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     domainEvents: getRelevantEvents(worldEvents, ['CRIME', 'SAFETY', 'HEALTH']),
@@ -784,7 +788,8 @@ async function main() {
     faithOrgs: null,
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     domainEvents: getRelevantEvents(worldEvents, ['INFRASTRUCTURE', 'ECONOMIC', 'HOUSING']),
@@ -834,7 +839,8 @@ async function main() {
     faithOrgs: null,
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     domainEvents: getRelevantEvents(worldEvents, ['CRIME', 'SAFETY']),

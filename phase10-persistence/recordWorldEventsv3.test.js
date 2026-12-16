@@ -77,6 +77,7 @@ function load(draws) {
 {
   const src = fs.readFileSync(path.join(__dirname, '..', 'scripts/buildCivicVoicePackets.js'), 'utf8');
   assert('both packet sites read EventDescription first', (src.match(/description: e\.EventDescription \|\| e\.Description \|\| e\.EventText \|\| ''/g) || []).length === 2);
+  assert('the six city-wide office maps carry the sentence', (src.match(/severity: e\.Severity, neighborhood: e\.Neighborhood,\n\s+description: e\.EventDescription \|\| ''/g) || []).length === 6);
 }
 
 console.log('recordWorldEventsv3.test: ' + passed + ' passed, ' + failed + ' failed');

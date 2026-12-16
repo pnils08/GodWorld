@@ -80,14 +80,16 @@ test('on the credit, a non-Anthropic model still goes to OpenRouter', async () =
   } finally { W.setClaudeDirect(false); h.restore(); }
 });
 
-test('the package rule: anthropicDirect only on model stages whose model is anthropic/*; the four seats as ruled', () => {
+test('the package rule: anthropicDirect only on model stages whose model is anthropic/*; the seats as ruled', () => {
   const pk = P.loadPackages();
   assert.deepEqual(pk['carmen-delaine'].anthropicDirect, ['angle', 'write']);
   assert.deepEqual(pk['anthony-raines'].anthropicDirect, ['angle', 'write']);
   assert.deepEqual(pk['hal-richmond'].anthropicDirect, ['write']);   // his morning is Haiku, stays on OpenRouter
   assert.deepEqual(pk['rachel-torres'].anthropicDirect, ['angle', 'write']);   // ruled 2026-12-15: Haiku, both stages
+  assert.deepEqual(pk['nia-rook'].anthropicDirect, ['angle', 'write']);         // ruled 2026-12-15: Haiku, both stages
+  assert.deepEqual(pk['nia-rook-weekly'].anthropicDirect, ['angle', 'write']);
   const n = Object.values(pk).filter(v => v && v.anthropicDirect).length;
-  assert.equal(n, 4, 'no other seat on the credit');
+  assert.equal(n, 6, 'no other seat on the credit');
   const hal = pk['hal-richmond'];
   const v = (key, base, ad) => () => P.validatePackage(key, Object.assign({}, base, { anthropicDirect: ad }));
   assert.throws(v('hal-richmond', hal, ['report']), /list of model stages/);
@@ -152,6 +154,8 @@ test('agy #3.1: the wake reads each seat\'s stages off its package (the morning 
   assert.deepEqual(on('anthony-raines'), [true, true]);
   assert.deepEqual(on('hal-richmond'), [false, true]);
   assert.deepEqual(on('rachel-torres'), [true, true]);
+  assert.deepEqual(on('nia-rook'), [true, true]);
+  assert.deepEqual(on('nia-rook-weekly'), [true, true]);
   assert.deepEqual(on('trevor-shimizu'), [false, false]);
   assert.deepEqual(on('business-desk'), [false, false]);
 });

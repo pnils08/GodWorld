@@ -18,7 +18,7 @@ assert.equal(nia.requiredDaily, true);
 assert.equal(nia.assignment.desk, 'undocked');
 assert.equal(nia.assignment.popid, 'POP-01076');
 assert.equal(nia.packetContract, 'v2');
-assert.equal(packagesApi.routeFor(nia, 'write').model, 'openai/gpt-6-luna');   // pipeline.83 2026-10-28: Luna 6 + tools (was grok-4.3)
+assert.equal(packagesApi.routeFor(nia, 'write').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 (ruled 2026-12-15: Haiku on the Anthropic API)
 assert.equal(nia.reviewProfile.canonPolicy, 'load-bearing');
 
 // (e) NEXT BUILD (2026-09-25) — Nia's weekly leaderboard/digest: own desk key
@@ -33,7 +33,7 @@ assert.equal(niaWeekly.requiredDaily, false);
 assert.equal(niaWeekly.assignment.desk, 'undocked-digest');
 assert.equal(niaWeekly.assignment.popid, 'POP-01076');
 assert.equal(niaWeekly.packetContract, 'v2');
-assert.equal(packagesApi.routeFor(niaWeekly, 'write').model, 'openai/gpt-6-luna');   // pipeline.83 2026-10-28
+assert.equal(packagesApi.routeFor(niaWeekly, 'write').model, 'anthropic/claude-haiku-5.5');   // infrastructure.21 (ruled 2026-12-15: Haiku on the Anthropic API)
 assert.equal(niaWeekly.reviewProfile.canonPolicy, 'load-bearing');
 assert.ok(nia.reviewProfile.canonBlockers.some(b => /video game/.test(b)));
 

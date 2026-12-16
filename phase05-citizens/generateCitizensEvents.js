@@ -631,7 +631,6 @@ function generateCitizensEvents_(ctx) {
   var iNumChildren = idx("NumChildren");
   var iWealth = idx("WealthLevel");
   var iDebtLevel = idx("DebtLevel");          // engine.299 Task 4: the money lines gate on the row's own debt, not DisplacementRisk
-  var iDisplRisk = idx("DisplacementRisk");
   var iMemReg = idx("MemoryRegisters"); // engine.38 B3 read (S283, seams Task 9) — unlived echo source
   var iDialState = idx("DialState");
 
@@ -3609,7 +3608,6 @@ function generateCitizensEvents_(ctx) {
   var HH_CRISIS_POOL = [
     "a burst pipe at dawn had the whole household hauling buckets and laughing about it by dark|crisis",
     "a health scare pulled everyone home early — it passed, but the house held its breath together|crisis",
-    "the landlord's notice on the door put the whole household around the table with the numbers|crisis",
     "a kitchen fire scorched one wall and rearranged everyone's week — nobody hurt, nothing the same|crisis",
     "word of a windfall reached the house and the whole household argued joyfully about what it meant|celebration",
     "an anniversary dinner grew past the table until half the block seemed to be in the kitchen|celebration",
@@ -4207,7 +4205,7 @@ function generateCitizensEvents_(ctx) {
     // engine.299 Task 4 (builder 2026-10-18: events that fire if they have debt at a certain level): the stretched
     // lines open on the row's own DebtLevel (≥ 4, the plan's bar; the default at 6 is engine.276's), not on the
     // migration engine's DisplacementRisk — a real-Oakland displacement premise is not a fact about this citizen.
-    var displRisk = (iDisplRisk >= 0) ? (Number(row[iDisplRisk]) || 0) : 0;   // still a DSL field for ECL conditions (the column's fate is the builder's — Task 7 §6)
+    var displRisk = 0;   // engine.411 (builder 2026-12-14: "Retire it"): the DisplacementRisk column is no longer written; the DSL field `displacement` stays parseable and reads 0 (0 live line-library rows use it)
     var debtLvl = (iDebtLevel >= 0 && row[iDebtLevel] !== "" && row[iDebtLevel] != null) ? Number(row[iDebtLevel]) : null;
     if (debtLvl !== null && debtLvl >= 4) {
       pool.push(makeEntry("noticed the listing price on a place like theirs and read it twice", mergeTags(["source:economy", "econ:tight", "debt:high"], calendarTags), 1.1, false));

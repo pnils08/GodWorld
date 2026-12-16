@@ -1,0 +1,47 @@
+reading live 1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 120 → seeding for fire C121
+
+Edition_Coverage_Ratings C120: 4 rows (window 119,118,117,116,115,114,113,112)
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 1 positive
+Citizen_Media_Usage C120: 31 rows from live C119
+  Lila Mezran byline-landed sandbox-generic_c120_lila-mezran-1
+  Luis Navarro byline-landed sandbox-generic_c120_luis-navarro-2
+  Selena Grant byline-landed sandbox-generic_c120_selena-grant-3
+  Noah Tan byline-landed sandbox-generic_c120_noah-tan-4
+  Elliot Marbury byline-landed sandbox-generic_c120_elliot-marbury-5
+  P Slayer byline-landed sandbox-generic_c120_p-slayer-6
+  Tanya Cruz byline-landed sandbox-generic_c120_tanya-cruz-7
+  Ines Sorensen byline-landed sandbox-generic_c120_ines-sorensen-8
+  Elliot Graye byline-landed sandbox-generic_c120_elliot-graye-9
+  Simon Leary byline-landed sandbox-generic_c120_simon-leary-10
+  Hal Richmond byline-landed sandbox-generic_c120_hal-richmond-11
+  Talia Finch byline-landed sandbox-generic_c120_talia-finch-12
+  Farrah Del Rio byline-landed sandbox-generic_c120_farrah-del-rio-13
+  Mason Ortega byline-landed sandbox-generic_c120_mason-ortega-14
+  Kai Marston byline-landed sandbox-generic_c120_kai-marston-15
+  Sharon Okafor byline-landed sandbox-generic_c120_sharon-okafor-16
+  Maria Keen byline-landed sandbox-generic_c120_maria-keen-17
+  Celeste Tran byline-landed sandbox-generic_c120_celeste-tran-18
+  Nia Rook byline-landed sandbox-generic_c120_nia-rook-19
+  Angela Reyes byline-landed sandbox-generic_c120_angela-reyes-20
+  Jax Caldera byline-landed sandbox-generic_c120_jax-caldera-21
+  Rachel Torres byline-landed sandbox-generic_c120_rachel-torres-22
+  Lila Mezran byline-published sandbox-generic_c120_lila-mezran-23
+  Ines Sorensen byline-published sandbox-generic_c120_ines-sorensen-24
+  Maria Keen byline-published sandbox-generic_c120_maria-keen-25
+  Tamsin Pruitt byline-published sandbox-generic_c120_tamsin-pruitt-26
+  Anthony Raines byline-published sandbox-generic_c120_anthony-raines-27
+  Elliot Marbury byline-published sandbox-generic_c120_elliot-marbury-28
+  Hal Richmond byline-published sandbox-generic_c120_hal-richmond-29
+  Talia Finch byline-published sandbox-generic_c120_talia-finch-30
+  Nia Rook byline-published sandbox-generic_c120_nia-rook-31
+Oakland_Sports_Feed C121: 2 rows
+  A's spring-training game-result H:W A:L rec 12-4 streak L1 names: Benji Dillon
+  Oaks early-season game-result H:W A:L rec 18-6 streak L1 names: Wilson Shepard
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 31 to Citizen_Media_Usage; marked rows on the tab now 31
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2

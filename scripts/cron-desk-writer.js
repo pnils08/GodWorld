@@ -1871,6 +1871,13 @@ async function main() {
   const wrote = savedFiles.length > 0;
   if (!wrote) log.warn('no section produced — compose returned empty.');
   if (PACKET_ONLY && wrote) {
+    // infrastructure.21 (ruled 2026-12-15): the writer's own talk above the headline is cut first, so the tool-fact
+    // match, INTAKE and every later reader see only the piece
+    const drafted = require('../lib/headlineTalk').cutTalkAboveHeadline(fs.readFileSync(savedFiles[0], 'utf8'));
+    if (drafted.cut) {
+      fs.writeFileSync(savedFiles[0], drafted.text);
+      log.info('talk above the headline cut (' + drafted.cut.split(' ').length + ' words): ' + drafted.cut.slice(0, 120));
+    }
     let packet;
     try { packet = JSON.parse(worldState); }
     catch (e) { throw new Error('typed Packet state is not JSON: ' + e.message); }

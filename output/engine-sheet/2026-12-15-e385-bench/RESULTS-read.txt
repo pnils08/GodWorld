@@ -1,0 +1,46 @@
+== 1. V3 rows
+C121 rows a 9 b 9
+  a types {"infra-incident":1,"misc-event":6,"safety-incident":1,"civic-activity":1}
+  b types {"crisis-spike":1,"texture":3,"crisis_response":2,"holy_day":3}
+  b texture rows 3, with a Neighborhood 0
+  b FAITH rows 5, carrying their Faith_Ledger EventType 5
+  a -> b type pairs {"infra-incident -> crisis-spike":1,"misc-event -> texture":1,"safety-incident -> texture":1,"civic-activity -> texture":1,"misc-event -> crisis_response":2,"misc-event -> holy_day":3}
+  rows equal but type/texture hood: 9, differing otherwise: 0
+  hood changes ["texture:KONO->(blank)","texture:Glenview->(blank)","texture:Adams Point->(blank)"]
+C122 rows a 13 b 13
+  a types {"environmental":1,"civic-activity":1,"infra-incident":2,"business-incident":2,"misc-event":7}
+  b types {"crisis-spike":2,"texture":5,"community_program":5,"port-aftermath":1}
+  b texture rows 5, with a Neighborhood 0
+  b FAITH rows 5, carrying their Faith_Ledger EventType 5
+  a -> b type pairs {"environmental -> crisis-spike":1,"civic-activity -> crisis-spike":1,"infra-incident -> texture":2,"business-incident -> texture":1,"misc-event -> texture":2,"misc-event -> community_program":5,"business-incident -> port-aftermath":1}
+  rows equal but type/texture hood: 13, differing otherwise: 0
+  hood changes ["texture:Fruitvale->(blank)","texture:Fruitvale->(blank)","texture:Adams Point->(blank)","texture:Downtown->(blank)","texture:Lake Merritt->(blank)"]
+== 2. Transit (reads the prior cycle's V3 rows)
+C121 a: prev rows 8, read 8 (skipped 0: FAITH 5, texture-typed 0), hood tally 8 {"Temescal":2,"Grand Lake":1,"Downtown":1,"East Oakland":1,"Lake Merritt":1,"Adams Point":1,"West Oakland":1}, major 2
+   Transit_Metrics C121: ridership 42675, stations with "events in" 7, "event traffic" notes 4
+     12th St Oakland City Center: events in Downtown, Lake Merritt, West Oakland
+     19th St Oakland: events in Downtown, Lake Merritt, Temescal ×2
+     Lake Merritt: events in Lake Merritt, Adams Point
+     Fruitvale: events in East Oakland
+     Coliseum: events in East Oakland
+     West Oakland: events in West Oakland
+     MacArthur: events in Temescal ×2
+C121 b: prev rows 8, read 3 (skipped 5: FAITH 5, texture-typed 0), hood tally 3 {"Temescal":2,"Grand Lake":1}, major 2
+   Transit_Metrics C121: ridership 40620, stations with "events in" 2, "event traffic" notes 4
+     19th St Oakland: events in Temescal ×2
+     MacArthur: events in Temescal ×2
+C122 a: prev rows 9, read 9 (skipped 0: FAITH 5, texture-typed 0), hood tally 9 {"Eastlake":1,"KONO":1,"Glenview":1,"Adams Point":2,"Temescal":1,"Lake Merritt":1,"Downtown":1,"Fruitvale":1}, major 3
+   Transit_Metrics C122: ridership 82007, stations with "events in" 5, "event traffic" notes 4
+     12th St Oakland City Center: events in Downtown, Lake Merritt
+     19th St Oakland: events in Downtown, Lake Merritt, Temescal, KONO
+     Lake Merritt: events in Lake Merritt, Adams Point ×2
+     Fruitvale: events in Fruitvale
+     MacArthur: events in Temescal
+C122 b: prev rows 9, read 1 (skipped 8: FAITH 5, texture-typed 3), hood tally 1 {"Eastlake":1}, major 1
+   Transit_Metrics C122: ridership 70392, stations with "events in" 0, "event traffic" notes 4
+== 4. Engine_Errors
+e385-a121: HALT, new EE 1, bench 120->120, live 120->120, wall 205s
+e385-a122: PASS, new EE 0, bench 121->122, live 120->120, wall 248s
+e385-b121: PASS, new EE 0, bench 120->121, live 120->120, wall 271s
+e385-b122: HALT, new EE 1, bench 121->121, live 120->120, wall 221s
+READ 1 PASS

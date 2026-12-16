@@ -1,0 +1,412 @@
+{
+ "Advancement_Intake1": {
+  "v": "IDENTICAL"
+ },
+ "Arc_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "As_Player_Data": {
+  "v": "IDENTICAL"
+ },
+ "As_Roster": {
+  "v": "IDENTICAL"
+ },
+ "Bay_Tribune_Oakland": {
+  "v": "IDENTICAL"
+ },
+ "Business_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Business_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Business_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Care_Justice_Census": {
+  "v": "IDENTICAL"
+ },
+ "Carry_Forward_Store": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "UpdatedAt"
+  ]
+ },
+ "Casino_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Chaos_Cars": {
+  "v": "IDENTICAL"
+ },
+ "Chicago_Citizens": {
+  "v": "IDENTICAL"
+ },
+ "Chicago_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Chicago_Sports_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Citizen_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Citizen_Media_Usage": {
+  "v": "IDENTICAL"
+ },
+ "Citizen_Usage_Intake": {
+  "v": "IDENTICAL"
+ },
+ "City_Treasury": {
+  "v": "IDENTICAL"
+ },
+ "Civic_Office_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Civic_Sweep_Report": {
+  "v": "IDENTICAL"
+ },
+ "Community_Programs": {
+  "v": "IDENTICAL"
+ },
+ "Content_Telemetry": {
+  "v": "IDENTICAL"
+ },
+ "Crime_Metrics": {
+  "v": "IDENTICAL"
+ },
+ "Cultural_Ledger": {
+  "v": "DIFFERENT",
+  "rowsA": 60,
+  "rowsB": 60,
+  "onlyA": 2,
+  "onlyB": 2,
+  "egA": [
+   "[\"CUL-FFBCAC88\",\"Trevor Shimizu\",\"Journalist, Transit & Infastructure\",\"journalist\",\"Media\",\"Active\",\"POP-00155\",121,\"\",0,25,\"rising\",\"engine.118\",1,\"Local\",\"Laurel\",\"\",\"\",\"early-season\"]",
+   "[\"CUL-CDA2654C\",\"Martin Richards\",\"A's player\",\"athlete\",\"Sports\",\"Active\",\"POP-00031\",121,121,1,17,\"rising\",\"SystemEngine\",1,\"Local\",\"Piedmont Ave\",\"\",\"\",\"early-season\"]"
+  ],
+  "egB": [
+   "[\"CUL-3E8E8E7F\",\"Trevor Shimizu\",\"Journalist, Transit & Infastructure\",\"journalist\",\"Media\",\"Active\",\"POP-00155\",121,\"\",0,25,\"rising\",\"engine.118\",1,\"Local\",\"Laurel\",\"\",\"\",\"early-season\"]",
+   "[\"CUL-C11BA7A9\",\"Martin Richards\",\"A's player\",\"athlete\",\"Sports\",\"Active\",\"POP-00031\",121,121,1,17,\"rising\",\"SystemEngine\",1,\"Local\",\"Piedmont Ave\",\"\",\"\",\"early-season\"]"
+  ]
+ },
+ "Cycle_Packet": {
+  "v": "IDENTICAL"
+ },
+ "Cycle_Seeds": {
+  "v": "IDENTICAL"
+ },
+ "Cycle_Weather": {
+  "v": "IDENTICAL"
+ },
+ "Dashboard": {
+  "v": "IDENTICAL"
+ },
+ "Dial_Moves": {
+  "v": "IDENTICAL"
+ },
+ "Dial_Pulse": {
+  "v": "IDENTICAL"
+ },
+ "Domain_Tracker": {
+  "v": "IDENTICAL"
+ },
+ "Economic_Parameters": {
+  "v": "IDENTICAL"
+ },
+ "Edition_Coverage_Ratings": {
+  "v": "IDENTICAL"
+ },
+ "Election_Log": {
+  "v": "IDENTICAL"
+ },
+ "Employment_Roster": {
+  "v": "IDENTICAL"
+ },
+ "Engine_Errors": {
+  "v": "DIFFERENT",
+  "rowsA": 10,
+  "rowsB": 12,
+  "onlyA": 0,
+  "onlyB": 2,
+  "egA": [],
+  "egB": [
+   "[121,\"Phase10-Checkpoint\",\"engine.95: Cycle 121 checkpointed at the commit boundary — gen c121-1797315839041, 208 s elapsed, save 4 s, 132 chunk(s), 5276212 chars; resume trigger 806931737169887232 armed\",\"Error: engine.95: Cycle 121 checkpointed at the commit boundary — gen c121-1797315839041, 208 s elapsed, save 4 s, 132 chunk(s), 5276212 chars; resume trigger 806931737169887232 armed\\n    at ch",
+   "[121,\"Phase11-CheckpointResumed\",\"engine.95: Cycle 121 resumed from gen c121-1797315839041 — 137 logical phases, resume 83 s\",\"Error: engine.95: Cycle 121 resumed from gen c121-1797315839041 — 137 logical phases, resume 83 s\\n    at resumeCore_ (phase10-persistence/cycleCheckpoint:548:53)\\n    at runWorldCycle (phase01-config/godWorldEngine2:551:7)\\n    at resumeWorldCycle (phase10-persistence/cyc"
+  ]
+ },
+ "Engine_Run_Log": {
+  "v": "DIFFERENT",
+  "rowsA": 8,
+  "rowsB": 9,
+  "onlyA": 2,
+  "onlyB": 3,
+  "egA": [
+   "[\"~121\",\"~done\",\"~run\",\"~1\",\"~2\"]",
+   "[\"~121\",\"~done\",\"~run\",\"~2\",\"~2\"]"
+  ],
+  "egB": [
+   "[\"~121\",\"~checkpointed\",\"~checkpointed\",\"~1\",\"~2\"]",
+   "[\"~121\",\"~checkpointed\",\"~checkpointed\",\"~2\",\"~2\"]",
+   "[\"~121\",\"~done\",\"~resumed\",\"~1\",\"~1\"]"
+  ]
+ },
+ "Event_Arc_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Event_Content_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Event_Wiring_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Faith_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Faith_Organizations": {
+  "v": "IDENTICAL"
+ },
+ "Family_Relationships": {
+  "v": "IDENTICAL"
+ },
+ "Generic_Citizens": {
+  "v": "IDENTICAL"
+ },
+ "Health_Cause_Queue": {
+  "v": "IDENTICAL"
+ },
+ "Heritage_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Hospital_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Household_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Initiative_Tracker": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "LastUpdated"
+  ]
+ },
+ "Intake": {
+  "v": "IDENTICAL"
+ },
+ "Judicial_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "LifeHistory_Archive": {
+  "v": "IDENTICAL"
+ },
+ "LifeHistory_Log": {
+  "v": "DIFFERENT",
+  "rowsA": 34106,
+  "rowsB": 34127,
+  "onlyA": 0,
+  "onlyB": 21,
+  "egA": [],
+  "egB": [
+   "[\"POP-00832\",\"Matilda Diop\",\"Home\",\"bought the place in Lake Merritt — keys in hand, rent checks done\",\"Lake Merritt\",121,\"\",\"\"]",
+   "[\"POP-00875\",\"Inez Diop\",\"Home\",\"bought the place in Lake Merritt — keys in hand, rent checks done\",\"Lake Merritt\",121,\"\",\"\"]",
+   "[\"POP-01079\",\"Dillon Brooks\",\"LifeEvent-Home-Up-L\",\"Bought the place in West Oakland and got the keys — $195254 down on $976272\",\"West Oakland\",121,\"\",\"\"]"
+  ]
+ },
+ "MLB_Game_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Media_Briefing": {
+  "v": "IDENTICAL"
+ },
+ "Media_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Media_Ledger": {
+  "v": "DIFFERENT",
+  "rowsA": 146,
+  "rowsB": 146,
+  "onlyA": 3,
+  "onlyB": 3,
+  "egA": [
+   "[121,\"Oakland Daily Media\",\"Tara Ellison\",\"journalist\",\"Media\",6,\"stable\",7,\"Regional\",\"Piedmont Ave\",89,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 45 high-priority story hooks; Wide domain spread (8 active).\",9,3,0.1,\"minor-variance\",\"none\",\"micro-event-wave\",50,\"mild\",\"content\",\"moderate\",0]",
+   "[121,\"Oakland Daily Media\",\"Martin Richards\",\"\",\"\",\"\",\"\",\"\",\"\",\"Piedmont Ave\",89,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 45 high-priority story hooks; Wide domain spread (8 active).\",9,3,0.1,\"minor-variance\",\"none\",\"micro-event-wave\",50,\"mild\",\"content\",\"moderate\",0]",
+   "[121,\"Oakland Daily Media\",\"Travis Coles\",\"athlete\",\"Sports\",32,\"stable\",3,\"Local\",\"Downtown\",89,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 45 high-priority story hooks; Wide domain spread (8 active).\",9,3,0.1,\"minor-variance\",\"none\",\"micro-event-wave\",50,\"mild\",\"content\",\"moderate\",0]"
+  ],
+  "egB": [
+   "[121,\"Oakland Daily Media\",\"Tara Ellison\",\"journalist\",\"Media\",6,\"stable\",7,\"Regional\",\"Piedmont Ave\",88,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 44 high-priority story hooks; Wide domain spread (8 active).\",9,3,0.1,\"minor-variance\",\"none\",\"micro-event-wave\",50,\"mild\",\"content\",\"moderate\",0]",
+   "[121,\"Oakland Daily Media\",\"Martin Richards\",\"\",\"\",\"\",\"\",\"\",\"\",\"Piedmont Ave\",88,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 44 high-priority story hooks; Wide domain spread (8 active).\",9,3,0.1,\"minor-variance\",\"none\",\"micro-event-wave\",50,\"mild\",\"content\",\"moderate\",0]",
+   "[121,\"Oakland Daily Media\",\"Travis Coles\",\"athlete\",\"Sports\",32,\"stable\",3,\"Local\",\"Downtown\",88,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 44 high-priority story hooks; Wide domain spread (8 active).\",9,3,0.1,\"minor-variance\",\"none\",\"micro-event-wave\",50,\"mild\",\"content\",\"moderate\",0]"
+  ]
+ },
+ "NBA_Game_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Neighborhood_Demographics": {
+  "v": "IDENTICAL"
+ },
+ "Neighborhood_Map": {
+  "v": "IDENTICAL"
+ },
+ "Oakland_Sports_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Oaks_Roster": {
+  "v": "IDENTICAL"
+ },
+ "Press_Drafts": {
+  "v": "IDENTICAL"
+ },
+ "Reflection_Intake": {
+  "v": "IDENTICAL"
+ },
+ "Relationship_Bond_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Relationship_Bond_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Relationship_Bonds": {
+  "v": "IDENTICAL"
+ },
+ "Riley_Digest": {
+  "v": "DIFFERENT",
+  "rowsA": 119,
+  "rowsB": 119,
+  "onlyA": 1,
+  "onlyB": 1,
+  "egA": [
+   "[121,0,924,3085,\"\",\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 45 high-priority story hooks; Wide domain spread (8 active).\",\"minor-variance\",7,\"micro-event-wave\",\"none\",40,\"{\\\"tv\\\":[\\\"UNDOCKED\\\",\\\"Late Shift Live\\\",\\\"Spring Lineup\\\",\\\"Coliseum to Jack London: An A's Story\\\",\\\"Hardwood Stories: Oakland\\\",\\\"The Benji Dillon Interview\\\"],\\\"movies\\\":[\\\"Ne"
+  ],
+  "egB": [
+   "[121,0,924,3085,\"\",\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 44 high-priority story hooks; Wide domain spread (8 active).\",\"minor-variance\",7,\"micro-event-wave\",\"none\",40,\"{\\\"tv\\\":[\\\"UNDOCKED\\\",\\\"Late Shift Live\\\",\\\"Spring Lineup\\\",\\\"Coliseum to Jack London: An A's Story\\\",\\\"Hardwood Stories: Oakland\\\",\\\"The Benji Dillon Interview\\\"],\\\"movies\\\":[\\\"Ne"
+  ]
+ },
+ "Ripple_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "School_Roll": {
+  "v": "IDENTICAL"
+ },
+ "Simulation_Calendar": {
+  "v": "IDENTICAL"
+ },
+ "Simulation_Ledger": {
+  "v": "DIFFERENT",
+  "rowsA": 1082,
+  "rowsB": 1082,
+  "onlyA": 10,
+  "onlyB": 10,
+  "egA": [
+   "[\"POP-00190\",\"Jackson\",\"\",\"Sift\",\"GodWorld\",\"no\",\"no\",\"no\",\"ENGINE\",4,\"Ex-Offender Reentry Counselor\",\"Active\",1995,\"Oakland\",\"[Compressed: 19 entries | ? → ? | Dominant:Lifestyle,Reputation,Personal | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c120]\\nY3C11 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\\nY3",
+   "[\"POP-00248\",\"Joaquín\",\"\",\"Nakamura\",\"GodWorld\",\"no\",\"no\",\"no\",\"ENGINE\",4,\"Kombucha Brewer\",\"Active\",2000,\"\",\"2026-06-12 22:31 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.02|bizId=SELF_EMPLOYED|Updated:c97\\n[Compressed: 16 entries | ? → ? | Dominant:Daily,Neighborhood,Compressed | Archetype:Connector | Mods:driv",
+   "[\"POP-00772\",\"Beverly\",\"\",\"Hayes\",\"GodWorld\",\"no\",\"no\",\"no\",\"ENGINE\",3,\"Community Director, West Oakland Community Center\",\"Active\",1983,\"Oakland\",\"[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Strain,Compressed | Archetype:Drifter | AsOf:c121]\\nY3C12 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\\nY3C12 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly "
+  ],
+  "egB": [
+   "[\"POP-00190\",\"Jackson\",\"\",\"Sift\",\"GodWorld\",\"no\",\"no\",\"no\",\"ENGINE\",4,\"Ex-Offender Reentry Counselor\",\"Active\",1995,\"Oakland\",\"[Compressed: 19 entries | ? → ? | Dominant:Lifestyle,Reputation,Personal | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c120]\\nY3C11 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\\nY3",
+   "[\"POP-00248\",\"Joaquín\",\"\",\"Nakamura\",\"GodWorld\",\"no\",\"no\",\"no\",\"ENGINE\",4,\"Kombucha Brewer\",\"Active\",2000,\"\",\"2026-06-12 22:31 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.02|bizId=SELF_EMPLOYED|Updated:c97\\n[Compressed: 16 entries | ? → ? | Dominant:Daily,Neighborhood,Compressed | Archetype:Connector | Mods:driv",
+   "[\"POP-00772\",\"Beverly\",\"\",\"Hayes\",\"GodWorld\",\"no\",\"no\",\"no\",\"ENGINE\",3,\"Community Director, West Oakland Community Center\",\"Active\",1983,\"Oakland\",\"[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Strain,Compressed | Archetype:Drifter | AsOf:c121]\\nY3C12 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\\nY3C12 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly "
+  ]
+ },
+ "Sports_Calendar": {
+  "v": "IDENTICAL"
+ },
+ "Spot_Diag": {
+  "v": "IDENTICAL"
+ },
+ "Spot_Picks": {
+  "v": "IDENTICAL"
+ },
+ "Story_Hook_Deck": {
+  "v": "DIFFERENT",
+  "rowsA": 2489,
+  "rowsB": 2488,
+  "onlyA": 49,
+  "onlyB": 48,
+  "egA": [
+   "[121,\"e1f1e1ca\",\"cluster\",\"FAITH\",\"\",3,\"Heavy faith activity this cycle. Multiple incidents creating a pattern. Deep-dive opportunity.\",\"\",\"Culture Desk\",\"Elliot Graye\",\"general coverage\",\"Voice: Measured, pastoral, morally serious\\nOpening: A quiet scene inside a congregation or a kitchen-table dilemma\\nThemes: Faith, Congregations, Family covenant, Moral questions, Quiet devotion\\nMode: Allow mo",
+   "[121,\"8cd5f91a\",\"event\",\"INFRASTRUCTURE\",\"Eastlake\",3,\"Notable event: \\\"High-severity public-works spike in Eastlake\\\". Follow-up recommended.\",\"\",\"Civic Desk\",\"Dana Reeve\",\"general coverage\",\"Voice: Authoritative, synthesizing, citywide frame\\nOpening: The city-scale claim first, then the evidence beneath it\\nThemes: System, Civic weight, The citywide picture, Second-day clarity\\nMode: Allow more",
+   "[121,\"1b534745\",\"signal\",\"INFRASTRUCTURE\",\"\",2,\"Multiple infrastructure signals detected. Could be coincidence or early pattern.\",\"\",\"Civic Desk\",\"Trevor Shimizu\",\"general coverage\",\"Voice: Precise, technical, alert-focused\\nOpening: Cycle and incident - 'Cycle N, evening: A bus stalled on Broadway'\\nThemes: Micro-failures accumulating, Tolerance limits, Maintenance backlogs, System symptoms\\nSamp"
+  ],
+  "egB": [
+   "[121,\"fff6d580\",\"cluster\",\"FAITH\",\"\",3,\"Heavy faith activity this cycle. Multiple incidents creating a pattern. Deep-dive opportunity.\",\"\",\"Culture Desk\",\"Elliot Graye\",\"general coverage\",\"Voice: Measured, pastoral, morally serious\\nOpening: A quiet scene inside a congregation or a kitchen-table dilemma\\nThemes: Faith, Congregations, Family covenant, Moral questions, Quiet devotion\\nMode: Allow mo",
+   "[121,\"627f4827\",\"event\",\"INFRASTRUCTURE\",\"Eastlake\",3,\"Notable event: \\\"High-severity public-works spike in Eastlake\\\". Follow-up recommended.\",\"\",\"Civic Desk\",\"Dana Reeve\",\"general coverage\",\"Voice: Authoritative, synthesizing, citywide frame\\nOpening: The city-scale claim first, then the evidence beneath it\\nThemes: System, Civic weight, The citywide picture, Second-day clarity\\nMode: Allow more",
+   "[121,\"a682eaa1\",\"signal\",\"INFRASTRUCTURE\",\"\",2,\"Multiple infrastructure signals detected. Could be coincidence or early pattern.\",\"\",\"Civic Desk\",\"Trevor Shimizu\",\"general coverage\",\"Voice: Precise, technical, alert-focused\\nOpening: Cycle and incident - 'Cycle N, evening: A bus stalled on Broadway'\\nThemes: Micro-failures accumulating, Tolerance limits, Maintenance backlogs, System symptoms\\nSamp"
+  ]
+ },
+ "Story_Seed_Deck": {
+  "v": "IDENTICAL"
+ },
+ "Story_Seed_Deck_Archive": {
+  "v": "IDENTICAL"
+ },
+ "Story_Seed_Deck_v3_legacy": {
+  "v": "IDENTICAL"
+ },
+ "Storyline_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "Texture_Trigger_Log": {
+  "v": "IDENTICAL"
+ },
+ "Transit_Metrics": {
+  "v": "IDENTICAL"
+ },
+ "Undocked_Draw": {
+  "v": "IDENTICAL"
+ },
+ "Undocked_Feed": {
+  "v": "IDENTICAL"
+ },
+ "Undocked_Standings": {
+  "v": "IDENTICAL"
+ },
+ "WorldEvents_Ledger": {
+  "v": "SAME-BUT-TIME",
+  "dropped": [
+   "Timestamp"
+  ]
+ },
+ "WorldEvents_V3_Ledger": {
+  "v": "IDENTICAL"
+ },
+ "World_Config": {
+  "v": "DIFFERENT",
+  "rowsA": 424,
+  "rowsB": 424,
+  "onlyA": 1,
+  "onlyB": 1,
+  "egA": [
+   "[\"lastRun\",46371.00608422454,\"engine fills\"]"
+  ],
+  "egB": [
+   "[\"lastRun\",46371.01439806713,\"engine fills\"]"
+  ]
+ },
+ "World_Drift_Report": {
+  "v": "IDENTICAL"
+ },
+ "World_Population": {
+  "v": "DIFFERENT",
+  "rowsA": 1,
+  "rowsB": 1,
+  "onlyA": 1,
+  "onlyB": 1,
+  "egA": [
+   "[417204,0.0375,0.9553,1436,\"stable\",121,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 45 high-priority story hooks; Wide domain spread (8 active).\",\"minor-variance\",7,\"micro-event-wave\",\"none\",9,\"mild\",1,1.11,1.47,1.07,1.11,1.3,0.1]"
+  ],
+  "egB": [
+   "[417204,0.0375,0.9553,1436,\"stable\",121,\"high-signal\",\"1 high-severity event(s); High event volume (9); Micro-event wave pattern; 44 high-priority story hooks; Wide domain spread (8 active).\",\"minor-variance\",7,\"micro-event-wave\",\"none\",9,\"mild\",1,1.11,1.47,1.07,1.11,1.3,0.1]"
+  ]
+ },
+ "Youth_Events": {
+  "v": "IDENTICAL"
+ },
+ "_CycleCheckpoint": {
+  "v": "DIFFERENT",
+  "rowsA": 0,
+  "rowsB": 0,
+  "onlyA": 0,
+  "onlyB": 0,
+  "egA": [],
+  "egB": []
+ }
+}

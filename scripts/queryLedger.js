@@ -165,7 +165,6 @@ function buildCitizenProfile(citizen, aux) {
       schoolQuality: citizen.SchoolQuality || null,
     },
     migration: {
-      displacementRisk: citizen.DisplacementRisk || null,
       migrationIntent: citizen.MigrationIntent || null,
       migrationReason: citizen.MigrationReason || null,
       migrationDestination: citizen.MigrationDestination || null,

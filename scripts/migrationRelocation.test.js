@@ -192,15 +192,17 @@ console.log('A2 rent-burden fallback (no RentBurdenPct column)');
   rippleCalls = []; cellIntents = [];
   // Household paying 2600/mo on 40k/yr = 78% burden -> +4 +1 risk points.
   const hh = [['HH-T1', 'POP-1', 'family', '["POP-1"]', 'Middleton', 'rented', 2600, 0, 40000, 100, '', 'active', '', '']];
-  const slA = [citizen('POP-1', 'Ana', 'Burden', 'Middleton', 40000, { hh: 'HH-T1', edu: 'bachelors' })];
+  const slA = [citizen('POP-1', 'Ana', 'Burden', 'Middleton', 40000, { hh: 'HH-T1', edu: 'bachelors', risk: 7 })];
   const slB = [citizen('POP-2', 'Bo', 'Free', 'Middleton', 40000, { edu: 'bachelors' })]; // same, no household
   const ctxA = buildCtx(slA, hh, () => 0.99); // rng 0.99 -> no moves, isolate risk
   const ctxB = buildCtx(slB, [], () => 0.99);
   runBoth(ctxA); runBoth(ctxB);
   const riskA = slA[0][col('DisplacementRisk')];
   const riskB = slB[0][col('DisplacementRisk')];
-  assert('burdened household risk > identical no-household risk', riskA === riskB + 5,
-    `withHH ${riskA} vs without ${riskB}`);
+  // engine.411 (builder 2026-12-14: "Retire it"): the risk number is no longer written — the household's burden is
+  // read (0.78) and drives its intent; the column keeps whatever it held
+  assert('engine.411 the burden is read (0.78), the risk column not written (7 stays 7, 0 stays 0)', Math.abs((ctxA._unitBurden || {})['HH-T1'] - 0.78) < 0.005 && riskA === 7 && riskB === 0,
+    `burden ${(ctxA._unitBurden || {})['HH-T1']} withHH ${riskA} vs without ${riskB}`);
 }
 
 // ═══ A2b: owners pay no rent burden ══════════════════════════════════════════
@@ -211,8 +213,9 @@ console.log('A2b owner household exempt from rent burden');
   const sl = [citizen('POP-3', 'Own', 'Er', 'Middleton', 40000, { hh: 'HH-T2', edu: 'bachelors' })];
   const ctx = buildCtx(sl, hh, () => 0.99);
   runBoth(ctx);
-  assert('owner gets zero burden risk', sl[0][col('DisplacementRisk')] === 0,
-    String(sl[0][col('DisplacementRisk')]));
+  // agy e411 #1: the risk column is no longer written, so the owner exemption is read off the burden and the intent
+  assert('owner carries no rent burden and stays put', !((ctx._unitBurden || {})['HH-T2'] > 0) && /staying/i.test(String(sl[0][col('MigrationIntent')])),
+    JSON.stringify(ctx._unitBurden) + ' ' + sl[0][col('MigrationIntent')]);
 }
 
 // ═══ A2c: stale ledger income ignored when live member income exists ═════════
@@ -225,8 +228,9 @@ console.log('A2c live member income beats stale HouseholdIncome');
   const sl = [citizen('POP-4', 'Ste', 'Phan', 'Middleton', 192245, { hh: 'HH-T3', edu: 'masters' })];
   const ctx = buildCtx(sl, hh, () => 0.99);
   runBoth(ctx);
-  assert('high earner not flagged off stale ledger income', sl[0][col('DisplacementRisk')] === 0,
-    String(sl[0][col('DisplacementRisk')]));
+  // agy e411 #1: live member income (192k) sets the burden (0.26), not the stale ledger 50k (1.01)
+  assert('high earner not flagged off stale ledger income', Math.abs(((ctx._unitBurden || {})['HH-T3'] || 0) - 0.26) < 0.01 && /staying/i.test(String(sl[0][col('MigrationIntent')])),
+    JSON.stringify(ctx._unitBurden) + ' ' + sl[0][col('MigrationIntent')]);
 }
 
 // ═══ A2d: savings buffer absorbs rent-burden risk (S316 wiring) ══════════════
@@ -255,8 +259,8 @@ console.log('A2d savings buffer suppresses burden risk');
   runBoth(ctxA); runBoth(ctxB);
   const riskNoSavings = slA[0][col('DisplacementRisk')];
   const riskBuffered = slB[0][col('DisplacementRisk')];
-  assert('unbuffered renter carries burden risk', riskNoSavings === 5, String(riskNoSavings));
-  assert('12-month reserve absorbs it', riskBuffered === 0, String(riskBuffered));
+  assert('engine.411 unbuffered renter carries the burden (no risk number written)', (ctxA._unitBurden || {})['HH-B1'] > 0.5 && riskNoSavings === 0, JSON.stringify(ctxA._unitBurden) + ' ' + riskNoSavings);
+  assert('12-month reserve absorbs it (no burden read)', !((ctxB._unitBurden || {})['HH-B2'] > 0) && riskBuffered === 0, JSON.stringify(ctxB._unitBurden));
 }
 
 // ═══ A10: MASS_EXODUS counts planning intent, not raw risk ═══════════════════
@@ -310,7 +314,7 @@ console.log('A3 pressure lane household move');
   assert('destination is Lowmarket (affordability + class fit)', dest === 'Lowmarket', dest);
   assert('all 3 members moved together',
     sl[1][col('Neighborhood')] === dest && sl[2][col('Neighborhood')] === dest);
-  assert('MigrationReason stamped', ['cost', 'displaced'].indexOf(sl[0][col('MigrationReason')]) >= 0,
+  assert('MigrationReason stamped (engine.411: rent, never cost / displaced)', sl[0][col('MigrationReason')] === 'rent',
     sl[0][col('MigrationReason')]);
   assert('MigrationDestination stamped', sl[0][col('MigrationDestination')] === dest);
   assert('MigratedCycle stamped', sl[0][col('MigratedCycle')] === 200);
@@ -383,8 +387,15 @@ console.log('A5b burden → intent → the escape');
   const hh = [['HH-B1', 'POP-60', 'solo', '["POP-60"]', 'Middleton', 'rented', 2000, 0, 40000, 100, '', 'active', '', '']];
   const ctx = buildCtx(sl, hh, () => 0.0);
   runBoth(ctx);
-  assert('risk stays under the old >=8 planning gate', Number(sl[0][col('DisplacementRisk')]) < 8, String(sl[0][col('DisplacementRisk')]));
-  assert('the 60 % burden alone moved the household out — priced out', sl[0][col('Neighborhood')] !== 'Middleton' && sl[0][col('MigrationReason')] === 'cost', sl[0][col('Neighborhood')] + ' / ' + sl[0][col('MigrationReason')]);
+  assert('engine.411: the 60 % burden is read and nothing else plans (risk column unwritten)', Math.abs(((ctx._unitBurden || {})['HH-B1'] || 0) - 0.6) < 0.01 && Number(sl[0][col('DisplacementRisk')]) === 0, JSON.stringify(ctx._unitBurden));
+  // agy e411 #1: a seeded high risk number with no burden no longer plans (it planned at >= 8 before)
+  {
+    const sl2 = [citizen('POP-61', 'Hi', 'Risk', 'Middleton', 90000, { edu: 'masters', risk: 9 })];
+    const c2 = buildCtx(sl2, [], () => 0.99);
+    runBoth(c2);
+    assert('engine.411: a risk number of 9 with no rent burden does not plan', /staying/i.test(String(sl2[0][col('MigrationIntent')])), String(sl2[0][col('MigrationIntent')]));
+  }
+  assert('the 60 % burden alone moved the household (engine.411: reason rent)', sl[0][col('Neighborhood')] !== 'Middleton' && sl[0][col('MigrationReason')] === 'rent', sl[0][col('Neighborhood')] + ' / ' + sl[0][col('MigrationReason')]);
   const sl2 = [citizen('POP-61', 'War', 'Ning', 'Middleton', 40000, { edu: 'masters', hh: 'HH-B2' })];
   const hh2 = [['HH-B2', 'POP-61', 'solo', '["POP-61"]', 'Middleton', 'rented', 1500, 0, 40000, 100, '', 'active', '', '']];
   const ctx2 = buildCtx(sl2, hh2, () => 0.99); runBoth(ctx2);
@@ -522,6 +533,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
   assert('trade-up: still owned, mortgage on the new price', t.type === 'owned' && t.rent === 4620 && t.cost === 990000, [t.type, t.rent, t.cost].join(','));
   assert('trade-up: NetWorth = 400,000 + 59,400 − 198,000', t.nw === 261400, String(t.nw));
   assert('trade-up: one [Home] line names both hoods', /\[Home\] sold the place in Lowmarket and bought in Highgate/.test(t.life), t.life);
+  assert('engine.384 trade-up: the [Home] line is on the log, cell text exactly', appendIntents.some(x => x.tab === 'LifeHistory_Log' && x.row[3] === 'Home' && /^sold the place in Lowmarket and bought in Highgate — \$\d+ down on \$\d+$/.test(x.row[4]) && t.life.includes('] ' + x.row[4])), JSON.stringify(appendIntents.filter(x => x.tab === 'LifeHistory_Log').map(x => x.row.slice(3, 5))));
   // engine.299: the move itself lands on the citizen's own record with its dial (moving up → drive up).
   assert('engine.299 trade-up: the cell carries [Relocation-Drive-Up-M] moved from Lowmarket to Highgate', /\[Relocation-Drive-Up-M\] moved from Lowmarket to Highgate/.test(t.life), t.life);
   assert('trade-up: HomesOwned unchanged (sell one, buy one)', t.homes === 2, String(t.homes));
@@ -532,6 +544,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
   assert('rent-up: moved, now renting at the destination level', r.hood === 'Highgate' && r.type === 'rented' && r.cost === 0 && r.rent > 0, [r.hood, r.type, r.rent, r.cost].join(','));
   assert('rent-up: equity banked (100,000 + 59,400)', r.nw === 159400, String(r.nw));
   assert('rent-up: [Home] line says renting until buying is in reach', /sold the place in Lowmarket — \$59400 in the bank, renting in Highgate/.test(r.life), r.life);
+  assert('engine.384 rent-up: the [Home] line is on the log, cell text exactly', appendIntents.some(x => x.tab === 'LifeHistory_Log' && x.row[3] === 'Home' && x.row[4] === 'sold the place in Lowmarket — $59400 in the bank, renting in Highgate until buying there is in reach' && r.life.includes('] ' + x.row[4])), JSON.stringify(appendIntents.filter(x => x.tab === 'LifeHistory_Log').map(x => x.row.slice(3, 5))));
   assert('rent-up: a sale after Step 7 comes off HomesOwned on the sheet', r.homes === 1, String(r.homes));
   // No clock or tier is protected: a GAME-clock owner moves on the same rules.
   const a = run(400000, 200000, 'GAME', true);
@@ -573,9 +586,13 @@ console.log('═══ engine.299 — settled-in verdict');
   assert('opportunity into a DECAY hood: same problems, composure down', /\[Home-Composure-Down-S\] .*same problems/.test(verdict('opportunity', { trajectory: 'decay' })));
   assert('opportunity into a growth hood: the move worked, composure up', /\[Home-Composure-Up-S\] .*the move worked/.test(verdict('opportunity', { trajectory: 'growth' })));
   assert('opportunity into a hood with no trajectory: no verdict written', verdict('opportunity', { trajectory: '' }) === '');
-  assert('cost move with no housing pressure: no verdict written', verdict('cost', {}) === '');
-  assert('cost move, pressure 8: composure down', /\[Home-Composure-Down-S\]/.test(verdict('cost', { housingPressure: 8 })));
-  assert('cost move, pressure 2: composure up', /\[Home-Composure-Up-S\]/.test(verdict('cost', { housingPressure: 2 })));
+  // builder 2026-12-14 ("By the hood's direction"): a cost / displaced move is judged like every move — on the hood's
+  // trajectory, never on its HousingPressure (housing demand since 12-12)
+  assert('cost move with no trajectory: no verdict written', verdict('cost', { housingPressure: 8 }) === '');
+  assert('cost move into a wanted, growing hood (pressure 9): the move worked', /\[Home-Composure-Up-S\] .*the move worked/.test(verdict('cost', { housingPressure: 9, trajectory: 'growth' })));
+  assert('displaced move into a declining hood (pressure 2): same problems', /\[Home-Composure-Down-S\] .*same problems/.test(verdict('displaced', { housingPressure: 2, trajectory: 'decay' })));
+  appendIntents = []; const vline = verdict('opportunity', { trajectory: 'growth' });
+  assert('engine.384 the verdict is on the log: same tag and text as the cell, the hood', appendIntents.length === 1 && appendIntents[0].tab === 'LifeHistory_Log' && appendIntents[0].row[1] === 'POP-V1' && appendIntents[0].row[3] === 'Home-Composure-Up-S' && appendIntents[0].row[4] === 'ten weeks in Dest — the move worked' && appendIntents[0].row[5] === 'Dest' && vline.endsWith('] ' + appendIntents[0].row[4]), JSON.stringify(appendIntents));
 }
 
 // engine.299 (codex 2026-10-18): a graded move reaches branch memory as its kind, and the wake summary names it.
@@ -632,7 +649,7 @@ console.log('engine.381 A — a planner past the move-up bar reads moving up');
   assert('engine.381: a planner past the bar moves', up.hood !== 'Middleton' && !!up.tag, JSON.stringify(up));
   assert('engine.381: ...logged opportunity, never cost or displaced', up.reason === 'opportunity', JSON.stringify(up));
   assert('engine.381: ...with the move-up tag (words: engine.403 Task 13, none coded)', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /^moved from Middleton to \w+$/.test(up.text || ''), JSON.stringify(up));
-  assert('engine.381: a planner under the bar is unchanged (cost reason, Composure-Down; no coded words)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /^moved from Middleton to \w+$/.test(down.text || ''), JSON.stringify(down));
+  assert('engine.381: a planner under the bar is unchanged (engine.411: rent reason, Composure-Down; no coded words)', down.reason === 'rent' && /Composure-Down/.test(down.tag || '') && /^moved from Middleton to \w+$/.test(down.text || ''), JSON.stringify(down));
 }
 // ═══ engine.381: the week's moves as one count line for the beat ═══
 console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
@@ -677,9 +694,9 @@ console.log('engine.403 step 1 — the leaving score: rent and savings only; hoo
   const old = score({ income: 60000 });   // over 65, no degree, hood at 10, no household row
   assert('engine.403: over 65, no degree, a booming hood, no rent on record -> score 0, staying', old.risk === 0 && /staying/i.test(old.intent), JSON.stringify(old));
   const sq = score({ income: 40000, hh: 'HH-S1' }, ['HH-S1', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.55 / 12), 0, 40000, 100, '', 'active', '', '']);
-  assert('engine.403: rent over half of income, no cushion -> score 5 (4 + 1), planning', sq.risk === 5 && /planning/i.test(sq.intent), JSON.stringify(sq));
+  assert('engine.403/411: rent over half of income, no cushion -> planning (no risk number written)', sq.risk === 0 && /planning/i.test(sq.intent), JSON.stringify(sq));
   const mid = score({ income: 40000, hh: 'HH-S2' }, ['HH-S2', 'POP-9401', 'solo', '["POP-9401"]', 'Highgate', 'rented', Math.round(40000 * 0.42 / 12), 0, 40000, 100, '', 'active', '', '']);
-  assert('engine.403: rent at 42% -> score 1, considering', mid.risk === 1 && /considering/i.test(mid.intent), JSON.stringify(mid));
+  assert('engine.403/411: rent at 42% -> considering (no risk number written)', mid.risk === 0 && /considering/i.test(mid.intent), JSON.stringify(mid));
 }
 // ═══ engine.403 (ruled 2026-12-12): housing demand is harder to get into, not a push out ═══════
 console.log('engine.403 demand counts on the way in, not against the hood a household lives in');
@@ -775,7 +792,7 @@ console.log('engine.403 Task 13 — move lines from the line library');
       runBoth(ctx);
       const hk = ctx.summary.storyHooks.find(k => k.hookType === 'CITIZEN_RELOCATED');
       const txt = appendIntents.filter(a => a.tab === 'LifeHistory_Log' && /^Relocation-/.test(a.row[3])).map(a => a.row[4])[0] || '';
-      assert('a leave-flag move (rent at 60% of income): reason cost, the plain line of its direction, no why line', !!hk && hk.reason === 'cost' && txt === 'moved from Middleton to ' + hk.neighborhood + ' — PLAIN ' + hk.moveDirection, JSON.stringify([hk && hk.reason, txt]));
+      assert('a leave-flag move (rent at 60% of income): reason rent (engine.411), the plain line of its direction, no why line', !!hk && hk.reason === 'rent' && txt === 'moved from Middleton to ' + hk.neighborhood + ' — PLAIN ' + hk.moveDirection, JSON.stringify([hk && hk.reason, txt]));
     }
     // a gain that came from leaving a decaying hood for a steady one is not "a hood on a good run": the plain pool
     {

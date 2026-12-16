@@ -169,8 +169,11 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   assert('F1 truce: one FEUD_ENDED hook naming both, counted', !!hk && hk.hookType === 'FEUD_ENDED' && /F0 L0 and F1 L1/.test(hk.text) && tr.ctx.summary.feudsEnded.truce === 1, JSON.stringify(hk));
   const sv = feud([0.2, 0.6]);
   assert('F1 cut off: status severed at 0, the line on both', sv.bond.status === 'severed' && sv.bond.intensity === 0 && lifeOf(sv.ctx, 0).includes('cut ties with F1 L1 for good') && lifeOf(sv.ctx, 1).includes('cut ties with F0 L0 for good'), JSON.stringify(sv.bond));
+  // engine.401 J12: the cut-off line is a falling-out (TrustGuarded, warmth -1), never [Bond] (warmth +1); truce and allies keep [Bond]
+  assert('J12 cut off: the line carries [TrustGuarded] on both, not [Bond]', lifeOf(sv.ctx, 0).includes('[TrustGuarded] cut ties with F1 L1 for good') &&
+    lifeOf(sv.ctx, 1).includes('[TrustGuarded] cut ties with F0 L0 for good') && !/\[Bond\] cut ties/.test(lifeOf(sv.ctx, 0) + lifeOf(sv.ctx, 1)), lifeOf(sv.ctx, 0));
   const al = feud([0.2, 0.95]);
-  assert('F1 allies: an alliance at 6, the line on both', al.bond.bondType === 'alliance' && al.bond.intensity === 6 && al.bond.status === 'active' && lifeOf(al.ctx, 0).includes('ended up on the same side as F1 L1, after everything'), JSON.stringify(al.bond));
+  assert('F1 allies: an alliance at 6, the line on both', al.bond.bondType === 'alliance' && al.bond.intensity === 6 && al.bond.status === 'active' && lifeOf(al.ctx, 0).includes('[Bond] ended up on the same side as F1 L1, after everything'), JSON.stringify(al.bond));
   assert('F1 a sports rival ends the same way', feud([0.2, 0.1], null, 'sports_rival').bond.bondType === 'tension');
   global.__POS = { warmth: 2, composure: 2 };
   const warm = feud([0.36, 0.1]);

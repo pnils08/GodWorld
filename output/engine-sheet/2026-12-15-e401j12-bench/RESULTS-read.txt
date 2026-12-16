@@ -1,0 +1,11 @@
+a {"keys":{"bondFeudEndChance":1,"bondFeudSeverShare":1,"bondFeudTruceShare":0,"bondFeudAllyShare":0},"severed":8,"cutRows":16,"tags":["Bond"],"other":0,"fire":["PASS",0]}
+b {"keys":{"bondFeudEndChance":1,"bondFeudSeverShare":1,"bondFeudTruceShare":0,"bondFeudAllyShare":0},"severed":8,"cutRows":16,"tags":["TrustGuarded"],"other":0,"fire":["PASS",0]}
+ok   1 fires PASS, no new Engine_Errors — [["PASS",0],["PASS",0]]
+ok   2 the four keys at the plant values, once each — [{"bondFeudEndChance":1,"bondFeudSeverShare":1,"bondFeudTruceShare":0,"bondFeudAllyShare":0},{"bondFeudEndChance":1,"bondFeudSeverShare":1,"bondFeudTruceShare":0,"bondFeudAllyShare":0}]
+ok   3 at least one feud cut off, the same bonds in a and b — 8 / 8
+ok   4a a: every cut-off row tagged Bond — Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond,Bond
+ok   4b b: the same rows (POPID + text), every one TrustGuarded, none Bond — TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded,TrustGuarded
+ok   4c two rows per severed bond, each naming the other — 16 rows / 8 bonds
+ok   4d no truce / same-side rows (shares 0) — 0 / 0
+ok   5 the ledger cells carry the arm's tag on the line — [16,16]
+READ PASS

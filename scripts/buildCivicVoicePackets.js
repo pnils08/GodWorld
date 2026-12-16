@@ -175,12 +175,8 @@ function buildCitizenSummary(citizens) {
       tier: parseInt(c.Tier),
       role: c.RoleType || '',
       neighborhood: c.Neighborhood || '',
-      displacementRisk: parseNum(c.DisplacementRisk),
       migrationIntent: c.MigrationIntent || 'staying'
     }));
-
-  // Citizens at displacement risk
-  const atRisk = citizens.filter(c => parseNum(c.DisplacementRisk) > 0);
 
   return {
     total: citizens.length,
@@ -188,7 +184,6 @@ function buildCitizenSummary(citizens) {
     statusBreakdown: statusCounts,
     avgIncome: wealthCount > 0 ? Math.round(totalWealth / wealthCount) : null,
     notableCitizens: notable,
-    atDisplacementRisk: atRisk.length,
     withMigrationIntent: citizens.filter(c => c.MigrationIntent && c.MigrationIntent !== 'staying' && c.MigrationIntent !== '').length
   };
 }
@@ -252,7 +247,7 @@ function getRelevantEvents(events, domains) {
       domain: e.Domain,
       severity: e.Severity,
       neighborhood: e.Neighborhood,
-      description: e.Description || e.EventText || ''
+      description: e.EventDescription || e.Description || e.EventText || ''
     }));
 }
 
@@ -557,7 +552,7 @@ async function main() {
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
       severity: e.Severity, neighborhood: e.Neighborhood,
-      description: e.Description || e.EventText || ''
+      description: e.EventDescription || e.Description || e.EventText || ''
     })),
     worldPopulation: worldPopSummary
   });
@@ -595,7 +590,8 @@ async function main() {
     faithOrgs: getFaithOrgs(oppNeighborhoods),
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     districtMap: buildDistrictMap(oppDistricts),
@@ -637,7 +633,8 @@ async function main() {
     faithOrgs: getFaithOrgs(crcNeighborhoods),
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     districtMap: buildDistrictMap(crcDistricts),
@@ -676,7 +673,8 @@ async function main() {
     faithOrgs: getFaithOrgs(indNeighborhoods),
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     districtMap: buildDistrictMap(indDistricts),
@@ -748,7 +746,8 @@ async function main() {
     faithOrgs: null,
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     domainEvents: getRelevantEvents(worldEvents, ['CRIME', 'SAFETY', 'HEALTH']),
@@ -789,7 +788,8 @@ async function main() {
     faithOrgs: null,
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     domainEvents: getRelevantEvents(worldEvents, ['INFRASTRUCTURE', 'ECONOMIC', 'HOUSING']),
@@ -839,7 +839,8 @@ async function main() {
     faithOrgs: null,
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
-      severity: e.Severity, neighborhood: e.Neighborhood
+      severity: e.Severity, neighborhood: e.Neighborhood,
+      description: e.EventDescription || ''
     })),
     worldPopulation: worldPopSummary,
     domainEvents: getRelevantEvents(worldEvents, ['CRIME', 'SAFETY']),

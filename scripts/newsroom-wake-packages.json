@@ -842,6 +842,7 @@
       "beatDomain": "SAFETY"
     },
     "packetContract": "v2",
+    "anthropicDirect": ["angle", "write"],
     "models": {
       "angle": {
         "provider": "openrouter",
@@ -849,7 +850,7 @@
       },
       "write": {
         "provider": "openrouter",
-        "model": "deepseek/deepseek-v4.1-flash-1017"
+        "model": "anthropic/claude-haiku-5.5"
       }
     },
     "reviewProfile": {
@@ -1030,14 +1031,15 @@
       "beatDomain": "CULTURE"
     },
     "packetContract": "v2",
+    "anthropicDirect": ["angle", "write"],
     "models": {
       "angle": {
         "provider": "openrouter",
-        "model": "openai/gpt-6-luna"
+        "model": "anthropic/claude-haiku-5.5"
       },
       "write": {
         "provider": "openrouter",
-        "model": "openai/gpt-6-luna"
+        "model": "anthropic/claude-haiku-5.5"
       }
     },
     "writerTools": {
@@ -1097,14 +1099,15 @@
       "beatDomain": "CULTURE"
     },
     "packetContract": "v2",
+    "anthropicDirect": ["angle", "write"],
     "models": {
       "angle": {
         "provider": "openrouter",
-        "model": "openai/gpt-6-luna"
+        "model": "anthropic/claude-haiku-5.5"
       },
       "write": {
         "provider": "openrouter",
-        "model": "openai/gpt-6-luna"
+        "model": "anthropic/claude-haiku-5.5"
       }
     },
     "writerTools": {

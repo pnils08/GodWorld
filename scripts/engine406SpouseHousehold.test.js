@@ -292,5 +292,24 @@ console.log('S4 off-camera spouse unchanged, savings seeded');
   assert('savings seeded from NetWorth', r && r[col(ctx, 'HouseholdSavings')] === 250000, r && String(r[col(ctx, 'HouseholdSavings')]));
 }
 
+// engine.412 (builder 2026-12-14: 'Keep the event, drop the crisis words'), agy e411/412 #2 — run the real pass: a renter
+// at 3x their income with no savings is stressed, the roll dissolves them; no RENT_BURDEN_CRISIS hook, the dissolution
+// hook says only that the household broke up; the burden is still counted.
+console.log('engine.412 the rent-burden pass, run whole');
+{
+  const sl = [cit('POP-412', 'Rae', 'Burden', 'Temescal', 12000, { hh: 'HH-412', marital: 'single', netWorth: 0 })];
+  const hh = [hhRow('HH-412', 'POP-412', 'single', ['POP-412'], 'Temescal', 3000, 12000, 'active')];
+  const ctx = buildCtx(sl, hh, () => 0.0);
+  // the stress step reads the out-of-work helpers (utilities/unemployment.js, a global on Apps Script)
+  const PHF412 = new Function(CAL_SRC + '\n' + fs.readFileSync(path.resolve(__dirname, '../utilities/unemployment.js'), 'utf8') + '\n' +
+    fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/householdFormationEngine.js'), 'utf8') + '\nreturn processHouseholdFormation_;')();
+  const res = PHF412(ctx);
+  assert('engine.412 the pass ran clean', res && (!res.errors || !res.errors.length), JSON.stringify(res && res.errors));
+  const hooks = ctx.summary.storyHooks || [];
+  assert('engine.412 no RENT_BURDEN_CRISIS hook (the burden is still counted)', !hooks.some(h => h.hookType === 'RENT_BURDEN_CRISIS') && res && res.rentBurdenCrisis >= 1, JSON.stringify({ types: hooks.map(h => h.hookType), crisis: res && res.rentBurdenCrisis }));
+  const d = hooks.find(h => h.hookType === 'HOUSEHOLD_DISSOLVED');
+  assert('engine.412 the roll still dissolves; its hook reads "Household broke up in Temescal"', !!d && d.description === 'Household broke up in Temescal', JSON.stringify(d));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

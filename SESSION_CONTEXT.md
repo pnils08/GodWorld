@@ -1,7 +1,7 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S862 | Day 252 | Canon C120 | PROD @292 (stage 157; history: DEPLOY_HISTORY §PROD) | next live fire C121 Sun 2026-12-20
+**PIN:** S867 | Day 254 | Canon C120 | PROD @295 (stage 160; history: DEPLOY_HISTORY §PROD) | next live fire C121 Sun 2026-12-20
 
-**NEXT[research-build]:** pipeline.135 LIVE 12-15 → read the first morning wake's log line (tier=, no throw, lastProv saved), then the week's questions against the old 49 of 90 generic. infrastructure.21 → Tue/Thu/Fri reads in its row. pipeline.114 → Jax Wed 12-16.
+**NEXT[research-build]:** infrastructure.21 → Wed 12-16: read Rachel+Nia first credit runs (06:15, via anthropic) and the 18:15 headline cut; Mike grades writers, plan §Read and grade. pipeline.135 → first pool-tier wake. pipeline.114 → Jax 12-16 (+ markup check).
 
-**NEXT[engine-sheet]:** engine.384 → bench (e384-home-records), PROD. engine.411 → plan to him. engine.388 after C121. D5's Tue 12-15 wake read. C121 reads per ROLLOUT §2.
+**NEXT[engine-sheet]:** pipeline.129 → build the sign-up fix (ruled 12-16 'we will fix the sign up'): after the night's flights, sign up the next night's first pick an hour past the last sign-up; a one-an-hour refusal stops the walk. Plan changelog 12-16. Then engine.401 Cut A: his who-vs-how-many call is owed. engine.388 after C121.

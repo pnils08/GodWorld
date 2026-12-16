@@ -71,6 +71,7 @@ None — the builder ruled the shape and the raises 2026-12-09.
 
 ## Changelog
 
+- 2026-12-16 (engine-sheet, S865) — main at PROD stage 160 (engine.369 Task 3 in, stage 148) merged into `e388b` (`06d0b8b51`), no conflict; the branch's diff from main is the four 388 files. The 36 suites that load `generationalWealthEngine.js` / `runCareerEngine.js`: 35 green on the branch and all 36 on main; red only employerSuccess's two engine.286 wake asserts, the known worktree-only pair. Next unchanged: Task 3 re-predict after the C121 fire, then the bench.
 - 2026-12-11 (engine-sheet, S830, overnight) — main at PROD stage 114 (engine.391 + engine.392) merged into `e388b` (`1b9f19ca7`), no conflict; 53 suites that load the career / wealth / education / intake / work-line files: the same two worktree-only reds. 369 Task 3 is not on main yet: merge again after it ships. Next unchanged.
 - 2026-12-09 (engine-sheet, S828, night) — main (stage 112, engine.380) merged into `e388b` (`0157ef4d3`), no conflict. 51 suites that load the career / wealth / education / intake / work-line files: 49 green; the two red are worktree-only (employerSuccess, the known pair; popIdAllocator, no `googleapis` in the worktree) — both green on main. Next unchanged: Task 3 re-predict after C121, bench on `stage112.sha256`.
 - 2026-12-09 (engine-sheet, S827, evening) — engine.380 (live stage 111) changed `runCareerEngine.js`, which this branch also edits: merge main into the branch before its bench; the bench bases on `output/engine-sheet/2026-12-09-e380-prod/stage112.sha256`.

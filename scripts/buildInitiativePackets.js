@@ -54,12 +54,11 @@ const INITIATIVE_CONFIG = {
     packetKey: 'stabilization_fund',
     officeName: 'Office of Economic and Workforce Development (OEWD)',
     policyDomains: ['economic', 'housing', 'workforce'],
-    // Low-income neighborhoods with displacement pressure
     neighborhoods: ['West Oakland', 'East Oakland', 'Fruitvale', 'San Antonio', 'Coliseum', 'Elmhurst', 'Brooklyn'],
     // Citizens directly linked to this initiative (applicants, stakeholders)
     linkedCitizens: ['POP-00772'], // Beverly Hayes — first applicant
     budgetField: 'Budget',
-    description: 'Neighborhood Stabilization Fund — $28M for housing stability, small business support, and workforce development in displacement-risk neighborhoods'
+    description: 'West Oakland Stabilization Fund — $28M economic fund for West Oakland, passed 6-3 in Cycle 78; while it pays out, the city\'s economy reading in West Oakland rises'
   },
   'INIT-002': {
     agentName: 'oari',
@@ -322,7 +321,6 @@ function buildInitiativeCitizenData(citizens, linkedPopIds) {
       income: parseNum(c.Income),
       householdId: c.HouseholdId || '',
       maritalStatus: c.MaritalStatus || '',
-      displacementRisk: parseNum(c.DisplacementRisk),
       migrationIntent: c.MigrationIntent || 'staying',
       healthStatus: c.HealthStatus || '',
       notes: c.Notes || ''
@@ -337,19 +335,16 @@ function buildInitiativeCitizenData(citizens, linkedPopIds) {
       tier: parseInt(c.Tier),
       neighborhood: c.Neighborhood || '',
       occupation: c.Occupation || '',
-      displacementRisk: parseNum(c.DisplacementRisk)
     }));
 
   // Aggregate stats
   const incomes = citizens.filter(c => c.Income).map(c => parseNum(c.Income));
-  const atRisk = citizens.filter(c => parseNum(c.DisplacementRisk) > 0);
 
   return {
     total: citizens.length,
     tierBreakdown: tierCounts,
     avgIncome: incomes.length > 0 ? Math.round(incomes.reduce((a, b) => a + b, 0) / incomes.length) : null,
     medianIncome: incomes.length > 0 ? incomes.sort((a, b) => a - b)[Math.floor(incomes.length / 2)] : null,
-    atDisplacementRisk: atRisk.length,
     linkedProfiles,
     notableCitizens: notable.slice(0, 20)
   };

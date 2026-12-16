@@ -1,0 +1,10 @@
+a {"cells":21,"matched":0,"orphan":0,"badVerdict":0,"moved":8,"reasons":"opportunity,opportunity,opportunity,opportunity,opportunity,opportunity,opportunity,opportunity","oldReason":0,"riskChanged":10,"crisis":1,"hardWords":0,"lines":0} EE121 0
+b {"cells":21,"matched":21,"orphan":0,"badVerdict":0,"moved":8,"reasons":"opportunity,opportunity,opportunity,opportunity,opportunity,opportunity,opportunity,opportunity","oldReason":0,"riskChanged":0,"crisis":0,"hardWords":0,"lines":0} EE121 0
+ok   384 every in-scope cell line has its one log twin — 21/21, orphan 0
+ok   384 every settled-in verdict agrees with its hood's trajectory — 0
+ok   411 no C121 move stamped cost / displaced — opportunity,opportunity,opportunity,opportunity,opportunity,opportunity,opportunity,opportunity
+ok   411 DisplacementRisk unchanged on every row — 0 (a: 10)
+ok   412 no RENT_BURDEN_CRISIS hook, no hardship words on a hook — 0 / 0 (a: 1 / 0)
+ok   412 the two rent-strain lines reach no one — 0 (a: 0)
+ok   Engine_Errors at C121 besides checkpoint rows: b <= a — 0 / 0
+READ PASS

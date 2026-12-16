@@ -1172,7 +1172,7 @@
     "models": {
       "angle": {
         "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
+        "model": "anthropic/claude-haiku-5.5"
       },
       "write": {
         "provider": "openrouter",

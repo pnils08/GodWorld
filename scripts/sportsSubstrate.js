@@ -418,7 +418,7 @@ const DELIVERY_WRITERS = Object.freeze({
   'P Slayer': ['slices/c{N}/p-slayer.md', 'cron-compare/pslayer_slice_c{N}.json', 'cron-compare/pslayer_record_slice_c{N}.json', 'cron-compare/sports_c{N}_p-slayer_packet-v2_packet.json'],
   'Simon Leary': ['cron-compare/simon_slice_c{N}.json', 'cron-compare/sports_c{N}_simon-leary_packet-v2_packet.json'],
   'Tanya Cruz': ['cron-compare/tanya_slice_c{N}.json', 'cron-compare/sports_c{N}_tanya-cruz_packet-v2_packet.json'],
-  'Selena Grant': ['slices/c{N}/selena-grant.md', 'cron-compare/oaks_beat_slice_c{N}.json', 'cron-compare/sports_c{N}_selena-grant_packet-v2_packet.json'],
+  'Selena Grant': ['slices/c{N}/selena-grant.md', 'cron-compare/oaks_beat_slice_c{N}.json', 'cron-compare/selena_record_slice_c{N}.json', 'cron-compare/sports_c{N}_selena-grant_packet-v2_packet.json'],
   'Talia Finch': ['slices/c{N}/talia-finch.md', 'cron-compare/oaks_ground_slice_c{N}.json', 'cron-compare/talia_record_slice_c{N}.json', 'cron-compare/sports_c{N}_talia-finch_packet-v2_packet.json'],
 });
 const DELIVERY_SHARED = Object.freeze({

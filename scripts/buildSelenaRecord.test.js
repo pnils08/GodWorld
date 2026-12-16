@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+// pipeline.126 Task 2 (agy 2026-12-15 #3): Selena's record — the Oaks rows only, colleagues' staged headlines and her
+// own, sits out on an empty or stale feed — and the wiring that hands it to her (builder maps, writer tool seats,
+// the delivery log). Offline: a temp root, no sheet, no model.
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const S = require('./buildSelenaRecord');
+const CYCLE = 120;
+
+function tempRoot(feed, staged) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'selena-record-'));
+  fs.mkdirSync(path.join(root, 'output', 'sports'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'output', 'cron-compare', 'staged'), { recursive: true });
+  if (feed) fs.writeFileSync(path.join(root, 'output', 'sports', 'feed_live.json'), JSON.stringify(feed));
+  for (const [name, body] of Object.entries(staged || {})) fs.writeFileSync(path.join(root, 'output', 'cron-compare', 'staged', name), body);
+  return root;
+}
+const row = (n, cycle, teams, notes) => ({ row: n, Cycle: String(cycle), TeamsUsed: teams, EventType: 'game', Notes: notes });
+
+let passed = 0;
+const ok = (name, cond) => { assert.ok(cond, name); passed++; };
+
+// 1. The Oaks rows of C-1..C+1 only, newest row first; an A's row and an old Oaks row stay out.
+const feed = { readAt: new Date().toISOString(), rows: [
+  row(10, CYCLE, 'Oaks', 'Oaks win at home'),
+  row(11, CYCLE, "A's", 'A\'s walk-off'),
+  row(12, CYCLE - 5, 'Oaks', 'Oaks old loss'),
+  row(13, CYCLE - 1, 'Oaks, Warriors', 'Oaks drop the road trip opener'),
+] };
+const staged = {
+  'sports_c120_anthony-raines_packet-v2.staged.md': '# The A\'s Bullpen Holds\n\nbody',
+  'sports_c120_selena-grant_packet-v2.staged.md': '# The Oaks Rotation Settles\n\nbody',
+};
+const root = tempRoot(feed, staged);
+const slice = S.SEAT.build(CYCLE, { root });
+const texts = slice.facts.map((f) => f.text);
+ok('not empty with Oaks rows', !slice.empty);
+ok('Oaks rows in', texts.some((t) => /Oaks win at home/.test(t)) && texts.some((t) => /road trip opener/.test(t)));
+ok("an A's-only row stays out", !texts.some((t) => /walk-off/.test(t)));
+ok('a row outside C-1..C+1 stays out', !texts.some((t) => /old loss/.test(t)));
+ok('newest feed row before older', texts.findIndex((t) => /road trip opener/.test(t)) < texts.findIndex((t) => /win at home/.test(t)));
+ok('her own filed piece leads', /^Your piece already filed this Cycle: "The Oaks Rotation Settles"/.test(texts[0]));
+ok("a colleague's piece rides, by name", texts.some((t) => t === 'Filed this Cycle by Anthony Raines: "The A\'s Bullpen Holds"'));
+ok('no feed people handed (records seat)', (slice.people || []).length === 0);
+
+// 2. Sits out: no Oaks row; no morning copy; a stale copy.
+const onlyAs = tempRoot({ readAt: new Date().toISOString(), rows: [row(11, CYCLE, "A's", 'walk-off')] });
+ok('no Oaks row → empty', S.SEAT.build(CYCLE, { root: onlyAs }).empty === true);
+ok('no feed copy → empty', S.SEAT.build(CYCLE, { root: tempRoot(null) }).empty === true);
+const stale = tempRoot({ readAt: new Date(Date.now() - 30 * 3600 * 1000).toISOString(), rows: feed.rows });
+ok('a copy over 20 h old → empty', S.SEAT.build(CYCLE, { root: stale }).empty === true);
+ok('the seat sits out when empty', S.sitsOutWhenEmpty === true);
+ok('artifact is selena_record', S.SEAT.artifact === 'selena_record' && /selena_record_slice_c120\.json$/.test(S.slicePaths(CYCLE).json));
+
+// 3. Wiring: both builder maps name her record, she holds her own writer tools, the delivery log reads her record.
+const src = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
+for (const f of ['cron-desk-run.js', 'newsroom-fanout.js']) {
+  ok(f + ': BEAT_BUILDERS selena-grant → buildSelenaRecord', /'selena-grant':\s*'buildSelenaRecord'/.test(src(f)));
+}
+const own = src('cron-desk-writer.js').match(/const OWN_TOOL_SEATS = \[([^\]]*)\]/);
+ok('OWN_TOOL_SEATS holds selena-grant', own && /'selena-grant'/.test(own[1]));
+const delivery = src('sportsSubstrate.js').match(/'Selena Grant': \[([^\]]*)\]/);
+ok('delivery log reads her record slice', delivery && /cron-compare\/selena_record_slice_c\{N\}\.json/.test(delivery[1]));
+
+console.log('buildSelenaRecord tests: ' + passed + ' passed');

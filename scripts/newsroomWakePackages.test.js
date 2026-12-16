@@ -175,6 +175,17 @@ assert.equal(anthony.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.deepStrictEqual(anthony.reviewProfile.textureConditions, []);   // pipeline.111: the seat file
 assert.ok(anthony.reviewProfile.canonBlockers.some(v => v.includes('wrong player')));
 
+// pipeline.126 Task 2 (2026-12-15): Selena's seat from Anthony's mold; her morning on Haiku 5.5 (builder 2026-12-16, as the other seat mornings)
+const selena = packages['selena-grant'];
+assert.equal(selena.version, 'SELENA-OAKS-3');
+assert.equal(selena.reviewProfile.id, 'selena-grant-oaks-v2');
+assert.equal(selena.seatFile, '.claude/agents/selena-grant/SEAT.md');
+assert.equal(selena.seatMemory, true);
+assert.equal(selena.seatDossier, true);
+assert.equal(selena.rosterTabs, true);
+assert.equal(selena.writerTools.maxToolCalls, 6);
+assert.equal(packagesApi.routeFor(selena, 'angle').model, 'anthropic/claude-haiku-5.5');
+assert.equal(packagesApi.routeFor(selena, 'write').model, 'openai/gpt-5.6-luna');
 const hal = packages['hal-richmond'];
 assert.equal(hal.version, 'HAL-LEP2-4');
 assert.equal(packagesApi.sourcingFor(hal), 'records');
@@ -205,7 +216,7 @@ const seats = Object.entries(packages).filter(([, v]) => v && v.persona);
 assert(seats.length >= 25);
 assert.deepStrictEqual(seats.filter(([, v]) => v.rewardLoop !== true).map(([k]) => k), []);
 assert.throws(() => packagesApi.validatePackage(marbury.persona, Object.assign({}, marbury, { rewardLoop: 'yes' })), /rewardLoop/);
-assert.deepStrictEqual(Object.entries(packages).filter(([, v]) => v && v.writerTools).map(([k]) => k), ['freelance-firebrand', 'carmen-delaine', 'luis-navarro', 'trevor-shimizu', 'p-slayer', 'anthony-raines', 'elliot-marbury', 'hal-richmond', 'maria-keen', 'elliot-graye', 'mason-ortega', 'sharon-okafor', 'business-desk', 'kai-marston', 'rachel-torres', 'lila-mezran', 'angela-reyes', 'noah-tan', 'nia-rook', 'nia-rook-weekly', 'talia-finch', 'celeste-tran', 'tamsin-pruitt', 'ines-sorensen', 'farrah-del-rio']); // registry order; Hal + Anthony: builder 2026-10-19; Jax + Carmen 2026-10-26; the rest 2026-10-27; Sharon 2026-11-21 (pipeline.111)
+assert.deepStrictEqual(Object.entries(packages).filter(([, v]) => v && v.writerTools).map(([k]) => k), ['freelance-firebrand', 'carmen-delaine', 'luis-navarro', 'trevor-shimizu', 'p-slayer', 'anthony-raines', 'elliot-marbury', 'hal-richmond', 'maria-keen', 'elliot-graye', 'mason-ortega', 'sharon-okafor', 'business-desk', 'kai-marston', 'rachel-torres', 'lila-mezran', 'angela-reyes', 'noah-tan', 'nia-rook', 'nia-rook-weekly', 'selena-grant', 'talia-finch', 'celeste-tran', 'tamsin-pruitt', 'ines-sorensen', 'farrah-del-rio']); // registry order; Hal + Anthony: builder 2026-10-19; Jax + Carmen 2026-10-26; the rest 2026-10-27; Sharon 2026-11-21 (pipeline.111)
 assert.equal(packages['hal-richmond'].writerTools.maxToolCalls, 6);
 // pipeline.111: Celeste ran without her voice-file Essence ("archived only") and lost her read of why; builder 2026-11-22:
 // "if taking out the voice file made her not sound like herself you can put it back" — it is back. The switch stays for any seat.

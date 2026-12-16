@@ -97,7 +97,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.398 | Crime has victims LIVE @275. C120: incidents p46/v33/d56, expected 0.36 named, 0 named. Read C121 Sun 2026-12-20: the first named victim | live-observing | research-build | [[../plans/2026-12-13-crime-has-victims]] |
 | pipeline.134 | Storyline loop slim: all tasks done, LIVE stage 147; C120 registry PASS. Read Sat 2026-12-19: Saturday upsert clean, then close | live-observing | research-build | [[../plans/2026-12-13-storyline-loop-slim]] |
 | pipeline.131 | Reporters get what the sheets hold: all 9 cuts live (Cut 8 merged 12-13). Read Wed 2026-12-16: Ines' first write with Cut 8, then close | live-observing | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| pipeline.114 | Flagged piece back to its writer: live 12-11; 12-14 Carmen sent back once (eviction) and staged. Read Wed 2026-12-16: Jax's next piece | live-observing | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | engine.375 | A business's week is kept: LIVE @259; C120 read PASS (292/292 cells, desk lines). Read Fri 2026-12-18: Mason's first slice; organic: first owner wake | live-observing | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)

@@ -54,8 +54,16 @@ async function main() {
     .filter(s => !s.properties.sheetType || s.properties.sheetType === 'GRID')
     .map(s => s.properties.title);
   const destTabs = new Set(destMeta.data.sheets.map(s => s.properties.title));
+  // A tab name is unique without regard to case in a spreadsheet, so a live tab renamed only in case (live
+  // 'Initiative_Tracker' -> 'Initiative_tracker', 2026-12-15) cannot be added beside the bench's old name: addSheet
+  // refuses and the whole sync stops. The bench tab is renamed to live's exact title instead, then synced as usual.
+  const destByLower = new Map(destMeta.data.sheets.map(s => [s.properties.title.toLowerCase(), s.properties]));
+  const recase = liveTabs.filter(t => !destTabs.has(t) && destByLower.has(t.toLowerCase()) && !liveTabs.includes(destByLower.get(t.toLowerCase()).title))
+    .map(t => ({ from: destByLower.get(t.toLowerCase()).title, to: t, sheetId: destByLower.get(t.toLowerCase()).sheetId }));
+  recase.forEach(r => { destTabs.delete(r.from); destTabs.add(r.to); });
   const benchOnly = [...destTabs].filter(t => !liveTabs.includes(t));
   const missing = liveTabs.filter(t => !destTabs.has(t));
+  if (recase.length) console.log(`renamed in case on live (bench tab takes live's title): ${recase.map(r => r.from + ' -> ' + r.to).join(', ')}`);
 
   console.log(`tabs to sync: ${liveTabs.length} | missing on bench (will create): ${missing.length}${missing.length ? ' — ' + missing.join(', ') : ''}`);
   if (benchOnly.length) console.log(`bench-only tabs (untouched): ${benchOnly.join(', ')}`);
@@ -100,6 +108,14 @@ async function main() {
   if (!APPLY) {
     console.log('DRY RUN — no writes. Re-run with --apply to sync.');
     return;
+  }
+
+  if (recase.length) {
+    await api.spreadsheets.batchUpdate({
+      spreadsheetId: DEST,
+      requestBody: { requests: recase.map(r => ({ updateSheetProperties: { properties: { sheetId: r.sheetId, title: r.to }, fields: 'title' } })) },
+    });
+    console.log(`renamed ${recase.length} bench tab(s) to live's case`);
   }
 
   // Create any missing tabs first.

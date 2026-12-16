@@ -247,7 +247,7 @@ function getRelevantEvents(events, domains) {
       domain: e.Domain,
       severity: e.Severity,
       neighborhood: e.Neighborhood,
-      description: e.Description || e.EventText || ''
+      description: e.EventDescription || e.Description || e.EventText || ''
     }));
 }
 
@@ -552,7 +552,7 @@ async function main() {
     worldEvents: cycleEvents.map(e => ({
       type: e.EventType || e.Domain, domain: e.Domain,
       severity: e.Severity, neighborhood: e.Neighborhood,
-      description: e.Description || e.EventText || ''
+      description: e.EventDescription || e.Description || e.EventText || ''
     })),
     worldPopulation: worldPopSummary
   });

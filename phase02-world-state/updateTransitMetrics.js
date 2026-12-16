@@ -1024,6 +1024,7 @@ function loadPreviousCycleEvents_(ctx, currentCycle) {
 
   var cycleIdx = header.indexOf('Cycle');
   var domainIdx = header.indexOf('Domain');
+  var typeIdx = header.indexOf('EventType');
   var severityIdx = header.indexOf('Severity');
   var hoodIdx = header.indexOf('Neighborhood');
   if (cycleIdx === -1) return [];
@@ -1032,6 +1033,10 @@ function loadPreviousCycleEvents_(ctx, currentCycle) {
   for (var i = 0; i < rows.length; i++) {
     var rowCycle = Number(rows[i][cycleIdx]) || 0;
     if (rowCycle !== prevCycle) continue;
+    // engine.385: a faith copy (Faith_Ledger holds the event) and a flavor line
+    // (EventType texture) are not events that fill a station or count as major.
+    if (domainIdx >= 0 && String(rows[i][domainIdx] || '').toUpperCase() === 'FAITH') continue;
+    if (typeIdx >= 0 && String(rows[i][typeIdx] || '') === 'texture') continue;
 
     events.push({
       domain: domainIdx >= 0 ? String(rows[i][domainIdx] || '') : '',

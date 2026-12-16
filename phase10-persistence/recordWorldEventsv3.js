@@ -237,10 +237,18 @@ function recordWorldEventsv3_(ctx) {
     // (post-S199) also emits UPPERCASE. This .toUpperCase() is defensive against any
     // future writer that emits lowercase or Title Case.
     var domain = String(ev.domain || deriveDomain(desc)).toUpperCase();
-    var eventType = deriveEventType(desc, domain);
+    // engine.385: the producer's own word (subdomain, or faith's subtype) is the type;
+    // the domain switch only for an event that arrived with neither.
+    var eventType = String(ev.subdomain || ev.subtype || '') || deriveEventType(desc, domain);
 
-    // engine.240: canon core-sim pool for a hoodless event (deterministic rng)
-    var neighborhood = ev.neighborhood || neighborhoods[Math.floor(rng() * neighborhoods.length)];
+    // engine.240: canon core-sim pool for a hoodless event (deterministic rng).
+    // engine.385: a flavor line (subdomain texture) keeps no hood nothing in it earned;
+    // the draw is still made so the run's shared stream is unchanged for later steps.
+    var neighborhood = ev.neighborhood;
+    if (!neighborhood) {
+      var rolledHood = neighborhoods[Math.floor(rng() * neighborhoods.length)];
+      neighborhood = (ev.subdomain === 'texture') ? '' : rolledHood;
+    }
 
     rows.push([
       now,                                     // A - Timestamp

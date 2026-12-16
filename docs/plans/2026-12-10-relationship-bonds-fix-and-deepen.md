@@ -179,7 +179,7 @@ Measured by a multi-Cycle soak (acceptance 8) before any seed value is chosen, s
 
 Clean checks, vetted: checkpoint and replace survival of `[Split]` / `severed`: confirmed — the replace writes `bond.notes`, `status` and the kept severed rows (`bondPersistence.js:312-332`), and the checkpoint payload carries `ctx.summary` (`cycleCheckpoint.js:365`); not a fresh bench, the engine.397 bench read severed rows across two Cycles; J2 nudge flips the sign on `tension` and touches active and dormant rows: confirmed `compressLifeHistory.js:480-491`; `severed` doors: confirmed `bondEngine.js:1981` and the engine.397 pass; major-gate isolation: confirmed `householdFormationEngine.js:1136`, `:1230`; `bondLineFor_` already draws `$CONTACT` + `with:` lines: confirmed `:3502-3518`.
 
-**Open calls:** J10 order (default stands); J11 should a `[Split]` tension be one of the bonds a wake can name (today the top three by intensity only, which hides a 3.0 tension behind stronger ties — it changes who a wake can name); J12 the engine.397 feud-end lines carry tag `Bond`, which gives both citizens +1 warmth even on a cut-off.
+**Rulings (2026-12-15, later):** J10 → "order stands" (A, then B0 + B + C, then D). J11 → "Yes" — a `[Split]` tension is a bond a wake can name: `loadBonds` (`lib/wakePerception.js:481`) keeps the three closest and adds the citizen's `[Split]` tension beside them when it is not among them; built with Cut B (no `[Split]` row exists before it), the eight `{pairs}` callers read at the cut. J12 → "Yes, cut-off only (Recommended)" — the feud cut-off line logs `TrustGuarded` (warmth -1, the hard-week colour) instead of `Bond` (+1); truce and allies keep `Bond`; words unchanged. Built ahead of the cuts on branch `e401-j12` `efc172e38` (engine397Bonds 68/68; the new assert fails on the old code), bench running, PROD before C121 so the first live feud endings carry it.
 
 **Order:** A, then B0 + B + C together (both end a bond), then D. Each: wiring card, build in a worktree, test, agy diff review, bench on SANDBOX, PROD.
 
@@ -193,6 +193,7 @@ Bonds go deeper (builder 12-10): breakups, bitter divorce, all nine dials in who
 
 ## Changelog
 
+- 2026-12-15 (engine-sheet, S864, later) — J10 order stands; J11 yes (a `[Split]` tension is nameable in a wake, with Cut B); J12 yes, cut-off only: built `efc172e38` on `e401-j12`, bench on SANDBOX 1004 (`output/engine-sheet/2026-12-15-e401j12-bench/`), PROD before C121.
 - 2026-12-15 (engine-sheet, S864, later) — agy plan review HOLD: nine findings, each checked at the line and folded (§engine.401 design "Plan review"): B0 added (peak stamp, care hold, `GC:` out, failed-phase gate), Cut C rewritten for the divorce seam, tension guards and no settling, divorce rows severed at 0 + desk filter, Cut A clamps and employer load, Cut D `bondPool`, acceptance rewritten. My "nothing is cooled today" was wrong: the 3.01 `GC:` row is cooled. Open: J10 (default), J11, J12.
 - 2026-12-15 (engine-sheet, S864) — engine.401 design written: N3 and the divorce / line-library premises checked at the line (§engine.401 design); five cuts A-E; J8, J9 ruled; agy plan review (HOLD, 9 findings) checked and folded; build waits on the C121 read.
 

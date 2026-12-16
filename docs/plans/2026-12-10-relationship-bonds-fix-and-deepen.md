@@ -1,7 +1,7 @@
 ---
 title: Relationship Bonds Fix and Deepen Plan
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-15
 type: plan
 tags: [engine, draft]
 sources:
@@ -118,7 +118,32 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 | C3 | `bond.*` pools, five more dials and four relational flags on the line library (§3.3) | engine.401 |
 | C4 | Exchanges fire on a fresh confrontation or new courtship; city-view cues (§3.4) | engine.401 |
 
+## engine.401 design (es 2026-12-15; nothing built; build waits on the C121 read of engine.397's bond lines)
+
+**Premises checked at the line (Sonnet read, es spot-checked bondEngine `:1357`, `:2071-2072`, householdFormationEngine `:1230`, `:1296`, `:1308`):**
+- N3: the bond engine reads 4 of 9 dials, not 3 — warmth, sociability, family, and composure (only in the engine.397 feud-end roll, `bondEngine.js:2072`). Idle: drive, openness, integrity, outabout, fandom. Meeting reads sociability only (`:1357`); compatibility reads warmth + hood, job family, age (`:1100-1118`); clashes (`checkConfrontationTriggers_` `:1662`) read no dials; divorce reads no dials.
+- Divorce today: 3 crisis kinds in 13 cycles with at least 1 major (`householdFormationEngine.js:1230`); the bond goes `resolved` with `[Divorced C<n>]` (`:1296`, `:1308`); no tension left, no dial in the decision.
+- Breakups: none for an unmarried romantic bond; it only fades to dormant at intensity 1 or below (`bondEngine.js:1017`).
+- Line library: 4 dial fields (warmth, drive, fandom, outabout) + flags `rival`, `married` (`loadEventContentLedger.js:155-209`, `:98`). No `source:bond` on the whitelist (`:55-90`). Bond-called moments already draw any pool line with `$CONTACT` and a `with:<kind>` tag (`bondLineFor_` `generateCitizensEvents.js:3502-3516`), so dedicated `bond.*` pools are optional; `bond.*` would need an owned-prefix skip at `:4480-4486`. Coded bond lines to move: feud-end `bondEngine.js:2055-2057`; courtship `:2511-2512`, `:2611-2612`; meeting `:3022`; divorce `householdFormationEngine.js:1285-1286`.
+- agy §3 corrections: its "contestRoll_ at :852" is `:866`; its "marriage bond <= 2.5" divorce trigger and "dating breakup at <= 2.5" are fixed lines, not chances — engine.66e (`bondEngine.js:836-841`, romance moves by chance, no schedule) forbids that shape.
+
+**Cuts (each its own commit, each dial on World_Config neutral at today's value, each ruled before built):**
+
+| Cut | What | Rules it must keep |
+|---|---|---|
+| A | The five idle dials in who meets, clicks, clashes, mentors: outabout joins sociability in meeting; openness + fandom in compatibility; drive / integrity / composure open tension, and a low composure lowers the bar to a confrontation; craft mentorship by shared employer and age gap. Each as a step multiplier like the 0.125-per-step pattern, key per dial, 0 = off | chance not schedule (66e); no new column; bench with every key neutral = PROD |
+| B | Breakups: a dating bond that has already cooled can end, by a chance the pair's composure and integrity weigh. A line on both lives, a low ripple. A calm pair resolve; a hot pair leave a tension | cause precedes the event (doctrine 7): needs a cooled bond behind it, never a bare roll; a chance, never a fixed threshold |
+| C | Strain toward divorce: a cooled marriage bond counts as one more crisis kind, never a major, so it cannot divorce a couple alone. A bitter divorce (composure + warmth of the two) leaves the ex-pair a tension instead of `resolved` | keeps the 3-kinds-and-1-major gate (engine.302 ruling 10); check the meeting pass cannot re-pair ex-spouses as strangers |
+| D | Bond lines on the line library: `source:bond` whitelist entry + `primaryFromTags` branch in one commit; five dial fields and flags `dating`, `divorced`, `hasfriend`, `hasmentor`; move the coded lines above to pools; new pools only where moments are not enough | every line word for word by Mike (agy drafts, es checks); grok unavailable |
+| E | Exchanges fire on a fresh confrontation or courtship; city-view tie words | held: not read at the line, own plan later |
+
+**Order:** A, then B + C together (both end a bond), then D. Each: wiring card, build in a worktree, test, agy diff review, bench on SANDBOX, PROD.
+
+**Builder calls (J8-J10), open:** J8 breakups for dating bonds at all, and a hot one leaves a tension; J9 a cooled marriage counts as one divorce reason, never alone; J10 the order, A first or B + C first.
+
 ## Changelog
+
+- 2026-12-15 (engine-sheet, S864) — engine.401 design written: N3 and the divorce / line-library premises checked at the line (§engine.401 design); five cuts A-E; J8-J10 open; build waits on the C121 read.
 
 - 2026-12-14 (engine-sheet, later) — agy diff review (HOLD) checked at the line and folded: #1 a severed pair could take a new bond from the demotion grudge before the key set exists; #2 an all-severed tab skipped its save; #3 a gloomy city heated a truce (a shared arc still does: crossed paths). Notes #4 (a friendship at 8.5+ can still wed the week after it turns, ~1 in 5, the ruled carry), #5, #6: no change. 67/67. Bench PASS (identical lives and bonds). PROD stage 155 @290.
 

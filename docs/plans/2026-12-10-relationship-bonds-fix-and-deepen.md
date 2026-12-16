@@ -25,7 +25,7 @@ Earlier (2026-11-24, engine.356): "Marriage at 10 weeks is good".
 
 **Goal:** the bond system does what its own rules say — a romance has a courtship, an off-record courtship can mature, a wake's word about a person moves the bond the right way, a cron is told truly who each person is to it, a feud can end — and the deeper work (breakups, dials in who matches, bond lines on the line library) is cut into tasks that each wait on a ruling.
 
-**Rows:** engine.397 · **Owner:** engine-sheet
+**Rows:** engine.397, engine.401 (§engine.401 design) · **Owner:** engine-sheet
 
 ## Tasks
 
@@ -134,12 +134,35 @@ Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 
 | A | The five idle dials in who meets, clicks, clashes, mentors: outabout joins sociability in meeting; openness + fandom in compatibility; drive / integrity / composure open tension, and a low composure lowers the bar to a confrontation; craft mentorship by shared employer and age gap. Each as a step multiplier like the 0.125-per-step pattern, key per dial, 0 = off | chance not schedule (66e); no new column; bench with every key neutral = PROD |
 | B | Breakups: a dating bond that has already cooled can end, by a chance the pair's composure and integrity weigh. A line on both lives, a low ripple. A calm pair resolve; a hot pair leave a tension | cause precedes the event (doctrine 7): needs a cooled bond behind it, never a bare roll; a chance, never a fixed threshold |
 | C | Strain toward divorce: a cooled marriage bond counts as one more crisis kind, never a major, so it cannot divorce a couple alone. A bitter divorce (composure + warmth of the two) leaves the ex-pair a tension instead of `resolved` | keeps the 3-kinds-and-1-major gate (engine.302 ruling 10); check the meeting pass cannot re-pair ex-spouses as strangers |
-| D | Bond lines on the line library: `source:bond` whitelist entry + `primaryFromTags` branch in one commit; five dial fields and flags `dating`, `divorced`, `hasfriend`, `hasmentor`; move the coded lines above to pools; new pools only where moments are not enough | every line word for word by Mike (agy drafts, es checks); grok unavailable |
+| D | Bond lines on the line library: `source:bond` whitelist entry + `primaryFromTags` branch in one commit; five dial fields and flags `dating`, `divorced`, `hasfriend`, `hasmentor`; move the coded lines above to pools; new pools only where moments are not enough | every line approved word for word (agy drafts, es checks); grok unavailable; no money-strain, rent or displacement lines |
 | E | Exchanges fire on a fresh confrontation or courtship; city-view tie words | held: not read at the line, own plan later |
+
+**What "cooled" is (read 12-15):** the only thing that lowers a romantic bond is the absence fade (`bondEngine.js:~1003`): a week only one of the pair lived costs `bondFadeOneAbsent` 0.5, neither `bondFadeBothAbsent` 0.7, each x (2 - warmth); an off-record courtship is held (engine.397). Married bonds are type `romantic` with a `Married C<n>` note and fade the same way. C120 dump (`Relationship_Bonds.jsonl`, 880 rows): 11 romantic, all active — 6 married (intensity 8-9, none below 8), 5 dating (3, 6, 7, 7, 9; one `GC:` off-record), 0 divorced; 8 tensions at 4-5. So nothing is cooled today: B and C fire on live only after a pair goes unseen for weeks, and rarely at first. That is the doctrine-11 meaning of cooled (a bond not maintained), not a defect. The chance is a function of how far below its peak the bond has fallen (peak = the closeness the row held at the flip or wedding; nothing to store: use `bondMarriageAt` for a marriage and `bondRomanceAt` for dating), times the dials; no fixed cut-off, zero at no cooling.
+
+**The tension left behind:** it starts at 3 and carries a note, `[Split C<n>]`. Like the truce rule (Task 6 design), a bond with that note takes no automatic weekly feud growth (a plain tension gains 1.5 in a shared week and is a rivalry at 6, two weeks on); it moves only by crossed paths (+0.1) and the two citizens' own thoughts (J2: anger heats), and settles to professional at 2. So "flare later" means a thought or a meeting can heat it, not that every split becomes a feud in weeks.
+
+**Pair meets again:** a `resolved` row is dropped by the loader (`bondPersistence.js:191`), so a clean breakup lets the two bond again as strangers (kept: people do). Ex-spouses do not: a divorce rides aside like a severed row (`relationshipBondsSevered` path), refused at the same doors (`bondExists_`, the meeting key set, the triangle). A split tension is an active row, so it already blocks a new bond.
+
+**Mentorship (read 12-15):** today it is tier disparity of 2 or more with one shared domain, a 15% roll in the new-bond pass (`bondEngine.js:1627-1630`), not dial-driven. Cut A's craft mentorship adds a second lane beside it; the existing lane stays.
+
+**Acceptance (engine.401):**
+1. Every new key at neutral: all bond rows, lives and hooks equal PROD vs candidate (cut A-C), bench fire.
+2. A: with the dials on, a planted high-outabout pair meets more often and an openness-matched pair clicks one step sooner than the neutral arm; counts printed per arm.
+3. B: a planted dating bond at 3 with both partners absent for weeks, `bondBreakupChance` forced 1: it ends, both lives get a line, a calm pair is `resolved` and a hot pair holds a `[Split]` tension at 3; a planted bond at no cooling never ends at any setting.
+4. C: a planted marriage cooled below its peak adds exactly one kind; a couple with it plus one non-major kind does not divorce; with it plus two kinds including a major, it does. A bitter pair leaves the `[Split]` tension; the ex pair is refused a new bond for 3 more Cycles.
+5. The `[Split]` tension takes no weekly growth and is not a rivalry at 6 on its own.
+6. D: a word list approved first; each moved line produces the same text it did (pool row equal to the coded line) or the approved new one; a `bond.*` pool is drawn only for a bond-called moment, never ordinary filler.
+7. One arm with the new keys absent: they seed and the same fire reads them.
 
 **Order:** A, then B + C together (both end a bond), then D. Each: wiring card, build in a worktree, test, agy diff review, bench on SANDBOX, PROD.
 
-**Builder calls:** J8 → "Yes, calm part clean, hot leave tension (Recommended)" (2026-12-15) — a cooled dating bond can end by chance weighted by the pair's dials; both lives get a line; a hot pair keeps a tension; the same bitter-split tension on divorce. J9 → "Yes, one more reason, never alone (Recommended)" (2026-12-15) — a cooled marriage counts as one more divorce kind, never a major. J10 order: es default A, then B + C, then D (A is neutral-by-default and proves the dial plumbing); stands unless he says otherwise.
+**Rulings (2026-12-15):** J8 → "Yes, calm part clean, hot leave tension (Recommended)" — a cooled dating bond can end by chance weighted by the pair's dials; both lives get a line; a hot pair keeps a tension; the same bitter-split tension on divorce. J9 → "Yes, one more reason, never alone (Recommended)" (2026-12-15) — a cooled marriage counts as one more divorce kind, never a major. J10 order (open, default stands): es default A, then B + C, then D (A is neutral-by-default and proves the dial plumbing); stands unless he says otherwise.
+
+## Status log
+
+### engine.401 — status (drained from ROLLOUT, 2026-12-15 / S274)
+
+Bonds go deeper (builder 12-10): breakups, bitter divorce, all nine dials in who clicks and clashes, bond lines on the line library. Plan first
 
 ## Changelog
 

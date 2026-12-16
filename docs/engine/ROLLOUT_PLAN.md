@@ -113,7 +113,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
-| engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.382 | Tenant fund for the priced-out: dropped 12-14 — no one is priced out (rulings 12-12, 12-14) | wontfix | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.383 | Pressure eases with an initiative: dropped 12-14 — pressure is housing demand since 12-12 | wontfix | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |

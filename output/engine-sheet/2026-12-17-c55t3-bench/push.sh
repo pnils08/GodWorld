@@ -18,13 +18,13 @@ STAGE=$OUT/${BASEMAN:?set BASEMAN to the PROD stage manifest file name}
 MAN=$OUT/bench-pushed-$MODE.sha256
 case $MODE in
   base) DESC="bench = PROD base $BASEMAN (civic.55 T3 bench base), 2026-12-17" ;;
-  cand) DESC="bench = PROD base $BASEMAN + civic.55 T3 visits (9 files at $COMMIT)" ;;
+  cand) DESC="bench = PROD base $BASEMAN + civic.55 T3 visits (10 files at $COMMIT)" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" != base ] && FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
 echo "MODE $MODE COMMIT $COMMIT FILES [$FILES]"
-WANTFILES="phase01-config/engine94SheetContract.js phase01-config/godWorldEngine2.js phase02-world-state/loadEventContentLedger.js phase03-population/updateNeighborhoodDemographics.js phase05-citizens/applyBusinessDynamics.js phase05-citizens/generateCitizensEvents.js phase05-citizens/mayorVisitEngine.js phase09-digest/finalizeCycleState.js utilities/neighborhoodPulseMap.js "
-[ "$MODE" = base ] || [ "$FILES" = "$WANTFILES" ] || { echo "expected the nine files, got [$FILES] — stop"; exit 1; }
+WANTFILES="phase01-config/engine94SheetContract.js phase01-config/godWorldEngine2.js phase02-world-state/loadEventContentLedger.js phase03-population/updateNeighborhoodDemographics.js phase05-citizens/applyBusinessDynamics.js phase05-citizens/generateCitizensEvents.js phase05-citizens/mayorVisitEngine.js phase09-digest/finalizeCycleState.js utilities/citizenDialMap.js utilities/neighborhoodPulseMap.js "
+[ "$MODE" = base ] || [ "$FILES" = "$WANTFILES" ] || { echo "expected the ten files, got [$FILES] — stop"; exit 1; }
 W=/tmp/claude-0/s/883517198519/scratchpad/c55t3push-$MODE-$(date +%s); mkdir -p "$W/stage" "$W/pullback"; echo "STAGE_DIR $W/stage"
 tree() { ( cd "$1" && find . -type f ! -name .clasp.json | sort | xargs sha256sum ); }
 ( cd "$W/stage" && printf '{"scriptId":"%s","rootDir":""}' "$PROD_ID" > .clasp.json && "$CLASP" pull >/dev/null )

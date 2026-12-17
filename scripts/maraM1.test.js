@@ -81,7 +81,7 @@ function promiseWorld(write) {
     { initiative: 'Other Program', decision: 'other', quote: 'Something about another program entirely here.', fullStatement: 'x', trackerUpdates: {} }] }));
   write('output/civic-voice/mayor_open_c999.json', JSON.stringify({ office: 'mayor_open', speaker: 'Synthetic Mayor', statements: [{ initiative: null, decision: 'open', quote: 'I will meet the fans downtown on Friday.', fullStatement: 'f', trackerUpdates: {} }] }));
   write('output/civic-voice/mayor_gavel_c999.json', JSON.stringify({ office: 'mayor_gavel', speaker: 'Synthetic Mayor', statements: [{ initiative: null, decision: 'gavel', quote: 'I will sign the parade permit tonight.', fullStatement: 'f', trackerUpdates: {} }] }));
-  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-05.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 998, statement: 'I will hold a “listening   session” in Dimond this week.', moves: [] }));
+  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-05.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, statement: 'I will hold a “listening   session” in Dimond this week.', moves: [] }));
 }
 const ROWS = [{ InitiativeID: 'INIT-SYN', Name: 'Synthetic Referral Program', ImplementationPhase: 'announced', Status: 'proposed', NextActionCycle: '1000' },
   { InitiativeID: 'INIT-OTH', Name: 'Other Program', ImplementationPhase: 'announced', Status: 'proposed' }];
@@ -102,7 +102,7 @@ test('promise sources: allowlisted, public fields only, the mayor names open or 
   assert.equal(gavel.ok, true);
   assert.match(gavel.row.source, /^mayor_gavel_c999/);
   assert.match(promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-mayor', statement: 'open', cycle: 999, index: 0, field: 'quote' }, said: 'sign the parade permit tonight' }, c).why, /not in that statement/);
-  const wk = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c);
+  const wk = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, said: 'hold a "listening session" in Dimond' }, c);
   assert.equal(wk.ok, true, 'curly quotes and runs of spaces normalize');
   // a date input is refused and not repeated back (pipeline.110 Task 11: she cites week and number)
   const legacy = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '../../etc/passwd' }, said: 'a b c d' }, c).why;
@@ -114,7 +114,7 @@ test('a status closes a promise only on evidence tied to it', () => workspace((r
   promiseWorld(write);
   const c = pctx(root);
   const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
-  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
+  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
   promises.appendRows(root, [p, w]);
   const rec = promises.loadRecord(root);
   // tracker evidence: the promise's own initiative only
@@ -277,7 +277,7 @@ test('her run entry says how a promise closed', () => {
 });
 
 test('Mara reads whole move payloads and tracker updates', () => {
-  const wk = run.renderWeekday({ agentDir: 'civic-office-council-d4', date: '2026-01-05', n: 1, of: 1, week: 998, j: { holder: 'S', statement: 'x', moves: [{ type: 'propose', payload: { title: 'Fair', purpose: 'a street fair for the hood', budget: '$1M' } }] } });
+  const wk = run.renderWeekday({ agentDir: 'civic-office-council-d4', date: '2026-01-05', n: 1, of: 1, week: 999, j: { holder: 'S', statement: 'x', moves: [{ type: 'propose', payload: { title: 'Fair', purpose: 'a street fair for the hood', budget: '$1M' } }] } });
   assert.match(wk, /a street fair for the hood/);
   assert.match(wk, /\$1M/);
   const sun = run.renderSunday({ file: 'oari', j: { speaker: 'S', statements: [{ decision: 'd', quote: 'q', fullStatement: 'f', trackerUpdates: { initiative: 'INIT-002', NextActionCycle: 1001 } }] } });
@@ -449,7 +449,7 @@ test('promises: resolved is terminal; ballot and motion evidence check only the 
   const c = pctx(root, { officeIds });
   // a Sunday promise on INIT-SYN, and a weekday promise with no initiative (both at C999)
   const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
-  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
+  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
   assert.equal(p.trackerAtPromise.NextScheduledAction, undefined, 'the next-step prose is not read into a new promise');
   promises.appendRows(root, [p, w]);
   const rec = promises.loadRecord(root);
@@ -568,9 +568,9 @@ const DATE_RE = /\d{4}-\d{2}-\d{2}/;
 const SLASH_DATE_RE = /\d{1,2}\/\d{1,2}\/\d{4}/;
 const MOVE_PTR = 'prior/MV-998-civic-office-council-d4-2025-12-29';
 function weekWorld(write) {
-  write('output/cron-civic/datawake/civic-office-council-d4_2025-12-29.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 998, holder: 'Synthetic Four', statement: 'I will walk the Dimond corridor with the merchants before the week is out.', moves: [] }));
-  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-08.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'The second word of the week from District 4.', moves: [] }));
-  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-05.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'I will hold office hours in Dimond on the first day.', moves: [
+  write('output/cron-civic/datawake/civic-office-council-d4_2025-12-29.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'I will walk the Dimond corridor with the merchants before the week is out.', moves: [] }));
+  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-08.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 1000, holder: 'Synthetic Four', statement: 'The second word of the week from District 4.', moves: [] }));
+  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-05.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 1000, holder: 'Synthetic Four', statement: 'I will hold office hours in Dimond on the first day.', moves: [
     { type: 'work', payload: { task: 'canvass the Dimond blocks', requiresEvidence: [MOVE_PTR] } },
     { type: 'propose', payload: { title: 'Fair', purpose: 'a street fair for the hood', budget: '$1M' } }] }));
   write('output/cron-civic/datawake/civic-office-mayor_2026-01-06.json', '{"agentDir":"civic-office-mayor","cycle":');
@@ -593,13 +593,13 @@ test('no calendar date reaches her: weekday headings by week and number, an unre
   const { text } = userTextFor(root, promises.loadRecord(root).open);
   assert.doesNotMatch(text, DATE_RE);
   assert.doesNotMatch(text, SLASH_DATE_RE);
-  assert.match(text, /### civic-office-council-d4 — weekday statement 1 of 2, C999 week \(Synthetic Four\)\nstatement: I will hold office hours/);
-  assert.match(text, /### civic-office-council-d4 — weekday statement 2 of 2, C999 week \(Synthetic Four\)\nstatement: The second word/);
-  assert.match(text, /### civic-office-mayor — weekday statement 1 of 1, C999 week \(Synthetic Mayor\)\nunreadable \(the file is damaged\)/);
+  assert.match(text, /### civic-office-council-d4 — weekday statement 1 of 2, C1000 week \(Synthetic Four\)\nstatement: I will hold office hours/);
+  assert.match(text, /### civic-office-council-d4 — weekday statement 2 of 2, C1000 week \(Synthetic Four\)\nstatement: The second word/);
+  assert.match(text, /### civic-office-mayor — weekday statement 1 of 1, C1000 week \(Synthetic Mayor\)\nunreadable \(the file is damaged\)/);
   assert.match(text, /- work \{"task":"canvass the Dimond blocks"\}/, 'a payload is shown whole except requiresEvidence');
   assert.match(text, /- propose \{"title":"Fair","purpose":"a street fair for the hood","budget":"\$1M"\}/);
   assert.doesNotMatch(text, /requiresEvidence|MV-998/);
-  assert.match(text, /P-aaaaaaaaaaaaaaaa — civic-office-council-d4 \(C999, civic-office-council-d4 weekday statement 1 of 1, C998 week\): "walk the Dimond corridor/);
+  assert.match(text, /P-aaaaaaaaaaaaaaaa — civic-office-council-d4 \(C999, civic-office-council-d4 weekday statement 1 of 1, C999 week\): "walk the Dimond corridor/);
   assert.doesNotMatch(text, /walk the Dimond corridor with the merchants before/, 'the C998 record is not in the C999 week');
   const schema = JSON.stringify(run.maraToolset());
   assert.doesNotMatch(schema, /YYYY|"date"/);
@@ -607,17 +607,17 @@ test('no calendar date reaches her: weekday headings by week and number, an unre
   assert.match(schema, /week:<the week's Cycle> and n:<its number>/);
   // the office's own words are shown as written, a date in them included
   const said = 'As set out in MV-114-civic-office-mayor-2026-11-02, the hearing stands.';
-  assert.match(run.renderWeekday({ agentDir: 'civic-office-mayor', n: 1, of: 1, week: 999, j: { holder: 'M', statement: 's', moves: [{ type: 'answer', payload: { confrontationId: 'CONF-999-civic-office-mayor', text: said } }] } }), /MV-114-civic-office-mayor-2026-11-02, the hearing stands/);
+  assert.match(run.renderWeekday({ agentDir: 'civic-office-mayor', n: 1, of: 1, week: 1000, j: { holder: 'M', statement: 's', moves: [{ type: 'answer', payload: { confrontationId: 'CONF-999-civic-office-mayor', text: said } }] } }), /MV-114-civic-office-mayor-2026-11-02, the hearing stands/);
   assert.ok(userTextFor(root, [], [{ confrontationId: 'CONF-999-civic-office-mayor', via: 'weekday', text: said }]).text.includes(said));
 }));
 
 test('an unreadable weekday folder is said with its cause, never as none on file; no folder is none on file', () => workspace((root, write) => {
-  assert.match(userTextFor(root, []).text, /WEEKDAY STATEMENTS \(C999 week\) ===\n\(none on file\)/);
+  assert.match(userTextFor(root, []).text, /WEEKDAY STATEMENTS \(C1000 week\) ===\n\(none on file\)/);
   write('output/cron-civic/datawake', 'not a folder');
   const { text, material } = userTextFor(root, []);
   assert.equal(material.weekdayFault, 'the folder could not be opened');
-  assert.match(text, /WEEKDAY STATEMENTS \(C999 week\) ===\n\(the weekday records could not be read: the folder could not be opened\)/);
-  assert.doesNotMatch(text, /WEEKDAY STATEMENTS \(C999 week\) ===\n\(none on file\)/);
+  assert.match(text, /WEEKDAY STATEMENTS \(C1000 week\) ===\n\(the weekday records could not be read: the folder could not be opened\)/);
+  assert.doesNotMatch(text, /WEEKDAY STATEMENTS \(C1000 week\) ===\n\(none on file\)/);
 }));
 
 test('an existing dated promise row still loads, re-resolves to the same id and label, closes, and shows by week', () => aworkspace(async (root, write) => {
@@ -632,12 +632,12 @@ test('an existing dated promise row still loads, re-resolves to the same id and 
   const rec = promises.loadRecord(root);
   assert.deepEqual(rec.open.map(p => p.promiseId), [pid]);
   const c = pctx(root);
-  const again = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said }, c);
+  const again = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, said }, c);
   assert.equal(again.ok, true);
   assert.equal(again.row.promiseId, pid);
   assert.equal(again.row.source, label);
   const staged = { promises: [], statuses: [], rejectedPromises: [], memoryReads: [], notes: [], trace: [] };
-  const out = await run.maraToolExecutor({ cycle: 999, record: rec, promiseCtx: c }, staged)('promise_record', { action: 'promise', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said });
+  const out = await run.maraToolExecutor({ cycle: 999, record: rec, promiseCtx: c }, staged)('promise_record', { action: 'promise', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, said });
   assert.equal(out, 'recorded ' + pid);
   assert.deepEqual(staged.promises, [], 'a promise already on the record is not staged again');
   write('output/mara-directives/mara_directive_c999_AUTO.txt', '# h\n---\n## Synthetic Four — Council D4\n\n- **Agent:** `.claude/agents/civic-office-council-d4/`\n- **Address:** Did it happen?\n- **Why:** C998\n- **Acceptance:** yes or no\n- **Promise:** ' + pid + '\n');
@@ -650,7 +650,7 @@ test('an existing dated promise row still loads, re-resolves to the same id and 
   const after = fs.readFileSync(path.join(root, 'output/mara-directives/promises.jsonl'), 'utf8');
   assert.ok(after.startsWith(before), 'the earlier bytes are unchanged');
   assert.equal(after.split('\n').filter(Boolean).length, 2);
-  assert.equal(promises.shownSource(live, root, new Map()), 'civic-office-council-d4 weekday statement 1 of 1, C998 week');
+  assert.equal(promises.shownSource(live, root, new Map()), 'civic-office-council-d4 weekday statement 1 of 1, C999 week');
 }));
 
 test('weekdayIndex: date order, a record goes to its own Cycle, unreadable records placed by date, a folder fault said', () => workspace((root, write) => {
@@ -693,25 +693,25 @@ test('resolveSource weekday: week and number find the file; key and label keep t
   weekWorld(write);
   const c = pctx(root, { cycle: 1000 });
   const src = (o) => promises.resolveSource(Object.assign({ kind: 'weekday', office: 'civic-office-council-d4' }, o), c);
-  const two = src({ week: 999, n: 2 });
+  const two = src({ week: 1000, n: 2 });
   assert.equal(two.text, 'The second word of the week from District 4.');
   assert.equal(two.key, 'weekday|2026-01-08|civic-office-council-d4|statement');
   assert.equal(two.label, 'civic-office-council-d4_2026-01-08 statement');
-  assert.equal(src({ week: '999', n: '1', field: 'statement' }).key, 'weekday|2026-01-05|civic-office-council-d4|statement');
-  const withIdx = promises.resolveSource({ kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, Object.assign({}, c, { weekdayIndex: promises.weekdayIndex(root, 999) }));
+  assert.equal(src({ week: '1000', n: '1', field: 'statement' }).key, 'weekday|2026-01-05|civic-office-council-d4|statement');
+  const withIdx = promises.resolveSource({ kind: 'weekday', office: 'civic-office-council-d4', week: 1000, n: 1 }, Object.assign({}, c, { weekdayIndex: promises.weekdayIndex(root, 1000) }));
   assert.equal(withIdx.label, 'civic-office-council-d4_2026-01-05 statement');
   const whys = [
     [src({ date: '2026-01-05' }).error, /needs week \(the Cycle number of the week\) and n/],
-    [src({ week: 999 }).error, /needs week/],
-    [src({ week: 999, n: 0 }).error, /needs week/],
-    [src({ week: 999, n: 3 }).error, /^no weekday statement 3 of the C999 week on file for civic-office-council-d4 \(2 on file\)$/],
-    [promises.resolveSource({ kind: 'weekday', office: 'civic-office-mayor', week: 999, n: 1 }, c).error, /^weekday statement 1 of the C999 week for civic-office-mayor is unreadable: the file is damaged$/],
-    [src({ week: 998, n: 1 }).error, /week before C1000/],
-    [src({ week: 999, n: 1, field: 'quote' }).error, /weekday field must be statement/],
+    [src({ week: 1000 }).error, /needs week/],
+    [src({ week: 1000, n: 0 }).error, /needs week/],
+    [src({ week: 1000, n: 3 }).error, /^no weekday statement 3 of the C1000 week on file for civic-office-council-d4 \(2 on file\)$/],
+    [promises.resolveSource({ kind: 'weekday', office: 'civic-office-mayor', week: 1000, n: 1 }, c).error, /^weekday statement 1 of the C1000 week for civic-office-mayor is unreadable: the file is damaged$/],
+    [src({ week: 999, n: 1 }).error, /must be from the C1000 week/],
+    [src({ week: 1000, n: 1, field: 'quote' }).error, /weekday field must be statement/],
   ];
   for (const [why, re] of whys) { assert.match(why, re); assert.doesNotMatch(why, DATE_RE); }
   write('elsewhere/output/cron-civic/datawake', 'x');
-  const e = promises.resolveSource({ kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, Object.assign({}, c, { root: path.join(root, 'elsewhere') })).error;
+  const e = promises.resolveSource({ kind: 'weekday', office: 'civic-office-council-d4', week: 1000, n: 1 }, Object.assign({}, c, { root: path.join(root, 'elsewhere') })).error;
   assert.equal(e, 'the weekday records could not be read: the folder could not be opened');
 }));
 
@@ -719,7 +719,7 @@ test('shownSource: a Sunday label as written; a weekday label by week and number
   weekWorld(write);
   const show = source => promises.shownSource({ source }, root, new Map());
   assert.equal(show('council_d4_c999 statements[0].quote'), 'council_d4_c999 statements[0].quote');
-  assert.equal(show('civic-office-council-d4_2026-01-08 statement'), 'civic-office-council-d4 weekday statement 2 of 2, C999 week');
+  assert.equal(show('civic-office-council-d4_2026-01-08 statement'), 'civic-office-council-d4 weekday statement 2 of 2, C1000 week');
   assert.equal(show('civic-office-council-d4_2026-02-02 statement'), 'civic-office-council-d4 weekday statement (its record is unreadable: the file is missing)');
   assert.equal(show('civic-office-mayor_2026-01-06 statement'), 'civic-office-mayor weekday statement (its record is unreadable: the file is damaged)');
   write('output/cron-civic/datawake/civic-office-council-d4_2026-01-09.json', JSON.stringify({ agentDir: 'civic-office-council-d4', statement: 's' }));
@@ -1019,34 +1019,34 @@ test('F: the tracker line shows an old program\'s vote result as the cells hold 
 test('G: a promise tied to no program closes on a later statement of the same office, quoted; another office, an earlier statement or an unquoted close is refused', () => workspace((root, write) => {
   promiseWorld(write);
   const c = pctx(root);
-  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
+  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
   const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
   assert.equal(w.initiativeId, null);
   promises.appendRows(root, [w, p]);
   const rec = promises.loadRecord(root);
   write('output/civic-voice/council_d4_c1000.json', JSON.stringify({ office: 'council_d4', speaker: 'Synthetic Four', statements: [{ initiative: null, decision: 'report', quote: 'We held the listening session in Dimond on Tuesday night.', fullStatement: 'f', trackerUpdates: {} }] }));
   write('output/civic-voice/mayor_open_c1000.json', JSON.stringify({ office: 'mayor_open', speaker: 'Synthetic Mayor', statements: [{ initiative: null, decision: 'open', quote: 'District 4 held the listening session in Dimond this week.', fullStatement: 'f', trackerUpdates: {} }] }));
-  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-12.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'The listening session in Dimond drew forty neighbors.', moves: [] }));
+  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-12.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 1000, holder: 'Synthetic Four', statement: 'The listening session in Dimond drew forty neighbors.', moves: [] }));
   const c1000 = pctx(root, { cycle: 1000 });
   const sun = { kind: 'sunday', office: 'civic-office-council-d4', cycle: 1000, index: 0, field: 'quote' };
   const ok = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: sun, quote: 'held the listening session in Dimond' } }, c1000, rec);
   assert.equal(ok.ok, true);
   assert.deepEqual(ok.row.evidence, { type: 'statement', source: 'council_d4_c1000 statements[0].quote', quote: 'held the listening session in Dimond', basis: 'office-word' });
-  // a later weekday statement of the same office closes it too (the C999 week comes after the C999 directive that recorded it)
-  const wk = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, quote: 'listening session in Dimond drew forty' } }, c1000, rec);
+  // a later weekday statement of the same office closes it too (civic.52 order: the C1000 week comes after the C999 directive that recorded it, which read the C999 week)
+  const wk = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 1000, n: 1 }, quote: 'listening session in Dimond drew forty' } }, c1000, rec);
   assert.equal(wk.ok, true);
   assert.equal(wk.row.evidence.source, 'civic-office-council-d4_2026-01-12 statement', 'the stored label keeps its bytes');
   // another office's statement
   assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'sunday', office: 'civic-office-mayor', statement: 'open', cycle: 1000, index: 0, field: 'quote' }, quote: 'held the listening session in Dimond' } }, c1000, rec).why, /^evidence statement is from another office$/);
-  // an earlier statement: the run at the promise's own Cycle cites nothing later than it (its Sunday, the week before it)
+  // an earlier statement: the run at the promise's own Cycle cites nothing later than it (its Sunday, its own office week)
   assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, quote: 'send the referral to committee' } }, c, rec).why, /^evidence must be later than the promise$/);
-  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, quote: 'hold a "listening session" in Dimond' } }, c, rec).why, /^evidence must be later than the promise$/);
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, quote: 'hold a "listening session" in Dimond' } }, c, rec).why, /^evidence must be later than the promise$/);
   // a quote not in the statement, and none at all
   assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: sun, quote: 'we cancelled the listening session' } }, c1000, rec).why, /quote is not in that statement/);
   assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: sun } }, c1000, rec).why, /quote must be at least 4 words/);
   // a promise WITH an initiative keeps today's rule: a Sunday statement on that initiative; a weekday statement never speaks to it
   assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'statement', source: sun, quote: 'held the listening session in Dimond' } }, c1000, rec).why, /another initiative/);
-  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, quote: 'listening session in Dimond drew forty' } }, c1000, rec).why, /another initiative/);
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 1000, n: 1 }, quote: 'listening session in Dimond drew forty' } }, c1000, rec).why, /another initiative/);
   assert.equal(promises.laterThanPromise({ cycle: 999 }, { cycle: 1000 }), true);
   assert.equal(promises.laterThanPromise({ cycle: 999 }, { cycle: 999 }), false);
   // the tool description says what the code accepts

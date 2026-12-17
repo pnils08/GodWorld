@@ -332,3 +332,4 @@
 - `scripts/cron-civic-tick.test.js`: 9 failing (acceptance 7 cutoff, callVoteSweep x4, renewSweep x3, engine.238 patrol close) — identical list on main and on branch c55-citywide.
 - `scripts/maraM1.test.js`: 40 pass / 8 fail on both trees.
 - Not caused by civic.55; owner unassigned — a ROLLOUT row on the owner's word.
+- Resolved 2026-12-17 (engine.414): both suites pinned the pre-civic.52 order (1634fc31e moved the office week to closeWeek(K) = K and the verdict cutoff to 1h from chainStartedAt). Tests moved to the new order: tick 76/76, Mara 48/48; checks swapped one for one, none dropped.

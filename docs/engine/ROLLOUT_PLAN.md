@@ -117,6 +117,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.413 | agy's feelings-vs-events audit, read whole: contradictions, feelings, postures; its 12-17 cut reverted. Plan at pickup, each change shown | ready | engine-sheet | `output/antigravity/2026-12-16-review-engine-feelings-vs-events.md` |
+| engine.414 | Council tick + Mara tests moved to civic.52's order (hall before the fire): tick 76/76, Mara 48/48 | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

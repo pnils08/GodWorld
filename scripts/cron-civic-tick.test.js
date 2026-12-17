@@ -34,7 +34,7 @@ const assert = require('assert');
 
 const civicRun = require('./cron-civic-run');
 const {
-  WEEK_STAGES, VERDICT_CUTOFF_MS,
+  WEEK_STAGES, VERDICT_CUTOFF_MS, VERDICT_CUTOFF_PRE_FIRE_MS,
   blankWeekState, refreshWeekState, saveWeekState, weekStatePath, decideApply,
   callVoteEligibility, callVoteSweep, validateDatawakeMoves,
   renewEligibility, renewSweep,
@@ -237,14 +237,16 @@ test('gate + clerk records derive the verdict stages; fresh fire holds the apply
   assert.strictEqual(s.stages.apply.inputs.decision.blocked, false);
 });
 
-test('acceptance 7: past the 6h cutoff the apply goes ready via cutoff, flagged', () => {
+// civic.52 (1634fc31e): from the cutover the hall runs before the fire; the verdict cutoff is VERDICT_CUTOFF_PRE_FIRE_MS
+// from the hall's own start (chainStartedAt, cutoffClock), not 6h from an engine fire.
+test('acceptance 7: past the cutoff from the hall\'s start the apply goes ready via cutoff, flagged', () => {
   const root = mkRoot();
   fireEngine(root, VERDICT_CUTOFF_MS + 60e3);
   writeJson(root, 'output/cron-civic/gate_c' + CYCLE + '.json', {
     cycle: CYCLE, pass: true, deterministicPass: true, sanityStatus: 'deferred', failures: [],
   });
   writeJson(root, 'output/city-civic-database/clerk_audit_c' + CYCLE + '.json', { overall: 'pass', checks: [] });
-  const s = refreshWeekState(blankWeekState(CYCLE), root);
+  const s = refreshWeekState(Object.assign(blankWeekState(CYCLE), { chainStartedAt: new Date(Date.now() - VERDICT_CUTOFF_PRE_FIRE_MS - 60e3).toISOString() }), root);
   assert.strictEqual(s.stages.apply.status, 'ready');
   assert.strictEqual(s.stages.apply.inputs.decision.apply, true);
   assert.strictEqual(s.stages.apply.inputs.decision.via, 'cutoff');
@@ -459,7 +461,7 @@ const CV_MOVE = { moveId: 'MV-500-civic-office-council-d3-2026-09-22', cycle: CY
 test('callVoteSweep stages the vote-scheduled write and joins the fold manifest', () => {
   const root = mkCallVoteRoot([CV_ROWS[0]]);
   fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + (CYCLE - 1) + '.jsonl'), JSON.stringify(CV_MOVE) + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + CYCLE + '.jsonl'), JSON.stringify(CV_MOVE) + '\n');
   const out = callVoteSweep(root, CYCLE);
   assert.deepStrictEqual(out, { filed: 1, scheduled: 1 });
   const d = JSON.parse(fs.readFileSync(path.join(root, 'output', 'city-civic-database', 'initiatives', 'init-003', 'decisions_c' + CYCLE + '.json'), 'utf8'));
@@ -474,7 +476,7 @@ test('callVoteSweep stages the vote-scheduled write and joins the fold manifest'
 test('callVoteSweep is byte-idempotent on a re-run', () => {
   const root = mkCallVoteRoot([CV_ROWS[0]]);
   fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + (CYCLE - 1) + '.jsonl'), JSON.stringify(CV_MOVE) + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + CYCLE + '.jsonl'), JSON.stringify(CV_MOVE) + '\n');
   callVoteSweep(root, CYCLE);
   const f = path.join(root, 'output', 'city-civic-database', 'initiatives', 'init-003', 'decisions_c' + CYCLE + '.json');
   const first = fs.readFileSync(f, 'utf8');
@@ -485,7 +487,7 @@ test('callVoteSweep is byte-idempotent on a re-run', () => {
 test('callVoteSweep skips a row the world already moved past', () => {
   const root = mkCallVoteRoot([{ ...CV_ROWS[0], VoteCycle: String(CYCLE + 1) }]);
   fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + (CYCLE - 1) + '.jsonl'), JSON.stringify(CV_MOVE) + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + CYCLE + '.jsonl'), JSON.stringify(CV_MOVE) + '\n');
   const out = callVoteSweep(root, CYCLE);
   assert.deepStrictEqual(out, { filed: 1, scheduled: 0 });
   assert.ok(!fs.existsSync(path.join(root, 'output', 'city-civic-database', 'initiatives', 'init-003')));
@@ -495,7 +497,7 @@ test('callVoteSweep schedules health when no petition band is configured', () =>
   const root = mkCallVoteRoot([CV_ROWS[3]]); // INIT-010 health, band unset → explicit legislative path
   const move = { ...CV_MOVE, payload: { initiativeId: 'INIT-010' } };
   fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + (CYCLE - 1) + '.jsonl'), JSON.stringify(move) + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + CYCLE + '.jsonl'), JSON.stringify(move) + '\n');
   const out = callVoteSweep(root, CYCLE);
   assert.deepStrictEqual(out, { filed: 1, scheduled: 1 });
 });
@@ -563,7 +565,7 @@ const RN_MOVE = { moveId: 'MV-500-civic-office-council-d3-2026-09-22', cycle: CY
 function rnRoot(rows, move) {
   const root = mkCallVoteRoot(rows);
   fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + (CYCLE - 1) + '.jsonl'), JSON.stringify(move || RN_MOVE) + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + CYCLE + '.jsonl'), JSON.stringify(move || RN_MOVE) + '\n');
   return root;
 }
 const rnDecision = root => path.join(root, 'output', 'city-civic-database', 'initiatives', 'init-002', 'decisions_c' + CYCLE + '.json');
@@ -1039,15 +1041,15 @@ test('a zero-block week with a Not directing section is a valid result; one nami
     const root = mkRoot();
     const dir = path.join(root, 'output', 'cron-civic', 'moves');
     fs.mkdirSync(dir, { recursive: true });
-    const mv = (d, strat) => ({ moveId: 'MV-' + (CYCLE - 1) + '-civic-office-police-chief-' + d, cycle: CYCLE - 1, date: d,
+    const mv = (d, strat) => ({ moveId: 'MV-' + CYCLE + '-civic-office-police-chief-' + d, cycle: CYCLE, date: d,
       agentDir: 'civic-office-police-chief', type: 'patrol', payload: { strategy: strat }, status: 'pending', at: d + 'T10:45:00Z' });
-    fs.writeFileSync(path.join(dir, 'moves_c' + (CYCLE - 1) + '.jsonl'),
+    fs.writeFileSync(path.join(dir, 'moves_c' + CYCLE + '.jsonl'),
       [mv('2026-09-29', 'suppress_hotspots'), mv('2026-10-01', 'community_presence')].map(x => JSON.stringify(x)).join('\n') + '\n');
     const out = patrolSweep(root, CYCLE);
     assert.strictEqual(out.staged, 'community_presence');
     const man = JSON.parse(fs.readFileSync(path.join(dir, 'fold_c' + CYCLE + '.json'), 'utf8'));
-    assert.strictEqual(man.patrol.moveId, 'MV-' + (CYCLE - 1) + '-civic-office-police-chief-2026-10-01');
-    assert.deepStrictEqual(man.patrolSuperseded, ['MV-' + (CYCLE - 1) + '-civic-office-police-chief-2026-09-29']);
+    assert.strictEqual(man.patrol.moveId, 'MV-' + CYCLE + '-civic-office-police-chief-2026-10-01');
+    assert.deepStrictEqual(man.patrolSuperseded, ['MV-' + CYCLE + '-civic-office-police-chief-2026-09-29']);
     const again = patrolSweep(root, CYCLE);
     assert.strictEqual(again.staged, 'community_presence', 'idempotent re-run');
     fs.rmSync(root, { recursive: true, force: true });

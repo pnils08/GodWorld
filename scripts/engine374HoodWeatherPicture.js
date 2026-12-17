@@ -9,7 +9,8 @@
  * .Weather, frozen in scripts/fixtures/e374-city-weather-c100-c120.json — and
  * runs the engine's own zone step on it: drawZoneWeather_ from
  * phase02-world-state/applyWeatherModel.js, the ENGINE374_CONFIG_SEEDS dials,
- * the engine's salted stream (seededRngFor_(cycle, 'hood-weather:C<cycle>:<zone>'),
+ * the engine's salted streams (seededRngFor_(cycle, 'hood-weather:C<cycle>:<zone>') and the
+ * Cycle's one marine roll on 'hood-weather:C<cycle>:marine'),
  * seed = the Cycle, as initializeSeededRng_ sets it), and the zone carry chained
  * Cycle to Cycle from the fixture's first Cycle (the warm-up). Shown per
  * WeatherZone; a hood sits within ±1°F of its zone (the kept ctx.rng draw,
@@ -49,12 +50,14 @@ for (const c of FIX.cycles) {
   const climate = sb.OAKLAND_MONTHLY_CLIMATE[c.month];
   const next = {};
   byCycle[c.cycle] = {};
+  const marineRoll = sb.seededRngFor_(c.cycle, 'hood-weather:C' + c.cycle + ':marine')();
   for (const z of zones) {
     const zw = sb.drawZoneWeather_({
       city: c.weather, climate, season: c.season,
       band: { low: dials['hoodWxLow_' + z], high: dials['hoodWxHigh_' + z] },
       fogChance: sb.WEATHER_ZONES_[z].fogChance, fogReach: dials.hoodWxFogReach, ownSpread: dials.hoodWxOwnSpread,
-      prev: carry[z] || null
+      prev: carry[z] || null,
+      marineRoll
     }, sb.seededRngFor_(c.cycle, 'hood-weather:C' + c.cycle + ':' + z));
     byCycle[c.cycle][z] = zw;
     next[z] = { t: zw.streakType, n: zw.streak, f: zw.fog ? 1 : 0 };

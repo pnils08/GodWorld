@@ -741,7 +741,7 @@ function ensureEngine393Config_(ss) {
 // seasonal band is the city month's band (OAKLAND_MONTHLY_CLIMATE) with its low and high edges moved by these
 // fractions of the band's width. Seeds: each band's middle lands on the zone's authored tempMod (WEATHER_ZONES_) at
 // the year's mean band width (14.8°F); the width says how far the bay moderates a zone (narrow) or the inland
-// sun and sheltered nights open it (wide). Provisional — the climate ranges are the builder's to set (ROLLOUT engine.374).
+// sun and sheltered nights open it (wide). Provisional — set on World_Config at Mike's call (ROLLOUT engine.374).
 var ENGINE374_CONFIG_SEEDS = [
   ['hoodWxFogReach', 2.5, 'engine.374 how far marine air reaches a zone: its chance of a fog week = its fogChance x this x how near the city week is to a marine week (1 on a MARINE week, 0.29 on a CLEAR one). 0 = no zone fog of its own', 0, 5, false],
   ['hoodWxOwnSpread', 0.35, 'engine.374 share of a zone\'s week-to-week temperature that is its own rather than the city\'s (0 = moves only with the city week, 1 = only on its own)', 0, 1, false],

@@ -146,8 +146,33 @@ t('summer: inland runs warmer than the waterfront on average, and on its hot wee
   const g = gaps(newRun), o = gaps(oldRun);
   const mean = g.reduce((a, x) => a + x, 0) / g.length;
   const p90 = a => a[Math.floor(0.9 * (a.length - 1))];
-  assert.ok(mean >= 2, 'inland − waterfront summer mean gap ' + mean.toFixed(1));
+  assert.ok(mean >= 3, 'inland − waterfront summer mean gap ' + mean.toFixed(1));
   assert.ok(p90(g) >= 6 && p90(g) > p90(o), 'p90 gap new ' + p90(g) + ' vs old ' + p90(o));
+});
+t('heat and cold reach the zones in full: on HEAT weeks inland runs over the city row and the waterfront under it', () => {
+  const heat = newRun.filter(r => r.S.weather.frontState === 'HEAT');
+  assert.ok(heat.length >= 1, 'no HEAT week in the run');
+  heat.forEach(r => {
+    const inland = r.S.neighborhoodWeather.Fruitvale.temp, wf = r.S.neighborhoodWeather['Jack London'].temp;
+    assert.ok(inland > wf, 'C' + r.S.weather.temp + ': inland ' + inland + ' vs waterfront ' + wf);
+  });
+  const hot = heat.filter(r => r.S.weather.temp >= 80);
+  hot.forEach(r => assert.ok(r.S.neighborhoodWeather.Fruitvale.temp >= r.S.weather.temp, 'inland ' + r.S.neighborhoodWeather.Fruitvale.temp + ' under city ' + r.S.weather.temp));
+});
+t('one marine layer: a zone fogs without every more exposed zone fogging only when it is holding last week\'s fog', () => {
+  const ZS = Object.keys(NEW.WEATHER_ZONES_);
+  const rep = z => HOODS.find(h => G.zone[h] === z);
+  let lone = 0;
+  for (let i = 1; i < newRun.length; i++) {
+    const r = newRun[i], p = newRun[i - 1];
+    if (r.S.weather.type === 'fog') continue;
+    ZS.forEach(z => {
+      if (r.S.neighborhoodWeather[rep(z)].type !== 'fog' || p.S.neighborhoodWeather[rep(z)].type === 'fog') return;
+      ZS.filter(o => NEW.WEATHER_ZONES_[o].fogChance > NEW.WEATHER_ZONES_[z].fogChance && p.S.neighborhoodWeather[rep(o)].type !== 'fog')
+        .forEach(o => { if (r.S.neighborhoodWeather[rep(o)].type !== 'fog') lone++; });
+    });
+  }
+  assert.strictEqual(lone, 0);
 });
 t('persistence: a zone that fogged last week fogs again more often than its base rate', () => {
   let after = 0, afterFog = 0, all = 0, allFog = 0;
@@ -200,7 +225,7 @@ t('no ctx.rngFor → throws by name (no fallback stream)', () => {
   assert.throws(() => fire(NEW, 200, null, null, { noRngFor: true }), /ctx\.rngFor missing/);
 });
 t('a zone band under 2°F throws by name in the draw', () => {
-  assert.throws(() => NEW.drawZoneWeather_({ city: { temp: 60, type: 'clear', frontState: 'CLEAR' }, climate: { min: 50, max: 62 }, season: 'Spring', band: { low: 0.6, high: -0.5 }, fogChance: 0.2, fogReach: 2.5, ownSpread: 0.35, prev: null }, NEW.seededRng_(1)), /zone band is/);
+  assert.throws(() => NEW.drawZoneWeather_({ city: { temp: 60, type: 'clear', frontState: 'CLEAR' }, climate: { min: 50, max: 62 }, season: 'Spring', band: { low: 0.6, high: -0.5 }, fogChance: 0.2, fogReach: 2.5, ownSpread: 0.35, prev: null, marineRoll: 0.5 }, NEW.seededRng_(1)), /zone band is/);
 });
 
 console.log('T4 the record');
@@ -265,6 +290,36 @@ t('every zone the weather model and the city dynamics know has both band edges s
 t('ensureEngine374Config_ runs in the open, with the other self-arms', () => {
   assert.ok(/ensureEngine374Config_\(ss\);/.test(src('phase01-config/godWorldEngine2.js')));
 });
+
+// E374_STATS=1 prints the plan's bench figures (old = the engine.374 base, new = this tree, same seeds).
+if (process.env.E374_STATS) {
+  const ZS = ['bay-fog', 'waterfront', 'lake', 'urban-core', 'urban-corridor', 'moderate', 'piedmont-edge', 'hills', 'valley', 'inland'];
+  const rep = z => HOODS.find(h => G.zone[h] === z);
+  const yrs = (TO - FROM + 1) / 52;
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const pct = (a, q) => { a = a.slice().sort((x, y) => x - y); return a[Math.floor(q * (a.length - 1))]; };
+  console.log('\nE374 bench: ' + (TO - FROM + 1) + ' chained Cycles x ' + HOODS.length + ' hoods = ' + (TO - FROM + 1) * HOODS.length + ' hood-weeks');
+  console.log('fog city weeks: ' + newRun.filter(r => r.S.weather.type === 'fog').length + '; HEAT-front weeks: ' + newRun.filter(r => r.S.weather.frontState === 'HEAT').length);
+  for (const [name, R] of [['old', oldRun], ['new', newRun]]) {
+    const off = n => sum(R.map(r => HOODS.filter(h => Math.abs(r.S.neighborhoodWeather[h].temp - r.S.weather.temp) >= n).length));
+    const ownFog = sum(R.map(r => HOODS.filter(h => r.S.neighborhoodWeather[h].type === 'fog' && r.S.weather.type !== 'fog').length));
+    const hot = sum(R.map(r => HOODS.filter(h => r.S.neighborhoodWeather[h].type === 'hot').length));
+    const anyFog = R.filter(r => HOODS.some(h => r.S.neighborhoodWeather[h].type === 'fog')).length;
+    const spread = R.map(r => Math.max(...HOODS.map(h => r.S.neighborhoodWeather[h].temp)) - Math.min(...HOODS.map(h => r.S.neighborhoodWeather[h].temp)));
+    const sg = R.filter(r => [6, 7, 8, 9].includes(r.S.simMonth)).map(r => r.S.neighborhoodWeather.Fruitvale.temp - r.S.neighborhoodWeather['Jack London'].temp);
+    const hw = R.filter(r => r.S.weatherEvents.some(e => e.type === 'heat_wave')).map(r => 'C' + r.S.cycleId + ' ' + JSON.stringify(r.S.weatherEvents.find(e => e.type === 'heat_wave').hoods));
+    console.log(name + ': hood-weeks >=3F off city ' + off(3) + ', >=4F ' + off(4) + '; own fog (city not fog) ' + ownFog + '; hood hot ' + hot +
+      '; weeks with any hood fog ' + anyFog + '; city spread p50 ' + pct(spread, 0.5) + ' p90 ' + pct(spread, 0.9) +
+      '; summer inland-waterfront mean ' + (sum(sg) / sg.length).toFixed(1) + ' p90 ' + pct(sg, 0.9) + ' max ' + Math.max(...sg) + '; heat waves ' + hw.join(', '));
+    const nonFog = R.filter(r => r.S.weather.type !== 'fog' && r.S.weather.frontState !== 'RAIN' && r.S.weather.frontState !== 'STORM');
+    const d = (rows, h) => sum(rows.map(r => r.S.neighborhoodWeather[h].temp - r.S.weather.temp)) / rows.length;
+    const summer = R.filter(r => [6, 7, 8].includes(r.S.simMonth)), winter = R.filter(r => [12, 1, 2].includes(r.S.simMonth));
+    const hot80 = R.filter(r => r.S.weather.frontState === 'HEAT');
+    console.log('| Zone | own fog weeks a year (city not foggy) | summer vs city | winter vs city | HEAT-front weeks vs city |\n|---|---|---|---|---|');
+    ZS.forEach(z => { const h = rep(z); const f = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '°';
+      console.log('| ' + z + ' | ' + (nonFog.filter(r => r.S.neighborhoodWeather[h].type === 'fog').length / yrs).toFixed(1) + ' | ' + f(d(summer, h)) + ' | ' + f(d(winter, h)) + ' | ' + (hot80.length ? f(d(hot80, h)) : '—') + ' |'); });
+  }
+}
 
 console.log('\nengine374HoodWeather: ' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

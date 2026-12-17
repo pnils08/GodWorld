@@ -54,7 +54,7 @@ function hoodWeatherProfile_(ctx, hood) {
  * hoodWxHigh_<zone>, fractions of the city month's band width), its own share
  * of independent variation (hoodWxOwnSpread), and its own sky — marine air
  * reaches a zone by its fogChance × hoodWxFogReach × how near this city week is
- * to a marine week (the sim's own front table: P(front → MARINE) over
+ * to a marine week, against one marine roll the whole city shares (the sim's own front table: P(front → MARINE) over
  * P(MARINE → MARINE)), and a zone that fogged last week holds it at the same
  * table's MARINE → MARINE persistence, scaled by its exposure. Rain and storms
  * stay citywide.
@@ -102,6 +102,8 @@ function marineAffinity_(front) {
  *   fogReach  dial hoodWxFogReach
  *   ownSpread dial hoodWxOwnSpread (0 = the zone moves only with the city; 1 = only on its own)
  *   prev      last Cycle's carried zone state { t, n, f } or null
+ *   marineRoll the Cycle's one marine roll, 0..1, shared by every zone
+ *             (ctx.rngFor('hood-weather:C<cycle>:marine'))
  * @param {Function} zr — seeded stream for this zone this Cycle
  * @return {Object} { type, temp, visibility, fog, streak, streakType, band: { min, max } }
  */
@@ -124,7 +126,10 @@ function drawZoneWeather_(w, zr) {
   var cMean = (cMin + cMax) / 2, cSd = Math.max(1, width / 6);
   var zMean = (zMin + zMax) / 2, zSd = Math.max(1, (zMax - zMin) / 6);
   var cityTemp = Number(city.temp);
-  var z = clamp((cityTemp - cMean) / cSd, -3.5, 3.5);
+  // no clamp: a HEAT or COLD front puts the city 5-7 sds off its month's middle,
+  // and the zone sits as far off its own (a wide inland band runs hotter, a
+  // narrow bay band cooler)
+  var z = (cityTemp - cMean) / cSd;
   var own = clamp(Number(w.ownSpread), 0, 1);
   var temp = zMean + zSd * (z * Math.sqrt(1 - own * own) + own * norm());
 
@@ -140,9 +145,13 @@ function drawZoneWeather_(w, zr) {
   var exposure = clamp(Number(w.fogChance) * Number(w.fogReach), 0, 0.95);
   var pFog = clamp(exposure * aff, 0, 0.95);
   if (prevFog && aff > 0) pFog = pFog + (1 - pFog) * WEATHER_FRONT_TRANSITIONS.MARINE.MARINE * exposure;
-  var skyRoll = zr();
+  // one marine roll for the whole city this Cycle (w.marineRoll): the layer comes in
+  // as far as it comes, so a zone fogs only where the more exposed zones do too,
+  // unless it is holding last week's fog
+  var marineRoll = Number(w.marineRoll);
+  if (!(marineRoll >= 0 && marineRoll < 1)) throw new Error('engine.374: drawZoneWeather_ needs this Cycle\'s marineRoll (0..1)');
   var typeRoll = zr();
-  var fog = !wet && skyRoll < pFog;
+  var fog = !wet && marineRoll < pFog;
 
   // the temperature a different sky makes — the model's own MARINE anomaly, −(2 + 5 × strength)
   var skyDelta = 2 + 5 * strength;
@@ -710,6 +719,7 @@ function applyWeatherModel_(ctx) {
   var hoodDials = hoodWeatherDials_(ctx);
   var prevHoodWx = (S.previousCycleState && S.previousCycleState.hoodWeatherTracking) || {};
   var zoneWeek = {};
+  var marineRoll = ctx.rngFor('hood-weather:C' + currentCycle + ':marine')();
   S.hoodWeatherTracking = {};
   S.neighborhoodWeather = {};
   var neighborhoodKeys = getCanonNeighborhoods_(ctx); // engine.148 P2: every hood on the map gets weather
@@ -732,7 +742,8 @@ function applyWeatherModel_(ctx) {
         fogChance: profile.fogChance,
         fogReach: hoodDials.hoodWxFogReach,
         ownSpread: hoodDials.hoodWxOwnSpread,
-        prev: prevHoodWx[zone] || null
+        prev: prevHoodWx[zone] || null,
+        marineRoll: marineRoll
       }, ctx.rngFor('hood-weather:C' + currentCycle + ':' + zone));
       S.hoodWeatherTracking[zone] = { t: zoneWeek[zone].streakType, n: zoneWeek[zone].streak, f: zoneWeek[zone].fog ? 1 : 0 };
     }

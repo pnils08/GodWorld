@@ -1,0 +1,14 @@
+PASS b: the seven visit keys seeded, nothing else added [mayorVisitsOn mayorVisitsPerCycle mayorVisitTopBiz mayorVisitSchoolLift mayorVisitBizPp mayorVisitBondStep mayorVisitBondStart]
+PASS b (off): no visit line on the log
+FAIL a, b: 0 new Engine_Errors
+c C121 visits: 
+FAIL c: two visits on her log
+PASS c: each met citizen's row pairs with hers
+PASS c: no one met is in care, in custody or a minor
+PASS c: not her own employer
+PASS c: her lines on her page
+PASS c: a bond made or stepped with each person she met
+PASS c C121: 0 new Engine_Errors
+c C121 carry: "no-blob"
+FAIL c: the carry holds the school / business lift exactly when one was visited
+READ FAIL 3

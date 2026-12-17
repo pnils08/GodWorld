@@ -57,6 +57,11 @@ const apply = process.argv.includes('--apply');
   if (!apply) return;
 
   const start = ecl.length + 1;
+  // The tab's grid can end at the last row (bench 1710 rows, 2026-12-17): grow it first (e393 lines-live.js pattern).
+  const sh = (await client.spreadsheets.get({ spreadsheetId: id, fields: 'sheets.properties(sheetId,title,gridProperties)' })).data.sheets.find(x => x.properties.title === 'Event_Content_Ledger').properties;
+  const need = start + add.length - 1 - sh.gridProperties.rowCount;
+  console.log('GRID rows ' + sh.gridProperties.rowCount + ', need ' + (start + add.length - 1) + (need > 0 ? ' -> appending ' + need + ' rows' : ' (fits)'));
+  if (need > 0) await client.spreadsheets.batchUpdate({ spreadsheetId: id, requestBody: { requests: [{ appendDimension: { sheetId: sh.sheetId, dimension: 'ROWS', length: need } }] } });
   await client.spreadsheets.values.update({ spreadsheetId: id, range: 'Event_Content_Ledger!A' + start + ':I' + (start + add.length - 1), valueInputOption: 'RAW', requestBody: { values: add } });
   const back = await read();
   const got = back.slice(start - 1, start - 1 + add.length);

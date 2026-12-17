@@ -135,6 +135,7 @@ None.
 - 2026-12-17 — Task 0 map done (two Sonnet wiring passes, claims re-read at the line by es); §Plan shape and acceptance written.
 - 2026-12-17 — agy plan review folded (7 of 7): fire-window fence on the floor, cycle convention, override keeps passed, override ballot kind, from-cycle on the floor, reader list, purse moved to the floor, city-wide gates, approval key group.
 - 2026-12-17 — Open item 1 approved: an unanswered passed motion lapses after 6 Cycles.
+- 2026-12-17 — Tasks 1+2 built (sign / veto, the purse on her desk, the override vote, readers), agy diff SHIP-WITH-FIXES 6 of 6 folded, bench READ PASS (switch off = PROD), PROD @296 stage 161; switched on from C121 on the owner's word. Her approval terms stay sized 0. Open: Task 4 (city-wide), Task 3 (visits — which events).
 - 2026-12-17 — Advisor read folded: switch + from-cycle, run base, short money kept, readers / sizes / treasury / visit counts checked; two items open (§Plan). Acceptance restored (dropped by the Task 0 edit). Quotations and attribution removed from this day's edits.
 - 2026-12-17 — All four mayor shapes approved (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.
 

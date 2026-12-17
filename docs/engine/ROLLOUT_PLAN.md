@@ -114,7 +114,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | civic.55 | The mayor acts in the game: what she does for team and city, now the tracker is back (12-16 'Yes'); map her runs, plan to him | ready | engine-sheet | `output/civic-voice/mayor_open_c119.json` · `utilities/setupCivicLedgerColumns.js:11` |
-| pipeline.136 | Engine audit + world summary + desk signal role review: ruled clean 12-16, keep made and circulated, no change | done-pending-archive | engine-sheet | [[../plans/2026-12-16-audit-and-summary-role-review]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

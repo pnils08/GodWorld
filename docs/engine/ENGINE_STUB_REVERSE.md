@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 187 · **Functions mapped:** 2019 · **S.* fields:** 424 · **Sheets:** 66
+**Files scanned:** 187 · **Functions mapped:** 2026 · **S.* fields:** 424 · **Sheets:** 66
 
 ## S.* / ctx.summary reverse index
 
@@ -78,7 +78,7 @@
 | `S.chaosHitsThisCycle` | `phase04-events/chaosCarsEngine.js::runChaosEvent_` | `phase04-events/chaosCarsEngine.js::runChaosEvent_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 2 |
 | `S.chaosNeighborhoodFold` | `phase04-events/chaosCarsEngine.js::accumulateNeighborhoodFold_`, `phase04-events/chaosCarsEngine.js::resolveChaosNeighborhoodFold_` | `phase04-events/chaosCarsEngine.js::accumulateNeighborhoodFold_`, `phase04-events/chaosCarsEngine.js::resolveChaosNeighborhoodFold_`, `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_` | 2 | 4 |
 | `S.chaosShip` | `phase04-events/chaosCarsEngine.js::runChaosShip_` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 2 |
-| `S.chaosTransit` | `phase04-events/chaosCarsEngine.js::runChaosCarsEngine_`, `phase04-events/chaosCarsEngine.js::runChaosEvent_` | `phase04-events/chaosCarsEngine.js::runChaosEvent_`, `phase04-events/chaosCarsEngine.test.js::reset`, `phase05-citizens/generateCitizensEvents.js::transitChaosTrainHoods_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 2 | 4 |
+| `S.chaosTransit` | `phase04-events/chaosCarsEngine.js::runChaosCarsEngine_`, `phase04-events/chaosCarsEngine.js::runChaosEvent_` | `phase04-events/chaosCarsEngine.js::runChaosEvent_`, `phase04-events/chaosCarsEngine.test.js::reset`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generateCitizensEvents.js::transitChaosTrainHoods_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 2 | 5 |
 | `S.citizenBonds` | _(none)_ | `phase07-evening-media/storyHook.js::storyHookEngine_` | 0 | 1 |
 | `S.citizenEventMemory` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 1 |
 | `S.citizenEvents` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | `phase01-config/godWorldEngine2.js::runCyclePhases_`, `phase01-config/godWorldEngine2.js::runWorldCycleLocked_`, `phase05-citizens/bondEngine.js::ensureBondEngineData_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase06-analysis/economicRippleEngine.js::detectNewRipples_` | 1 | 5 |
@@ -236,7 +236,7 @@
 | `S.hoodFloorWaveCount` | `phase05-citizens/checkForPromotions.js::checkForPromotions_` | _(none)_ | 1 | 0 |
 | `S.hoodHeadcount` | `phase01-config/canonNeighborhoodLoader.js::getHoodHeadcount_` | `phase01-config/canonNeighborhoodLoader.js::getHoodHeadcount_` | 1 | 1 |
 | `S.hoodSpots` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase07-evening-media/buildEveningFood.js::eveningMovedIds_` | 1 | 3 |
-| `S.hoodWeatherTracking` | `phase02-world-state/applyWeatherModel.js::applyWeatherModel_` | `phase02-world-state/applyWeatherModel.js::applyWeatherModel_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 2 |
+| `S.hoodWeatherTracking` | `phase02-world-state/applyWeatherModel.js::applyWeatherModel_` | `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 1 |
 | `S.hookSuppression` | `phase08-v3-chicago/applyCycleRecovery.js::applyCycleRecovery_` | _(none)_ | 1 | 0 |
 | `S.hospitalCensus` | `phase10-persistence/buildCyclePacket.js::persistHospitalLedger_` | _(none)_ | 1 | 0 |
 | `S.hospitalEvents` | `phase04-events/chaosCarsEngine.js::runChaosEvent_`, `phase04-events/generationalEventsEngine.js::runGenerationalEngine_`, `phase05-citizens/applyGameNightMoments.js::sportsInjure_`, `phase05-citizens/applyGameNightMoments.js::sportsReturn_` | `phase04-events/chaosCarsEngine.js::runChaosEvent_`, `phase04-events/generationalEventsEngine.js::runGenerationalEngine_`, `phase05-citizens/applyGameNightMoments.js::sportsBedAlreadyFiled_`, `phase05-citizens/applyGameNightMoments.js::sportsInjure_`, `phase05-citizens/applyGameNightMoments.js::sportsReturn_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_`, …(+2 more) | 4 | 8 |

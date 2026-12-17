@@ -2,7 +2,7 @@
   "generated": "2026-12-17",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 187,
-  "functionsMapped": 2019,
+  "functionsMapped": 2026,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2616,7 +2616,6 @@
         "phase02-world-state/applyWeatherModel.js::applyWeatherModel_"
       ],
       "readers": [
-        "phase02-world-state/applyWeatherModel.js::applyWeatherModel_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
@@ -3185,6 +3184,7 @@
       "readers": [
         "phase04-events/chaosCarsEngine.js::runChaosEvent_",
         "phase04-events/chaosCarsEngine.test.js::reset",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCitizensEvents.js::transitChaosTrainHoods_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]

@@ -4483,6 +4483,7 @@ function generateCitizensEvents_(ctx) {
         if (clk.indexOf('scandal.') === 0) continue; // engine.391: owned by the scandal roll (citizenScandal.js)
         if (clk.indexOf('chaos.') === 0 || clk.indexOf('chaosScene.') === 0) continue; // engine.395: owned by the chaos cars (chaosCarsEngine.js chaosEclPick_)
         if (clk.indexOf('careVisit.') === 0) continue; // engine.404: owned by the small-visit pass (careVisitEngine.js careVisitLine_)
+        if (clk.indexOf('mayorVisit.') === 0) continue; // civic.55 T3: owned by the Mayor's visit pass (mayorVisitEngine.js)
         if (clk.indexOf('crime.victim.') === 0) continue; // engine.398: owned by the victim pass (crimeVictimEngine.js crimeVictimLine_)
         var clLines = contentLedger.lines[clk];
         for (var cli = 0; cli < clLines.length; cli++) {

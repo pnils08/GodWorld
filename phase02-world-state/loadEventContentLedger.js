@@ -83,7 +83,10 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:careVisit': 1,
   // engine.398: crime.victim.* pools, drawn only by the victim pass (crimeVictimEngine.js crimeVictimLine_); the
   // Phase-5 generator skips the prefix (generateCitizensEvents.js), so the lines reach only a victim of the week's crime.
-  'source:crimeVictim': 1
+  'source:crimeVictim': 1,
+  // civic.55 T3: mayorVisit.* pools, drawn only by the Mayor's visit pass (mayorVisitEngine.js); the Phase-5
+  // generator skips the prefix (generateCitizensEvents.js), so the lines reach only her and the person she met.
+  'source:mayorVisit': 1
 };
 
 // Conditions micro-DSL (S289 resolver table — vocab locked to code enums).
@@ -284,7 +287,7 @@ function contentLedgerHashStep_(h, s) {
 // the commute pool's odds are its gate's (transitCommuteMass_) — a pool row never sets them (plan §Design (a)).
 // Kept in step with the generator's owner skips (generateCitizensEvents.js, the ECL injection loop): chaos. / chaosScene.
 // (engine.395), careVisit. (engine.404) and crime.victim. (engine.398) came to main after the e393 cut.
-var CONTENT_LEDGER_POOL_OWNED_ = ['civicRole.', 'lifeEvent.', 'casino.', 'scandal.', 'chaos.', 'chaosScene.', 'careVisit.', 'crime.victim.'];
+var CONTENT_LEDGER_POOL_OWNED_ = ['civicRole.', 'lifeEvent.', 'casino.', 'scandal.', 'chaos.', 'chaosScene.', 'careVisit.', 'crime.victim.', 'mayorVisit.'];
 var CONTENT_LEDGER_POOL_TRANSIT_ = 'occupation.transit';
 var CONTENT_LEDGER_POOL_EXACT_RE_ = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
 var CONTENT_LEDGER_POOL_FAMILY_RE_ = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.\*$/;

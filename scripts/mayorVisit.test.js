@@ -143,4 +143,9 @@ t('wired at both entry points, after the city events', () => {
   assert.strictEqual((src.match(/Phase7-CityEvents'[^\n]*\n[^\n]*\n  safePhaseCall_\(ctx, 'Phase7-MayorVisits'/g) || []).length, 2);
   assert.ok(/ensureCivic55VisitConfig_\(ss\)/.test(src));
 });
+t('the line library takes the pools and keeps them from everyone else', () => {
+  const l = fs.readFileSync(path.join(ROOT, 'phase02-world-state/loadEventContentLedger.js'), 'utf8');
+  assert.ok(/'source:mayorVisit': 1/.test(l) && /'crime\.victim\.', 'mayorVisit\.'\]/.test(l));
+  assert.ok(/if \(clk\.indexOf\('mayorVisit\.'\) === 0\) continue;/.test(fs.readFileSync(path.join(ROOT, 'phase05-citizens/generateCitizensEvents.js'), 'utf8')));
+});
 console.log('mayorVisit: ' + n + ' passed, 0 failed');

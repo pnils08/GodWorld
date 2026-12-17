@@ -103,10 +103,10 @@ Order: 1 → 2 → 4 → 3.
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 0 | Map the four seams at the line | es | done 2026-12-17 (§Plan) |
-| 1 | Signs or vetoes: floor mayor call + typed write; engine landing gate + run start; override ballots + count; vetoed state legal; approval terms | es | not started |
-| 2 | Holds the purse: purse in her call → World_Config; shown on ballots; engine draws signed motions against it | es | not started |
-| 3 | Shows up where it happened: post-CareVisits pass, dials, two-citizen write, bond step; ECL lines approved | es | not started |
-| 4 | Proposes for the whole city: five gates take MAYOR-01; per-hood cost | es | not started |
+| 1 | Signs or vetoes: floor mayor call + typed write; engine landing gate + run start; override ballots + count; vetoed state legal; approval terms | es | live @296 (stage 161), switch on from C121 |
+| 2 | Holds the purse: purse in her call → World_Config; shown on ballots; engine draws signed motions against it | es | live @296 (stage 161), on the floor (F5) |
+| 3 | Shows up where it happened: post-CareVisits pass, dials, two-citizen write, bond step; ECL lines approved | es | live @300 (stage 165), switch off; 35 lines on live |
+| 4 | Proposes for the whole city: five gates take MAYOR-01; per-hood cost | es | live @297 (stage 162) |
 
 ## Acceptance
 
@@ -153,3 +153,4 @@ None.
 - 2026-12-16 — Mapped (es). Weekly-act design rejected; "in the city's week" read held on "Who knows". Waits on his word.
 
 - 2026-12-17 (S876, engine-sheet): T3 agy review folded (5 findings: dial-neutral tag, open businesses only, child areas fold to parent, off means off, execution tests). Lines 35 (33 + two reworded to "family", word for word; five flagged stay out — no data to weigh them). Landed on main at f574e0d1c, seeded off (no repo copies, ruled 12-17). Bench on PROD stage 164 running.
+- 2026-12-17 — Task 3 visits: bench READ PASS (switch off = PROD; on: C121 two school visits, C122 a game and a business visit, carry read and halved, 0 new Engine_Errors); PROD @300 stage 165, switch off; the 35 lines on live ECL. Task table brought to the live state.

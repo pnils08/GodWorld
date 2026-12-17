@@ -58,7 +58,9 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-17 from ~14:15, research-build, engine.374 weather by neighborhood — BOOKED, SANDBOX 1004 IN USE):** a = PROD stage 161, b = + the branch's own diff in 5 engine files (`d012acd1f..a51560c39`, branch e374-hood-weather); each arm one live sync + C121, b also C122. Kit `output/research-build/2026-12-17-e374-bench/`.
+**Bench (2026-12-17 14:40 – 15:05, engine-sheet, civic.55 T4 the Mayor's city-wide motion costs per hood — done, SANDBOX 1004 FREE):** READ PASS 4/4 (her 3-hood park -30M on b, -10M on a; the council's -10M both); a/b: 85 identical, 3 time-only, 6 differ only by her 20M (treasury chain, tracker row), ids and stamps. Restored to stage 161 and resynced. a = PROD stage 161, b = + applyInitiativeImplementationEffects.js at `7ba059ee0`; two planted motions; C121 each. Kit `output/engine-sheet/2026-12-17-c55t4-bench/`.
+
+**Bench (2026-12-17 13:58 – 14:35, research-build, engine.374 weather by neighborhood — done, SANDBOX 1004 FREE):** a = PROD stage 161, b = + the branch's own diff in 5 engine files (`d012acd1f..a51560c39`, branch e374-hood-weather); each arm one live sync + C121, b also C122. Cycle_Weather identical a/b; Neighborhood_Weather 22 rows/Cycle only in b (no duplicate through b's checkpoint resume); World_Config +22 hoodWx rows; 0 new Engine_Errors (b's 2 rows = checkpoint + resume notes). Restored to stage 161, resynced from live, C121–C124 cleared. Kit `output/research-build/2026-12-17-e374-bench/`.
 
 **PROD stage 161 @296 (2026-12-17 13:49, engine-sheet, civic.55 T1+T2; switch on from C121).** History: DEPLOY_HISTORY §PROD.
 

@@ -34,6 +34,10 @@ t('T4 cost: a council motion costs its kind once whatever its hoods; the Mayor\'
   assert.strictEqual(lib.motionCost(m, 'MAYOR-01', 'Dimond, Laurel, Glenview'), park * 3);
   assert.strictEqual(lib.motionCost(m, 'MAYOR-01', ['Dimond', 'Laurel']), park * 2);
   assert.strictEqual(lib.motionCost(m, 'COUNCIL-D1', ['Dimond', 'Laurel']), park);
+  // agy F3: ';' separated and blank-padded hoods count the same in both
+  assert.strictEqual(p('MAYOR-01', 'Dimond; Laurel;; Glenview ;').cost, park * 3);
+  assert.strictEqual(lib.motionCost(m, 'MAYOR-01', 'Dimond; Laurel;; Glenview ;'), park * 3);
+  assert.strictEqual(lib.motionCost(m, ' MAYOR-01 ', 'Dimond, Laurel'), c.civicMotionCost_(m, ' MAYOR-01 ', 'Dimond, Laurel'));
 });
 t('switch off: a pass lands from its vote, as before', () => {
   const r = row();

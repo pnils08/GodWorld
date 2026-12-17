@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const { moldsFromConfigRows, moldLine, treasuryLine, signGoverns, money } = require('../lib/civicMolds');
+const { moldsFromConfigRows, moldLine, treasuryLine, signGoverns, money, motionCost } = require('../lib/civicMolds');
 const VOTES = ['YES', 'NO', 'ABSTAIN'];
 const MAX_TRIES = 24;   // per seat per Cycle: a day of hourly failures, then quiet until the next fire's floor
 const s = v => String(v == null ? '' : v).trim();
@@ -120,7 +120,7 @@ function ballotPrompt(seat, items, moldCfg, districtLines, moneyLine) {
 }
 function ballotPromptVotes_(seat, items, moldCfg, districtLines, moneyLine, overrideBlock) {
   const lines = items.map((it, i) =>
-    (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + (it.office === 'MAYOR-01' ? 'the Mayor, city-wide — it costs its kind once for each neighborhood' : it.office.replace('COUNCIL-', '')) + ') for ' + it.hoods.join(', ') + '.' +
+    (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + (it.office === 'MAYOR-01' ? 'the Mayor, city-wide — it costs its kind once for each neighborhood it names, ' + money(motionCost(moldCfg.molds[it.mold], it.office, it.hoods)) + ' in all' : it.office.replace('COUNCIL-', '')) + ') for ' + it.hoods.join(', ') + '.' +
     (it.why ? ' In their words: ' + it.why.slice(0, 400) : '') + '\n   What it does: ' + moldLine(it.mold, moldCfg.molds[it.mold], moldCfg.failFactor));
   return [
     'The council floor. ' + items.length + ' motion' + (items.length === 1 ? ' is' : 's are') + ' up for a vote at the next Cycle. ' + moldCfg.votesNeeded + ' YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written' + (moldCfg.sign && moldCfg.sign.on ? ' once the Mayor signs it (she may veto; the council can override with ' + moldCfg.sign.overrideVotes + ')' : '') + '; a failed one lands its failed line.',
@@ -231,7 +231,8 @@ async function run(opts) {
   // civic.55 T4: the Mayor brings a city-wide motion while her signature is on; her turf is every hood on the map
   const cmLib = require('../lib/civicMolds');
   const mayorOffice = cmLib.mayorMayPropose(moldCfg) ? (officeMap.offices || []).find(o => s(o.officeId) === 'MAYOR-01') || null : null;
-  const allHoods = mayorOffice ? [...new Set(curMap.map(r => s(r.Neighborhood)).filter(Boolean))] : [];
+  // agy F2: her "all" is the city's one list — the same the move gate expands it to (cron-civic-run reachHoods)
+  const allHoods = mayorOffice ? require('../lib/districtMap').getAllNeighborhoods().slice() : [];
   const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, sign: moldCfg.sign, seats, districtHoods: civicSeat.districtHoods, foldHood: h => slice.foldHood(h, c2p), mayor: mayorOffice, allHoods });
   plan.rejected.forEach(r => log('not on the floor: ' + (r.moveId || r.id) + ' — ' + r.reason));
   if (!plan.items.length) { log('nothing on the floor for C' + cycle + ' — no call, no write.'); return { on: true, items: 0 }; }

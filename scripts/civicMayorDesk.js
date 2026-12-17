@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const { moldsFromConfigRows, moldLine, money, treasuryBalance, signGoverns } = require('../lib/civicMolds');
+const { moldsFromConfigRows, moldLine, money, treasuryBalance, signGoverns, motionCost } = require('../lib/civicMolds');
 const MAX_TRIES = 24;
 const s = v => String(v == null ? '' : v).trim();
 const isMotion = r => s(r.Type).toLowerCase() === 'motion';
@@ -40,6 +40,13 @@ function awaitingSignature(trackerRows, sign) {
     s(r.Stage) !== 'Standing' && signGoverns(sign, r.VoteCycle));
 }
 
+// civic.55 T4 (agy F1): her own city-wide motion costs its kind once per hood — say the whole of it, as it is charged
+function costTotalNote(mold, office, hoods) {
+  if (!mold) return '';
+  const total = motionCost(mold, office, hoods);
+  return total !== mold.cost ? ' In all: ' + money(total) + ' (' + money(mold.cost) + ' for each of its ' + Math.round(total / mold.cost) + ' neighborhoods).' : '';
+}
+
 // PURE. The one question she is asked.
 function deskPrompt(o) {
   const { cycle, balance, purseBefore, items, moldCfg, spentThisWeek, purseNow } = o;
@@ -47,7 +54,7 @@ function deskPrompt(o) {
     const mold = s(r.Mold).toLowerCase();
     return (i + 1) + '. id "' + s(r.InitiativeID) + '" — "' + s(r.Name) + '", brought by ' + (s(r.Proposer) || s(r.ProposingOffice)) + ' for ' + s(r.AffectedNeighborhoods) +
       ', passed at C' + s(r.VoteCycle) + '. ' + (s(r.Notes).split('\n').filter(l => /Passed \d+-\d+/.test(l)).pop() || '') +
-      '\n   What it does: ' + moldLine(mold, moldCfg.molds[mold], moldCfg.failFactor);
+      '\n   What it does: ' + moldLine(mold, moldCfg.molds[mold], moldCfg.failFactor) + costTotalNote(moldCfg.molds[mold], r.ProposingOffice, r.AffectedNeighborhoods);
   });
   return [
     'The Mayor\'s desk, the week after Cycle ' + cycle + '.',
@@ -139,7 +146,7 @@ async function run(opts) {
   if (state.call.tries >= MAX_TRIES) { log(MAX_TRIES + ' calls failed — not asked again this Cycle'); return { on: true, asked: 0 }; }
 
   state.call.tries++;
-  const costOf = id => { const r = tracker.find(x => s(x.InitiativeID) === id); const m = r && moldCfg.molds[s(r.Mold).toLowerCase()]; return m ? require('../lib/civicMolds').motionCost(m, r.ProposingOffice, r.AffectedNeighborhoods) : Infinity; };
+  const costOf = id => { const r = tracker.find(x => s(x.InitiativeID) === id); const m = r && moldCfg.molds[s(r.Mold).toLowerCase()]; return m ? motionCost(m, r.ProposingOffice, r.AffectedNeighborhoods) : Infinity; };
   const purseBefore = state.purse !== null ? state.purse : lastPurse(root, cycle);
   const user = deskPrompt({ cycle, balance, purseBefore, items: open, moldCfg, spentThisWeek: state.spent, purseNow: state.purse });
   const system = civic.readPersonaDir ? civic.readPersonaDir(mayor.agentDir) : '';

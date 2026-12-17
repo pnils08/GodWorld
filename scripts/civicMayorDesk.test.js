@@ -111,6 +111,15 @@ t('Mara promises: the override vote on the Mayor\'s veto closes a ballot promise
   r = mp.validateStatus(ev('YES'), ctx([Object.assign({}, vet, { OverrideBallots: '', OverrideVoteCycle: '' })]), recOf(tied)); assert.ok(/vote was in C999, before the promise/.test(r.why), r.why);
 });
 
+t('deskPrompt (agy F1): her own city-wide motion shows its whole cost, as charged; a council motion shows none extra', () => {
+  const cfg = require('../lib/civicMolds').moldsFromConfigRows(withKeys(baseRows, { civicMotionsOn: 1, civicMayorSignOn: 1, civicMayorSignFromCycle: 121 }));
+  const money = require('../lib/civicMolds').money, park = cfg.molds.park.cost;
+  const txt = desk.deskPrompt({ cycle: 122, balance: 5e8, purseBefore: null, moldCfg: cfg, spentThisWeek: 0, purseNow: null, items: [
+    { InitiativeID: 'INIT-030', Name: 'Parks', Mold: 'park', AffectedNeighborhoods: 'Dimond; Laurel; Glenview', ProposingOffice: 'MAYOR-01', VoteCycle: 122 },
+    { InitiativeID: 'INIT-031', Name: 'Park', Mold: 'park', AffectedNeighborhoods: 'Dimond, Laurel', ProposingOffice: 'COUNCIL-D4', VoteCycle: 122 } ] });
+  assert.ok(txt.includes('In all: ' + money(park * 3) + ' (' + money(park) + ' for each of its 3 neighborhoods).'), txt);
+  assert.strictEqual((txt.match(/In all:/g) || []).length, 1);
+});
 t('councilFloorLines (T4): her city-wide motion is costed once per hood; her record names what she brought, signed, vetoed', () => {
   const run = require('./cron-civic-run');
   const cfgRows = withKeys(baseRows, { civicMotionsOn: 1, civicMayorSignOn: 1, civicMayorSignFromCycle: 121 });

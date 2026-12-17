@@ -62,6 +62,16 @@ t('planFloor (civic.55 T4): with her signature on the Mayor brings a city-wide m
   const prompt = floor.ballotPrompt(seats[0], p.items, Object.assign({ sign: { on: true, overrideVotes: 6 } }, lib.moldsFromConfigRows(cfgRows)), [], '');
   assert.ok(/the Mayor, city-wide — it costs its kind once for each neighborhood/.test(prompt), prompt);
 });
+t('planFloor (agy F3): her signature off, no mayor office is passed — her mold proposal is refused', () => {
+  const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], mayor: null, allHoods: [], moves: [
+    mv('MV-7', 'civic-office-mayor', { title: 'Parks for every neighborhood', category: 'park', reach: 'all' }) ] });
+  assert.deepStrictEqual(p.items.length, 0); assert.deepStrictEqual(p.rejected.map(r => r.moveId), ['MV-7']);
+});
+t('ballot (agy F1): her motion names its whole cost', () => {
+  const m = lib.moldsFromConfigRows(cfgRows);
+  const prompt = floor.ballotPrompt(seats[0], [{ kind: 'vote', key: 'MV-7', title: 'Parks', office: 'MAYOR-01', proposer: 'Avery Santana', hoods: ['Dimond', 'Laurel'], mold: 'park', priorBallots: {} }], m, [], '');
+  assert.ok(prompt.includes(lib.money(m.molds.park.cost * 2) + ' in all'), prompt);
+});
 t('planFloor: one seat files the same program twice in a week — it is on the floor once (G-EC94)', () => {
   const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], moves: [
     mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'] }),

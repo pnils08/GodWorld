@@ -8,7 +8,7 @@
 set -euo pipefail
 MODE=${1:?base|cand|cand2}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
-WT=/root/GodWorld-c55; COMMIT=${COMMIT:?set COMMIT to the reviewed candidate}; MAINREF=main   # main's engine files = PROD stage 163; only the branch's own diff is applied to PROD
+WT=/root/GodWorld; COMMIT=${COMMIT:?set COMMIT to the reviewed candidate}; MAINREF=067fd761c   # main before the visits landed = PROD stage 164 in engine files; only the visits diff is applied to PROD
 NEWFILE=phase05-citizens/mayorVisitEngine.js
 PROD_ID=1hL59VnByrXfWdz6EKZZQ1ss8DH1PFfDT9vVDvmjqHY_pwLyTB_N1iKW5
 BENCH_ID=1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2

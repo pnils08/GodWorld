@@ -12,7 +12,7 @@ const fs = require('fs');
 const sheets = require('/root/GodWorld/lib/sheets');
 const BENCH = '1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA', BENCH_TITLE = 'Sandox_104_c109-live_Simulation_Narrative';
 const LINES = require('./lines.json');
-const LOADER = process.env.LOADER || '/root/GodWorld-c55/phase02-world-state/loadEventContentLedger.js';
+const LOADER = process.env.LOADER || '/root/GodWorld/phase02-world-state/loadEventContentLedger.js';
 const ti = process.argv.indexOf('--target'), target = ti > 0 ? process.argv[ti + 1] : '';
 const apply = process.argv.includes('--apply');
 

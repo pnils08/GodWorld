@@ -1,7 +1,7 @@
 #!/bin/bash
-# civic.55 T3 bench: a = PROD stage 163; b = + the ten visit files at $COMMIT, switch off; c = same, the 35 lines + switch on, C121 then C122.
+# civic.55 T3 bench: a = PROD stage 164; b = + the ten visit files at $COMMIT, switch off; c = same, the 35 lines + switch on, C121 then C122.
 set -uo pipefail
-export BASEMAN=stage163.sha256 COMMIT=${COMMIT:?}
+export BASEMAN=stage164.sha256 COMMIT=${COMMIT:?}
 D=/root/GodWorld/output/engine-sheet/2026-12-17-c55t3-bench; L=$D/logs
 echo "RUN START $(date)"; ok=1
 pass() { grep -q '"verdict": "PASS"' $L/fire-$1.out || grep -q "RESUMED" $L/resume-$1.out 2>/dev/null; }

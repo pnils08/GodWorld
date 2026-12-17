@@ -108,7 +108,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | infrastructure.21 | Model map by class. Reads: Thu 2026-12-17 18:15 cut + credit (Anthony, Hal), Nia's next piece, Fri 12-18 food trial, Tue 12-22 Rachel | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat from the molds, same tools. Selena on main 12-16, first live Tue 2026-12-22. Next: Marbury's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
-| engine.374 | Weather by neighborhood: built + agy fold on e374-hood-weather (picture ok 12-17). Next: sandbox A/B, then PROD | in-progress | research-build | [[../plans/2026-12-17-engine-374-weather-by-neighborhood]] |
+| engine.374 | Hood weather LIVE @298 (stage 163). Read C121 Sun 2026-12-20: 22 Neighborhood_Weather rows, +22 settings. Storms/floods by zone built (T9), bench next | in-progress | research-build | [[../plans/2026-12-17-engine-374-weather-by-neighborhood]] |
 | pipeline.137 | Jax the paper's counterweight: job paragraph + the week's paper, sports, evening, UNDOCKED on his record (12-17). Read Wed 2026-12-23 18:15, he grades | in-progress | research-build | [[../plans/2026-12-17-jax-the-counterweight]] |
 | civic.55 | Mayor in the council game: T1/T2 @296, T4 @297 live; read C121, C122. Next: T3 visits (built, off) — load lines, bench, switch | in-progress | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
 

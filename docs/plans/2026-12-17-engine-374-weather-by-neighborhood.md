@@ -128,9 +128,9 @@ All eight were CLEAR-front late-winter / early-spring weeks. C117-C118: fog on t
 | 3 | Record (`recordCycleWeather.js` `recordNeighborhoodWeather_`); docs: SHEETS_MANIFEST, SCHEMA_HEADERS, SPREADSHEET, auditSheetHeaders + contract test, stub maps | rb | done (branch) |
 | 4 | Reader (`buildEnvironmentSlice.js`, `dumpBeatTabs.js`) | rb | done (branch) |
 | 5 | Tests: `scripts/engine374HoodWeather.test.js` (27), `scripts/beatSlices.test.js` (+5), `phase09-digest/finalizeCycleState.test.js` (+3) | rb | done (branch) |
-| 6 | Sandbox proof: one fire from a live sync, arm a = PROD, arm b = this branch; compare tabs (only Neighborhood_Weather new, World_Config +22 rows; S.weather / Cycle_Weather identical) | es / rb | not started |
+| 6 | Sandbox proof: one fire from a live sync, arm a = PROD, arm b = this branch; compare tabs (only Neighborhood_Weather new, World_Config +22 rows; S.weather / Cycle_Weather identical) | es / rb | done 2026-12-17 (`output/research-build/2026-12-17-e374-bench/RESULTS.md`) |
 | 7 | Mike looks at the picture; the band seeds and fog reach are World_Config values he can change | Mike | not started |
-| 8 | Deploy, first live fire, `node scripts/regenSchemaHeaders.js`, read Neighborhood_Weather back (22 rows) | rb | not started |
+| 8 | Deploy, first live fire, `node scripts/regenSchemaHeaders.js`, read Neighborhood_Weather back (22 rows) | rb | deployed 2026-12-17 @298 stage 163; read at C121 |
 
 ## Acceptance
 

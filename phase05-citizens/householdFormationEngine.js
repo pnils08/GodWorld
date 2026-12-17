@@ -1315,7 +1315,7 @@ function processDivorces_(ctx, households, cycle) {
     ctx.summary.storyHooks = ctx.summary.storyHooks || [];
     ctx.summary.storyHooks.push({
       hookType: 'CITIZEN_DIVORCED', severity: 4, priority: 3,
-      description: who + ' divorced in ' + (hood || 'the city') + ' after a hard stretch (' + names.join(', ') + ')',
+      description: who + ' divorced in ' + (hood || 'the city') + ' (' + names.join(', ') + ')',
       cycleGenerated: cycle, neighborhood: hood, domain: 'COMMUNITY', text: who + ' divorced'
     });
     if (typeof recordRipple_ === 'function') {
@@ -1680,7 +1680,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
       }
       if (typeof queueAppendIntent_ === 'function' && gr.head) {
         queueAppendIntent_(ctx, 'LifeHistory_Log', [ctx.now, gr.head, '', 'Relief',
-          'received a $' + Math.round(gr.amount) + ' grant from ' + program.name + ' (' + program.initiativeId + ')' + (gr.clearsBuffer ? ' — a year of breathing room in the bank' : ' — a partial, money is still tight'), '', cycle],
+          'received a $' + Math.round(gr.amount) + ' grant from ' + program.name + ' (' + program.initiativeId + ')', '', cycle],
           'engine.259 fund grant', 'civic', 5);
       }
     }

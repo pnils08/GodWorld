@@ -556,8 +556,7 @@ function applyGameNightMoments_(ctx) {
         var nightPool = GAME_NIGHT_POOLS[gameNightBucket_(entry, weeks[team] ? weeks[team].hotCold : '')];
         var nightPos = rng() * nightPool.length;
         text = sportLineFor_(nightPool[Math.floor(nightPos)], team);
-        var moodPool = gameNightMoodLookup_(GAME_NIGHT_MOOD_CLAUSES_, entry.playerMood);
-        if (moodPool) text += ' — ' + moodPool[Math.floor((nightPos - Math.floor(nightPos)) * moodPool.length)];
+        // Removed GAME_NIGHT_MOOD_CLAUSES_ injection: player feelings belong to the wake, not LifeHistory.
       }
       write(ri, route.tag, text, route.tag + '|source:sports|feedNamed|event:' + (entry.eventType || '-') + '|team:' + (team || '-'));
       counts.named++;

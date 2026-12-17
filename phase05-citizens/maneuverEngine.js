@@ -159,7 +159,7 @@ function maneuverGoalPhrase_(goal) {
 
 function maneuverLine_(posture, goal, reason) {
   var g = maneuverGoalPhrase_(goal);
-  if (posture === 'climb') return '[Maneuver-Climb] playing to climb — ' + (reason === 'wake-push' ? 'said so out loud, and meant it' : g);
+  if (posture === 'climb') return '[Maneuver-Climb] ' + (reason === 'wake-push' ? 'wake push' : g);
   if (posture === 'retreat') {
     return '[Maneuver-Retreat] pulling in — ' + (reason === 'standing' ? "the line's standing is near the bar" : 'the debt says so');
   }

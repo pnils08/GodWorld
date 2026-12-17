@@ -1119,7 +1119,7 @@ function processCasinoLedger_(ctx, cycle) {
         lineTag = '[Setback] the slip came back empty — and it was most of what there was: ' + casinoFill_('{stake} on {on}', betOf);
       }
       if (!won && money.debtLevel > (Number(w.debtLevel) || 0) && money.netWorth === 0) {
-        lineTag = '[Setback] the window took the last of it — borrowed to walk home: ' + casinoFill_('{stake} on {on}', betOf);
+        lineTag = '[Setback] net worth emptied and debt rose on the loss: ' + casinoFill_('{stake} on {on}', betOf);
       }
       if (lineTag && iLife >= 0) {
         var line = stamp + ' — ' + lineTag;

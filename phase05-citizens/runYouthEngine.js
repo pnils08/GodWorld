@@ -246,26 +246,16 @@ var YOUTH_TEXTURE_POOLS = {
       'joined the drama club for the wrong reasons and stayed for the right ones'
     ],
     clubs: [
-      'rewrote a text three times before sending it',
       'stayed out until the exact minute of curfew, not one minute past',
       'ran the robotics meeting because the senior was out and nobody else would',
-      'learned to drive in the empty lot on Sunday with a parent gripping the door',
-      'took the first shift at the corner store and came home with sore feet and cash',
-      'spent the whole weekend on a group project that was mostly group'
+      'spent the whole weekend on a group project'
     ],
     civic_participation: [
-      'spoke for two minutes at the council meeting and did not stop shaking until the bus',
-      'registered classmates for the youth advisory board with a clipboard and a grin',
-      'volunteered at the food drive and learned every regular\'s name',
-      'wrote a letter to the Tribune about the bus route and got a reply',
-      'helped run the block cleanup and argued for better trash cans'
+      'volunteered at the neighborhood food drive',
+      'helped run the block cleanup'
     ],
     coming_of_age: [
-      'picked up the first paycheck and stood in the bank line like an adult',
-      'sat for the senior portrait and did not recognize the adult in it',
-      'stayed up past everyone talking about what comes after this',
-      'got the acceptance email at lunch and let the table read it first',
-      'drove alone for the first time and took the long way home on purpose'
+      'stayed up late talking about what comes after school'
     ],
     community_support: [
       'got a ride to practice from a neighbor when the week fell apart',
@@ -640,7 +630,7 @@ function getGenericYouth_(ss) {
 
     // engine.67 step 4 (S325, caught live on bench C109): gate was deceased-only —
     // a pending citizen drew youth-civic_participation. The gone draw nothing.
-    if (age >= YOUTH_EVENT_LIMITS.MIN_AGE && age <= YOUTH_EVENT_LIMITS.MAX_AGE &&
+    if (age >= YOUTH_EVENT_LIMITS.MIN_AGE && age <= 17 &&
         status !== 'deceased' && status !== 'inactive' && status !== 'traded' && status !== 'pending') {
       result.push({
         id: citizenId,
@@ -731,7 +721,7 @@ function getNamedYouth_(ctx) {
 
     // engine.67 step 4 (S325, caught live on bench C109): gate was deceased-only —
     // a pending citizen drew youth-civic_participation. The gone draw nothing.
-    if (age >= YOUTH_EVENT_LIMITS.MIN_AGE && age <= YOUTH_EVENT_LIMITS.MAX_AGE &&
+    if (age >= YOUTH_EVENT_LIMITS.MIN_AGE && age <= 17 &&
         status !== 'deceased' && status !== 'inactive' && status !== 'traded' && status !== 'pending') {
       result.push({
         id: citizenId,

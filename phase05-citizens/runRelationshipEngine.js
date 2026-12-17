@@ -320,15 +320,7 @@ function runRelationshipEngine_(ctx) {
 
   // Oakland-specific
 
-  // Minor holidays
-  if (holiday === "Valentine") {
-    holidayRels.push("exchanged Valentine's greetings with someone special");
-    holidayRels.push("felt romantic energy in social interactions");
-  }
-  if (holiday === "MothersDay" || holiday === "FathersDay") {
-    holidayRels.push("honored family bonds on the holiday");
-    holidayRels.push("called a parent to express appreciation");
-  }
+  // Removed ungated Valentine / MothersDay / FathersDay romance & living-parent claims.
 
   // ═══════════════════════════════════════════════════════════════════════════
   // FIRST FRIDAY EVENTS (NEW v2.3)
@@ -440,6 +432,11 @@ function runRelationshipEngine_(ctx) {
       var relStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (relStatus === "deceased" || relStatus === "inactive" || relStatus === "traded" || relStatus === "pending") continue;
       if (typeof careGroupOf_ === 'function' && careGroupOf_(relStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
+    }
+    var iBirthRel = idx("BirthYear");
+    if (iBirthRel >= 0 && row[iBirthRel] && typeof simYearOf_ === 'function') {
+      var relAge = simYearOf_(ctx) - Number(row[iBirthRel]);
+      if (!isNaN(relAge) && relAge < 18) continue; // minors belong in runYouthEngine_, not adult social/romance pools
     }
 
     // ═══════════════════════════════════════════════════════════════════════

@@ -358,22 +358,7 @@ function textureTriggerEngine_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
   // NEIGHBORHOOD-SPECIFIC TEXTURES
   // ═══════════════════════════════════════════════════════════════════════════
-  var neighborhoodTextures = [
-    { key: 'local_gathering', reason: 'Small gathering in the neighborhood' },
-    { key: 'street_noise', reason: 'Elevated street noise' },
-    { key: 'foot_traffic', reason: 'Increased foot traffic' },
-    { key: 'quiet_block', reason: 'Unusually quiet block' },
-    { key: 'sidewalk_activity', reason: 'Sidewalk cafes and shops busy' },
-    { key: 'dog_walkers', reason: 'Dog walkers out in numbers' }
-  ];
-
-  for (var ni = 0; ni < neighborhoods.length; ni++) {
-    var n = neighborhoods[ni];
-    if (rng() < neighborhoodTextureRate) {
-      var texture = neighborhoodTextures[Math.floor(rng() * neighborhoodTextures.length)];
-      cappedPush(makeTrigger('COMMUNITY', n, texture.key, texture.reason, 'low'));
-    }
-  }
+  // Removed RNG-only neighborhoodTextures (sidewalk cafes / dog walkers rolled with zero data check).
 
   ctx.summary.textureTriggers = triggers;
 

@@ -987,17 +987,7 @@ function formatCitizenForMediaRoom(identifier) {
     lines.push('');
   }
   
-  lines.push('VOICE: ' + profile.voice);
-  lines.push('CURRENT MOOD: ' + profile.sentiment);
-  lines.push('');
-  
-  if (profile.currentConcerns.length > 0) {
-    lines.push('CURRENT CONCERNS:');
-    for (var c = 0; c < profile.currentConcerns.length; c++) {
-      lines.push('  - ' + profile.currentConcerns[c]);
-    }
-    lines.push('');
-  }
+  // Removed VOICE / CURRENT MOOD / CURRENT CONCERNS stereotypes (derived from citywide sentiment & hood clichés).
   
   if (profile.history.length > 0) {
     lines.push('LIFE HISTORY (' + profile.history.length + ' events):');

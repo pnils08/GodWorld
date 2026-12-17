@@ -317,8 +317,8 @@ function citizenSpotLines_(spot) {
   var streak = Number(spot.streak) || 0;
   if (streak >= 2) line('has watched <Name> go quiet lately', 'quiet', false);
   if (Number(spot.shed) > 0) line('heard <Name> let some staff go', 'shed', false);
-  if ((Number(spot.prevStreak) || 0) >= 2 && streak === 0) line('was glad to see <Name> steadier again', 'recovery', true);
-  if (spot.lift) line('felt a lift at <Name> after the win', 'lift', true);
+  if ((Number(spot.prevStreak) || 0) >= 2 && streak === 0) line('<Name> was busier again after a quiet stretch', 'recovery', true);
+  if (spot.lift) line('<Name> drew a lively post-game crowd', 'lift', true);
   return out;
 }
 
@@ -2538,14 +2538,7 @@ function generateCitizensEvents_(ctx) {
     // — city-relative texture signals, momentum, housing pressure — so the
     // S296 flat-weight-only rule lifts and these earn experience-weighting
     // like the crime carry.)
-    var traj = (st.trajectory || '').toLowerCase();
-    var tMom = (st.trajectoryMomentum === null || st.trajectoryMomentum === undefined || st.trajectoryMomentum === '') ? NaN : Number(st.trajectoryMomentum);   // engine.356 gap: missing momentum is no intensity, not 'falling hard'
-    var mi = isNaN(tMom) ? 0 : Math.abs(tMom - 5) / 5; // distance from neutral → intensity 0..1
-    // engine.214 8a Cut B: the citizen's reaction to the hood (hoodReactionSet_), same total mass.
-    var reactions = hoodReactionSet_(traj, pw(1.1, mi) + pw(1.0, mi), neighborhood);
-    for (var rxi = 0; rxi < reactions.length; rxi++) {
-      pool.push(makeEntry(reactions[rxi].text, reactions[rxi].tags, reactions[rxi].weight, false));
-    }
+    // HOOD_REACTIONS_ removed: relative-mean trajectory complaints/feelings belong to the wake, not engine LifeHistory.
 
     // engine.403 (ruled 2026-12-12): the hood's housing number is how wanted the hood is, and it does not count
     // against the people who live there. The two rent lines that fired here at dialHoodPressureBar ("compared rent
@@ -2558,10 +2551,6 @@ function generateCitizensEvents_(ctx) {
     var carry = (S.crimeByNeighborhood && S.crimeByNeighborhood[neighborhood]) || 0;
     if (carry >= 1) {
       var ci = Math.min(1, carry / 3);
-      pool.push(makeEntry("took a different route home after the recent break-ins around " + neighborhood,
-        ["source:nbhdState", "state:watchful"], pw(1.1, ci), false));
-      pool.push(makeEntry("counted the register twice before closing up, just in case",
-        ["source:nbhdState", "state:watchful", "act:shift"], pw(1.0, ci), false));
       pool.push(makeEntry("swapped stories with a neighbor about what got taken up the block",
         ["source:nbhdState", "state:watchful"], pw(1.0, ci), false));
     }
@@ -2621,17 +2610,21 @@ function generateCitizensEvents_(ctx) {
   // =========================================================================
   // engine.350 Task 15: each line carries its sign (Faith is graded-only); every one is signed, so the
   // faith-exposure count below the admission is unchanged.
-  function faithPool_(neighborhood) {
+  function faithPool_(neighborhood, popId) {
     var pool = [];
     var evs = (S.faithEvents && S.faithEvents.events) || [];
     if (!evs.length || !neighborhood) return pool;
+    var memberOrg = popId ? congregationFor_(popId) : '';
     for (var fi = 0; fi < evs.length && pool.length < 2; fi++) {
       var fev = evs[fi];
       if (!fev || fev.neighborhood !== neighborhood) continue;
       var orgName = fev.organization || "a local congregation";
       var orgBiz = (fev.organization && S.bizIdByName) ? S.bizIdByName[fev.organization] : "";
+      var isMember = !!(memberOrg && fev.organization && String(memberOrg).toLowerCase() === String(fev.organization).toLowerCase());
       if (fev.eventType === 'holy_day') {
-        pool.push(makeEntry("joined the " + (fev.holyDay || "holy day") + " observance at " + orgName,
+        pool.push(makeEntry(isMember
+          ? ("joined the " + (fev.holyDay || "holy day") + " observance at " + orgName)
+          : ("passed " + orgName + " during its " + (fev.holyDay || "holy day") + " observance"),
           ["source:faith", "faith:holy-day", "dial:warmth:up", "act:service"], 1.15, false));
       } else if (fev.eventType === 'community_program') {
         pool.push(makeEntry("stopped by a community program run out of " + orgName,
@@ -2640,11 +2633,13 @@ function generateCitizensEvents_(ctx) {
         pool.push(makeEntry("pitched in with " + orgName + "'s response effort",
           ["source:faith", "faith:crisis-response", "dial:warmth:up", "act:service"], 1.15, false));
       } else if (fev.eventType === 'outreach') {
-        pool.push(makeEntry("was welcomed by an outreach table from " + orgName,
+        pool.push(makeEntry("passed an outreach table from " + orgName,
           ["source:faith", "faith:outreach", "dial:warmth:up", "act:service"], 1.0, false));
-      } else {
-        pool.push(makeEntry("caught a notable service at " + orgName,
+      } else if (isMember) {
+        pool.push(makeEntry("attended a service at " + orgName,
           ["source:faith", "faith:service", "dial:composure:up", "act:service"], 1.0, false));
+      } else {
+        continue;
       }
       if (orgBiz) pool[pool.length - 1].tags.push("place:" + orgBiz); // engine.356: the line names the congregation; the ledger holds it
     }
@@ -2678,118 +2673,18 @@ function generateCitizensEvents_(ctx) {
   // a child). A source keeps the draw mass it had (DOMAIN_MOMENT_MASS_LINES_): more lines split the same share.
   var DOMAIN_MOMENT_MASS_LINES_ = 8;   // a source draws as eight lines at 0.9, however many it holds
   var DOMAIN_MOMENTS = {
-    "source:familyLife": [
-      ["checked in with a relative", "dial:family:up"],
-      ["found a forgotten photograph tucked in a book and sat with it a while", "dial:warmth:up"],
-      ["cooked an old family recipe from memory, mostly getting it right", "dial:family:up"],
-      ["played a relative's voicemail twice before saving it again", "dial:family:up"],
-      ["spent the evening sorting a box of things that used to be someone's", "dial:family:up"],
-      ["wrote half a letter to family, then decided to call instead", "dial:family:up"],
-      ["retold an old family story and caught a detail they'd never noticed", "dial:warmth:up"],
-      ["smelled something on the stove next door that belonged to childhood", "dial:warmth:up"],
-      ["let a relative's long story run out without asking one question back", "dial:warmth:down"],
-      ["read a relative's good news and felt the small mean pinch before the gladness", "dial:warmth:down"],
-      ["found last year's birthday card still unsent in a drawer and left it there", "dial:warmth:down"]
-    ],
     "source:homeLife": [
-      ["had a quiet moment at home", "dial:composure:up"],
-      ["finally fixed the thing that had been broken for months", "dial:drive:up"],
-      ["reorganized a closet and found something thought lost", "dial:composure:up"],
-      ["couldn't sleep for the wind rattling the window frame", "dial:composure:down"],
-      ["brought home a new plant and picked its spot carefully", "dial:warmth:up"],
-      ["lent a neighbor a tool and got a story back with it", "dial:sociability:up"],
-      ["rearranged the front room and kept walking in to look at it", "dial:openness:up"],
-      ["unpacked a box that had stayed sealed since the last move", "dial:composure:up"],
-      ["heard a knock, stood still in the hallway, and waited for the footsteps to go", "dial:sociability:down"],
-      ["watered every plant in the place but the one that had been a gift", "dial:warmth:down"],
-      ["put the new lamp back in its box and set the old one where it had always been", "dial:openness:down"],
-      ["moved the half-built shelf from the table to the closet, still half-built", "dial:drive:down"]
-    ],
-    "source:reflection": [
-      ["thought about an old friend on the walk home", "dial:warmth:up"],
-      ["wondered if a decision from years back had been the right one", "dial:composure:down"],
-      ["re-read an old journal page and didn't recognize the handwriting mood", "dial:openness:up"],
-      ["couldn't shake a strange dream through the morning coffee", "dial:composure:down"],
-      ["remembered a teacher who'd said one thing that stuck", "dial:openness:up"],
-      ["felt unexpectedly nostalgic at the smell of rain on warm pavement", "dial:warmth:up"],
-      ["realized the week had passed without a single thing worth retelling", "dial:drive:down"],
-      ["caught themselves narrating the day as if telling it to someone gone", "dial:composure:down"],
-      ["went back over an old slight on the walk home and found it had kept every edge", "dial:warmth:down"],
-      ["remembered a kindness never returned and decided it was too late to matter", "dial:warmth:down"],
-      ["caught themselves arguing with a new idea before they had heard the end of it", "dial:openness:down"],
-      ["realized they had told the same three stories all year and wanted no fourth", "dial:openness:down"]
-    ],
-    "source:curiosity": [
-      ["read about something unfamiliar and kept pulling the thread", "dial:openness:up"],
-      ["tried a new recipe that mostly worked", "dial:openness:up"],
-      ["walked a different street home just to see it", "dial:openness:up"],
-      ["spent too long in a bookstore aisle they'd never stopped at", "dial:openness:up"],
-      ["learned a useless, wonderful fact and told two people", "dial:openness:up"],
-      ["started a small project with no deadline and no reason", "dial:openness:up"],
-      ["listened to a style of music they'd always skipped, twice", "dial:openness:up"],
-      ["looked up how something works and came away more amazed, not less", "dial:openness:up"],
-      ["ordered the usual without looking at the board and felt nothing about it", "dial:openness:down"],
-      ["started reading about something unfamiliar and quit at the second paragraph", "dial:openness:down"],
-      ["took the same street home again and never once looked up", "dial:openness:down"],
-      ["skipped past the song they didn't know to get to the one they did", "dial:openness:down"],
-      ["walked by the new place on the corner and decided from the sidewalk it wasn't for them", "dial:openness:down"],
-      ["left the borrowed book on the shelf another week, spine uncracked", "dial:openness:down"],
-      ["heard how something works explained wrong and couldn't be bothered to look it up", "dial:openness:down"]
+      ["had a quiet stretch at home", "dial:composure:up"],
+      ["fixed something around the place that had been broken", "dial:drive:up"],
+      ["reorganized a closet and turned up something thought lost", "dial:composure:up"],
+      ["lent a neighbor a tool", "dial:sociability:up"]
     ],
     "source:communityLife": [
       ["helped someone carry groceries up the block", "dial:warmth:up"],
       ["talked with a stranger long enough to learn a name", "dial:sociability:up"],
       ["recognized a face from years ago across the street", "dial:sociability:up"],
-      ["attended a small local gathering and stayed later than planned", "dial:sociability:up"],
       ["noticed a familiar face missing from the morning routine", "dial:composure:down"],
-      ["traded produce over a fence and came out ahead", "dial:sociability:up"],
-      ["held the door and got a whole conversation for it", "dial:sociability:up"],
-      ["waved at the regulars on the usual route, all present and accounted for", "dial:sociability:up"],
-      ["saw a familiar face across the street and studied a shop window until it passed", "dial:sociability:down"],
-      ["let the phone ring out, watched it stop, and felt the room go quiet", "dial:sociability:down"],
-      ["left a small local gathering after ten minutes by the side door", "dial:sociability:down"],
-      ["nodded at a neighbor's hello and kept walking so it couldn't become a conversation", "dial:sociability:down"],
-      ["took the long way around the block to miss the people on the corner", "dial:sociability:down"],
-      ["watched someone wrestle a heavy bag up the block and stayed where they were", "dial:warmth:down"]
-    ],
-    "source:identity": [
-      ["realized they're becoming more like an older relative — and didn't mind", "dial:composure:up"],
-      ["didn't recognize themselves in an old photograph at first glance", "dial:composure:down"],
-      ["felt quietly proud of how they handled something small", "dial:composure:up"],
-      ["wondered when exactly they became the adult in the room", "dial:composure:up"],
-      ["noticed younger people asking them for advice now", "dial:drive:up"],
-      ["caught their reflection in a shop window and stood a little straighter", "dial:composure:up"],
-      ["said no to something and felt the shape of who they are in it", "dial:integrity:up"],
-      ["kept a small promise to themselves nobody else knew about", "dial:integrity:up"],
-      ["noticed they had stopped saying what they meant to do next", "dial:drive:down"]
-    ],
-    // S280 build item 4 (Kimi intake add, anonymous form): being half-witness
-    // to a stranger's life, turned inward. No cross-citizen wiring — the
-    // stranger stays anonymous; the reflection is the citizen's own.
-    "source:listening": [
-      ["watched someone repair a fence for an hour and wondered when they last finished anything", "dial:drive:down"],
-      ["overheard a goodbye at the corner that sounded permanent, and carried it a block", "dial:composure:down"],
-      ["saw a stranger laugh at their phone and invented the joke all the way home", "dial:openness:up"],
-      ["watched an old man feed pigeons like a ritual and wondered what theirs was", "dial:openness:up"],
-      ["heard a kid explain something to a parent with total authority and grinned", "dial:warmth:up"],
-      ["saw someone running for the bus make it, and felt weirdly invested", "dial:warmth:up"],
-      ["watched a couple argue quietly over groceries and rooted for them anyway", "dial:warmth:up"],
-      ["caught a stranger humming their song and felt briefly, wrongly, known", "dial:sociability:up"],
-      ["saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase", "dial:warmth:down"],
-      ["overheard a neighbor's good news through the wall and turned the radio up", "dial:warmth:down"],
-      ["watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it", "dial:warmth:down"],
-      ["heard laughter from the next table and felt it as something that happens to other people", "dial:sociability:down"],
-      ["listened to someone explain a new way of doing a thing and decided the old way was fine before they finished", "dial:openness:down"]
-    ],
-    // S280 build item 6 (Gemini intake add, content only): the gravity of
-    // routine — autopilot noticed from inside. The dial-locking mechanic was
-    // skipped; these are just the texture of a groove.
-    "source:groove": [
-      ["drove the whole way home without remembering a single turn", "dial:composure:down"],
-      ["realized the same seven meals had rotated for a month, and shrugged", "dial:composure:up"],
-      ["answered 'how's it going' the exact same way for the fifth time this week", "dial:composure:down"],
-      ["noticed the calendar squares all look alike lately, and couldn't decide if that's peace", "dial:composure:down"],
-      ["caught the coffee order coming out of their mouth before deciding to order it", "dial:composure:up"]
+      ["held the door and ended up in a conversation", "dial:sociability:up"]
     ]
   };
   var baseDaily = [];
@@ -2902,20 +2797,14 @@ function generateCitizensEvents_(ctx) {
     }
   }
   if (chaos.length > 0 && !chaosPool.length) {
-    chaosPool.push(makeEntry("felt a subtle shift in the city's tone", ["source:chaos"], 1, false));
+    // removed pure-feeling fallback ("felt a subtle shift in the city's tone")
   }
 
-  // S280 depth-step: sentiment/econ moved from felt-abstractions to observable
-  // street detail (sensory-anchor style rule) — something a citizen can retell
-  // and a desk agent can hang a story on. Tags unchanged.
   var sentimentPool = [];
   if (dynamics.sentiment >= 0.3) {
-    sentimentPool.push(makeEntry("felt uplifted by the city mood", ["source:sentiment", "sentiment:positive"], 1, false));
-    sentimentPool.push(makeEntry("noticed strangers actually holding doors and making eye contact today", ["source:sentiment", "sentiment:positive"], 1, false));
-    sentimentPool.push(makeEntry("caught a busker's tune on the corner and hummed it the rest of the walk", ["source:sentiment", "sentiment:positive", "act:walk"], 0.95, false));
+    sentimentPool.push(makeEntry("noticed strangers holding doors and making eye contact today", ["source:sentiment", "sentiment:positive"], 1, false));
   }
   if (dynamics.sentiment <= -0.3) {
-    sentimentPool.push(makeEntry("felt unsettled by a low hum of tension", ["source:sentiment", "sentiment:negative"], 1, false));
     sentimentPool.push(makeEntry("noticed sidewalk conversations dropping to murmurs as people passed", ["source:sentiment", "sentiment:negative"], 1, false));
     sentimentPool.push(makeEntry("watched a shopkeeper pull the security gate down an hour early", ["source:sentiment", "sentiment:negative"], 0.95, false));
   }
@@ -2976,25 +2865,19 @@ function generateCitizensEvents_(ctx) {
     // both clubs draw these: sport-neutral words (engine.331, codex diff review F2)
     var gnTexts = {
       win: [
-        "watched the finish from a packed bar and walked home in a crowd that didn't want to disperse",
         "heard the block erupt through an open window when the final play landed",
-        "caught the recap at the counter this morning and stayed for the second retelling"
+        "caught the recap at the counter this morning"
       ],
       winStreak: [
-        "heard strangers at the bus stop talking streak numbers like family business",
-        "wore the cap on the morning walk and got three nods before the first coffee",   // engine.390 (builder 2026-12-10): was "to work" — reached the out of work and the retired
-        "watched the kids on the corner re-enact the play twice, arguing the call both times"
+        "heard strangers at the bus stop talking streak numbers",
+        "watched kids on the corner re-enact the play twice, arguing the call both times"
       ],
       loss: [
-        "watched the bar go quiet before the finish and settle the tab early",
-        "turned the game off before the end and told nobody",
-        "avoided the score all morning and got told anyway, twice"
+        "heard the bar down the block go quiet before the finish"
       ],
       // engine.331 (builder 2026-11-06): a cold week has its own night
       coldStreak: [
-        "heard the bus stop arguing over who to blame for the skid",
-        "left the cap at home for the first time in weeks",
-        "watched another loss with the patience wearing thin"
+        "heard the bus stop arguing over who to blame for the skid"
       ]
     }[gnBucket] || [];
     for (var gnt = 0; gnt < gnTexts.length; gnt++) {
@@ -3009,9 +2892,7 @@ function generateCitizensEvents_(ctx) {
     econPool.push(makeEntry("clocked the tip jar sitting emptier than it used to", ["source:economy", "econ:low"], 0.95, false));
   }
   if (econMood >= 65) {
-    econPool.push(makeEntry("sensed optimism about local opportunities", ["source:economy", "econ:high"], 1, false));
     econPool.push(makeEntry("spotted a fresh hiring sign taped up in a storefront window", ["source:economy", "econ:high"], 1, false));
-    econPool.push(makeEntry("heard two neighbors comparing new gigs over a fence", ["source:economy", "econ:high"], 0.95, false));
   }
 
   // S280 build item 5a: initiative outcomes reach kitchen tables. Phase order
@@ -3148,50 +3029,35 @@ function generateCitizensEvents_(ctx) {
 
   // engine.299: each holiday line carries the dial it moves, by what it says.
   var holidayPools = {
-    Thanksgiving: [["prepared for a holiday gathering", "dial:family:up"], ["reflected on things to be grateful for", "dial:warmth:up"], ["helped with meal preparations", "dial:family:up"]],
-    Holiday: [["felt the holiday spirit in the air", "dial:warmth:up"], ["wrapped up last-minute seasonal tasks", "dial:drive:up"], ["enjoyed decorations around town", "dial:outabout:up"]],
-    NewYear: [["reflected on the year past", "dial:openness:up"], ["thought about resolutions ahead", "dial:drive:up"], ["felt the fresh-start energy of the year's first Cycle", "dial:drive:up"]],
-    NewYearsEve: [["made plans for the evening countdown", "dial:sociability:up"], ["felt anticipation for the new year", "dial:openness:up"], ["prepared for celebration", "dial:sociability:up"]],
-    Valentine: [["noticed Valentine's displays around town", "dial:outabout:up"], ["thought about loved ones", "dial:warmth:up"], ["felt the romantic atmosphere", "dial:warmth:up"]],
-    Halloween: [["noticed spooky decorations around town", "dial:outabout:up"], ["saw costumes appearing early", "dial:openness:up"], ["felt the playful autumn spirit", "dial:openness:up"]],
-    Easter: [["noticed spring celebrations around town", "dial:outabout:up"], ["enjoyed the seasonal atmosphere", "dial:outabout:up"], ["saw families gathering", "dial:family:up"]],
-    MothersDay: [["thought about family connections", "dial:family:up"], ["noticed families gathering", "dial:family:up"], ["felt grateful for maternal figures", "dial:warmth:up"]],
-    FathersDay: [["thought about family bonds", "dial:family:up"], ["noticed families celebrating", "dial:family:up"], ["felt grateful for paternal figures", "dial:warmth:up"]]
+    Thanksgiving: [["noticed holiday traffic building on the avenue", "dial:outabout:up"]],
+    Holiday: [["wrapped up last-minute seasonal errands", "dial:drive:up"], ["saw holiday decorations going up around town", "dial:outabout:up"]],
+    NewYear: [["saw New Year signage around the block", "dial:outabout:up"]],
+    NewYearsEve: [["saw crowds gathering for the New Year's Eve countdown", "dial:outabout:up"]],
+    Valentine: [["noticed Valentine's displays around town", "dial:outabout:up"]],
+    Halloween: [["noticed spooky decorations around town", "dial:outabout:up"], ["saw costumes appearing early", "dial:openness:up"]],
+    Easter: [["noticed spring celebrations around town", "dial:outabout:up"], ["saw families gathering", "dial:family:up"]],
+    MothersDay: [["noticed families gathering around town", "dial:family:up"]],
+    FathersDay: [["noticed families celebrating around town", "dial:family:up"]]
   };
 
-  // engine.350: each First Friday line carries its own sign, by what it says. All six were sociability up
-  // (236 lines in the stage-54 bench's ten Cycles, none down): a gallery looked at is a night out, an artist
-  // found is something new, and only the crowd is company. The night's other side is written too: both are
-  // nights someone went (the pool reaches every adult in the city and its draw rides out-and-about, so a
-  // line about staying in, or about living near the galleries, does not belong here). The pool keeps the
-  // mass its six lines had at 1.2.
   var firstFridayLines = [
     ["checked out First Friday galleries", "dial:outabout:up"],
-    ["enjoyed the art walk atmosphere", "dial:outabout:up"],
-    ["felt the creative energy of First Friday", "dial:openness:up"],
     ["wandered through open studios", "dial:openness:up"],
     ["discovered new local artists", "dial:openness:up"],
-    ["soaked in the community arts scene", "dial:sociability:up"],
-    ["ran into half the block at the art walk and came home hoarse", "dial:sociability:up"],
-    ["went to the art walk alone, spoke to no one, and left before the music started", "dial:sociability:down"],
-    ["stood at the back of a crowded gallery, decided none of it was for them, and went home", "dial:openness:down"]
+    ["ran into neighbors at the First Friday art walk", "dial:sociability:up"]
   ];
   var firstFridayPool = [];
   for (var ffi = 0; ffi < firstFridayLines.length; ffi++) {
     firstFridayPool.push(makeEntry(firstFridayLines[ffi][0], ["source:firstFriday", firstFridayLines[ffi][1]], 1.2 * 6 / firstFridayLines.length, false));
   }
 
-  var creationDayTexts = ["felt a sense of belonging in Oakland", "reflected on roots in the community", "appreciated the city's foundational spirit", "felt connected to Oakland's story"];
   var creationDayPool = [];
-  for (var cdi = 0; cdi < creationDayTexts.length; cdi++) {
-    creationDayPool.push(makeEntry(creationDayTexts[cdi], ["source:creationDay", "dial:warmth:up"], 1.1, false));   // engine.299: belonging
-  }
 
   var sportsSeasonPools = {
-    championship: ["felt championship energy in the air", "followed the late-stage run closely", "sensed the city's sports excitement"],
-    playoffs: ["followed postseason updates closely", "felt the tense momentum of elimination games", "hoped for a deep run"],
-    "post-season": ["followed postseason updates closely", "felt the tense momentum of elimination games", "hoped for a deep run"],
-    "late-season": ["watched the late-season race unfold", "felt the late-season intensity", "followed standings closely"]
+    championship: ["saw championship banners going up around town"],
+    playoffs: ["saw playoff schedules posted in shop windows"],
+    "post-season": ["saw postseason schedules posted in shop windows"],
+    "late-season": ["saw late-season standings posted at the corner shop"]
   };
 
   var basePoolRaw = baseDaily.concat(seasonal, weatherPool, chaosPool, sentimentPool, econPool, civicNewsPool);
@@ -3295,6 +3161,7 @@ function generateCitizensEvents_(ctx) {
     function add(kind, pop, bondType) {
       if (!pop || pop === self || !ix.live[pop]) return;
       if (ix.minor[pop] && !minorFitsLine_(pop, lineTags)) return;
+      if (childLine_(lineTags) && !ix.minor[pop]) return; // with.child lines must name a minor, never an adult spouse/roommate
       if (!kind) return;
       // engine.380 R5 ("Working trades only"): an athlete is never the coworker on a shift line — the partner gets the
       // line too (shared:both), and the drawer's own clock is the row's `clock!=game` term
@@ -3597,22 +3464,15 @@ function generateCitizensEvents_(ctx) {
   var HH_CRISIS_CHANCE = 0.0025;
   var HH_QUIET_POOL = [
     "the whole household ended up in the kitchen at once and nobody left for an hour",
-    "a board game came off the shelf and old rivalries resumed where they'd paused",
+    "a board game came off the shelf for the evening",
     "everyone's week landed on the table over one long dinner",
-    "a movie nobody picked first became the one they all quoted for days",
-    "the household spent a whole morning on the stoop watching the street go by",
     "leftovers night turned into everyone cooking their one specialty at once",
-    "an old photo album surfaced and the evening went where it wanted",
     "a walk that started as errands turned into the long way home together"
   ];
   var HH_CRISIS_POOL = [
-    "a burst pipe at dawn had the whole household hauling buckets and laughing about it by dark|crisis",
-    "a health scare pulled everyone home early — it passed, but the house held its breath together|crisis",
-    "a kitchen fire scorched one wall and rearranged everyone's week — nobody hurt, nothing the same|crisis",
-    "word of a windfall reached the house and the whole household argued joyfully about what it meant|celebration",
-    "an anniversary dinner grew past the table until half the block seemed to be in the kitchen|celebration",
-    "a relative's surprise visit turned an ordinary week into the one they'd all retell|celebration",
-    "good news landed for one of them and the whole house wore it for days|celebration"
+    "a burst pipe at dawn had the whole household hauling buckets|crisis",
+    "a health scare pulled everyone home early — it passed|crisis",
+    "a kitchen fire scorched one wall and rearranged everyone's week — nobody hurt|crisis"
   ];
   if (iHousehold >= 0) {
     var hhMembers = Object.create(null); // HouseholdId -> [rowIndex]
@@ -3990,7 +3850,7 @@ function generateCitizensEvents_(ctx) {
         pool.push(makeEntry(lcLines[lcl], mergeTags(["source:chaos", "chaos:local"], calendarTags), 1.35, false));
       }
       var hhId = (iHousehold >= 0) ? String(row[iHousehold] || "").trim() : "";
-      if (hhId) {
+      if (hhId && typeof hhMembers === 'object' && hhMembers && hhMembers[hhId] && hhMembers[hhId].length >= 2) {
         var hhHandle = String(lcEv.subtype || lcEv.domain || "commotion").toLowerCase();
         var hhVariants = [
           "rode it out together at home when the " + hhHandle + " hit the block",
@@ -4005,7 +3865,7 @@ function generateCitizensEvents_(ctx) {
     }
 
     // engine.33 T9: faith fan-out (this cycle's faith events in THIS hood)
-    var faithFanPool = faithPool_(neighborhood);
+    var faithFanPool = faithPool_(neighborhood, popId);
     for (var ffi = 0; ffi < faithFanPool.length; ffi++) {
       pool.push(makeEntry(faithFanPool[ffi].text, mergeTags(faithFanPool[ffi].tags, calendarTags), faithFanPool[ffi].weight, false));
     }
@@ -4089,16 +3949,11 @@ function generateCitizensEvents_(ctx) {
     // its five lines had.
     if (status === "retired") {
       var retiredPool = [
-        ["took the long morning walk that used to be a commute", "dial:outabout:up"],
-        ["gave a whole afternoon to a hobby without once checking the clock", "dial:openness:up"],
-        ["dispensed advice at the hardware store — unsolicited, graciously received", "dial:sociability:up"],
-        ["watched the morning rush from the good bench, coffee in hand, exempt", "dial:composure:up"],
-        ["volunteered an hour and accidentally stayed three", "dial:warmth:up"],
-        ["picked up the phone to tell the old crew something and remembered there was nothing to report", "dial:sociability:down"],
-        ["let the afternoon go by without finding one thing that needed them", "dial:drive:down"]
+        ["gave an afternoon to a hobby", "dial:openness:up"],
+        ["volunteered an hour in the neighborhood", "dial:warmth:up"]
       ];
       for (var rpi = 0; rpi < retiredPool.length; rpi++) {
-        pool.push(makeEntry(retiredPool[rpi][0], mergeTags(["source:retirement", retiredPool[rpi][1]], calendarTags), 5 / retiredPool.length, false));
+        pool.push(makeEntry(retiredPool[rpi][0], mergeTags(["source:retirement", retiredPool[rpi][1]], calendarTags), 2 / retiredPool.length, false));
       }
     }
 
@@ -4135,32 +3990,8 @@ function generateCitizensEvents_(ctx) {
     // (seams Task 6). A citizen occasionally forms an opinion about a named
     // public figure. The LINE is a normal ambient event (source:bias ->
     // Civic Perception {sociability:2}); the OPINION rides machine tags ->
-    // S.biasIntents at emit time, drained into MemoryRegisters.biases by the
-    // Phase-9 compressor. Sentiment is bias-local — NEVER dials (B1 invariant).
-    // Sign + figure drawn per-citizen via ctx.rng: deterministic per cycle.
-    if (publicFigures.length && chanceHit(0.15)) {
-      var bFig = publicFigures[Math.floor(roll() * publicFigures.length)];
-      if (bFig && bFig.popId !== String(popId).trim().toUpperCase()) {
-        var bSign = chanceHit(0.5) ? 1 : -1;
-        var bTags = ["source:bias", "biasTarget:" + bFig.name, "biasSign:" + bSign];
-        if (bSign > 0) {
-          pool.push(makeEntry("heard " + bFig.name + "'s name come up at the counter and found themselves taking their side", mergeTags(bTags, calendarTags), 1.0, false));
-          pool.push(makeEntry("read the latest on " + bFig.name + " over coffee and decided they liked what they saw", mergeTags(bTags, calendarTags), 0.95, false));
-        } else {
-          pool.push(makeEntry("heard " + bFig.name + "'s name twice in one day and decided they didn't much care for them", mergeTags(bTags, calendarTags), 1.0, false));
-          pool.push(makeEntry("read one more story about " + bFig.name + " and quietly made up their mind", mergeTags(bTags, calendarTags), 0.95, false));
-        }
-      }
-    }
-
-    // engine.38 B3 read (seams Task 9): unlived echo joins the pool when the
-    // recent life rhymes with a stored branch. chanceHit(0.3) keeps it rare —
-    // and the rng draw is data-gated (only citizens with a non-blank register
-    // reach it), so pre-fill cycles are byte-identical to pre-Task-9 replays.
-    if (iMemReg >= 0 && row[iMemReg] && chanceHit(0.3)) {
-      var echoEntry = unlivedEchoEntry_(String(row[iMemReg]), row[iLife] ? String(row[iLife]) : "");
-      if (echoEntry) pool.push(makeEntry(echoEntry.text, mergeTags(echoEntry.tags, calendarTags), echoEntry.weight, false));
-    }
+    // Removed coin-flip publicFigures opinion / S.biasIntents and unlivedEchoEntry_ pure-regret thoughts:
+    // citizens form opinions and reflections at wake, not from engine coin flips.
     var agp = agePoolFor_(lifeState ? lifeState.band : ageGroup); // engine.67: child/teen draw their own lives
     for (var agi = 0; agi < agp.length; agi++) {
       pool.push(makeEntry(agp[agi].text, mergeTags(agp[agi].tags, calendarTags), agp[agi].weight, false));
@@ -4205,11 +4036,9 @@ function generateCitizensEvents_(ctx) {
     // engine.299 Task 4 (builder 2026-10-18: events that fire if they have debt at a certain level): the stretched
     // lines open on the row's own DebtLevel (≥ 4, the plan's bar; the default at 6 is engine.276's), not on the
     // migration engine's DisplacementRisk — a real-Oakland displacement premise is not a fact about this citizen.
-    var displRisk = 0;   // engine.411 (builder 2026-12-14: "Retire it"): the DisplacementRisk column is no longer written; the DSL field `displacement` stays parseable and reads 0 (0 live line-library rows use it)
+    var displRisk = 0;   // engine.411: DisplacementRisk column retired
     var debtLvl = (iDebtLevel >= 0 && row[iDebtLevel] !== "" && row[iDebtLevel] != null) ? Number(row[iDebtLevel]) : null;
-    if (debtLvl !== null && debtLvl >= 4) {
-      pool.push(makeEntry("noticed the listing price on a place like theirs and read it twice", mergeTags(["source:economy", "econ:tight", "debt:high"], calendarTags), 1.1, false));
-    }
+    // Removed mint-rolled DebtLevel>=4 listing-price line (fired on wealthy homeowners).
 
     // S280 depth-step: bond texture names the actual counterpart when the
     // ledger has a name ("traded words with Marcus Webb" seeds a story;
@@ -4325,39 +4154,13 @@ function generateCitizensEvents_(ctx) {
       }
     }
 
-    if (typeof getWeatherEvent_ === "function" && chanceHit(0.25)) {
-      var weatherEvent = getWeatherEvent_(ctx, true);
-      if (weatherEvent && weatherEvent.text) {
-        pool.push(makeEntry(weatherEvent.text, mergeTags(["source:weather"], calendarTags), 1.05, false));
-      }
-    }
-
-    // engine.70 T-2 (S327): on a transit-disruption cycle, working citizens
-    // can draw a commute line — life-state gated up front (a child doesn't
-    // commute; the engine.67 hard gate below re-checks via source:occupation's
-    // work class). Affected hoods draw harder. No status flips — transit
-    // inconveniences, it doesn't hospitalize.
-    // engine.290 move 6: the gate (same draw, same odds) now produces the
-    // content-ledger flag `transitdisrupted`; the lines are Event_Content_Ledger
-    // rows under PoolKey occupation.transit, held to today's one-line mass
-    // (transitCommuteMass_). A chaos-train hit this cycle (S.chaosTransit, Phase
-    // 4) makes its hood an affected hood even on a cycle with no disruption.
+    // Removed getWeatherEvent_ (25% subjective feelings / citywide flood claims) and
+    // getMediaInfluencedEvent_ (20% subjective news feelings) citizen LifeHistory injections.
     var trainHoods = transitChaosTrainHoods_(S);
     var inTrainHood = trainHoods.indexOf(neighborhood) >= 0;
     var transitDisruptedHit = !!(S.transitState && (S.transitState.disruptionOngoing || inTrainHood) &&
         lifeState && lifeState.working === 'working' &&
         chanceHit((inTrainHood || (S.transitState.affectedHoods || []).indexOf(neighborhood) >= 0) ? 0.30 : 0.12));
-
-    if (typeof getMediaInfluencedEvent_ === "function" && chanceHit(0.2)) {
-      var mediaEvent = getMediaInfluencedEvent_(ctx);
-      // engine.409: the game-week lines 'discussed … with coworkers' need a workplace; 'wore team colors to work' needs work
-      if (mediaEvent && mediaEvent.text && ((/\bcoworkers?\b/i.test(mediaEvent.text) && !coworkers409) || (/\bto work\b/i.test(mediaEvent.text) && !works409))) mediaEvent = null;
-      if (mediaEvent && mediaEvent.text) {
-        // engine.350: the line takes the sign of the news climate it was drawn from (mediaFeedbackEngine's own tag)
-        var mediaSign = MEDIA_POOL_SIGN_[mediaEvent.tag];
-        pool.push(makeEntry(mediaEvent.text, mergeTags(mediaSign ? ["source:media", mediaSign] : ["source:media"], calendarTags), 1.1, false));
-      }
-    }
 
     // engine.38 Design A (seams Task 11): content-ledger pool injection —
     // ADDITIVE-ONLY (S289 collision rule: a poolKey never replaces or
@@ -4508,7 +4311,7 @@ function generateCitizensEvents_(ctx) {
           if (clEntry.placeId && clEntry.placeId.indexOf("PRG-") === 0 && loadPlaceTabs_().progLoaded && !placeTabs_.progIds[clEntry.placeId]) continue;
           // $PROGRAM / $CONGREGATION: offered only where there is one to name
           if (clEntry.slots.indexOf("PROGRAM") >= 0 && !hoodPrograms_(neighborhood, progAskFromTags_(clEntry.tags)).length) continue;
-          if (clEntry.slots.indexOf("CONGREGATION") >= 0 && !congregationFor_(popId)) continue;
+          if ((clEntry.slots.indexOf("CONGREGATION") >= 0 || clk.indexOf("faith.") === 0 || (clEntry.tags && clEntry.tags.indexOf("place:congregation") >= 0)) && !congregationFor_(popId)) continue;
           if (clEntry.slots.indexOf("CONTACT") >= 0 && !hasWith_(popId, citizenBonds, clEntry.tags)) continue; // cut A3: offered only where there is someone to name
           // engine.387: a night slot is offered only where this citizen has a candidate; the list rides the pooled
           // entry (never the shared ledger row), and the compose pick is made from that same list
@@ -4723,15 +4526,8 @@ function generateCitizensEvents_(ctx) {
       }
     }
 
-    // engine.94 Task 3: one reserved grief response may replace the first
-    // ordinary draw. It is rolled only for an active, participating citizen and
-    // is capped structurally at one per Cycle; the probability lives in config.
+    // Removed reservedGriefEntry / GRIEF_RESPONSE_POOL_: internal grief feelings & withdrawal belong to the wake.
     var reservedGriefEntry = null;
-    if (griefState && chanceHit(griefConfig.responseChance)) {
-      var griefDef = GRIEF_RESPONSE_POOL_[Math.floor(roll() * GRIEF_RESPONSE_POOL_.length)];
-      reservedGriefEntry = makeEntry(griefDef.text, mergeTags(griefDef.tags, calendarTags), 1, false);
-    }
-    if (careGrp393 !== 'none') reservedGriefEntry = null;   // engine.393 W3: in care, only their own lines (the roll is taken; an empty care pool left above, before it)
 
     // engine.38 A1-cont (S277): emit a random 1..N atmospheric events for this
     // citizen (was exactly 1). cycleSeen hard-blocks duplicate text within the

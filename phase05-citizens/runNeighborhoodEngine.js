@@ -542,6 +542,10 @@ function runNeighborhoodEngine_(ctx) {
       row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
       assignmentsCount++;
     }
+    if (iBirthYear >= 0 && row[iBirthYear] && typeof simYearOf_ === 'function') {
+      var nbAge = simYearOf_(ctx) - Number(row[iBirthYear]);
+      if (!isNaN(nbAge) && nbAge < 18) continue; // minors keep neighborhood assignment above, skip adult bar/parking/commute events
+    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // DRIFT CHANCE INFLUENCED BY CONDITIONS

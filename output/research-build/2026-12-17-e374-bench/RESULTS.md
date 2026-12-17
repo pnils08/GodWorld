@@ -14,4 +14,4 @@ a = PROD stage 161; b = stage 161 + the branch's own diff in 5 engine files (d01
 
 **Not proven on the bench:** both weeks were all-mild — fog, a held fog, and a fog week's hood rows rest on the unit tests only.
 
-**Left for a later commit (outside the five benched files):** the "temp gap ≥4°F only at heat-front extremes" comments at phase04-events/generateGenericCitizenMicroEvent.js:599-602 and phase05-citizens/generateCitizensEvents.js:2266-2268 are now false; generateCitizensEvents.js:2272-2274 computes dTemp and never uses it.
+**Left for a later commit (outside the five benched files):** the "temp gap ≥4°F only at heat-front extremes" comments at phase04-events/generateGenericCitizenMicroEvent.js:603 and phase05-citizens/generateCitizensEvents.js:2268 are now false (zones put a hood up to ±4°F off the city in an ordinary week).

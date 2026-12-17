@@ -291,8 +291,12 @@ function validateStatus(input, ctx, record) {
         if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
         if (proposed < p.cycle) return { ok: false, why: 'that motion was proposed in C' + proposed + ', before the promise (C' + p.cycle + ')' };
       }
-      const b = readBallotCell(row.Ballots);
-      if (!b.ok) return { ok: false, why: 'the row\'s Ballots are unreadable: ' + b.fault };
+      // civic.55: an override vote on the Mayor's veto is a ballot too — read when the promise came after the vote
+      // and the override is dated on or after the promise
+      const ovc = cycleCell(row.OverrideVoteCycle);
+      const useOverride = p.initiativeId && norm(row.OverrideBallots) && ovc !== null && ovc >= p.cycle;
+      const b = readBallotCell(useOverride ? row.OverrideBallots : row.Ballots);
+      if (!b.ok) return { ok: false, why: 'the row\'s ' + (useOverride ? 'OverrideBallots' : 'Ballots') + ' are unreadable: ' + b.fault };
       const cast = norm(b.ballots[officeId]).toUpperCase();
       if (!cast) return { ok: false, why: 'the office has no ballot on ' + row.InitiativeID };
       if (cast !== norm(ev.value).toUpperCase()) return { ok: false, why: 'the office\'s ballot on ' + row.InitiativeID + ' is ' + cast + ', not ' + (norm(ev.value) || 'blank') };

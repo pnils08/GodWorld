@@ -358,6 +358,9 @@ async function buildWake(opts) {
       const worked = isFinite(work) && work >= 1 ? ' Last worked Cycle ' + work + '.' : '';
       const st = low(r.Status);
       // agy 12-14 #2: a vote that ended it (failed, vetoed, an override that failed) is said as the tracker says it, before any clock
+      // civic.55: a motion the Mayor vetoed goes back to the council — not over until the override vote
+      if (st === 'vetoed' && low(r.Type) === 'motion' && !s(r.OverrideOutcome)) return 'Vetoed by the Mayor in Cycle ' + s(r.MayoralActionCycle) + '; the council\'s override vote is dated Cycle ' + s(r.OverrideVoteCycle) + '.';
+      if (st === 'passed' && low(r.Type) === 'motion' && low(r.MayoralAction) === 'signed') return 'Passed, signed by the Mayor in Cycle ' + s(r.MayoralActionCycle) + '.' + worked;
       if (['failed', 'vetoed', 'override-failed', 'rejected', 'withdrawn'].includes(st)) return words(st) + '.';
       if (st === 'proposed' || st === 'pending-vote' || (stage === 'Proposed' && !st)) return 'Proposed' + (s(r.ProposedCycle) ? ' Cycle ' + s(r.ProposedCycle) : '') + ', waiting on a vote.';
       if (!dials) return (words(stage) || words(phase) || 'No stage on the tracker') + '.' + worked;
@@ -380,9 +383,10 @@ async function buildWake(opts) {
   await add('The council floor', async () => {
     const cm = require('../lib/civicMolds');
     if (floorOn) {
-      const waiting = (await tab('Initiative_Tracker')).filter((r) => low(r.Type) === 'motion' && ['proposed', 'pending-vote'].includes(low(r.Status)));
+      const waiting = (await tab('Initiative_Tracker')).filter((r) => low(r.Type) === 'motion' && (['proposed', 'pending-vote'].includes(low(r.Status)) ||
+        (low(r.Status) === 'vetoed' && !s(r.OverrideOutcome))));   // civic.55: an override vote on the Mayor's veto waits on the council too
       let money = '', moneyIssue = null;
-      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.reduce((a, r) => a + (molds.molds[low(r.Mold)] ? molds.molds[low(r.Mold)].cost : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; moneyIssue = 'City_Treasury could not be read: ' + e.message; }
+      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.filter((r) => low(r.Status) !== 'vetoed').reduce((a, r) => a + (molds.molds[low(r.Mold)] ? molds.molds[low(r.Mold)].cost : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; moneyIssue = 'City_Treasury could not be read: ' + e.message; }
       const floorText = ['Motions waiting on a vote:\n' + (waiting.length ? waiting.map((r) => fields(r)).join('\n\n') : 'none'),
         'The kinds a motion is brought as (' + molds.votesNeeded + ' YES votes of nine pass a motion):\n' + Object.keys(molds.molds).map((k) => '- ' + cm.moldLine(k, molds.molds[k], molds.failFactor)).join('\n'),
         money || 'City treasury: no balance on the treasury'].join('\n\n');

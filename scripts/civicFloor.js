@@ -14,12 +14,24 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const { moldsFromConfigRows, moldLine, treasuryLine } = require('../lib/civicMolds');
+const { moldsFromConfigRows, moldLine, treasuryLine, signGoverns, money } = require('../lib/civicMolds');
 const VOTES = ['YES', 'NO', 'ABSTAIN'];
 const MAX_TRIES = 24;   // per seat per Cycle: a day of hourly failures, then quiet until the next fire's floor
 const s = v => String(v == null ? '' : v).trim();
 const normName = v => s(v).toLowerCase().replace(/\s+/g, ' ');
 const isMotion = r => s(r.Type).toLowerCase() === 'motion';
+
+// civic.55 (agy plan review F3): an engine fire keeps cycleCount at C until its last phase and rewrites the whole
+// tracker in Phase 5, so a write made while it runs is lost or half-seen. /run-cycle holds the fire for C+1 from its
+// pre-mortem (step 2) passing until its post-fire read (step 3): no floor or Mayor write in that window — the next
+// hour's tick does it. A fire started outside /run-cycle is not seen here.
+function fireWindowOpen(root, cycle) {
+  try {
+    const st = JSON.parse(fs.readFileSync(path.join(root, 'output', 'run-cycle', 'c' + (Number(cycle) + 1) + '.json'), 'utf8'));
+    const steps = (st && st.steps) || {};
+    return !!(steps['2'] && steps['2'].ok && !(steps['3'] && steps['3'].ok));
+  } catch (_) { return false; }
+}
 
 function councilSeats(officeMap) {
   return (officeMap.offices || []).filter(o => /^COUNCIL-D[1-9]$/.test(s(o.officeId)))
@@ -30,6 +42,7 @@ function councilSeats(officeMap) {
 // item: { key, source: 'move'|'row', id?, moveId?, title, mold, hoods[], office, proposer, why, rowIndex? }
 function planFloor(o) {
   const { cycle, moves, trackerRows, molds, seats, districtHoods } = o;
+  const sign = o.sign || { on: false };
   const fold = o.foldHood || (h => h);   // a child area ("Old Oakland") is its parent hood ("Downtown") — the mold lands on the parent
   const items = [], rejected = [];
   const seatBy = {}; seats.forEach(x => { seatBy[x.agentDir] = x; seatBy[x.officeId] = x; });
@@ -38,6 +51,15 @@ function planFloor(o) {
   trackerRows.forEach((r, i) => {
     if (!isMotion(r)) return;
     const st = s(r.Status).toLowerCase();
+    // civic.55: a motion the Mayor vetoed goes back to the nine — an override vote, its own ballots
+    if (st === 'vetoed' && signGoverns(sign, r.VoteCycle) && !s(r.OverrideOutcome)) {
+      const omold = s(r.Mold).toLowerCase();
+      if (!molds[omold]) { rejected.push({ id: s(r.InitiativeID), reason: 'row names mold "' + omold + '", not on World_Config' }); return; }
+      items.push({ key: 'override:' + s(r.InitiativeID), kind: 'override', source: 'row', id: s(r.InitiativeID), title: s(r.Name), mold: omold,
+        hoods: s(r.AffectedNeighborhoods).split(/[,;]+/).map(s).filter(Boolean), office: s(r.ProposingOffice),
+        proposer: s(r.Proposer), why: s(r.VetoReason) || s(r.Notes).split('\n')[0], rowIndex: i, priorBallots: parseBallotCell(r.OverrideBallots) });
+      return;
+    }
     if (st !== 'proposed' && st !== 'pending-vote') return;
     const mold = s(r.Mold).toLowerCase();
     if (!molds[mold]) { rejected.push({ id: s(r.InitiativeID), reason: 'row names mold "' + mold + '", not on World_Config' }); return; }
@@ -78,15 +100,32 @@ function parseBallotCell(cell) {
 
 // PURE. The one question a seat is asked. districtLines: this seat's own hoods' current numbers, as lines.
 function ballotPrompt(seat, items, moldCfg, districtLines, moneyLine) {
+  const votes = items.filter(it => it.kind !== 'override'), overrides = items.filter(it => it.kind === 'override');
+  const need = moldCfg.sign && moldCfg.sign.overrideVotes;
+  const oLines = overrides.map((it, i) =>
+    (i + 1) + '. id "' + it.key + '" — "' + it.title + '", passed by the council for ' + it.hoods.join(', ') + ' and VETOED by the Mayor.' +
+    (it.why ? ' Her reason: ' + it.why.slice(0, 400) : '') + '\n   What it does if the veto is overridden: ' + moldLine(it.mold, moldCfg.molds[it.mold], moldCfg.failFactor));
+  if (!votes.length) return [
+    'The council floor: an override vote at the next Cycle. ' + need + ' YES votes of nine override the Mayor\'s veto — the motion is then paid and lands as written. Short of ' + need + ', the veto stands: the motion closes and nothing lands.',
+    'You are ' + seat.holder + ', ' + seat.officeId.replace('COUNCIL-', 'District ') + '. Vote as yourself.',
+    districtLines && districtLines.length ? 'Your district this Cycle:\n' + districtLines.join('\n') : '',
+    moneyLine || '',
+    'Vetoed:\n' + oLines.join('\n'),
+    'Answer with JSON only: {"ballots":[{"id":"<id as given>","vote":"YES|NO|ABSTAIN","why":"<one sentence, yours>"}]} — one entry per motion; YES = override the veto.',
+  ].filter(Boolean).join('\n\n');
+  return ballotPromptVotes_(seat, votes, moldCfg, districtLines, moneyLine, overrides.length ? 'Also up — override votes on the Mayor\'s vetoes (' + need + ' YES of nine override; short of it the veto stands and nothing lands; YES = override):\n' + oLines.join('\n') : '');
+}
+function ballotPromptVotes_(seat, items, moldCfg, districtLines, moneyLine, overrideBlock) {
   const lines = items.map((it, i) =>
     (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + it.office.replace('COUNCIL-', '') + ') for ' + it.hoods.join(', ') + '.' +
     (it.why ? ' In their words: ' + it.why.slice(0, 400) : '') + '\n   What it does: ' + moldLine(it.mold, moldCfg.molds[it.mold], moldCfg.failFactor));
   return [
-    'The council floor. ' + items.length + ' motion' + (items.length === 1 ? ' is' : 's are') + ' up for a vote at the next Cycle. ' + moldCfg.votesNeeded + ' YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written; a failed one lands its failed line.',
+    'The council floor. ' + items.length + ' motion' + (items.length === 1 ? ' is' : 's are') + ' up for a vote at the next Cycle. ' + moldCfg.votesNeeded + ' YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written' + (moldCfg.sign && moldCfg.sign.on ? ' once the Mayor signs it (she may veto; the council can override with ' + moldCfg.sign.overrideVotes + ')' : '') + '; a failed one lands its failed line.',
     'You are ' + seat.holder + ', ' + seat.officeId.replace('COUNCIL-', 'District ') + '. Vote as yourself.',
     districtLines && districtLines.length ? 'Your district this Cycle:\n' + districtLines.join('\n') : '',
     moneyLine || '',
     'On the floor:\n' + lines.join('\n'),
+    overrideBlock || '',
     'Answer with JSON only: {"ballots":[{"id":"<id as given>","vote":"YES|NO|ABSTAIN","why":"<one sentence, yours>"}]} — one entry per motion.',
   ].filter(Boolean).join('\n\n');
 }
@@ -168,6 +207,7 @@ async function run(opts) {
   if (!moldCfg.on && !opts.force) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
   const liveCycle = Number((cfgRows.find(r => r[0] === 'cycleCount') || [])[1]);
   if (liveCycle !== cycle) { log('the sheet is at C' + liveCycle + ', the floor asked for is C' + cycle + ' — that floor is closed. Nothing done.'); return { on: true, closed: true }; }
+  if (opts.apply && (opts.fireWindowOpen || fireWindowOpen)(root, cycle)) { log('the C' + (cycle + 1) + ' fire is under way (/run-cycle) — the floor runs next hour.'); return { on: true, fence: true }; }
 
   const raw = await sheets.getRawSheetData('Initiative_Tracker');
   let head = raw[0].map(s);
@@ -184,7 +224,7 @@ async function run(opts) {
   let c2p = {};
   try { if (curMap.length) c2p = slice.childToParentFromAudit({ snapshots: { Neighborhood_Map: curMap } }); }
   catch (e) { log('child areas unreadable (' + String(e.message).slice(0, 80) + ') — hood names are taken as written'); }
-  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, seats, districtHoods: civicSeat.districtHoods, foldHood: h => slice.foldHood(h, c2p) });
+  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, sign: moldCfg.sign, seats, districtHoods: civicSeat.districtHoods, foldHood: h => slice.foldHood(h, c2p) });
   plan.rejected.forEach(r => log('not on the floor: ' + (r.moveId || r.id) + ' — ' + r.reason));
   if (!plan.items.length) { log('nothing on the floor for C' + cycle + ' — no call, no write.'); return { on: true, items: 0 }; }
 
@@ -205,8 +245,13 @@ async function run(opts) {
   let moneyLine = '';
   try {
     moneyLine = treasuryLine(await sheets.getSheetAsObjects('City_Treasury'),
-      plan.items.reduce((a, it) => a + (moldCfg.molds[it.mold] ? moldCfg.molds[it.mold].cost : 0), 0));
+      plan.items.reduce((a, it) => a + (it.kind !== 'override' && moldCfg.molds[it.mold] ? moldCfg.molds[it.mold].cost : 0), 0));
   } catch (e) { log('City_Treasury unavailable — the seats are asked without the money line (' + (e && e.message) + ')'); }
+  // civic.55: what the Mayor set for what she will sign this week (her desk's state), shown beside the balance
+  if (moldCfg.sign && moldCfg.sign.on) {
+    const purse = require('./civicMayorDesk').pursePosted(root, cycle);
+    if (purse !== null) moneyLine = (moneyLine ? moneyLine + ' ' : '') + 'The Mayor has set ' + money(purse) + ' for what she will sign this week.';
+  }
   let asked = 0, answered = 0;
   // the nine are asked at once: one slow provider holds the tick for one call's timeout, not nine
   await Promise.all(seats.map(async seat => {
@@ -247,7 +292,7 @@ async function run(opts) {
   }
   if (!opts.apply) { if (!opts.noCalls) fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('dry — ' + writes.length + ' item(s) would be written, dated C' + voteCycle + '.'); return { on: true, items: plan.items.length, asked, answered, writes, dry: true }; }
 
-  const needCols = ['Ballots', 'Mold'].filter(h => head.indexOf(h) < 0);
+  const needCols = ['Ballots', 'Mold'].concat(plan.items.some(it => it.kind === 'override') ? ['OverrideBallots', 'OverrideVoteCycle'] : []).filter(h => head.indexOf(h) < 0);
   if (needCols.length) {
     await sheets.resizeSheet('Initiative_Tracker', head.length + needCols.length, null);
     await sheets.appendColumns('Initiative_Tracker', 1, head.length, needCols);   // startCol is 0-indexed: the first free column
@@ -273,6 +318,16 @@ async function run(opts) {
   let written = 0;
   for (const w of writes) {
     const it = w.it;
+    if (it.kind === 'override') {
+      // civic.55: only the override cells — Ballots, VoteCycle and Status 'vetoed' stay as the vote and her veto left them
+      const cur = freshById[it.id];
+      if (!cur) { log(it.id + ': not on the tracker now — override ballots not written'); continue; }
+      if (s(cur.r.Status).toLowerCase() !== 'vetoed' || s(cur.r.OverrideOutcome)) { log(it.id + ': Status ' + s(cur.r.Status) + ' — the override is decided, ballots not rewritten'); continue; }
+      if (s(cur.r.OverrideBallots) === w.cell && Number(cur.r.OverrideVoteCycle) === voteCycle) continue;
+      await sheets.updateRowFields('Initiative_Tracker', cur.sheetRow, { OverrideBallots: w.cell, OverrideVoteCycle: voteCycle, LastUpdated: new Date().toISOString() });
+      written++;
+      continue;
+    }
     if (it.source === 'row' || state.minted[it.key]) {
       const id = it.id || state.minted[it.key];
       const cur = freshById[id];
@@ -303,7 +358,7 @@ async function run(opts) {
   return { on: true, items: plan.items.length, asked, answered, written, writes };
 }
 
-module.exports = { planFloor, ballotPrompt, parseBallots, ballotCell, parseBallotCell, districtNumberLines, councilSeats, run, MAX_TRIES };
+module.exports = { fireWindowOpen, planFloor, ballotPrompt, parseBallots, ballotCell, parseBallotCell, districtNumberLines, councilSeats, run, MAX_TRIES };
 
 if (require.main === module) {
   require('../lib/env');

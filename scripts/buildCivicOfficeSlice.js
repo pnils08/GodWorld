@@ -935,7 +935,9 @@ function boardRowsFor(office, rows, childToParent, context) {
 // civic.51 — motions are the council's own: every office sees the ones waiting on a vote and the ones a vote
 // decided that have not run out. Read off the row: Status, the Ballots count, the vote's Cycle.
 function isMotionRow(row) { return String((row && row.Type) || '').trim().toLowerCase() === 'motion'; }
-function motionsBlock(rows) {
+// civic.55: the Mayor's signature switch off the weekly dump (null = off / no dump)
+function motionSignCfg(root) { const m = root ? require('../lib/civicMolds').loadMoldsFromBeats(root) : null; return m ? m.sign : null; }
+function motionsBlock(rows, sign) {
   const lines = [];
   for (const row of rows || []) {
     if (!isMotionRow(row)) continue;
@@ -944,7 +946,16 @@ function motionsBlock(rows) {
     let tally = '';
     try { const b = JSON.parse(String(row.Ballots || '{}')); const v = Object.keys(b).map(k => String(b[k]).toUpperCase());
       tally = v.filter(x => x === 'YES').length + ' yes, ' + v.filter(x => x === 'NO').length + ' no'; } catch (_) { tally = 'ballots unreadable'; }
+    // civic.55: what the Mayor did with a pass, read off the row (blank on every motion before her signature was on)
+    const mayoral = String(row.MayoralAction || '').trim().toLowerCase();
+    const overridden = String(row.OverrideOutcome || '').trim().toUpperCase() === 'PASSED';
+    const signLine = overridden ? ' — the council overrode the Mayor\'s veto at C' + row.OverrideVoteCycle + '; landing on its neighborhoods'
+      : mayoral === 'signed' ? ' — signed by the Mayor at C' + row.MayoralActionCycle + '; landing on its neighborhoods' : '';
+    const awaiting = st === 'passed' && !mayoral && !overridden && sign && sign.on && Number(row.VoteCycle) >= sign.from;
     const state = st === 'passed' && String(row.Stage || '').trim() === 'Standing' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — built; it stands' + (String(row.BizID || '').trim() ? ' as ' + String(row.BizID).trim() : '')
+      : awaiting ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — waiting on the Mayor to sign or veto it'
+      : st === 'vetoed' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + '), VETOED by the Mayor at C' + row.MayoralActionCycle + ' — the council\'s override vote is at C' + row.OverrideVoteCycle
+      : st === 'passed' && signLine ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ')' + signLine
       : st === 'passed' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — landing on its neighborhoods'
       : st === 'failed' ? 'FAILED at C' + row.VoteCycle + ' (' + tally + ')'
       : 'on the floor' + (row.VoteCycle ? ', vote at C' + row.VoteCycle : '') + ' (' + tally + ' so far)';
@@ -1408,7 +1419,7 @@ function buildGameBlocks(opts) {
     board: board || [],
     boardAvailable: board !== null,
     boardIds: (board || []).map(b => b.id),
-    boardText: boardIssue ? clip('Board unavailable — ' + boardIssue, BLOCK_CAP) : clip([boardBlock(board), motionsBlock(rows)].filter(Boolean).join('\n'), BLOCK_CAP),
+    boardText: boardIssue ? clip('Board unavailable — ' + boardIssue, BLOCK_CAP) : clip([boardBlock(board), motionsBlock(rows, motionSignCfg(root))].filter(Boolean).join('\n'), BLOCK_CAP),
     categories: loadCategoryMenu(root, office),
     petitionPool: safely(() => {
       if (geographyIssue) throw new Error(geographyIssue);

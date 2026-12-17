@@ -228,7 +228,7 @@ async function main() {
   const logRaw = requireCols('LifeHistory_Log', await sheets.getRawSheetData('LifeHistory_Log'), ['POPID', 'EventTag', 'EventText', 'Cycle'], true);
   const hospRaw = requireCols('Hospital_Ledger', await sheets.getRawSheetData('Hospital_Ledger'), ['AdmissionId', 'POPID', 'AdmitCycle', 'DischargeCycle', 'Cause'], false);
   const ledgerRaw = requireCols('Simulation_Ledger', await sheets.getRawSheetData('Simulation_Ledger'), ['POPID', 'First', 'Last', 'Neighborhood', 'RoleType', 'HouseholdId', 'Status', 'BirthYear', 'EmployerBizId'], true);
-  const motionConfigRows = (await sheets.getSheetAsObjects('World_Config')).filter(r => /^civicMo(ld|tion)/.test(String(r.Key || '')));
+  const motionConfigRows = (await sheets.getSheetAsObjects('World_Config')).filter(r => /^civic(Mo(ld|tion)|MayorSign)/.test(String(r.Key || '')));   // civic.55: the Mayor's signature switch rides along
   const lifeRows = lifeWindowRows(logRaw, stamp);
   const anyDeath = lifeRows.some(r => /^Death$/i.test(String(r.EventTag || '').trim()));
   const archiveRaw = anyDeath ? requireCols('Citizen_Archive', await sheets.getRawSheetData('Citizen_Archive'), ['POPID', 'First', 'Last', 'HouseholdId', 'SpouseId'], true) : [];

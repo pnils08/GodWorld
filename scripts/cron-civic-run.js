@@ -1188,20 +1188,34 @@ function councilFloorLines(o) {
       const vc = mp.cycleCell(r.VoteCycle);
       const st = low(r.Status);
       let run = '';
-      // the engine's arithmetic (planMotionEffect_): its run lands on the fires VoteCycle+1 .. VoteCycle+run
-      if (mold && vc !== null && (st === 'passed' || st === 'failed') && str(r.Stage) !== 'Standing') {
-        const age = cycle - vc;
+      // the engine's arithmetic (planMotionEffect_ / civicMotionStart_): its run lands on the fires start+1 .. start+run,
+      // start = VoteCycle, or (a pass the Mayor's signature governs) the Cycle she signed / the council carried her veto
+      const governed = cfg && cm.signGoverns(cfg.sign, vc);
+      const overridden = str(r.OverrideOutcome).toUpperCase() === 'PASSED';
+      const start = st === 'passed' && governed ? (low(r.MayoralAction) === 'signed' ? mp.cycleCell(r.MayoralActionCycle) : overridden ? mp.cycleCell(r.OverrideVoteCycle) : null) : vc;
+      if (mold && start !== null && (st === 'passed' || st === 'failed') && str(r.Stage) !== 'Standing') {
+        const age = cycle - start;
         if (age >= 1 && age <= mold.run) run = '; Cycle ' + age + ' of its ' + mold.run + '-Cycle run';
       }
+      // civic.55: the Mayor's part, said as the row holds it
+      const mayorPart = governed && st === 'passed' && !str(r.MayoralAction) && !overridden ? '; waiting on the Mayor to sign or veto it'
+        : low(r.MayoralAction) === 'signed' ? '; signed by the Mayor in C' + str(r.MayoralActionCycle)
+        : low(r.MayoralAction) === 'vetoed' ? '; vetoed by the Mayor in C' + str(r.MayoralActionCycle) + (str(r.VetoReason) ? ' (' + str(r.VetoReason) + ')' : '') +
+          (overridden ? ', overridden by the council in C' + str(r.OverrideVoteCycle) : str(r.OverrideOutcome) ? ', override ' + low(r.OverrideOutcome) : ', override vote dated C' + str(r.OverrideVoteCycle))
+        : '';
       lines.push('- ' + str(r.InitiativeID) + ' "' + str(r.Name) + '": kind ' + (kind || '—') +
         (mold ? ' (' + cm.money(mold.cost) + ' from the treasury, runs ' + mold.run + ' Cycle' + (mold.run === 1 ? '' : 's') + ')' : '') +
         ', for ' + (str(r.AffectedNeighborhoods) || '—') + '; brought by ' + (str(r.Proposer) || '—') + ' (' + (str(r.ProposingOffice) || '—') + ')' +
         (str(r.ProposedCycle) ? ' in C' + str(r.ProposedCycle) : '') + '; Status ' + (str(r.Status) || '—') +
         (str(r.Stage) ? ', Stage ' + str(r.Stage) : '') + '; VoteCycle ' + (vc !== null ? 'C' + vc : 'not dated') +
-        '; Outcome ' + (str(r.Outcome) || '—') + run);
+        '; Outcome ' + (str(r.Outcome) || '—') + run + mayorPart);
       const b = parsed.get(r);
       if (!b.ok) { lines.push('  Ballots: unreadable (' + b.fault + ')'); unreadable.push(str(r.InitiativeID) + ' ballots: ' + b.fault); }
       else lines.push('  Ballots: ' + seats.map(seat => seat.officeId.replace('COUNCIL-', '') + ' ' + (str(b.ballots[seat.officeId]).toUpperCase() || 'none recorded')).join(', '));
+      if (str(r.OverrideBallots)) {
+        const ob = mp.readBallotCell(r.OverrideBallots);
+        lines.push('  Override ballots: ' + (ob.ok ? seats.map(seat => seat.officeId.replace('COUNCIL-', '') + ' ' + (str(ob.ballots[seat.officeId]).toUpperCase() || 'none recorded')).join(', ') : 'unreadable (' + ob.fault + ')'));
+      }
     }
   }
 
@@ -5392,6 +5406,16 @@ async function runTick() {
       if (floorResult && floorResult.on && floorResult.items) state.floor = { at: new Date().toISOString(), items: floorResult.items, asked: floorResult.asked || 0, written: floorResult.written || 0 };
     }
   } catch (e) { console.log('[tick][floor] failed (non-fatal): ' + (e && e.message)); }
+  // civic.55 — the Mayor's desk: her purse for the week and SIGN / VETO on what the council passed. After the floor
+  // (a veto she writes is put to the nine on the next tick). Closed unless World_Config civicMayorSignOn is 1.
+  try {
+    if (chainLockHeld(cycle)) console.log('[tick][mayor] the Sunday chain is running — the desk runs next hour.');
+    else {
+      require('../lib/env');
+      await require('./civicMayorDesk').run({ cycle: Number(cycle), apply: APPLY, sheets: require('../lib/sheets'),
+        civic: module.exports, noCalls: !APPLY, log: m => console.log('[tick][mayor] ' + m) });
+    }
+  } catch (e) { console.log('[tick][mayor] failed (non-fatal): ' + (e && e.message)); }
   // civic.47 M1: finish a partial directive commit (no model call) — the
   // directive runs after the apply, so this comes before the week-closed exit.
   if (state.stages.directive.status === 'partial') {

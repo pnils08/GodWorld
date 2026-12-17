@@ -305,6 +305,8 @@ async function run(opts) {
   // a row the fire has already decided is never rewritten.
   const nowCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
   if (nowCycle !== cycle) { fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('the sheet moved to C' + nowCycle + ' while the seats were asked — nothing written.'); return { on: true, closed: true }; }
+  // agy 12-17 F3: /run-cycle can pass its pre-mortem while the seats are asked, and cycleCount moves only at Phase 10
+  if (opts.apply && (opts.fireWindowOpen || fireWindowOpen)(root, cycle)) { fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('a fire started while the seats were asked — nothing written; the floor runs next hour.'); return { on: true, fence: true }; }
   const moveWeek = floorWeek(cycle);
   if (civic.appendMoveLedger) {
     state.refused = state.refused || {};

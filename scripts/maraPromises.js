@@ -286,21 +286,32 @@ function validateStatus(input, ctx, record) {
         // agy 2026-12-01 mara-floor #3: a ballot cast before the promise is not the promise's ballot
         const voted = cycleCell(row.VoteCycle);
         if (voted === null) return { ok: false, why: 'the row\'s VoteCycle is unreadable — it cannot show the ballot came after the promise' };
-        if (voted < p.cycle) return { ok: false, why: 'that vote was in C' + voted + ', before the promise (C' + p.cycle + ')' };
+        // civic.55 (agy 12-17 F1): the override vote on the Mayor's veto is a ballot too; a vote before the promise is
+        // not its ballot, an override dated on or after it is
+        const ovcEarly = cycleCell(row.OverrideVoteCycle);
+        if (voted < p.cycle && !(norm(row.OverrideBallots) && ovcEarly !== null && ovcEarly >= p.cycle)) return { ok: false, why: 'that vote was in C' + voted + ', before the promise (C' + p.cycle + ')' };
       } else {
         if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
         if (proposed < p.cycle) return { ok: false, why: 'that motion was proposed in C' + proposed + ', before the promise (C' + p.cycle + ')' };
       }
-      // civic.55: an override vote on the Mayor's veto is a ballot too — read when the promise came after the vote
-      // and the override is dated on or after the promise
+      // civic.55 (agy 12-17 F1): the ballots cast on or after the promise — the vote (unless it came before a linked
+      // promise) and the override vote on the Mayor's veto (when dated on or after it); the evidence matches either
       const ovc = cycleCell(row.OverrideVoteCycle);
-      const useOverride = p.initiativeId && norm(row.OverrideBallots) && ovc !== null && ovc >= p.cycle;
-      const b = readBallotCell(useOverride ? row.OverrideBallots : row.Ballots);
-      if (!b.ok) return { ok: false, why: 'the row\'s ' + (useOverride ? 'OverrideBallots' : 'Ballots') + ' are unreadable: ' + b.fault };
-      const cast = norm(b.ballots[officeId]).toUpperCase();
+      const sets = [];
+      if (!p.initiativeId || cycleCell(row.VoteCycle) >= p.cycle) sets.push({ cell: row.Ballots, col: 'Ballots', override: false });
+      if (norm(row.OverrideBallots) && ovc !== null && ovc >= p.cycle) sets.push({ cell: row.OverrideBallots, col: 'OverrideBallots', override: true });
+      let cast = '', hit = null, fault = null;
+      for (const set of sets) {
+        const b = readBallotCell(set.cell);
+        if (!b.ok) { fault = fault || 'the row\'s ' + set.col + ' are unreadable: ' + b.fault; continue; }
+        const c = norm(b.ballots[officeId]).toUpperCase();
+        if (c && !cast) cast = c;
+        if (c && c === norm(ev.value).toUpperCase()) { hit = set; cast = c; break; }
+      }
+      if (!hit && fault) return { ok: false, why: fault };
       if (!cast) return { ok: false, why: 'the office has no ballot on ' + row.InitiativeID };
-      if (cast !== norm(ev.value).toUpperCase()) return { ok: false, why: 'the office\'s ballot on ' + row.InitiativeID + ' is ' + cast + ', not ' + (norm(ev.value) || 'blank') };
-      evidence = { type: 'ballot', initiativeId: row.InitiativeID, office: officeId, value: cast, basis: 'tracker' };
+      if (!hit) return { ok: false, why: 'the office\'s ballot on ' + row.InitiativeID + ' is ' + cast + ', not ' + (norm(ev.value) || 'blank') };
+      evidence = Object.assign({ type: 'ballot', initiativeId: row.InitiativeID, office: officeId, value: cast, basis: 'tracker' }, hit.override ? { override: true } : {});
     } else {
       if (norm(row.Type).toLowerCase() !== 'motion') return { ok: false, why: row.InitiativeID + ' is not a motion' };   // agy 2026-12-01 mara-floor #3
       if (norm(row.ProposingOffice) !== officeId) return { ok: false, why: 'that motion was brought by another office' };

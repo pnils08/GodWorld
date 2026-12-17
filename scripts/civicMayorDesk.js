@@ -42,7 +42,7 @@ function awaitingSignature(trackerRows, sign) {
 
 // PURE. The one question she is asked.
 function deskPrompt(o) {
-  const { cycle, balance, purseBefore, items, moldCfg, spentThisWeek } = o;
+  const { cycle, balance, purseBefore, items, moldCfg, spentThisWeek, purseNow } = o;
   const lines = items.map((r, i) => {
     const mold = s(r.Mold).toLowerCase();
     return (i + 1) + '. id "' + s(r.InitiativeID) + '" — "' + s(r.Name) + '", brought by ' + (s(r.Proposer) || s(r.ProposingOffice)) + ' for ' + s(r.AffectedNeighborhoods) +
@@ -52,22 +52,32 @@ function deskPrompt(o) {
   return [
     'The Mayor\'s desk, the week after Cycle ' + cycle + '.',
     'City treasury: ' + money(balance) + ' on hand.' + (purseBefore !== null ? ' Last week you set ' + money(purseBefore) + ' for what you would sign.' : ''),
-    'First: the purse — how much of the city\'s money you will sign for this week, a whole number of dollars, at most the treasury on hand. Every motion you sign this week is paid from it; you cannot sign past it.' +
+    purseNow !== null && purseNow !== undefined
+      ? 'Your purse this week is ' + money(purseNow) + '; you have signed ' + money(spentThisWeek || 0) + ' of it, ' + money(Math.max(0, purseNow - (spentThisWeek || 0))) + ' left. You cannot sign past it.'
+      : 'First: the purse — how much of the city\'s money you will sign for this week, a whole number of dollars, at most the treasury on hand. Every motion you sign this week is paid from it; you cannot sign past it.' +
       (spentThisWeek > 0 ? ' Already signed this week: ' + money(spentThisWeek) + '.' : ''),
     items.length ? 'Then: the council passed these and they wait on you. SIGN and it is paid and lands as written from the next Cycle. VETO and it goes back to the council, who need ' + moldCfg.sign.overrideVotes + ' of nine to override you; short of that it closes and nothing lands. Leave one out and it waits — a motion unsigned ' + moldCfg.floorCycles + ' Cycles after its vote closes.\n\n' + lines.join('\n') : 'No motion waits on you this week.',
-    'Answer with JSON only: {"purse":<dollars>,"decisions":[{"id":"<id as given>","action":"SIGN|VETO","why":"<one sentence, yours>"}]}' + (items.length ? '' : ' — decisions empty.'),
+    'Answer with JSON only: {' + (purseNow !== null && purseNow !== undefined ? '' : '"purse":<dollars>,') + '"decisions":[{"id":"<id as given>","action":"SIGN|VETO","why":"<one sentence, yours>"}]}' + (items.length ? '' : ' — decisions empty.'),
   ].join('\n\n');
 }
 
+function saveState(root, cycle, state) {
+  fs.mkdirSync(path.dirname(statePath(root, cycle)), { recursive: true });
+  fs.writeFileSync(statePath(root, cycle), JSON.stringify(state, null, 1) + '\n');
+}
+
 // PURE. Model text → { purse, decisions: [{id, action, why}], problems: [] }.
-function parseDesk(text, ids, balance) {
+function parseDesk(text, ids, balance, purseSet) {
   const out = { purse: null, decisions: [], problems: [] };
   let raw = String(text == null ? '' : text).replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
   const a = raw.indexOf('{'), b = raw.lastIndexOf('}');
   if (a === -1 || b <= a) { out.problems.push('no JSON object'); return out; }
   let j; try { j = JSON.parse(raw.slice(a, b + 1)); } catch (e) { out.problems.push('bad JSON'); return out; }
-  const p = Number(j && j.purse);
-  if (!(Number.isInteger(p) && p >= 0 && (balance === null || p <= balance))) out.problems.push('purse "' + (j && j.purse) + '" is not a whole number of dollars from 0 to the treasury on hand');
+  // agy 12-17 F2: only a number, or a string of digits, is a purse — Number(null / '' / false / []) is 0
+  const pv = j && j.purse;
+  const p = typeof pv === 'number' ? pv : (typeof pv === 'string' && /^\s*\d+\s*$/.test(pv) ? Number(pv) : NaN);
+  if (purseSet) { /* the week's purse is already set: a number here is not read */ }
+  else if (!(Number.isInteger(p) && p >= 0 && (balance === null || p <= balance))) out.problems.push('purse "' + (j && j.purse) + '" is not a whole number of dollars from 0 to the treasury on hand');
   else out.purse = p;
   const seen = {};
   for (const x of (j && Array.isArray(j.decisions) ? j.decisions : [])) {
@@ -117,7 +127,9 @@ async function run(opts) {
   const waiting = awaitingSignature(tracker, moldCfg.sign);
   let state = readState(root, cycle);
   if (!state || !state.decided || !state.call) state = { cycle, purse: null, decided: {}, refused: {}, spent: 0, call: { tries: 0 } };
-  const open = waiting.filter(r => !state.decided[s(r.InitiativeID)] && !state.refused[s(r.InitiativeID)]);
+  if (!state.waited) state.waited = {};
+  // agy 12-17 F4: one she left out this week waits for next week's desk — she is not asked again every hour
+  const open = waiting.filter(r => !state.decided[s(r.InitiativeID)] && !state.refused[s(r.InitiativeID)] && !state.waited[s(r.InitiativeID)]);
   if (state.purse !== null && !open.length) { log('purse ' + money(state.purse) + ' set; nothing new waits on her.'); return { on: true, asked: 0, written: 0 }; }
 
   let balance = null;
@@ -129,24 +141,31 @@ async function run(opts) {
   state.call.tries++;
   const costOf = id => { const r = tracker.find(x => s(x.InitiativeID) === id); const m = r && moldCfg.molds[s(r.Mold).toLowerCase()]; return m ? m.cost : Infinity; };
   const purseBefore = state.purse !== null ? state.purse : lastPurse(root, cycle);
-  const user = deskPrompt({ cycle, balance, purseBefore, items: open, moldCfg, spentThisWeek: state.spent });
+  const user = deskPrompt({ cycle, balance, purseBefore, items: open, moldCfg, spentThisWeek: state.spent, purseNow: state.purse });
   const system = civic.readPersonaDir ? civic.readPersonaDir(mayor.agentDir) : '';
   let parsed;
   try {
     const res = await (opts.callModel || civic.callOpenRouter)(mayor.model, system, user);
-    parsed = parseDesk(res.text, open.map(r => s(r.InitiativeID)), balance);
+    parsed = parseDesk(res.text, open.map(r => s(r.InitiativeID)), balance, state.purse !== null);
   } catch (e) {
     state.call.lastError = String(e.message || e).slice(0, 200);
-    fs.mkdirSync(path.dirname(statePath(root, cycle)), { recursive: true });
-    fs.writeFileSync(statePath(root, cycle), JSON.stringify(state, null, 1) + '\n');
+    if (opts.apply) saveState(root, cycle, state);
     log('call failed — ' + state.call.lastError);
     return { on: true, asked: 1, answered: 0 };
   }
   parsed.problems.forEach(p => log('her answer: ' + p));
+  // agy 12-17 F3: re-read right after her answer, before any of it is kept: a fire that started while she was
+  // asked closes the desk, and only the call count is saved (her purse and refusals are asked again next hour)
+  const nowCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
+  const fenced = opts.apply && fence(root, cycle);
+  if (nowCycle !== cycle || fenced) {
+    log(nowCycle !== cycle ? 'the sheet moved to C' + nowCycle + ' while she was asked — nothing written.' : 'a fire started while she was asked — nothing written; asked again next hour.');
+    if (opts.apply) saveState(root, cycle, state);
+    return { on: true, closed: true };
+  }
   if (state.purse === null) {
     if (parsed.purse === null) {   // no usable purse: nothing she signed can be checked against it — asked again next tick
-      fs.mkdirSync(path.dirname(statePath(root, cycle)), { recursive: true });
-      fs.writeFileSync(statePath(root, cycle), JSON.stringify(state, null, 1) + '\n');
+      if (opts.apply) saveState(root, cycle, state);
       return { on: true, asked: 1, answered: 0 };
     }
     state.purse = parsed.purse;
@@ -155,14 +174,6 @@ async function run(opts) {
   const { kept, refused } = applyPurse(parsed.decisions, state.purse, state.spent, costOf);
   refused.forEach(d => { state.refused[d.id] = { why: d.why, need: d.need, left: d.left, at: new Date().toISOString() }; log(d.id + ': SIGN refused — costs ' + money(d.need) + ', ' + money(d.left) + ' left in her purse; it waits'); });
 
-  // re-read right before writing: a fire that started while she was asked closes the desk
-  const nowCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
-  const fenced = opts.apply && fence(root, cycle);
-  if (nowCycle !== cycle || fenced) {
-    log(nowCycle !== cycle ? 'the sheet moved to C' + nowCycle + ' while she was asked — nothing written.' : 'a fire started while she was asked — nothing written; asked again next hour.');
-    fs.mkdirSync(path.dirname(statePath(root, cycle)), { recursive: true }); fs.writeFileSync(statePath(root, cycle), JSON.stringify(state, null, 1) + '\n');
-    return { on: true, closed: true };
-  }
   if (!opts.apply) { log('dry — purse ' + money(state.purse) + '; ' + kept.map(d => d.id + ' ' + d.action).join(', ')); return { on: true, asked: 1, decisions: kept, refused, dry: true }; }
 
   const fresh = await sheets.getSheetAsObjects('Initiative_Tracker');
@@ -178,12 +189,14 @@ async function run(opts) {
     await sheets.updateRowFields('Initiative_Tracker', i + 2, fields);
     state.decided[d.id] = { action: d.action, why: d.why, at: now };
     if (d.action === 'SIGN') state.spent += costOf(d.id);
-    fs.writeFileSync(statePath(root, cycle), JSON.stringify(state, null, 1) + '\n');
+    saveState(root, cycle, state);
     log(d.id + ' ' + (d.action === 'SIGN' ? 'SIGNED' : 'VETOED') + (d.why ? ' — ' + d.why : ''));
     written++;
   }
-  fs.mkdirSync(path.dirname(statePath(root, cycle)), { recursive: true });
-  fs.writeFileSync(statePath(root, cycle), JSON.stringify(state, null, 1) + '\n');
+  // left out of her answer (not signed, vetoed or refused): it waits for next week's desk, or lapses at the window
+  const answered = new Set(parsed.decisions.map(d => d.id));
+  open.forEach(r => { const id = s(r.InitiativeID); if (!answered.has(id)) state.waited[id] = true; });
+  saveState(root, cycle, state);
   return { on: true, asked: 1, answered: 1, written, refused: refused.length };
 }
 

@@ -45,6 +45,11 @@ t('parseDesk: a purse outside 0..balance is refused; unknown ids and bad actions
   p = desk.parseDesk('{"purse":1.5,"decisions":[]}', [], 10); assert.strictEqual(p.purse, null);
   p = desk.parseDesk('no json', [], 10); assert.strictEqual(p.problems[0], 'no JSON object');
 });
+t('parseDesk: null, blank, false or a list is no purse; digits in a string are; a set purse is not asked', () => {
+  for (const v of ['null', '""', '"  "', 'false', '[]', 'true']) assert.strictEqual(desk.parseDesk('{"purse":' + v + ',"decisions":[]}', [], 10).purse, null, v);
+  assert.strictEqual(desk.parseDesk('{"purse":"5","decisions":[]}', [], 10).purse, 5);
+  const set = desk.parseDesk('{"decisions":[]}', [], 10, true); assert.strictEqual(set.problems.length, 0);
+});
 t('applyPurse: in her order, a SIGN past what is left is refused; a VETO always stands', () => {
   const cost = { A: 10, B: 15, C: 1 };
   const r = desk.applyPurse([{ id: 'A', action: 'SIGN' }, { id: 'B', action: 'SIGN' }, { id: 'X', action: 'VETO' }, { id: 'C', action: 'SIGN' }], 12, 0, id => cost[id] || 0);
@@ -87,6 +92,23 @@ t('motionsBlock: waiting on her, signed, vetoed — as the row holds it', () => 
   assert.ok(/A "Park".*waiting on the Mayor/.test(text) && /B "Clinic".*signed by the Mayor at C122/.test(text) && /C "Market".*VETOED by the Mayor at C122 — the council's override vote is at C123/.test(text), text);
   assert.ok(/D "Old".*landing on its neighborhoods/.test(text));
   assert.ok(!/waiting on the Mayor/.test(slice.motionsBlock(rows, null)));
+});
+
+t('Mara promises: the override vote on the Mayor\'s veto closes a ballot promise (agy 12-17 F1)', () => {
+  const mp = require('./maraPromises');
+  const recOf = p => ({ promises: new Map([[p.promiseId, p]]), openIds: new Set([p.promiseId]) });
+  const ctx = rows => ({ cycle: 1001, officeIds: new Map([['civic-office-council-d4', 'COUNCIL-D4']]), trackerRows: rows });
+  const vet = { InitiativeID: 'INIT-930', Type: 'motion', Status: 'vetoed', ProposingOffice: 'COUNCIL-D2', ProposedCycle: '999', VoteCycle: '999',
+    Ballots: JSON.stringify({ 'COUNCIL-D4': 'YES' }), OverrideBallots: JSON.stringify({ 'COUNCIL-D4': 'NO' }), OverrideVoteCycle: '1000' };
+  const loose = { promiseId: 'P1', office: 'civic-office-council-d4', cycle: 999 };
+  const ev = v => ({ promiseId: 'P1', status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: v } });
+  let r = mp.validateStatus(ev('NO'), ctx([vet]), recOf(loose)); assert.strictEqual(r.ok, true, r.why); assert.strictEqual(r.row.evidence.override, true);
+  r = mp.validateStatus(ev('YES'), ctx([vet]), recOf(loose)); assert.strictEqual(r.ok, true, r.why); assert.strictEqual(r.row.evidence.override, undefined);
+  // tied to the row, made after the vote and before the override: only the override is its ballot
+  const tied = { promiseId: 'P1', office: 'civic-office-council-d4', cycle: 1000, initiativeId: 'INIT-930' };
+  r = mp.validateStatus(ev('NO'), ctx([vet]), recOf(tied)); assert.strictEqual(r.ok, true, r.why);
+  r = mp.validateStatus(ev('YES'), ctx([vet]), recOf(tied)); assert.ok(/is NO, not YES/.test(r.why), r.why);
+  r = mp.validateStatus(ev('YES'), ctx([Object.assign({}, vet, { OverrideBallots: '', OverrideVoteCycle: '' })]), recOf(tied)); assert.ok(/vote was in C999, before the promise/.test(r.why), r.why);
 });
 
 (async () => {
@@ -142,6 +164,12 @@ t('motionsBlock: waiting on her, signed, vetoed — as the row holds it', () => 
     const r = await desk.run({ cycle: 122, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.strictEqual(r.answered, 0); assert.strictEqual(row('INIT-016').MayoralAction, ''); assert.strictEqual(desk.pursePosted(root, 122), null);
   });
+  await tA('a fire starts while she is asked: nothing written, her purse not kept', async () => {
+    deskAnswer = JSON.stringify({ purse: 20000000, decisions: [{ id: 'INIT-016', action: 'SIGN', why: 'yes' }] });
+    let n2 = 0; const flip = () => (n2++ > 0);
+    const r = await desk.run({ cycle: 122, apply: true, sheets, civic, callModel, officeMap, root, log: quiet, fireWindowOpen: flip });
+    assert.strictEqual(r.closed, true); assert.strictEqual(row('INIT-016').MayoralAction, ''); assert.strictEqual(desk.pursePosted(root, 122), null);
+  });
   await tA('sign within the purse, veto one, a sign past what is left is refused and waits', async () => {
     // park 10M + clinic 25M > purse 20M: the park is signed, the clinic refused; the market vetoed
     deskAnswer = JSON.stringify({ purse: 20000000, decisions: [
@@ -158,6 +186,11 @@ t('motionsBlock: waiting on her, signed, vetoed — as the row holds it', () => 
     const before = deskCalls;
     const r = await desk.run({ cycle: 122, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.strictEqual(deskCalls, before); assert.strictEqual(r.asked, 0);
+  });
+  await tA('the floor: a fire starts while the seats are asked — nothing written', async () => {
+    let n2 = 0; const flip = () => (n2++ > 0);
+    const r = await floor.run({ cycle: 122, apply: true, sheets, civic, callModel, officeMap: { offices: seats }, root, log: quiet, fireWindowOpen: flip });
+    assert.strictEqual(r.fence, true); assert.strictEqual(row('INIT-018').OverrideBallots || '', '');
   });
   await tA('the floor puts the veto to the nine: override ballots and date only, the veto and vote left as they were', async () => {
     const before = JSON.stringify(row('INIT-018').Ballots);
@@ -184,6 +217,16 @@ t('motionsBlock: waiting on her, signed, vetoed — as the row holds it', () => 
     const r = await desk.run({ cycle: 123, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.ok(/Last week you set \$20M/.test(lastPrompt), lastPrompt);
     assert.strictEqual(r.written, 1); assert.strictEqual(row('INIT-017').MayoralActionCycle, 123);
+  });
+  await tA('a new motion mid-week: her purse is shown, not asked; one she leaves out waits for next week', async () => {
+    tracker.push(rowOf({ InitiativeID: 'INIT-019', Name: 'Glenview School', Type: 'motion', Status: 'passed', VoteCycle: 123, Mold: 'school', AffectedNeighborhoods: 'Glenview', ProposingOffice: 'COUNCIL-D5' }));
+    deskAnswer = JSON.stringify({ decisions: [] });
+    const before = deskCalls;
+    const r = await desk.run({ cycle: 123, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(deskCalls, before + 1); assert.strictEqual(r.answered, 1);
+    assert.ok(/Your purse this week is \$30M/.test(lastPrompt) && !/First: the purse/.test(lastPrompt), lastPrompt);
+    const r2 = await desk.run({ cycle: 123, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(deskCalls, before + 1); assert.strictEqual(r2.asked, 0);
   });
   console.log('civicMayorDesk: ' + n + ' passed, 0 failed');
 })().catch(e => { console.error('civicMayorDesk FAILED: ' + (e.stack || e.message)); process.exit(1); });

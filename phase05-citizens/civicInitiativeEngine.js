@@ -373,7 +373,9 @@ function civicMotionOverrideStep_(ctx, row, ix, cycle, cfg, voteCycle) {
   if (tally.error) { out.error = 'override ballots: ' + tally.error; return out; }
   var need = cfg.sign.overrideVotes;
   var ovc = civicCycleCell_(row[ix.overrideVoteCycle]).n;
-  var short = tally.yes < need && tally.yes + tally.no + tally.abstain < 9;
+  // held as the council's own vote is (civicMotionStep_): once YES + NO reach the votes needed, or all nine have
+  // answered, the override is counted on what was cast (agy 12-17 F5)
+  var short = tally.yes + tally.no < need && tally.yes + tally.no + tally.abstain < 9;
   var close = function (why, logLine) {
     row[ix.status] = 'resolved';
     if (ix.outcome >= 0) row[ix.outcome] = 'VETOED';

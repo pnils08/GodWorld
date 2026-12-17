@@ -74,6 +74,10 @@ t('veto, 5 YES with seats still to answer: waits; not counted before its date', 
   step(ON, r, 123); assert.strictEqual(r[0], 'vetoed');
   step(ON, r, 124); assert.strictEqual(r[0], 'vetoed');
 });
+t('veto, 1 YES 5 NO with three seats still out: held as the council vote is — the veto stands', () => {
+  const r = row({ 0: 'vetoed', 8: 'vetoed', 9: 123, 10: JSON.stringify({ 'COUNCIL-D1': Y, 'COUNCIL-D2': N, 'COUNCIL-D3': N, 'COUNCIL-D4': N, 'COUNCIL-D5': N, 'COUNCIL-D6': N }), 11: 124 });
+  step(ON, r, 124); assert.strictEqual(r[0], 'resolved'); assert.strictEqual(r[12], 'FAILED');
+});
 t('veto never put to an override past the floor window: the veto stands', () => {
   const fc = cfgOf(ON).floorCycles;
   const r = row({ 0: 'vetoed', 8: 'vetoed', 9: 123, 10: '', 11: 124 });

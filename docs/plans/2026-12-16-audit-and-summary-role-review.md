@@ -22,9 +22,9 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Reader map, world summary + desk signal: code, crontab, skills, agents, live docs (Sonnet agent, read-only) | es | in progress |
-| 2 | Reader map, engine audit (+ briefs, anomalies, engine review): producer shape at C120, readers, hop chain to any writer / canon (Sonnet agent, read-only) | es | in progress |
-| 3 | The picture: per output, what it says at C120 against the live records, and where each piece goes | es | not started |
+| 1 | Reader map, world summary + desk signal: code, crontab, skills, agents, live docs (Sonnet agent, read-only) | es | done — output/engine-sheet/2026-12-16-p136/ |
+| 2 | Reader map, engine audit (+ briefs, anomalies, engine review): producer shape at C120, readers, hop chain to any writer / canon (Sonnet agent, read-only) | es | done — output/engine-sheet/2026-12-16-p136/ |
+| 3 | The picture: per output, what it says at C120 against the live records, and where each piece goes | es | done — output/engine-sheet/2026-12-16-p136/PICTURE.md |
 | 4 | Rulings per reader, on that picture | Mike | not started |
 
 ## Acceptance
@@ -35,3 +35,4 @@ pointers:
 ## Changelog
 
 - 2026-12-16 (engine-sheet, S868) — Opened as a delete; same day turned into a role review (no delete). Tasks 1–2 out to Sonnet agents.
+- 2026-12-16 (engine-sheet, S868) — Tasks 1–3 done; picture to him for Task 4.

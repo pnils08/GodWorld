@@ -1,0 +1,275 @@
+docs/plans/2026-04-25-photo-pipeline-rebuild.md:26:**Architecture:** Today, `generate-edition-photos.js` synthesizes its own one-line prompt
+docs/plans/2026-04-25-photo-pipeline-rebuild.md:120:  1. Read `editions/cycle_pulse_edition_{XX}.txt`, `output/engine_audit_c{XX}.json`, `ou
+docs/plans/2026-05-07-chaos-cars-engine.md:27:**Architecture:** New `Chaos_Cars` sheet holds per-event source rows. New phase (Phase 4, sibl
+docs/plans/2026-05-07-chaos-cars-engine.md:42:5. **Tier-1 cascade test:** synthetic Tier-1 hit (forced via dry-run script) produces all four
+docs/plans/2026-05-07-chaos-cars-engine.md:121:| world_summary scandal tag | T5.2 (`build-world-summary` SKILL) | **research-build** |
+docs/plans/2026-05-07-chaos-cars-engine.md:464:#### T5.2: World summary scandal tag [research-build]
+docs/plans/2026-05-07-chaos-cars-engine.md:466:- **[S265 file-pointer CORRECTED]** `build-world-summary` is a **deterministic Node writer** 
+docs/plans/2026-05-07-chaos-cars-engine.md:468:  - `scripts/buildWorldSummary.js` — add a `## Chaos Events — Cycle {XX}` section emitter
+docs/plans/2026-05-07-chaos-cars-engine.md:469:  - `scripts/buildWorldSummary.test.js` — add a fixture + assertion group
+docs/plans/2026-05-07-chaos-cars-engine.md:470:  - `.claude/skills/build-world-summary/SKILL.md` — add the new section to the §"What the 
+docs/plans/2026-05-07-chaos-cars-engine.md:473:- **Verify:** AC#9-adjacent — synthetic Tier-1 chaos row → world_summary contains the Cha
+docs/plans/2026-05-07-chaos-cars-engine.md:474:- **Status:** [x] DONE S423 (research-build) — **emitter already existed, unattributed to t
+docs/plans/2026-05-07-chaos-cars-engine.md:485:- **Status:** [x] BUILT + UNIT-TESTED S423 (research-build) — NOT YET LIVE-VERIFIED. Both p
+docs/plans/2026-05-07-chaos-cars-engine.md:540:- **Status:** [x] DONE, SCOPED S423 (research-build) — **not built to spec verbatim; checke
+docs/plans/2026-05-07-chaos-cars-engine.md:584:- **Tier-1 hit forces full cascade.** Cannot ship cascade selectively (e.g., world_summary ta
+docs/plans/2026-05-07-chaos-cars-engine.md:613:All four Phase-5 cascade outputs and all three Phase-6 validators are now built. T5.1/T5.4/T5
+docs/plans/2026-05-07-chaos-cars-engine.md:617:Chaos-cars engine — typed municipal-vehicle stochastic event injection. **DESIGN FINALIZED 
+docs/plans/2026-05-07-chaos-cars-engine.md:623:- 2026-09-05 — **T6.2 scoped + shipped (S423, research-build)** — `scripts/chaosCarsMagni
+docs/plans/2026-05-07-chaos-cars-engine.md:638:| engine.11 | Chaos-cars engine — typed municipal-vehicle stochastic event injection. **DES
+docs/plans/2026-05-07-engine-routing-foundation.md:504:| **World summary** | `output/world_summary_c{XX}.md` | Factual cycle picture + engin
+docs/plans/2026-05-07-engine-routing-foundation.md:532:- Re-deriving story priority every sift cycle from world summary text — Engine A
+docs/plans/2026-05-24-governance-14-edition-pipeline-rewrite.md:64:  2. For each skill in the chain diagram, append inline tag after the ski
+docs/plans/2026-05-24-governance-14-edition-pipeline-rewrite.md:99:  3. If the table currently has /city-hall-prep listed only with world-su
+docs/plans/2026-06-04-mags-citizen-loop.md:26:- Prior work (S252, shipped): `79babba` (bot decoupled from session lifecycle), `8272054` (`lo
+docs/plans/2026-06-04-mags-citizen-loop.md:88:  1. Remove the full-edition + full-world-summary pre-loads and the always-on `loadCitizenKnow
+docs/plans/2026-06-04-mags-citizen-loop.md:97:> **Perception/immersion is now its own plan (S269): [[2026-06-23-citizen-perception-immersion
+docs/plans/2026-06-04-mags-citizen-loop.md:105:1. **Perception surface = the engine's per-citizen packet, scoped.** Route `lib/neighborhoodS
+docs/plans/2026-06-04-mags-citizen-loop.md:425:- 2026-06-04 — Initial draft (S252). Foundation shipped same session: bot decoupled from se
+docs/plans/2026-06-07-c96-gap-log-triage.md:83:- ✅ City This Cycle digest formalized (G-PREP3): Step 1 reads `baseline_briefs_c{XX}.json`;
+docs/plans/2026-06-07-c96-gap-log-triage.md:95:C96 gap-log triage — 38 gaps, one production run. Folds dominate (civic.14 / pipeline.24 / 
+docs/plans/2026-06-07-c96-gap-log-triage.md:101:- 2026-06-11 — **RB-3 city-hall-prep input completeness shipped (S256).** SKILL v1.4: City
+docs/plans/2026-06-07-c96-gap-log-triage.md:112:| governance.33 | C96 gap-log triage — 38 gaps, one production run. Folds dominate (civic.
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:17:  - "[[../plans/2026-05-07-chaos-cars-engine]] — engine.11, the supply 
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:26:**Architecture:** A category-level **Archive-domain rule** added at the t
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:33:- Related: [[../plans/2026-05-07-chaos-cars-engine]] — Task 2 co-edits 
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:44:3. `buildWorldSummary.js` cycle summary no longer foregrounds raw admin f
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:45:4. The Archive-domain list is documented once, in `sift_triage_vocabulary
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:62:### Task 2: Gate admin figures in buildWorldSummary
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:65:  - `scripts/buildWorldSummary.js` — modify
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:66:  - test (co-located with existing buildWorldSummary tests) — modify/ad
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:71:- **Verify:** `node <buildWorldSummary test>` → gated fields absent fro
+docs/plans/2026-06-20-layered-memory-phase1-injection-filter.md:94:| research.17 | Layered memory architecture (OpenAI E98 feedback, Mike-sh
+docs/plans/2026-06-20-layered-memory-phase2-lineage-promotion.md:126:| Chaos-cars Tier-1 cascade | engine.11 cascade (world_summary scandal 
+docs/plans/2026-06-25-deep-dispatch-write-edition-build.md:56:*(World-summary ↔ engine_anomalies reconciliation is deliberately NOT in Pha
+docs/plans/2026-06-25-deep-dispatch-write-edition-build.md:94:- **D4 — world-summary reconciliation priority.** Surface `engine_anomalies`
+docs/plans/2026-06-25-deep-dispatch-write-edition-build.md:123:**Autonomous deep-dispatch — `/write-edition` retool** (S272 Mike-direct, o
+docs/plans/2026-07-04-ripple-ledger-attribution.md:96:5. Seed-deck WHY anchors cite ledger rows; the `world_summary` markdown scrape in
+docs/plans/2026-07-04-ripple-ledger-attribution.md:193:  1. Causal anchors resolve from Ripple_Ledger rows (CauseType/CauseDetail/Magnitude)
+docs/plans/2026-07-10-notebooklm-bridge-deploy.md:19:**Goal:** Every published Edition lands in NotebookLM automatically — source added, a
+docs/plans/2026-07-10-notebooklm-bridge-deploy.md:162:  2. Create a separate `GodWorld — Daily Newsroom` working notebook. Each run combin
+docs/plans/2026-07-10-notebooklm-bridge-deploy.md:163:  3. Scope the working-notebook query and audio overview to exactly that source ID. Fl
+docs/plans/2026-07-10-notebooklm-bridge-deploy.md:212:  `buildWorldSummary.js` provenance footer from the NotebookLM-facing copy while
+docs/plans/2026-07-10-notebooklm-bridge-deploy.md:213:  retaining it in the local world summary and source-pack audit artifact. Keep
+docs/plans/2026-07-10-notebooklm-bridge-deploy.md:426:- 2026-10-19 (research-build, S576) — Builder, verbatim: "raise the staged piece cap
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:24:**Architecture:** A standalone node orchestrator, fired by cron after a cycle complet
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:66:  1. Orchestrator invokes Claude Code headless (`claude -p`) pointing the `rhea-morga
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:88:The S325 "angle-assignment stage" premise is **superseded**. The C101 cron test settl
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:93:| 2 | **WHAT's in your beat** — per-desk signal partition; pointers so e.g. the cul
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:101:The product is: **hand a reporter the world summary + "find the compelling stories,"
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:146:**Which desks wake daily (bind-point — do not guess):** `desk_signal_c{N}.json` ca
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:149:- **The newsroom runs a WEEK on ONE frozen cycle**, not a fresh cycle per day. M–F
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:155:- **"voice-packets" = what runs city hall (Mike-direct S332).** The civic analog of 
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:160:1. **Assign (layers 1+2).** Read the desk's lane from `output/desk_signal_c{N}.json`
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:162:3. **Write on-lane (layer 3).** `cron-desk-writer.js`, injecting the **desk lane** (
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:174:**Test finding — friction must be engineered, it is not free (S332).** Clean run o
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:178:- **Build:** give the writer a **lane selector** — for accountability/contradictio
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:189:1. **Wake 1 — ANGLE (stance-led).** Ask the persona's citizen voice, in its own li
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:218:- **API gate backend (2026-07-25, Mike: "does Rhea need to be Haiku?"):** NO — and
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:225:**Root finding (S344, 1/6 gate-pass day):** the engine already writes per-desk angle
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:234:- **Files:** `scripts/buildWorldSummary.js` (emitDeskSignal)
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:236:- **Verify:** `desk_signal_c{XX}.json` entries carry `.handle`; no consumer breaks.
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:250:  - **WAKE 1 — assignment + canon research.** §1 Assignment header (assigned angl
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:252:  - **WAKE 3 — article.** §5 The article, written from the template above it (res
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:292:`scripts/notebooklmDailyNews.js` is a read-side consumer of the probation output, no
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:363:What **passes**: anything the world-summary/context genuinely supports — allegatio
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:365:Reference run (one calibration sample, not the design's organizing case): `cron-rhea
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:374:- **voice-packets are the civic analog of `desk_signal`** — the packet that feeds 
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:392:- [x] **Angle assignment** — RE-RESOLVED (Mike-direct S330, supersedes the S325 an
+docs/plans/2026-07-20-headless-newsroom-pipeline.md:408:**Saturday model — DECIDED (Mike-direct S339).** Saturday compiles the **long-form
+docs/plans/2026-07-26-compile-layer-rebuild.md:24:**Architecture:** The cycle's compile step emits deterministic artifacts, one per consumer
+docs/plans/2026-07-26-compile-layer-rebuild.md:29:- Signal-partition writer (W5 half 1, shipped): `scripts/buildWorldSummary.js` v2.1.0 — 
+docs/plans/2026-07-26-compile-layer-rebuild.md:80:- **Status:** [x] DONE S336 — built in the COMPILE layer, not the deck path: `selectByli
+docs/plans/2026-07-26-compile-layer-rebuild.md:90:- **Status:** [x] DONE S336 — bench C102→C104 (live roster, real C99–C101 usage seed
+docs/plans/2026-07-26-compile-layer-rebuild.md:110:- [x] **RESOLVED (S336):** the candidate rides `desk_signal_c{N}.json` itself — a top-l
+docs/plans/2026-07-26-compile-layer-rebuild.md:117:- 2026-07-26 (S336, engine-sheet) — W5 half 2 SHIPPED: Tasks 1–4 done (seam traced, l
+docs/plans/2026-07-31-citizen-memory-perception.md:171:- [x] BACKLOG 27.10's own build trigger is "build when feedback loop data from C91+ c
+docs/plans/2026-08-01-business-lifecycle-generator.md:160:  - **Approval trend C92–C99** (`output/world_summary_c{92..99}.md`): Mayor 78�
+docs/plans/2026-08-04-newsroom-canon-flow.md:42:- **DATA CLAIMS** — each load-bearing number with its source ref (world summary / engine a
+docs/plans/2026-08-04-newsroom-canon-flow.md:63:CLAIM: Transit Hub Phase II is a $230M visioning process | world_summary_c102 §initiatives
+docs/plans/2026-08-06-jax-sim-stink-audit.md:22:**Architecture:** Deterministic `scripts/stink-scanner.js` scores `desk_signal` + world_summ
+docs/plans/2026-08-06-jax-sim-stink-audit.md:64:  1. Score desk_signal anomalies (math-imbalance, stuck-initiative, repeating-event, …).
+docs/plans/2026-08-06-jax-sim-stink-audit.md:65:  2. Parse world_summary illness %; ≥8% → crisis-unattended candidate.
+docs/plans/2026-08-07-p-slayer-fan-heat-seat.md:50:- **Status:** [x] done (grok 2026-08-07) — offline fan-pulse from world_summary Sports 
+docs/plans/2026-08-07-spacemolt-game-show.md:36:2. **External fact → staged event → review gate → sim perception.** Raw game output is
+docs/plans/2026-08-07-spacemolt-game-show.md:200:- Nia absent from `newsroom-wake-packages.json` — the newsroom cron never dispatches her,
+docs/plans/2026-08-09-citizen-day-digest.md:66:  1. At run start (after world-summary load, before `buildSourcePack`), call `buildDigest({ d
+docs/plans/2026-08-09-citizen-day-digest.md:67:  2. `buildSourcePack`: include `citizenDigest` in the hash input and, when present, append a
+docs/plans/2026-08-09-three-wake-lived-packet-pilot.md:658:raw Ripple/world summary still named always-blocked real institution Beth Jacob
+docs/plans/2026-08-09-three-wake-lived-packet-pilot.md:700:bundle. C103 has a world summary but no compiled Edition or Sift proposal file,
+docs/plans/2026-08-15-district-map-reconciliation.md:11:  - output/world_summary_c103.md §City State — live Neighborhood_Map, 22 rows
+docs/plans/2026-08-15-district-map-reconciliation.md:37:- `Montclair`, `Coliseum`, `Elmhurst` — present in A and B, **absent from the live
+docs/plans/2026-08-16-city-hall-nine-seat-table.md:224:- **Status:** [x] 2026-08-16 (grok) — C103 world_summary Approval Ratings (Civic_Of
+docs/plans/2026-08-16-city-hall-nine-seat-table.md:328:- [x] Live Crane (and any other) `Status` — C103 world_summary table: all 9 `active
+docs/plans/2026-08-27-sports-coupling-restore.md:114:`S.sportsSeason` to the deepest phase across teams. `buildWorldSummary` already
+docs/plans/2026-08-27-sports-coupling-restore.md:242:C104, which is what `buildWorldSummary`'s independent builder-side derivation
+docs/plans/2026-08-29-boot-doc-consolidation.md:84:- 2026-11-02 (engine-sheet, governance.56) — Builder calls after the codex re-review: b
+docs/plans/2026-08-29-city-health-system.md:117:- `scripts/buildWorldSummary.js`, `stink-scanner.js`, `buildCivicVoicePackets.js`, `buildJax
+docs/plans/2026-08-31-c105-chase-sessions.md:169:| the live daily writers | never read desk-packets at all; their prompt is `desk_signal_c{N
+docs/plans/2026-08-31-c105-chase-sessions.md:177:1. `buildWorldSummary.js` deskSignal **v1.2** — `openThreadEntries`, pure: Storyline_Ledg
+docs/plans/2026-08-31-c105-chase-sessions.md:189:- **engine.141 opened** — `monitorStorylineHealth_` still reads the dead tracker and publ
+docs/plans/2026-08-31-c105-chase-sessions.md:191:**Cover:** 22 new cases in `buildWorldSummary.test.js` (routing, multi-desk, unrouted-to-ci
+docs/plans/2026-08-31-c105-chase-sessions.md:195:**Live now, not waiting on C106.** `output/desk_signal_c105.json` was regenerated so tomorr
+docs/plans/2026-08-31-c105-chase-sessions.md:204:**The S407 block never reached a writer.** Tonight's 18:15 wake was the first run with the 
+docs/plans/2026-09-09-health-slice-freshness.md:21:**Architecture:** Three scripts-side fixes (SHIPPED, kimi lane): a stale-cycle guard in t
+docs/plans/2026-09-09-health-slice-freshness.md:35:3. A flat-numbers cycle's slice still names residents, sourced to `output/world_summary_c
+docs/plans/2026-09-09-health-slice-freshness.md:69:### Task 3: World-summary health material into the beat slice — DONE
+docs/plans/2026-09-09-health-slice-freshness.md:73:- Tests: `scripts/beatSlices.test.js` — world-summary fixture resident asserted in peop
+docs/plans/2026-09-09-health-slice-freshness.md:112:   **Review finding:** that engine-side value reaches no live consumer. `ctx.summary.hos
+docs/plans/2026-09-09-health-slice-freshness.md:135:- 2026-09-09 (kimi) — Tasks 1–3 shipped with tests (newsroom-fanout.js staleBeatRef 
+docs/plans/2026-09-09-health-slice-freshness.md:138:- 2026-09-09 (kimi) — Rulings 2–5 answered and executed: queue drops from the beat p
+docs/plans/2026-09-11-sports-as-a-lived-system.md:473:- `scripts/buildWorldSummary.js:749` `RIPPLE_LANE_MAP` + `'transit-event': 'civic'` (t
+docs/plans/2026-09-13-run-cycle-packages-the-world.md:22:**Architecture:** the engine fires once (Apps Script, the builder's hand); the chai
+docs/plans/2026-09-13-run-cycle-packages-the-world.md:144:1. *The referent does not exist as a mechanism.* INSTITUTIONS §Neighborhoods is p
+docs/plans/2026-09-19-civic-wake-game-loop.md:47:- Mara directive: `runDirective` (`cron-civic-run.js:883`, blocks written `:1039-1052`), fi
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:19:**STATUS (2026-10-28): REVIEW 1 BUILD COMMITTED (engine-sheet) — D1, D2 and 
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:23:**Architecture:** A deterministic Node builder reads the engine's live state a
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:41:1. `desk_signal_c<N>.json` carries `storylines[]`; every entry has `id`, `name
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:49:9. First unattended proof: the weekday 06:15 desk run reads a `desk_signal_c10
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:66:- **Files:** `scripts/buildWorldSummary.js` — modify
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:73:  6. In `emitDeskSignal`, attach `storylines` as a sibling of `lanes` (lanes a
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:79:- **Files:** `scripts/buildWorldSummary.js` — modify
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:85:- **Status:** [x] steps 1–2 built 2026-09-28 (`f7249710`). **Step 3 was neve
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:113:  1. `stepSignals` loads the registry from `desk_signal_c<N>.json` and upsert
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:128:- **Verify:** `node scripts/run-tests.js`; `node scripts/buildWorldSummary.js
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:159:1. *The engine has no registry.* The running-stories registry is built in Nod
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:170:**Scope of the read:** two cycles of feed (C109, C110) and ONE Saturday run (
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:186:| D1 | **Coverage is undercounted, and the count that decides Task 7 is the b
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:187:| D2 | **Every initiative reads "week 2".** `FirstCycle` is the cycle the sta
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:188:| D3 | **A stage change reaches the ledger one cycle late.** The registry is 
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:189:| D4 | **The crisis half has never run live, and the initiative half is mostl
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:190:| D5 | **The scorer plan text is stale, and the rewire has no reader yet.** e
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:251:| C1 | `storylineId` field dies in `newsroom-fanout.js storyFromSeed` and in 
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:263:Built from §Review 1 Disposition against the code as it stood 2026-10-28 (no
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:267:| D1 — anomaly tag | `buildWorldSummary.js patternStorylineTag`: an audit p
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:271:Tests: `buildWorldSummary.test.js` 11g (277 pass; the old assertions that pin
+docs/plans/2026-09-28-storylines-keyed-to-engine-events.md:314:- 2026-11-22 (engine-sheet) — C117 fire: D2 holds — `desk_signal_c117.jso
+docs/plans/2026-10-15-engine-290-transit-rides-the-sim.md:152:- 2026-10-15 ~09:30 (rb, builder-direct) — "now lets check the transit journ
+docs/plans/2026-10-29-claude-duet-c113-handoff-verified.md:40:| T3 | Hospital: `persistHospitalLedger_` logs `admits 0` (log line 245) while
+docs/plans/2026-10-31-civic-autonomy.md:244:**Current mechanism (source: `scripts/cron-civic-run.js` `runDirective`, Codex review `docs/for-
+docs/plans/2026-10-31-civic-autonomy.md:257:5. **Inputs (full text, no character caps — builder 2026-11-01):** the open promise record; he
+docs/plans/2026-10-31-civic-autonomy.md:384:- 2026-11-02 (research-build) — **Builder direction on Mara, recorded verbatim; no build.** Af
+docs/plans/2026-11-05-discord-voices-lookups.md:75:- Harness (scratchpad, Sonnet 5.5 direct, Vinnie): "the club said it at the parade: Benji
+docs/plans/2026-11-07-coverage-reaction-seeds.md:12:  - scripts/buildWorldSummary.js:797-809, :1408-1417 (desk-signal ripple lanes)
+docs/plans/2026-11-07-coverage-reaction-seeds.md:28:**Goal:** every beat whose coverage rated ±3 or more lands one lead row on Story_Seed_D
+docs/plans/2026-11-07-coverage-reaction-seeds.md:38:- The desk signal lanes ripples by CauseType (`buildWorldSummary.js:1408-1417`); an unma
+docs/plans/2026-11-07-coverage-reaction-seeds.md:46:4. **Lead at ±3 (ruling 2).** Magnitude = the rating, so |magnitude| ≥ `CONTRACT_SEED
+docs/plans/2026-11-07-coverage-reaction-seeds.md:48:6. **The desk signal follows the same table.** `emitDeskSignal`: a `coverage-reaction` r
+docs/plans/2026-11-07-coverage-reaction-seeds.md:56:| 2 | Design 1 in `applyEditionCoverageEffects.js`; Design 2, 3, 5 in `buildContractSeed
+docs/plans/2026-11-07-coverage-reaction-seeds.md:58:| 4 | Sandbox proof on the exact candidate (four files after the fold: + `phase09-digest
+docs/plans/2026-11-07-coverage-reaction-seeds.md:67:5. Desk signal: each `coverage-reaction` entry in its beat's lane — `buildWorldSummary
+docs/plans/2026-11-07-former-player-next-chapter.md:168:| Tasks 2b–2d + 3 diff review (HOLD, F1–F10), 2026-11-08 | codex | `docs/for-cla
+docs/plans/2026-11-07-household-game-night-fandom.md:38:4. **Readers of the tag (read 2026-11-07):** `nudgesForEvent_` callers that read a L
+docs/plans/2026-11-16-evening-reaches-the-hoods.md:71:| N1 | The evening layer's content (who was seen where, which restaurants, what is on 
+docs/plans/2026-11-21-a-moment-has-a-place.md:300:- 2026-11-21 (engine-sheet) — **agy's second read folded (repo only, NOT on PROD).** All
+docs/plans/2026-11-21-reporters-wake-as-themselves.md:61:| Her records | this Cycle's evening record (world summary Evening Texture + desk_s
+docs/plans/2026-11-21-reporters-wake-as-themselves.md:176:| P Slayer on his seat (steps 1-4 + test day) | agy | [[../../output/antigravity/2
+docs/plans/2026-11-21-reporters-wake-as-themselves.md:195:| N1 | Missing world summary / texture file should throw in every builder, not dro
+docs/plans/2026-11-22-checker-reads-its-own-record.md:30:| 4 | Readers of the new type: `civisJournal.js` table ("<program> fell from A to B
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:10:  - output/desk_signal_c117.json, output/slices/c116/{civic-domain,economic,firebra
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:17:**Builder's words (2026-11-22):** "we also dont want to hand 4th wall logic to the 
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:28:2. Desks — `scripts/buildWorldSummary.js:1283-1320`: every audit pattern enters t
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:37:| 2 | Desk signal: source written in the record form (`<sheet> row(s) N; finding C<
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:44:- **C118 fire (Sun 2026-11-29):** the desk signal itself carries no checker angle l
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:45:- **This week only:** the fanout compares raw C117 desk-signal refs with converted 
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:46:- **Tests:** run at the builder's unlock 2026-11-23 — full suite 349 files; `buil
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:51:2. Desk signal C118: entry counts per lane equal to a C118 rebuild of the old code;
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:75:- #5c world_summary §Engine Review Findings — already §Surfaced; held.
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:82:- world_summary §Engine Review Findings is passed whole to `cron-rhea-gate.js` and
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:87:- 2026-11-23 (engine-sheet) — Tests (builder's unlock): Jax and world-summary tes
+docs/plans/2026-11-22-engine-out-of-the-sims-mouth.md:93:- 2026-11-22 (engine-sheet) — Created on the builder's word after the C117 run (g
+docs/plans/2026-11-26-city-feed.md:14:  - output/desk_signal_c117.json (storylines civic 20, sports 0, culture 0, business 0; lanes 64/12/22
+docs/plans/2026-11-26-city-feed.md:77:1. Inputs, raw only: `output/beats/*.jsonl` + `prev/` (the week's rows and what moved) **without** `St
+docs/plans/2026-11-26-city-feed.md:84:**Trigger (agy #3):** the writer's own readiness check, not the chain's flag alone: `beats/meta.json` 
+docs/plans/2026-11-26-city-feed.md:136:| N2 | The beats dump alone names enough of "what moved" per beat without world_summary | Task 3 cand
+docs/plans/2026-11-26-city-feed.md:160:- 2026-11-27 (research-build) — Builder verdict on the session: "all stolen tokens and media still 
+docs/plans/2026-11-29-run-cycle-serves-the-crons.md:30:| 1 | Order: ledger + beat dumps before the world summary; the week page (build + che
+docs/plans/2026-11-29-run-cycle-serves-the-crons.md:56:1. C119, Sun 2026-12-06: the chain runs in the new order; the summary resolves that f
+docs/plans/2026-11-29-run-cycle-serves-the-crons.md:77:- Task 2, confirmed: an unreadable known_gaps.json makes more CRITICALs, never fewer 
+docs/plans/2026-12-10-the-sports-week-reads-true.md:43:| 4 | **The form and the docs say the price the engine charges.** setupSportsFeedVali
+docs/plans/2026-12-12-small-visits-to-care.md:41:| G11 | Census readers (grep `Care_Justice_Census` over phase*, utilities, lib, scripts, da
+docs/plans/2026-12-12-small-visits-to-care.md:49:| G19 | Readers of the cell / log: the wake's life block holds `SALIENT_TAG` lines in slots
+docs/plans/2026-12-12-small-visits-to-care.md:69:9. **Readers, the desk's words.** Health slice: one city line from the visit census ("Treat
+docs/plans/BACKLOG.md:526:- **engine.76** — Compile-layer rebuild — W1–W3 + W5 complete (half 2 shipped S336: usage-rotated per-lane b
+docs/research/2026-06-04-boot-orientation-cleanup.md:77:- world summary → `/build-world-summary` (after engine-review)
+docs/research/2026-06-04-boot-orientation-cleanup.md:81:- Age = **2041 − BirthYear**; MCP applies it; never trust the `Age` column or deri
+docs/research/2026-06-20-layered-memory-architecture.md:55:Layered memory architecture (OpenAI E98 feedback, Mike-shared S264) — **token-b
+docs/research/2026-07-04-ripple-attribution-trace.md:99:| S2 | **Therefore the engine.35 WHY layer mis-attributes.** `routePatternSeeds.js:3
+docs/research/2026-07-07-simulation-narrative-open-items.md:56:Queue+Intake are orphaned manual trackers (sole writer/reader `healthCauseInt
+docs/research/2026-07-07-simulation-narrative-open-items.md:59:Live Phase 4 (`godWorldEngine2.js:249/:1607`), persisted Phase 10 (`saveChaos
+docs/research/2026-07-07-simulation-narrative-open-items.md:62:9-col designed schema (`schemas/SCHEMA_HEADERS.md:896`), header-only tab, **z
+docs/research/2026-07-07-simulation-narrative-open-items.md:83:Single canonical writer `writeDigest_` (`godWorldEngine2.js:1241`, Phase 10 `
+docs/research/2026-07-07-simulation-narrative-open-items.md:95:- **Facts are serialized twice:** Riley_Digest (structured, preferred by buil
+docs/research/2026-07-11-desk-slice-fork.md:28:1. **Upstream unchanged** — engine-review → world-summary → city-hall. Fork begins afte
+docs/research/2026-07-11-desk-slice-fork.md:29:2. **New sift (new skill, NOT an edit of `/sift`).** Mags-as-EIC reads world summary + city-h
+docs/research/2026-07-11-desk-slice-fork.md:41:- **Storylines:** no register build — research.17 stays parked. Mags assembles slice storyl
+docs/research/2026-07-11-desk-slice-fork.md:51:- **Freshness as charge-prose → VEERED — the one real error** → OARI scope error (pilot
+docs/research/2026-07-11-desk-slice-fork.md:75:New SKILL.md (name TBD at build — working name `/desk-slice`). Steps: read `world_summary_c
+docs/research/2026-07-12-entity-protagonism-business-faith-programs.md:22:**What it does (current state):** `recordRipple_` is the sole `S.r
+docs/research/2026-07-19-headless-cron-newsroom-agentic-rag.md:45:- adaptive-world-state-load → the Bay Awakening "Load world state" node 
+docs/research/2026-07-19-headless-cron-newsroom-agentic-rag.md:64:- 2026-07-19 (S325) — **Thread A first empirical run.** Built `scripts/c
+docs/research/2026-07-19-headless-cron-newsroom-agentic-rag.md:65:- 2026-07-20 (S325) — **Thread A corrected rerun (fix #1) — full world
+docs/research/2026-07-19-headless-cron-newsroom-agentic-rag.md:75:- 2026-07-19 — Thread A first test (Mike-direct S325): built + ran `scri
+docs/research/2026-07-19-headless-cron-newsroom-agentic-rag.md:76:- 2026-07-20 — **Correction (Mike caught it):** the corrected-rerun find
+docs/research/2026-07-27-oakland-sports-feed-entry-dashboard.md:14:  - scripts/buildDeskPackets.js, buildWorldSummary.js, and preflightInput
+docs/research/2026-07-27-oakland-sports-feed-entry-dashboard.md:92:  └─ Node consumers: world summary, desk packets, citizen wake, hando
+docs/research/2026-07-28-civic-cron-city-hall.md:26:*A. The interactive civic run.* `/city-hall-prep` builds per-office `pending_decisions.m
+docs/research/2026-07-28-civic-cron-city-hall.md:56:- **2026-07-28 (S343) — Sunday chain.** While crons are in test, the engine fires Sund
+docs/research/2026-07-28-civic-cron-city-hall.md:57:- **2026-07-28 (S343) — mid-week answered: offices voice their data.** ~35 citizens si
+docs/research/2026-08-06-jax-caldera-sim-stink-audit.md:117:| **Cross-surface fight** | Civic voice narrative vs engine_audit vs world_summa
+docs/research/2026-08-06-jax-caldera-sim-stink-audit.md:119:These map cleanly onto existing artifacts: `engine_audit_c{N}.json`, `desk_signa
+docs/research/2026-08-06-jax-caldera-sim-stink-audit.md:176:| **A. Stink scanner + weekly force slot** | Deterministic candidates from audit
+docs/research/2026-08-06-jax-caldera-sim-stink-audit.md:177:| **B. Anomaly-class auto-persona** | Any desk_signal `math-imbalance` / `cover-
+docs/research/2026-08-07-city-neighborhood-cascade-team-review.md:183:Riley / WP / world_summary often **lead** editions and civic datawakes
+docs/research/2026-08-07-next-work-queue-pslayer-cron-city-metrics.md:65:| Visible outputs | `world_summary` hood table (Sentiment, RetailVi
+docs/research/2026-08-07-next-work-queue-pslayer-cron-city-metrics.md:68:| Related open | engine.83 employment recon; engine.85 employment l
+docs/research/2026-08-08-journalist-heat-slice-architecture.md:12:  - scripts/buildWorldSummary.js — desk_signal emission + Riley evening 
+docs/research/2026-08-08-journalist-heat-slice-architecture.md:13:  - output/desk_signal_c102.json — live culture/business/sports/civic la
+docs/research/2026-08-08-journalist-heat-slice-architecture.md:14:  - output/world_summary_c102.md — ## Evening Texture + ## Sports ground
+docs/research/2026-08-08-journalist-heat-slice-architecture.md:30:**Source:** Live GodWorld headless path audit (2026-08-08) — fanout + de
+docs/research/2026-08-08-journalist-heat-slice-architecture.md:54:All other solo seats: **persona-map + bag hard-inject + optional thin desk
+docs/research/2026-08-08-journalist-heat-slice-architecture.md:60:**Culture `desk_signal` mostly holds:** hood texture/events, one evening *
+docs/research/2026-08-09-s361-sim-integrity-traces.md:8:  - Live traces against the production Simulation_Ledger, `output/cron-compare/`, `o
+docs/research/2026-08-09-s361-sim-integrity-traces.md:68:   invention. `VERIFIED` (`output/desk_signal_c102.json`) — **the highest-value f
+docs/research/2026-08-12-notebooklm-structured-source-generation.md:49:2. **World/civic reference** — Mike: "sounds similar to a world sum
+docs/research/2026-08-14-civic-process-install.md:81:- 2026-08-15 — Heat-slice checklist civic (pipeline.52 Task 6) is **reporters** (Carm
+docs/research/2026-08-20-notebooklm-daily-branching.md:79:1. Reads the latest `output/world_summary_c<N>.md` and the citizen-day digest.
+docs/research/2026-09-15-kimi-civic-lane.md:43:  (desk_signal / stink-scanner) unchanged, never a throw.
+docs/research/2026-09-15-kimi-civic-lane.md:59:dumped) and whatever ripples into desk_signal. Proposed: emit a CIVIC hook
+docs/research/2026-09-15-kimi-culture-lane.md:77:`buildWorldSummary.js:743-753` RIPPLE_LANE_MAP sends `trajectory`/`migration`
+docs/research/2026-09-15-kimi-culture-lane.md:106:- **Cut 3 (trajectory/migration ripples go to the business lane):** covered in practice. C
+docs/research/2026-09-15-kimi-environment-safety-audit.md:34:Crime_Metrics, or emit into desk_signal's civic lane (she reads its pointers).
+docs/research/2026-09-15-kimi-environment-safety-audit.md:43:(`S.conductEvents`) reach no newsroom consumer. One emit into desk_signal or
+docs/research/2026-09-15-kimi-sports-lane.md:28:  substrate's spine stays the world summary; missing/stale dump = empty decks,
+docs/research/2026-09-15-kimi-sports-lane.md:34:  HomeNeighborhood from the raw feed, the columns the world-summary
+docs/research/2026-09-15-kimi-sports-lane.md:69:that never persist to a tab, never reach the world summary, never reach Simon
+docs/research/2026-10-31-codex-civic-autonomy-research.md:15:  - output/world_summary_c113.md
+docs/research/2026-10-31-codex-civic-autonomy-research.md:77:| People and places | Active local ledger people, up to four selected subjects;
+docs/research/2026-10-31-codex-civic-autonomy-research.md:129:The saved C113 summary retains the A's parade as a **C111** sports editorial-n
+docs/research/2026-11-13-boot-templates-test-runs.md:196:- **What she reads.** Every office's Sunday statements and the week's weekday state
+docs/research/2026-11-13-boot-templates-test-runs.md:216:Two Sonnet agents, read-only: one over the tab dumps (`output/beats/*.jsonl`), `sch
+docs/research/2026-11-13-boot-templates-test-runs.md:238:- **Recorded, not routed.** The care-and-justice census (arrests, custody, hospital
+docs/research/2026-12-08-grok-evening-media-phase7.md:31:  - scripts/buildWorldSummary.js (emitEveningTexture)
+docs/research/2026-12-08-grok-evening-media-phase7.md:99:Caps on what crosses the cycle: **3** city events, **3** restaurants, **1** fast-fo
+docs/research/2026-12-08-grok-evening-media-phase7.md:101:The snapshot stores `S.nightlifeVolume` (the value city systems wrote) and `nightl
+docs/research/2026-12-08-grok-evening-media-phase7.md:180:- **World summary** `emitEveningTexture`: famous names, restaurants with hoods, fa
+docs/research/2026-12-08-grok-evening-media-phase7.md:192:1. Two volumes. `buildNightLife.js` sets `S.nightlife.volume` and `S.nightlifeVolu
+docs/research/2026-12-08-grok-evening-media-phase7.md:193:2. Two streams. `buildEveningMedia_` writes `S.eveningMedia.streaming`. `sportsStr
+docs/research/2026-12-08-grok-evening-media-phase7.md:198:7. The snapshot keeps the first three TV titles. The titles built from the feed ar
+docs/research/2026-12-08-grok-evening-media-phase7.md:206:- **One volume, one stream.** City systems stops writing a second `S.nightlifeVolu
+docs/research/2026-12-08-grok-evening-media-phase7.md:249:Sharon Okafor's lifestyle record (`scripts/buildLifestyleSlice.js`, as on branch p
+docs/research/2026-12-08-grok-housing-pressure.md:18:  - scripts/buildWorldSummary.js — Who Lived It
+docs/research/2026-12-08-grok-housing-pressure.md:90:**Who Lived It drops the move.** `scripts/buildWorldSummary.js:301–302` keeps Promoti
+docs/research/2026-12-08-grok-world-events-ledgers.md:24:  - scripts/buildWorldSummary.js — digest JSON, not the tab
+docs/research/2026-12-08-grok-world-events-ledgers.md:62:The same objects, with subdomain and source and impact still on them, are also stor
+docs/research/2026-12-08-grok-world-events-ledgers.md:151:**World summary.** Reads the digest JSON, so subdomain and impactScore survive (`b
+docs/research/index.md:31:| **[[2026-11-05-codex-engine331-trigger-trace]]** | codex independent trace of the sports feed EventTrigger and P
+docs/research/sift_v2_dryrun_c94.md:23:**Inputs walked against:** C94 sheet primary + S221 hand-run derived artifacts (`output/sift_proposal
+docs/research/sift_v2_dryrun_c94.md:36:- `world_summary_c94.md` line 62 fabricated a "Paulson leaning toward not returning for a second Oaks
+docs/research/sift_v2_dryrun_c94.md:42:- Step 1 §Sheet-primary read: `lib/sheets.getSheetData('Oakland_Sports_Feed')` returns row 147 direc
+docs/research/sift_v2_dryrun_c94.md:43:- Step 1 §Probe log: "If you find yourself quoting world_summary narrative into a candidate proposal
+docs/research/sift_v2_dryrun_c94.md:44:- Step 1 fail-loud rule: "Fail loud if sheet primary unavailable" — if Oakland_Sports_Feed read fai
+docs/research/sift_v2_dryrun_c94.md:45:- v2 inputs section explicitly marks world_summary as ORIENTATION ONLY — "If a thread's content com
+docs/research/sift_v2_dryrun_c94.md:150:### 2. G-S6 / G-S7 / G-S17 — world_summary writer fabrication
+docs/research/sift_v2_dryrun_c94.md:154:v2 inverts the input hierarchy (sheet primary, world_summary orientation-only), so world_summary fab
+docs/research/sift_v2_dryrun_c94.md:156:**Route:** **pipeline.25** ROLLOUT row — `/build-world-summary` fidelity audit + drop "verbatim" h

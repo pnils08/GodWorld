@@ -623,19 +623,13 @@ function emitPressureTag_(ctx, row, iLife, popId, cause, text, opts) {
 
 // small deterministic text pools (no rng: the cause is the story, the line is color)
 var PRESSURE_TEXT = {
-  rent: ['rent took the biggest share of the month again'],
-  debt: ['debt stayed high this week'],
-  unemployed: ['another week out of work with no placement'],
-  hood: ['crime stayed elevated around the block this week'],
-  overwork: ['another heavy stretch of hours this week']
-};
-// engine.403 + 2026-12-17: retired prose lines stay here so lines already written to LifeHistory still resolve their cause.
-var PRESSURE_TEXT_RETIRED = {
   rent: ['rent took the biggest bite of the month again', 'did the math on the rent twice and it came out the same', 'the lease renewal letter sat on the table for three days'],
   debt: ['the card statement was the first thing read and the last thing forgotten', 'paid the minimum and looked away', 'borrowed against next month to close this one'],
   unemployed: ['another week of applications and no callback', 'checked the listings before coffee, nothing new', 'told a neighbor the job search was going fine'],
-  hood: ['heard the rent talk on the block turn sharp', 'the for-rent signs outnumbered the welcome mats this month',
-    'noticed the corner had a different crowd after dark',
+  // engine.403: the hood line fires on crime over its bar only. Ten lines approved word for word 2026-12-12 (agy draft
+  // 89e9444d9) beside the one kept. They live here, not on the line library: every fold reads a pressure line's cause off
+  // its exact text (pressureCauseOfText_ — compression, wake perception, backdates), and this object is that registry.
+  hood: ['noticed the corner had a different crowd after dark',
     'left the porch light on past midnight when the street grew quiet',
     'took the busier avenue home rather than cutting down the side lane',
     'traded a quiet word with a neighbor by the mailboxes about keeping an eye out lately',
@@ -647,6 +641,11 @@ var PRESSURE_TEXT_RETIRED = {
     'saw the patio tables outside the café clear out earlier than usual',
     'walked a visiting friend all the way to the transit stop instead of waving from the steps'],
   overwork: ['worked through another weekend and called it fine', 'could not switch off, even at the table', 'the third late night this week, and the ceiling again at four']
+};
+// engine.403 (ruled 2026-12-12): the hood line's one trigger is crime over its bar (runNeighborhoodEngine_), so the two
+// rent lines are out of the draw. They stay here so a line already written to a life is still read as cause 'hood'.
+var PRESSURE_TEXT_RETIRED = {
+  hood: ['heard the rent talk on the block turn sharp', 'the for-rent signs outnumbered the welcome mats this month']
 };
 function pressureText_(cause, seed) {
   var pool = PRESSURE_TEXT[cause] || PRESSURE_TEXT.rent;

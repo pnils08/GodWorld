@@ -643,7 +643,7 @@ function detectCareerMobility_(ctx, cycle, rng) {
           hookType: 'CAREER_STAGNATION',
           domain: 'BUSINESS',
           severity: 3,
-          description: name.trim() + ' has not advanced in ' + Math.floor(cyclesSincePromotion / 52) + ' years',
+          description: name.trim() + ' has not advanced in ' + Math.floor(cyclesSincePromotion / 2) + ' years',
           cycleGenerated: cycle,
           careerStage: careerStage,
           cyclesSincePromotion: cyclesSincePromotion

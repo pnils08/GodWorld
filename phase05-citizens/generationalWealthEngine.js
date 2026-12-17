@@ -520,11 +520,11 @@ function processMoneyLoop_(ctx, cycle) {
     // The week's line, read off where the level ended: a rise is the start of the
     // chain (and its peak at 5), a level cleared to zero is one of its ends.
     if (debt > debtBefore) {
-      if (debt >= 5) { line = '[Money-Composure-Down-M] debt reached level ' + debt + ' this week'; hook = 'DEBT_CRISIS'; }
+      if (debt >= 5) { line = '[Money-Composure-Down-M] the debts crossed a line this week — sleep comes harder now'; hook = 'DEBT_CRISIS'; }
       else if (shockHook) { line = shockLine; hook = shockHook; }
-      else line = '[Money-Composure-Down-S] took on more debt this week';
+      else line = '[Money-Composure-Down-S] borrowed against tomorrow to keep the household afloat';
     } else if (debt === 0 && debtBefore > 0) {
-      line = '[Money-Composure-Up-M] cleared the last debt this week';
+      line = '[Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean';
     }
     if (!line && shockLine) { line = shockLine; hook = shockHook; }
 
@@ -555,7 +555,7 @@ function processMoneyLoop_(ctx, cycle) {
     // milestone: first crossing of 100k lived wealth
     if (!line && nw < NETWORTH_MILESTONE && nwNew >= NETWORTH_MILESTONE &&
         String(row[iLife] || '').indexOf('crossed six figures') < 0) {
-      line = '[Money-Drive-Up-M] savings crossed six figures';
+      line = '[Money-Drive-Up-M] savings crossed six figures — years of steady weeks did that';
       hook = 'MONEY_MILESTONE';
     }
 

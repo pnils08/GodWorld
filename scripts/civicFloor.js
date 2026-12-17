@@ -42,6 +42,7 @@ function councilSeats(officeMap) {
 // item: { key, source: 'move'|'row', id?, moveId?, title, mold, hoods[], office, proposer, why, rowIndex? }
 function planFloor(o) {
   const { cycle, moves, trackerRows, molds, seats, districtHoods } = o;
+  const mayor = o.mayor || null, allHoods = o.allHoods || [];   // civic.55 T4: her city-wide motion; null = she brings none
   const sign = o.sign || { on: false };
   const fold = o.foldHood || (h => h);   // a child area ("Old Oakland") is its parent hood ("Downtown") — the mold lands on the parent
   const items = [], rejected = [];
@@ -72,18 +73,20 @@ function planFloor(o) {
     const mold = s(m.payload.category).toLowerCase();
     if (!molds[mold]) continue;                        // an old-category proposal is the Sunday close's, not the floor's
     if (m.status && m.status !== 'pending') continue;
-    const seat = seatBy[m.agentDir];
+    const isMayor = !!(mayor && m.agentDir === mayor.agentDir);
+    const seat = isMayor ? mayor : seatBy[m.agentDir];
     const fail = why => rejected.push({ moveId: m.moveId, reason: why });
-    if (!seat) { fail('unknown proposer — motions are the nine district seats\' (' + m.agentDir + ')'); continue; }
+    if (!seat) { fail('unknown proposer — motions are the nine district seats\' and the Mayor\'s (' + m.agentDir + ')'); continue; }
     const title = s(m.payload.title);
     if (!title) { fail('no title'); continue; }
-    const turf = districtHoods(seat.district);
+    const turf = isMayor ? allHoods.slice() : districtHoods(seat.district);
     const reach = s(m.payload.reach).toLowerCase();
     const named = Array.isArray(m.payload.hoods) ? m.payload.hoods.map(s).filter(Boolean) : [];
-    const hoods = reach === 'district' ? turf.slice() : [...new Set(named.map(fold))];
+    if (isMayor && reach === 'district') { fail('the Mayor has no district — reach is hood (name them) or all'); continue; }
+    const hoods = reach === 'district' ? turf.slice() : isMayor && reach === 'all' ? turf.slice() : [...new Set(named.map(fold))];
     if (!hoods.length) { fail('no neighborhoods'); continue; }
     const off = hoods.filter(h => turf.indexOf(h) < 0);
-    if (off.length) { fail('outside ' + seat.district + ': ' + off.join(', ')); continue; }
+    if (off.length) { fail((isMayor ? 'not neighborhoods on the map' : 'outside ' + seat.district) + ': ' + off.join(', ')); continue; }
     const proposedCycle = Number(m.cycle) || (Number(cycle) - 1);
     if (minted.has([seat.officeId, String(proposedCycle), normName(title)].join('|'))) continue;   // already a row — it is on the floor as one
     items.push({ key: s(m.moveId), source: 'move', moveId: s(m.moveId), title, mold, hoods, office: seat.officeId,
@@ -117,7 +120,7 @@ function ballotPrompt(seat, items, moldCfg, districtLines, moneyLine) {
 }
 function ballotPromptVotes_(seat, items, moldCfg, districtLines, moneyLine, overrideBlock) {
   const lines = items.map((it, i) =>
-    (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + it.office.replace('COUNCIL-', '') + ') for ' + it.hoods.join(', ') + '.' +
+    (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + (it.office === 'MAYOR-01' ? 'the Mayor, city-wide — it costs its kind once for each neighborhood' : it.office.replace('COUNCIL-', '')) + ') for ' + it.hoods.join(', ') + '.' +
     (it.why ? ' In their words: ' + it.why.slice(0, 400) : '') + '\n   What it does: ' + moldLine(it.mold, moldCfg.molds[it.mold], moldCfg.failFactor));
   return [
     'The council floor. ' + items.length + ' motion' + (items.length === 1 ? ' is' : 's are') + ' up for a vote at the next Cycle. ' + moldCfg.votesNeeded + ' YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written' + (moldCfg.sign && moldCfg.sign.on ? ' once the Mayor signs it (she may veto; the council can override with ' + moldCfg.sign.overrideVotes + ')' : '') + '; a failed one lands its failed line.',
@@ -166,7 +169,7 @@ function districtNumberLines(hoods, mapRows) {
 // (cron-civic-run.js moveWeekForClose) and leaves this one where it was (builder 2026-12-07: floor untouched).
 function floorWeek(lastFiredCycle) { return Number(lastFiredCycle) - 1; }
 
-function tellClosedFloor(root, cycle, civic, seats) {
+function tellClosedFloor(root, cycle, civic, seats, opts) {
   if (!civic.appendMoveLedger || !civic.loadMoveLedgerFolded) return 0;
   const cfg = require('../lib/civicMolds').loadMoldsFromBeats(root);
   if (!cfg) return 0;
@@ -174,6 +177,7 @@ function tellClosedFloor(root, cycle, civic, seats) {
   const ledger = civic.loadMoveLedgerFolded(root, week);
   if (!ledger) return 0;
   const dirs = new Set(seats.map(x => x.agentDir));
+  const may = (opts && opts.mayorDir) || 'civic-office-mayor'; dirs.add(may);   // civic.55 T4: her pending motion is told too
   const lines = [...ledger.values()].filter(m => m && m.type === 'propose' && m.status === 'pending' && dirs.has(m.agentDir) && m.payload && cfg.molds[s(m.payload.category).toLowerCase()])
     .map(m => ({ moveId: m.moveId, status: 'rejected', detail: 'the council floor is unavailable this week — not put to a vote; file it again', at: new Date().toISOString() }));
   if (lines.length) civic.appendMoveLedger(root, week, lines);
@@ -224,7 +228,11 @@ async function run(opts) {
   let c2p = {};
   try { if (curMap.length) c2p = slice.childToParentFromAudit({ snapshots: { Neighborhood_Map: curMap } }); }
   catch (e) { log('child areas unreadable (' + String(e.message).slice(0, 80) + ') — hood names are taken as written'); }
-  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, sign: moldCfg.sign, seats, districtHoods: civicSeat.districtHoods, foldHood: h => slice.foldHood(h, c2p) });
+  // civic.55 T4: the Mayor brings a city-wide motion while her signature is on; her turf is every hood on the map
+  const cmLib = require('../lib/civicMolds');
+  const mayorOffice = cmLib.mayorMayPropose(moldCfg) ? (officeMap.offices || []).find(o => s(o.officeId) === 'MAYOR-01') || null : null;
+  const allHoods = mayorOffice ? [...new Set(curMap.map(r => s(r.Neighborhood)).filter(Boolean))] : [];
+  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, sign: moldCfg.sign, seats, districtHoods: civicSeat.districtHoods, foldHood: h => slice.foldHood(h, c2p), mayor: mayorOffice, allHoods });
   plan.rejected.forEach(r => log('not on the floor: ' + (r.moveId || r.id) + ' — ' + r.reason));
   if (!plan.items.length) { log('nothing on the floor for C' + cycle + ' — no call, no write.'); return { on: true, items: 0 }; }
 
@@ -245,7 +253,7 @@ async function run(opts) {
   let moneyLine = '';
   try {
     moneyLine = treasuryLine(await sheets.getSheetAsObjects('City_Treasury'),
-      plan.items.reduce((a, it) => a + (it.kind !== 'override' && moldCfg.molds[it.mold] ? moldCfg.molds[it.mold].cost : 0), 0));
+      plan.items.reduce((a, it) => a + (it.kind !== 'override' ? cmLib.motionCost(moldCfg.molds[it.mold], it.office, it.hoods) : 0), 0));
   } catch (e) { log('City_Treasury unavailable — the seats are asked without the money line (' + (e && e.message) + ')'); }
   // civic.55: what the Mayor set for what she will sign this week (her desk's state), shown beside the balance
   if (moldCfg.sign && moldCfg.sign.on) {

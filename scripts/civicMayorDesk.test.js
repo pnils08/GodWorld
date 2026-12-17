@@ -111,6 +111,22 @@ t('Mara promises: the override vote on the Mayor\'s veto closes a ballot promise
   r = mp.validateStatus(ev('YES'), ctx([Object.assign({}, vet, { OverrideBallots: '', OverrideVoteCycle: '' })]), recOf(tied)); assert.ok(/vote was in C999, before the promise/.test(r.why), r.why);
 });
 
+t('councilFloorLines (T4): her city-wide motion is costed once per hood; her record names what she brought, signed, vetoed', () => {
+  const run = require('./cron-civic-run');
+  const cfgRows = withKeys(baseRows, { civicMotionsOn: 1, civicMayorSignOn: 1, civicMayorSignFromCycle: 121 });
+  const cfg = require('../lib/civicMolds').moldsFromConfigRows(cfgRows);
+  const rows = [
+    { InitiativeID: 'INIT-030', Name: 'Parks everywhere', Type: 'motion', Status: 'pending-vote', VoteCycle: 123, Mold: 'park', AffectedNeighborhoods: 'Dimond, Laurel, Glenview', Proposer: 'Avery Santana', ProposingOffice: 'MAYOR-01', Ballots: '{}' },
+    { InitiativeID: 'INIT-031', Name: 'Clinic', Type: 'motion', Status: 'passed', VoteCycle: 122, Mold: 'clinic', AffectedNeighborhoods: 'Dimond', ProposingOffice: 'COUNCIL-D4', MayoralAction: 'signed', MayoralActionCycle: 122, Ballots: '{}' },
+  ];
+  const seats9 = []; for (let i = 1; i <= 9; i++) seats9.push({ officeId: 'COUNCIL-D' + i, holder: 'H' + i });
+  const v = run.councilFloorLines({ cycle: 122, trackerRows: rows, floor: { on: true, cfg }, treasury: { rows: [{ BalanceAfter: 500000000 }] }, seats: seats9, proposals: { list: [] }, holderOf: () => '', mayorHolder: 'Avery Santana' });
+  const text = v.lines.join('\n');
+  const park = cfg.molds.park.cost;
+  assert.ok(text.includes('INIT-030') && text.includes(require('../lib/civicMolds').money(park * 3) + ' from the treasury'), text);
+  assert.ok(/MAYOR-01 Avery Santana: motions brought 1 \(INIT-030\); signed 1 \(INIT-031\); vetoed 0/.test(text), text);
+});
+
 (async () => {
   // every seat on its persona files for the run (D5 is on the seat template live; pinned in seatWake.test.js)
   const sw = require('./seatWake'); sw.SEAT_LIVE.clear();

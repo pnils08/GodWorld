@@ -139,7 +139,7 @@ async function run(opts) {
   if (state.call.tries >= MAX_TRIES) { log(MAX_TRIES + ' calls failed — not asked again this Cycle'); return { on: true, asked: 0 }; }
 
   state.call.tries++;
-  const costOf = id => { const r = tracker.find(x => s(x.InitiativeID) === id); const m = r && moldCfg.molds[s(r.Mold).toLowerCase()]; return m ? m.cost : Infinity; };
+  const costOf = id => { const r = tracker.find(x => s(x.InitiativeID) === id); const m = r && moldCfg.molds[s(r.Mold).toLowerCase()]; return m ? require('../lib/civicMolds').motionCost(m, r.ProposingOffice, r.AffectedNeighborhoods) : Infinity; };
   const purseBefore = state.purse !== null ? state.purse : lastPurse(root, cycle);
   const user = deskPrompt({ cycle, balance, purseBefore, items: open, moldCfg, spentThisWeek: state.spent, purseNow: state.purse });
   const system = civic.readPersonaDir ? civic.readPersonaDir(mayor.agentDir) : '';

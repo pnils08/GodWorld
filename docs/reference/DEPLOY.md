@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-17, engine-sheet, civic.55 T1 the Mayor signs / vetoes — RUNNING, SANDBOX 1004 BOOKED):** a = PROD stage 160, b = + the branch's own diff in 4 files at `234f3e849` (switch off), c = the same, switch on; five bench motions planted; C121 each, c also C122. Kit `output/engine-sheet/2026-12-17-c55-bench/`.
+
 **Bench (2026-12-15 22:52 – 23:18, engine-sheet, engine.401 J12 cut-off tag — done, SANDBOX 1004 FREE):** a = PROD stage 159, b = + `phase05-citizens/bondEngine.js` at `efc172e38`; per arm one fresh live sync, the four feud keys planted (every confronting feud ends in a cut-off), one C121 fire. Both PASS, 0 new Engine_Errors; READ PASS (8 cut-offs, 16 lines, a Bond / b TrustGuarded); a vs b 81 identical, the 8 that differ explained (`RESULTS.md`). First run stopped at the sync on live's case-renamed `Initiative_tracker` tab; `syncSandboxFromLive.js` fixed (`3ef5ecbb0`). PROD stage 160 @295 23:52.
 
 **Bench (2026-12-15 18:3x – 19:19, engine-sheet, engine.385 event rows — done, SANDBOX 1004 FREE):** a = PROD stage 158, b = + `recordWorldEventsv3.js`, `updateTransitMetrics.js` at `ce8868946`; per arm one live sync, C121 then C122. READ PASS: b writes the producer's type (0 misc-event), texture rows hoodless, faith rows typed; transit at C122 reads 1 of 9 prior rows (tally 9→1, major 3→1, ridership 82,007→70,392); every other tab equal but ids / times (Initiative_Tracker is bench-only now — not resynced). 0 new Engine_Errors (two checkpoint/resume notices). Base restored, final live sync verified, C121–C122 cleared. Kit `output/engine-sheet/2026-12-15-e385-bench/`.

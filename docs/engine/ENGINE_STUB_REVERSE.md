@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 188 · **Functions mapped:** 2036 · **S.* fields:** 429 · **Sheets:** 66
+**Files scanned:** 188 · **Functions mapped:** 2037 · **S.* fields:** 429 · **Sheets:** 66
 
 ## S.* / ctx.summary reverse index
 

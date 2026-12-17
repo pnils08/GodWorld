@@ -624,6 +624,8 @@
 
 - **drawZoneWeather_(w, zr)**
 
+- **weatherExposedHoods_(ctx, dialKey, zoneList)**
+
 - **applyWeatherModel_(ctx)**
   Reads: S.absoluteCycle, S.cycleId, S.cycleOfYear, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodWeather, S.previousCycleState, S.previousSeason, S.season, S.simMonth, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherSummary, S.weatherTracking
   Writes: S.hoodWeatherTracking, S.neighborhoodWeather, S.previousSeason, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherMood, S.weatherSummary, S.weatherTracking
@@ -5545,4 +5547,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 188
-**Functions mapped:** 2036
+**Functions mapped:** 2037

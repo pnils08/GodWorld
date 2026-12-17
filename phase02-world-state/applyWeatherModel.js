@@ -74,6 +74,10 @@ function hoodWeatherDials_(ctx) {
   for (var i = 0; i < ENGINE374_CONFIG_SEEDS.length; i++) {
     var spec = ENGINE374_CONFIG_SEEDS[i];
     var raw = cfg[spec[0]];
+    if (spec[3] === 'string') {   // engine.374 Task 2: a zone list (text) — the sheet's value when it has the shape, else the seed
+      out[spec[0]] = (typeof raw === 'string' && raw.trim() !== '' && (!spec[4] || spec[4].test(raw.trim()))) ? raw.trim() : spec[1];
+      continue;
+    }
     var v = Number(raw);
     out[spec[0]] = (raw === '' || raw === null || raw === undefined || typeof raw === 'boolean' ||
       !isFinite(v) || v < spec[3] || v > spec[4]) ? spec[1] : v;
@@ -303,11 +307,27 @@ var WEATHER_SALIENCE = {
   MAJOR_MAGNITUDE: 0.05     // ripple magnitude, V2-5 major class
 };
 
-// Exposure sets (profile-tagged at build per the engine.70 spec): which hoods
-// a hood-scope weather ripple names. Flood = low-lying/waterfront; storm =
-// waterfront + exposed hills.
-var WEATHER_FLOOD_PRONE_HOODS = ['Jack London', 'West Oakland', 'Fruitvale', 'Chinatown'];
-var WEATHER_STORM_EXPOSED_HOODS = ['Jack London', 'West Oakland', 'Rockridge', 'Lake Merritt'];
+// engine.374 Task 2 (ruled 2026-12-17): which hoods a storm / flood names comes from
+// Neighborhood_Map.WeatherZone and the zone lists on World_Config (hoodWxFloodZones,
+// hoodWxStormZones), not a list of hood names. Replaces the engine.70 fixed sets
+// (flood Jack London / West Oakland / Fruitvale / Chinatown; storm Jack London /
+// West Oakland / Rockridge / Lake Merritt).
+/**
+ * The hoods on the map whose WeatherZone is in `zoneList` (comma-separated zone
+ * names), in map order. An unknown zone or a list that names no hood on the map
+ * throws by name — the fire never runs a storm or flood that reaches no one silently.
+ */
+function weatherExposedHoods_(ctx, dialKey, zoneList) {
+  var zones = String(zoneList).split(',').map(function(z) { return z.trim(); }).filter(function(z) { return z; });
+  for (var i = 0; i < zones.length; i++) {
+    if (!WEATHER_ZONES_[zones[i]]) {
+      throw new Error('engine.374: World_Config.' + dialKey + ' names zone "' + zones[i] + '", not a WeatherZone (' + Object.keys(WEATHER_ZONES_).join(', ') + ')');
+    }
+  }
+  var hoods = getCanonNeighborhoods_(ctx).filter(function(h) { return zones.indexOf(getHoodWeatherZone_(ctx, h)) !== -1; });
+  if (!hoods.length) throw new Error('engine.374: World_Config.' + dialKey + ' (' + zoneList + ') names no hood on Neighborhood_Map');
+  return hoods;
+}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // MAIN ENGINE FUNCTION
@@ -717,6 +737,9 @@ function applyWeatherModel_(ctx) {
     throw new Error('applyWeatherModel (engine.374): ctx.rngFor missing — no seeded stream for the zone weather draw');
   }
   var hoodDials = hoodWeatherDials_(ctx);
+  // engine.374 Task 2: every Cycle, so a bad zone list stops the fire on an ordinary week, not on the storm week
+  var floodHoods = weatherExposedHoods_(ctx, 'hoodWxFloodZones', hoodDials.hoodWxFloodZones);
+  var stormHoods = weatherExposedHoods_(ctx, 'hoodWxStormZones', hoodDials.hoodWxStormZones);
   var prevHoodWx = (S.previousCycleState && S.previousCycleState.hoodWeatherTracking) || {};
   var zoneWeek = {};
   var marineRoll = ctx.rngFor('hood-weather:C' + currentCycle + ':marine')();
@@ -1277,10 +1300,10 @@ function applyWeatherModel_(ctx) {
     var stormDetail = frontName.charAt(0).toUpperCase() + frontName.slice(1) +
       ' hit the city: precipitation intensity ' + Math.round(precip.intensity * 100) / 100 +
       ', winds ' + wind.speed + ' mph ' + wind.direction + ', ' + Math.round(temp) + '°F' +
-      ' — worst along ' + WEATHER_STORM_EXPOSED_HOODS.join(', ');
+      ' — worst along ' + stormHoods.join(', ');
     S.weatherEvents.push({
       type: 'storm', salient: true, cycle: currentCycle,
-      hoods: WEATHER_STORM_EXPOSED_HOODS.slice(),
+      hoods: stormHoods.slice(),
       detail: stormDetail, frontState: frontState,
       precipitationIntensity: precip.intensity, windSpeed: wind.speed,
       magnitude: WEATHER_SALIENCE.MAJOR_MAGNITUDE
@@ -1293,8 +1316,8 @@ function applyWeatherModel_(ctx) {
       'cleared a downed branch from the sidewalk',
       'checked on a neighbor as the storm rolled through'
     );
-    for (var sxh = 0; sxh < WEATHER_STORM_EXPOSED_HOODS.length; sxh++) {
-      var sHood = WEATHER_STORM_EXPOSED_HOODS[sxh];
+    for (var sxh = 0; sxh < stormHoods.length; sxh++) {
+      var sHood = stormHoods[sxh];
       if (!S.weatherEventPools.neighborhood[sHood]) S.weatherEventPools.neighborhood[sHood] = [];
       S.weatherEventPools.neighborhood[sHood].push(
         'saw crews working storm damage in ' + sHood,
@@ -1308,8 +1331,8 @@ function applyWeatherModel_(ctx) {
         causeDetail: stormDetail,
         effectType: 'storm',
         targetScope: 'neighborhood',
-        targetIds: WEATHER_STORM_EXPOSED_HOODS.slice(),
-        neighborhood: WEATHER_STORM_EXPOSED_HOODS[0],
+        targetIds: stormHoods.slice(),
+        neighborhood: stormHoods[0],
         magnitude: WEATHER_SALIENCE.MAJOR_MAGNITUDE,
         duration: 1,
         sourceEngine: 'applyWeatherModel'
@@ -1324,10 +1347,10 @@ function applyWeatherModel_(ctx) {
     frontT.wetRunFloodFired = true;
     var floodDetail = 'Flood conditions after ' + frontT.wetRunLen +
       ' straight cycles of rain (cumulative intensity ' + frontT.wetRunPrecip +
-      ') — low-lying blocks in ' + WEATHER_FLOOD_PRONE_HOODS.join(', ') + ' taking water';
+      ') — low-lying blocks in ' + floodHoods.join(', ') + ' taking water';
     S.weatherEvents.push({
       type: 'flood_conditions', salient: true, cycle: currentCycle,
-      hoods: WEATHER_FLOOD_PRONE_HOODS.slice(),
+      hoods: floodHoods.slice(),
       detail: floodDetail, frontState: frontState,
       wetRunLen: frontT.wetRunLen, wetRunPrecip: frontT.wetRunPrecip,
       magnitude: WEATHER_SALIENCE.MAJOR_MAGNITUDE
@@ -1339,8 +1362,8 @@ function applyWeatherModel_(ctx) {
       'watched the storm drains give up',
       "helped sandbag a neighbor's doorway"
     );
-    for (var fxh = 0; fxh < WEATHER_FLOOD_PRONE_HOODS.length; fxh++) {
-      var fHood = WEATHER_FLOOD_PRONE_HOODS[fxh];
+    for (var fxh = 0; fxh < floodHoods.length; fxh++) {
+      var fHood = floodHoods[fxh];
       if (!S.weatherEventPools.neighborhood[fHood]) S.weatherEventPools.neighborhood[fHood] = [];
       S.weatherEventPools.neighborhood[fHood].push(
         'detoured around standing water in ' + fHood,
@@ -1354,8 +1377,8 @@ function applyWeatherModel_(ctx) {
         causeDetail: floodDetail,
         effectType: 'flood',
         targetScope: 'neighborhood',
-        targetIds: WEATHER_FLOOD_PRONE_HOODS.slice(),
-        neighborhood: WEATHER_FLOOD_PRONE_HOODS[0],
+        targetIds: floodHoods.slice(),
+        neighborhood: floodHoods[0],
         magnitude: WEATHER_SALIENCE.MAJOR_MAGNITUDE,
         duration: 1,
         sourceEngine: 'applyWeatherModel'

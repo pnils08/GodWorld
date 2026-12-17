@@ -2265,8 +2265,8 @@ function generateCitizensEvents_(ctx) {
 
     // engine.33 T7 — microclimate divergence: the hood's weather differs
     // from the citywide read. Fog rolled into THIS hood while the city
-    // stayed clear; temp gap >=4°F only at heat-front extremes (tempMod
-    // -2..+2 plus ±2 HEAT amplification, measured applyWeatherModel L27-39).
+    // stayed clear. Since engine.374 each WeatherZone draws its own week, so a
+    // >=4°F gap from the city comes in ordinary weeks too, not only at heat fronts.
     if (nhW && nhW.type === 'fog' && weather.type !== 'fog') {
       pool.push(makeEntry("watched fog settle over " + neighborhood + " while the rest of the city stayed clear",
         ["source:weather", "weather:microclimate-fog"], 1.1, false));

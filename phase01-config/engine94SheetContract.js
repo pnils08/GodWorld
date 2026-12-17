@@ -764,7 +764,10 @@ var ENGINE374_CONFIG_SEEDS = [
   ['hoodWxLow_piedmont-edge', -0.10, 'engine.374 piedmont-edge band: low edge moved by this share of the city month band width', -1, 1, false],
   ['hoodWxHigh_piedmont-edge', -0.05, 'engine.374 piedmont-edge band: high edge moved by this share of the city month band width', -1, 1, false],
   ['hoodWxLow_valley', -0.10, 'engine.374 valley band: low edge moved by this share of the city month band width', -1, 1, false],
-  ['hoodWxHigh_valley', 0.20, 'engine.374 valley band: high edge moved by this share of the city month band width', -1, 1, false]
+  ['hoodWxHigh_valley', 0.20, 'engine.374 valley band: high edge moved by this share of the city month band width', -1, 1, false],
+  // engine.374 Task 2 (ruled 2026-12-17): the WeatherZones a flood / a storm reaches; every hood in those zones is named
+  ['hoodWxFloodZones', 'waterfront,bay-fog,lake', 'engine.374 the WeatherZones a flood reaches (comma-separated; every hood in them is named)', 'string', /^[a-z-]+(,[a-z-]+)*$/],
+  ['hoodWxStormZones', 'waterfront,bay-fog,hills', 'engine.374 the WeatherZones a storm reaches (comma-separated; every hood in them is named)', 'string', /^[a-z-]+(,[a-z-]+)*$/]
 ];
 
 // engine.374: a zone's band must keep at least 2°F in the narrowest month (12°F wide): 12 x (1 + high - low) >= 2.

@@ -1,10 +1,12 @@
 ---
 name: using-git-worktrees
 description: Use when starting feature work that needs isolation from the current workspace, or before executing an implementation plan — ensures an isolated workspace exists via native tools or a git worktree fallback.
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # Using Git Worktrees
+
+**Not used in GodWorld (Mike 2026-12-17): edit and commit in /root/GodWorld on main; make no worktree. Each copy is ~840 MB and nothing clears them. Kept only for a copy Mike asks for by name.**
 
 ## Overview
 

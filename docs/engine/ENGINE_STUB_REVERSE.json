@@ -2,7 +2,7 @@
   "generated": "2026-12-17",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 188,
-  "functionsMapped": 2036,
+  "functionsMapped": 2037,
   "sFields": {
     "absoluteCycle": {
       "writers": [

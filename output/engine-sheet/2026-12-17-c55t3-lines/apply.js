@@ -1,5 +1,5 @@
-// civic.55 T3: the 33 Mayor's visit lines approved 2026-12-17 ("approved 33 as written") onto Event_Content_Ledger.
-// Text from lines.json (agy's draft, output/antigravity/2026-12-17-mayor-visit-lines.md, the 7 flagged left out, unchanged). Pools:
+// civic.55 T3: the 35 Mayor's visit lines approved 2026-12-17 ("approved 33 as written" + two kids/grandchildren lines reworded to "family", approved word for word) onto Event_Content_Ledger.
+// Text from lines.json (agy's draft, output/antigravity/2026-12-17-mayor-visit-lines.md, 5 of the 7 flagged left out (no data to weigh them on); the rest unchanged). Pools:
 //   mayorVisit.<kind>.mayor her line, mayorVisit.<kind>.met the met citizen's (4 kinds x 2)
 // Row shape (engine.395 precedent): line | <pool> | (blank slot) | <text> | 1 | (no conditions) | source:mayorVisit | (blank grain) | yes
 // The PoolKey splits as base `mayorVisit.<kind>` + dir `mayor|met` — the key eclUrnPick_ reads (mayorVisitEngine.js).
@@ -29,12 +29,12 @@ const apply = process.argv.includes('--apply');
 
   const pools = Object.keys(LINES);
   const n = pools.reduce((a, p) => a + LINES[p].length, 0);
-  if (pools.length !== 8 || n !== 33) throw new Error('want 8 pools / 33 lines, got ' + pools.length + ' / ' + n);
+  if (pools.length !== 8 || n !== 35) throw new Error('want 8 pools / 35 lines, got ' + pools.length + ' / ' + n);
   for (const p of pools) {
     if (!/^mayorVisit\.(game|community|school|business)\.(mayor|met)$/.test(p)) throw new Error('pool key ' + p);
     for (const t of LINES[p]) if (/[$]|\{/.test(t) || !t.trim()) throw new Error('bad text in ' + p + ': ' + t);
   }
-  console.log('lines.json: 8 pools, 33 lines, keys well formed, no slot tokens');
+  console.log('lines.json: 8 pools, 35 lines, keys well formed, no slot tokens');
 
   global.Logger = { log() {} };
   eval(fs.readFileSync(LOADER, 'utf8'));

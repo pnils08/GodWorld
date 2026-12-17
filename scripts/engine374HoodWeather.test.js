@@ -13,6 +13,9 @@
  *      draw; a missing rngFor or a zone with no band throws by name.
  *   T4 the record: recordNeighborhoodWeather_ queues the ensure + 22 rows; each tab
  *      keeps its own duplicate guard (agy F3); a throw part-way leaves no partial hood set (agy F1).
+ *   T6 storms and floods by zone (Task 2, ruled 2026-12-17): the hoods a storm / flood names
+ *      are every hood in the World_Config zone lists, never a fixed name list; a sheet value
+ *      moves them; an unknown zone or a list that reaches no hood throws by name.
  *   T5 the self-arm: ensureEngine374Config_ seeds every key once and refuses a
  *      band under 2°F; every WeatherZone the engine knows has its two edges.
  *
@@ -350,6 +353,51 @@ if (process.env.E374_STATS) {
       console.log('| ' + z + ' | ' + (nonFog.filter(r => r.S.neighborhoodWeather[h].type === 'fog').length / yrs).toFixed(1) + ' | ' + f(d(summer, h)) + ' | ' + f(d(winter, h)) + ' | ' + (hot80.length ? f(d(hot80, h)) : '—') + ' |'); });
   }
 }
+
+console.log('T6 storms and floods by zone');
+const inZones = zs => HOODS.filter(h => zs.includes(zoneOf(h)));
+const FLOOD_HOODS = inZones(['waterfront', 'bay-fog', 'lake']);
+const STORM_HOODS = inZones(['waterfront', 'bay-fog', 'hills']);
+const evs = (rs, type) => rs.flatMap(r => (r.S.weatherEvents || []).filter(e => e.type === type));
+t('the seeds: floods waterfront, bay-fog, lake; storms waterfront, bay-fog, hills', () => {
+  const d = NEW.hoodWeatherDials_({ config: {} });
+  assert.strictEqual(d.hoodWxFloodZones, 'waterfront,bay-fog,lake');
+  assert.strictEqual(d.hoodWxStormZones, 'waterfront,bay-fog,hills');
+});
+t('every flood in ten years names exactly the flood-zone hoods (' + FLOOD_HOODS.length + ')', () => {
+  const f = evs(newRun, 'flood_conditions');
+  assert.ok(f.length >= 3, 'floods in the run: ' + f.length);
+  f.forEach(e => assert.strictEqual(JSON.stringify(e.hoods), JSON.stringify(FLOOD_HOODS), 'C' + e.cycle));
+});
+t('every storm in ten years names exactly the storm-zone hoods (' + STORM_HOODS.length + ')', () => {
+  const st = evs(newRun, 'storm');
+  assert.ok(st.length >= 3, 'storms in the run: ' + st.length);
+  st.forEach(e => assert.strictEqual(JSON.stringify(e.hoods), JSON.stringify(STORM_HOODS), 'C' + e.cycle));
+});
+t('inland and valley hoods are named by neither', () => {
+  inZones(['inland', 'valley']).forEach(h => { assert.ok(!FLOOD_HOODS.includes(h) && !STORM_HOODS.includes(h), h); });
+});
+t('storms and floods fire on the same Cycles as before — only who they name moved', () => {
+  ['storm', 'flood_conditions'].forEach(ty => assert.strictEqual(JSON.stringify(evs(newRun, ty).map(e => e.cycle)), JSON.stringify(evs(oldRun, ty).map(e => e.cycle)), ty));
+});
+t('a storm\'s hood lines go to the storm-zone hoods', () => {
+  const r = newRun.find(x => (x.S.weatherEvents || []).some(e => e.type === 'storm'));
+  STORM_HOODS.forEach(h => assert.ok((r.S.weatherEventPools.neighborhood[h] || []).some(l => l.indexOf('storm') !== -1), h));
+});
+t('a sheet value moves them: storms on inland alone name only the inland hoods', () => {
+  const rs = run(NEW, FROM, TO, { hoodWxStormZones: 'inland' });
+  assert.ok(evs(rs, 'storm').length >= 3);
+  evs(rs, 'storm').forEach(e => assert.strictEqual(JSON.stringify(e.hoods), JSON.stringify(inZones(['inland']))));
+});
+t('an unknown zone throws by name, on an ordinary week', () => {
+  assert.throws(() => fire(NEW, 5, null, { hoodWxFloodZones: 'waterfront,seaside' }), /hoodWxFloodZones names zone "seaside"/);
+});
+t('no fixed hood-name list is left in the weather file', () => {
+  assert.ok(!/WEATHER_(FLOOD_PRONE|STORM_EXPOSED)_HOODS/.test(src('phase02-world-state/applyWeatherModel.js')));
+});
+t('the zone lists are refused at the self-arm when not the shape', () => {
+  assert.throws(() => NEW.inspectEngine94Config_([['Key', 'Value', 'Description'], ['hoodWxStormZones', 'Water Front!', '']], NEW.ENGINE374_CONFIG_SEEDS), /invalid World_Config.hoodWxStormZones/);
+});
 
 console.log('\nengine374HoodWeather: ' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

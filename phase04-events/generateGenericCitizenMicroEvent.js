@@ -599,8 +599,9 @@ function generateGenericCitizenMicroEvents_(ctx) {
 
     // engine.33 T7 — hood microclimate texture when it diverges from the
     // citywide read (applyWeatherModel PART 6). Static weatherPool above
-    // stays the citywide fallback; unknown hood -> no entries. Temp gap
-    // >=4°F only at heat-front extremes (tempMod -2..+2 plus ±2 HEAT amp).
+    // stays the citywide fallback; unknown hood -> no entries. Since engine.374
+    // each WeatherZone draws its own week, so a >=4°F gap from the city comes
+    // in ordinary weeks too (C121 bench: Rockridge 52°F vs the city's 56°F).
     var nhW = (S.neighborhoodWeather && neighborhood) ? S.neighborhoodWeather[neighborhood] : null;
     if (nhW) {
       if (nhW.type === "fog" && weather.type !== "fog") {

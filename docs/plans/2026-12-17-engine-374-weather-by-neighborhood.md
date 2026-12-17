@@ -131,6 +131,7 @@ All eight were CLEAR-front late-winter / early-spring weeks. C117-C118: fog on t
 | 6 | Sandbox proof: one fire from a live sync, arm a = PROD, arm b = this branch; compare tabs (only Neighborhood_Weather new, World_Config +22 rows; S.weather / Cycle_Weather identical) | es / rb | done 2026-12-17 (`output/research-build/2026-12-17-e374-bench/RESULTS.md`) |
 | 7 | Mike looks at the picture; the band seeds and fog reach are World_Config values he can change | Mike | not started |
 | 8 | Deploy, first live fire, `node scripts/regenSchemaHeaders.js`, read Neighborhood_Weather back (22 rows) | rb | deployed 2026-12-17 @298 stage 163; read at C121 |
+| 9 | Storms and floods by zone (ruled 2026-12-17): `weatherExposedHoods_` names every hood in the World_Config zone lists `hoodWxFloodZones` (waterfront, bay-fog, lake) / `hoodWxStormZones` (waterfront, bay-fog, hills); the engine.70 fixed name lists retired; tests T6 (10) | rb | done 2026-12-17: bench READ PASS (`output/research-build/2026-12-17-e374t9-bench/RESULTS.md`), LIVE @299 stage 164 |
 
 ## Acceptance
 
@@ -169,5 +170,7 @@ All eight were CLEAR-front late-winter / early-spring weeks. C117-C118: fog on t
 
 ## Changelog
 
+- 2026-12-17 (research-build) — Task 9 LIVE @299 (stage 164), bench READ PASS (a/b equal but clocks, ids, the two zone-list rows).
+- 2026-12-17 (research-build) — Task 9 built: storms and floods name the hoods of their WeatherZones (floods waterfront / bay-fog / lake = 7 hoods; storms waterfront / bay-fog / hills = 7), lists on World_Config; same fire Cycles as before over a 520-Cycle run; the old lists (flood Jack London, West Oakland, Fruitvale, Chinatown; storm Jack London, West Oakland, Rockridge, Lake Merritt) retired. Business dents stay 1-3 per event; the per-hood mood / demographic hit now reaches 7 hoods, not 4.
 - 2026-12-17 (research-build, worktree e374-hood-weather) — Created; built on branch, tests offline, picture from recorded C113-C120. Not merged, not deployed.
 - 2026-12-17 (research-build) — Advisor fold: z-score clamp removed (HEAT/COLD weeks reach the zones); one shared marine roll per Cycle; all figures re-run from `E374_STATS=1`.

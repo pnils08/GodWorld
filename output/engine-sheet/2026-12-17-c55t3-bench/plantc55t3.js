@@ -1,4 +1,4 @@
-// civic.55 T3 bench (arm c): the 33 approved visit lines onto the bench's Event_Content_Ledger (the line kit's own
+// civic.55 T3 bench (arm c): the 35 approved visit lines onto the bench's Event_Content_Ledger (the line kit's own
 // loader, --target bench) and mayorVisitsOn = 1 on the bench's World_Config (appended; the fire's ensure seeds the
 // other six keys at their defaults). BENCH ONLY — refuses any sheet but SANDBOX 1004. node plantc55t3.js [--apply]
 require('/root/GodWorld/lib/env');
@@ -24,5 +24,5 @@ const apply = process.argv.includes('--apply');
   const back = await read();
   const row = back.find(r => String(r[0] || '').trim() === 'mayorVisitsOn');
   if (!row || Number(row[1]) !== 1) throw new Error('switch read-back failed');
-  console.log('PLANTED OK: 33 lines + mayorVisitsOn 1');
+  console.log('PLANTED OK: 35 lines + mayorVisitsOn 1');
 })().catch(e => { console.error('ERR', e.message); process.exit(1); });

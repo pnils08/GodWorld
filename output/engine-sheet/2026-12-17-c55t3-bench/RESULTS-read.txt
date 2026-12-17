@@ -1,14 +1,24 @@
 PASS b: the seven visit keys seeded, nothing else added [mayorVisitsOn mayorVisitsPerCycle mayorVisitTopBiz mayorVisitSchoolLift mayorVisitBizPp mayorVisitBondStep mayorVisitBondStart]
 PASS b (off): no visit line on the log
-FAIL a, b: 0 new Engine_Errors
-c C121 visits: 
-FAIL c: two visits on her log
+PASS a, b: 0 new Engine_Errors
+c C121 visits: kind:school|place:BIZ-00261 with - ; kind:school|place:BIZ-00284 with -
+  her | stayed through the lunch rush in the cafeteria and helped wipe down the long tables
+  her | sat at a low table in the library and listened to a teacher talk about their reading group
+PASS c: two visits on her log
 PASS c: each met citizen's row pairs with hers
 PASS c: no one met is in care, in custody or a minor
 PASS c: not her own employer
 PASS c: her lines on her page
 PASS c: a bond made or stepped with each person she met
 PASS c C121: 0 new Engine_Errors
-c C121 carry: "no-blob"
-FAIL c: the carry holds the school / business lift exactly when one was visited
-READ FAIL 3
+c C121 carry: {"school":{"San Antonio":0.05,"Laurel":0.05},"biz":{},"tail":{}}
+PASS c: the carry holds the school / business lift exactly when one was visited
+c C122 carry: {"school":{},"biz":{"BIZ-00025":0.5},"tail":{"San Antonio":0.025,"Laurel":0.025}}
+PASS c C122: last week's school lift read and halved into the tail
+c C122 visits: kind:game|place:Jack London with POP-00224 ; kind:business|place:BIZ-00025 with POP-00916
+   her | lingered by the main exit as the crowd headed home and waved to the crew locking up
+   met POP-00224 Dillon Trevor | caught the mayor near the snack counter and talked about the club's tight defense
+   her | walked through the main lobby at shift change and shook hands with workers coming off duty
+   met POP-00916 Jia Pena | caught the mayor by the bulletin board at noon and talked about photos from their workplace picnic
+PASS c C122: 0 new Engine_Errors
+READ PASS

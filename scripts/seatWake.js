@@ -392,7 +392,7 @@ async function buildWake(opts) {
       const waiting = (await tab('Initiative_Tracker')).filter((r) => low(r.Type) === 'motion' && (['proposed', 'pending-vote'].includes(low(r.Status)) ||
         (low(r.Status) === 'vetoed' && !s(r.OverrideOutcome) && cm.signGoverns(molds.sign, Number(r.VoteCycle)))));   // civic.55: an override vote on the Mayor's veto waits on the council too
       let money = '', moneyIssue = null;
-      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.filter((r) => low(r.Status) !== 'vetoed').reduce((a, r) => a + (molds.molds[low(r.Mold)] ? molds.molds[low(r.Mold)].cost : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; moneyIssue = 'City_Treasury could not be read: ' + e.message; }
+      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.filter((r) => low(r.Status) !== 'vetoed').reduce((a, r) => a + (molds.molds[low(r.Mold)] ? cm.motionCost(molds.molds[low(r.Mold)], r.ProposingOffice, r.AffectedNeighborhoods) : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; moneyIssue = 'City_Treasury could not be read: ' + e.message; }
       const floorText = ['Motions waiting on a vote:\n' + (waiting.length ? waiting.map((r) => fields(r)).join('\n\n') : 'none'),
         'The kinds a motion is brought as (' + molds.votesNeeded + ' YES votes of nine pass a motion):\n' + Object.keys(molds.molds).map((k) => '- ' + cm.moldLine(k, molds.molds[k], molds.failFactor)).join('\n'),
         money || 'City treasury: no balance on the treasury'].join('\n\n');

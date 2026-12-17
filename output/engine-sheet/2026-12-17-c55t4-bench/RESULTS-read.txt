@@ -1,0 +1,7 @@
+a-c121-post INIT-911 [ -10000000 ] INIT-912 [ -10000000 ]
+b-c121-post INIT-911 [ -30000000 ] INIT-912 [ -10000000 ]
+PASS a (PROD): the Mayor's 3-hood park charged once
+PASS b: the Mayor's 3-hood park charged three times
+PASS a and b: the council's 3-hood park charged once
+PASS b: her row records the 3-hood cost
+READ PASS

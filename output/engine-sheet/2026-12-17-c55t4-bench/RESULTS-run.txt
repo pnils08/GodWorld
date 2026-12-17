@@ -1,0 +1,145 @@
+RUN START Thu Dec 17 14:38:20 CST 2026
+PROD pull = the PROD base (173 files)
+staged differs from the base in exactly 0 files: []
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-17-c55t4-bench/bench-pushed-base.sha256
+== arm a (base) reset Thu Dec 17 14:39:12 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"120","cycleCountIsNumber":true}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":false,"error":"no readable fire record to clear"}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+tracker Initiative_Tracker rows 14 cols 48 adding Mold,Ballots,OverrideBallots | switch untouched
+rows planted 2 of 2; cols 51 ; switch civicMayorSignOn=1 civicMayorSignFromCycle=121
+PLANTED OK
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 120 → seeding for fire C121
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 1 positive
+  Lila Mezran byline-landed sandbox-generic_c120_lila-mezran-1
+  Elliot Graye byline-landed sandbox-generic_c120_elliot-graye-2
+  Simon Leary byline-landed sandbox-generic_c120_simon-leary-3
+  Hal Richmond byline-landed sandbox-generic_c120_hal-richmond-4
+  Talia Finch byline-landed sandbox-generic_c120_talia-finch-5
+  Farrah Del Rio byline-landed sandbox-generic_c120_farrah-del-rio-6
+  Mason Ortega byline-landed sandbox-generic_c120_mason-ortega-7
+  Kai Marston byline-landed sandbox-generic_c120_kai-marston-8
+  Sharon Okafor byline-landed sandbox-generic_c120_sharon-okafor-9
+  Maria Keen byline-landed sandbox-generic_c120_maria-keen-10
+  Celeste Tran byline-landed sandbox-generic_c120_celeste-tran-11
+  Rachel Torres byline-landed sandbox-generic_c120_rachel-torres-12
+  Lila Mezran byline-published sandbox-generic_c120_lila-mezran-13
+  Ines Sorensen byline-published sandbox-generic_c120_ines-sorensen-14
+  Maria Keen byline-published sandbox-generic_c120_maria-keen-15
+  Tamsin Pruitt byline-published sandbox-generic_c120_tamsin-pruitt-16
+  Anthony Raines byline-published sandbox-generic_c120_anthony-raines-17
+  Elliot Marbury byline-published sandbox-generic_c120_elliot-marbury-18
+  Hal Richmond byline-published sandbox-generic_c120_hal-richmond-19
+  Talia Finch byline-published sandbox-generic_c120_talia-finch-20
+  Nia Rook byline-published sandbox-generic_c120_nia-rook-21
+Oakland_Sports_Feed C121: 2 rows
+  A's spring-training game-result H:W A:L rec 12-4 streak L1 names: Benji Dillon
+  Oaks early-season game-result H:W A:L rec 18-6 streak L1 names: Wilson Shepard
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 21 to Citizen_Media_Usage; marked rows on the tab now 21
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+SNAP a-c121-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 94 cycleCount 120 LifeHistory_Log 32895 Engine_Errors 10 Engine_Run_Log 6
+fire a C121 start Thu Dec 17 14:44:52 CST 2026 (340s since the version cut)
+fire a C121 rc=0 end Thu Dec 17 14:49:31 CST 2026
+  "bench": 120,
+  "ee": 10,
+ "wallS": 262,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 257881,
+  "bench": 121,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP a-c121-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 94 cycleCount 121 LifeHistory_Log 34106 Engine_Errors 10 Engine_Run_Log 8
+== arm a done Thu Dec 17 14:50:26 CST 2026
+PROD pull = the PROD base (173 files)
+PROD = PROD + the branch's own diff (main..7ba059ee0) in the changed files
+staged differs from the base in exactly 1 files: [phase02-world-state/applyInitiativeImplementationEffects.js ]
+cand marker ok
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-17-c55t4-bench/bench-pushed-cand.sha256
+== arm b (cand) reset Thu Dec 17 14:51:15 CST 2026
+sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"120","cycleCountIsNumber":true}
+{"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+{"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+{"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+{"ok":true,"cleared":{"cycle":121,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+tracker Initiative_Tracker rows 14 cols 48 adding Mold,Ballots,OverrideBallots | switch untouched
+rows planted 2 of 2; cols 51 ; switch civicMayorSignOn=1 civicMayorSignFromCycle=121
+PLANTED OK
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 120 → seeding for fire C121
+  CIVIC 1 positive
+  COMMUNITY 1 positive
+  CULTURE 0 neutral
+  SPORTS 1 positive
+  Lila Mezran byline-landed sandbox-generic_c120_lila-mezran-1
+  Elliot Graye byline-landed sandbox-generic_c120_elliot-graye-2
+  Simon Leary byline-landed sandbox-generic_c120_simon-leary-3
+  Hal Richmond byline-landed sandbox-generic_c120_hal-richmond-4
+  Talia Finch byline-landed sandbox-generic_c120_talia-finch-5
+  Farrah Del Rio byline-landed sandbox-generic_c120_farrah-del-rio-6
+  Mason Ortega byline-landed sandbox-generic_c120_mason-ortega-7
+  Kai Marston byline-landed sandbox-generic_c120_kai-marston-8
+  Sharon Okafor byline-landed sandbox-generic_c120_sharon-okafor-9
+  Maria Keen byline-landed sandbox-generic_c120_maria-keen-10
+  Celeste Tran byline-landed sandbox-generic_c120_celeste-tran-11
+  Rachel Torres byline-landed sandbox-generic_c120_rachel-torres-12
+  Lila Mezran byline-published sandbox-generic_c120_lila-mezran-13
+  Ines Sorensen byline-published sandbox-generic_c120_ines-sorensen-14
+  Maria Keen byline-published sandbox-generic_c120_maria-keen-15
+  Tamsin Pruitt byline-published sandbox-generic_c120_tamsin-pruitt-16
+  Anthony Raines byline-published sandbox-generic_c120_anthony-raines-17
+  Elliot Marbury byline-published sandbox-generic_c120_elliot-marbury-18
+  Hal Richmond byline-published sandbox-generic_c120_hal-richmond-19
+  Talia Finch byline-published sandbox-generic_c120_talia-finch-20
+  Nia Rook byline-published sandbox-generic_c120_nia-rook-21
+Oakland_Sports_Feed C121: 2 rows
+  A's spring-training game-result H:W A:L rec 12-4 streak L1 names: Benji Dillon
+  Oaks early-season game-result H:W A:L rec 18-6 streak L1 names: Wilson Shepard
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 21 to Citizen_Media_Usage; marked rows on the tab now 21
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+SNAP b-c121-pre target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 94 cycleCount 120 LifeHistory_Log 32895 Engine_Errors 10 Engine_Run_Log 6
+fire b C121 start Thu Dec 17 14:56:56 CST 2026 (341s since the version cut)
+fire b C121 rc=0 end Thu Dec 17 15:01:40 CST 2026
+  "bench": 120,
+  "ee": 10,
+ "wallS": 264,
+ "http": 200,
+  "ok": true,
+  "state": "done",
+  "ranMs": 258326,
+  "bench": 121,
+  "ee": 10,
+ "newEE": [],
+ "verdict": "PASS"
+SNAP b-c121-post target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA tabs 94 cycleCount 121 LifeHistory_Log 34106 Engine_Errors 10 Engine_Run_Log 8
+== arm b done Thu Dec 17 15:02:35 CST 2026
+restore rc=0 PROD pull = the PROD base (173 files) bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-17-c55t4-bench/bench-pushed-base.sha256 
+final sync rc=0 Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"120","cycleCountIsNumber":true}
+{"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+{"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+{"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+{"ok":true,"cleared":{"cycle":121,"state":"done"}}
+{"ok":true,"cleared":null,"triggersDeleted":0}
+a-c121-post vs b-c121-post: IDENTICAL 85, SAME-BUT-TIME 3, DIFFERENT 6, MISSING 0
+b-c121-post INIT-911 [ -30000000 ] INIT-912 [ -10000000 ]
+PASS a (PROD): the Mayor's 3-hood park charged once
+PASS b: the Mayor's 3-hood park charged three times
+PASS a and b: the council's 3-hood park charged once
+PASS b: her row records the 3-hood cost
+READ PASS
+RUN DONE Thu Dec 17 15:04:39 CST 2026 ok=1

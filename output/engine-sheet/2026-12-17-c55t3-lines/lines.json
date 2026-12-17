@@ -1,0 +1,51 @@
+{
+ "mayorVisit.game.mayor": [
+  "sat in the upper stands for the game and talked with the folks along the aisle",
+  "stopped by a concourse table early and chatted with the crew stacking cups",
+  "stayed through the late stretch beside a longtime fan who knew every old roster",
+  "lingered by the main exit as the crowd headed home and waved to the crew locking up",
+  "leaned on the railing near the tunnel and listened to an usher talk about their family"
+ ],
+ "mayorVisit.game.met": [
+  "caught the mayor near the snack counter and talked about the club's tight defense",
+  "stood beside the mayor near the railing and traded guesses on the lineup"
+ ],
+ "mayorVisit.community.mayor": [
+  "dropped by the gathering early and helped set out extra chairs along the edge",
+  "stayed after the gathering wound down and listened to neighbors share family news",
+  "waited by the entrance for a spell and greeted neighbors walking up from down the block",
+  "sat on the front steps with an older resident and listened to stories of the neighborhood",
+  "stopped beside the folding table to pour cold water and chat with whoever wandered over"
+ ],
+ "mayorVisit.community.met": [
+  "ran into the mayor near the entry and talked about how close their block had stayed",
+  "walked a bit down the sidewalk with the mayor after the gathering and pointed out their favorite old trees",
+  "handed the mayor a paper cup of water at the gathering and talked about cooking for a crowd"
+ ],
+ "mayorVisit.school.mayor": [
+  "walked the main hallway before the bell and checked in with the front office staff",
+  "sat at a low table in the library and listened to a teacher talk about their reading group",
+  "stayed through the lunch rush in the cafeteria and helped wipe down the long tables",
+  "stood out by the yard gate at dismissal and talked with a school aide watching the buses roll out",
+  "stopped by the workroom after classes ended and chatted with staff sorting paper for morning"
+ ],
+ "mayorVisit.school.met": [
+  "showed the mayor the book room and talked about keeping the shelves stocked all year",
+  "met the mayor by the front desk before homeroom and talked over the bright morning rush",
+  "shared a quiet corner of the lunchroom with the mayor and talked about their years on the staff"
+ ],
+ "mayorVisit.business.mayor": [
+  "walked through the main lobby at shift change and shook hands with workers coming off duty",
+  "sat in the break room over coffee and listened to workers talk about their weekend plans",
+  "stood on the work floor for a spell and watched a crew walk through their daily safety check",
+  "lingered by the front entrance in the afternoon and chatted with folks stepping out for fresh air",
+  "paused beside a shaded bench outside and talked with workers taking their midday break"
+ ],
+ "mayorVisit.business.met": [
+  "met the mayor near the coffee station on break and talked about how busy the week had been",
+  "walked the mayor down the main corridor to the work floor and explained what their team handled each day",
+  "shared a bench outside the building with the mayor and talked about their commute across town",
+  "caught the mayor by the bulletin board at noon and talked about photos from their workplace picnic",
+  "chatted with the mayor while wrapping up paperwork at their station before heading home"
+ ]
+}

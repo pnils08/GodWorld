@@ -43,19 +43,35 @@ pointers:
 
 A1 still stands: no weekly rally / parade / team act; (3) fires off an event that happened, never on a schedule.
 
+## Plan (Task 0 map, 2026-12-17 — two Sonnet wiring passes, key lines re-read by es)
+
+**Map facts the build stands on.**
+- A motion is counted at fire K (`civicMotionStep_`, `phase05-citizens/civicInitiativeEngine.js:249-333`, routed at `:600-615`, never reaches `checkMayoralVeto_` `:3090` or the override loop `:926-1010`). Its mold first lands and is charged at fire K+1 Phase 2 (`planMotionEffect_`, `phase02-world-state/applyInitiativeImplementationEffects.js:1541`, draw `:522-533`), run counted from VoteCycle.
+- Between them sits one office week: the hourly floor tick (`scripts/civicFloor.js`, called `cron-civic-run.js:5385-5394`) and hall K's gavel before fire K+1. The floor already makes seat calls, retries a failed call next tick, and writes tracker rows.
+- The old veto / override are dice end to end (`:3168`, `:3208`, `:3258-3281`); only the 6-to-override number and the hook shapes carry over. A `vetoed` row with no OverrideVoteCycle trips `civicTrackerUnreadable_` (`:387-391`).
+- Her gavel MayoralAction is asked (`cron-civic-run.js:2754`) and dropped (`applyTrackerUpdates.js:149-163`). She can file `propose` today on the old categories (`cron-civic-run.js:3521-3539`); the mold branch, pack menu, `motionProposalTest`, `councilSeats`, `planFloor` hood check are council-only (`:3526`, `buildCivicOfficeSlice.js:1232`, `:3688`, `civicFloor.js:24-27, 53-64`).
+- Purse: nothing caps floor spending; the only limit is the balance (`treasuryDraw_`, row order). The floor's money line informs only (`civicFloor.js:204-209`).
+- Approval: M16 motion terms (`updateCivicApprovalRatings.js:123-129, 192-240`) all seeded 0 = off, so a seat's approval does not follow the floor today either. Her only motion term is no-show (`:230`).
+- Visit: every candidate event is known only after Phase5-CareVisits (`godWorldEngine2.js:787` / `:2529`): `S.sportsWeek` cls TITLE, `S.heritage.businessesOpened`, `S.crimeVictims`, `S.generationalEvents` (Birth/Death), `S.careVisits`, `S.hospitalEvents`. A motion pass is not on S. Bonds already ran at `:776` (a shared moment pushed later steps nothing). Template: `crimeVictimEngine.js` (own `ctx.rngFor`, cell line + `queueAppendIntent_` log row with PlaceId / WithPopId). Lines need a graded dial tag or are dropped (`generateCivicModeEvents.js:483-489`). In-care citizens take no line naming them (care rule).
+- Her role is matched by Title containing "mayor" (`generateCivicModeEvents.js:576`) — the two deputy mayors draw her pool. Key on MAYOR-01 / POP-00034.
+
+**Shape (es, from the code).**
+1. *Sign or veto* rides the floor. After fire K the floor sees `passed` motion rows with no MayoralAction and calls her once (the ballot-call pattern): each passed motion with its mold line, its district's numbers, the treasury. Her answer per motion: SIGN / VETO + why → MayoralAction, MayoralActionCycle (typed write, not the note checks). A failed call retries next tick; an unanswered motion waits like an unheld ballot. Engine: a passed motion lands only once signed or overridden; its run counts from that cycle. A veto puts the motion back on the floor for override ballots (new `OverrideBallots` column, the nine seats); at the next fire YES ≥ `civicMotionOverrideVotes` (seed 6) → lands; else closed `vetoed` → `resolved`. Approval: her terms mirror the proposer's — a signed motion's landing strength moves her, a veto overridden is a drag — sized on World_Config beside M16's.
+2. *Purse* is part of the same weekly call: she sets the floor's spend for the week from the balance shown. Stored on World_Config (`civicFloorPurse`, `civicFloorPurseCycle`), shown to the seats on their ballots. Engine: signed motions draw against the purse first-signed first; a motion past the purse waits signed and unfunded for the next week's purse (nothing lands weaker on a choice she made).
+3. *Shows up where it happened* — a new engine pass right after Phase5-CareVisits, both entry points. Candidates from this Cycle's S fields (title week, a heritage opening, a violent crime victim, a birth, a death, a motion she signed — last read from the tracker). Chance per kind and a weekly cap on World_Config; its own `ctx.rngFor` stream. A visit writes her line and the met citizen's line (PlaceId, WithPopId) and steps or mints their bond directly (Bonds already ran). Lines are new ECL rows: agy drafts, es checks, the builder approves word for word. In-care citizens are not visited (care rule) unless he rules otherwise.
+4. *City-wide proposal* — her `propose` may name a mold; the five council-only gates take MAYOR-01; her hoods are any on the map; cost is the mold's per hood named. The nine ballot it like any motion; ProposingOffice MAYOR-01 gives her the proposer approval terms already built.
+
+Order: 1 → 2 → 4 → 3 (3 waits on his line approval).
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 0 | Map the four seams at the line (floor, motion count, old veto / override code, approval, treasury, her wakes, life-event writers) — wiring cards | es | not started |
-| 1 | Signs or vetoes | es | not started |
-| 2 | Holds the purse | es | not started |
-| 3 | Shows up where it happened | es | not started |
-| 4 | Proposes for the whole city | es | not started |
-
-## Acceptance
-
-Set per task after Task 0's map; each task: sandbox proof on the real entry points, live-synced.
+| 0 | Map the four seams at the line | es | done 2026-12-17 (§Plan) |
+| 1 | Signs or vetoes: floor mayor call + typed write; engine landing gate + run start; override ballots + count; vetoed state legal; approval terms | es | not started |
+| 2 | Holds the purse: purse in her call → World_Config; shown on ballots; engine draws signed motions against it | es | not started |
+| 3 | Shows up where it happened: post-CareVisits pass, dials, two-citizen write, bond step; ECL lines approved | es | not started |
+| 4 | Proposes for the whole city: five gates take MAYOR-01; per-hood cost | es | not started |
 
 ## Reviews reconciled
 
@@ -83,6 +99,7 @@ None.
 
 ## Changelog
 
+- 2026-12-17 — Task 0 map done (two Sonnet wiring passes, claims re-read at the line by es); §Plan shape and acceptance written.
 - 2026-12-17 — Builder picked all four mayor shapes (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.
 
 - 2026-12-16 — Mapped (es). Weekly-act design rejected; "in the city's week" read held on "Who knows". Waits on his word.

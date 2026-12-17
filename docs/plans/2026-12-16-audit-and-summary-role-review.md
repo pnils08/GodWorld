@@ -1,0 +1,37 @@
+---
+title: Engine Audit and World Summary Role Review Plan
+created: 2026-12-16
+updated: 2026-12-16
+type: plan
+tags: [pipeline, active]
+sources:
+  - 2026-12-16 (engine-sheet, S868) — first ruled out, then kept: "We won't delete engine audit and world summary but I do want to review their role in today's world state"
+  - scripts/engineAuditor.js, scripts/draftEngineReview.js — the audit and review
+  - scripts/buildWorldSummary.js — world summary + desk signal
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — pipeline.136"
+---
+
+# Engine Audit and World Summary Role Review Plan
+
+**Goal:** one picture of what the engine audit, the world summary and the desk signal produce each Cycle, who reads each piece, and which of their words reach a writer, a cron, a gate or canon. Nothing is deleted or cut; each reader's fate is ruled one at a time on that picture.
+
+**Rows:** pipeline.136 · **Owner:** engine-sheet
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Reader map, world summary + desk signal: code, crontab, skills, agents, live docs (Sonnet agent, read-only) | es | in progress |
+| 2 | Reader map, engine audit (+ briefs, anomalies, engine review): producer shape at C120, readers, hop chain to any writer / canon (Sonnet agent, read-only) | es | in progress |
+| 3 | The picture: per output, what it says at C120 against the live records, and where each piece goes | es | not started |
+| 4 | Rulings per reader, on that picture | Mike | not started |
+
+## Acceptance
+
+1. Every reader of the three outputs listed with file:line and what it pulls.
+2. Each reader's keep / change / cut is a ruling, recorded here.
+
+## Changelog
+
+- 2026-12-16 (engine-sheet, S868) — Opened as a delete; same day turned into a role review (no delete). Tasks 1–2 out to Sonnet agents.

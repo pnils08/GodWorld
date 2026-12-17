@@ -2806,15 +2806,17 @@
 - **mayorVisitLift_(ctx)**
   Reads: S.absoluteCycle, S.cycleId, S.mayorVisitLift, S.previousCycleState
   Writes: S.mayorVisitLift
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.mayorVisitsOn
 
 - **mayorVisitCarryOut_(ctx)**
   Reads: S.mayorVisitCarryOut, S.mayorVisitLift
 
+- **mayorVisitHood_(ctx, name)**
+
 - **mayorVisitWorded_(S, kind)**
 
 - **mayorVisitVenues_(ctx, cfg)**
-  Reads: S.baylightOpenings, S.cityEventDetails, S.faithEvents, S.sportsWeek
+  Reads: S.baylightOpenings, S.bizOpenIds, S.cityEventDetails, S.faithEvents, S.sportsWeek
 
 - **mayorVisitPopIdFromOffice_(ctx)**
   Sheets: Civic_Office_Ledger
@@ -5543,4 +5545,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 188
-**Functions mapped:** 2035
+**Functions mapped:** 2036

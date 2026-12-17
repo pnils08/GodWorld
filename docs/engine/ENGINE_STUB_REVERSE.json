@@ -2,7 +2,7 @@
   "generated": "2026-12-17",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 188,
-  "functionsMapped": 2035,
+  "functionsMapped": 2036,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -3461,6 +3461,7 @@
       ],
       "readers": [
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_",
         "phase07-evening-media/buildEveningFood.js::eveningMovedIds_"
       ]
     },

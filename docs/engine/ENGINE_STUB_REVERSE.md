@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 188 · **Functions mapped:** 2035 · **S.* fields:** 429 · **Sheets:** 66
+**Files scanned:** 188 · **Functions mapped:** 2036 · **S.* fields:** 429 · **Sheets:** 66
 
 ## S.* / ctx.summary reverse index
 
@@ -43,7 +43,7 @@
 | `S.baylightOpenings` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_` | 1 | 2 |
 | `S.biasIntents` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `utilities/compressLifeHistory.js::compressLifeHistory_` | 1 | 2 |
 | `S.bizIdByName` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 1 |
-| `S.bizOpenIds` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase07-evening-media/buildEveningFood.js::eveningMovedIds_` | 1 | 2 |
+| `S.bizOpenIds` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_` | `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_`, `phase07-evening-media/buildEveningFood.js::eveningMovedIds_` | 1 | 3 |
 | `S.bondDialCounts` | `phase05-citizens/bondEngine.js::noteBondConnectionShift_` | `phase05-citizens/bondEngine.js::noteBondConnectionShift_` | 1 | 1 |
 | `S.bondDialLined` | `phase05-citizens/bondEngine.js::noteBondConnectionShift_` | `phase05-citizens/bondEngine.js::noteBondConnectionShift_` | 1 | 1 |
 | `S.bondMomentsUnstepped` | `phase05-citizens/bondEngine.js::updateExistingBonds_` | _(none)_ | 1 | 0 |

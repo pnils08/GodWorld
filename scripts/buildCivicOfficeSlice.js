@@ -1245,8 +1245,10 @@ function budgetBandText(domain) {
 function loadCategoryMenu(root, office) {
   // civic.51: with the floor open (World_Config civicMotionsOn = 1) a seat proposes a motion —
   // one of the molds, each saying what it does if it passes, if it fails, and what it costs.
-  const moldCfg = root && office && /^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) ? require('../lib/civicMolds').loadMoldsFromBeats(root) : null;
-  if (moldCfg && moldCfg.on && Object.keys(moldCfg.molds).length) {
+  const isMayor = !!(office && String(office.officeId || '') === 'MAYOR-01');
+  const moldCfg = root && office && (/^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) || isMayor) ? require('../lib/civicMolds').loadMoldsFromBeats(root) : null;
+  // civic.55 T4: the Mayor proposes from the kinds only while her signature is on
+  if (moldCfg && moldCfg.on && Object.keys(moldCfg.molds).length && (!isMayor || require('../lib/civicMolds').mayorMayPropose(moldCfg))) {
     const { moldLine, treasuryLine } = require('../lib/civicMolds');
     let moneyLine = '';
     try {
@@ -1255,7 +1257,7 @@ function loadCategoryMenu(root, office) {
     } catch (_) { moneyLine = ''; }
     const mList = Object.keys(moldCfg.molds).map(key => ({ key, label: moldLine(key, moldCfg.molds[key], moldCfg.failFactor), band: null, canDeliver: true }));
     return { available: true, motions: true, list: mList,
-      text: clip('Propose in your own words as one of these kinds; reach is hood (name them) or district. No budget — the cost is the kind\'s. ' +
+      text: clip('Propose in your own words as one of these kinds; ' + (isMayor ? 'reach is hood (name them) or all — your motion builds in every neighborhood it names, and costs its kind once for each. ' : 'reach is hood (name them) or district. No budget — the cost is the kind\'s. ') +
         'The nine seats vote on it; ' + moldCfg.votesNeeded + ' YES pass it.' + (moneyLine ? ' ' + moneyLine : '') + '\n' + mList.map(p => '- ' + p.label).join('\n'), BLOCK_CAP) };
   }
   let c = null;

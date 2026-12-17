@@ -295,6 +295,7 @@ function applyInitiativeImplementationEffects_(ctx) {
   var iMayoralCycleT = findImplCol_(headers, ['MayoralActionCycle']);   // civic.56: when it was signed
   var iOverrideOutcomeImpl = findImplCol_(headers, ['OverrideOutcome']);     // civic.55: the council carried her veto
   var iOverrideVoteCycleImpl = findImplCol_(headers, ['OverrideVoteCycle']);
+  var iProposingOfficeImpl = findImplCol_(headers, ['ProposingOffice']);   // civic.55 T4: the Mayor's city-wide motion costs per hood
   var motionsLanded = 0;
   // civic.51 M16: what each motion landed this fire, for the approval step (Phase 5, the same fire) — the
   // strength Phase 2 really applied, the share paid included. Rebuilt every fire; never carried.
@@ -458,7 +459,8 @@ function applyInitiativeImplementationEffects_(ctx) {
         // civic.55: a pass the Mayor's signature governs lands from when she signed (or the council carried her veto)
         mayoral: iMayoral !== -1 ? row[iMayoral] : '', mayoralCycle: iMayoralCycleT !== -1 ? row[iMayoralCycleT] : '',
         overrideOutcome: iOverrideOutcomeImpl !== -1 ? row[iOverrideOutcomeImpl] : '',
-        overrideVoteCycle: iOverrideVoteCycleImpl !== -1 ? row[iOverrideVoteCycleImpl] : ''
+        overrideVoteCycle: iOverrideVoteCycleImpl !== -1 ? row[iOverrideVoteCycleImpl] : '',
+        proposingOffice: iProposingOfficeImpl !== -1 ? row[iProposingOfficeImpl] : '', hoods: hoodsStr
       });
       if (mPlan.error) {
         var mErr = new Error('applyInitiativeImplementationEffects_: motion "' + name + '" — ' + mPlan.error);
@@ -1561,6 +1563,7 @@ function planMotionEffect_(cfg, r) {
   if (!(age >= 1 && age <= mold.run)) return out;
   var fade = 1 - ((age - 1) / mold.run) * 0.8;
   var passed = st === 'passed';
+  var cost = civicMotionCost_(mold, r.proposingOffice, r.hoods);
   var funded = 1;
   var total = Number(r.budgetTotal), remaining = Number(r.budgetRemaining);
   // the row's two money cells are what it was paid — read on every fire that finds them, the first included
@@ -1568,7 +1571,7 @@ function planMotionEffect_(cfg, r) {
   var paidOnRow = total > 0 && isFinite(remaining) && String(r.budgetRemaining).trim() !== '';
   if (passed && paidOnRow) funded = Math.max(0, Math.min(1, remaining / total));
   return {
-    active: true, moldKey: key, run: mold.run, age: age, cost: mold.cost, effects: mold.effects,
+    active: true, moldKey: key, run: mold.run, age: age, cost: cost, effects: mold.effects,
     strength: (passed ? 1 : cfg.failFactor) * fade,
     // engine.250's rule, kept for motions: a positive is an EVENT and pays once, a negative is a condition.
     // The fire a passed motion first lands is that event (the hood's `advanced` count: its businesses' one-time
@@ -1577,6 +1580,18 @@ function planMotionEffect_(cfg, r) {
     // unpaid on any fire of its run, not only the first: a fire whose charge did not happen leaves the debt standing
     charge: passed && !paidOnRow, funded: funded
   };
+}
+
+/**
+ * civic.55 T4 — what a motion costs the city: the kind's cost, once; a motion the Mayor brings (ProposingOffice
+ * MAYOR-01) builds in every neighborhood it names, so it costs the kind's cost once per named hood. Pure.
+ * Node mirror: lib/civicMolds.js motionCost.
+ */
+function civicMotionCost_(mold, proposingOffice, hoodsStr) {
+  if (String(proposingOffice == null ? '' : proposingOffice).trim() !== 'MAYOR-01') return mold.cost;
+  var parts = String(hoodsStr == null ? '' : hoodsStr).split(/[,;]+/), n = 0;
+  for (var i = 0; i < parts.length; i++) if (parts[i].replace(/^\s+|\s+$/g, '')) n++;
+  return mold.cost * Math.max(1, n);
 }
 
 // civic.51 M18 — the two bus channels a motion lands on a PASS only: `housing` (points off the hood's

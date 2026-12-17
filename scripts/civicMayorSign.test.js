@@ -22,6 +22,23 @@ const cfgOf = config => c.civicMolds_({ config });
 const land = (config, r, cycle) => c.planMotionEffect_(cfgOf(config), { status: r[0], mold: r[3], voteCycle: r[1], cycle,
   budgetTotal: '', budgetRemaining: '', mayoral: r[8], mayoralCycle: r[9], overrideOutcome: r[12], overrideVoteCycle: r[11] });
 
+t('T4 cost: a council motion costs its kind once whatever its hoods; the Mayor\'s costs it once per hood named (engine = Node)', () => {
+  const r = row({ 1: 121 });
+  const p = (office, hoods) => c.planMotionEffect_(cfgOf(base), { status: 'passed', mold: 'park', voteCycle: 121, cycle: 122, budgetTotal: '', budgetRemaining: '', proposingOffice: office, hoods });
+  const park = cfgOf(base).molds.park.cost;
+  assert.strictEqual(p('COUNCIL-D4', 'Dimond, Laurel, Glenview').cost, park);
+  assert.strictEqual(p('MAYOR-01', 'Dimond, Laurel, Glenview').cost, park * 3);
+  assert.strictEqual(p('MAYOR-01', '').cost, park);
+  assert.strictEqual(p(undefined, 'Dimond').cost, park);
+  const lib = require('../lib/civicMolds'); const m = cfgOf(base).molds.park;
+  assert.strictEqual(lib.motionCost(m, 'MAYOR-01', 'Dimond, Laurel, Glenview'), park * 3);
+  assert.strictEqual(lib.motionCost(m, 'MAYOR-01', ['Dimond', 'Laurel']), park * 2);
+  assert.strictEqual(lib.motionCost(m, 'COUNCIL-D1', ['Dimond', 'Laurel']), park);
+  // agy F3: ';' separated and blank-padded hoods count the same in both
+  assert.strictEqual(p('MAYOR-01', 'Dimond; Laurel;; Glenview ;').cost, park * 3);
+  assert.strictEqual(lib.motionCost(m, 'MAYOR-01', 'Dimond; Laurel;; Glenview ;'), park * 3);
+  assert.strictEqual(lib.motionCost(m, ' MAYOR-01 ', 'Dimond, Laurel'), c.civicMotionCost_(m, ' MAYOR-01 ', 'Dimond, Laurel'));
+});
 t('switch off: a pass lands from its vote, as before', () => {
   const r = row();
   assert.strictEqual(land(base, r, 123).active, true);

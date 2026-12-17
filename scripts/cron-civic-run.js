@@ -1204,7 +1204,7 @@ function councilFloorLines(o) {
           (overridden ? ', overridden by the council in C' + str(r.OverrideVoteCycle) : str(r.OverrideOutcome) ? ', override ' + low(r.OverrideOutcome) : ', override vote dated C' + str(r.OverrideVoteCycle))
         : '';
       lines.push('- ' + str(r.InitiativeID) + ' "' + str(r.Name) + '": kind ' + (kind || '—') +
-        (mold ? ' (' + cm.money(mold.cost) + ' from the treasury, runs ' + mold.run + ' Cycle' + (mold.run === 1 ? '' : 's') + ')' : '') +
+        (mold ? ' (' + cm.money(cm.motionCost(mold, str(r.ProposingOffice), str(r.AffectedNeighborhoods))) + ' from the treasury, runs ' + mold.run + ' Cycle' + (mold.run === 1 ? '' : 's') + ')' : '') +
         ', for ' + (str(r.AffectedNeighborhoods) || '—') + '; brought by ' + (str(r.Proposer) || '—') + ' (' + (str(r.ProposingOffice) || '—') + ')' +
         (str(r.ProposedCycle) ? ' in C' + str(r.ProposedCycle) : '') + '; Status ' + (str(r.Status) || '—') +
         (str(r.Stage) ? ', Stage ' + str(r.Stage) : '') + '; VoteCycle ' + (vc !== null ? 'C' + vc : 'not dated') +
@@ -1244,7 +1244,7 @@ function councilFloorLines(o) {
   else if (!tr.rows) lines.push('City treasury: not on file.');
   else {
     const waiting = motions.filter(r => ['proposed', 'pending-vote'].includes(low(r.Status)));
-    const floorCost = cfg ? waiting.reduce((a, r) => a + (cfg.molds[low(r.Mold)] ? cfg.molds[low(r.Mold)].cost : 0), 0) : 0;
+    const floorCost = cfg ? waiting.reduce((a, r) => a + (cfg.molds[low(r.Mold)] ? cm.motionCost(cfg.molds[low(r.Mold)], str(r.ProposingOffice), str(r.AffectedNeighborhoods)) : 0), 0) : 0;
     // with no motion floor the balance alone is said: the motion-payment rule belongs to the floor
     const bal = cm.treasuryBalance(tr.rows);
     lines.push(floor.on || motions.length ? (cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.')
@@ -1267,6 +1267,14 @@ function councilFloorLines(o) {
       const n = xs => xs.length + (xs.length ? ' (' + xs.join(', ') + ')' : '');
       lines.push('- ' + seat.officeId + (seat.holder ? ' ' + seat.holder : '') + ': motions brought ' + n(brought) + '; ballots cast ' + n(cast) + '; no-calls ' + n(noCall) +
         (torn.length ? '; ballots unreadable on ' + torn.join(', ') : ''));
+    }
+    // civic.55: the Mayor's own record on the floor — what she brought, signed and vetoed
+    const mineIds = motions.filter(r => str(r.ProposingOffice) === 'MAYOR-01').map(r => str(r.InitiativeID));
+    const signedIds = motions.filter(r => low(r.MayoralAction) === 'signed').map(r => str(r.InitiativeID));
+    const vetoedIds = motions.filter(r => low(r.MayoralAction) === 'vetoed').map(r => str(r.InitiativeID));
+    if (mineIds.length || signedIds.length || vetoedIds.length) {
+      const n2 = xs => xs.length + (xs.length ? ' (' + xs.join(', ') + ')' : '');
+      lines.push('- MAYOR-01' + (o.mayorHolder ? ' ' + o.mayorHolder : '') + ': motions brought ' + n2(mineIds) + '; signed ' + n2(signedIds) + '; vetoed ' + n2(vetoedIds));
     }
   }
 
@@ -1862,7 +1870,8 @@ async function runDirective() {
   const floorSeats = (officeMap.offices || []).filter(o => /^COUNCIL-D[1-9]$/.test(String(o.officeId || '')))
     .sort((a, b) => String(a.officeId).localeCompare(String(b.officeId))).map(o => ({ officeId: String(o.officeId), holder: o.holder || '' }));
   const holderOf = dir => { const s = roster.find(x => x.agentDir === dir); return s ? s.holder : ''; };
-  const floorView = councilFloorLines({ cycle, trackerRows, floor: readFloorConfig(ROOT), treasury, seats: floorSeats, proposals: weekProposals, holderOf });
+  const floorView = councilFloorLines({ cycle, trackerRows, floor: readFloorConfig(ROOT), treasury, seats: floorSeats, proposals: weekProposals, holderOf,
+    mayorHolder: ((officeMap.offices || []).find(o => String(o.officeId || '') === 'MAYOR-01') || {}).holder || '' });
   if (floorView.unreadable.length) log('directive: the council floor holds unreadable parts — ' + floorView.unreadable.join('; '));
 
   const highs = audit.patterns.filter(p => p.severity === 'high' && !isOneWeekDecay(p, cycle))
@@ -3301,7 +3310,8 @@ function datawakeUserPrompt(pack, wallInj, office, options = {}) {
       '. renew asks the council to re-fund a running program on your board that is running low (or one that ran dry) — same seat rule as call-vote, one pending renewal per row, the amount a money string inside the category\'s band; the council votes next week and the money lands the week after' +
       '. propose is yours to write: name it, say in your own words what it is for (a need, an idea, or something the city would enjoy), file it under the category of life it touches (the categories in your pack), and pick its reach — hood (list the hoods), district (your whole district) or all (citywide seats only). ' +
       (game.categories && game.categories.motions
-        ? 'With the council floor open your pack lists KINDS in place of categories, each saying what it does to its neighborhoods if it passes, if it fails, and what it costs: put the kind\'s name in propose.category, reach hood or district, no budget. The nine seats vote on it and the city acts on the count'
+        ? 'With the council floor open your pack lists KINDS in place of categories, each saying what it does to its neighborhoods if it passes, if it fails, and what it costs: put the kind\'s name in propose.category, ' +
+          (String(office.officeId || '') === 'MAYOR-01' ? 'reach hood (name them) or all — your motion builds in every neighborhood it names and costs its kind once for each' : 'reach hood or district') + ', no budget. The nine seats vote on it and the city acts on the count'
         : 'propose.budget is a money string the engine can parse ($12.5M style) inside the category\'s band — your pack lists the band next to each category') +
       (String(office.officeId || '') === 'CHIEF-POLICE'
         ? '. You also hold the patrol move, yours alone: {"type":"patrol","strategy":"balanced|suppress_hotspots|community_presence","note":""} — the city\'s patrol posture from next week on. suppress_hotspots clears more cases but pushes activity into the next neighborhood over; community_presence displaces far less and lifts quality of life, clearing fewer cases; balanced sits between. Your latest patrol move of the week is the one that stands; the district seats work with it'
@@ -3537,7 +3547,7 @@ function validateDatawakeMoves(rawMoves, ctx) {
       else if (!String(m.title || '').trim()) reason = 'propose-missing-title';
       else if (alreadyFiledWhere(m.title, ctx, accepted)) reason = 'already-filed(' + alreadyFiledWhere(m.title, ctx, accepted) + ')';
       // civic.51: a proposal filed as a mold is a motion — the mold carries its cost, so there is no band to read
-      else if (ctx.moldCfg && ctx.moldCfg.on && /^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) && ctx.moldCfg.molds[String(m.category == null ? '' : m.category).trim().toLowerCase()]) reason = null;
+      else if (ctx.moldCfg && ctx.moldCfg.on && (/^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) || (String(office.officeId || '') === 'MAYOR-01' && require('../lib/civicMolds').mayorMayPropose(ctx.moldCfg))) && ctx.moldCfg.molds[String(m.category == null ? '' : m.category).trim().toLowerCase()]) reason = null;
       else if (categoryIssue(m.category)) reason = categoryIssue(m.category) + '(' + String(m.category == null ? '' : m.category) + ')';
       else reason = budgetIssue(m.category, m.budget);
       if (!reason) {
@@ -3701,7 +3711,7 @@ function moveWeekForClose(closingCycle) {
 // the fold, the clerk's candidate list and the directive's pending list each leave them out.
 function motionProposalTest(root) {
   const cfg = require('../lib/civicMolds').loadMoldsFromBeats(root);
-  return m => !!(cfg && cfg.on && m && /^civic-office-council-d[1-9]$/.test(String(m.agentDir || '')) && m.payload && cfg.molds[String(m.payload.category == null ? '' : m.payload.category).trim().toLowerCase()]);
+  return m => !!(cfg && cfg.on && m && (/^civic-office-council-d[1-9]$/.test(String(m.agentDir || '')) || (String(m.agentDir || '') === 'civic-office-mayor' && require('../lib/civicMolds').mayorMayPropose(cfg))) && m.payload && cfg.molds[String(m.payload.category == null ? '' : m.payload.category).trim().toLowerCase()]);
 }
 
 function loadMoveLedgerFolded(root, cycle) {
@@ -5598,7 +5608,7 @@ if (require.main === module) {
     .catch(err => { console.error('[civic] Fatal:', err.message); process.exit(1); });
 }
 
-module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor asks a seat in its own persona
+module.exports = { motionProposalTest, callOpenRouter, readPersonaDir,   // civic.51 — the floor asks a seat in its own persona
   workerReplyVerdict, workerCallSettings, modelChainFor, FALLBACK_MODELS, sentimentWord, crimeWord, retailWord, ailmentPerception, isOneWeekDecay, constituentTopic, cleanLines, parseApprovalTable, parseHoodTable, outputContract, datawakeUserPrompt, datawakeStatementText, districtPackRef, weekCarryBlock, spliceWeekCarry, loadWeekCarry, hearingHasPhase, noPhaseCheck, prepTargetDirForHood, validateVoiceJson, ungroundedNumbers, statementNumberCheck, composeChecks,
   civicDutyDay,
   // pipeline.110 Task 11 — the rotas, exported for scripts/seatWake.inert.test.js

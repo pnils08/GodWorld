@@ -47,6 +47,31 @@ t('planFloor: a mold proposal is on the floor; an old-category one is not; outsi
   assert.deepStrictEqual(p.items[1].hoods, ['Dimond', 'Glenview', 'Laurel']);
   assert.deepStrictEqual(p.rejected.map(r => r.moveId), ['MV-3', 'MV-5']);
 });
+t('planFloor (civic.55 T4): with her signature on the Mayor brings a city-wide motion — all, or hoods she names; no district; off the map refused', () => {
+  const mayor = { officeId: 'MAYOR-01', holder: 'Avery Santana', agentDir: 'civic-office-mayor', district: 'citywide' };
+  const allHoods = ['West Oakland', 'Brooklyn', 'Chinatown', 'Downtown', 'Dimond', 'Glenview', 'Laurel'];
+  const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], mayor, allHoods, moves: [
+    mv('MV-7', 'civic-office-mayor', { title: 'Parks for every neighborhood', category: 'park', reach: 'all' }),
+    mv('MV-8', 'civic-office-mayor', { title: 'Two clinics', category: 'clinic', reach: 'hood', hoods: ['Dimond', 'Chinatown'] }),
+    mv('MV-9', 'civic-office-mayor', { title: 'Her district', category: 'park', reach: 'district' }),
+    mv('MV-10', 'civic-office-mayor', { title: 'Nowhere', category: 'park', reach: 'hood', hoods: ['Atlantis'] }),
+  ] });
+  assert.deepStrictEqual(p.items.map(i => i.key), ['MV-7', 'MV-8']);
+  assert.deepStrictEqual(p.items[0].hoods, allHoods); assert.strictEqual(p.items[0].office, 'MAYOR-01'); assert.strictEqual(p.items[0].proposer, 'Avery Santana');
+  assert.deepStrictEqual(p.rejected.map(r => r.moveId), ['MV-9', 'MV-10']);
+  const prompt = floor.ballotPrompt(seats[0], p.items, Object.assign({ sign: { on: true, overrideVotes: 6 } }, lib.moldsFromConfigRows(cfgRows)), [], '');
+  assert.ok(/the Mayor, city-wide — it costs its kind once for each neighborhood/.test(prompt), prompt);
+});
+t('planFloor (agy F3): her signature off, no mayor office is passed — her mold proposal is refused', () => {
+  const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], mayor: null, allHoods: [], moves: [
+    mv('MV-7', 'civic-office-mayor', { title: 'Parks for every neighborhood', category: 'park', reach: 'all' }) ] });
+  assert.deepStrictEqual(p.items.length, 0); assert.deepStrictEqual(p.rejected.map(r => r.moveId), ['MV-7']);
+});
+t('ballot (agy F1): her motion names its whole cost', () => {
+  const m = lib.moldsFromConfigRows(cfgRows);
+  const prompt = floor.ballotPrompt(seats[0], [{ kind: 'vote', key: 'MV-7', title: 'Parks', office: 'MAYOR-01', proposer: 'Avery Santana', hoods: ['Dimond', 'Laurel'], mold: 'park', priorBallots: {} }], m, [], '');
+  assert.ok(prompt.includes(lib.money(m.molds.park.cost * 2) + ' in all'), prompt);
+});
 t('planFloor: one seat files the same program twice in a week — it is on the floor once (G-EC94)', () => {
   const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], moves: [
     mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'] }),
@@ -118,6 +143,13 @@ t('the move gate: a district seat\'s mold proposal needs no budget when the floo
   assert.strictEqual(closed.accepted.length, 0);
   const mayor = civicRun.validateDatawakeMoves([Object.assign({}, move[0], { reach: 'all' })], Object.assign({ office: { officeId: 'MAYOR-01', district: 'citywide', agentDir: 'civic-office-mayor' }, moldCfg: lib.loadMoldsFromBeats(beatsRoot(1)) }, base));
   assert.strictEqual(mayor.accepted.length, 0);
+  // civic.55 T4: with her signature on, her mold proposal is a motion (reach all = every hood)
+  const signRoot = beatsRoot(1); fs.appendFileSync(path.join(signRoot, 'output', 'beats', 'Civic_Motion_Config.jsonl'), JSON.stringify({ Key: 'civicMayorSignOn', Value: 1 }) + '\n' + JSON.stringify({ Key: 'civicMayorSignFromCycle', Value: 121 }) + '\n');
+  const mayorOn = civicRun.validateDatawakeMoves([Object.assign({}, move[0], { reach: 'all' })], Object.assign({ office: { officeId: 'MAYOR-01', district: 'citywide', agentDir: 'civic-office-mayor' }, moldCfg: lib.loadMoldsFromBeats(signRoot) }, base));
+  assert.strictEqual(mayorOn.accepted.length, 1, JSON.stringify(mayorOn.rejected)); assert.ok(mayorOn.accepted[0].payload.hoods.length > 9);
+  { assert.strictEqual(civicRun.motionProposalTest(signRoot)({ agentDir: 'civic-office-mayor', payload: { category: 'park' } }), true); assert.strictEqual(civicRun.motionProposalTest(beatsRoot(1))({ agentDir: 'civic-office-mayor', payload: { category: 'park' } }), false); }
+  const menu = require('./buildCivicOfficeSlice').loadCategoryMenu(signRoot, { officeId: 'MAYOR-01' });
+  assert.strictEqual(menu.motions, true); assert.ok(/costs its kind once for each/.test(menu.text), menu.text);
 });
 t('the pack menu: molds for a district seat when the floor is open, the old categories otherwise', () => {
   const slice = require('./buildCivicOfficeSlice');

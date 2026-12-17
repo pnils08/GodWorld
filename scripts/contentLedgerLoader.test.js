@@ -259,5 +259,13 @@ function check(name, cond) {
   check('skipped counts the seven bad rows, nothing else', L.skipped === 7);
 }
 
+// civic.55 T3: source:mayorVisit loads into its own pool
+{
+  const ctx = mockCtx([HDR, ['line', 'mayorVisit.game.mayor', '', 'sat in the upper stands for the game and talked with the folks along the aisle', 1, '', 'source:mayorVisit', '', 'yes']]);
+  loadEventContentLedger_(ctx);
+  const L = ctx.summary.contentLedger;
+  check('civic.55: a source:mayorVisit line loads, nothing skipped', (L.lines['mayorVisit.game.mayor'] || []).length === 1 && L.skipped === 0);
+}
+
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

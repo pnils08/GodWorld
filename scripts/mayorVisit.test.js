@@ -120,7 +120,9 @@ t('an existing bond is stepped, capped at 10', () => {
   assert.strictEqual(k.S.relationshipBonds.length, 1); assert.strictEqual(k.S.relationshipBonds[0].intensity, 10); assert.strictEqual(k.S.relationshipBonds[0].lastUpdate, 121);
 });
 t('the carry: a school visit lifts its hood the next fire at full and the one after at half; a stale carry is not read', () => {
-  const lift = vm.runInContext('mayorVisitLift_', c), out = vm.runInContext('mayorVisitCarryOut_', c);
+  const lift0 = vm.runInContext('mayorVisitLift_', c), out0 = vm.runInContext('mayorVisitCarryOut_', c);
+  const ON = { mayorVisitsOn: 1 };
+  const lift = x => lift0(Object.assign({ config: ON }, x)), out = x => out0(Object.assign({ config: ON }, x));
   const S1 = { cycleId: 122, previousCycleState: { cycle: 121, mayorVisitCarry: { school: { Dimond: 0.05 }, biz: { 'BIZ-00015': 0.5 }, tail: {} } } };
   const l1 = lift({ summary: S1 });
   assert.deepStrictEqual([l1.school.Dimond, l1.biz['BIZ-00015']], [0.05, 0.5]);
@@ -132,6 +134,52 @@ t('the carry: a school visit lifts its hood the next fire at full and the one af
   assert.strictEqual(out({ summary: S2 }), null);
   const stale = lift({ summary: { cycleId: 124, previousCycleState: { cycle: 121, mayorVisitCarry: { school: { Dimond: 0.05 } } } } });
   assert.strictEqual(Object.keys(stale.school).length, 0);
+  const off = lift0({ config: { mayorVisitsOn: 0 }, summary: { cycleId: 122, previousCycleState: { cycle: 121, mayorVisitCarry: { school: { Dimond: 0.05 }, biz: { 'BIZ-00015': 0.5 } } } } });
+  assert.strictEqual(Object.keys(off.school).length + Object.keys(off.biz).length, 0, 'switched off, nothing carried lands');
+});
+const canon = { list: ['Laurel', 'Dimond', 'Rockridge', 'Fruitvale', 'Temescal', 'Downtown', 'Jack London'], children: { 'maxwell park': 'Dimond' } };
+canon.set = {}; canon.list.forEach(h => { canon.set[h.toLowerCase()] = true; });
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'phase01-config/canonNeighborhoodLoader.js'), 'utf8'), c);
+t('agy F3: a child area folds to its parent for the lift; a City-wide event is no venue', () => {
+  const rows = [P('POP-00034', 'Avery', 'Rockridge', { EmployerBizId: 'BIZ-00017' }), P('POP-00104', 'Teacher', 'Maxwell Park', { EmployerBizId: 'BIZ-00016' })];
+  let hit = false;
+  for (let s = 0; s < 20 && !hit; s++) {
+    const k = city({ seed: 'f' + s, rows, pools: ['school'], cfg: { mayorVisitsPerCycle: 1 }, S: { canonHoods: canon } });
+    run(k);
+    if (k.S.mayorVisits[0] && k.S.mayorVisits[0].placeId === 'BIZ-00016') { hit = true; assert.strictEqual(k.S.mayorVisitCarryOut.school.Dimond, 0.05); assert.ok(!k.S.mayorVisitCarryOut.school['Maxwell Park']); }
+  }
+  assert.ok(hit);
+  const k2 = city({ pools: ['community'], S: { canonHoods: canon, cityEventDetails: [{ name: 'Citywide parade', neighborhood: 'City-wide' }] } });
+  assert.strictEqual(run(k2).visits, 0);
+});
+t('agy F2: a closed business is never visited; a school is visited only as a school; a "$1,000" revenue cell is read', () => {
+  for (let s = 0; s < 12; s++) {
+    const k = city({ seed: 'g' + s, pools: ['business', 'school'], cfg: { mayorVisitsPerCycle: 4 }, S: { canonHoods: canon, bizOpenIds: { 'BIZ-00016': true, 'BIZ-00226': true, 'BIZ-00161': true } } });
+    run(k);
+    assert.ok(!k.S.mayorVisits.some(v => v.placeId === 'BIZ-00015'), 'the closed hospital');
+    assert.ok(!k.S.mayorVisits.some(v => v.kind === 'business' && /^BIZ-00(016|226)$/.test(v.placeId)), 'a school as a business');
+  }
+  const venues = vm.runInContext('mayorVisitVenues_', c);
+  const k3 = city({ S: { canonHoods: canon } });
+  const save = BIZ[5][6]; BIZ[5][6] = '$1,000';
+  const v = venues(k3.ctx, Object.assign({}, k3.ctx.config, { mayorVisitTopBiz: 10 }));
+  BIZ[5][6] = save;
+  assert.ok(v.business.some(b => b.bizId === 'BIZ-00161'));
+});
+t('agy F5: the same person is never met twice in a week; custody is never named; a faith service is a community venue', () => {
+  const rows = [P('POP-00034', 'Avery', 'Rockridge'), P('POP-00101', 'Resident', 'Laurel'), P('POP-00107', 'Held', 'Laurel', { Status: 'detained' })];
+  const k = city({ rows, pools: ['community'], cfg: { mayorVisitsPerCycle: 2 }, S: { canonHoods: canon, cityEventDetails: [{ name: 'Fair', neighborhood: 'Laurel' }], faithEvents: { events: [{ organization: 'Laurel Chapel', neighborhood: 'Laurel' }] } } });
+  run(k);
+  assert.strictEqual(k.S.mayorVisits.length, 2);
+  assert.strictEqual(JSON.stringify(k.S.mayorVisits.map(v => v.met).sort()), JSON.stringify(['', 'POP-00101']), 'one resident met once; the second visit names no one');
+  assert.ok(!k.intents.some(i => i.row[1] === 'POP-00107'));
+});
+t('agy F5: with the bond set already primed by Phase 5, the new id joins it and is not one already used', () => {
+  const k = city({ pools: ['game'], cfg: { mayorVisitsPerCycle: 1 }, S: { canonHoods: canon, sportsWeek: { Oaks: { h: 1 } } } });
+  k.ctx._bondIdSetPrimed = true; k.ctx._generatedIds_bond = { aaaaaaaa: true };
+  run(k);
+  const id = k.S.relationshipBonds[0].bondId;
+  assert.ok(id !== 'aaaaaaaa' && k.ctx._generatedIds_bond[id] && k.ctx._generatedIds_bond.aaaaaaaa);
 });
 t('the business term: a visited business gets the lift inside the event cap', () => {
   const src = fs.readFileSync(path.join(ROOT, 'phase05-citizens/applyBusinessDynamics.js'), 'utf8');

@@ -52,6 +52,8 @@ function mayorVisitConfig_(ctx) {
 function mayorVisitLift_(ctx) {
   var S = ctx.summary;
   if (S.mayorVisitLift) return S.mayorVisitLift;
+  // agy F4: switched off, no carried lift lands either — off is today's engine exactly
+  if (Number(ctx.config && ctx.config.mayorVisitsOn) !== 1) { S.mayorVisitLift = { school: {}, biz: {}, tail: {} }; return S.mayorVisitLift; }
   var cycle = Number(S.absoluteCycle || S.cycleId || (ctx.config && ctx.config.cycleCount) || 0);
   var prev = S.previousCycleState || {};
   var carry = (Number(prev.cycle) === cycle - 1 && prev.mayorVisitCarry && typeof prev.mayorVisitCarry === 'object') ? prev.mayorVisitCarry : {};
@@ -77,6 +79,14 @@ function mayorVisitCarryOut_(ctx) {
   return any ? { school: out.school, biz: out.biz, tail: lift.tail || {} } : null;
 }
 
+/** agy F3: a place as the engine simulates it — a child area folds to its parent; City-wide or unknown is ''. */
+function mayorVisitHood_(ctx, name) {
+  var n = String(name == null ? '' : name).trim();
+  if (!n) return '';
+  if (typeof resolveHoodOrChild_ === 'function') return resolveHoodOrChild_(ctx, n) || '';
+  return /^city-?wide$/i.test(n) ? '' : n;
+}
+
 function mayorVisitWorded_(S, kind) {
   return typeof eclPoolLines_ === 'function' && typeof eclUrnPick_ === 'function' &&
     eclPoolLines_(S, 'mayorVisit.' + kind + '.mayor').length > 0 && eclPoolLines_(S, 'mayorVisit.' + kind + '.met').length > 0;
@@ -96,30 +106,34 @@ function mayorVisitVenues_(ctx, cfg) {
   }
   var ev = S.cityEventDetails || [];
   for (var e = 0; e < ev.length; e++) {
-    var eh = String((ev[e] && ev[e].neighborhood) || '').trim();
+    var eh = mayorVisitHood_(ctx, ev[e] && ev[e].neighborhood);
     if (eh) out.community.push({ key: 'event:' + e, label: String(ev[e].name || ''), hood: eh, placeId: eh });
   }
   var fe = (S.faithEvents && S.faithEvents.events) || [];
   for (var f = 0; f < fe.length; f++) {
-    var fh = String((fe[f] && fe[f].neighborhood) || '').trim();
+    var fh = mayorVisitHood_(ctx, fe[f] && fe[f].neighborhood);
     if (fh) out.community.push({ key: 'faith:' + f, label: String(fe[f].organization || ''), hood: fh, placeId: fh });
   }
   var biz = typeof loadBusinessRows_ === 'function' ? loadBusinessRows_(ctx) : null;
   if (biz && biz.iId >= 0) {
     var ranked = [];
+    var iName = -1;
+    for (var hn = 0; hn < biz.header.length; hn++) if (String(biz.header[hn]).trim() === 'Name') iName = hn;
     for (var r = 0; r < biz.rows.length; r++) {
       var row = biz.rows[r];
       var id = String(row[biz.iId] || '').trim();
       if (!id) continue;
-      var name = String(row[biz.header.indexOf('Name')] || '');
+      if (S.bizOpenIds && !S.bizOpenIds[id]) continue;   // agy F2: a closed or winding-down business is not visited (the generator's rule)
+      var name = iName >= 0 ? String(row[iName] || '') : '';
       var sector = biz.iSector >= 0 ? String(row[biz.iSector] || '') : '';
-      var hood = biz.iNb >= 0 ? String(row[biz.iNb] || '').trim() : '';
-      var citywide = !hood || /^city-?wide$/i.test(hood);
+      var hood = biz.iNb >= 0 ? mayorVisitHood_(ctx, row[biz.iNb]) : '';
       if (/school|education|preschool|college/i.test(sector)) {   // the row's own sector says it is a school
-        out.school.push({ key: 'school:' + id, label: name, hood: citywide ? '' : hood, placeId: id, bizId: id, citywide: citywide });
+        out.school.push({ key: 'school:' + id, label: name, hood: hood, placeId: id, bizId: id, citywide: !hood });
+        continue;   // a school is visited as a school, never also as a top business
       }
-      var rev = biz.iRevenue >= 0 ? Number(row[biz.iRevenue]) : NaN;
-      if (id !== MAYOR_VISIT_OWN_EMPLOYER && isFinite(rev) && rev > 0) ranked.push({ id: id, rev: rev, name: name, hood: citywide ? '' : hood });
+      var rawRev = biz.iRevenue >= 0 ? row[biz.iRevenue] : '';
+      var rev = Number(String(rawRev == null ? '' : rawRev).replace(/[$,\s]/g, ''));
+      if (id !== MAYOR_VISIT_OWN_EMPLOYER && String(rawRev).trim() !== '' && isFinite(rev) && rev > 0) ranked.push({ id: id, rev: rev, name: name, hood: hood });
     }
     ranked.sort(function(a, b) { return b.rev - a.rev || (a.id < b.id ? -1 : 1); });
     for (var q = 0; q < ranked.length && q < cfg.mayorVisitTopBiz; q++) {
@@ -213,13 +227,13 @@ function runMayorVisits_(ctx) {
         }
         if (staff || fan) pool.push(r);
       } else if (kind === 'community') {
-        if (String(row[iHood] || '').trim() === venue.hood) pool.push(r);
+        if (mayorVisitHood_(ctx, row[iHood]) === venue.hood) pool.push(r);
       } else if (emp === venue.bizId) {
         pool.push(r);
       }
     }
     var who = pool.length ? pool[Math.floor(rng() * pool.length)] : -1;
-    var hood = venue.hood || (who >= 0 ? String(rows[who][iHood] || '').trim() : '');
+    var hood = venue.hood || (who >= 0 ? mayorVisitHood_(ctx, rows[who][iHood]) : '');
     if (kind === 'school' && !hood) { dropped.push(venue.key + ':no-hood'); continue; }
     var stamp = inWorldStamp_(ctx);
     var theirId = who >= 0 ? String(rows[who][iPop] || '').trim() : '';

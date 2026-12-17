@@ -92,6 +92,9 @@ console.log('the drift, one business');
     assert('200 quiet Cycles from 20: settles at the hood resting level 6.61 and holds (no walk)', Math.abs(g - 6.61) < 0.02, g); }
   const wx = (imp) => mod.bizDriftOne_(CFG, biz, { streak: 0, win: 0 }, Object.assign({}, quiet, { weatherImpact: imp }), 110).parts.ev;
   assert('weather: impact 1.33 costs a hood-following business 0.33 × bizWeatherPp; impact 1 or none costs nothing', Math.abs(wx(1.33) - -0.33) < 1e-9 && wx(1) === 0 && wx(null) === 0, wx(1.33));
+  const mv = (pp, extra) => mod.bizDriftOne_(CFG, biz, { streak: 0, win: 0 }, Object.assign({}, quiet, extra || {}, { mayorVisit: pp }), 110).parts.ev;
+  assert('civic.55 T3: the Mayor\'s visit adds its pp to the event term; none adds nothing', Math.abs(mv(0.5) - 0.5) < 1e-9 && mv(0) === 0, mv(0.5));
+  assert('civic.55 T3: the visit stays inside bizEventCap', mv(5, { initiativeAdvanced: true }) === Number(CFG.bizEventCap), mv(5, { initiativeAdvanced: true }));
   const w1 = mod.bizDriftOne_(CFG, biz, { streak: 0, win: 2 }, Object.assign({}, quiet, { vitality: 9.5, mayorApproval: 95 }), 110);
   const w0 = mod.bizDriftOne_(CFG, biz, { streak: 0, win: 2 }, Object.assign({}, quiet, { vitality: 9.5, mayorApproval: 70 }), 110);
   assert('success pressure bites on the 3rd prosperous cycle (vitality ≥9 AND approval ≥85), resets when approval falls', w1.win === 3 && w1.parts.pressure === -0.3 && w0.win === 0 && w0.parts.pressure === 0);

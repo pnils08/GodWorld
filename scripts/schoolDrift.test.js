@@ -324,5 +324,20 @@ load(sb, 'phase05-citizens/generationalWealthEngine.js');
   check('privateSchoolYearlyCost missing stops the step by name, on a week that is no quarter', named);
 })();
 
+console.log('civic.55 T3 — the Mayor\'s school visit lifts its hood like a standing school, never Funding');
+(function () {
+  load(sb, 'phase05-citizens/mayorVisitEngine.js');
+  const on = { mayorVisitsOn: 1 };
+  const carry = { cycle: 121, mayorVisitCarry: { school: { Chinatown: 0.05 }, biz: {}, tail: {} } };
+  const mk = (cfg, prev) => { const c = ctxFor({ config: cfg }); c.summary.cycleId = 122; c.summary.previousCycleState = prev; return c; };
+  const a = demo({}), b = demo({}), off = demo({});
+  sb.driftNeighborhoodEducation_(mk(on, null), a);
+  sb.driftNeighborhoodEducation_(mk(on, carry), b);
+  sb.driftNeighborhoodEducation_(mk({ mayorVisitsOn: 0 }, carry), off);
+  check('visited Chinatown moves up, Funding unchanged', b.Chinatown.education.quality > a.Chinatown.education.quality && b.Chinatown.education.funding === a.Chinatown.education.funding);
+  check('the other hoods are as without the visit', HOODS.filter(h => h !== 'Chinatown').every(h => b[h].education.quality === a[h].education.quality));
+  check('switched off, the carried lift does not land', JSON.stringify(off) === JSON.stringify(a));
+})();
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

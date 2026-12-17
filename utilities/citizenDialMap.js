@@ -130,6 +130,9 @@ var DIAL_MAP = {
   // same small dip as a cold on the page. Its line is [Care-Visit], never [Health]: it does not raise
   // natural-death odds or count toward the three that stop the health roll (generationalEventsEngine).
   'Care-Visit':         { composure: -2 },
+  // civic.55 T3: the Mayor's visit — a plain day for the dials (ruling 1b); its lift is the hood, the school, the business and the bond.
+  // An exact {} so the line's words never reach CONTENT_RULES (agy 2026-12-17 F1).
+  'Mayor-Visit':        {},
   'Critical':           { composure: -8, outabout: -1 },  // engine.201 ruling 2: health limits getting out
   'Hospitalized':       { composure: -6, outabout: -1 },
   // engine.398 (ruled 2026-12-13): hurt in one of the week's violent crimes, treated and sent home the same week —

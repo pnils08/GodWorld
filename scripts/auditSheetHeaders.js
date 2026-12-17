@@ -109,6 +109,14 @@ const SCHEMAS = {
       'Alerts','Streak','StreakType','Timestamp'
     ]
   },
+  'Neighborhood_Weather': {
+    file: 'recordCycleWeather.js',
+    version: 'engine.374',
+    writerCols: [
+      'CycleID','Neighborhood','WeatherZone','Type','Temp','Visibility',
+      'Streak','StreakType','Front','Timestamp'
+    ]
+  },
   'Media_Ledger': {
     file: 'recordMediaLedger.js',
     version: 'v3.2',

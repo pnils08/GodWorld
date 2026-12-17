@@ -91,6 +91,8 @@ const OPTIONAL_TABS = [
   'Dial_Pulse',               // one row a Cycle: citizens moved, bands crossed, all-middle, up / down per dial
   // governance.63 Task 7 — the chaos cars' own record. Until this its readers (the Oakland week page, the transit
   // slice) parsed the world summary's markdown table for it: a reworded heading or column there emptied them.
+  // engine.374 — the weather by neighborhood (Noah). Created by the first fire that writes it; absent before is legal.
+  'Neighborhood_Weather',     // CycleID · Neighborhood · WeatherZone · Type · Temp · Visibility · Streak · StreakType · Front (cumulative; readers filter CycleID)
   'Chaos_Cars',               // CycleId · VehicleType · TargetScope · TargetId · TargetTier · DiceOutcome · PrimaryMetric · MetricMagnitude · ChaosNarrativeSeed (cumulative; readers filter CycleId)
 ];
 // civic.47 pilot: the applied-action journal is a proposed new tab. Do not

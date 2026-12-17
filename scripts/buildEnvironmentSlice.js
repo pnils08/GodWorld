@@ -7,7 +7,9 @@
  *   output/world_summary_c{N}.md: the chaos events (fires, outages, crises) and the season-feel citizens (Who Lived It)
  *   output/neighborhood_texture_c{N}.md: each hood's line that names the weather or the air (fog, smoke, wind …)
  *   LifeHistory_Log: citizens' own weather and season lines this cycle, each person with their line
- * No angle, no hooks. The engine keeps one weather row a Cycle; no air quality, rain total or tide is modeled.
+ *   Neighborhood_Weather (engine.374): each hood's own sky this cycle and its last seven — zone, type, temperature,
+ *     visibility under 10, streak — read soft (the tab exists from the first fire that writes it; before, none)
+ * No angle, no hooks. No air quality, rain total or tide is modeled.
  * Artifacts: output/slices/c{N}/noah-tan.md · output/cron-compare/environment_slice_c{N}.json
  */
 'use strict';
@@ -19,7 +21,7 @@ const seasonFeel = require('./buildSeasonFeelSlice');
 const SEAT = {
   slug: 'noah-tan', name: 'Noah Tan', popid: 'POP-00157', desk: 'civic',
   kind: 'beat-weather', domain: 'environment', artifact: 'environment', builder: 'buildEnvironmentSlice.js',
-  version: 'ENVIRONMENT-SLICE-5', nameRe: /noah\s*tan/i,
+  version: 'ENVIRONMENT-SLICE-6', nameRe: /noah\s*tan/i,
   tabs: ['Cycle_Weather', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -48,6 +50,27 @@ function build(cycle, { root, beats, profiles }) {
   }];
   if (recent.length) {
     facts.push({ text: 'Last ' + recent.length + ' cycles: ' + recent.map(r => 'C' + r.CycleID + ' ' + r.Type + ' ' + r.Temp + '°F' + (r.Alerts ? ' (alerts: ' + r.Alerts + ')' : '')).join(', '), src: 'output/beats/Cycle_Weather.jsonl' });
+  }
+  // engine.374: the weather by neighborhood — every hood's row, ordered by its WeatherZone then its name (the record's
+  // own columns; no hood is picked or ranked). Beats in hand (tests, the run) or the dump, soft: no file, no rows.
+  const hoodRows = (beats.Neighborhood_Weather || K.loadBeatTabsSoft(root, cycle, 'Neighborhood_Weather'))
+    .filter(r => K.num(r.CycleID) != null && String(r.Neighborhood || '').trim());
+  const hoodOrder = (a, b) => String(a.WeatherZone || '').localeCompare(String(b.WeatherZone || '')) || String(a.Neighborhood).localeCompare(String(b.Neighborhood));
+  const hoodNow = hoodRows.filter(r => K.num(r.CycleID) === cycle).sort(hoodOrder);
+  const hoodSky = r => r.Type + ' ' + r.Temp + '°F' + (K.num(r.Visibility) != null && K.num(r.Visibility) < 10 ? ', visibility ' + r.Visibility : '');
+  for (const r of hoodNow) {
+    const n = K.num(r.Streak);
+    facts.push({ text: 'C' + cycle + ' ' + r.Neighborhood + ' (' + r.WeatherZone + '): ' + hoodSky(r) + (n > 1 ? ', ' + n + ' cycles of ' + r.StreakType : ''),
+      src: 'output/beats/Neighborhood_Weather.jsonl CycleID ' + cycle + ' ' + r.Neighborhood });
+  }
+  const hoodRecent = {};
+  for (const r of hoodRows.filter(x => K.num(x.CycleID) < cycle && K.num(x.CycleID) >= cycle - RECENT).sort((a, b) => K.num(a.CycleID) - K.num(b.CycleID))) {
+    (hoodRecent[r.Neighborhood] = hoodRecent[r.Neighborhood] || []).push(r);
+  }
+  for (const r of hoodNow.length ? hoodNow : []) {
+    const past = hoodRecent[r.Neighborhood] || [];
+    if (past.length) facts.push({ text: r.Neighborhood + ' last ' + past.length + ' cycles: ' + past.map(p => 'C' + p.CycleID + ' ' + hoodSky(p)).join(', '),
+      src: 'output/beats/Neighborhood_Weather.jsonl ' + r.Neighborhood });
   }
   const people = [];
   const add = (p, why) => {
@@ -112,7 +135,7 @@ function build(cycle, { root, beats, profiles }) {
     facts, people, peopleCap: PEOPLE_CAP, factCap: Math.max(12, facts.length),
     deltas: { state: recent.length ? 'PRIOR_CYCLE_IN_TABLE' : 'NO_PRIOR_CYCLE', vs: last ? K.num(last.CycleID) : null },
     hooks: [], note: null,
-    extra: { weather: now, recent }
+    extra: { weather: now, recent, hoods: hoodNow, hoodRecent }
   });
 }
 

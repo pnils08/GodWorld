@@ -737,6 +737,65 @@ function ensureEngine393Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.374 (docs/plans/2026-12-17-engine-374-weather-by-neighborhood.md): weather by WeatherZone. Each zone's
+// seasonal band is the city month's band (OAKLAND_MONTHLY_CLIMATE) with its low and high edges moved by these
+// fractions of the band's width. Seeds: each band's middle lands on the zone's authored tempMod (WEATHER_ZONES_) at
+// the year's mean band width (14.8°F); the width says how far the bay moderates a zone (narrow) or the inland
+// sun and sheltered nights open it (wide). Provisional — the climate ranges are the builder's to set (ROLLOUT engine.374).
+var ENGINE374_CONFIG_SEEDS = [
+  ['hoodWxFogReach', 2.5, 'engine.374 how far marine air reaches a zone: its chance of a fog week = its fogChance x this x how near the city week is to a marine week (1 on a MARINE week, 0.29 on a CLEAR one). 0 = no zone fog of its own', 0, 5, false],
+  ['hoodWxOwnSpread', 0.35, 'engine.374 share of a zone\'s week-to-week temperature that is its own rather than the city\'s (0 = moves only with the city week, 1 = only on its own)', 0, 1, false],
+  ['hoodWxLow_urban-core', 0.10, 'engine.374 urban-core band: low edge moved by this share of the city month band width (+ = warmer nights)', -1, 1, false],
+  ['hoodWxHigh_urban-core', 0.15, 'engine.374 urban-core band: high edge moved by this share of the city month band width (+ = hotter days)', -1, 1, false],
+  ['hoodWxLow_urban-corridor', 0.05, 'engine.374 urban-corridor band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_urban-corridor', 0.05, 'engine.374 urban-corridor band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_waterfront', 0.05, 'engine.374 waterfront band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_waterfront', -0.20, 'engine.374 waterfront band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_bay-fog', 0.10, 'engine.374 bay-fog band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_bay-fog', -0.10, 'engine.374 bay-fog band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_lake', 0.00, 'engine.374 lake band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_lake', -0.10, 'engine.374 lake band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_inland', -0.05, 'engine.374 inland band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_inland', 0.20, 'engine.374 inland band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_moderate', 0.00, 'engine.374 moderate band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_moderate', 0.00, 'engine.374 moderate band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_hills', -0.20, 'engine.374 hills band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_hills', -0.10, 'engine.374 hills band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_piedmont-edge', -0.10, 'engine.374 piedmont-edge band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_piedmont-edge', -0.05, 'engine.374 piedmont-edge band: high edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxLow_valley', -0.10, 'engine.374 valley band: low edge moved by this share of the city month band width', -1, 1, false],
+  ['hoodWxHigh_valley', 0.20, 'engine.374 valley band: high edge moved by this share of the city month band width', -1, 1, false]
+];
+
+// engine.374: a zone's band must keep at least 2°F in the narrowest month (12°F wide): 12 x (1 + high - low) >= 2.
+function engine374BandProblems_(normalized) {
+  var out = [];
+  for (var i = 0; i < ENGINE374_CONFIG_SEEDS.length; i++) {
+    var key = ENGINE374_CONFIG_SEEDS[i][0];
+    if (key.indexOf('hoodWxLow_') !== 0) continue;
+    var zone = key.slice('hoodWxLow_'.length);
+    var lo = Number(normalized[key]), hi = Number(normalized['hoodWxHigh_' + zone]);
+    if (!(12 * (1 + hi - lo) >= 2)) out.push(zone + ' (low ' + lo + ', high ' + hi + ')');
+  }
+  return out;
+}
+
+function ensureEngine374Config_(ss) {
+  if (!ss) throw new Error('engine.374 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.374 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE374_CONFIG_SEEDS);
+  var bad = engine374BandProblems_(plan.normalized);
+  if (bad.length) throw new Error('engine.374 config: zone band under 2°F in the narrowest month: ' + bad.join('; '));
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE374_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.374 config: post-write verification failed');
+  }
+  Logger.log('engine.374 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // civic.51 motions (builder 2026-11-30: "how things affect their district once passed likely needs molds
 // that represents the categories … so the ripple effect is known , if this passes expect this , if this
 // fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:

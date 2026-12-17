@@ -1313,6 +1313,26 @@ pointers:
 
 ---
 
+## Neighborhood_Weather
+
+- **Rows:** 0 (engine.374 — created with this header by the first fire that writes it; regenerate after that fire)
+- **Columns:** 10
+
+| Col | Header |
+|-----|--------|
+| A | CycleID |
+| B | Neighborhood |
+| C | WeatherZone |
+| D | Type |
+| E | Temp |
+| F | Visibility |
+| G | Streak |
+| H | StreakType |
+| I | Front |
+| J | Timestamp |
+
+---
+
 ## Neighborhood_Map
 
 - **Rows:** 23

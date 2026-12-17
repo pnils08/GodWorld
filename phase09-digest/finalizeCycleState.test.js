@@ -301,5 +301,21 @@ function initRipple(overrides) {
     JSON.stringify(s8).length - JSON.stringify(s8b).length > 0 && JSON.stringify(s8).length - JSON.stringify(s8b).length < 100);
 })();
 
+// ── engine.374: the per-WeatherZone sky carry ─────────────────────────────
+(function () {
+  console.log('engine.374 hoodWeatherTracking carry');
+  var zones = ['urban-core', 'urban-corridor', 'waterfront', 'bay-fog', 'lake', 'inland', 'moderate', 'hills', 'piedmont-edge', 'valley'];
+  var hw = {};
+  zones.forEach(function (z, i) { hw[z] = { t: i % 2 ? 'fog' : 'clear', n: i + 1, f: i % 2, extra: 'dropped' }; });
+  var ctx = { now: 'n', summary: { cycleId: 121, hoodWeatherTracking: hw, cityDynamics: { sentiment: 0 } } };
+  fcs.finalizeCycleState_(ctx);
+  var carried = JSON.parse(JSON.stringify(ctx.summary.previousCycleState)).hoodWeatherTracking;
+  assert('every zone carried with t, n, f only', zones.every(function (z, i) { return JSON.stringify(carried[z]) === JSON.stringify({ t: i % 2 ? 'fog' : 'clear', n: i + 1, f: i % 2 }); }));
+  assert('ten zones add under 400 characters to the cycle-state blob', JSON.stringify(carried).length < 400);
+  var ctx2 = { now: 'n', summary: { cycleId: 122, cityDynamics: { sentiment: 0 } } };
+  fcs.finalizeCycleState_(ctx2);
+  assert('no weather phase output → null carry (zones start fresh next Cycle)', ctx2.summary.previousCycleState.hoodWeatherTracking === null);
+})();
+
 console.log(failures === 0 ? '\nALL PASS' : '\n' + failures + ' FAILURE(S)');
 process.exit(failures === 0 ? 0 : 1);

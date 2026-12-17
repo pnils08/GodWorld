@@ -187,6 +187,11 @@ function finalizeCycleState_(ctx) {
     // Same failure class as the v1.7 weatherTracking carry. ~120 bytes.
     weatherFrontTracking: compactFrontTracking_(S.weatherFrontTracking),
 
+    // engine.374: each WeatherZone's last sky survives the cycle boundary —
+    // applyWeatherModel_ holds a zone's fog week to week off it (f) and counts
+    // its streak (t, n). One short object per zone (10 zones, ~25 bytes each).
+    hoodWeatherTracking: compactHoodWeatherTracking_(S.hoodWeatherTracking),
+
     // v1.9 (engine.70 T-1): one boolean — updateTransitMetrics' salience pass
     // dedupes consecutive disruption cycles against it (a 3-cycle storm is one
     // disruption story, not three).
@@ -274,6 +279,24 @@ function compactFrontTracking_(ft) {
     wetRunFloodFired: !!ft.wetRunFloodFired,
     heatEventFired: !!ft.heatEventFired
   };
+}
+
+
+/**
+ * engine.374: compact the per-WeatherZone sky carry { zone: { t, n, f } } —
+ * streak type, streak length, fog flag. null when the weather phase did not
+ * write it (applyWeatherModel_ then starts every zone fresh).
+ */
+function compactHoodWeatherTracking_(hw) {
+  if (!hw || typeof hw !== 'object') return null;
+  var out = {};
+  var any = false;
+  for (var zone in hw) {
+    if (!Object.prototype.hasOwnProperty.call(hw, zone) || !hw[zone]) continue;
+    out[zone] = { t: String(hw[zone].t || ''), n: Number(hw[zone].n) || 1, f: hw[zone].f ? 1 : 0 };
+    any = true;
+  }
+  return any ? out : null;
 }
 
 

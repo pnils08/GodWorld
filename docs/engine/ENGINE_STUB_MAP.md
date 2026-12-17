@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-14 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-17 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -153,6 +153,11 @@
   Sheets: World_Config
 
 - **ensureEngine393Config_(ss)**
+  Sheets: World_Config
+
+- **engine374BandProblems_(normalized)**
+
+- **ensureEngine374Config_(ss)**
   Sheets: World_Config
 
 - **civicStandStart_(ctx)**
@@ -514,6 +519,8 @@
 
 - **treasuryMoney_(n)**
 
+- **treasuryFundedBeforeOpening_(openedCycle, signCycle, voteCycle)**
+
 - **treasuryIsVotedProgram_(status, mayoral)**
 
 - **findImplCol_(headers, possibleNames)**
@@ -600,9 +607,15 @@
 ### applyWeatherModel.js
 - **hoodWeatherProfile_(ctx, hood)**
 
+- **hoodWeatherDials_(ctx)**
+
+- **marineAffinity_(front)**
+
+- **drawZoneWeather_(w, zr)**
+
 - **applyWeatherModel_(ctx)**
-  Reads: S.absoluteCycle, S.cycleId, S.cycleOfYear, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodWeather, S.previousCycleState, S.previousSeason, S.season, S.simMonth, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherSummary, S.weatherTracking
-  Writes: S.neighborhoodWeather, S.previousSeason, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherMood, S.weatherSummary, S.weatherTracking
+  Reads: S.absoluteCycle, S.cycleId, S.cycleOfYear, S.holiday, S.holidayPriority, S.hoodWeatherTracking, S.isCreationDay, S.isFirstFriday, S.neighborhoodWeather, S.previousCycleState, S.previousSeason, S.season, S.simMonth, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherSummary, S.weatherTracking
+  Writes: S.hoodWeatherTracking, S.neighborhoodWeather, S.previousSeason, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherMood, S.weatherSummary, S.weatherTracking
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -1534,7 +1547,7 @@
   RNG: ctx.rng / safeRand_(ctx)
 
 - **bondExists_(ctx, citizenA, citizenB)**
-  Reads: S.relationshipBonds
+  Reads: S.relationshipBonds, S.relationshipBondsSevered
 
 - **getRivalryIntensity_(ctx, citizenA, citizenB)**
   Reads: S.relationshipBonds
@@ -2284,7 +2297,7 @@
 - **evalContentConditions_(terms, scopes)**
 
 - **generateCitizensEvents_(ctx)**
-  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.careRule, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.engine393, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
+  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.careRule, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.engine393, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.engine393, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
   Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
   Sheets: Business_Ledger, Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
@@ -2492,6 +2505,9 @@
 - **homeDieOwned_(ctx, hv, rowByPop, cycle, rng, cfg, die, dieText, hc, ic, markCycles)**
   Reads: S.storyHooks
   Writes: S.storyHooks
+
+- **logHomeLine_(ctx, row, tag, text, hood, cycle)**
+  Sheets: LifeHistory_Log
 
 - **homeSaleProceeds_(st, household)**
 
@@ -2787,6 +2803,7 @@
 
 - **processSettledInCheck_(ctx, cycle)**
   Reads: S.neighborhoodState
+  Sheets: LifeHistory_Log
 
 - **buildRelocationHoodState_(ctx)**
   Reads: S.neighborhoodTrajectory
@@ -2817,8 +2834,6 @@
 
 - **updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerReceipt)**
   Sheets: Household_Ledger
-
-- **checkForDisplacedCitizens_(ctx, cycle)**
 
 - **generateMigrationHooks_(ctx, cycle)**
   Reads: S.storyHooks
@@ -4069,13 +4084,15 @@
 - **compactChaosTransit_(ct)**
 
 - **finalizeCycleState_(ctx)**
-  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosHitsThisCycle, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
+  Reads: S.activeCooldowns, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.bankRate, S.businessDynamicsState, S.chaosHitsThisCycle, S.chaosShip, S.chaosTransit, S.cityDynamics, S.civicLoad, S.civicLoadScore, S.crimeByNeighborhood, S.crimeMetrics, S.crimeSpikes, S.crisisArcsActive, S.crisisMemory, S.crisisMemoryActive, S.cycle, S.cycleId, S.cycleWeight, S.cycleWeightScore, S.domainPresence, S.dominantDomain, S.economicMood, S.economicRipples, S.eventsGenerated, S.holiday, S.holidayPriority, S.hoodWeatherTracking, S.hospitalEvents, S.initiativeEnginePhaseMoves, S.initiativePhases, S.initiativeRipples, S.isCreationDay, S.isFirstFriday, S.mediaEffects, S.migrationDrift, S.migrationDriftFactors, S.neighborhoodDynamics, S.overloadScore, S.patternFlag, S.previousCycleState, S.recoveryLevel, S.season, S.shockFlag, S.shockStartCycle, S.sportsSeason, S.transitMetrics, S.transitState, S.weather, S.weatherFrontTracking, S.weatherTracking, S.worldEvents
   Writes: S.cycleFinalState, S.cycleFinalizedAt, S.previousCycleState
   Config: ctx.config.cycleCount
 
 - **compactWeatherTracking_(t)**
 
 - **compactFrontTracking_(ft)**
+
+- **compactHoodWeatherTracking_(hw)**
 
 - **compactCrisisArcs_(arcs)**
 
@@ -4331,6 +4348,10 @@
   Config: ctx.config.cycleCount
   Sheets: Cycle_Weather
 
+- **recordNeighborhoodWeather_(ctx, cycleId)**
+  Reads: S.neighborhoodWeather, S.weather
+  Sheets: Neighborhood_Weather
+
 - **ensureCycleWeatherSheet_(ss)**
 
 - **getWeatherForCycle_(ss, cycleId)**
@@ -4362,6 +4383,11 @@
   Config: ctx.config.cycleCount
   Sheets: WorldEvents_V3_Ledger
   RNG: ctx.rng / safeRand_(ctx)
+
+### recordWorldEventsv3.test.js
+- **assert(name, ok, extra)**
+
+- **load(draws)**
 
 ### saveChaosCars.js
 - **chaosTimestampUtc_(ctx)**
@@ -5469,5 +5495,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 186
-**Functions mapped:** 2009
+**Files scanned:** 187
+**Functions mapped:** 2019

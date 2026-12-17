@@ -35,6 +35,7 @@ Hospital income persistence (engine.218, landed 2026-09-14, codex-led) uses exis
 | **World_Population** | 1 | ENGINE | ENGINE | Birth/death/migration totals |
 | **World_Drift_Report** | 1 | ENGINE | ENGINE | Demographic drift metrics |
 | **Cycle_Weather** | 12 | ENGINE, SCRIPT, DASHBOARD | ENGINE | Weather by cycle |
+| **Neighborhood_Weather** | 0 | SCRIPT | ENGINE | Weather by neighborhood by cycle (engine.374; created by the first fire that writes it) |
 | **Simulation_Ledger** | 922 | ENGINE, SCRIPT, DASHBOARD | ENGINE | **The citizens.** 50 columns (A-AX; MemoryRegisters at AX S282, SMPageId AW S262, DialState AV S256, Gender AU). All ClockModes. Max POPID POP-01037 (S282 live). |
 | **LifeHistory_Log** | 3,223 | ENGINE, SCRIPT, DASHBOARD | ENGINE | Citizen life events. 9 columns (PlaceId, WithPopId added 2026-11-25, engine.356). |
 | **Generic_Citizens** | 277 | ENGINE, SCRIPT | ENGINE | Emergence pipeline — Tier 4 citizen generation |

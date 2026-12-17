@@ -914,6 +914,27 @@ try {
       lh('POP-92003', 'x', 'the street looked cold under the lamps')] } });
   ok('environment: "the evening cool" and "looked cold" are weather lines', eb.citizens.some(c => c.popid === 'POP-92001') && eb.citizens.some(c => c.popid === 'POP-92003'));
   ok('environment: a "like weather" simile is not', !eb.citizens.some(c => c.popid === 'POP-92002'));
+  // engine.374: the weather by neighborhood rides as the record — every hood row this cycle and its last cycles, zone-ordered
+  ok('environment: no Neighborhood_Weather rows (tab not yet written) → no hood facts, the city record as before',
+    !eb.facts.some(f => /Neighborhood_Weather/.test(f.src)) && eb.facts[0].text.startsWith('This cycle: clear, 64°F'));
+  const nw = (c, hood, zone, type, temp, vis, streak, st) => ({ CycleID: String(c), Neighborhood: hood, WeatherZone: zone, Type: type, Temp: String(temp), Visibility: String(vis), Streak: String(streak), StreakType: st, Front: 'CLEAR' });
+  const ehw = environment.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: {
+    Cycle_Weather: [{ CycleID: String(CYCLE), Type: 'clear', Temp: '64' }],
+    LifeHistory_Log: [],
+    Neighborhood_Weather: [
+      nw(CYCLE - 2, 'West Oakland', 'bay-fog', 'clear', 60, 10, 1, 'clear'),
+      nw(CYCLE - 1, 'West Oakland', 'bay-fog', 'fog', 55, 3, 1, 'fog'),
+      nw(CYCLE, 'West Oakland', 'bay-fog', 'fog', 56, 3, 2, 'fog'),
+      nw(CYCLE - 1, 'Fruitvale', 'inland', 'clear', 66, 10, 3, 'clear'),
+      nw(CYCLE, 'Fruitvale', 'inland', 'clear', 68, 10, 4, 'clear'),
+      nw(CYCLE - 9, 'Fruitvale', 'inland', 'rain', 50, 6, 1, 'rain')] } });
+  const hf = ehw.facts.filter(f => /Neighborhood_Weather/.test(f.src)).map(f => f.text);
+  ok('environment: this cycle, one fact per hood, zone order, visibility only under 10, streak when over 1',
+    hf[0] === 'C' + CYCLE + ' West Oakland (bay-fog): fog 56°F, visibility 3, 2 cycles of fog' && hf[1] === 'C' + CYCLE + ' Fruitvale (inland): clear 68°F, 4 cycles of clear');
+  ok('environment: each hood\'s last cycles inside the seven-cycle window, oldest first',
+    hf.includes('West Oakland last 2 cycles: C' + (CYCLE - 2) + ' clear 60°F, C' + (CYCLE - 1) + ' fog 55°F, visibility 3') && hf.includes('Fruitvale last 1 cycles: C' + (CYCLE - 1) + ' clear 66°F'));
+  ok('environment: the hood rows carry no angle, hook or comparison wording', ehw.prewrite.hooks.length === 0 && !hf.some(t => /while|than|unlike|warmer|cooler|story|angle/i.test(t)));
+  ok('environment: the hood rows ride the slice\'s extra for the run', Array.isArray(ehw.hoods) && ehw.hoods.length === 2 && !!ehw.hoodRecent['West Oakland']);
   fsx3.rmSync(r7, { recursive: true, force: true });
 }
 

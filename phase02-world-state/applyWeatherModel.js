@@ -25,6 +25,9 @@
 // engine.148 P2: zone → micro-climate. Which hood is which zone is sheet truth
 // (Neighborhood_Map.WeatherZone, authored geography); this table only says
 // what a zone means. An unknown label throws.
+// engine.374: fogChance is the zone's marine exposure (drawZoneWeather_);
+// tempMod is no longer added on the Cycle path — it is the anchor the
+// World_Config band seeds (ENGINE374_CONFIG_SEEDS) were set from.
 var WEATHER_ZONES_ = {
   'urban-core':     { tempMod: 2,  fogChance: 0.12, description: 'urban heat island' },
   'urban-corridor': { tempMod: 1,  fogChance: 0.17, description: 'urban corridor' },
@@ -43,6 +46,137 @@ function hoodWeatherProfile_(ctx, hood) {
   var profile = WEATHER_ZONES_[zone];
   if (!profile) throw new Error('hoodWeatherProfile_: Neighborhood_Map.WeatherZone "' + zone + '" for ' + hood + ' is not a zone applyWeatherModel knows (' + Object.keys(WEATHER_ZONES_).join(', ') + ').');
   return profile;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+ * engine.374 — weather by WeatherZone. Each zone draws its own week from the
+ * city's: its own seasonal band (World_Config hoodWxLow_<zone> /
+ * hoodWxHigh_<zone>, fractions of the city month's band width), its own share
+ * of independent variation (hoodWxOwnSpread), and its own sky — marine air
+ * reaches a zone by its fogChance × hoodWxFogReach × how near this city week is
+ * to a marine week (the sim's own front table: P(front → MARINE) over
+ * P(MARINE → MARINE)), and a zone that fogged last week holds it at the same
+ * table's MARINE → MARINE persistence, scaled by its exposure. Rain and storms
+ * stay citywide.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * The engine.374 dials, read from World_Config (ctx.config) each Cycle.
+ * ensureEngine374Config_ seeds missing rows and refuses an invalid one before
+ * Phase 1, so a value here is in range; a key absent from ctx.config (a
+ * harness or dry run without the sheet) reads its seed — the transitDials_
+ * contract (engine.290).
+ */
+function hoodWeatherDials_(ctx) {
+  if (typeof ENGINE374_CONFIG_SEEDS === 'undefined') throw new Error('engine.374: ENGINE374_CONFIG_SEEDS not loaded');
+  var cfg = (ctx && ctx.config) || {};
+  var out = {};
+  for (var i = 0; i < ENGINE374_CONFIG_SEEDS.length; i++) {
+    var spec = ENGINE374_CONFIG_SEEDS[i];
+    var raw = cfg[spec[0]];
+    var v = Number(raw);
+    out[spec[0]] = (raw === '' || raw === null || raw === undefined || typeof raw === 'boolean' ||
+      !isFinite(v) || v < spec[3] || v > spec[4]) ? spec[1] : v;
+  }
+  return out;
+}
+
+/** engine.374: how near a city front is to a marine week, 0..1, off the sim's own transition table. */
+function marineAffinity_(front) {
+  var row = WEATHER_FRONT_TRANSITIONS[front];
+  var ref = WEATHER_FRONT_TRANSITIONS.MARINE.MARINE;
+  if (!row || !(ref > 0)) return 0;
+  return Math.max(0, Math.min(1, (row.MARINE || 0) / ref));
+}
+
+/**
+ * engine.374: one WeatherZone's week. Pure — reads only its arguments and
+ * draws only from `zr`, the zone's own salted stream.
+ *
+ * @param {Object} w
+ *   city      { temp, type, frontState, frontStrength, visibility } — S.weather
+ *   climate   { min, max } — the city's band for the month
+ *   season    'Winter' | 'Spring' | 'Summer' | 'Fall'
+ *   band      { low, high } — the zone's band edges as fractions of the city band width
+ *   fogChance the zone's marine exposure (WEATHER_ZONES_)
+ *   fogReach  dial hoodWxFogReach
+ *   ownSpread dial hoodWxOwnSpread (0 = the zone moves only with the city; 1 = only on its own)
+ *   prev      last Cycle's carried zone state { t, n, f } or null
+ * @param {Function} zr — seeded stream for this zone this Cycle
+ * @return {Object} { type, temp, visibility, fog, streak, streakType, band: { min, max } }
+ */
+function drawZoneWeather_(w, zr) {
+  function clamp(x, lo, hi) { return x < lo ? lo : (x > hi ? hi : x); }
+  function norm() {
+    var u = 0, v = 0;
+    while (u === 0) u = zr();
+    while (v === 0) v = zr();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+  var city = w.city || {};
+  var cMin = Number(w.climate.min), cMax = Number(w.climate.max);
+  var width = cMax - cMin;
+  var zMin = cMin + Number(w.band.low) * width;
+  var zMax = cMax + Number(w.band.high) * width;
+  if (!(zMax - zMin >= 2)) {
+    throw new Error('engine.374: zone band is ' + Math.round(zMin) + '–' + Math.round(zMax) + '°F (World_Config hoodWxLow_/hoodWxHigh_ leave under 2°F of range)');
+  }
+  var cMean = (cMin + cMax) / 2, cSd = Math.max(1, width / 6);
+  var zMean = (zMin + zMax) / 2, zSd = Math.max(1, (zMax - zMin) / 6);
+  var cityTemp = Number(city.temp);
+  var z = clamp((cityTemp - cMean) / cSd, -3.5, 3.5);
+  var own = clamp(Number(w.ownSpread), 0, 1);
+  var temp = zMean + zSd * (z * Math.sqrt(1 - own * own) + own * norm());
+
+  var front = String(city.frontState || 'CLEAR');
+  var cityType = String(city.type || 'clear');
+  var strength = clamp(Number(city.frontStrength) || 0.55, 0, 1);
+  var wet = (front === 'RAIN' || front === 'STORM' || cityType === 'rain' || cityType === 'snow');
+  var aff = marineAffinity_(front);
+  var prevFog = !!(w.prev && w.prev.f);
+
+  // exposure: the zone's fog chance on a full marine week; a fogged zone holds its
+  // fog at the front table's MARINE → MARINE persistence, scaled by that exposure
+  var exposure = clamp(Number(w.fogChance) * Number(w.fogReach), 0, 0.95);
+  var pFog = clamp(exposure * aff, 0, 0.95);
+  if (prevFog && aff > 0) pFog = pFog + (1 - pFog) * WEATHER_FRONT_TRANSITIONS.MARINE.MARINE * exposure;
+  var skyRoll = zr();
+  var typeRoll = zr();
+  var fog = !wet && skyRoll < pFog;
+
+  // the temperature a different sky makes — the model's own MARINE anomaly, −(2 + 5 × strength)
+  var skyDelta = 2 + 5 * strength;
+  var type = cityType;
+  var visibility = Number(city.visibility) || 10;
+  if (fog) {
+    type = 'fog';
+    visibility = clamp(2 + Math.round((1 - strength) * 4), 1, 6);
+    if (cityType !== 'fog') temp -= skyDelta;
+  } else if (cityType === 'fog') {
+    // the zone sits out of the marine layer: the sky a CLEAR front gives this season
+    var clearTypes = (w.season === 'Summer') ? ['clear', 'breeze', 'clear'] : ['clear', 'mild', 'breeze'];
+    type = clearTypes[Math.floor(typeRoll * clearTypes.length)];
+    visibility = 10;
+    temp += skyDelta;
+  }
+  // heat by the zone's own reading against the city month's top: the HEAT front's
+  // smallest anomaly (+6°F) over it is hot; a city 'hot' week the zone stayed under it is not
+  if (!fog && !wet) {
+    if ((type === 'clear' || type === 'mild' || type === 'breeze') && temp >= cMax + 6) type = 'hot';
+    else if (type === 'hot' && temp < cMax) type = 'mild';
+  }
+
+  var streakType = (typeof normalizeWeatherType_ === 'function') ? normalizeWeatherType_(type) : type;
+  var streak = (w.prev && w.prev.t === streakType) ? (Number(w.prev.n) || 0) + 1 : 1;
+  return {
+    type: type,
+    temp: temp,
+    visibility: visibility,
+    fog: fog,
+    streak: streak,
+    streakType: streakType,
+    band: { min: Math.round(zMin), max: Math.round(zMax) }
+  };
 }
 
 // Fallback mulberry32_ if not defined elsewhere
@@ -564,39 +698,65 @@ function applyWeatherModel_(ctx) {
   /* ─────────────────────────────────────────────────────────────────────────
    * PART 6: Neighborhood microclimates (preserve structure; add fields)
    * ───────────────────────────────────────────────────────────────────────── */
+  // engine.374: each WeatherZone draws its own week (drawZoneWeather_) on its
+  // own salted stream, ctx.rngFor('hood-weather:C<cycle>:<zone>'), so no zone
+  // draw moves ctx.rng. The one ctx.rng draw a hood took before engine.374
+  // (the old fog roll, taken whenever the city sky was not fog) is still
+  // taken, under the same condition, so every later draw this Cycle lands
+  // where it did; it now places the hood within its zone, ±1°F.
+  if (!ctx.rngFor || typeof ctx.rngFor !== 'function') {
+    throw new Error('applyWeatherModel (engine.374): ctx.rngFor missing — no seeded stream for the zone weather draw');
+  }
+  var hoodDials = hoodWeatherDials_(ctx);
+  var prevHoodWx = (S.previousCycleState && S.previousCycleState.hoodWeatherTracking) || {};
+  var zoneWeek = {};
+  S.hoodWeatherTracking = {};
   S.neighborhoodWeather = {};
   var neighborhoodKeys = getCanonNeighborhoods_(ctx); // engine.148 P2: every hood on the map gets weather
 
   for (var nhIdx = 0; nhIdx < neighborhoodKeys.length; nhIdx++) {
     var nh = neighborhoodKeys[nhIdx];
     var profile = hoodWeatherProfile_(ctx, nh);
+    var zone = getHoodWeatherZone_(ctx, nh);
 
-    var nhTemp = temp + profile.tempMod;
-    var nhType = type;
-
-    var fogChance = profile.fogChance;
-    if (frontState === 'MARINE') fogChance = clamp(fogChance + 0.18 * frontT.frontStrength, 0, 0.95);
-    if (frontState === 'STORM') fogChance = clamp(fogChance + 0.05, 0, 0.95);
-
-    if (type !== 'fog' && rng() < fogChance && (frontState === 'MARINE' || frontState === 'OVERCAST' || frontState === 'RAIN')) {
-      nhType = 'fog';
+    if (!zoneWeek[zone]) {
+      var lowKey = 'hoodWxLow_' + zone, highKey = 'hoodWxHigh_' + zone;
+      if (!(lowKey in hoodDials) || !(highKey in hoodDials)) {
+        throw new Error('engine.374: WeatherZone "' + zone + '" has no ' + lowKey + ' / ' + highKey + ' in ENGINE374_CONFIG_SEEDS');
+      }
+      zoneWeek[zone] = drawZoneWeather_({
+        city: S.weather,
+        climate: climate,
+        season: season,
+        band: { low: hoodDials[lowKey], high: hoodDials[highKey] },
+        fogChance: profile.fogChance,
+        fogReach: hoodDials.hoodWxFogReach,
+        ownSpread: hoodDials.hoodWxOwnSpread,
+        prev: prevHoodWx[zone] || null
+      }, ctx.rngFor('hood-weather:C' + currentCycle + ':' + zone));
+      S.hoodWeatherTracking[zone] = { t: zoneWeek[zone].streakType, n: zoneWeek[zone].streak, f: zoneWeek[zone].fog ? 1 : 0 };
     }
+    var zw = zoneWeek[zone];
 
-    if ((frontState === 'HEAT' || type === 'hot') && profile.tempMod > 0) nhTemp += 2;
-    if ((frontState === 'HEAT' || type === 'hot') && profile.tempMod < 0) nhTemp -= 2;
-
-    if ((frontState === 'STORM' || frontState === 'RAIN') && profile.description.indexOf('waterfront') !== -1) nhTemp -= 1;
+    var nhTemp = zw.temp;
+    if (type !== 'fog') nhTemp += (rng() - 0.5) * 2;
 
     S.neighborhoodWeather[nh] = {
       temp: Math.round(nhTemp),
-      type: nhType,
+      type: zw.type,
       microClimate: profile.description,
 
       // Additive fields
       humidity: humidity,
       windSpeed: wind.speed,
       windDirection: wind.direction,
-      precipitationIntensity: Math.round(precip.intensity * 100) / 100
+      precipitationIntensity: Math.round(precip.intensity * 100) / 100,
+
+      // engine.374
+      weatherZone: zone,
+      visibility: zw.visibility,
+      streak: zw.streak,
+      streakType: zw.streakType
     };
   }
 

@@ -613,6 +613,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine391Config_(ss);  // engine.391 the night draw's fame tilt, pilots, world count; the scandal roll's rate, weights, dials, band, exempt pillars
     ensureEngine396Config_(ss);  // engine.396 the private path's school score; the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
     ensureEngine393Config_(ss);  // engine.393 careLinePoolsOn (seeded 0 = off), same self-arm contract
+    ensureEngine374Config_(ss);  // engine.374 weather by WeatherZone: fog reach, own spread, each zone's band edges, same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet

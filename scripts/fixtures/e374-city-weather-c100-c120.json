@@ -1,0 +1,446 @@
+{
+ "source": "Riley_Digest.Weather (S.weather as the engine wrote it), live sheet, read 2026-12-17; month/season by advanceSimulationCalendar cycleOfYear table (cycleOfYear = ((cycle-1) % 52) + 1); seasons match world_summary_c103..c120 headers",
+ "cycles": [
+  {
+   "cycle": 100,
+   "cycleOfYear": 48,
+   "month": 11,
+   "season": "Fall",
+   "weather": {
+    "temp": 57,
+    "temperature": 57,
+    "type": "mild",
+    "impact": 1,
+    "humidity": 54,
+    "windSpeed": 8,
+    "windDirection": "NW",
+    "windDirectionDeg": 318,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.55,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 101,
+   "cycleOfYear": 49,
+   "month": 12,
+   "season": "Winter",
+   "weather": {
+    "temp": 52,
+    "temperature": 52,
+    "type": "cool",
+    "impact": 1.03,
+    "humidity": 69,
+    "windSpeed": 9,
+    "windDirection": "NW",
+    "windDirectionDeg": 318,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "OVERCAST",
+    "frontStrength": 0.55,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 102,
+   "cycleOfYear": 50,
+   "month": 12,
+   "season": "Winter",
+   "weather": {
+    "temp": 52,
+    "temperature": 52,
+    "type": "cool",
+    "impact": 1.03,
+    "humidity": 69,
+    "windSpeed": 9,
+    "windDirection": "NW",
+    "windDirectionDeg": 318,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "OVERCAST",
+    "frontStrength": 0.55,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 103,
+   "cycleOfYear": 51,
+   "month": 12,
+   "season": "Winter",
+   "weather": {
+    "temp": 49,
+    "temperature": 49,
+    "type": "overcast",
+    "impact": 1.05,
+    "humidity": 67,
+    "windSpeed": 11,
+    "windDirection": "NW",
+    "windDirectionDeg": 324,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "OVERCAST",
+    "frontStrength": 0.6,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 104,
+   "cycleOfYear": 52,
+   "month": 12,
+   "season": "Winter",
+   "weather": {
+    "temp": 48,
+    "temperature": 48,
+    "type": "rain",
+    "impact": 1.33,
+    "humidity": 86,
+    "windSpeed": 18,
+    "windDirection": "SW",
+    "windDirectionDeg": 221,
+    "precipitationIntensity": 0.54,
+    "precipitationType": "rain",
+    "frontState": "RAIN",
+    "frontStrength": 0.59,
+    "visibility": 6
+   }
+  },
+  {
+   "cycle": 105,
+   "cycleOfYear": 1,
+   "month": 1,
+   "season": "Winter",
+   "weather": {
+    "temp": 49,
+    "temperature": 49,
+    "type": "rain",
+    "impact": 1.33,
+    "humidity": 90,
+    "windSpeed": 18,
+    "windDirection": "S",
+    "windDirectionDeg": 202,
+    "precipitationIntensity": 0.53,
+    "precipitationType": "rain",
+    "frontState": "RAIN",
+    "frontStrength": 0.56,
+    "visibility": 6
+   }
+  },
+  {
+   "cycle": 106,
+   "cycleOfYear": 2,
+   "month": 1,
+   "season": "Winter",
+   "weather": {
+    "temp": 52,
+    "temperature": 52,
+    "type": "overcast",
+    "impact": 1.05,
+    "humidity": 66,
+    "windSpeed": 10,
+    "windDirection": "W",
+    "windDirectionDeg": 283,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "OVERCAST",
+    "frontStrength": 0.53,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 107,
+   "cycleOfYear": 3,
+   "month": 1,
+   "season": "Winter",
+   "weather": {
+    "temp": 44,
+    "temperature": 44,
+    "type": "fog",
+    "impact": 1.3,
+    "humidity": 74,
+    "windSpeed": 8,
+    "windDirection": "W",
+    "windDirectionDeg": 254,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "MARINE",
+    "frontStrength": 0.51,
+    "visibility": 4
+   }
+  },
+  {
+   "cycle": 108,
+   "cycleOfYear": 4,
+   "month": 1,
+   "season": "Winter",
+   "weather": {
+    "temp": 46,
+    "temperature": 46,
+    "type": "fog",
+    "impact": 1.3,
+    "humidity": 70,
+    "windSpeed": 9,
+    "windDirection": "W",
+    "windDirectionDeg": 283,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "MARINE",
+    "frontStrength": 0.49,
+    "visibility": 4
+   }
+  },
+  {
+   "cycle": 109,
+   "cycleOfYear": 5,
+   "month": 1,
+   "season": "Winter",
+   "weather": {
+    "temp": 49,
+    "temperature": 49,
+    "type": "overcast",
+    "impact": 1.05,
+    "humidity": 73,
+    "windSpeed": 12,
+    "windDirection": "NW",
+    "windDirectionDeg": 300,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "MARINE",
+    "frontStrength": 0.46,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 110,
+   "cycleOfYear": 6,
+   "month": 2,
+   "season": "Winter",
+   "weather": {
+    "temp": 52,
+    "temperature": 52,
+    "type": "fog",
+    "impact": 1.3,
+    "humidity": 77,
+    "windSpeed": 8,
+    "windDirection": "NW",
+    "windDirectionDeg": 303,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "MARINE",
+    "frontStrength": 0.46,
+    "visibility": 4
+   }
+  },
+  {
+   "cycle": 111,
+   "cycleOfYear": 7,
+   "month": 2,
+   "season": "Winter",
+   "weather": {
+    "temp": 57,
+    "temperature": 57,
+    "type": "mild",
+    "impact": 1,
+    "humidity": 58,
+    "windSpeed": 6,
+    "windDirection": "SW",
+    "windDirectionDeg": 246,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.43,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 112,
+   "cycleOfYear": 8,
+   "month": 2,
+   "season": "Winter",
+   "weather": {
+    "temp": 48,
+    "temperature": 48,
+    "type": "clear",
+    "impact": 1,
+    "humidity": 51,
+    "windSpeed": 8,
+    "windDirection": "W",
+    "windDirectionDeg": 283,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.41,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 113,
+   "cycleOfYear": 9,
+   "month": 2,
+   "season": "Winter",
+   "weather": {
+    "temp": 58,
+    "temperature": 58,
+    "type": "clear",
+    "impact": 1,
+    "humidity": 56,
+    "windSpeed": 8,
+    "windDirection": "W",
+    "windDirectionDeg": 266,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.43,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 114,
+   "cycleOfYear": 10,
+   "month": 3,
+   "season": "Spring",
+   "weather": {
+    "temp": 55,
+    "temperature": 55,
+    "type": "mild",
+    "impact": 1,
+    "humidity": 54,
+    "windSpeed": 8,
+    "windDirection": "NW",
+    "windDirectionDeg": 322,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.44,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 115,
+   "cycleOfYear": 11,
+   "month": 3,
+   "season": "Spring",
+   "weather": {
+    "temp": 55,
+    "temperature": 55,
+    "type": "mild",
+    "impact": 1,
+    "humidity": 51,
+    "windSpeed": 10,
+    "windDirection": "W",
+    "windDirectionDeg": 278,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.47,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 116,
+   "cycleOfYear": 12,
+   "month": 3,
+   "season": "Spring",
+   "weather": {
+    "temp": 54,
+    "temperature": 54,
+    "type": "mild",
+    "impact": 1,
+    "humidity": 53,
+    "windSpeed": 8,
+    "windDirection": "W",
+    "windDirectionDeg": 273,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.44,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 117,
+   "cycleOfYear": 13,
+   "month": 3,
+   "season": "Spring",
+   "weather": {
+    "temp": 59,
+    "temperature": 59,
+    "type": "breeze",
+    "impact": 1.02,
+    "humidity": 49,
+    "windSpeed": 9,
+    "windDirection": "NW",
+    "windDirectionDeg": 294,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.4,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 118,
+   "cycleOfYear": 14,
+   "month": 4,
+   "season": "Spring",
+   "weather": {
+    "temp": 60,
+    "temperature": 60,
+    "type": "breeze",
+    "impact": 1.02,
+    "humidity": 53,
+    "windSpeed": 8,
+    "windDirection": "NW",
+    "windDirectionDeg": 335,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.42,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 119,
+   "cycleOfYear": 15,
+   "month": 4,
+   "season": "Spring",
+   "weather": {
+    "temp": 63,
+    "temperature": 63,
+    "type": "clear",
+    "impact": 1,
+    "humidity": 47,
+    "windSpeed": 7,
+    "windDirection": "W",
+    "windDirectionDeg": 266,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.45,
+    "visibility": 10
+   }
+  },
+  {
+   "cycle": 120,
+   "cycleOfYear": 16,
+   "month": 4,
+   "season": "Spring",
+   "weather": {
+    "temp": 58,
+    "temperature": 58,
+    "type": "clear",
+    "impact": 1,
+    "humidity": 47,
+    "windSpeed": 8,
+    "windDirection": "W",
+    "windDirectionDeg": 286,
+    "precipitationIntensity": 0,
+    "precipitationType": "none",
+    "frontState": "CLEAR",
+    "frontStrength": 0.42,
+    "visibility": 10
+   }
+  }
+ ]
+}

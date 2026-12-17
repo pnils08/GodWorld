@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-17",
   "generator": "scripts/stubEngine.js",
-  "filesScanned": 186,
-  "functionsMapped": 2009,
+  "filesScanned": 187,
+  "functionsMapped": 2019,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -602,6 +602,7 @@
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_",
         "phase10-persistence/buildCyclePacket.js::buildCyclePacket_",
         "phase10-persistence/recordCycleWeather.js::recordCycleWeather_",
+        "phase10-persistence/recordCycleWeather.js::recordNeighborhoodWeather_",
         "phase10-persistence/recordMediaLedger.js::recordMediaLedger_",
         "phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_",
         "utilities/cycleModes.js::buildCycleChecksum_",
@@ -2273,7 +2274,8 @@
         "phase02-world-state/applyWeatherModel.js::applyWeatherModel_",
         "phase02-world-state/applyWeatherModel.js::getNeighborhoodTemp_",
         "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase10-persistence/recordCycleWeather.js::recordNeighborhoodWeather_"
       ]
     },
     "sportsSentimentBoost": {
@@ -2607,6 +2609,15 @@
       ],
       "readers": [
         "phase07-evening-media/storyHook.js::storyHookEngine_"
+      ]
+    },
+    "hoodWeatherTracking": {
+      "writers": [
+        "phase02-world-state/applyWeatherModel.js::applyWeatherModel_"
+      ],
+      "readers": [
+        "phase02-world-state/applyWeatherModel.js::applyWeatherModel_",
+        "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
     "previousSeason": {
@@ -3174,7 +3185,6 @@
       "readers": [
         "phase04-events/chaosCarsEngine.js::runChaosEvent_",
         "phase04-events/chaosCarsEngine.test.js::reset",
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCitizensEvents.js::transitChaosTrainHoods_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
@@ -3564,6 +3574,7 @@
         "phase05-citizens/bondPersistence.js::loadRelationshipBonds_"
       ],
       "readers": [
+        "phase05-citizens/bondEngine.js::bondExists_",
         "phase05-citizens/bondEngine.js::runBondEngine_",
         "phase05-citizens/bondPersistence.js::loadRelationshipBonds_",
         "phase05-citizens/bondPersistence.js::saveRelationshipBonds_"
@@ -5138,6 +5149,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine349Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine356Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine369Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine374Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine387Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine390Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine391Config_",
@@ -5273,11 +5285,13 @@
         "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
         "phase05-citizens/generationalWealthEngine.js::endUnemploymentBenefits_",
+        "phase05-citizens/generationalWealthEngine.js::logHomeLine_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleFine_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleLostPay_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
         "phase05-citizens/migrationTrackingEngine.js::processRelocations_",
+        "phase05-citizens/migrationTrackingEngine.js::processSettledInCheck_",
         "phase05-citizens/processAdvancementIntake.js::applyTierLadderState_",
         "phase05-citizens/processAdvancementIntake.js::decayMediaAttention_",
         "phase05-citizens/processAdvancementIntake.js::processMediaUsage_",
@@ -5314,11 +5328,13 @@
         "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
         "phase05-citizens/generationalWealthEngine.js::endUnemploymentBenefits_",
+        "phase05-citizens/generationalWealthEngine.js::logHomeLine_",
         "phase05-citizens/householdFormationEngine.js::applyFundDisbursementBody_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleFine_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleLostPay_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
         "phase05-citizens/migrationTrackingEngine.js::processRelocations_",
+        "phase05-citizens/migrationTrackingEngine.js::processSettledInCheck_",
         "phase05-citizens/processAdvancementIntake.js::applyTierLadderState_",
         "phase05-citizens/processAdvancementIntake.js::decayMediaAttention_",
         "phase05-citizens/processAdvancementIntake.js::processAdvancementRows_",
@@ -5868,6 +5884,14 @@
         "phase10-persistence/recordCycleWeather.js::getWeatherForCycle_",
         "phase10-persistence/recordCycleWeather.js::getWeatherHistory_",
         "phase10-persistence/recordCycleWeather.js::recordCycleWeather_"
+      ]
+    },
+    "Neighborhood_Weather": {
+      "writers": [
+        "phase10-persistence/recordCycleWeather.js::recordNeighborhoodWeather_"
+      ],
+      "readers": [
+        "phase10-persistence/recordCycleWeather.js::recordNeighborhoodWeather_"
       ]
     },
     "Chaos_Cars": {

@@ -61,7 +61,7 @@ console.log('\nTest 3: SCHEMAS covers v3 writer-paired sheets');
   for (const sheet of [
     'Event_Arc_Ledger', 'WorldEvents_V3_Ledger', 'Story_Seed_Deck',
     'Story_Hook_Deck', 'Texture_Trigger_Log', 'Neighborhood_Map',
-    'Domain_Tracker', 'Chicago_Feed', 'Cycle_Weather', 'Media_Ledger',
+    'Domain_Tracker', 'Chicago_Feed', 'Cycle_Weather', 'Neighborhood_Weather', 'Media_Ledger',
     'Cycle_Packet'
   ]) {
     assert(`SCHEMAS includes '${sheet}'`, source.includes(`'${sheet}'`));

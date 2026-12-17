@@ -32,6 +32,7 @@ This manifest is the registry of all active Google Sheets tabs hooked into the P
 - **`Transit_Metrics`**: System congestion and delay data. 18 rows/cycle (8 BART stations + 10 corridors); engine.183 added col I `Factors` (self-arms via `ensureTransitMetricsSchema_`, append-safe) — the row's causes in words.
 - **`Chaos_Cars`**: Random disruption logic injection mapping.
 - **`Texture_Trigger_Log`**: Environmental texture tracking.
+- **`Neighborhood_Weather`** (engine.374): one row per canon hood per Cycle — CycleID · Neighborhood · WeatherZone · Type · Temp · Visibility · Streak · StreakType · Front · Timestamp. The hood's own sky from `applyWeatherModel_` PART 6 (`S.neighborhoodWeather`: each WeatherZone draws its own band, own sky and fog persistence; dials `hoodWx*` on World_Config). Append-only; ensure + batch-append intents queued by `recordNeighborhoodWeather_` (`recordCycleWeather.js`, Phase10-CycleWeather) behind Cycle_Weather's duplicate guard — the first fire creates the tab, nothing to pre-create. Readers: `scripts/dumpBeatTabs.js` (OPTIONAL_TABS) → `scripts/buildEnvironmentSlice.js` (Noah Tan).
 
 ## 3. Civic & Government
 - **`Civic_Office_Ledger`**: The 7 active civic offices, holders, and election rules.

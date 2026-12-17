@@ -113,6 +113,70 @@ function recordCycleWeather_(ctx) {
 
   Logger.log('recordCycleWeather_ v1.2: Queued weather for cycle ' + cycleId +
              ' - ' + weather.type + ' ' + (weather.temp || 65) + '°F');
+
+  // engine.374: the same Cycle's weather by neighborhood, behind the same
+  // duplicate guard (a Cycle already on Cycle_Weather writes neither).
+  recordNeighborhoodWeather_(ctx, cycleId);
+}
+
+
+/**
+ * engine.374 — Neighborhood_Weather: one row per canon hood per Cycle, the
+ * hood's own sky from applyWeatherModel_ PART 6 (S.neighborhoodWeather).
+ * Append-only, Cycle-stamped. The tab is created with its header by an ensure
+ * intent on the first fire that writes it (the engine.349 Dial_Pulse pattern);
+ * nothing needs pre-creating.
+ *
+ * Schema:
+ *   CycleID | Neighborhood | WeatherZone | Type | Temp | Visibility | Streak | StreakType | Front | Timestamp
+ */
+var NEIGHBORHOOD_WEATHER_TAB = 'Neighborhood_Weather';
+var NEIGHBORHOOD_WEATHER_HEADERS = [
+  'CycleID',      // Cycle number
+  'Neighborhood', // canon hood (Neighborhood_Map)
+  'WeatherZone',  // the hood's Neighborhood_Map.WeatherZone
+  'Type',         // the hood's sky this Cycle (fog, clear, mild, hot, rain …)
+  'Temp',         // °F
+  'Visibility',   // miles (fog 1-6, clear 10)
+  'Streak',       // Cycles in a row the hood's zone has had this kind of sky
+  'StreakType',   // that kind (clear, fog, overcast, hot, rain, cold, wind)
+  'Front',        // the city's front this Cycle (Cycle_Weather's week)
+  'Timestamp'     // in-world stamp
+];
+
+function recordNeighborhoodWeather_(ctx, cycleId) {
+  var S = ctx.summary || {};
+  var nhw = S.neighborhoodWeather || {};
+  var hoods = Object.keys(nhw);
+  if (hoods.length === 0) {
+    // Phase2-Weather threw before PART 6 (safePhaseCall_ logged it): no hood sky exists to keep.
+    Logger.log('recordNeighborhoodWeather_: no S.neighborhoodWeather for cycle ' + cycleId + ' — nothing queued');
+    return 0;
+  }
+  var front = (S.weather && S.weather.frontState) || '';
+  var stamp = inWorldStamp_(ctx);
+  var rows = [];
+  for (var i = 0; i < hoods.length; i++) {
+    var h = hoods[i];
+    var w = nhw[h] || {};
+    rows.push([
+      cycleId,
+      h,
+      w.weatherZone || '',
+      w.type || '',
+      w.temp,
+      w.visibility,
+      w.streak,
+      w.streakType || '',
+      front,
+      stamp
+    ]);
+  }
+  queueEnsureTabIntent_(ctx, NEIGHBORHOOD_WEATHER_TAB, NEIGHBORHOOD_WEATHER_HEADERS, 'engine.374 neighborhood weather tab', 'world');
+  queueBatchAppendIntent_(ctx, NEIGHBORHOOD_WEATHER_TAB, rows,
+    'engine.374 weather by neighborhood for cycle ' + cycleId, 'world', 100);
+  Logger.log('recordNeighborhoodWeather_: queued ' + rows.length + ' hood rows for cycle ' + cycleId);
+  return rows.length;
 }
 
 

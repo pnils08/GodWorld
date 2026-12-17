@@ -146,6 +146,55 @@ function getApprovalMotionConfig_(ctx) {
   return out;
 }
 
+/**
+ * civic.55 — the Mayor's approval follows what she signs. Its own optional group (not APPROVAL_MOTION_KEYS_, whose
+ * all-or-none read would trip on a sheet without these): absent = 0 = off. approvalMayorSignLanding: approval she
+ * gains (a landing pass) each Cycle a motion she signed lands at approvalMotionLandingFloor strength or more;
+ * approvalMayorOverridden: approval she loses the Cycle the council carries her veto.
+ */
+var APPROVAL_MAYOR_SIGN_KEYS_ = [['landing', 'approvalMayorSignLanding', 0, 10], ['overridden', 'approvalMayorOverridden', 0, 10]];
+function getApprovalMayorSignConfig_(ctx) {
+  if (ctx && ctx._approvalMayorSignConfig) return ctx._approvalMayorSignConfig;
+  var source = (ctx && ctx.config) || {};
+  var out = { on: false };
+  for (var i = 0; i < APPROVAL_MAYOR_SIGN_KEYS_.length; i++) {
+    var k = APPROVAL_MAYOR_SIGN_KEYS_[i], raw = source[k[1]];
+    if (raw === '' || raw === null || raw === undefined) { out[k[0]] = 0; continue; }
+    var value = Number(raw);
+    if (!isFinite(value) || value < k[2] || value > k[3]) throw new Error('approval mayor sign: invalid World_Config.' + k[1]);
+    out[k[0]] = value;
+  }
+  var floor = Number(source.approvalMotionLandingFloor);
+  out.landingFloor = isFinite(floor) && floor >= 0 && floor <= 1 ? floor : 0;
+  out.on = out.landing > 0 || out.overridden > 0;
+  if (ctx) ctx._approvalMayorSignConfig = out;
+  return out;
+}
+
+/**
+ * civic.55 — the Mayor's own terms from the floor: a motion she signed landing this fire (not her own motion — the
+ * proposer terms already carry that), and a veto the council carried this fire. Pure.
+ *   motions: as motionApprovalTerms_, plus mayoral / overrideOutcome / overrideVoteCycle.
+ */
+function mayorSignApprovalTerms_(motions, cycle, cfg, landed) {
+  var out = { delta: 0, reasons: [] };
+  if (!cfg || !cfg.on) return out;
+  var signed = function(n) { return (n > 0 ? '+' : '') + n; };
+  for (var i = 0; i < (motions || []).length; i++) {
+    var m = motions[i];
+    if (String(m.proposingOffice || '').trim().toUpperCase() === 'MAYOR-01') continue;
+    var land = landed && m.id && Object.prototype.hasOwnProperty.call(landed, m.id) ? landed[m.id] : null;
+    if (cfg.landing > 0 && land && String(m.mayoral || '').trim().toLowerCase() === 'signed' &&
+        Number(land.strength) > 0 && Number(land.strength) >= cfg.landingFloor) {
+      out.delta += cfg.landing; out.reasons.push(m.name + ', signed, at work (' + signed(cfg.landing) + ')');
+    }
+    if (cfg.overridden > 0 && String(m.overrideOutcome || '').trim().toUpperCase() === 'PASSED' && Number(m.overrideVoteCycle) === cycle) {
+      out.delta -= cfg.overridden; out.reasons.push('veto of ' + m.name + ' overridden (' + signed(-cfg.overridden) + ')');
+    }
+  }
+  return out;
+}
+
 /** US Central weekday (0 Sunday … 6 Saturday) of an instant; null when it is not a time. Pure — no Utilities, no Intl. */
 function centralWeekday_(instant) {
   var ms = new Date(instant).getTime();
@@ -561,6 +610,7 @@ function updateCivicApprovalRatings_(ctx) {
   var initiatives = [];
   var motionRows = [];                                  // civic.51 M16
   var motionConfig = getApprovalMotionConfig_(ctx);
+  var mayorSignConfig = getApprovalMayorSignConfig_(ctx);   // civic.55
 
   // engine.139 (G-PF34): this cycle's phase per initiative, handed to Phase 9
   // for the carry-forward so NEXT cycle can see what moved.
@@ -598,6 +648,9 @@ function updateCivicApprovalRatings_(ctx) {
       var tVoteCycle = findApprCol_(tHeaders, ['VoteCycle']);         // civic.51 M16
       var tProposedCycle = findApprCol_(tHeaders, ['ProposedCycle']);
       var tBallots = findApprCol_(tHeaders, ['Ballots']);
+      var tMayoral = findApprCol_(tHeaders, ['MayoralAction']);       // civic.55
+      var tOverrideOutcome = findApprCol_(tHeaders, ['OverrideOutcome']);
+      var tOverrideVoteCycle = findApprCol_(tHeaders, ['OverrideVoteCycle']);
 
       // engine.139 (G-PF34): last cycle's phase per initiative, for transition
       // detection. Gated on the carry-forward being EXACTLY one cycle old — a
@@ -617,11 +670,13 @@ function updateCivicApprovalRatings_(ctx) {
         // its mold, not an office's approval.
         // M16: what the seat did with it is read on its own (motionApprovalTerms_), after the count this fire.
         if (tType !== -1 && String(tr[tType] == null ? '' : tr[tType]).trim().toLowerCase() === 'motion') {
-          if (motionConfig.on) motionRows.push({
+          if (motionConfig.on || mayorSignConfig.on) motionRows.push({
             id: tId !== -1 ? (tr[tId] || '').toString().trim() : '', name: initName,
             status: tStatus !== -1 ? tr[tStatus] : '', voteCycle: tVoteCycle !== -1 ? tr[tVoteCycle] : '',
             proposedCycle: tProposedCycle !== -1 ? tr[tProposedCycle] : '',
-            proposingOffice: tPropOffice !== -1 ? tr[tPropOffice] : '', ballots: tBallots !== -1 ? tr[tBallots] : ''
+            proposingOffice: tPropOffice !== -1 ? tr[tPropOffice] : '', ballots: tBallots !== -1 ? tr[tBallots] : '',
+            mayoral: tMayoral !== -1 ? tr[tMayoral] : '', overrideOutcome: tOverrideOutcome !== -1 ? tr[tOverrideOutcome] : '',
+            overrideVoteCycle: tOverrideVoteCycle !== -1 ? tr[tOverrideVoteCycle] : ''
           });
           continue;
         }
@@ -940,6 +995,12 @@ function updateCivicApprovalRatings_(ctx) {
       }, cycle, motionConfig, S.civicMotionLanded || {}, workdayWakes);
       delta += floorTerms.delta;
       for (var ft = 0; ft < floorTerms.reasons.length; ft++) reasons.push(floorTerms.reasons[ft]);
+    }
+    // civic.55 — what the Mayor signed, and a veto the council carried
+    if (isMayor && mayorSignConfig.on) {
+      var signTerms = mayorSignApprovalTerms_(motionRows, cycle, mayorSignConfig, S.civicMotionLanded || {});
+      delta += signTerms.delta;
+      for (var st2 = 0; st2 < signTerms.reasons.length; st2++) reasons.push(signTerms.reasons[st2]);
     }
 
     // ─────────────────────────────────────────────────────────────────────

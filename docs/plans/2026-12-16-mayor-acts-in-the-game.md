@@ -73,7 +73,7 @@ A1 still stands: no weekly rally / parade / team act; (3) fires off an event tha
 
 **Open, his (one at a time):**
 1. ~~A passed motion she never answers~~ — approved 2026-12-17: it lapses after the floor window (`civicMotionFloorCycles`, 6) as an unheld vote does; nothing lands (status `resolved`, Outcome LAPSED-UNSIGNED).
-2. Task 3: which real events she goes to — the four examples happen about once a month together; the care rule keeps a citizen in hospital from lines naming them.
+2. Task 3: which real events she goes to — ruled 2026-12-17: games, community events, schools, top businesses; her presence may give a brief boost (what it lifts, and how it fades, to be mapped from the code and shown before the build). The care rule keeps a citizen in hospital from lines naming them.
 
 **Fold of agy's plan review (2026-12-17, BUILD-WITH-CHANGES, 7 findings, each checked at the line by es — all confirmed).**
 - *Fire window (F3, also true today for ballots).* The floor's only fence is `chainLockHeld` + `cycleCount`; during an engine fire cycleCount stays K and Phase 5 rewrites the whole tracker rectangle (`civicInitiativeEngine.js:1126`), so a floor write mid-fire is lost or half-seen. Fix: the floor makes no write while `/run-cycle` holds the fire window for C+1 — `output/run-cycle/c<C+1>.json` has step 2 (pre-mortem) passed and step 3 (post-fire) not; it runs next hour. Covers ballots too. A fire outside `/run-cycle` stays unfenced (recorded).
@@ -135,6 +135,8 @@ None.
 - 2026-12-17 — Task 0 map done (two Sonnet wiring passes, claims re-read at the line by es); §Plan shape and acceptance written.
 - 2026-12-17 — agy plan review folded (7 of 7): fire-window fence on the floor, cycle convention, override keeps passed, override ballot kind, from-cycle on the floor, reader list, purse moved to the floor, city-wide gates, approval key group.
 - 2026-12-17 — Open item 1 approved: an unanswered passed motion lapses after 6 Cycles.
+- 2026-12-17 — Open item 2 ruled: she goes to games, community events, schools and top businesses; a brief boost from her presence is open to a shape shown first.
+- 2026-12-17 — Tasks 1+2 built (sign / veto, the purse on her desk, the override vote, readers), agy diff SHIP-WITH-FIXES 6 of 6 folded, bench READ PASS (switch off = PROD), PROD @296 stage 161; switched on from C121 on the owner's word. Her approval terms stay sized 0. Open: Task 4 (city-wide), Task 3 (visits — which events).
 - 2026-12-17 — Advisor read folded: switch + from-cycle, run base, short money kept, readers / sizes / treasury / visit counts checked; two items open (§Plan). Acceptance restored (dropped by the Task 0 edit). Quotations and attribution removed from this day's edits.
 - 2026-12-17 — All four mayor shapes approved (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.
 

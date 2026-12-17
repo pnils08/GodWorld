@@ -1,7 +1,7 @@
 ---
 title: The Mayor Acts in the Game Plan
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 type: plan
 tags: [civic, draft]
 sources:
@@ -15,7 +15,9 @@ pointers:
 
 **Builder's words (2026-12-16):** on a weekly act for the team and city (rally / parade / neighborhood event on the motion molds): "Sounds retarded"; "You idea is a mayor throws As parties ?". On the gap read as "the mayor is not in the city's week" (she goes where the week's real events happened): "Who knows".
 
-**Goal:** the mayor (MAYOR-01, POP-00034) does something in the sim that changes it. Shape not ruled; no task opened.
+**Builder's words (2026-12-17):** "council and mayor still hve no purpose, no game"; "so what does a mayor do then? im open to anything". Shown four shapes in one pick-list, he picked all four: **Signs or vetoes**, **Holds the purse**, **Shows up where it happened**, **Proposes for the whole city** (option texts as shown to him: §Shapes ruled).
+
+**Goal:** the mayor (MAYOR-01, POP-00034) plays the council game: she signs or vetoes what the floor passes, sets what the floor may spend, goes where the week's real events happened, and puts her own city-wide motions on the floor.
 
 **Rows:** civic.55 · **Owner:** engine-sheet
 
@@ -32,15 +34,28 @@ pointers:
 - Every reader of her voice files is a Node newsroom / civic script; no engine reader. No path to a citizen, the A's or the Oaks (sports wiring card 2026-12-16: none found).
 - Defect seen: her Sunday packet's "what you said last cycle" keys `mayor`, her files are `mayor_open_c<N>` / `mayor_gavel_c<N>` (`cron-civic-run.js:571, 821`) — 0 hits C116–C119. Gap-log item, not fixed here.
 
+## Shapes ruled (2026-12-17, the option texts he picked from)
+
+1. **Signs or vetoes** — every motion the council passes goes to her; she decides herself, on her own week, sign or veto; no dice. A veto needs 6 council votes to override. Her approval moves with how the districts she signed actually do; under 40 a challenger comes for her seat.
+2. **Holds the purse** — each week she sets how much of the city's money the floor can spend; proposals compete for it. She sees the treasury.
+3. **Shows up where it happened** — when something real happens in the week (a title, an opening, a crime, a hospital stay) she can go; the visit is an event in her life and the lives of those she meets; fires only if the event did. (Was N1, held on "Who knows" 12-16.)
+4. **Proposes for the whole city** — her own city-wide proposal on the council floor, same mold list, the nine vote on it like any other.
+
+A1 still stands: no weekly rally / parade / team act; (3) fires off an event that happened, never on a schedule.
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| — | none until the shape is his | es | not started |
+| 0 | Map the four seams at the line (floor, motion count, old veto / override code, approval, treasury, her wakes, life-event writers) — wiring cards | es | not started |
+| 1 | Signs or vetoes | es | not started |
+| 2 | Holds the purse | es | not started |
+| 3 | Shows up where it happened | es | not started |
+| 4 | Proposes for the whole city | es | not started |
 
 ## Acceptance
 
-Not set — no shape ruled.
+Set per task after Task 0's map; each task: sandbox proof on the real entry points, live-synced.
 
 ## Reviews reconciled
 
@@ -64,8 +79,10 @@ None.
 
 | # | Item | Status |
 |---|---|---|
-| N1 | She goes where the week's real events happened (openings, crime, hospital, title); the visit is an event in her life and in the lives of those she meets | held — "Who knows" 2026-12-16 |
+| N1 | She goes where the week's real events happened (openings, crime, hospital, title); the visit is an event in her life and in the lives of those she meets | ruled yes 2026-12-17 → Task 3 |
 
 ## Changelog
+
+- 2026-12-17 — Builder picked all four mayor shapes (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.
 
 - 2026-12-16 — Mapped (es). Weekly-act design rejected; "in the city's week" read held on "Who knows". Waits on his word.

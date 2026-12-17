@@ -72,7 +72,7 @@ A1 still stands: no weekly rally / parade / team act; (3) fires off an event tha
 - Visit candidates on the live log C119–C120: 1 Death, 4 Care-Visit, 0 births, 0 named crime victims, 0 openings, no title week (early season). As picked, Task 3 would almost never fire.
 
 **Open, his (one at a time):**
-1. A passed motion she never answers: lapses after the floor window (`civicMotionFloorCycles`, 6) as an unheld vote does, or another end.
+1. ~~A passed motion she never answers~~ — approved 2026-12-17: it lapses after the floor window (`civicMotionFloorCycles`, 6) as an unheld vote does; nothing lands (status `resolved`, Outcome LAPSED-UNSIGNED).
 2. Task 3: which real events she goes to — the four examples happen about once a month together; the care rule keeps a citizen in hospital from lines naming them.
 
 Order: 1 → 2 → 4 → 3.
@@ -121,6 +121,7 @@ None.
 ## Changelog
 
 - 2026-12-17 — Task 0 map done (two Sonnet wiring passes, claims re-read at the line by es); §Plan shape and acceptance written.
+- 2026-12-17 — Open item 1 approved: an unanswered passed motion lapses after 6 Cycles.
 - 2026-12-17 — Advisor read folded: switch + from-cycle, run base, short money kept, readers / sizes / treasury / visit counts checked; two items open (§Plan). Acceptance restored (dropped by the Task 0 edit). Quotations and attribution removed from this day's edits.
 - 2026-12-17 — All four mayor shapes approved (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.
 

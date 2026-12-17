@@ -285,13 +285,9 @@ console.log('A10 MASS_EXODUS threshold on planning intent');
   const considering = sl.filter(r => r[col('MigrationIntent')] === 'considering').length;
   assert('exactly 5 planning (the crisis-burden half), 5 considering', planning === 5 && considering === 5,
     planning + '/' + considering);
-  const exodus = ctx.summary.storyHooks.filter(h => h.hookType === 'MASS_EXODUS');
-  assert('one MASS_EXODUS for Middleton', exodus.length === 1 && exodus[0].neighborhood === 'Middleton',
-    JSON.stringify(exodus.map(h => h.neighborhood)));
-  assert('exodus count = planning count; a considering row never inflates it', exodus[0].atRiskCount === 5,
-    String(exodus[0].atRiskCount));
-  assert('planning hook describes residents and income fit, without changing the hook type',
-    exodus[0].description === '5 residents in Middleton planning to leave for a better household-income fit', exodus[0].description);
+  // engine.381: five planners in one hood is a count of a flag, not an event — no hook is written for it
+  const flagHooks = (ctx.summary.storyHooks || []).filter(h => h.hookType === 'MASS_EXODUS' || h.hookType === 'FORCED_MIGRATION');
+  assert('engine.381: no MASS_EXODUS or FORCED_MIGRATION hook, five planners or not', flagHooks.length === 0, JSON.stringify(flagHooks.map(h => h.hookType)));
 }
 
 // ═══ A3: pressure lane — household moves as a unit ═══════════════════════════

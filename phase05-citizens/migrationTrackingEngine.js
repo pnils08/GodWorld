@@ -45,8 +45,6 @@
  * - Generates story hooks for forced migrations
  *
  * Story Hooks:
- * - FORCED_MIGRATION (severity 7): High-risk citizen planning an income-fit move
- * - MASS_EXODUS (severity 8): 5+ residents planning to leave the same neighborhood
  * - RETURN_MIGRATION (severity 4): Citizen returns to Oakland after leaving
  * - CITIZEN_RELOCATED (severity 5): unit completed an intra-city move (engine.55)
  *
@@ -1039,60 +1037,10 @@ function updateHouseholdLedgerMove_(ctx, householdId, destHood, destRent, ownerR
 // ════════════════════════════════════════════════════════════════════════════
 
 function generateMigrationHooks_(ctx, cycle) {
-  // Phase 42 §5.6: read-only — reads ctx.ledger.rows so hooks reference
-  // the MigrationIntent values written upstream (engine.411: DisplacementRisk retired).
-  var header = ctx.ledger.headers;
-  var rows = ctx.ledger.rows;
-  if (!rows.length) return { alerts: 0 };
-
-  var idx = function(n) { return header.indexOf(n); };
-  var iStatus = idx('Status');
-  var iNeighborhood = idx('Neighborhood');
-  var iMigIntent = idx('MigrationIntent');
-
-  var alerts = 0;
-  var displacementByNeighborhood = {};
-
-  for (var r = 0; r < rows.length; r++) {
-    var row = rows[r];
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
-    if (status === 'deceased' || status === 'traded') continue; // engine.90 Commit 8: a traded-away player carries no Oakland displacement risk or move intent
-
-    var neighborhood = row[iNeighborhood] || '';
-    var migIntent = (row[iMigIntent] || 'staying').toString().toLowerCase();
-
-    // Track displacement by neighborhood — count actual planning intent
-    // (S316 fix: risk>=7 counting fired 12 hoods/cycle once the rent-burden
-    // signal went live, and mislabeled at-risk as planning; the hook text
-    // says "planning to leave", so count exactly that)
-    if (migIntent === MIGRATION_INTENT.PLANNING) {
-      displacementByNeighborhood[neighborhood] = (displacementByNeighborhood[neighborhood] || 0) + 1;
-    }
-
-    // engine.411: FORCED_MIGRATION retired with the risk number (unreachable since engine.403: the score topped out at 5)
-  }
-
-  // MASS_EXODUS (5+ residents planning to leave the same neighborhood)
-  for (var hood in displacementByNeighborhood) {
-    var count = displacementByNeighborhood[hood];
-    if (count >= 5) {
-      ctx.summary.storyHooks = ctx.summary.storyHooks || [];
-      var exodusHook = {
-        hookType: 'MASS_EXODUS',
-        domain: 'COMMUNITY',
-        severity: 8,
-        description: count + ' residents in ' + hood + ' planning to leave for a better household-income fit',
-        cycleGenerated: cycle,
-        neighborhood: hood,
-        atRiskCount: count
-      };
-      ctx.summary.storyHooks.push(exodusHook);
-      if (typeof recordHookRipple_ === 'function') recordHookRipple_(ctx, 'migration', exodusHook, 'migrationTrackingEngine');
-      alerts++;
-    }
-  }
-
-  return { alerts: alerts };
+  // engine.381 (2026-12-17, his yes): no hook is written from the MigrationIntent flag. MASS_EXODUS counted
+  // planners in a hood — a flag, nobody moved — and handed it to the desks as residents leaving; FORCED_MIGRATION
+  // went with the risk number (engine.411). A move that happens writes CITIZEN_RELOCATED in processRelocations_.
+  return { alerts: 0 };
 }
 
 

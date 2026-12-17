@@ -2883,8 +2883,6 @@
   Sheets: Household_Ledger
 
 - **generateMigrationHooks_(ctx, cycle)**
-  Reads: S.storyHooks
-  Writes: S.storyHooks
 
 ### neighborhoodTrajectoryEngine.js
 - **trajectoryCellNum_(v)**

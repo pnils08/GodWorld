@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-17 from ~14:15, research-build, engine.374 weather by neighborhood — BOOKED, SANDBOX 1004 IN USE):** a = PROD stage 161, b = + the branch's own diff in 5 engine files (`d012acd1f..a51560c39`, branch e374-hood-weather); each arm one live sync + C121, b also C122. Kit `output/research-build/2026-12-17-e374-bench/`.
+**Bench (2026-12-17 13:58 – 14:35, research-build, engine.374 weather by neighborhood — done, SANDBOX 1004 FREE):** a = PROD stage 161, b = + the branch's own diff in 5 engine files (`d012acd1f..a51560c39`, branch e374-hood-weather); each arm one live sync + C121, b also C122. Cycle_Weather identical a/b; Neighborhood_Weather 22 rows/Cycle only in b (no duplicate through b's checkpoint resume); World_Config +22 hoodWx rows; 0 new Engine_Errors (b's 2 rows = checkpoint + resume notes). Restored to stage 161, resynced from live, C121–C124 cleared. Kit `output/research-build/2026-12-17-e374-bench/`.
 
 **PROD stage 161 @296 (2026-12-17 13:49, engine-sheet, civic.55 T1+T2; switch on from C121).** History: DEPLOY_HISTORY §PROD.
 

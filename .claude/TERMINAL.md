@@ -93,5 +93,6 @@ Scope and authority per lane: `AGENTS.md`.
 - Search: `node scripts/brainSearch.js "<query>"`.
 - Save: `npx supermemory add "<fact>" --namespace sl-godworld` — one hand-written fact per session, tagged with the terminal's save tag, before close. Never a log or diff.
 - `docs/index.md` (~40k tokens): grep it, never load it.
+- Work in /root/GodWorld on main: no repo copies (`git worktree`, `/root/GodWorld-<name>`, agent worktree isolation) and never switch the root off main (Mike 2026-12-17). Nobody cleans the disk by hand — leave nothing behind.
 - Git: commit path-specifically; control-plane files (`.claude/`, `CLAUDE.md`, `SESSION_CONTEXT.md`) need `CLAUDE_CTL=1`. Never amend — other lanes commit on this tree; a fix-up is its own commit.
 - Skills in use: `/run-cycle` (its chain: pre-flight, pre-mortem, engine-review, build-world-summary) and `/session-end`. The rest stay runnable by name; the legacy manual media run (sift, deep-dispatch, city-hall-prep, write-edition) is kept for occasional use.

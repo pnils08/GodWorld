@@ -256,6 +256,12 @@ Asked as one list with defaults: (5a) the court week — C110, year position 6, 
 
 **Meaning sentences (2026-10-07), drafted by es:** Creation Day — "Creation Day marks the week Civis Systems came online and began tracking the city — the week Oakland started keeping its own record." Second Dawn — "Second Dawn marks the week the city found its voice — when the Tribune began carrying its citizens' own words, and Oakland started hearing itself." **Builder:** "the holiday lines look good, we would just ultimatley brainstorm them to be more media and sim aligned" — approved as the working lines; a later brainstorm reshapes them toward what the media and the sim use.
 
+## Status log
+
+### engine.273 — status (drained from ROLLOUT, 2026-12-16 / S869)
+
+Holidays LIVE; first Second Dawn C131. Open Court Week LIVE PROD `ae9278aa` (position 6, citywide, First Friday week; first live C162; unit-proven). Meaning sentences approved as working lines (desk carrier = pipeline.86); running-on-its-own week held until it happens
+
 ## Changelog
 
 - 2026-10-11 overnight (engine-sheet) — Open Court Week built: `6: OpenCourtWeek / Open Court Week / oakland / citywide / godworld`; position 6 is a First Friday and shares the week (the season markers at 26/38 are the precedent — engineering resolution of the table test, per the 2026-10-07 reading); digest tag `COURT`; `validateEdition` flags the bare `OpenCourtWeek` token. First live Open Court Week C162. simHolidayCalendar 14/14.

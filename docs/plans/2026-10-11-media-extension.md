@@ -706,6 +706,10 @@ INTAKE names floor LIVE on main `4fabf88e` (codex review folded: no ambiguous na
 
 Failure review — when a piece fails, whose failure was it. Method standing in the Saturday readback (auditor / summary-or-packet / reporter / quote-source; fix lives with the owner; a recurring class reopens). C111 first pass done: 6 of 13 failures were the auditor's (fixed `f9e2aec6`, `40a5e71e`), 3 the world summary (engine.298), 4 the reporters. UNDOCKED digest seat BUILT (standing Saturday seat; C111 playoff MVP + board leader earned 0 without it); reporter (4) + quote-source (1) rows closed by builder ruling 2026-10-18 (no engine-words gate; a quoted citizen speaks for themselves) — every such gate removed across media + civic; flagged folder C107–C111 swept 2026-10-19 (8 auditor / 9 packet / 6 reporter — all reporter fails were deepseek-chat, off rotation; `international-blvd` blocker dropped; domain seam open, es); open: first live digest seat Sat 10-24
 
+### pipeline.92 — status (drained from ROLLOUT, 2026-12-16 / S869)
+
+One clock: wall-clock dates reach civic agents (move date/moveId, 54/64 packs) and writers (tracker `LastUpdated`, 2 MilestoneNotes, slice pointers); blast radius read 2026-10-28, each surface to Y/C.
+
 ## Changelog
 
 - 2026-11-22 (engine-sheet) — pipeline.74 C117 read: P Slayer, Tanya Cruz, Noah Tan all staged C116 (grok-4.3, `output/cron-compare/staged/`). P Slayer's resolve count is still not logged: the staged JSON has no field for it, so a read cannot close 3/3 — it needs a log line. Re-dated C118.

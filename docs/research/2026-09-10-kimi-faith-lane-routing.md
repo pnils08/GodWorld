@@ -144,6 +144,10 @@ Faith lane routing. LANDED in engine.231/232 (PROD @93/@94): `FAITH` in the stor
 
 - 2026-10-28 (engine-sheet) — Status correction: faith **membership is already live**, since S325 (`a167d3d4`, 2026-07-19, engine.67 step 9b): `processFaithJoins_` (`phase05-citizens/bondEngine.js:997`, called at `:326`) lets a citizen join or drift from a congregation in their own hood by dice, recorded in `Faith_Organizations.MembersList` (own-tab write, listed at `docs/engine/SHEETS_MANIFEST.md:173`). The local beats snapshot `output/beats/Faith_Organizations.jsonl` holds 15 POPIDs across the 16 orgs. The "design-first" framing above predates this read. **Still open:** (1) a membership-gated dial nudge — today any drawn faith line nudges (`'Faith': { warmth: 3, composure: 2 }`, `utilities/citizenDialMap.js:94`), whether or not the citizen is a member; (2) member faith-life events (giving, volunteering); (3) a faith chaos car; (4) the 16 canon leaders (POP-00753…00768) are not seeded in `MembersList` — none of the 16 `LeaderPOPID`s appears in its own org's list in that snapshot. Source: `output/engine-sheet/2026-10-28-rollout-stale-check.json`.
 
+### engine.248 — status (drained from ROLLOUT, 2026-12-16 / S869)
+
+Faith orgs get a sim role. Membership LIVE since S325 (processFaithJoins_, MembersList). Open: membership-gated dial nudge (today any faith line nudges), member faith-life events, faith chaos car; the 16 leaders not in MembersList. Pointer says design first
+
 ## Builder ruling 2026-09-27 — what faith is for (engine.248)
 Verbatim (condensed only by removing nothing of substance): faith today "is mainly a system that provides color and
 likely is presenting their work from a real world oakland perspective rather than the sim ... the system as a whole

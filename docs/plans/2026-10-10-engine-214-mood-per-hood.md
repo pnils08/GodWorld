@@ -369,6 +369,10 @@ Phase 5 is untouched: a level of 3 gives the carry its full weight (`carry / 3` 
 
 Business mints for hood character (builder 2026-10-19). Walk complete 2026-10-21: 103 rows + Pulse District → Uptown (C92 print already says Uptown), roster `output/engine306-mint-roster.tsv`. Codex plan review HOLD 2026-10-21, all 7 folded: es = Business_Intake tab + processBusinessIntake with typed A:I readback/receipt, landmark owner-door exclusion, bench the expanded reader set; builder = Sports Bar vs Game-Day Bar name. LANDED 2026-10-21 on the builder's go: PROD stage 18 @155 (landmark owner-door term) + the 103 rows + realign on live, RECEIPT PASS; first live fire C113 (watch DEPLOY_HISTORY §PROD stage 18); codex gate 3 audits after
 
+### engine.311 — status (drained from ROLLOUT, 2026-12-16 / S869)
+
+Business entry by opportunity (builder 2026-10-22): line tier decides which business types open; every business class gets entry gates (none today); line contents in combination raise an opportunity to buy/open; the citizen's wake decides, not a roll. Covers 309's door
+
 ## engine.316 — signed texture lines for the five empty hoods (draft 2026-10-30, research-build; waits on the builder's yes)
 
 Read 2026-10-30, every hood counted from the code + the live map: Eastlake, Baylight District and East Oakland hold 0 up / 0 down; San Antonio 1 / 0; Grand Lake 2 / 0. Every other hood has at least one line each way (Adams Point, Brooklyn, Glenview, Ivy Hill, Dimond run 1 / 1: thin, not empty, not this row). Trajectories at C113: Eastlake, Baylight, East Oakland, San Antonio are decay, so those four are empty today (46 citizens): a winning drift roll there writes nothing. Grand Lake is growth, empty only on a decay week.

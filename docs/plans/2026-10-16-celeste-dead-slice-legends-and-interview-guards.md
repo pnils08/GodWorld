@@ -223,6 +223,10 @@ SPORTS_LEGENDS → retired MLB-origin ledger rows, no literal fallback (builder 
 
 Fame sightings draw from the Cultural_Ledger (builder 2026-10-17: "the fame sightings and event Injection should come from there") — the twelve literal pools in `buildEveningFamous.js:92–172` become buckets filled from Active Cultural_Ledger rows by FameCategory/RoleType; context weighting and the sightings shape unchanged; an empty bucket is an empty bucket; bench carries the codex HOLD (synthetic playoff rung so legends are seen in a fire). A's players keep seeding from Simulation_Ledger and the fame seam stays as written (rb call 2026-10-17; plan §Open). Codex builds the patch (builder 2026-10-17: "Ask codex"); es benches + PROD when the builder routes
 
+### engine.296 — status (drained from ROLLOUT, 2026-12-16 / S869)
+
+Organic: the first playoff or championship week draws the sports legends pool (retired MLB-origin rows, no literal fallback; LIVE @143/@144, unit-proven; no such week since)
+
 ## Changelog
 
 - 2026-10-28 (engine-sheet) — engine.296 marked Organic (first playoff/championship week; unit-proven only, Build notes line 75); engine.318 closed (C113 as expected, `output/engine_review_c113.md:17`; closure line added under its section). Source: `output/engine-sheet/2026-10-28-rollout-stale-check.json`.

@@ -720,8 +720,11 @@ function applyWeatherModel_(ctx) {
   var prevHoodWx = (S.previousCycleState && S.previousCycleState.hoodWeatherTracking) || {};
   var zoneWeek = {};
   var marineRoll = ctx.rngFor('hood-weather:C' + currentCycle + ':marine')();
+  // agy F1 (2026-12-17): built aside and assigned only once every hood has its sky — a throw part-way (a blank
+  // WeatherZone on hood 10) leaves both empty, never a partial set that Phase 10 would keep for good.
   S.hoodWeatherTracking = {};
   S.neighborhoodWeather = {};
+  var trackingOut = {}, nhOut = {};
   var neighborhoodKeys = getCanonNeighborhoods_(ctx); // engine.148 P2: every hood on the map gets weather
 
   for (var nhIdx = 0; nhIdx < neighborhoodKeys.length; nhIdx++) {
@@ -745,14 +748,14 @@ function applyWeatherModel_(ctx) {
         prev: prevHoodWx[zone] || null,
         marineRoll: marineRoll
       }, ctx.rngFor('hood-weather:C' + currentCycle + ':' + zone));
-      S.hoodWeatherTracking[zone] = { t: zoneWeek[zone].streakType, n: zoneWeek[zone].streak, f: zoneWeek[zone].fog ? 1 : 0 };
+      trackingOut[zone] = { t: zoneWeek[zone].streakType, n: zoneWeek[zone].streak, f: zoneWeek[zone].fog ? 1 : 0 };
     }
     var zw = zoneWeek[zone];
 
     var nhTemp = zw.temp;
     if (type !== 'fog') nhTemp += (rng() - 0.5) * 2;
 
-    S.neighborhoodWeather[nh] = {
+    nhOut[nh] = {
       temp: Math.round(nhTemp),
       type: zw.type,
       microClimate: profile.description,
@@ -770,6 +773,8 @@ function applyWeatherModel_(ctx) {
       streakType: zw.streakType
     };
   }
+  S.hoodWeatherTracking = trackingOut;
+  S.neighborhoodWeather = nhOut;
 
   /* ─────────────────────────────────────────────────────────────────────────
    * PART 7: Weather tracking & streaks (keep old behavior; add fields)

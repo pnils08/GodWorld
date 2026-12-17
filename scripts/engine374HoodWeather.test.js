@@ -11,8 +11,8 @@
  *      fog again; rain stays citywide; no new weather event, alert or ripple.
  *   T3 the dials: absent config reads the seeds; World_Config values move the
  *      draw; a missing rngFor or a zone with no band throws by name.
- *   T4 the record: recordNeighborhoodWeather_ queues the ensure + 22 rows; the
- *      Cycle_Weather duplicate guard holds both.
+ *   T4 the record: recordNeighborhoodWeather_ queues the ensure + 22 rows; each tab
+ *      keeps its own duplicate guard (agy F3); a throw part-way leaves no partial hood set (agy F1).
  *   T5 the self-arm: ensureEngine374Config_ seeds every key once and refuses a
  *      band under 2°F; every WeatherZone the engine knows has its two edges.
  *
@@ -229,7 +229,8 @@ t('a zone band under 2°F throws by name in the draw', () => {
 });
 
 console.log('T4 the record');
-function recordCtx(existingCycles) {
+function recordCtx(existingCycles, hoodCycles) {
+  hoodCycles = hoodCycles || [];
   const queued = [];
   const sb = sandbox(src('phase02-world-state/applyWeatherModel.js'));
   vm.runInContext(src('phase10-persistence/recordCycleWeather.js'), sb, { filename: 'recordCycleWeather.js' });
@@ -242,7 +243,11 @@ function recordCtx(existingCycles) {
   const r = fire(NEW, 121, null);
   const ctx = r.ctx;
   ctx.persist = {};
-  ctx.ss = { getSheetByName: n => n === 'Cycle_Weather' ? { createTextFinder: v => ({ matchEntireCell: () => ({ findNext: () => existingCycles.includes(Number(v)) ? { getColumn: () => 1 } : null }) }) } : null };
+  const hoodTab = { getLastRow: () => 1 + hoodCycles.length * 22,
+    getRange: (r, c, n, w) => { assert.deepStrictEqual([r, c, w], [2, 1, 1], 'the hood guard reads the CycleID column only');
+      return { createTextFinder: v => ({ matchEntireCell: () => ({ findNext: () => hoodCycles.includes(Number(v)) ? {} : null }) }) }; } };
+  ctx.ss = { getSheetByName: n => n === 'Cycle_Weather' ? { createTextFinder: v => ({ matchEntireCell: () => ({ findNext: () => existingCycles.includes(Number(v)) ? { getColumn: () => 1 } : null }) }) }
+    : n === 'Neighborhood_Weather' && hoodCycles.length ? hoodTab : null };
   sb.recordCycleWeather_(ctx);
   return { queued, S: ctx.summary };
 }
@@ -257,9 +262,34 @@ t('queues the ensure (exact header) and one row per hood, in header order', () =
   assert.deepStrictEqual(Array.from(wo), [121, 'West Oakland', 'bay-fog', w.type, w.temp, w.visibility, w.streak, w.streakType, S.weather.frontState, 'Y3C17']);
   assert.ok(queued.some(q => q.tab === 'Cycle_Weather'), 'the city row still queued');
 });
-t('a Cycle already on Cycle_Weather queues neither', () => {
-  const { queued } = recordCtx([121]);
+t('a Cycle already on both tabs queues nothing', () => {
+  const { queued } = recordCtx([121], [121]);
   assert.strictEqual(queued.length, 0);
+});
+t('agy F3: a Cycle on Cycle_Weather whose hood rows never landed queues the hood rows only', () => {
+  const { queued } = recordCtx([121], [120]);
+  assert.ok(!queued.some(q => q.tab === 'Cycle_Weather'), 'no second city row');
+  assert.strictEqual(queued.find(q => q.kind === 'append' && q.tab === 'Neighborhood_Weather').rows.length, HOODS.length);
+});
+t('agy F3: hood rows already kept for the Cycle are not appended again', () => {
+  const { queued } = recordCtx([], [121]);
+  assert.ok(queued.some(q => q.tab === 'Cycle_Weather'), 'the city row still queued');
+  assert.ok(!queued.some(q => q.tab === 'Neighborhood_Weather'), 'no duplicate hood block');
+});
+t('agy F1: a throw part-way through the hoods leaves no partial hood set', () => {
+  const tenth = HOODS[9], was = G.zone[tenth];
+  G.zone[tenth] = 'no-such-zone';
+  let threw = null, S = null;
+  try {
+    const cycle = 121, cal = calendar(cycle);
+    const ctx = { summary: { cycleId: cycle, absoluteCycle: cycle, simMonth: cal.month, season: cal.season, cycleOfYear: cal.coy, holiday: 'none', holidayPriority: 'none', previousCycleState: null },
+      config: { cycleCount: cycle - 1 }, ss: { getSheetByName: n => n === 'Neighborhood_Map' ? { getDataRange: () => ({ getValues: () => mapSheet() }) } : null } };
+    S = ctx.summary;
+    try { NEW.loadCanonNeighborhoods_(ctx); ctx.rng = NEW.seededRng_(cycle); ctx.rngFor = salt => NEW.seededRngFor_(cycle, salt); NEW.applyWeatherModel_(ctx); } catch (e) { threw = e; }
+  } finally { G.zone[tenth] = was; }
+  assert.ok(threw, 'the unknown zone throws');
+  assert.strictEqual(Object.keys(S.neighborhoodWeather || {}).length, 0, 'no partial hood set');
+  assert.strictEqual(Object.keys(S.hoodWeatherTracking || {}).length, 0, 'no partial zone carry');
 });
 
 console.log('T5 the self-arm');

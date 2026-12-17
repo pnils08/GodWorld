@@ -932,7 +932,7 @@ try {
   ok('environment: this cycle, one fact per hood, zone order, visibility only under 10, streak when over 1',
     hf[0] === 'C' + CYCLE + ' West Oakland (bay-fog): fog 56°F, visibility 3, 2 cycles of fog' && hf[1] === 'C' + CYCLE + ' Fruitvale (inland): clear 68°F, 4 cycles of clear');
   ok('environment: each hood\'s last cycles inside the seven-cycle window, oldest first',
-    hf.includes('West Oakland last 2 cycles: C' + (CYCLE - 2) + ' clear 60°F, C' + (CYCLE - 1) + ' fog 55°F, visibility 3') && hf.includes('Fruitvale last 1 cycles: C' + (CYCLE - 1) + ' clear 66°F'));
+    hf.includes('West Oakland last 2 cycles: C' + (CYCLE - 2) + ' clear 60°F, C' + (CYCLE - 1) + ' fog 55°F, visibility 3') && hf.includes('Fruitvale last 1 cycle: C' + (CYCLE - 1) + ' clear 66°F'));
   ok('environment: the hood rows carry no angle, hook or comparison wording', ehw.prewrite.hooks.length === 0 && !hf.some(t => /while|than|unlike|warmer|cooler|story|angle/i.test(t)));
   ok('environment: the hood rows ride the slice\'s extra for the run', Array.isArray(ehw.hoods) && ehw.hoods.length === 2 && !!ehw.hoodRecent['West Oakland']);
   fsx3.rmSync(r7, { recursive: true, force: true });

@@ -45,7 +45,7 @@ pointers:
   - **Heat label.** "hot" needs the zone at least 6°F (the HEAT front's smallest anomaly) over the city month's top, and a city "hot" week does not stay hot in a zone that sat under that top.
   - **Rain and storms stay citywide.**
 - **Hoods.** A hood takes its zone's sky and temperature, ±1°F.
-- **Determinism.** Every zone draw is on `ctx.rngFor('hood-weather:C<cycle>:<zone>')` (the `crimeVictimEngine` pattern), so no zone draw touches `ctx.rng`. The one `ctx.rng` draw per hood that the old fog roll took (whenever the city sky was not fog) is still taken under the same condition, now as the hood's ±1°F. Every later draw in the Cycle therefore lands where it did. Proven: 520 chained Cycles, `S.weather` and `ctx.rng.draws` identical to d012acd1f every Cycle, 59 fog city weeks included (test T1; `E374_STATS=1` prints the count).
+- **Determinism.** Every zone draw is on `ctx.rngFor('hood-weather:C<cycle>:<zone>')` (the `crimeVictimEngine` pattern), so no zone draw touches `ctx.rng`. The one `ctx.rng` draw per hood that the old fog roll took (whenever the city sky was not fog) is still taken under the same condition, now as the hood's ±1°F. So `S.weather` and every draw through Phase2-Weather land where they did. Later draws do not: the Phase 4/5 citizen pools read `S.neighborhoodWeather`, and where a hood now differs from the city (fog, a 4°F gap) the pool changes and so do the picks after it (agy F2, 2026-12-17; accepted, it is the point). Proven for the weather phase: 520 chained Cycles, `S.weather` and `ctx.rng.draws` identical to d012acd1f every Cycle, 59 fog city weeks included (test T1; `E374_STATS=1` prints the count).
 - **Carry.** `S.hoodWeatherTracking` holds `{ zone: { t, n, f } }`: streak type, streak length and fog flag. It is carried through `finalizeCycleState_` → `previousCycleState.hoodWeatherTracking` (under 400 characters for ten zones). The live PREV_CYCLE_STATE_JSON is already 21,704 characters at C120 (Carry_Forward_Store, read 2026-12-17): over the 9KB property, so the ring row carries it today; +400 leaves it far under the 50,000-character cell. With no carry (the first fire), every zone starts at streak 1 with no fog hold.
 - **No hood-keyed table.** Everything keys off `Neighborhood_Map.WeatherZone`. No crisis path: no new `S.weatherEvents`, alert, ripple or mood term comes from a zone (T1).
 
@@ -134,7 +134,7 @@ All eight were CLEAR-front late-winter / early-spring weeks. C117-C118: fog on t
 
 ## Acceptance
 
-1. `S.weather` and the `ctx.rng` draw count are unchanged every Cycle. Proven offline by T1 (520 Cycles); still owed on the sandbox (Task 6, Cycle_Weather row identical across arms).
+1. `S.weather` and the `ctx.rng` draw count through Phase2-Weather are unchanged every Cycle (citizen picks after it move where a hood differs, agy F2). Proven offline by T1 (520 Cycles); still owed on the sandbox (Task 6, Cycle_Weather row identical across arms).
 2. After the first fire, Neighborhood_Weather holds 22 rows for the Cycle, and World_Config holds 22 `hoodWx*` rows. Proven by readback (Task 8).
 3. Noah's slice for that Cycle carries 22 hood facts plus the recent lines once the tab has history. Proven by `output/cron-compare/environment_slice_c<N>.json`.
 

@@ -69,7 +69,7 @@ function build(cycle, { root, beats, profiles }) {
   }
   for (const r of hoodNow.length ? hoodNow : []) {
     const past = hoodRecent[r.Neighborhood] || [];
-    if (past.length) facts.push({ text: r.Neighborhood + ' last ' + past.length + ' cycles: ' + past.map(p => 'C' + p.CycleID + ' ' + hoodSky(p)).join(', '),
+    if (past.length) facts.push({ text: r.Neighborhood + ' last ' + past.length + (past.length === 1 ? ' cycle: ' : ' cycles: ') + past.map(p => 'C' + p.CycleID + ' ' + hoodSky(p)).join(', '),
       src: 'output/beats/Neighborhood_Weather.jsonl ' + r.Neighborhood });
   }
   const people = [];

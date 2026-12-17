@@ -72,6 +72,8 @@ function recordCycleWeather_(ctx) {
   var found = sheet.createTextFinder(String(cycleId)).matchEntireCell(true).findNext();
   if (found && found.getColumn() === 1) {
     Logger.log('recordCycleWeather_: Cycle ' + cycleId + ' already recorded, skipping');
+    // agy F3 (2026-12-17): the hood rows keep their own guard — a re-run fills a Cycle whose hood rows never landed.
+    recordNeighborhoodWeather_(ctx, cycleId);
     return;
   }
 
@@ -114,8 +116,8 @@ function recordCycleWeather_(ctx) {
   Logger.log('recordCycleWeather_ v1.2: Queued weather for cycle ' + cycleId +
              ' - ' + weather.type + ' ' + (weather.temp || 65) + '°F');
 
-  // engine.374: the same Cycle's weather by neighborhood, behind the same
-  // duplicate guard (a Cycle already on Cycle_Weather writes neither).
+  // engine.374: the same Cycle's weather by neighborhood, behind its own
+  // duplicate guard on Neighborhood_Weather (agy F3).
   recordNeighborhoodWeather_(ctx, cycleId);
 }
 
@@ -151,6 +153,13 @@ function recordNeighborhoodWeather_(ctx, cycleId) {
   if (hoods.length === 0) {
     // Phase2-Weather threw before PART 6 (safePhaseCall_ logged it): no hood sky exists to keep.
     Logger.log('recordNeighborhoodWeather_: no S.neighborhoodWeather for cycle ' + cycleId + ' — nothing queued');
+    return 0;
+  }
+  // agy F3: Neighborhood_Weather's own guard, on its CycleID column only.
+  var nwSheet = ctx.ss && ctx.ss.getSheetByName(NEIGHBORHOOD_WEATHER_TAB);
+  if (nwSheet && nwSheet.getLastRow() > 1 &&
+      nwSheet.getRange(2, 1, nwSheet.getLastRow() - 1, 1).createTextFinder(String(cycleId)).matchEntireCell(true).findNext()) {
+    Logger.log('recordNeighborhoodWeather_: cycle ' + cycleId + ' already on ' + NEIGHBORHOOD_WEATHER_TAB + ', skipping');
     return 0;
   }
   var front = (S.weather && S.weather.frontState) || '';

@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-17 from ~15:40, research-build, engine.374 T9 storms and floods by WeatherZone — BOOKED, SANDBOX 1004 IN USE):** a = PROD stage 163, b = + Task 9's own diff in 4 files (`a3407ace5..bdc767d1a`, branch e374-hood-weather); each arm one live sync + C121. Kit `output/research-build/2026-12-17-e374t9-bench/`.
+**Bench (2026-12-17 15:30 – 15:58, research-build, engine.374 T9 storms and floods by WeatherZone — done, SANDBOX 1004 FREE):** a = PROD stage 163, b = + 4 files (`a3407ace5..bdc767d1a`). READ PASS: a/b differ only in clocks / generated ids, World_Config +2 zone-list rows, b's checkpoint + resume notes. Restored, resynced, cleared. `output/research-build/2026-12-17-e374t9-bench/RESULTS.md`.
 
 **Bench (2026-12-17 14:40 – 15:05, engine-sheet, civic.55 T4 the Mayor's city-wide motion costs per hood — done, SANDBOX 1004 FREE):** READ PASS 4/4 (her 3-hood park -30M on b, -10M on a; the council's -10M both); a/b: 85 identical, 3 time-only, 6 differ only by her 20M (treasury chain, tracker row), ids and stamps. Restored to stage 161 and resynced. a = PROD stage 161, b = + applyInitiativeImplementationEffects.js at `7ba059ee0`; two planted motions; C121 each. Kit `output/engine-sheet/2026-12-17-c55t4-bench/`.
 

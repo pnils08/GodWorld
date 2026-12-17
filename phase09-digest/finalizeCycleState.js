@@ -145,6 +145,10 @@ function finalizeCycleState_(ctx) {
     // next Cycle's fold reads it from here, gated on the blob being one Cycle old.
     approvalNeighborhoodEffects: compactApprovalNeighborhoodEffects_(S.approvalNeighborhoodEffects),
 
+    // civic.55 T3: the Mayor's school and business visits land the next Cycle (their readers ran before Phase 7);
+    // a school's half rides one Cycle more. Read back by mayorVisitLift_ on the same one-Cycle-old gate.
+    mayorVisitCarry: (typeof mayorVisitCarryOut_ === 'function') ? mayorVisitCarryOut_(ctx) : null,
+
     // v1.5 (engine.45 T2): migration→mood loop — economicRippleEngine reads
     // previousCycleState.migrationDrift, which was never serialized (always 0).
     migrationDrift: (typeof S.migrationDrift === 'number') ? S.migrationDrift : 0,

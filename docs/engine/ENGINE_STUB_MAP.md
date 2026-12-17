@@ -180,6 +180,12 @@
 
 - **civicMolds_(ctx)**
 
+- **civicMayorSignConfig_(source)**
+
+- **civicMotionSignGated_(cfg, voteCycle)**
+
+- **civicMotionStart_(cfg, r)**
+
 - **ensureEngine356Config_(ss)**
   Sheets: World_Config
 
@@ -190,6 +196,9 @@
   Sheets: World_Config
 
 - **ensureEngine404Config_(ss)**
+  Sheets: World_Config
+
+- **ensureCivic55VisitConfig_(ss)**
   Sheets: World_Config
 
 - **ensureEngine176Config_(ss)**
@@ -511,6 +520,8 @@
 
 - **planMotionEffect_(cfg, r)**
 
+- **civicMotionCost_(mold, proposingOffice, hoodsStr)**
+
 - **motionChannelLanding_(key, plan, funded)**
 
 - **motionHealthIntensity_(plan, funded)**
@@ -614,7 +625,7 @@
 - **drawZoneWeather_(w, zr)**
 
 - **applyWeatherModel_(ctx)**
-  Reads: S.absoluteCycle, S.cycleId, S.cycleOfYear, S.holiday, S.holidayPriority, S.hoodWeatherTracking, S.isCreationDay, S.isFirstFriday, S.neighborhoodWeather, S.previousCycleState, S.previousSeason, S.season, S.simMonth, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherSummary, S.weatherTracking
+  Reads: S.absoluteCycle, S.cycleId, S.cycleOfYear, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodWeather, S.previousCycleState, S.previousSeason, S.season, S.simMonth, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherSummary, S.weatherTracking
   Writes: S.hoodWeatherTracking, S.neighborhoodWeather, S.previousSeason, S.weather, S.weatherEventPools, S.weatherEvents, S.weatherFrontTracking, S.weatherMood, S.weatherSummary, S.weatherTracking
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   RNG: ctx.rng / safeRand_(ctx)
@@ -1958,6 +1969,8 @@
 
 - **civicMotionStep_(ctx, row, ix, cycle)**
 
+- **civicMotionOverrideStep_(ctx, row, ix, cycle, cfg, voteCycle)**
+
 - **civicAppendLine_(cell, line)**
 
 - **civicCountBallots_(cell)**
@@ -2297,7 +2310,7 @@
 - **evalContentConditions_(terms, scopes)**
 
 - **generateCitizensEvents_(ctx)**
-  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.careRule, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.engine393, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
+  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.careRule, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.engine393, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.engine393, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
   Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
   Sheets: Business_Ledger, Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
@@ -2786,6 +2799,36 @@
 
 - **maneuverStoreAimAtDrain_(ctx, header, row, c, pending)**
   Reads: S.maneuver
+
+### mayorVisitEngine.js
+- **mayorVisitConfig_(ctx)**
+
+- **mayorVisitLift_(ctx)**
+  Reads: S.absoluteCycle, S.cycleId, S.mayorVisitLift, S.previousCycleState
+  Writes: S.mayorVisitLift
+  Config: ctx.config.cycleCount
+
+- **mayorVisitCarryOut_(ctx)**
+  Reads: S.mayorVisitCarryOut, S.mayorVisitLift
+
+- **mayorVisitWorded_(S, kind)**
+
+- **mayorVisitVenues_(ctx, cfg)**
+  Reads: S.baylightOpenings, S.cityEventDetails, S.faithEvents, S.sportsWeek
+
+- **mayorVisitPopIdFromOffice_(ctx)**
+  Sheets: Civic_Office_Ledger
+
+- **runMayorVisits_(ctx)**
+  Reads: S.absoluteCycle, S.cycleId, S.mayorVisitCarryOut, S.mayorVisitEclDraws, S.mayorVisitResult, S.mayorVisits
+  Writes: S.mayorVisitCarryOut, S.mayorVisitEclDraws, S.mayorVisitResult, S.mayorVisits
+  Config: ctx.config.cycleCount
+  Sheets: LifeHistory_Log
+  RNG: ctx.rng / safeRand_(ctx)
+
+- **mayorVisitBond_(ctx, cfg, herId, theirId, hood, cycle, label, rng)**
+  Reads: S.relationshipBonds, S.relationshipBondsLoaded, S.relationshipBondsSevered
+  Writes: S.relationshipBonds
 
 ### migrationTrackingEngine.js
 - **processMigrationTracking_(ctx)**
@@ -3288,6 +3331,10 @@
 - **getApprovalCeilingConfig_(ctx)**
 
 - **getApprovalMotionConfig_(ctx)**
+
+- **getApprovalMayorSignConfig_(ctx)**
+
+- **mayorSignApprovalTerms_(motions, cycle, cfg, landed)**
 
 - **centralWeekday_(instant)**
 
@@ -5495,5 +5542,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 187
-**Functions mapped:** 2019
+**Files scanned:** 188
+**Functions mapped:** 2035

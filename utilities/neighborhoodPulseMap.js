@@ -39,6 +39,8 @@ var PULSE_MAP = {
   'CivicRole-Down-M':   { sentiment: -2 },
   'CivicRole-Down-L':   { sentiment: -3 },
   'Mentorship':         { sentiment: 1 },
+  // civic.55 T3: the Mayor came to the game or the event — the Community line's size, this week only
+  'MayorVisit':         { sentiment: 2, attractiveness: 1 },
   'CivicRole':          { sentiment: 1 },
   'Civic Role':         { sentiment: 1 },
 

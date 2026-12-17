@@ -516,6 +516,9 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   // institution, a franchise or a City-wide row: no term (inputs.weatherImpact null).
   var wxImp = inputs.weatherImpact;
   if (wxImp !== null && wxImp !== undefined && isFinite(Number(wxImp)) && Number(wxImp) > 1) { evWx = -(Number(wxImp) - 1) * cfg.bizWeatherPp * scale; ev -= (Number(wxImp) - 1) * cfg.bizWeatherPp * scale; }
+  // civic.55 T3: the Mayor visited last week — news, inside the same cap
+  var evMayor = Number(inputs.mayorVisit) || 0;
+  ev += evMayor;
   // engine.356: the week's news on top of the hood — capped at bizEventCap (was 2.0 in code)
   ev = bizClamp_(ev, -cfg.bizEventCap, cfg.bizEventCap);
 
@@ -692,6 +695,7 @@ function applyBusinessDynamics_(ctx) {
   var prev = (S.previousCycleState && S.previousCycleState.businessDynamics) || {};
   var ns = S.neighborhoodState || {};
   var mayorApproval = bizMayorApproval_(ctx);
+  var mayorBiz = (typeof mayorVisitLift_ === 'function') ? mayorVisitLift_(ctx).biz : {};   // civic.55 T3: her visits last week
   // engine.386: this Cycle's business-tax rate — World_Config businessTaxRate on tax day, 0 otherwise.
   var taxRate = businessTaxRateToday_(ctx, cycle), taxTotal = 0, taxFirms = 0;
   var chaosBiz = S.chaosBusinessFold || {};
@@ -835,7 +839,8 @@ function applyBusinessDynamics_(ctx) {
       ownerDriveHigh: ownerB ? dialHigh_(ownerB.drive, 2) : 0,
       ownerExpandMult: pressureBar_(ctx, 'dialOwnerDriveExpandMult'),
       sportsWeek: isClub ? clubTerm : barTerm,   // engine.205 slice D; engine.295 Task 3b: a club's own game week
-      taxLevy: bizTaxLevy_(biz.revenue, taxRate)   // engine.386
+      taxLevy: bizTaxLevy_(biz.revenue, taxRate),   // engine.386
+      mayorVisit: mayorBiz[id] || 0   // civic.55 T3
     };
     biz.stated = stated;   // engine.193 (b): the institution scope
     var d = bizDriftOne_(cfg, biz, ps, inputs, cycle);

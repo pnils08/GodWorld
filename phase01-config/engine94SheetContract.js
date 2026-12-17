@@ -1184,6 +1184,33 @@ function ensureEngine404Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// civic.55 Task 3 — the Mayor's visits (ruled 2026-12-17: games, community events, schools, top businesses; a brief,
+// capped lift). Seeded off. The lifts are sized at what the engine already gives the like event: a school visit a
+// school motion's week (0.05), a business visit half the bizEventCap, the hood pulse the Community line's size.
+var CIVIC55_VISIT_CONFIG_SEEDS = [
+  ['mayorVisitsOn', 0, 'civic.55 the Mayor visits what happened this week (games, community events, schools, top businesses): 1 on, 0 off', 0, 1, true],
+  ['mayorVisitsPerCycle', 2, 'civic.55 how many visits the Mayor makes a week', 0, 7, true],
+  ['mayorVisitTopBiz', 10, 'civic.55 the top businesses by Annual_Revenue she may visit (her own employer left out)', 1, 50, true],
+  ['mayorVisitSchoolLift', 0.05, 'civic.55 a school visit lifts its neighborhood\'s school drift by this the next Cycle, and half of it the one after', 0, 0.5, false],
+  ['mayorVisitBizPp', 0.5, 'civic.55 a business visit adds this (growth points) to its event term the next Cycle, inside bizEventCap', 0, 2, false],
+  ['mayorVisitBondStep', 1, 'civic.55 a visit steps the Mayor\'s bond with the citizen she met by this (cap 10)', 0, 5, false],
+  ['mayorVisitBondStart', 3, 'civic.55 a visit with no bond between them makes a professional bond at this strength', 1, 10, false]
+];
+
+function ensureCivic55VisitConfig_(ss) {
+  if (!ss) throw new Error('civic.55 visit config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('civic.55 visit config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), CIVIC55_VISIT_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), CIVIC55_VISIT_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('civic.55 visit config: post-write verification failed');
+  }
+  Logger.log('civic.55 visit config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 var ENGINE176_CONFIG_SEEDS = [
   ['dialFrictionRentBurden', 50, 'engine.176 rent as % of household income above which an unbuffered renter takes a pressure tag (Friction, then Strain) — the negative pole from a cause', 10, 90, false],
   ['dialSetbackLossPct', 5, 'engine.176 a lost casino stake at/over this % of the citizen\'s net worth logs [Setback] instead of the ordinary [Casino] loss line', 1, 50, false],

@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-17",
   "generator": "scripts/stubEngine.js",
-  "filesScanned": 187,
-  "functionsMapped": 2019,
+  "filesScanned": 188,
+  "functionsMapped": 2035,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -32,6 +32,8 @@
         "phase05-citizens/crimeVictimEngine.js::runCrimeVictimPass_",
         "phase05-citizens/judicialLifecycle.js::cityCourtRevenue_",
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitLift_",
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_",
         "phase05-citizens/runAsUniversePipeline.js::runAsUniversePipeline_",
         "phase05-citizens/runCareerEngine.js::runCareerEngine_",
         "phase05-citizens/runCivicRoleEngine.js::runCivicRoleEngine_",
@@ -735,6 +737,8 @@
         "phase05-citizens/judicialLifecycle.js::runJudicialLifecycle_",
         "phase05-citizens/maneuverEngine.js::maneuverAimRowFacts_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitLift_",
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_",
         "phase05-citizens/migrationTrackingEngine.js::processMigrationTracking_",
         "phase05-citizens/neighborhoodTrajectoryEngine.js::processNeighborhoodTrajectory_",
         "phase05-citizens/processAdvancementIntake.js::processAdvancementIntake_",
@@ -1814,6 +1818,7 @@
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase05-citizens/bondEngine.js::updateExistingBonds_",
         "phase05-citizens/generationalWealthEngine.js::processBankRate_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitLift_",
         "phase05-citizens/updateCivicApprovalRatings.js::hoodMoodEma_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
         "phase06-analysis/applyCivicLoadIndicator.js::applyCivicLoadIndicator_",
@@ -2305,6 +2310,7 @@
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generationalWealthEngine.js::businessProfit_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_",
         "phase05-citizens/runHouseholdEngine.js::runHouseholdEngine_",
         "phase06-analysis/economicRippleEngine.js::calculateNeighborhoodEconomies_",
         "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_",
@@ -2554,7 +2560,8 @@
         "phase02-world-state/applySportsSeason.js::applySportsSeason_"
       ],
       "readers": [
-        "phase02-world-state/applySportsSeason.js::applySportsSeason_"
+        "phase02-world-state/applySportsSeason.js::applySportsSeason_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_"
       ]
     },
     "sportsFeedEntries": {
@@ -2616,7 +2623,6 @@
         "phase02-world-state/applyWeatherModel.js::applyWeatherModel_"
       ],
       "readers": [
-        "phase02-world-state/applyWeatherModel.js::applyWeatherModel_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
@@ -3093,6 +3099,7 @@
       ],
       "readers": [
         "phase04-events/buildCityEvents.js::buildCityEvents_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_",
         "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_",
         "phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_",
         "phase08-v3-chicago/v3preLoader.js::v3PreloadContext_",
@@ -3185,6 +3192,7 @@
       "readers": [
         "phase04-events/chaosCarsEngine.js::runChaosEvent_",
         "phase04-events/chaosCarsEngine.test.js::reset",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateCitizensEvents.js::transitChaosTrainHoods_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
@@ -3254,7 +3262,8 @@
         "phase04-events/faithEventsEngine.js::runFaithEventsEngine_"
       ],
       "readers": [
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitVenues_"
       ]
     },
     "engine299": {
@@ -3347,6 +3356,7 @@
         "phase05-citizens/bondEngine.js::runBondEngine_",
         "phase05-citizens/bondPersistence.js::loadRelationshipBonds_",
         "phase05-citizens/bondPersistence.js::purgeInactiveBonds_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitBond_",
         "phase05-citizens/processAdvancementIntake.js::seedEmergenceBonds_",
         "phase05-citizens/seedRelationBondsv1.js::seedRelationshipBonds_"
       ],
@@ -3389,6 +3399,7 @@
         "phase05-citizens/bondPersistence.js::purgeInactiveBonds_",
         "phase05-citizens/bondPersistence.js::saveRelationshipBonds_",
         "phase05-citizens/householdFormationEngine.js::processDivorces_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitBond_",
         "phase05-citizens/processAdvancementIntake.js::processAdvancementIntake_",
         "phase05-citizens/processAdvancementIntake.js::seedEmergenceBonds_",
         "phase05-citizens/runRelationshipEngine.js::getCitizenBonds_",
@@ -3577,7 +3588,8 @@
         "phase05-citizens/bondEngine.js::bondExists_",
         "phase05-citizens/bondEngine.js::runBondEngine_",
         "phase05-citizens/bondPersistence.js::loadRelationshipBonds_",
-        "phase05-citizens/bondPersistence.js::saveRelationshipBonds_"
+        "phase05-citizens/bondPersistence.js::saveRelationshipBonds_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitBond_"
       ]
     },
     "cycleActiveCitizens": {
@@ -3691,6 +3703,7 @@
         "phase05-citizens/bondEngine.js::saveV3BondsToLedger_",
         "phase05-citizens/bondPersistence.js::saveRelationshipBonds_",
         "phase05-citizens/householdFormationEngine.js::processDivorces_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitBond_",
         "phase05-citizens/updateCivicApprovalRatings.js::demotionGrudge_"
       ]
     },
@@ -4124,6 +4137,48 @@
         "phase05-citizens/maneuverEngine.js::maneuverStoreAimAtDrain_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
         "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ]
+    },
+    "mayorVisitLift": {
+      "writers": [
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitLift_"
+      ],
+      "readers": [
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitCarryOut_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitLift_"
+      ]
+    },
+    "mayorVisitCarryOut": {
+      "writers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ],
+      "readers": [
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitCarryOut_",
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ]
+    },
+    "mayorVisitEclDraws": {
+      "writers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ],
+      "readers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ]
+    },
+    "mayorVisitResult": {
+      "writers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ],
+      "readers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ]
+    },
+    "mayorVisits": {
+      "writers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
+      ],
+      "readers": [
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_"
       ]
     },
     "neighborhoodTrajectory": {
@@ -5126,6 +5181,7 @@
       "writers": [],
       "readers": [
         "phase01-config/engine94SheetContract.js::ensureCivic51Config_",
+        "phase01-config/engine94SheetContract.js::ensureCivic55VisitConfig_",
         "phase01-config/engine94SheetContract.js::ensureEngine133Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine135Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine148Config_",
@@ -5183,6 +5239,7 @@
         "phase05-citizens/civicInitiativeEngine.js::lookupAuthoringSeat_",
         "phase05-citizens/generateCivicModeEvents.js::buildOfficeLookup_",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
+        "phase05-citizens/mayorVisitEngine.js::mayorVisitPopIdFromOffice_",
         "phase05-citizens/runCivicRoleEngine.js::civicRoleApprovalByPop_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
         "phase05-citizens/updateCivicLedgerFactions.js::getCouncilStateFromLedger_",
@@ -5290,6 +5347,7 @@
         "phase05-citizens/judicialLifecycle.js::judicialSettleFine_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleLostPay_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_",
         "phase05-citizens/migrationTrackingEngine.js::processRelocations_",
         "phase05-citizens/migrationTrackingEngine.js::processSettledInCheck_",
         "phase05-citizens/processAdvancementIntake.js::applyTierLadderState_",
@@ -5333,6 +5391,7 @@
         "phase05-citizens/judicialLifecycle.js::judicialSettleFine_",
         "phase05-citizens/judicialLifecycle.js::judicialSettleLostPay_",
         "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "phase05-citizens/mayorVisitEngine.js::runMayorVisits_",
         "phase05-citizens/migrationTrackingEngine.js::processRelocations_",
         "phase05-citizens/migrationTrackingEngine.js::processSettledInCheck_",
         "phase05-citizens/processAdvancementIntake.js::applyTierLadderState_",

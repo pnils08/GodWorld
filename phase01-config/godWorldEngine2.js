@@ -614,6 +614,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine396Config_(ss);  // engine.396 the private path's school score; the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
     ensureEngine393Config_(ss);  // engine.393 careLinePoolsOn (seeded 0 = off), same self-arm contract
     ensureEngine374Config_(ss);  // engine.374 weather by WeatherZone: fog reach, own spread, each zone's band edges, same self-arm contract
+    ensureCivic55VisitConfig_(ss); // civic.55 the Mayor's visits (seeded 0 = off), same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet
@@ -850,6 +851,8 @@ function runWorldCycleLocked_(ss, fire) {
   // Food READS S.nightlifeVolume; Famous/EveningMedia READ S.eveningSports
   // CitySystems READS S.nightlife, S.eveningSports, S.cityEvents (all three)
   safePhaseCall_(ctx, 'Phase7-CityEvents', function() { buildCityEvents_(ctx); });
+  // civic.55 T3: the Mayor visits what happened this week — after the city events exist, before the Phase 10 pulse fold and bond save
+  safePhaseCall_(ctx, 'Phase7-MayorVisits', function() { runMayorVisits_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Nightlife', function() { buildNightlife_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Sports', function() { buildEveningSportsAndStreaming_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Food', function() { buildEveningFood_(ctx); });
@@ -2590,6 +2593,8 @@ function runCyclePhases_(ctx) {
   // Food READS S.nightlifeVolume; Famous/EveningMedia READ S.eveningSports
   // CitySystems READS S.nightlife, S.eveningSports, S.cityEvents (all three)
   safePhaseCall_(ctx, 'Phase7-CityEvents', function() { buildCityEvents_(ctx); });
+  // civic.55 T3: the Mayor visits what happened this week — after the city events exist, before the Phase 10 pulse fold and bond save
+  safePhaseCall_(ctx, 'Phase7-MayorVisits', function() { runMayorVisits_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Nightlife', function() { buildNightlife_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Sports', function() { buildEveningSportsAndStreaming_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Food', function() { buildEveningFood_(ctx); });

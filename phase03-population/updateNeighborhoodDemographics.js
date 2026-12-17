@@ -926,6 +926,7 @@ function driftNeighborhoodEducation_(ctx, demographics) {
   var crimeBy = (S.crimeMetrics && S.crimeMetrics.byNeighborhood) || {};
   var initEff = S.initiativeNeighborhoodEffects || {};
   var standing = S.schoolStandingLift || {}; // engine.396: a standing school's lift (Phase 2) — moves quality, never grows Funding
+  var mayorSchool = (typeof mayorVisitLift_ === 'function') ? mayorVisitLift_(ctx).school : {}; // civic.55 T3: her school visits, like a standing school's lift
   var hoods = [];
   for (var h in demographics) if (demographics.hasOwnProperty(h) && demographics[h].education) hoods.push(h);
   if (!hoods.length) { S.schoolDrift = {}; return { drifted: 0, hoods: 0 }; }
@@ -954,7 +955,7 @@ function driftNeighborhoodEducation_(ctx, demographics) {
     var causes = {
       crime: -(crimeRel - 1),
       funding: (fundRel - 1) * cfg.fundingWeight,
-      initiative: (initiative + (Number(standing[hood]) || 0)) * cfg.initiativeWeight
+      initiative: (initiative + (Number(standing[hood]) || 0) + (Number(mayorSchool[hood]) || 0)) * cfg.initiativeWeight
     };
     // engine.396 ("Hold it, with a floor"): the level money pulls toward never reads under the floor
     var fundingLevel = Math.max(cfg.fundingFloor, 7.5 + 5 * (fundRel - 1));

@@ -110,14 +110,13 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat from the molds, same tools. Selena on main 12-16, first live Tue 2026-12-22. Next: Marbury's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
 | pipeline.137 | Jax the paper's counterweight: job paragraph + the week's paper, sports, evening, UNDOCKED on his record (12-17). Read Wed 2026-12-23 18:15, he grades | in-progress | research-build | [[../plans/2026-12-17-jax-the-counterweight]] |
-| civic.55 | Mayor in the council game: T1/T2 @296, T4 @297 live; read C121, C122. Next: T3 visits (built, off) — load lines, bench, switch | in-progress | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
+| civic.55 | Mayor in the council game: T1/T2 @296, T4 @297 live; read C121, C122. T3 visits on main (off), agy fold in, 35 lines; bench running | in-progress | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.413 | agy's feelings-vs-events audit, read whole: contradictions, feelings, postures; its 12-17 cut reverted. Plan at pickup, each change shown | ready | engine-sheet | `output/antigravity/2026-12-16-review-engine-feelings-vs-events.md` |
-| engine.414 | Council tick + Mara tests moved to civic.52's order (hall before the fire): tick 76/76, Mara 48/48 | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c120_gaps.md` |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

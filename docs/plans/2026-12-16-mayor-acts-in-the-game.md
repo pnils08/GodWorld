@@ -151,3 +151,5 @@ None.
 - 2026-12-17 — All four mayor shapes approved (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.
 
 - 2026-12-16 — Mapped (es). Weekly-act design rejected; "in the city's week" read held on "Who knows". Waits on his word.
+
+- 2026-12-17 (S876, engine-sheet): T3 agy review folded (5 findings: dial-neutral tag, open businesses only, child areas fold to parent, off means off, execution tests). Lines 35 (33 + two reworded to "family", word for word; five flagged stay out — no data to weigh them). Landed on main at f574e0d1c, seeded off (no repo copies, ruled 12-17). Bench on PROD stage 164 running.

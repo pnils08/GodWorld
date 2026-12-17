@@ -293,6 +293,8 @@ function applyInitiativeImplementationEffects_(ctx) {
   var iMoldImpl = findImplCol_(headers, ['Mold']);
   var iVoteCycleImpl = findImplCol_(headers, ['VoteCycle']);
   var iMayoralCycleT = findImplCol_(headers, ['MayoralActionCycle']);   // civic.56: when it was signed
+  var iOverrideOutcomeImpl = findImplCol_(headers, ['OverrideOutcome']);     // civic.55: the council carried her veto
+  var iOverrideVoteCycleImpl = findImplCol_(headers, ['OverrideVoteCycle']);
   var motionsLanded = 0;
   // civic.51 M16: what each motion landed this fire, for the approval step (Phase 5, the same fire) — the
   // strength Phase 2 really applied, the share paid included. Rebuilt every fire; never carried.
@@ -452,7 +454,11 @@ function applyInitiativeImplementationEffects_(ctx) {
         status: status, mold: iMoldImpl !== -1 ? row[iMoldImpl] : '',
         voteCycle: iVoteCycleImpl !== -1 ? row[iVoteCycleImpl] : '', cycle: implCycle,
         budgetTotal: iBudgetTotal !== -1 ? row[iBudgetTotal] : '',
-        budgetRemaining: iBudgetRemaining !== -1 ? row[iBudgetRemaining] : ''
+        budgetRemaining: iBudgetRemaining !== -1 ? row[iBudgetRemaining] : '',
+        // civic.55: a pass the Mayor's signature governs lands from when she signed (or the council carried her veto)
+        mayoral: iMayoral !== -1 ? row[iMayoral] : '', mayoralCycle: iMayoralCycleT !== -1 ? row[iMayoralCycleT] : '',
+        overrideOutcome: iOverrideOutcomeImpl !== -1 ? row[iOverrideOutcomeImpl] : '',
+        overrideVoteCycle: iOverrideVoteCycleImpl !== -1 ? row[iOverrideVoteCycleImpl] : ''
       });
       if (mPlan.error) {
         var mErr = new Error('applyInitiativeImplementationEffects_: motion "' + name + '" — ' + mPlan.error);
@@ -1547,7 +1553,11 @@ function planMotionEffect_(cfg, r) {
   if (!mold) return { active: false, error: 'Mold "' + key + '" is not on World_Config' };
   var vc = Number(String(r.voteCycle == null ? '' : r.voteCycle).trim());
   if (!(vc >= 1) || Math.floor(vc) !== vc) return { active: false, error: 'voted with no VoteCycle' };
-  var age = Number(r.cycle) - vc;
+  // civic.55: the run counts from the landing start — VoteCycle, or when the Mayor signed / the council carried
+  // her veto; 0 = a pass still waiting on her, nothing lands and nothing is charged
+  var start = civicMotionStart_(cfg, r);
+  if (!(start >= 1)) return out;
+  var age = Number(r.cycle) - start;
   if (!(age >= 1 && age <= mold.run)) return out;
   var fade = 1 - ((age - 1) / mold.run) * 0.8;
   var passed = st === 'passed';

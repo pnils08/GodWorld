@@ -826,6 +826,10 @@ var CIVIC51_NUMBER_SEEDS = [
   ['civicMotionFloorCycles', 6, 'civic.51: a motion not voted within this many Cycles of its proposal leaves the floor (closed, nothing lands); 0 = it waits without end', 0, 52, true],
   ['civicMotionsOn', 0, 'civic.51: 1 = the council floor is open — seats propose motions by mold and the hourly tick collects their ballots; 0 = closed (the engine still counts any motion row already on the tracker)', 0, 1, true],
   ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true],
+  // civic.55: the mayor signs or vetoes a passed motion; a veto goes back to the council. Seeded off.
+  ['civicMayorSignOn', 0, 'civic.55: 1 = a motion the council passes lands only once the Mayor signs it (or the council carries her veto); 0 = it lands as passed, as before', 0, 1, true],
+  ['civicMayorSignFromCycle', 0, 'civic.55: the first VoteCycle the Mayor is asked about — a motion voted earlier lands unsigned; 0 = never', 0, 100000, true],
+  ['civicMotionOverrideVotes', 6, 'civic.55: council YES ballots that carry a Mayor\'s veto; short of it the motion closes, nothing lands', 1, 9, true],
   // civic.51 M20 (builder 2026-12-01: "some will become ever present … not just a cute vote game with bumps and drags")
   ['civicStandStartCycle', 0, 'civic.51 M20: the first Cycle standing things are in force — a standing program is read at its last working phase (never a failing word) and carried by the city once its own money is short; a passed motion stands up as a place when its run is over; 0 = off', 0, 100000, true],
   // civic.51 M11 (builder 2026-11-30 "make shopping touch retail, dont settle for misalignment"; 2026-12-01 "Build it"):
@@ -846,6 +850,9 @@ var CIVIC51_NUMBER_SEEDS = [
   ['approvalMotionLandingFloor', 0, 'civic.51 M16: the landing strength (0-1, faded, the share paid included) under which a motion no longer moves its proposer\'s approval', 0, 1, false],
   ['approvalMotionPassed', 0, 'civic.51 M16: approval the proposing seat gains the Cycle its motion passes the vote; 0 = off', 0, 10, true],
   ['approvalNoBallot', 0, 'civic.51 M16: approval a council seat loses for each motion dated for this Cycle\'s vote that it cast no ballot on (an abstention is a ballot); 0 = off', 0, 10, true],
+  // civic.55: the Mayor's approval follows what she signs; seeded 0 = off, like M16's
+  ['approvalMayorSignLanding', 0, 'civic.55: approval the Mayor gains each Cycle a motion she signed lands at approvalMotionLandingFloor strength or more; 0 = off', 0, 10, true],
+  ['approvalMayorOverridden', 0, 'civic.55: approval the Mayor loses the Cycle the council carries her veto; 0 = off', 0, 10, true],
   ['approvalNoShow', 0, 'civic.51 M16: approval the Mayor or a council seat loses for a Cycle with none of their words in the job on record on any day but the Sunday sitting; 0 = off', 0, 10, true]
 ];
 
@@ -934,9 +941,46 @@ function civicMolds_(ctx) {
   if (!(fail >= -1 && fail <= 0)) throw new Error('civic.51: World_Config civicMoldFailFactor missing or outside -1..0');
   if (!(need >= 1 && need <= 9 && Math.floor(need) === need)) throw new Error('civic.51: World_Config civicMotionVotesNeeded missing or not 1..9');
   if (!(floorCycles >= 0 && floorCycles <= 52 && Math.floor(floorCycles) === floorCycles)) throw new Error('civic.51: World_Config civicMotionFloorCycles missing or not 0..52');
-  var out = { molds: molds, failFactor: fail, votesNeeded: need, floorCycles: floorCycles };
+  var out = { molds: molds, failFactor: fail, votesNeeded: need, floorCycles: floorCycles, sign: civicMayorSignConfig_(source) };
   if (ctx) ctx._civicMolds = out;
   return out;
+}
+
+/**
+ * civic.55 — the mayor signs or vetoes what the floor passes. World_Config civicMayorSignOn (1 = on),
+ * civicMayorSignFromCycle (the first VoteCycle she is asked about; 0 = never), civicMotionOverrideVotes
+ * (council YES that carry a veto). Absent or off: { on: false } and every motion lands as before.
+ */
+function civicMayorSignConfig_(source) {
+  var on = Number(source && source.civicMayorSignOn) === 1;
+  var from = Number(source && source.civicMayorSignFromCycle);
+  if (!on) return { on: false, from: 0, overrideVotes: 0 };
+  if (!(from >= 1 && Math.floor(from) === from)) throw new Error('civic.55: World_Config civicMayorSignOn is 1 but civicMayorSignFromCycle is not a Cycle (>= 1)');
+  var ov = Number(source.civicMotionOverrideVotes);
+  if (!(ov >= 1 && ov <= 9 && Math.floor(ov) === ov)) throw new Error('civic.55: World_Config civicMotionOverrideVotes missing or not 1..9');
+  return { on: true, from: from, overrideVotes: ov };
+}
+
+/** civic.55 — does the mayor's signature govern this motion? Only with the switch on and a vote on or after the from-cycle. */
+function civicMotionSignGated_(cfg, voteCycle) {
+  var sg = cfg && cfg.sign;
+  return !!(sg && sg.on && sg.from >= 1 && Number(voteCycle) >= sg.from);
+}
+
+/**
+ * civic.55 — the Cycle a voted motion's run counts from. A failed motion, or any motion the signature does not
+ * govern: its VoteCycle (as before). A governed pass: MayoralActionCycle once signed, OverrideVoteCycle once the
+ * council carried a veto; 0 while it waits on her (nothing lands). r: { status, voteCycle, mayoral,
+ * mayoralCycle, overrideOutcome, overrideVoteCycle }. Pure.
+ */
+function civicMotionStart_(cfg, r) {
+  var vc = Number(String(r.voteCycle == null ? '' : r.voteCycle).trim());
+  var st = String(r.status == null ? '' : r.status).trim().toLowerCase();
+  if (st !== 'passed' || !civicMotionSignGated_(cfg, vc)) return vc;
+  var whole = function (v) { var n = Number(String(v == null ? '' : v).trim()); return n >= 1 && Math.floor(n) === n ? n : 0; };
+  if (String(r.mayoral == null ? '' : r.mayoral).trim().toLowerCase() === 'signed') return whole(r.mayoralCycle);
+  if (String(r.overrideOutcome == null ? '' : r.overrideOutcome).trim().toUpperCase() === 'PASSED') return whole(r.overrideVoteCycle);
+  return 0;
 }
 
 // engine.356 gaps (builder 2026-11-21 "Go on these"): crime reads against the city's middle in the hood

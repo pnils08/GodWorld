@@ -249,7 +249,7 @@ function civicStandUp_(ctx, row, ix, cycle, moldKey, mold, stand) {
 function civicMotionStep_(ctx, row, ix, cycle) {
   var out = { changed: false };
   var st = String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase();
-  if (st !== 'proposed' && st !== 'pending-vote' && st !== 'passed' && st !== 'failed') return out;
+  if (st !== 'proposed' && st !== 'pending-vote' && st !== 'passed' && st !== 'failed' && st !== 'vetoed') return out;
   if (ix.ballots < 0 || ix.mold < 0) { out.error = 'the tracker has no Ballots / Mold column'; return out; }
   var cfg = civicMolds_(ctx);
   var moldKey = String(row[ix.mold] == null ? '' : row[ix.mold]).trim().toLowerCase();
@@ -257,10 +257,37 @@ function civicMotionStep_(ctx, row, ix, cycle) {
   if (!mold) { out.error = 'Mold "' + moldKey + '" is not on World_Config'; return out; }
   var voteCycle = civicCycleCell_(row[ix.voteCycle]).n;
 
+  // civic.55: a veto goes back to the council — its override ballots are counted on OverrideVoteCycle.
+  if (st === 'vetoed') {
+    if (!civicMotionSignGated_(cfg, voteCycle)) return out;   // switch off: a vetoed motion is left as it is
+    return civicMotionOverrideStep_(ctx, row, ix, cycle, cfg, voteCycle);
+  }
+  // civic.55: the Cycle the run counts from — VoteCycle, or (a pass the signature governs) when she signed or the
+  // council carried her veto; 0 while she has not answered.
+  var start = civicMotionStart_(cfg, {
+    status: st, voteCycle: voteCycle,
+    mayoral: ix.mayoral >= 0 ? row[ix.mayoral] : '', mayoralCycle: ix.mayoralCycle >= 0 ? row[ix.mayoralCycle] : '',
+    overrideOutcome: ix.overrideOutcome >= 0 ? row[ix.overrideOutcome] : '', overrideVoteCycle: ix.overrideVoteCycle >= 0 ? row[ix.overrideVoteCycle] : ''
+  });
+
+  if (st === 'passed' && voteCycle > 0 && !start) {
+    // a pass she has not answered: nothing lands; past the floor window it closes (approved 2026-12-17)
+    if (cfg.floorCycles > 0 && cycle - voteCycle > cfg.floorCycles) {
+      row[ix.status] = 'resolved';
+      if (ix.outcome >= 0) row[ix.outcome] = 'LAPSED-UNSIGNED';
+      if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+      if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': passed at C' + voteCycle +
+        ' and never signed or vetoed by the Mayor in ' + (cycle - voteCycle) + ' Cycles — closed, nothing landed.');
+      out.changed = true;
+      out.log = 'motion unsigned ' + (cycle - voteCycle) + ' Cycles (limit ' + cfg.floorCycles + ') -> resolved';
+    }
+    return out;
+  }
+
   if (st === 'passed' || st === 'failed') {
     // civic.51 M20 (3): a motion that has stood up is a place now — it is never closed here, switch on or off.
     if (st === 'passed' && ix.stage >= 0 && String(row[ix.stage] == null ? '' : row[ix.stage]).trim() === 'Standing') return out;
-    if (voteCycle > 0 && cycle - voteCycle >= mold.run) {
+    if (start > 0 && cycle - start >= mold.run) {
       // civic.51 M20 (3) (builder 2026-12-01: "some initiatives will be short lived , some will become ever present"):
       // a passed motion whose kind leaves a place stands up when its run is over, instead of closing. Off (World_Config
       // civicStandStartCycle 0), a kind with no stand row (an event), a fail, or a pass the city paid nothing toward:
@@ -282,7 +309,7 @@ function civicMotionStep_(ctx, row, ix, cycle) {
       if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
       if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': its ' + mold.run + '-Cycle run is over.');
       out.changed = true;
-      out.log = 'motion run over (' + st + ' at C' + voteCycle + ', run ' + mold.run + ') -> resolved';
+      out.log = 'motion run over (' + st + ' at C' + voteCycle + (start !== voteCycle ? ', landing from C' + start : '') + ', run ' + mold.run + ') -> resolved';
     }
     return out;
   }
@@ -330,6 +357,51 @@ function civicMotionStep_(ctx, row, ix, cycle) {
   out.changed = true;
   out.log = 'motion ' + (passed ? 'PASSED ' : 'FAILED ') + tally.yes + '-' + tally.no + ' by recorded ballots';
   return out;
+}
+
+/**
+ * civic.55 — a vetoed motion at its override vote. The council's override ballots (OverrideBallots, the nine
+ * seats) are counted once OverrideVoteCycle is this fire or behind it: civicMotionOverrideVotes YES carry it —
+ * Status back to passed, OverrideOutcome PASSED, its run counts from this fire. Held and short: closed
+ * (resolved, Outcome VETOED), nothing lands, no failed line. Too few ballots with a seat still to hear from:
+ * it waits (the floor re-dates it), and past the floor window from its vote it closes as vetoed.
+ */
+function civicMotionOverrideStep_(ctx, row, ix, cycle, cfg, voteCycle) {
+  var out = { changed: false };
+  if (ix.overrideBallots < 0 || ix.overrideVoteCycle < 0) { out.error = 'vetoed, and the tracker has no OverrideBallots / OverrideVoteCycle column'; return out; }
+  var tally = civicCountBallots_(row[ix.overrideBallots]);
+  if (tally.error) { out.error = 'override ballots: ' + tally.error; return out; }
+  var need = cfg.sign.overrideVotes;
+  var ovc = civicCycleCell_(row[ix.overrideVoteCycle]).n;
+  var short = tally.yes < need && tally.yes + tally.no + tally.abstain < 9;
+  var close = function (why, logLine) {
+    row[ix.status] = 'resolved';
+    if (ix.outcome >= 0) row[ix.outcome] = 'VETOED';
+    if (ix.overrideOutcome >= 0) row[ix.overrideOutcome] = 'FAILED';
+    if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+    if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': ' + why);
+    out.changed = true; out.log = logLine;
+    return out;
+  };
+  if (cfg.floorCycles > 0 && voteCycle >= 1 && cycle - voteCycle > cfg.floorCycles && (!(ovc >= 1 && ovc <= cycle) || short)) {
+    return close('the veto stands — no override vote held in ' + (cycle - voteCycle) + ' Cycles. ' + tally.rollCall,
+      'veto stands: override not held in ' + (cycle - voteCycle) + ' Cycles -> resolved');
+  }
+  if (!(ovc >= 1 && ovc <= cycle)) return out;
+  if (short) { out.log = 'override not held: ' + tally.yes + ' yes, ' + need + ' needed, seats still to answer'; return out; }
+  if (tally.yes >= need) {
+    row[ix.status] = 'passed';
+    if (ix.overrideOutcome >= 0) row[ix.overrideOutcome] = 'PASSED';
+    row[ix.overrideVoteCycle] = cycle;
+    if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+    if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': the council overrode the Mayor\'s veto ' +
+      tally.yes + '-' + tally.no + '. ' + tally.rollCall);
+    out.changed = true;
+    out.log = 'veto OVERRIDDEN ' + tally.yes + '-' + tally.no;
+    return out;
+  }
+  return close('the veto stands — override ' + tally.yes + '-' + tally.no + ', ' + need + ' needed. ' + tally.rollCall,
+    'veto stands ' + tally.yes + '-' + tally.no + ' (' + need + ' needed) -> resolved');
 }
 
 function civicAppendLine_(cell, line) {
@@ -603,7 +675,10 @@ function runCivicInitiativeEngine_(ctx) {
         notes: iNotes, lastUpdated: iLastUpdated, ballots: idx('Ballots'), mold: idx('Mold'), proposedCycle: idx('ProposedCycle'),
         // M20 (3): what the stand-up reads and writes
         stage: idx('Stage'), lastStageChange: idx('LastStageChangeCycle'), bizId: idx('BizID'), openSlots: idx('OpenTrackedSlots'),
-        hoods: iAffectedNeighborhoods, budgetTotal: idx('BudgetTotal'), budgetRemaining: idx('BudgetRemaining')
+        hoods: iAffectedNeighborhoods, budgetTotal: idx('BudgetTotal'), budgetRemaining: idx('BudgetRemaining'),
+        // civic.55: her signature, and the council's answer to a veto
+        mayoral: idx('MayoralAction'), mayoralCycle: idx('MayoralActionCycle'), overrideBallots: idx('OverrideBallots'),
+        overrideVoteCycle: idx('OverrideVoteCycle'), overrideOutcome: idx('OverrideOutcome')
       }, cycle);
       if (motionStep.error) {
         var motionErr = new Error('civicInitiativeEngine: ' + (initId || name) + ' — ' + motionStep.error + '; this motion is not processed this fire');

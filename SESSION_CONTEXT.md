@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** infrastructure.21 → Wed 12-16 reads: Rachel+Nia first credit runs (06:15, via anthropic) and the 18:15 headline cut; Mike grades writers, plan §Read and grade. pipeline.135 → first pool-tier wake. pipeline.114 → Jax 12-16 (+ markup check). pipeline.126 → Marbury's SEAT.md to him.
 
-**NEXT[engine-sheet]:** pipeline.136 — role review of the engine audit, world summary, desk signal (kept); reader maps out, then the picture to him for per-reader rulings. Open calls with him: Initiative_tracker case rename before C121; the 44 crons paused 12-16.
+**NEXT[engine-sheet]:** pipeline.136 done (audit + summary kept as built). Waiting on his direct word: rename live Initiative_tracker back to Initiative_Tracker, and civic.55 back from BACKLOG (both relayed by research-build). Next job: ask him.

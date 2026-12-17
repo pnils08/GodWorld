@@ -109,6 +109,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat from the molds, same tools. Selena on main 12-16, first live Tue 2026-12-22. Next: Marbury's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky, kept per hood, to Noah. Opus building on branch e374-hood-weather 12-17, not merged | in-progress | research-build | `docs/archive/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
+| pipeline.137 | Jax the paper's counterweight: job paragraph + the week's paper, sports, evening, UNDOCKED on his record (12-17). Read Wed 2026-12-23 18:15, he grades | in-progress | research-build | [[../plans/2026-12-17-jax-the-counterweight]] |
 | civic.55 | The mayor plays the council game (approved 12-17): signs/vetoes, holds the purse, shows up where it happened, proposes city-wide. Next: Task 0 map | in-progress | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
 
 ## 4. Queue — ruled, not started (ready)

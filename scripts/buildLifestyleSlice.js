@@ -154,4 +154,5 @@ const sitsOutWhenEmpty = true;
 const W = K.wire(SEAT);
 if (require.main === module) W.main();
 module.exports = { SEAT, sitsOutWhenEmpty, loadSlice: W.load, buildLifestyleSlice: W.build, writeLifestyleSlice: W.write, loadLifestyleSlice: W.load,
-  isLifestyleSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment: W.enrichAssignment, slicePaths: W.paths };
+  isLifestyleSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment: W.enrichAssignment, slicePaths: W.paths,
+  summaryLines, sectionRows, eveningSnapshotFacts, gameNightFacts };   // pipeline.137: Jax's record reads the same evening

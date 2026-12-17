@@ -108,18 +108,20 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | infrastructure.21 | Model map by class. Reads: Thu 2026-12-17 18:15 cut + credit (Anthony, Hal), Nia's next piece, Fri 12-18 food trial, Tue 12-22 Rachel | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat from the molds, same tools. Selena on main 12-16, first live Tue 2026-12-22. Next: Marbury's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
+| engine.374 | Weather by neighborhood: built + agy fold on e374-hood-weather (picture ok 12-17). Next: sandbox A/B, then PROD | in-progress | research-build | [[../plans/2026-12-17-engine-374-weather-by-neighborhood]] |
+| pipeline.137 | Jax the paper's counterweight: job paragraph + the week's paper, sports, evening, UNDOCKED on his record (12-17). Read Wed 2026-12-23 18:15, he grades | in-progress | research-build | [[../plans/2026-12-17-jax-the-counterweight]] |
+| civic.55 | The mayor plays the council game (approved 12-17): signs/vetoes, holds the purse, shows up where it happened, proposes city-wide. Next: Task 0 map | in-progress | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| civic.55 | The mayor acts in the game. Mapped 12-16: nothing she decides changes the sim; weekly act rejected, next read 'Who knows'. Waits on his word | ready | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
+| engine.413 | agy's feelings-vs-events audit, read whole: contradictions, feelings, postures; its 12-17 cut reverted. Plan at pickup, each change shown | ready | engine-sheet | `output/antigravity/2026-12-16-review-engine-feelings-vs-events.md` |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 | infrastructure.19 | Oakland week flight. Who was seen: engine tag LIVE @278, page section on by default (yes 12-13). Next: C120 read at the publish | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
-| engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/plans/2026-12-17-engine-374-weather-by-neighborhood.md` |
 | engine.382 | Tenant fund for the priced-out: dropped 12-14 — no one is priced out (rulings 12-12, 12-14) | wontfix | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.383 | Pressure eases with an initiative: dropped 12-14 — pressure is housing demand since 12-12 | wontfix | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |
 | engine.401 | Bonds go deeper: plan + agy fold done; J12 cut-off tag LIVE @295 (stage 160), read C121. Cuts A → B0+B+C → D build after the C121 read | ready | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] §engine.401 design · `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` §3 |

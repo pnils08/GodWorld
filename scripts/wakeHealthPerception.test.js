@@ -133,7 +133,7 @@ const wp = sandbox.module.exports;
   }
   const wakeSrc = fs.readFileSync(path.join(__dirname, '..', 'lib', 'citizenWakePrompt.js'), 'utf8'); // pipeline.111: the B1 bias match text is built in the prompt builder now
   const bias = wakeSrc.match(/biasReadback\(c\.memReg,[\s\S]{0,400}?\)\);/);
-  assert('citizenWakePrompt.js: prescribed B1 bias opinions removed', /const opinions = '';/.test(wakeSrc));
+  assert('citizenWakePrompt.js: healthLine in B1 bias match text', !!bias && bias[0].includes('healthLine'));
 
   console.log('\n' + passed + ' passed, ' + failed + ' failed');
   if (failed > 0) process.exit(1);

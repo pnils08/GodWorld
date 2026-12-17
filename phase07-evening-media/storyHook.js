@@ -1353,7 +1353,17 @@ function storyHookEngine_(ctx) {
     if (arch === 'Striver') striverCount++;
   }
 
-  // Removed static Catalyst archetype count hook (fired in 0-event cycles).
+  // Catalyst-heavy neighborhoods might have more conflict
+  if (catalystCount >= 5) {
+    hooks.push(makeHook(
+      'COMMUNITY',
+      '',
+      1,
+      'Multiple Catalyst personalities active in the population. Watch for disruption, change, or volatility.',
+      null,
+      'archetype'
+    ));
+  }
 
   // Striver concentration suggests economic/career angles
   if (striverCount >= 8) {

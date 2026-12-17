@@ -425,7 +425,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
     if (!e || String(e.to || '').toUpperCase() !== c.popId) continue;
     const seemed = String(e.affect || '').toLowerCase();
     // engine.347: a Flat exchange showed no feeling — the line says they met and stops there
-    rippleLine = `You crossed paths with ${e.fromName || 'someone you know'} recently` + (!seemed || seemed === 'flat' ? '.' : `; they seemed ${seemed}.`);
+    rippleLine = `You crossed paths with ${e.fromName || 'someone you know'} recently` + (seemed === 'flat' ? '.' : `; they seemed ${seemed || 'preoccupied'}.`);
     rippleKeysHit.push(k);
     break; // one line max — texture, not a feed
   }

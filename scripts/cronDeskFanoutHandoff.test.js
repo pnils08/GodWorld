@@ -94,7 +94,7 @@ assert.deepStrictEqual(
     '--persona', 'freelance-firebrand',
     '--artifact-tag', 'packet-v2',
     '--provider', 'openrouter',
-    '--model', 'deepseek/deepseek-v4.1-flash-1017',   // infrastructure.21 media models (ruled 2026-12-14): Jax writes on DeepSeek V4.1
+    '--model', 'x-ai/grok-4.3',   // infrastructure.21 (ruled 2026-12-17 after his DeepSeek piece printed as tool-call markup): Jax writes on Grok 4.3
   ]
 );
 const sonnetSlug = 'anthropic-claude-sonnet-5-5';
@@ -168,7 +168,7 @@ assert.equal(liveContext.wakePackage.version, 'JAX-LEP2-4');
 assert.equal(stageRoute('civic', personaAssignment.persona, 'angle').model,
   'anthropic/claude-haiku-5.5');   // pipeline.119 2806a4b9d (TEST verdict, builder 2026-12-11): Jax's wake 1 Grok -> Haiku; wakes 2 and 3 stay Sonnet (was pipeline.111 "grok 1 sonnet 2 and 3")
 assert.equal(stageRoute('civic', personaAssignment.persona, 'write').model,
-  'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
+  'x-ai/grok-4.3');   // infrastructure.21 (ruled 2026-12-17 after his DeepSeek piece printed as tool-call markup)
 
 const jordanAssignment = {
   name: 'Jordan Velez',

@@ -1,0 +1,34 @@
+== a-c121-post
+  INIT-901 Status=passed Outcome=PASSED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -10000000
+  INIT-902 Status=passed Outcome=PASSED MayoralAction=signed MayoralActionCycle=120 OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -25000000
+  INIT-903 Status=vetoed Outcome=PASSED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome= Stage= | charges: none
+  INIT-904 Status=vetoed Outcome=PASSED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome= Stage= | charges: none
+  INIT-905 Status=passed Outcome=PASSED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -10000000
+== b-c121-post
+  INIT-901 Status=passed Outcome=PASSED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -10000000
+  INIT-902 Status=passed Outcome=PASSED MayoralAction=signed MayoralActionCycle=120 OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -25000000
+  INIT-903 Status=vetoed Outcome=PASSED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome= Stage= | charges: none
+  INIT-904 Status=vetoed Outcome=PASSED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome= Stage= | charges: none
+  INIT-905 Status=passed Outcome=PASSED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -10000000
+== c-c121-post
+  INIT-901 Status=passed Outcome=PASSED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: none
+  INIT-902 Status=passed Outcome=PASSED MayoralAction=signed MayoralActionCycle=120 OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -25000000
+  INIT-903 Status=passed Outcome=PASSED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome=PASSED Stage= | charges: none
+  INIT-904 Status=resolved Outcome=VETOED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome=FAILED Stage= | charges: none
+  INIT-905 Status=resolved Outcome=LAPSED-UNSIGNED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: none
+== c-c122-post
+  INIT-901 Status=passed Outcome=PASSED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: none
+  INIT-902 Status=passed Outcome=PASSED MayoralAction=signed MayoralActionCycle=120 OverrideVoteCycle= OverrideOutcome= Stage= | charges: C121 APPROPRIATION -25000000
+  INIT-903 Status=passed Outcome=PASSED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome=PASSED Stage= | charges: none
+  INIT-904 Status=resolved Outcome=VETOED MayoralAction=vetoed MayoralActionCycle=120 OverrideVoteCycle=121 OverrideOutcome=FAILED Stage= | charges: none
+  INIT-905 Status=resolved Outcome=LAPSED-UNSIGNED MayoralAction= MayoralActionCycle= OverrideVoteCycle= OverrideOutcome= Stage= | charges: none
+PASS 901 unsigned: held at C121, no charge
+PASS 902 signed C120: charged at C121
+PASS 903 6 YES: overridden at C121
+FAIL 903: no charge at C121, charged at C122 (run from the override)
+PASS 904 5 YES: veto stands
+PASS 905 unsigned past the window: lapsed
+PASS 901 still held at C122
+PASS the 14 older rows: b and c equal
+PASS b: the five keys seeded on World_Config
+READ FAIL 1

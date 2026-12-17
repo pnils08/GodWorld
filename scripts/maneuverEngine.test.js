@@ -54,7 +54,7 @@ console.log('the posture');
   assert('Founding has no bar below', M.maneuverLineNearBar_({ tier: 'Founding', score: 1, status: 'active' }, 5) === '');
   assert('a dormant line has no bar', M.maneuverLineNearBar_({ tier: 'Established', score: 31, status: 'dormant' }, 5) === '');
   assert('a missing key throws naming it', (() => { try { M.maneuverConfig_({ config: Object.assign({}, CFG, { maneuverClimbBar: '' }) }); return false; } catch (e) { return /maneuverClimbBar/.test(e.message); } })());
-  assert('the lines', M.maneuverLine_('climb', 'home', 'ambition') === '[Maneuver-Climb] the house first' &&
+  assert('the lines', M.maneuverLine_('climb', 'home', 'ambition') === '[Maneuver-Climb] playing to climb — the house first' &&
     M.maneuverLine_('retreat', 'home', 'debt') === '[Maneuver-Retreat] pulling in — the debt says so' &&
     M.maneuverLine_('retreat', 'tenure', 'standing') === "[Maneuver-Retreat] pulling in — the line's standing is near the bar" &&
     M.maneuverLine_('hold', 'establish', 'even') === '[Maneuver-Hold] settling — a place of their own first');
@@ -97,7 +97,7 @@ function ctxFor(rows, cfg, S) { return { config: Object.assign({ cycleCount: 106
   assert('Hu: no DialState — the TraitProfile face reads 67 → climb', bp['POP-8'].posture === 'climb' && bp['POP-8'].ambition === 67);
   const ada = JSON.parse(rows[0][H.indexOf('DialState')]);
   assert('DialState.maneuver written {p, g, a, c}', ada.maneuver && ada.maneuver.p === 'climb' && ada.maneuver.g === 'establish' && ada.maneuver.a === 76 && ada.maneuver.c === 106 && ada.base.drive === 80);
-  assert('the line on Ada + the log row', /\[Maneuver-Climb\] a place of their own first$/.test(rows[0][H.indexOf('LifeHistory')]) && appends.some(a => a.tab === 'LifeHistory_Log' && a.row[1] === 'POP-1' && a.row[3] === 'Maneuver-Climb'));
+  assert('the line on Ada + the log row', /\[Maneuver-Climb\] playing to climb — a place of their own first$/.test(rows[0][H.indexOf('LifeHistory')]) && appends.some(a => a.tab === 'LifeHistory_Log' && a.row[1] === 'POP-1' && a.row[3] === 'Maneuver-Climb'));
   assert('hold entered from the default is silence (Bo has no line, no maneuver stamp change)', rows[1][H.indexOf('LifeHistory')] === '' && JSON.parse(rows[1][H.indexOf('DialState')]).maneuver === undefined);
   assert('Di\'s retreat names the standing', /the line's standing is near the bar$/.test(rows[3][H.indexOf('LifeHistory')]));
   assert('4 lines written (climb/retreat with dials); Hu without DialState gets posture but no line — no dials, no story', out.counts.lines === 4 && out.counts.skipped === 1 && rows[7][H.indexOf('LifeHistory')] === '', String(out.counts.lines));
@@ -111,7 +111,7 @@ function ctxFor(rows, cfg, S) { return { config: Object.assign({ cycleCount: 106
   rows[2][H.indexOf('DebtLevel')] = 2;
   const adaD = JSON.parse(rows[0][H.indexOf('DialState')]); adaD.base.drive = 52; rows[0][H.indexOf('DialState')] = JSON.stringify(adaD);
   const out3 = M.runManeuverEngine_(ctxFor(rows));
-  assert('Cy retreat → climb, Ada climb → hold, both speak', out3.byPop['POP-3'].posture === 'climb' && /\[Maneuver-Climb\] the money next$/.test(rows[2][H.indexOf('LifeHistory')]) &&
+  assert('Cy retreat → climb, Ada climb → hold, both speak', out3.byPop['POP-3'].posture === 'climb' && /\[Maneuver-Climb\] playing to climb — the money next$/.test(rows[2][H.indexOf('LifeHistory')]) &&
     out3.byPop['POP-1'].posture === 'hold' && /\[Maneuver-Hold\] settling — a place of their own first$/.test(rows[0][H.indexOf('LifeHistory')]));
   assert('Ada\'s memory now hold', JSON.parse(rows[0][H.indexOf('DialState')]).maneuver.p === 'hold');
 }

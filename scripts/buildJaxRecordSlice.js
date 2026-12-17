@@ -6,6 +6,8 @@
  * template and the residents of the picked hood. buildJaxSlice stays as it is (pipeline.115 owns its refs and his rulebook).
  * The record, people first, nothing picked (builder 2026-11-24: "go, flip it"):
  *   citizens in their own words — each one's latest page from the last two Cycles (output/citizen_pages, the Voices roster)
+ *   pipeline.137 (builder 2026-12-17): what the Tribune printed this Cycle and who wrote it (never his own), every public
+ *     sports-feed row of the Cycle, the evening record (what was watched, where people went out), the UNDOCKED night and board
  *   who holds what — every business whose ledger row names its key people (owner, founder, who runs it); every office
  *   Elias Varek's Civis Systems Journal — the last two published entries, whole
  *   what the city's dashboard says — every Civis Systems reading this Cycle
@@ -21,7 +23,7 @@ const C = require('./buildCivicDomainSlice');
 const SEAT = {
   slug: 'freelance-firebrand', name: 'Jax Caldera', popid: 'POP-00799', desk: 'civic',
   kind: 'beat-jax', domain: 'accountability', artifact: 'jax_record', builder: 'buildJaxRecordSlice.js',
-  version: 'JAX-RECORD-SLICE-3', nameRe: /jax\s*caldera/i,
+  version: 'JAX-RECORD-SLICE-4', nameRe: /jax\s*caldera/i,
   tabs: ['Business_Ledger', 'Civic_Office_Ledger', 'Story_Hook_Deck'],
   approach: '',
   roomIsYours: '',
@@ -47,6 +49,35 @@ function build(cycle, { root, beats, profiles }) {
       if (p) people.push(p);
     }
   }
+
+  // pipeline.137 (builder 2026-12-17: "These all sound like him"): the paper's counterweight needs the week the city
+  // agreed on, not only the dashboard. The record, nothing picked, no stance written for him:
+  // 1b. What the Tribune printed this Cycle and who wrote it — never his own pieces.
+  for (const p of require('./buildOpinionSlice').publishedThisCycle(root, cycle).filter(p => !/_freelance-firebrand_/.test(p.file))) {
+    let by = '';
+    try { by = JSON.parse(fs.readFileSync(path.join(root, 'output', 'cron-compare', 'staged', p.file.replace(/\.md$/, '.json')), 'utf8')).byline || ''; } catch (_) { /* no sidecar: the headline line carries what it has */ }
+    facts.push({ text: 'In the Tribune this cycle' + (by ? ', by ' + by : '') + ': ' + p.text, src: 'output/cron-compare/staged/' + p.file });
+  }
+
+  // 1c. How the teams did — every public sports-feed row of this Cycle, as the sheet holds it.
+  let feed = beats.Oakland_Sports_Feed;
+  if (!feed) { try { feed = K.loadBeatTabs(root, cycle, ['Oakland_Sports_Feed']).Oakland_Sports_Feed; } catch (_) { feed = []; } }
+  for (const r of require('../lib/feedPrivacy').publicFeedRows(feed).filter(r => String(r.Cycle) === String(cycle))) {
+    facts.push({ text: 'Sports: ' + require('./sportsRecord').rowText(r), src: 'output/beats/Oakland_Sports_Feed.jsonl @C' + cycle });
+  }
+
+  // 1d. What everybody watched and where they went out — the same evening record Sharon Okafor reads — and the UNDOCKED board.
+  const L = require('./buildLifestyleSlice');
+  let ws = [];
+  try { ws = L.summaryLines(root, cycle); } catch (_) { /* no world summary yet: the evening rides with the next build */ }
+  for (const t of L.sectionRows(ws, '## Evening Texture')) facts.push({ text: 'The evening: ' + t, src: 'output/world_summary_c' + cycle + '.md ## Evening Texture' });
+  for (const f of L.eveningSnapshotFacts(root, cycle)) facts.push(f);
+  for (const f of L.gameNightFacts(root, cycle, beats).filter(f => /UNDOCKED/.test(f.text))) facts.push(f);
+  try {
+    const st = JSON.parse(fs.readFileSync(path.join(root, 'output', 'spacemolt-show', 'standings.json'), 'utf8'));
+    const top = (st.rows || []).slice(0, 5).map(r => '#' + r.Rank + ' ' + r.Holder + ' (' + r.PointsTotal + ' points, ' + r.Episodes + ' episodes)');
+    if (top.length) facts.push({ text: 'UNDOCKED board through C' + st.airedThrough + ': ' + top.join(', '), src: 'output/spacemolt-show/standings.json' });
+  } catch (_) { /* no board on disk: nothing added */ }
 
   // 2. Who holds what — every business whose ledger row names its key people, every office and who sits in it.
   for (const b of (beats.Business_Ledger || []).filter(b => String(b.Key_Personnel || '').trim() && String(b.Name || '').trim())) {

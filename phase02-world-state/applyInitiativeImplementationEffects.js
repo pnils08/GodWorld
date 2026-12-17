@@ -957,7 +957,7 @@ function applyInitiativeImplementationEffects_(ctx) {
         // city only through them (the hood fold → the equal-22 mean), never as a
         // separate city add — the Why text says so.
         causeDetail: name + ' is ' + phase + ' — ongoing ' + domain +
-          ' effects in ' + hoods.join(', ') +
+          ' effects in ' + hoods.join(', ') + '; the city feels it through these neighborhoods' +
           (tend < 1 ? ' — untended ' + untended + ' Cycles, running at ' + Math.round(tend * 100) + '% strength' : ''),
         effectType: Object.keys(effects).join('/'),
         targetScope: 'neighborhood',

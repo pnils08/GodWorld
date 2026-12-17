@@ -50,7 +50,7 @@ assert.equal(jax.packetContract, 'v2');
 assert.equal(packagesApi.routeFor(jax, 'angle').model, 'anthropic/claude-haiku-5.5');   // 2026-12-11: Jax's wake 1 to Haiku like the other Grok seats; wakes 2 and 3 stay Sonnet (2026-11-24)
 assert.equal(jax.seatMemory, true);   // his own page, recall only
 assert.equal(jax.models.report, undefined);   // D9 (infrastructure.21 Task 2 cut 2): the report slot left the package — the citizen answers on their own model (was 'anthropic/claude-sonnet-5.5')
-assert.equal(packagesApi.routeFor(jax, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
+assert.equal(packagesApi.routeFor(jax, 'write').model, 'x-ai/grok-4.3');   // infrastructure.21 (ruled 2026-12-17 after his DeepSeek piece printed as tool-call markup)
 assert.equal(jax.reviewProfile.canonPolicy, 'load-bearing');
 assert.equal(jax.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 // Gate axis: real-world Oakland landmarks (Frank Ogawa), not "already on a sheet",

@@ -565,11 +565,12 @@ function runHouseholdEngine_(ctx) {
     var gnBucket = gameNightBucket_(gameEntry, gnWeek ? (gnWeek.hotCold || '') : '');
     // both clubs draw these: sport-neutral words (engine.331, codex diff review F2)
     var GAME_NIGHT_HOUSEHOLD_ = {
-      winStreak: ["left the game on through dinner, the streak still running"],
-      win: ["moved dinner to the couch for the broadcast"],
-      loss: ["turned the broadcast off early after the loss"],
+      winStreak: ["left the game on through dinner, the streak still running", "let the kids stay up to watch the streak go on", "argued happily about the lineup at the kitchen table"],
+      win: ["moved dinner to the couch for the broadcast", "cheered the final play from the living room", "kept the radio on the porch through the late stretch"],
+      loss: ["turned the broadcast off early after the loss", "went quiet as a house after the final score", "skipped the postgame and went to bed early"],
       neutral: ["had the game on in the background through dinner"],
-      coldStreak: ["kept the game off at dinner"]
+      // engine.331 (builder 2026-11-06): a cold week has its own night
+      coldStreak: ["kept the game off at dinner to keep the peace", "let the kids pick the channel with the skid still going", "sighed at the score and changed the subject"]
     };
     gameNightPool = (GAME_NIGHT_HOUSEHOLD_[gnBucket] || GAME_NIGHT_HOUSEHOLD_.neutral).slice();
     // engine.335 (builder 2026-11-07): families watching at home move the fan dial too, one step by the night's
@@ -626,10 +627,6 @@ function runHouseholdEngine_(ctx) {
       if (hhGateStatus === "deceased" || hhGateStatus === "inactive" || hhGateStatus === "traded" || hhGateStatus === "pending" || hhGateStatus === "detained") continue;
       // engine.393 W3 ("Only their own lines"): at switch on the hospital-strain pool below gives way to the care pools
       if (typeof careGroupOf_ === 'function' && careGroupOf_(hhGateStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
-    }
-    if (iBirth409 >= 0 && row[iBirth409] && simYear409) {
-      var hhAge = simYear409 - Number(row[iBirth409]);
-      if (!isNaN(hhAge) && hhAge < 18) continue; // minors belong in runYouthEngine_, not adult household/budget pools
     }
 
     // ═══════════════════════════════════════════════════════════════════════

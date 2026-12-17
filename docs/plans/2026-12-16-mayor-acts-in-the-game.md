@@ -49,7 +49,7 @@ A1 still stands: no weekly rally / parade / team act; (3) fires off an event tha
 - A motion is counted at fire K (`civicMotionStep_`, `phase05-citizens/civicInitiativeEngine.js:249-333`, routed at `:600-615`, never reaches `checkMayoralVeto_` `:3090` or the override loop `:926-1010`). Its mold first lands and is charged at fire K+1 Phase 2 (`planMotionEffect_`, `phase02-world-state/applyInitiativeImplementationEffects.js:1541`, draw `:522-533`), run counted from VoteCycle.
 - Between them sits one office week: the hourly floor tick (`scripts/civicFloor.js`, called `cron-civic-run.js:5385-5394`) and hall K's gavel before fire K+1. The floor already makes seat calls, retries a failed call next tick, and writes tracker rows.
 - The old veto / override are dice end to end (`:3168`, `:3208`, `:3258-3281`); only the 6-to-override number and the hook shapes carry over. A `vetoed` row with no OverrideVoteCycle trips `civicTrackerUnreadable_` (`:387-391`).
-- Her gavel MayoralAction is asked (`cron-civic-run.js:2754`) and dropped (`applyTrackerUpdates.js:149-163`). She can file `propose` today on the old categories (`cron-civic-run.js:3521-3539`); the mold branch, pack menu, `motionProposalTest`, `councilSeats`, `planFloor` hood check are council-only (`:3526`, `buildCivicOfficeSlice.js:1232`, `:3688`, `civicFloor.js:24-27, 53-64`).
+- Her gavel MayoralAction is asked (`cron-civic-run.js:2754`) and dropped (`applyTrackerUpdates.js:149-163`). She can file `propose` today on the old categories (`cron-civic-run.js:3521-3539`); the mold branch, pack menu, `motionProposalTest`, `councilSeats`, `planFloor` hood check are council-only (`:3526`, `buildCivicOfficeSlice.js:1237`, `:3688`, `civicFloor.js:24-27, 53-64`).
 - Purse: nothing caps floor spending; the only limit is the balance (`treasuryDraw_`, row order). The floor's money line informs only (`civicFloor.js:204-209`).
 - Approval: M16 motion terms (`updateCivicApprovalRatings.js:123-129, 192-240`) all seeded 0 = off, so a seat's approval does not follow the floor today either. Her only motion term is no-show (`:230`).
 - Visit: every candidate event is known only after Phase5-CareVisits (`godWorldEngine2.js:787` / `:2529`): `S.sportsWeek` cls TITLE, `S.heritage.businessesOpened`, `S.crimeVictims`, `S.generationalEvents` (Birth/Death), `S.careVisits`, `S.hospitalEvents`. A motion pass is not on S. Bonds already ran at `:776` (a shared moment pushed later steps nothing). Template: `crimeVictimEngine.js` (own `ctx.rngFor`, cell line + `queueAppendIntent_` log row with PlaceId / WithPopId). Lines need a graded dial tag or are dropped (`generateCivicModeEvents.js:483-489`). In-care citizens take no line naming them (care rule).
@@ -63,7 +63,7 @@ A1 still stands: no weekly rally / parade / team act; (3) fires off an event tha
 
 **Switch.** `civicMayorSignOn` (seed 0) + `civicMayorSignFromCycle`: a motion counted before the from-cycle lands as today, unsigned. The first two real motions (count C122) are not held by a gate that goes live under them.
 
-**Run base.** Every motion read of VoteCycle moves to the landing start (MayoralActionCycle when signed, OverrideVoteCycle when overridden, VoteCycle when the switch is off): `planMotionEffect_` age, the two resolve checks in `civicMotionStep_` (`:263`, `:281`), the stand-up, the M16 landing (`S.civicMotionLanded`).
+**Run base.** Every motion read of VoteCycle moves to the landing start (MayoralActionCycle when signed, OverrideVoteCycle when overridden, VoteCycle when the switch is off): `planMotionEffect_` age, the one run check in `civicMotionStep_` (`:263`, stand-up and resolve) and `civicStandUp_` (`:245`, log), the stand-up, the M16 landing (`S.civicMotionLanded`).
 
 **Checked 2026-12-17 (es).**
 - MayoralAction readers: the Phase 2 motion branch `continue`s before the old charge (`treasuryIsVotedProgram_`); `legacyStageConversion` throws on an id with no ruling, so it never touches a motion; `initiativeVoted_` is read by the stage / renewal / clock gates, which a motion never reaches (`:600-615`).
@@ -74,6 +74,17 @@ A1 still stands: no weekly rally / parade / team act; (3) fires off an event tha
 **Open, his (one at a time):**
 1. ~~A passed motion she never answers~~ — approved 2026-12-17: it lapses after the floor window (`civicMotionFloorCycles`, 6) as an unheld vote does; nothing lands (status `resolved`, Outcome LAPSED-UNSIGNED).
 2. Task 3: which real events she goes to — the four examples happen about once a month together; the care rule keeps a citizen in hospital from lines naming them.
+
+**Fold of agy's plan review (2026-12-17, BUILD-WITH-CHANGES, 7 findings, each checked at the line by es — all confirmed).**
+- *Fire window (F3, also true today for ballots).* The floor's only fence is `chainLockHeld` + `cycleCount`; during an engine fire cycleCount stays K and Phase 5 rewrites the whole tracker rectangle (`civicInitiativeEngine.js:1126`), so a floor write mid-fire is lost or half-seen. Fix: the floor makes no write while `/run-cycle` holds the fire window for C+1 — `output/run-cycle/c<C+1>.json` has step 2 (pre-mortem) passed and step 3 (post-fire) not; it runs next hour. Covers ballots too. A fire outside `/run-cycle` stays unfenced (recorded).
+- *Cycle convention (F3).* Signed in week C (after fire C): `MayoralActionCycle = C`, lands first at fire C+1 Phase 2 (age 1). Veto in week C: `Status = vetoed` and `OverrideVoteCycle = C+1` in one write — never one without the other (`civicTrackerUnreadable_` `:387-391`, `preflightInputCheck.js:600-605`).
+- *Override status (F2.4).* An override that carries keeps `Status = passed`, `OverrideOutcome = PASSED`, run from `OverrideVoteCycle` — the three `passed` readers (`civicMotionStep_ :252`, Phase 2 `:467`, `planMotionEffect_ :1544`) stay as they are. One short: `Status = resolved`, `Outcome = VETOED`, nothing lands, no failed line.
+- *Override ballots on the floor (F4).* A distinct item kind keyed `override:<id>`, prior ballots from `OverrideBallots`, its own prompt (6 YES carries; short = nothing lands), writes only `OverrideBallots` / `LastUpdated`; `OverrideBallots` added to the floor's column add.
+- *From-cycle on the floor (F2.5).* The floor asks her only about motions with `VoteCycle >= civicMayorSignFromCycle`; the engine gate reads the same.
+- *Readers to change (F2).* `councilFloorLines` (`cron-civic-run.js:1188-1257`, run from the landing start, vetoed / override shown, her motions in the record), `motionsBlock` (`buildCivicOfficeSlice.js:938-954`, awaiting signature / vetoed / override), `seatWake.js:359-383`, `updateCivicApprovalRatings.js` `motionRows` (`:619-625`) + `ownLive` / `noBallot`, `maraPromises.js:287-289` (override ballots close a ballot promise).
+- *Purse (F5) — moved to the floor, no engine read.* Her weekly call runs every floor week (purse always; signatures when any wait). The purse lives in the floor's state and log, is shown on every ballot prompt and in her call, and caps what she may sign that week: a SIGN past the purse's remaining amount is refused at the floor (the call says so; she can veto or leave it, and it lapses at 6). Integer 0..balance; a failed call keeps last week's. No World_Config write, no Phase 2 change, no ordering column: the engine charges what is signed as today (short money unchanged). An override-carried motion is the council's spend, outside her purse.
+- *City-wide (F6).* Also: `loadCategoryMenu` text and `datawakeUserPrompt` (reach `all` / hoods for her; cost × hoods), `tellClosedFloor` seats, `civicFloor.test.js:127`. Cost × hoods for a MAYOR-01 motion only — `planMotionEffect_` gets the hood count and proposing office; floor cost line the same. `civicStandUp_` places at the first hood only (recorded, unchanged). Approval: her signer term is skipped on her own motion (she already carries the proposer terms).
+- *Approval keys (F7).* Her keys are their own optional group (absent = 0), not added to `APPROVAL_MOTION_KEYS_` (whose all-or-none throw would trip). Every new path runs only when `civicMayorSignOn === 1 && civicMayorSignFromCycle >= 1 && VoteCycle >= civicMayorSignFromCycle`; otherwise today's code path exactly.
 
 Order: 1 → 2 → 4 → 3.
 
@@ -90,7 +101,7 @@ Order: 1 → 2 → 4 → 3.
 ## Acceptance
 
 - T1: switch on, from-cycle at the bench fire; on a live-synced sandbox, a planted passed motion is held at fire K+1 with no MayoralAction; a SIGN lands it at the next fire with its run from the sign cycle; a VETO with 6 YES override ballots lands it; with 5 it closes; her approval term logged (size 0 → no move); 0 new Engine_Errors; the 14 old rows unchanged; switch off = today's landing exactly.
-- T2: two signed motions over the purse — the first lands full, the second at the share left; a refused purse number retried.
+- T2: a purse of X; she signs one motion under X, a second past what is left is refused at the floor and lapses or is vetoed; the purse shows on the seats' ballot prompts; a refused purse number (outside 0..balance) retried.
 - T3: one planted event of each ruled kind gives one visit (her line + theirs + bond); none when nothing happened; the cap holds.
 - T4: her mold proposal reaches the floor, the nine ballot it, it lands on the hoods she named at cost × hoods.
 
@@ -98,6 +109,7 @@ Order: 1 → 2 → 4 → 3.
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| plan | agy | `output/antigravity/2026-12-17-review-c55-mayor-plan.md` | BUILD-WITH-CHANGES; F1–F7 checked at the line, all confirmed and folded (§Plan, Fold) |
 | mayor run map | es (Sonnet agent) | this file §What runs today | read-only, claims checked at the line |
 | motion landing card | es (engine-wiring) | this file | read-only |
 | sports feed card | es (engine-wiring) | this file | read-only |
@@ -121,6 +133,7 @@ None.
 ## Changelog
 
 - 2026-12-17 — Task 0 map done (two Sonnet wiring passes, claims re-read at the line by es); §Plan shape and acceptance written.
+- 2026-12-17 — agy plan review folded (7 of 7): fire-window fence on the floor, cycle convention, override keeps passed, override ballot kind, from-cycle on the floor, reader list, purse moved to the floor, city-wide gates, approval key group.
 - 2026-12-17 — Open item 1 approved: an unanswered passed motion lapses after 6 Cycles.
 - 2026-12-17 — Advisor read folded: switch + from-cycle, run base, short money kept, readers / sizes / treasury / visit counts checked; two items open (§Plan). Acceptance restored (dropped by the Task 0 edit). Quotations and attribution removed from this day's edits.
 - 2026-12-17 — All four mayor shapes approved (§Shapes ruled). Tasks 0–4 opened. Also read: the council floor has never held a motion — 0 propose moves weeks 116–119; the first two (D9 Laurel park, D4 Dimond clinic) were filed 12-16 and go to ballot after the C121 fire.

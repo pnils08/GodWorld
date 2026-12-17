@@ -383,7 +383,7 @@ function noteVentureClosedOwners_(ctx, keyPersonnelCell, bizName, cycle) {
     seen[ri] = true;
     var row = ctx.ledger.rows[ri];
     var stamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);
-    var line = stamp + ' — [RoutineRetrenched] ' + bizName + ' closed its doors';
+    var line = stamp + ' — [RoutineRetrenched] watched ' + bizName + ' close its doors and went back to what they knew';
     row[iLife] = row[iLife] ? String(row[iLife]) + '\n' + line : line;
     lined++;
   }

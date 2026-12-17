@@ -574,10 +574,10 @@ function careerApplyLayoff_(ctx, S, row, c, cycle, roll, text, logRows, bizId) {
 // Runs before applyEmployerSuccess_ so this Cycle's lift reaches this Cycle's order.
 // ═══════════════════════════════════════════════════════════════════════════
 var LIFE_EVENT_PROMOTION_TEXT_ = {
-  up: ['A good week at {employer}; the work got noticed.'],
-  down: ['A rough week at {employer}; a mistake got noticed.'],
-  'up.M': ['Asked to lead a project at {employer}.'],
-  'down.M': ['Written up at {employer}.'],
+  up: ['Got a word of praise from the floor manager at {employer}.', 'A good week at {employer}; the work got noticed.'],
+  down: ['A rough week at {employer}; a mistake got noticed.', 'Passed over for a shift lead slot at {employer}.'],
+  'up.M': ['Asked to lead a project at {employer} — the kind of thing that gets a name remembered.'],
+  'down.M': ['Written up at {employer}; the next review will remember it.'],
   'up.L': ['Promoted at {employer}'],
   'down.L': ['Let go from {employer}']
 };
@@ -659,7 +659,7 @@ function applyPromotionDie_(ctx, cycle, rng, roll, logRows, S) {
         out.held++;
         S.lifeEventLift[String(row[c.iPop]).trim()] = mark.d > 0 ? cfg.lifeEventPromotionLift : cfg.lifeEventPromotionDrop;
         if (mark.d > 0 && Number(mark.c) < cycle && rng() < cfg.lifeEventPromotionOwnChance) {
-          careerApplyPromotion_(ctx, S, row, c, cycle, roll, 'Promoted at ' + bz.name);
+          careerApplyPromotion_(ctx, S, row, c, cycle, roll, 'Promoted at ' + bz.name + ' (the break paid off)');
           lifeEventSetMark_(row, c.iDS, null);
           delete S.lifeEventLift[String(row[c.iPop]).trim()];
           S.lifeEventTouched[String(row[c.iPop]).trim()] = true;
@@ -941,6 +941,7 @@ var CAREER_SIGN_BY_TEXT_ = {
   "participated in workplace new year discussions": "dial:sociability:up",
   "felt the fresh-start energy at work": "dial:drive:up",
   "noticed increased retail activity": null,
+  "felt the holiday rush in service industries": "dial:composure:down",
   "adjusted to new school year schedules": null,
   "noticed the end-of-summer workplace shift": null,
   // First Friday, Creation Day
@@ -1457,6 +1458,7 @@ function runCareerEngine_(ctx) {
   // Retail/service holidays
   if (holiday === "Valentine" || holiday === "MothersDay" || holiday === "FathersDay") {
     holidayCareer.push("noticed increased retail activity");
+    holidayCareer.push("felt the holiday rush in service industries");
   }
 
   // Black Friday (day after Thanksgiving)

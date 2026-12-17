@@ -456,8 +456,8 @@ function processSettledInCheck_(ctx, cycle) {
     // engine.299: the verdict carries its dial — the move worked reads composure up, same problems reads down
     // ([Home] alone maps to no dial).
     var line = worked ?
-      '[Home-Composure-Up-S] ten weeks in ' + hood :
-      '[Home-Composure-Down-S] ten weeks in ' + hood;
+      '[Home-Composure-Up-S] ten weeks in ' + hood + ' — the move worked' :
+      '[Home-Composure-Down-S] ten weeks in ' + hood + ' — same problems, new address';
     row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + stamp + ' — ' + line;
     // engine.384 (ruled 2026-12-14): the verdict goes on the log too — the same tag and text as the cell
     if (typeof queueAppendIntent_ === 'function') {

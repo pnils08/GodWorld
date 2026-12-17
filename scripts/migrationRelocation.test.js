@@ -583,16 +583,16 @@ console.log('═══ engine.299 — settled-in verdict');
     settle(ctx, 110);
     return String(row[3] || '');
   };
-  assert('opportunity into a DECAY hood: composure down, bare fact', /\[Home-Composure-Down-S\] ten weeks in Dest$/.test(verdict('opportunity', { trajectory: 'decay' })));
-  assert('opportunity into a growth hood: composure up, bare fact', /\[Home-Composure-Up-S\] ten weeks in Dest$/.test(verdict('opportunity', { trajectory: 'growth' })));
+  assert('opportunity into a DECAY hood: same problems, composure down', /\[Home-Composure-Down-S\] .*same problems/.test(verdict('opportunity', { trajectory: 'decay' })));
+  assert('opportunity into a growth hood: the move worked, composure up', /\[Home-Composure-Up-S\] .*the move worked/.test(verdict('opportunity', { trajectory: 'growth' })));
   assert('opportunity into a hood with no trajectory: no verdict written', verdict('opportunity', { trajectory: '' }) === '');
   // builder 2026-12-14 ("By the hood's direction"): a cost / displaced move is judged like every move — on the hood's
   // trajectory, never on its HousingPressure (housing demand since 12-12)
   assert('cost move with no trajectory: no verdict written', verdict('cost', { housingPressure: 8 }) === '');
-  assert('cost move into a wanted, growing hood (pressure 9): composure up, bare fact', /\[Home-Composure-Up-S\] ten weeks in Dest$/.test(verdict('cost', { housingPressure: 9, trajectory: 'growth' })));
-  assert('displaced move into a declining hood (pressure 2): composure down, bare fact', /\[Home-Composure-Down-S\] ten weeks in Dest$/.test(verdict('displaced', { housingPressure: 2, trajectory: 'decay' })));
+  assert('cost move into a wanted, growing hood (pressure 9): the move worked', /\[Home-Composure-Up-S\] .*the move worked/.test(verdict('cost', { housingPressure: 9, trajectory: 'growth' })));
+  assert('displaced move into a declining hood (pressure 2): same problems', /\[Home-Composure-Down-S\] .*same problems/.test(verdict('displaced', { housingPressure: 2, trajectory: 'decay' })));
   appendIntents = []; const vline = verdict('opportunity', { trajectory: 'growth' });
-  assert('engine.384 the verdict is on the log: same tag and text as the cell, the hood', appendIntents.length === 1 && appendIntents[0].tab === 'LifeHistory_Log' && appendIntents[0].row[1] === 'POP-V1' && appendIntents[0].row[3] === 'Home-Composure-Up-S' && appendIntents[0].row[4] === 'ten weeks in Dest' && appendIntents[0].row[5] === 'Dest' && vline.endsWith('] ' + appendIntents[0].row[4]), JSON.stringify(appendIntents));
+  assert('engine.384 the verdict is on the log: same tag and text as the cell, the hood', appendIntents.length === 1 && appendIntents[0].tab === 'LifeHistory_Log' && appendIntents[0].row[1] === 'POP-V1' && appendIntents[0].row[3] === 'Home-Composure-Up-S' && appendIntents[0].row[4] === 'ten weeks in Dest — the move worked' && appendIntents[0].row[5] === 'Dest' && vline.endsWith('] ' + appendIntents[0].row[4]), JSON.stringify(appendIntents));
 }
 
 // engine.299 (codex 2026-10-18): a graded move reaches branch memory as its kind, and the wake summary names it.

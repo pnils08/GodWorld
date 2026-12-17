@@ -524,11 +524,6 @@ function generateGenericCitizenMicroEvents_(ctx) {
       if (stLc === "deceased" || stLc === "inactive" || stLc === "traded" || stLc === "pending") continue;
       if (typeof careGroupOf_ === 'function' && careGroupOf_(stLc, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
-    var iBirthMicro = idx("BirthYear");
-    if (iBirthMicro >= 0 && row[iBirthMicro] && typeof simYearOf_ === 'function') {
-      var microAge = simYearOf_(ctx) - Number(row[iBirthMicro]);
-      if (!isNaN(microAge) && microAge < 18) continue; // minors belong in runYouthEngine_, not adult cafe/phone/nostalgia pools
-    }
 
     // v2.5: Tiered probability — tier 1-2 get micro-events at lower rate
     // Tier 1-2: named characters, lower chance (they get events from other engines)

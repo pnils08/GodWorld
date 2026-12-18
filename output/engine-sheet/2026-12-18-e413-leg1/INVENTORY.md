@@ -45,6 +45,8 @@ Scripts: `citizen-wake.js` (MIN_WAKE_AGE 7), `cron-work-wake.js`, `citizen-excha
 
 ## For the owner — fits neither table, NOT gated
 
+**Ruled 2026-12-18 (his call): all six stay ungated.** 5 and 6 cannot reach a child — a child is on the ENGINE clock with no CIV / MED / UNI flag. 1–4 are a memory of something that happened, which a child may carry.
+
 1. **Game-night named section** (`applyGameNightMoments.js` named / trigger / Question lines, `sportsRetire_`, `sportsInjure_`, `sportsReturn_`): any living citizen the Oakland_Sports_Feed names (`byName` over every living row, no age test, `:486-490`). Reaches a child only if the feed names one or a feed name collides with a child's full name. Not checked for collisions.
 2. **Fund grant Relief line** (`householdFormationEngine.js` `applyFundDisbursementBody_`, log row to the household head, `:1682`): the head can be an orphaned minor with no HouseholdId (`~:445`, `:512-520`). Live under-5 rows all carry a HouseholdId. It is a grant to the household (closer to "stays"), but the table does not name it.
 3. **Media-room quote** (`phase07-evening-media/mediaRoomIntake.js` `processQuotedCitizens_`, Phase 11 log row): any existing citizen the paper quotes, by name match, no age gate. "Something the citizen said" — the table's media row names `processAdvancementIntake.js` paths only.

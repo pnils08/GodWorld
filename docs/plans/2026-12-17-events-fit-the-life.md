@@ -213,3 +213,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-18 (engine-sheet) — His go on Leg 1 incl. the same-household bond change; build started.
 - 2026-12-18 (engine-sheet) — Leg 1 built (switch seeded 0); agy diff review SHIP-WITH-FIXES, 7 findings checked and fixed in place; next the sandbox bench.
 - 2026-12-18 (engine-sheet) — Bench C121 + C122 PASS (one arm, switch on); PROD stage 169 @304; householdCarriesChildOn = 1 on live from C121.
+- 2026-12-18 (engine-sheet) — His call on the six writers outside both tables (INVENTORY §For the owner): all stay ungated — the mode / flag and benefits-ended writers cannot reach a child (ENGINE clock, no CIV / MED / UNI flag); the rest are a memory of an event, which a child may carry.

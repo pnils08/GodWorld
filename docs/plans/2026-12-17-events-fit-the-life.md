@@ -174,7 +174,7 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
 | 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; built, agy diff review folded, bench C121 + C122 PASS, LIVE @304 (stage 169) with the switch on from C121; read C121 | es | live — read C121 |
-| 2b | Leg 2 — ages 5–17 off the six adult pools (1.1 for 5–17) + the R1218 twin: built `2bc470f7a`; bench C121 + C122 READ PASS; LIVE @306 (stage 171); agy diff review SHIP-WITH-FIXES folded (education pool + storefront founder under 18), round 2 bench PASS, LIVE @307 (stage 172); live switch youthTextureOnlyOn = 1 pending | es | live — read C121
+| 2b | Leg 2 — ages 5–17 off the six adult pools (1.1 for 5–17) + the R1218 twin: built `2bc470f7a`; bench C121 + C122 READ PASS; LIVE @306 (stage 171); agy diff review SHIP-WITH-FIXES folded (education pool + storefront founder under 18), round 2 bench PASS, LIVE @307 (stage 172); youthTextureOnlyOn = 1 on live World_Config (row 421, read back) from C121 | es | live — read C121
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot. 4.3 the stale paper: fixed 2026-12-18 (code bug, no picture) — the wake reader (`loadEditionSlice`) reads `cycle_pulse_edition_N` and `cycle_pulse_cN`; a cN edition has no NAMES INDEX, so the named line comes from `archive/ARTICLE_INDEX.jsonl` printed pieces: 'The Tribune wrote about you this week, in "<headline>" by <reporter>.' Test `scripts/citizenWakePrompt.editionSlice.test.js`. Same stale name, not fixed: `scripts/citizen-exchange.js` freshestEdition (street-interview format dormant since C104; reviving it is a cost call for him); `lib/mags.js` loadLatestEdition (no caller) | es → him | 4.3 done; rest not started |
@@ -234,3 +234,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-18 (engine-sheet) — Leg 2 built on his word ("actually work"): ages 5–17 off the six adult pools behind youthTextureOnlyOn; R1218 shared:both removed live (the twin flipped who acted). Bench + agy next.
 - 2026-12-18 (engine-sheet) — Leg 2 bench C121 + C122 READ PASS (0 adult-pool lines on 5–17, youth lines land, adults unchanged); PROD stage 171 @306.
 - 2026-12-18 (engine-sheet) — agy Leg 2 review folded (education pool + storefront founder); round 2 bench PASS; PROD stage 172 @307.
+- 2026-12-18 (engine-sheet) — youthTextureOnlyOn = 1 on live World_Config (his OK), on from C121.

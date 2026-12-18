@@ -7,7 +7,10 @@ set -euo pipefail
 
 # Load webhook URL from .env
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-WEBHOOK_URL=$(grep DISCORD_WEBHOOK_URL "$SCRIPT_DIR/../.env" | cut -d'=' -f2-)
+# The env file lives outside the repo (other crons: --env-file=/root/.config/godworld/.env); the repo copy is the fallback.
+ENV_FILE=/root/.config/godworld/.env
+[ -f "$ENV_FILE" ] || ENV_FILE="$SCRIPT_DIR/../.env"
+WEBHOOK_URL=$(grep DISCORD_WEBHOOK_URL "$ENV_FILE" 2>/dev/null | cut -d'=' -f2- || true)
 
 if [ -z "$WEBHOOK_URL" ]; then
   echo "DISCORD_WEBHOOK_URL not found in .env"
@@ -40,11 +43,12 @@ print(','.join(errored))
     ALERTS="${ALERTS}PM2 errored processes: ${ERRORED}\n"
   fi
 
-  # Check restart counts (>10 suggests crash loop)
+  # Crash loop = unstable restarts (pm2 counts a restart unstable when the app died inside min_uptime).
+  # restart_time also counts every deliberate `pm2 restart` and never resets, so it would alert forever.
   HIGH_RESTARTS=$(pm2 jlist 2>/dev/null | python3 -c "
 import json, sys
 procs = json.load(sys.stdin)
-high = [f\"{p['name']}({p.get('pm2_env',{}).get('restart_time',0)})\" for p in procs if p.get('pm2_env',{}).get('restart_time',0) > 10]
+high = [f\"{p['name']}({p.get('pm2_env',{}).get('unstable_restarts',0)})\" for p in procs if p.get('pm2_env',{}).get('unstable_restarts',0) > 0]
 print(','.join(high))
 " 2>/dev/null || echo "")
   if [ -n "$HIGH_RESTARTS" ]; then

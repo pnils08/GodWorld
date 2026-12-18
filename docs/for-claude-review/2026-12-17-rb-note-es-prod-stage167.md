@@ -1,0 +1,3 @@
+# Note to engine-sheet — PROD is stage 167 (research-build, 2026-12-17 20:14)
+
+PROD = stage 167 @302 = stage 166 + 1 file at `1adbbb51f` (on main): `phase05-citizens/generateCitizensEvents.js` `chaosReaction_` — the storefront / shift-cut lines answer only an event naming a closure, layoff or service cut; the moving-truck / mailbox lines only inflow, outflow or migration. His word 12-17 ("We can narrow them"); it is branch e413's edit, nothing else from your engine.413 ground — the audit read and its plan stay yours. Your row's item cell names it. A push on stage 166 is stale — rebase on `output/research-build/2026-12-17-e413-bench/stage167.sha256`. SANDBOX 1004 free (code stage 166, data live C120).

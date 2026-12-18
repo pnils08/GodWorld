@@ -123,112 +123,18 @@ EOF
   if [ -n "$PIN_LINE" ]; then
     echo "$PIN_LINE"
   fi
-  if [ -n "$ALL_NEXT" ]; then
+  if [ -n "$NEXT_LINE" ]; then
+    echo "$NEXT_LINE"
+  elif [ -n "$ALL_NEXT" ] && [ "$MAGS_ONLY" = "yes" ]; then
     echo "$ALL_NEXT"
   fi
   if [ -n "$NEXT_LINE" ]; then
-    echo ""
-    echo "^ Your lane is NEXT[$TERMINAL_NAME]. You own that line and the shared PIN — nothing else in this list."
+    :
   elif [ "$MAGS_ONLY" = "yes" ]; then
     echo ""
     echo "^ No terminal detected, so no lane is yours. The handoff above is still current — read it, but do not edit any NEXT line, and ask Mike which window this is before doing lane work."
   fi
 
-  # --- DUE AT THE NEXT FIRE (builder 2026-11-07) ---
-  # A read owed to a fire lives once, in its ROLLOUT §2 row; a NEXT line never copies
-  # it. The rows naming the PIN's next fire print here, both terminals, yours marked.
-  # The whole hook has 10 s (.claude/settings.json); --due takes ~0.1 s, so 2 s is the
-  # ceiling that still leaves the handoff time to emit (codex governance.58 F1).
-  DUE_BLOCK=$(cd "$GODWORLD_ROOT" && timeout 2 node scripts/docLoopStatus.js --due --terminal "$TERMINAL_NAME" 2>/dev/null)
-  echo ""
-  if [ -n "$DUE_BLOCK" ]; then
-    echo "$DUE_BLOCK"
-  else
-    echo "DUE: unavailable this boot — run: node scripts/docLoopStatus.js --due --terminal $TERMINAL_NAME"
-  fi
-
-  # --- REVIEW INBOX (builder-direct 2026-08-29) ---
-  # docs/for-claude-review/ is the house-guest inbox: a finished research/plan MD
-  # saved there is a message to Claude. Boot reports clean/dirty ONLY — count +
-  # names, never contents. README.md is the folder's own contract, not a message.
-  INBOX_DIR="$GODWORLD_ROOT/docs/for-claude-review"
-  if [ -d "$INBOX_DIR" ]; then
-    INBOX_FILES=$(find "$INBOX_DIR" -maxdepth 1 -type f ! -name 'README.md' ! -name '.gitkeep' -printf '%f\n' 2>/dev/null | sort)
-    INBOX_COUNT=$(printf '%s' "$INBOX_FILES" | grep -c . || true)
-    echo ""
-    if [ "$INBOX_COUNT" -eq 0 ]; then
-      echo "REVIEW INBOX: clean (docs/for-claude-review/ — no guest work waiting on Claude)"
-    else
-      echo "REVIEW INBOX: $INBOX_COUNT waiting in docs/for-claude-review/ — $(printf '%s' "$INBOX_FILES" | paste -sd ',' - | sed 's/,/, /g'). Read on demand; not a boot read."
-    fi
-  fi
-
-  # --- CRON FEEDBACK (pipeline.109, builder 2026-11-09) ---
-  # What the crons recorded about their own work in the last 7 days: what
-  # reporters were not given, where grades fall, what the gate held, Varek's
-  # audit points, what the daily news skipped. Digest only; the full list is
-  # output/cron-feedback.md. It files nothing: rows stay on the builder's word.
-  FEEDBACK_BLOCK=$(cd "$GODWORLD_ROOT" && timeout 5 node scripts/cronFeedback.js --boot 2>/dev/null)
-  if [ -n "$FEEDBACK_BLOCK" ]; then
-    echo ""
-    echo "$FEEDBACK_BLOCK"
-  fi
-
-  # --- Supermemory recall patch (docs/SUPERMEMORY.md §Hooks) — a plugin update
-  # overwrites it silently (0.1.8 -> 0.1.9 on 2026-10-04, 0.1.9 -> 0.1.11 on
-  # 2026-10-12). Self-healing: re-apply scripts/supermemory-patch/*.patch; each
-  # applies only if the plugin file still matches the vendor original, else warn.
-  SM_ROOT=$(python3 -c "import json;print(json.load(open('$HOME/.claude/plugins/installed_plugins.json'))['plugins']['supermemory@supermemory-plugins'][0]['installPath'])" 2>/dev/null)
-  if [ -n "$SM_ROOT" ]; then
-    SM_HEALED=""; SM_FAILED=""
-    for f in session-start recall-directive; do
-      T="$SM_ROOT/hooks/$f.js"; P="$PWD/scripts/supermemory-patch/$f.patch"
-      [ -f "$T" ] && [ -f "$P" ] || continue
-      grep -q "GodWorld patch 2026-10-07" "$T" && continue
-      if patch --dry-run -s "$T" < "$P" >/dev/null 2>&1; then
-        cp -n "$T" "$T.pre-slgodworld" 2>/dev/null; patch -s "$T" < "$P" && SM_HEALED="$SM_HEALED $f"
-      else
-        SM_FAILED="$SM_FAILED $f"
-      fi
-    done
-    if [ -n "$SM_FAILED" ]; then
-      echo ""
-      echo "SUPERMEMORY PATCH MISSING in $SM_ROOT ($SM_FAILED) — the plugin file changed upstream and the patch no longer applies; recall is serving the undated auto container. Re-port scripts/supermemory-patch/ by hand before trusting ◪ lines."
-    elif [ -n "$SM_HEALED" ]; then
-      echo ""
-      echo "SUPERMEMORY PATCH re-applied automatically in $SM_ROOT ($SM_HEALED) after a plugin update."
-    fi
-  fi
-
-  # --- claude-mem redact gate (builder 2026-10-23) — slurs and self-harm /
-  # distress sentences never reach the claude-mem store. A plugin update
-  # overwrites the worker; re-apply, restart the worker so it loads, warn if
-  # the anchors moved upstream.
-  CM_OUT=$(node "$PWD/scripts/claude-mem-patch/redact-gate.js" 2>&1)
-  if [ $? -ne 0 ]; then
-    echo ""
-    echo "CLAUDE-MEM REDACT GATE MISSING — $CM_OUT — re-port scripts/claude-mem-patch/redact-gate.js anchors by hand."
-  elif echo "$CM_OUT" | grep -q '^applied'; then
-    # the worker leaves chroma-mcp orphaned on TERM — stop both so one store client respawns
-    pkill -TERM -f 'worker-service.cjs --daemo[n]' 2>/dev/null; sleep 2
-    pkill -TERM -f 'bin/chroma-mc[p]|uvx .*chroma-mc[p]' 2>/dev/null
-    echo ""
-    echo "CLAUDE-MEM REDACT GATE re-applied after a plugin update; worker restarted."
-  fi
-
-  # (G-SS3 "Last journal" line retired S300 — journal froze to Mags' page; the
-  # media boot sequence reads her recent reflections via magsPageRecall.js. T4.)
-  echo ""
-
-  # --- TERMINAL ROSTER (S304, Mike-direct) ---
-  # Every terminal, every boot, sees all four terminals' responsibilities + the
-  # SESSION_CONTEXT ownership rule. Fixes cross-terminal blindness: engine-sheet
-  # rewrote NEXT[civic] because the OTHER lanes were never described to it — boot
-  # only ever emitted its own NEXT line + a bare "stay in your lane" in CLAUDE.md.
-  cat << 'ROSTER'
-TERMINAL ROSTER: research-build and engine-sheet — two builder terminals, one job each (.claude/TERMINAL.md §Jobs). Newsroom and city hall run unattended on crons.
-NON-CLAUDE LANES: codex, agy (kimi, grok when run) — adversarial reviewers, control-plane read-only (AGENTS.md); their reviews arrive as files (REVIEW INBOX), no NEXT lines.
-ROSTER
   echo ""
 
   # Per-terminal Supermemory container pointer (S300 → trimmed S341, Mike-direct).

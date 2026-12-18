@@ -50,4 +50,12 @@ Scripts: `citizen-wake.js` (MIN_WAKE_AGE 7), `cron-work-wake.js`, `citizen-excha
 3. **Media-room quote** (`phase07-evening-media/mediaRoomIntake.js` `processQuotedCitizens_`, Phase 11 log row): any existing citizen the paper quotes, by name match, no age gate. "Something the citizen said" — the table's media row names `processAdvancementIntake.js` paths only.
 4. **Owner-keyed money lines** (`generationalWealthEngine.js` `applyOwnerDraw_` Business-Gain / Loss rows and cell; `applyBusinessDynamics.js` `noteVentureClosedOwners_` RoutineRetrenched cell line): resolved from Business_Ledger ownership, no age gate in code. No under-5 POPID is an owner live (snapshot); the owner door places adults only.
 
+5. **Mode and flag writers with no age floor** (`generateGameModeMicroEvents.js`, `generateCivicModeEvents.js`, `generateMediaModeEvents.js`, `runCivicRoleEngine.js`, `runAsUniversePipeline.js`, `applyGameNightMoments.js` staff section): kept off children only by ClockMode / UNI / CIV, which engine-born children never carry; an intake row that authors such a child would reach them.
+
+Not fully traced (from the read): the `updateHeritage_` stake-holder age (`:3897`); feed-name collisions with a child's full name; which `chaosCarsEngine.js` outcomes the `:107` minor gate covers.
+
+## Recent log check
+
+`output/beats/LifeHistory_Log.jsonl` (local dump, C119-C120) rows on the 13 under-5 POPIDs: ConnectionWithdrawn (bond), Relationship-Sociability (relationship engine), Holiday- / Background- (micro events), Neighborhood- (hood), Daily-Family-Up-M with "beside <parent>" (mirrorShared_ twin through the childLine_ allowance). Every tag maps to a gated "stops" writer; none from a writer outside the two tables.
+
 Source: a Sonnet read of every writer (file:line per row), the "for the owner" rows re-opened by hand at the build.

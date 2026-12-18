@@ -736,6 +736,36 @@ function ensureEngine393Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.413 Leg 1 (docs/plans/2026-12-17-events-fit-the-life.md §Leg 1; his go 2026-12-18): the youngest children.
+// Seeded 0: today's week. At 1 a child under 5 draws no line of their own for something they did, felt or judged
+// (relationship, hood, micro, mirror twin, household moment, household engine, bond, pressure, settled-in, fan
+// lines); the household's mean week carries the child's dials at the Phase-9 fold; and a family bond whose two
+// parties share a HouseholdId takes no absence fade (utilities/ownEventsAge.js, compressLifeHistory.js, bondEngine.js).
+var ENGINE413_CONFIG_SEEDS = [
+  ['householdCarriesChildOn', 0, 'engine.413 1 = a child under 5 gets no line of their own for what they did, felt or judged (what happens to them still lands); the household\'s mean week carries the child\'s dials; a family bond under one roof does not fade; 0 = off, today\'s week', 0, 1, true]
+];
+
+function ensureEngine413Config_(ss) {
+  if (!ss) throw new Error('engine.413 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.413 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE413_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE413_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.413 config: post-write verification failed');
+  }
+  // the engine.393 F1 guard: a switch cell of spaces reads 0 through the shared reader; stop the open instead
+  var cfgVals = configSheet.getDataRange().getValues();
+  for (var cv = 1; cv < cfgVals.length; cv++) {
+    if (String(cfgVals[cv][0] || '').trim() !== 'householdCarriesChildOn') continue;
+    var cvRaw = cfgVals[cv][1];
+    if (typeof cvRaw === 'string' && cvRaw.trim() === '') throw new Error('engine.413 config: World_Config householdCarriesChildOn is blank (0 or 1)');
+  }
+  Logger.log('engine.413 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // engine.374 (docs/plans/2026-12-17-engine-374-weather-by-neighborhood.md): weather by WeatherZone. Each zone's
 // seasonal band is the city month's band (OAKLAND_MONTHLY_CLIMATE) with its low and high edges moved by these
 // fractions of the band's width. Seeds: each band's middle lands on the zone's authored tempMod (WEATHER_ZONES_) at

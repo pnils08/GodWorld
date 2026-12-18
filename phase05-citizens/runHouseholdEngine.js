@@ -628,6 +628,8 @@ function runHouseholdEngine_(ctx) {
       // engine.393 W3 ("Only their own lines"): at switch on the hospital-strain pool below gives way to the care pools
       if (typeof careGroupOf_ === 'function' && careGroupOf_(hhGateStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
+    // engine.413 Leg 1: a child under 5 draws no household-engine line of their own (before the row's draw).
+    if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
 
     // ═══════════════════════════════════════════════════════════════════════
     // PROBABILITY

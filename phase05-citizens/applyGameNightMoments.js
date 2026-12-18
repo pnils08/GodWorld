@@ -615,7 +615,9 @@ function applyGameNightMoments_(ctx) {
       var teams = {};
       if (isStaff) {
         teams = sportsStaffTeams_(iEmployer >= 0 ? String(row2[iEmployer] || '').trim() : '', iRole >= 0 ? row2[iRole] : '');
-      } else if (iDial >= 0 && row2[iDial]) {
+      } else if (iDial >= 0 && row2[iDial] &&
+                 // engine.413 Leg 1: a child under 5 draws no fan line of their own
+                 !(Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row2, header))) {
         var ds = parseDialState_(row2[iDial]);
         if (ds && ds.base && ds.base.fandom >= 60) {
           var fan = ds.fan || 'as';

@@ -441,6 +441,8 @@ function runRelationshipEngine_(ctx) {
       if (relStatus === "deceased" || relStatus === "inactive" || relStatus === "traded" || relStatus === "pending") continue;
       if (typeof careGroupOf_ === 'function' && careGroupOf_(relStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
+    // engine.413 Leg 1: a child under 5 draws no social drift of their own (before any draw for the row).
+    if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
 
     // ═══════════════════════════════════════════════════════════════════════
     // DRIFT PROBABILITY

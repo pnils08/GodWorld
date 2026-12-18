@@ -3473,6 +3473,9 @@ function generateCitizensEvents_(ctx) {
     // (engine.144 — a minor draws no adult line) but one at a youth program, a school or a game (childLine_); a GAME-clock player takes no spectator line (engine.208);
     // and the life-state gate every drawn line passes (engine.67) is passed for them too.
     var oBy = iBirthYear >= 0 ? Number(oRow[iBirthYear]) || 0 : 0;
+    // engine.413 Leg 1: a child under 5 takes no twin of an adult's moment — not even a childLine_ one;
+    // the adult's own line still names the child.
+    if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, oRow, header)) return;
     if (oBy > 1900 && simYear - oBy < 18 && !childLine_(tags)) return;
     if (String(oRow[iClock] || "").toUpperCase() === "GAME" && tags.indexOf("source:sports") >= 0) return;
     if (typeof deriveLifeState_ === 'function' && typeof isEventEligible_ === 'function') {
@@ -3625,6 +3628,8 @@ function generateCitizensEvents_(ctx) {
       var hbSt = iStatus >= 0 ? String(rows[hbi][iStatus] || "").trim().toLowerCase() : "";
       if (hbSt === "deceased" || hbSt === "traded" || hbSt === "pending" || hbSt === "inactive") continue;
       if (typeof careGroupOf_ === 'function' && careGroupOf_(hbSt, S.careRule) !== 'none') continue;   // engine.393 W3: not this week's shared moment
+      // engine.413 Leg 1: a child under 5 is not a recipient and does not count toward the two present
+      if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, rows[hbi], header)) continue;
       (hhMembers[hbId] = hhMembers[hbId] || []).push(hbi);
     }
     var hhLogBatch = [];

@@ -615,6 +615,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine393Config_(ss);  // engine.393 careLinePoolsOn (seeded 0 = off), same self-arm contract
     ensureEngine374Config_(ss);  // engine.374 weather by WeatherZone: fog reach, own spread, each zone's band edges, same self-arm contract
     ensureCivic55VisitConfig_(ss); // civic.55 the Mayor's visits (seeded 0 = off), same self-arm contract
+    ensureEngine413Config_(ss);  // engine.413 Leg 1 householdCarriesChildOn (seeded 0 = off), same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet

@@ -779,6 +779,27 @@ function updateExistingBonds_(ctx) {
   }
   var momentStepped = 0;
 
+  // engine.413 Leg 1 Part B2 (his go 2026-12-18): a household holds its family bonds — a `family` bond whose
+  // two parties share a HouseholdId takes no absence fade, all ages. Children are rarely "active", so a
+  // parent's bond with the child under the same roof faded to dormant and wrote "had not really talked to".
+  // Behind householdCarriesChildOn; off = the map is never built and the fade runs as before.
+  var hhByPop413 = null;
+  if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && ctx.ledger && ctx.ledger.headers) {
+    var h413 = ctx.ledger.headers, iPop413 = h413.indexOf('POPID'), iHH413 = h413.indexOf('HouseholdId');
+    if (iPop413 >= 0 && iHH413 >= 0) {
+      hhByPop413 = {};
+      for (var r413 = 0; r413 < ctx.ledger.rows.length; r413++) {
+        var row413 = ctx.ledger.rows[r413];
+        var p413 = String(row413[iPop413] || '').trim().toUpperCase(), hh413 = String(row413[iHH413] || '').trim();
+        if (p413 && hh413) hhByPop413[p413] = hh413;
+      }
+    }
+  }
+  function bondPartyPop413_(v) {
+    var s = (typeof normalizeBondCitizenId_ === 'function') ? normalizeBondCitizenId_(ctx, v) : v;
+    return String(s || '').trim().toUpperCase();
+  }
+
   for (var b = 0; b < bonds.length; b++) {
     var bond = bonds[b];
     if (!bond || bond.status === BOND_STATUS.RESOLVED || bond.status === BOND_STATUS.SEVERED) {
@@ -999,7 +1020,12 @@ function updateExistingBonds_(ctx) {
     // against a 10% chance of one step — the one live courtship fell 5.5 -> 3.5 over C115-C119 and none
     // could reach bondMarriageAt. In a week she lived, an off-record romance does not fade for his absence.
     var offRecordHeld397 = aActive && bond.bondType === BOND_TYPES.ROMANTIC && String(bond.citizenB || '').indexOf('GC:') === 0;
-    if (!(aActive && bActive) && !momentHolds && !offRecordHeld397) {
+    var underOneRoof413 = false;
+    if (hhByPop413 && String(bond.bondType || '').trim().toLowerCase() === BOND_TYPES.FAMILY) {
+      var hhA413 = hhByPop413[bondPartyPop413_(bond.citizenA)], hhB413 = hhByPop413[bondPartyPop413_(bond.citizenB)];
+      underOneRoof413 = !!(hhA413 && hhA413 === hhB413);
+    }
+    if (!(aActive && bActive) && !momentHolds && !offRecordHeld397 && !underOneRoof413) {
       var fadeRate = (aActive || bActive) ? bondDial_('bondFadeOneAbsent') : bondDial_('bondFadeBothAbsent');
       intensity -= fadeRate * (2 - bondWarmthFactor_(ctx, bond.citizenA, bond.citizenB));
     }
@@ -2269,6 +2295,8 @@ function appendBondLifeLine_(ctx, ledgerIdx, tag, text, cycle, withPop) {
   if (iLife < 0) return;
   var row = ctx.ledger.rows[ledgerIdx];
   if (!row) return;
+  // engine.413 Leg 1: a child under 5 is written no bond line (cell or log); the other party's line stands.
+  if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) return;
   var line = bondInWorldStamp_(cycle) + ' — [' + tag + '] ' + text;
   row[iLife] = (row[iLife] ? row[iLife] + '\n' : '') + line;
   ctx.ledger.dirty = true;

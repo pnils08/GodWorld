@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "generator": "scripts/stubEngine.js",
-  "filesScanned": 188,
-  "functionsMapped": 2036,
+  "filesScanned": 189,
+  "functionsMapped": 2042,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -60,7 +60,8 @@
         "utilities/ensureFaithLedger.js::recordFaithEvent_",
         "utilities/ensureTransitMetrics.js::batchRecordTransitMetrics_",
         "utilities/ensureTransitMetrics.js::recordTransitMetrics_",
-        "utilities/exportCycleArtifacts.js::exportCycleArtifacts_"
+        "utilities/exportCycleArtifacts.js::exportCycleArtifacts_",
+        "utilities/ownEventsAge.js::ownEventsSimYear_"
       ]
     },
     "creationDayAnniversary": {
@@ -538,7 +539,8 @@
         "phase01-config/advanceSimulationCalendar.js::simYearOf_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
         "phase05-citizens/runYouthEngine.js::generateSchoolWideEvents_",
-        "phase07-evening-media/mediaRoomIntake.js::getCurrentCalendarContext_"
+        "phase07-evening-media/mediaRoomIntake.js::getCurrentCalendarContext_",
+        "utilities/ownEventsAge.js::ownEventsSimYear_"
       ]
     },
     "weather": {
@@ -791,6 +793,7 @@
         "utilities/cycleModes.js::initializeSeededRng_",
         "utilities/cycleModes.js::saveCycleSeed_",
         "utilities/exportCycleArtifacts.js::exportCycleArtifacts_",
+        "utilities/ownEventsAge.js::ownEventsSimYear_",
         "utilities/rippleLedger.js::recordRipple_",
         "utilities/safeRand.js::safeRand_"
       ]
@@ -5201,6 +5204,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine393Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine396Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine404Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine413Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",

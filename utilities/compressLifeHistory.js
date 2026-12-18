@@ -354,6 +354,19 @@ function noteDialStep_(tally, label, before, base) {
     before[d] = base[d];
   }
 }
+// engine.413: the fold step of a child who carried the household's week — each dial's base move split between
+// `household` (the carried share of the raw push) and `lines` (the child's own lines)
+function noteCarrySplit413_(tally, before, base, share) {
+  for (var i = 0; i < DIALS.length; i++) {
+    var d = DIALS[i], delta = base[d] - before[d];
+    if (!delta) continue;
+    if (!tally[d]) tally[d] = {};
+    var hPart = delta * (share[d] || 0), lPart = delta - hPart;
+    if (hPart) tally[d].household = (tally[d].household || 0) + hPart;
+    if (lPart) tally[d].lines = (tally[d].lines || 0) + lPart;
+    before[d] = base[d];
+  }
+}
 function signed2_(n) { var v = Math.round(n * 100) / 100; return (v > 0 ? '+' : '') + v; }
 // rows = ledger rows after the fold; tallies = {POPID: {dial: {label: delta}}}; kinds = {POPID: {dial: {kind: 1}}}
 function buildDialMoves_(ctx, rows, idxs, cycle, tallies, kinds, counts) {
@@ -668,10 +681,74 @@ function compressLifeHistory_(ctx, options) {
   // engine.351 Task 11: an adult the dials have never met starts from their age, work and household
   var arrivalSimYear = simYearOf_(ctx, cycle), arrivalSeeded = 0;
 
+  // engine.413 Leg 1 Part C (his go 2026-12-18): the household carries the youngest child's dials. Behind
+  // householdCarriesChildOn; off (absent or 0) = hh413 stays null and every row folds in order as before.
+  // A child = BirthYear and age < 5 (utilities/ownEventsAge.js). Without a BirthYear or a HouseholdId column
+  // there is no child and no carry. Under-5 rows are held to a second pass, so every counted member's lines
+  // are collected before any child folds, whatever the row order; each row still folds exactly once.
+  var hh413 = null;
+  if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1) {
+    var iBirth413 = idx('BirthYear'), iHH413 = idx('HouseholdId'), iStatus413 = idx('Status');
+    if (iBirth413 >= 0 && iHH413 >= 0) {
+      hh413 = { iBirth: iBirth413, iHH: iHH413, iStatus: iStatus413, deferred: {}, order: [], withChild: {},
+                sum: {}, count: {}, children: 0, carried: 0 };
+      for (var cr = 0; cr < rows.length; cr++) {
+        if (!rows[cr][iPopID] || !underOwnEventsAge_(rows[cr][iBirth413], arrivalSimYear)) continue;
+        hh413.deferred[cr] = true;
+        hh413.order.push(cr);
+        var crHH = String(rows[cr][iHH413] || '').trim();
+        if (crHH) hh413.withChild[crHH] = true;
+      }
+    }
+  }
+  function goneStatus413_(row) {
+    if (!hh413 || hh413.iStatus < 0) return false;
+    var st = String(row[hh413.iStatus] || '').trim().toLowerCase();
+    return st === 'deceased' || st === 'inactive' || st === 'traded' || st === 'pending';
+  }
+  // first pass: a counted member (5+ or no BirthYear, not gone) of a household holding a child adds one to the
+  // count and the raw nudges of its lines stamped THIS Cycle (before lineScale / directShare), fandom left out
+  function collect413_(row, entries) {
+    var hh = String(row[hh413.iHH] || '').trim();
+    if (!hh || !hh413.withChild[hh] || goneStatus413_(row)) return;
+    hh413.count[hh] = (hh413.count[hh] || 0) + 1;
+    var sum = hh413.sum[hh] || (hh413.sum[hh] = {});
+    if (!entries || !(cycle > 0)) return;
+    for (var ce = 0; ce < entries.length; ce++) {
+      var e = entries[ce];
+      if (e.cycle !== cycle || e.tag === 'CareerState' || e.tag === 'HospitalIncomeState') continue;
+      var fx = nudgesForEvent_(e.tag, 1, e.text);
+      for (var d in fx) {
+        if (!fx.hasOwnProperty(d) || !fx[d] || d === 'fandom') continue;
+        sum[d] = (sum[d] || 0) + fx[d];
+      }
+    }
+  }
+  // second pass: the household's mean per dial, or null (no household, no counted member, a gone child)
+  function carryFor413_(row) {
+    var hh = String(row[hh413.iHH] || '').trim();
+    if (!hh || !hh413.count[hh] || goneStatus413_(row) || !(cycle > 0)) return null;
+    var n = hh413.count[hh], sum = hh413.sum[hh] || {}, mean = {};
+    for (var d in sum) { if (sum.hasOwnProperty(d) && sum[d]) mean[d] = sum[d] / n; }
+    return { cycle: cycle, fx: mean };
+  }
+
   for (var r = 0; r < rows.length; r++) {
+    if (hh413 && hh413.deferred[r]) continue;
+    foldRow_(r, null);
+  }
+  if (hh413) {
+    for (var dr = 0; dr < hh413.order.length; dr++) {
+      hh413.children++;
+      foldRow_(hh413.order[dr], carryFor413_(rows[hh413.order[dr]]));
+    }
+  }
+
+  // One row: read, settle, fold, write — once. carry (engine.413) is null except for a child in the second pass.
+  function foldRow_(r, carry) {
     var row = rows[r];
     var popId = row[iPopID];
-    if (!popId) continue;
+    if (!popId) return;
 
     var lifeHistory = row[iLifeHistory] ? String(row[iLifeHistory]) : '';
     var existingProfile = row[iTraitProfile] ? String(row[iTraitProfile]) : '';
@@ -748,12 +825,17 @@ function compressLifeHistory_(ctx, options) {
     var wearMode = (wearRate > 0 && conductCohortRow_(row, wearCols, wearSimYear))
       ? integrityWearDue_(parsedDial, cycle, wearRate, wearFloor) : null;
 
-    if (!compressEligible && !newEntries.length && !moodPending && !pending.length && !biasPending.length && !griefPending.length && !griefNeedsMaintenance && !wearMode && !fandomSeedDue) { skipped++; continue; }
+    // engine.413: the first pass collects before any skip — a quiet member still counts toward the mean.
+    // A child's carry is taken once: a watermark already at this Cycle has had its week.
+    if (hh413 && !hh413.deferred[r]) collect413_(row, entries);
+    if (carry && !(foldedMark < carry.cycle)) carry = null;
+
+    if (!compressEligible && !newEntries.length && !moodPending && !pending.length && !biasPending.length && !griefPending.length && !griefNeedsMaintenance && !wearMode && !fandomSeedDue && !carry) { skipped++; return; }
 
     // Grief-only maintenance must not even normalize the DialState cell. Existing
     // compressor/reflection/bias paths keep their prior RMW behavior; an envelope
     // insert/expiry by itself is strictly a MemoryRegisters change.
-    var dialRmwNeeded = compressEligible || newEntries.length || moodPending || pending.length || biasPending.length || !!wearMode || fandomSeedDue;
+    var dialRmwNeeded = compressEligible || newEntries.length || moodPending || pending.length || biasPending.length || !!wearMode || fandomSeedDue || !!carry;
     var c = dialRmwNeeded ? deserialize_(parsedDial) : null;
     var movePop = String(popId).trim().toUpperCase();
     var stepBase = (movesOn && c) ? copyDialBase_(c.base) : null;
@@ -810,10 +892,18 @@ function compressLifeHistory_(ctx, options) {
 
     // engine.177: fold the new stamped entries (oldest first) and move the watermark.
     // engine.38 B3 unlived capture rides THIS walk now (arrival), not the trim.
-    if (newEntries.length) {
-      var wmCaptured = foldNewEntries_(c, newEntries, regs, dialTune, movesOn ? (moveKinds[movePop] || (moveKinds[movePop] = {})) : null, cycle);
+    if (newEntries.length || carry) {
+      // engine.413: a child's carry rides the same call — added to this Cycle's raw net, scaled once,
+      // room-scaled by the child's own position, and the watermark moves to this Cycle on a carry-only week
+      var wmCaptured = carry
+        ? foldNewEntries_(c, newEntries, regs, dialTune, movesOn ? (moveKinds[movePop] || (moveKinds[movePop] = {})) : null, cycle, carry)
+        : foldNewEntries_(c, newEntries, regs, dialTune, movesOn ? (moveKinds[movePop] || (moveKinds[movePop] = {})) : null, cycle);
       if (wmCaptured > 0) { unlivedApplied += wmCaptured; regsDirty = true; }
       foldedEntries += newEntries.length;
+      if (carry) {
+        hh413.carried++;
+        if (stepBase) noteCarrySplit413_(stepTally, stepBase, c.base, carry.share || {});
+      }
     }
 
     if (regs && pruneExpiredGrief_(regs, cycle)) {
@@ -980,6 +1070,7 @@ function compressLifeHistory_(ctx, options) {
     version: COMPRESS_VERSION
   };
   if (aimDrain) S.lifeHistoryCompression.aims = aimDrain; // engine.286 N31 — absent when no row carried an aim
+  if (hh413) S.lifeHistoryCompression.householdCarry = { children: hh413.children, carried: hh413.carried }; // engine.413 — absent when off
 
   ctx.summary = S;
   Logger.log('compressLifeHistory_ v' + COMPRESS_VERSION + ': Updated ' + updated + ', skipped ' + skipped +
@@ -997,6 +1088,7 @@ function compressLifeHistory_(ctx, options) {
     (dialMoves ? ', dial moves ' + (dialMovesQueued ? '' : 'NOT QUEUED ') + dialMoves.moved + ' citizens / ' + dialMoves.moveRows.length + ' rows, ' + dialMoves.crossed + ' crossed a band, ' + dialMoves.allMiddle + ' all-middle' : ', dial moves off') + // engine.349
     ', speed x' + dialTune.lineScale + ' direct ' + dialTune.directShare + // engine.349
     ', bonds nudged ' + bondsNudged + (bondTargetsMissed ? ' (missed ' + bondTargetsMissed + ')' : '') +
+    (hh413 ? ', household carry ' + hh413.carried + '/' + hh413.children + ' children' : '') + // engine.413
     (aimDrain ? ', aims ' + JSON.stringify(aimDrain) : '') + // engine.286 N31
     // the fire's aimed rolls by call site (counted at each roll since Phase 5) — absent when no citizen aims
     ((S.maneuver && S.maneuver.counts && S.maneuver.counts.aim) ? ', aim sites ' + JSON.stringify(S.maneuver.counts.aim.sites) : ''));
@@ -1917,7 +2009,11 @@ function foldAgedOutEntries_(c, entries, keepCount, regs, unstampedOnly) {
 // and applied once (applyCycleEffects_), so reinforcement counts experienced cycles, not
 // log volume; a streak survives only while the last swing is still felt. Cycles apply in
 // ascending order whatever order the lines sit in the cell.
-function foldNewEntries_(c, newEntries, regs, tune, kindsOut, nowCycle) {
+// engine.413 Leg 1 Part C: carry = { cycle, fx: {dial: raw mean} } (a child under 5, the household's week) is
+// added to that Cycle's raw net here, so it is scaled once, room-scaled once and the watermark reaches carry.cycle
+// even when the child has no line of its own. carry.share (written here) = each dial's carried part of the raw
+// push, for the Dial_Moves `household` label. Fandom is never carried. Absent carry = the path as before.
+function foldNewEntries_(c, newEntries, regs, tune, kindsOut, nowCycle, carry) {
   var captured = 0, lastCycle = c.folded || 0;
   // engine.349: lineScale multiplies the Cycle's net push; directShare of it goes straight to base
   // (room-scaled, like a reflection) and the rest swings and fades as before. 1 and 0 = the old path.
@@ -1934,6 +2030,24 @@ function foldNewEntries_(c, newEntries, regs, tune, kindsOut, nowCycle) {
         byCycle[e.cycle][d] = (byCycle[e.cycle][d] || 0) + fx[d];
         if (kindsOut) { if (!kindsOut[d]) kindsOut[d] = {}; kindsOut[d][typeof baseTag_ === 'function' ? baseTag_(e.tag) : e.tag] = 1; }
       }
+    }
+  }
+  if (carry && carry.cycle > 0) {
+    // the child's own raw push per dial (signed, every Cycle folded now), for the label split
+    var ownNet = {};
+    for (var oc in byCycle) {
+      if (!byCycle.hasOwnProperty(oc)) continue;
+      for (var od in byCycle[oc]) { if (byCycle[oc].hasOwnProperty(od)) ownNet[od] = (ownNet[od] || 0) + byCycle[oc][od]; }
+    }
+    if (!byCycle[carry.cycle]) { byCycle[carry.cycle] = {}; cycles.push(carry.cycle); }
+    carry.share = {};
+    var cfx = carry.fx || {};
+    for (var cd in cfx) {
+      if (!cfx.hasOwnProperty(cd) || !cfx[cd] || cd === 'fandom') continue;
+      byCycle[carry.cycle][cd] = (byCycle[carry.cycle][cd] || 0) + cfx[cd];
+      // signed: a carry against the child's own line takes its own sign in the label; a net of zero is all lines
+      var tot = (ownNet[cd] || 0) + cfx[cd];
+      carry.share[cd] = tot ? cfx[cd] / tot : 0;
     }
   }
   cycles.sort(function(a, b) { return a - b; });

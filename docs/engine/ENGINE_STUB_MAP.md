@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-17 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-18 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -153,6 +153,9 @@
   Sheets: World_Config
 
 - **ensureEngine393Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine413Config_(ss)**
   Sheets: World_Config
 
 - **engine374BandProblems_(normalized)**
@@ -1206,7 +1209,7 @@
 - **generateGenericCitizenMicroEvents_(ctx)**
   Reads: S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.microEvents, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.microEvents
-  Config: ctx.config.cycleCount, ctx.config.rngSeed
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn, ctx.config.rngSeed
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -1452,7 +1455,7 @@
 - **applyGameNightMoments_(ctx)**
   Reads: S.careRule, S.cycleId, S.sportsFeedEntries, S.sportsWeek
   Writes: S.sportsWeekReach
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -1501,7 +1504,7 @@
 - **updateExistingBonds_(ctx)**
   Reads: S.cityDynamics, S.cycleActiveCitizens, S.cycleId, S.previousCycleState, S.relationshipBonds, S.sharedMoments, S.sportsCity
   Writes: S.bondMomentsUnstepped
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
   RNG: ctx.rng / safeRand_(ctx)
 
 - **bondJobFamily_(role)**
@@ -1589,6 +1592,7 @@
   Writes: S.bondDialCounts, S.bondDialLined
 
 - **appendBondLifeLine_(ctx, ledgerIdx, tag, text, cycle, withPop)**
+  Config: ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
 
 - **bondTraitOf_(ctx, popId, trait)**
@@ -2303,7 +2307,7 @@
 - **generateCitizensEvents_(ctx)**
   Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.careRule, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.engine393, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.engine393, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
-  Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
+  Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.householdCarriesChildOn, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
   Sheets: Business_Ledger, Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -2846,6 +2850,7 @@
 
 - **processSettledInCheck_(ctx, cycle)**
   Reads: S.neighborhoodState
+  Config: ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
 
 - **buildRelocationHoodState_(ctx)**
@@ -3215,7 +3220,7 @@
 - **runHouseholdEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsFeedEntries, S.sportsSeason, S.sportsWeek, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.householdEvents
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -3229,7 +3234,7 @@
 - **runNeighborhoodEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodState, S.season, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.neighborhoodAssignments, S.neighborhoodDriftEvents
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -3241,6 +3246,7 @@
 - **runRelationshipEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleActiveCitizens, S.cycleId, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.worldEvents
   Writes: S.cycleActiveCitizens, S.engine299, S.eventsGenerated
+  Config: ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -4710,7 +4716,7 @@
 - **emitPressureTag_(ctx, row, iLife, popId, cause, text, opts)**
   Reads: S.absoluteCycle, S.cycleId, S.pressureCounts, S.pressureTagged
   Writes: S.pressureCounts, S.pressureTagged
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
   Sheets: LifeHistory_Log
 
 - **pressureText_(cause, seed)**
@@ -4804,6 +4810,8 @@
 
 - **noteDialStep_(tally, label, before, base)**
 
+- **noteCarrySplit413_(tally, before, base, share)**
+
 - **signed2_(n)**
 
 - **buildDialMoves_(ctx, rows, idxs, cycle, tallies, kinds, counts)**
@@ -4816,7 +4824,7 @@
 - **compressLifeHistory_(ctx, options)**
   Reads: S.absoluteCycle, S.biasIntents, S.contests, S.cycleId, S.lifeHistoryCompression, S.maneuver, S.pendingCascades, S.pressureCounts, S.relationshipBonds
   Writes: S.lifeHistoryCompression
-  Config: ctx.config.integrityWearFloor, ctx.config.integrityWearRate
+  Config: ctx.config.householdCarriesChildOn, ctx.config.integrityWearFloor, ctx.config.integrityWearRate
   Sheets: Dial_Pulse, Reflection_Intake
 
 - **parseLifeHistoryEntries_(historyStr)**
@@ -4890,7 +4898,7 @@
 
 - **foldAgedOutEntries_(c, entries, keepCount, regs, unstampedOnly)**
 
-- **foldNewEntries_(c, newEntries, regs, tune, kindsOut, nowCycle)**
+- **foldNewEntries_(c, newEntries, regs, tune, kindsOut, nowCycle, carry)**
 
 - **foldOneEntry_(c, e, regs)**
 
@@ -5161,6 +5169,17 @@
 
 ### neighborhoodPulseMap.test.js
 - **check(name, cond)**
+
+### ownEventsAge.js
+- **ownEventsMinAge_()**
+
+- **underOwnEventsAge_(birthYear, simYear)**
+
+- **ownEventsSimYear_(ctx)**
+  Reads: S.absoluteCycle, S.cycleId, S.simYear
+  Config: ctx.config.cycleCount
+
+- **rowUnderOwnEventsAge_(ctx, row, headers)**
 
 ### popIdAllocator.js
 - **popIdActiveMax_(rows, iPop)**
@@ -5540,5 +5559,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 188
-**Functions mapped:** 2036
+**Files scanned:** 189
+**Functions mapped:** 2042

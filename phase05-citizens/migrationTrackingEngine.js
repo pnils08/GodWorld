@@ -435,6 +435,8 @@ function processSettledInCheck_(ctx, cycle) {
     if (!/^(active|unemployed)$/.test((String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase())) continue; // engine.390: an Unemployed citizen is a living resident like any Active one
     var migCycle = Number(row[iMigCycle]) || 0;
     if (migCycle <= 0 || (cycle - migCycle) !== SETTLED_IN_CYCLES) continue;
+    // engine.413 Leg 1: a child under 5 gives no settled-in verdict of their own.
+    if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
 
     var hood = String(row[iHood] || '').trim();
     var dest = iMigDest >= 0 ? String(row[iMigDest] || '').trim() : '';

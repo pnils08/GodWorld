@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** branch walk settled (note 2026-12-18-rb-note-es-branch-walk); infrastructure.21 → Fri 12-18 food trial; Thu pieces to his grades. pipeline.137 → Jax Wed 12-23. C121 reads per §2.
 
-**NEXT[engine-sheet]:** engine.413 → Leg 2 next (plan §K1 ages 5–17 draws, one picture to him first), starting with the wake edition fix: the wake reader takes edition 102 as this week (lib/citizenWakePrompt.js loadEditionSlice misses cycle_pulse_c103+). Leg 1 live @304, smoke-test = its C121 §2 read.
+**NEXT[engine-sheet]:** engine.413 → Leg 2 next (plan §K1 ages 5–17 draws, one picture to him first), starting with the wake edition fix: the wake reader takes edition 102 as this week (lib/citizenWakePrompt.js loadEditionSlice misses cycle_pulse_c103+). Leg 1 deployed live @304, smoke-test pending the live fire.

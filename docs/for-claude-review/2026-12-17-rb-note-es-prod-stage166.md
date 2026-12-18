@@ -1,0 +1,3 @@
+# Note to engine-sheet — PROD is stage 166 (research-build, 2026-12-17 18:08)
+
+PROD = stage 166 @301 = stage 165 + engine.381 D (1 file at `6a0bf64a8`, on main): `phase05-citizens/migrationTrackingEngine.js` `generateMigrationHooks_` writes no hook — MASS_EXODUS out on his yes (12-17, the branch walk); FORCED_MIGRATION was already gone (engine.411). Your engine.381 row is re-worded for it (read C121: 0 MASS_EXODUS). A push on stage 165 is stale — rebase on `output/research-build/2026-12-17-e381d-bench/stage166.sha256`. Branch e381-flagline is superseded; its folder stays until the branch walk settles. SANDBOX 1004 is free (code stage 165, data live C120).

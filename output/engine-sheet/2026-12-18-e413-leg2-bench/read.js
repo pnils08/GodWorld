@@ -17,7 +17,7 @@ const ADULT = (tag, text) => !isYouth(tag) && (/^(Relationship|Neighborhood|Back
   (/^Community/.test(head(tag))) || /^ten weeks in /.test(String(text)));
 // the cell keeps only the lead tag (no |youth- marker): Community is shared with the youth engine, so the cell
 // read leaves it to the log read
-const CELL_ADULT = (tag, text) => /^(Relationship|Neighborhood|Background|Holiday|Household|Friction)/.test(head(tag)) || /^ten weeks in /.test(String(text));
+const CELL_ADULT = (tag, text) => /^(Relationship|Neighborhood|Background|Holiday|Household|Friction|Strain)/.test(head(tag)) || /^ten weeks in /.test(String(text));
 const age = r => Number(r.BirthYear) > 0 ? SIMYEAR - Number(r.BirthYear) : null;
 
 const pre = 'c-c121-pre';
@@ -31,7 +31,11 @@ console.log('rows aged 5-17 on the bench:', minors.length);
   console.log('\n══ C' + cy);
   const log = objs(load(post, 'LifeHistory_Log')).filter(r => String(r.Cycle) === cy);
   const onMinor = log.filter(r => { const a = ageOf[r.POPID]; return a !== null && a >= 5 && a < 18; });
-  const bad = onMinor.filter(r => ADULT(r.EventTag, r.EventText));
+  // agy 12-18 #2: an allow-list, not a deny-list — every 5-17 line is the youth engine's, a bond line, a shared
+  // moment, or something that happened to them (care, health, a move, chaos, the paper, intake)
+  const STAYS = /^(Relocation|Care|Health|Hospital|Recovering|Recovery|Advancement|Birth|Death|Heritage|Chaos|Media|Intake|IntakeEdit|Emergence|Injury|Illness)/;
+  const allowed = r => isYouth(r.EventTag) || /source:familyLife/.test(r.EventTag) || /^Connection/.test(r.EventTag) || STAYS.test(head(r.EventTag));
+  const bad = onMinor.filter(r => ADULT(r.EventTag, r.EventText) || !allowed(r));
   ok(bad.length === 0, '(1) log: 0 adult-pool lines on 5-17 rows (' + bad.length + ')' + (bad.length ? ' ' + bad.slice(0, 5).map(r => ageOf[r.POPID] + 'y ' + head(r.EventTag) + ' ' + r.EventText).join(' / ') : ''));
   // cell: new lines in LifeHistory on minor rows
   const ledB = Object.fromEntries(objs(load(before, 'Simulation_Ledger')).map(r => [r.POPID, String(r.LifeHistory || '')]));

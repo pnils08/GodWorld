@@ -3853,7 +3853,9 @@ function updateHeritage_(ss, ctx, cycle) {
     if (bizCfg && bizCount < lineCap && cooled && rng() < bizCfg.p) {
       // engine.413 Leg 1 (agy 12-18 #6): a child under 5 founds no storefront — not the champion, not a challenger
       var tooYoung413 = function (row) {
-        return Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, ctx.ledger && ctx.ledger.headers);
+        return (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, ctx.ledger && ctx.ledger.headers)) ||
+          // engine.413 Leg 2 (agy 12-18 diff review): nor does a minor — founding a business is something an adult does
+          (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && rowUnderAdultTextureAge_(ctx, row, ctx.ledger && ctx.ledger.headers));
       };
       var stakePop = null, stakeRow = null, stakeNW = 0;
       for (var s1 = 0; s1 < members.length; s1++) {

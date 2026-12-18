@@ -73,5 +73,17 @@ const LEG2 = 'if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) ===
     i1 >= 0 && i2 === i1 + 2 && lines.filter(s => s === LEG2).length === 1, i1 + ' ' + i2);
 });
 
+console.log('═══ G2 — the education pool and the storefront founder (agy 12-18 diff review)');
+{
+  const edu = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runEducationEngine.js'), 'utf8').split('\n').map(s => s.trim());
+  const i15 = edu.indexOf('if (age < 15) continue;');
+  const i18 = edu.indexOf('if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && age < 18) continue;');
+  const iDraw = edu.findIndex((l, i) => i > i15 && /ctx\.rng\(|rng\(\)/.test(l));
+  assert('G2 education: the under-18 guard follows the age-15 gate, before the row\'s first draw', i15 >= 0 && i18 > i15 && i18 < i15 + 5 && (iDraw < 0 || i18 < iDraw), i15 + ' ' + i18 + ' ' + iDraw);
+  const gw = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/generationalWealthEngine.js'), 'utf8');
+  const tooYoung = gw.slice(gw.indexOf('var tooYoung413 = function'), gw.indexOf('var tooYoung413 = function') + 600);
+  assert('G2 storefront founder: tooYoung413 reads youthTextureOnlyOn and the under-18 helper', /youthTextureOnlyOn\) === 1 && rowUnderAdultTextureAge_\(ctx, row/.test(tooYoung));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

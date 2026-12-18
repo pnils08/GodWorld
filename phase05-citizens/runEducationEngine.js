@@ -492,6 +492,9 @@ function runEducationEngine_(ctx) {
 
     var age = simYear - birthYear;
     if (age < 15) continue;
+    // engine.413 Leg 2 (agy 12-18 #1): a citizen under 18 draws nothing from this adult pool (continuing education,
+    // professional development, parent nights); their school week is the youth engine's. Before the row's draw.
+    if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && age < 18) continue;
 
     var neighborhood = iNeighborhood >= 0 ? (row[iNeighborhood] || '') : '';
 

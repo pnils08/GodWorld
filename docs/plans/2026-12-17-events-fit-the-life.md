@@ -159,7 +159,7 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
-| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; build (Opus agent on main), then agy diff review, bench, live | es | in progress |
+| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; built, agy diff review folded, bench C121 + C122 PASS, LIVE @304 (stage 169) with the switch on from C121; read C121 | es | live — read C121 |
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot (4.3 the stale paper first — a plain bug) | es → him | not started |
@@ -212,3 +212,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-18 (engine-sheet) — Leg 1 rewritten: agy's 28 findings vetted and folded; second ruling (what happens to a child stays on their record); Part B2 added — same-household family bonds do not fade (live decay found).
 - 2026-12-18 (engine-sheet) — His go on Leg 1 incl. the same-household bond change; build started.
 - 2026-12-18 (engine-sheet) — Leg 1 built (switch seeded 0); agy diff review SHIP-WITH-FIXES, 7 findings checked and fixed in place; next the sandbox bench.
+- 2026-12-18 (engine-sheet) — Bench C121 + C122 PASS (one arm, switch on); PROD stage 169 @304; householdCarriesChildOn = 1 on live from C121.

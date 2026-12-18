@@ -105,7 +105,7 @@ Lines agy called contradictions that rest on something the sim does not record (
 
 ## Leg 1 — the youngest children (K1; ruled 2026-12-17)
 
-**Rulings (2026-12-17):** put to him — "the youngest children get no events of their own; shared moments stay on the parent's record naming the child; the child's dials follow the household's week." His answer: "Sounds right to me". Then put to him — "Should things that happen *to* a small child — sick, hurt, the family moved — stay on the child's own record?" His answer: "Yeah I see what you mean that kids still need even to fire on them".
+**Rulings (2026-12-17):** put to him — "the youngest children get no events of their own; shared moments stay on the parent's record naming the child; the child's dials follow the household's week." His answer: "Sounds right to me". Then put to him — "Should things that happen *to* a small child — sick, hurt, the family moved — stay on the child's own record?" His answer: "Yeah I see what you mean that kids still need even to fire on them". Then put to him — the same-household family bond change and "is Leg 1 a go to build?" His answer (2026-12-18): "Go".
 
 **The line.** "Youngest" = under school age: age < 5 from BirthYear and the sim year; a row with no BirthYear is not a child. 5 is the youth engine's own floor (`YOUTH_EVENT_LIMITS.MIN_AGE`, `runYouthEngine.js:43`). The wake floor (`MIN_WAKE_AGE` 7) is who can speak and is not touched. Live: 13 under-5 rows, all with HouseholdId and DialState.
 
@@ -159,7 +159,7 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
-| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17; agy review folded; build (Opus on main) waits on his go | es | ready to build |
+| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; build (Opus agent on main), then agy diff review, bench, live | es | in progress |
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot (4.3 the stale paper first — a plain bug) | es → him | not started |
@@ -209,3 +209,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-17 (engine-sheet) — Created from the five-reader vet of agy's audit; kinds K1–K4, spots listed, no build approved.
 - 2026-12-17 (engine-sheet) — Leg 1 written from the code after his yes: under-5 no own lines, parent keeps the moment, household mean carries the dials behind a switch; to agy before build.
 - 2026-12-18 (engine-sheet) — Leg 1 rewritten: agy's 28 findings vetted and folded; second ruling (what happens to a child stays on their record); Part B2 added — same-household family bonds do not fade (live decay found).
+- 2026-12-18 (engine-sheet) — His go on Leg 1 incl. the same-household bond change; build started.

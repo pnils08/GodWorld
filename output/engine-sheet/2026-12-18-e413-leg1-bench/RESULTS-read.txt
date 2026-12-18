@@ -1,0 +1,64 @@
+under-5 living rows on the bench: 13 POP-00979 Jasper (4, HH-0084-515); POP-00997 Omar (3, HH-0084-480); POP-01004 Tunde (2, HH-0084-468); POP-01011 Layla (3, HH-0084-448); POP-01016 Amina (3, HH-0084-427); POP-01084 Zora (0, HH-0102-F016); POP-01114 Marcus (0, HH-0102-F014); POP-01123 Ravi (0, HH-0084-417); POP-01197 Rosa (0, HH-0102-F053); POP-01216 Theo (0, HH-0084-359); POP-01225 Mateo (0, HH-0110-F043); POP-01241 Sofia (0, HH-0106-F019); POP-01250 Ravi (0, HH-0084-367)
+
+══ C121
+under-5 log rows: 0
+PASS (1) C121 log: no "stops" line on an under-5 row
+under-5 new cell lines: 2
+    POP-01004 [Compressed: 1 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily | Archetype:Drifter | AsOf:c121]
+    POP-01016 [Compressed: 1 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:PrevEvening | Archetype:Drifter | AsOf:c121]
+PASS (1) C121 cell: no "stops" line on an under-5 row
+5+ rows, gated-engine lines: {"Neighborhood":920,"Background":118,"Micro":38,"Relationship":7,"Household":4}
+PASS (1) C121 rows aged 5+ still take hood and other gated-engine lines
+    POP-00979 HH HH-0084-515 members 1 member lines 2 folded 118 -> 121 dials moved sociability,openness,outabout
+    POP-00997 HH HH-0084-480 members 1 member lines 4 folded 116 -> 121 dials moved sociability,warmth,openness,composure,family
+    POP-01004 HH HH-0084-468 members 1 member lines 4 folded 119 -> 121 dials moved drive,sociability,composure
+    POP-01011 HH HH-0084-448 members 1 member lines 1 folded 117 -> 121 dials moved sociability,warmth
+    POP-01016 HH HH-0084-427 members 1 member lines 3 folded 120 -> 121 dials moved sociability,warmth,openness,composure,outabout
+    POP-01084 HH HH-0102-F016 members 1 member lines 1 folded 120 -> 121 dials moved openness,family,outabout
+    POP-01114 HH HH-0102-F014 members 1 member lines 4 folded 118 -> 121 dials moved openness,composure,family
+    POP-01123 HH HH-0084-417 members 1 member lines 6 folded 116 -> 121 dials moved composure,family,outabout
+    POP-01197 HH HH-0102-F053 members 2 member lines 2 folded 119 -> 121 dials moved sociability,warmth,openness,composure,family,outabout
+    POP-01216 HH HH-0084-359 members 1 member lines 1 folded 113 -> 121 dials moved sociability,warmth,family
+    POP-01225 HH HH-0110-F043 members 1 member lines 2 folded 119 -> 121 dials moved sociability,warmth,openness,composure,integrity,family
+    POP-01241 HH HH-0106-F019 members 1 member lines 5 folded 116 -> 121 dials moved sociability,warmth,openness,family
+    POP-01250 HH HH-0084-367 members 1 member lines 2 folded 120 -> 121 dials moved sociability,warmth,openness,family
+    same-house family bonds 76 | cross-house family fell 1 | same-house other fell 0
+PASS (3) C121 no same-household family bond between living housemates lost intensity
+PASS (3) C121 cross-household family / same-house other bonds still fade
+PASS (3) C121 no "had not really talked to" between housemates (0)
+(4) C121 household lines naming an under-5 child: 1
+    POP-00697 Daily-Family-Up-M | sat through the school assembly beside Omar Toto and clapped at the wrong moment
+PASS (5) C121 0 new Engine_Errors (10 -> 10)
+PASS switch read 1 on the bench World_Config
+
+══ C122
+under-5 log rows: 1
+    POP-01225 Relocation-Drive-Up-M | moved from San Antonio to Chinatown — crossed up into a more upscale part of town enjoying
+PASS (1) C122 log: no "stops" line on an under-5 row
+under-5 new cell lines: 1
+    POP-01225 Y3C18 — [Relocation-Drive-Up-M] moved from San Antonio to Chinatown — crossed up into a more upscale part of town enjoying open sh
+PASS (1) C122 cell: no "stops" line on an under-5 row
+5+ rows, gated-engine lines: {"Neighborhood":954,"Background":121,"Micro":22,"Relationship":6,"Household":4}
+PASS (1) C122 rows aged 5+ still take hood and other gated-engine lines
+    POP-00979 HH HH-0084-515 members 1 member lines 4 folded 121 -> 122 dials moved drive,sociability,warmth,openness,outabout
+    POP-00997 HH HH-0084-480 members 1 member lines 3 folded 121 -> 122 dials moved sociability,warmth,openness,composure,family
+    POP-01004 HH HH-0084-468 members 1 member lines 4 folded 121 -> 122 dials moved drive,sociability,warmth,composure
+    POP-01011 HH HH-0084-448 members 1 member lines 2 folded 121 -> 122 dials moved warmth,composure,family
+    POP-01016 HH HH-0084-427 members 1 member lines 3 folded 121 -> 122 dials moved sociability,warmth,openness,composure,outabout
+    POP-01084 HH HH-0102-F016 members 1 member lines 2 folded 121 -> 122 dials moved warmth,openness,family,outabout
+    POP-01114 HH HH-0102-F014 members 1 member lines 3 folded 121 -> 122 dials moved drive,openness,composure,family
+    POP-01123 HH HH-0084-417 members 1 member lines 2 folded 121 -> 122 dials moved warmth,openness,family,outabout
+    POP-01197 HH HH-0102-F053 members 2 member lines 5 folded 121 -> 122 dials moved drive,sociability,warmth,openness,composure,family,outabout
+    POP-01216 HH HH-0084-359 members 1 member lines 4 folded 121 -> 122 dials moved sociability,warmth,openness,composure,family
+    POP-01225 HH HH-0110-F043 members 1 member lines 2 folded 121 -> 122 dials moved drive,sociability,warmth,openness,composure,integrity,family,outabout
+    POP-01241 HH HH-0106-F019 members 1 member lines 4 folded 121 -> 122 dials moved drive,sociability,warmth,openness,family
+    POP-01250 HH HH-0084-367 members 1 member lines 5 folded 121 -> 122 dials moved sociability,warmth,openness,composure,family
+    same-house family bonds 76 | cross-house family fell 0 | same-house other fell 0
+PASS (3) C122 no same-household family bond between living housemates lost intensity
+FAIL (3) C122 cross-household family / same-house other bonds still fade
+PASS (3) C122 no "had not really talked to" between housemates (0)
+(4) C122 household lines naming an under-5 child: 0
+PASS (5) C122 0 new Engine_Errors (10 -> 10)
+PASS switch read 1 on the bench World_Config
+
+READ FAIL 1

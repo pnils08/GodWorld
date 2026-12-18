@@ -1,0 +1,383 @@
+{
+ "label": "c-c122-post",
+ "at": "2026-12-18T08:43:57.074Z",
+ "target": "1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA",
+ "tabs": {
+  "Oakland_Sports_Feed": {
+   "rows": 338,
+   "sha": "76a45a6f46850fd5"
+  },
+  "Neighborhood_Weather": {
+   "rows": 44,
+   "sha": "fac12a4806a83271"
+  },
+  "Dial_Moves": {
+   "rows": 2788,
+   "sha": "7d8039cc2cf81f13"
+  },
+  "Dial_Pulse": {
+   "rows": 6,
+   "sha": "c2280421060372f6"
+  },
+  "Spot_Diag": {
+   "rows": 3,
+   "sha": "6d09c506aa321a5d"
+  },
+  "_CycleCheckpoint": {
+   "rows": 0,
+   "sha": "4f53cda18c2baa0c"
+  },
+  "Oaks_Roster": {
+   "rows": 14,
+   "sha": "89c6a284c4945433"
+  },
+  "As_Roster": {
+   "rows": 49,
+   "sha": "a598180b47663d50"
+  },
+  "Bay_Tribune_Oakland": {
+   "rows": 36,
+   "sha": "73ca4c8b7aa7af12"
+  },
+  "Civic_Office_Ledger": {
+   "rows": 999,
+   "sha": "7d6a44cbc8233440"
+  },
+  "Undocked_Standings": {
+   "rows": 44,
+   "sha": "49f519489456aa45"
+  },
+  "Simulation_Ledger": {
+   "rows": 1081,
+   "sha": "d97fbd2c28b90621"
+  },
+  "Reflection_Intake": {
+   "rows": 3878,
+   "sha": "f08ee7cb24258657"
+  },
+  "Business_Ledger": {
+   "rows": 292,
+   "sha": "75c89dbddecdef6f"
+  },
+  "Economic_Parameters": {
+   "rows": 330,
+   "sha": "a6f965dae7091f67"
+  },
+  "Community_Programs": {
+   "rows": 34,
+   "sha": "481eb41e4992e493"
+  },
+  "Hospital_Ledger": {
+   "rows": 7,
+   "sha": "72caf291d5b43ce2"
+  },
+  "Casino_Ledger": {
+   "rows": 393,
+   "sha": "2646496f3499dd77"
+  },
+  "Undocked_Feed": {
+   "rows": 127,
+   "sha": "5be5383857606580"
+  },
+  "Undocked_Draw": {
+   "rows": 108,
+   "sha": "8a95e38375e5ca89"
+  },
+  "Riley_Digest": {
+   "rows": 120,
+   "sha": "6eddb8ba5c3411be"
+  },
+  "Storyline_Ledger": {
+   "rows": 32,
+   "sha": "58a05193a61441b9"
+  },
+  "Neighborhood_Map": {
+   "rows": 22,
+   "sha": "48415d0b9f50033a"
+  },
+  "Crime_Metrics": {
+   "rows": 22,
+   "sha": "b7f46dcdb3f2b37e"
+  },
+  "Transit_Metrics": {
+   "rows": 810,
+   "sha": "357810602a2b0a01"
+  },
+  "Neighborhood_Demographics": {
+   "rows": 22,
+   "sha": "12dc1305fb4a4360"
+  },
+  "Initiative_Tracker": {
+   "rows": 14,
+   "sha": "3b16054db45815d2"
+  },
+  "Election_Log": {
+   "rows": 0,
+   "sha": "b6fd03f2b07cf683"
+  },
+  "Generic_Citizens": {
+   "rows": 456,
+   "sha": "4da7848e8727e7f0"
+  },
+  "Cultural_Ledger": {
+   "rows": 61,
+   "sha": "962a6f7f68cabf59"
+  },
+  "Heritage_Ledger": {
+   "rows": 15,
+   "sha": "157d597f60424cfa"
+  },
+  "Household_Ledger": {
+   "rows": 999,
+   "sha": "b7ae3e3f43232da9"
+  },
+  "Family_Relationships": {
+   "rows": 185,
+   "sha": "c36fd59789f2cb16"
+  },
+  "Relationship_Bond_Ledger": {
+   "rows": 4654,
+   "sha": "a8b41511e47f0b53"
+  },
+  "Relationship_Bonds": {
+   "rows": 973,
+   "sha": "768f55e596b67bc4"
+  },
+  "Dashboard": {
+   "rows": 50,
+   "sha": "69d1a5aa3bbfe472"
+  },
+  "World_Population": {
+   "rows": 1,
+   "sha": "13432244d974c218"
+  },
+  "Simulation_Calendar": {
+   "rows": 1,
+   "sha": "f899b35a750802ae"
+  },
+  "Cycle_Weather": {
+   "rows": 47,
+   "sha": "d2f1bdc4fda1c735"
+  },
+  "WorldEvents_V3_Ledger": {
+   "rows": 545,
+   "sha": "eb398e61908e8433"
+  },
+  "WorldEvents_Ledger": {
+   "rows": 1138,
+   "sha": "111cb90cbec4a9d5"
+  },
+  "Chaos_Cars": {
+   "rows": 226,
+   "sha": "4c306438387e61a1"
+  },
+  "Story_Seed_Deck": {
+   "rows": 962,
+   "sha": "b956c6932c961b1e"
+  },
+  "Cycle_Seeds": {
+   "rows": 45,
+   "sha": "7f6eb800b2ff3d49"
+  },
+  "Ripple_Ledger": {
+   "rows": 1443,
+   "sha": "1f312af8e4d5f017"
+  },
+  "Media_Briefing": {
+   "rows": 34,
+   "sha": "3a6e54ac6bec3721"
+  },
+  "Media_Ledger": {
+   "rows": 149,
+   "sha": "75911a3b7ceb7199"
+  },
+  "Texture_Trigger_Log": {
+   "rows": 960,
+   "sha": "4a7d216e93ebae75"
+  },
+  "Event_Content_Ledger": {
+   "rows": 1744,
+   "sha": "a71187f7888be563"
+  },
+  "Content_Telemetry": {
+   "rows": 20,
+   "sha": "af09fb065c751394"
+  },
+  "Faith_Organizations": {
+   "rows": 16,
+   "sha": "f3cc1ad71951cc3d"
+  },
+  "Faith_Ledger": {
+   "rows": 280,
+   "sha": "8fe7c070e5313664"
+  },
+  "Employment_Roster": {
+   "rows": 971,
+   "sha": "d8a3f6d4d0f3c97a"
+  },
+  "LifeHistory_Log": {
+   "rows": 34984,
+   "sha": "861a24f820947390"
+  },
+  "Youth_Events": {
+   "rows": 168,
+   "sha": "cc4628978b91e333"
+  },
+  "Chicago_Feed": {
+   "rows": 60,
+   "sha": "23fb93a39238f5ac"
+  },
+  "Chicago_Sports_Feed": {
+   "rows": 87,
+   "sha": "bd11ab4a7da5bbdc"
+  },
+  "Chicago_Citizens": {
+   "rows": 124,
+   "sha": "a8267ee151a15b11"
+  },
+  "Intake": {
+   "rows": 11,
+   "sha": "44ce6eb870d0fc92"
+  },
+  "Story_Hook_Deck": {
+   "rows": 2533,
+   "sha": "d9b40ecdbf6a7655"
+  },
+  "Event_Arc_Ledger": {
+   "rows": 657,
+   "sha": "49e3beaf8b86b88b"
+  },
+  "Press_Drafts": {
+   "rows": 164,
+   "sha": "64f255530fea0bc0"
+  },
+  "NBA_Game_Intake": {
+   "rows": 41,
+   "sha": "f796b572174ea223"
+  },
+  "MLB_Game_Intake": {
+   "rows": 76,
+   "sha": "3a2c98383e01cbfc"
+  },
+  "Arc_Ledger": {
+   "rows": 37,
+   "sha": "8d2e750cd303bffd"
+  },
+  "Sports_Calendar": {
+   "rows": 12,
+   "sha": "e2da438509337282"
+  },
+  "Health_Cause_Queue": {
+   "rows": 3,
+   "sha": "e465f9a39e75fbda"
+  },
+  "Story_Seed_Deck_v3_legacy": {
+   "rows": 1922,
+   "sha": "ab66b6a8e6006ac2"
+  },
+  "Media_Intake": {
+   "rows": 240,
+   "sha": "23469b16d798e8fc"
+  },
+  "Citizen_Media_Usage": {
+   "rows": 1743,
+   "sha": "3249b8298790d57c"
+  },
+  "Citizen_Usage_Intake": {
+   "rows": 912,
+   "sha": "34c768e60de6b564"
+  },
+  "Cycle_Packet": {
+   "rows": 81,
+   "sha": "732b6e375f6f75d0"
+  },
+  "Domain_Tracker": {
+   "rows": 81,
+   "sha": "87c62b736d893f03"
+  },
+  "Advancement_Intake1": {
+   "rows": 37,
+   "sha": "762a505f03ad2db5"
+  },
+  "Edition_Coverage_Ratings": {
+   "rows": 177,
+   "sha": "c170d598c0c15396"
+  },
+  "World_Config": {
+   "rows": 462,
+   "sha": "05ed29d8a7f906fc"
+  },
+  "Carry_Forward_Store": {
+   "rows": 39,
+   "sha": "e8fbc7d4c8af0113"
+  },
+  "Engine_Errors": {
+   "rows": 10,
+   "sha": "b713a0c6ccdf0e46"
+  },
+  "Event_Wiring_Ledger": {
+   "rows": 39,
+   "sha": "3ca7e70556a79b8b"
+  },
+  "Business_Archive": {
+   "rows": 5,
+   "sha": "f5eecdf4bc3a69d5"
+  },
+  "Citizen_Archive": {
+   "rows": 70,
+   "sha": "57a92d68b3762a5a"
+  },
+  "Story_Seed_Deck_Archive": {
+   "rows": 1558,
+   "sha": "d2538ef850748ece"
+  },
+  "LifeHistory_Archive": {
+   "rows": 32282,
+   "sha": "0a13145cf101a1ec"
+  },
+  "World_Drift_Report": {
+   "rows": 3,
+   "sha": "ecfe5f2f008e0ffe"
+  },
+  "Civic_Sweep_Report": {
+   "rows": 9,
+   "sha": "bc650a0728ef9c98"
+  },
+  "City_Treasury": {
+   "rows": 46,
+   "sha": "78dc162526b8cb78"
+  },
+  "Judicial_Ledger": {
+   "rows": 0,
+   "sha": "5bfbd85b43c1494f"
+  },
+  "Care_Justice_Census": {
+   "rows": 2952,
+   "sha": "b8a4ff245eaafe31"
+  },
+  "Business_Intake": {
+   "rows": 115,
+   "sha": "bba8d4fd60ee49af"
+  },
+  "Relationship_Bond_Archive": {
+   "rows": 3211,
+   "sha": "3617696b18a07eb0"
+  },
+  "Engine_Run_Log": {
+   "rows": 10,
+   "sha": "e8fc611f3b27d337"
+  },
+  "As_Player_Data": {
+   "rows": 59,
+   "sha": "df879089fda3f21b"
+  },
+  "Spot_Picks": {
+   "rows": 2,
+   "sha": "a667e07e36a494ee"
+  },
+  "School_Roll": {
+   "rows": 0,
+   "sha": "7b4469f11d39dbca"
+  }
+ }
+}

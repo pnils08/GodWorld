@@ -100,6 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold: all 9 cuts live (Cut 8 merged 12-13). Read Wed 2026-12-16: Ines' first write with Cut 8, then close | live-observing | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | pipeline.114 | Flagged piece back to its writer: live 12-11; 12-14 Carmen sent back once (eviction) and staged. Read Wed 2026-12-23: Jax's next piece (12-16 write paused) | live-observing | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | engine.375 | A business's week is kept: LIVE @259; C120 read PASS (292/292 cells, desk lines). Read Fri 2026-12-18: Mason's first slice; organic: first owner wake | live-observing | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
+| civic.55 | Mayor in the council game: T1–T4 live (T3 visits on from C121). Read C121 Sun 2026-12-20: visit lines + met rows; C122 the carried lift | live-observing | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -110,7 +111,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.135 | Wake questions from the citizen's own life: LIVE `68dd2e0a5`. Read the 12-15 07:30 wake (tier=, no throw), then the week vs 49/90 generic | in-progress | research-build | [[../plans/2026-12-14-what-a-citizen-is-asked]] |
 | pipeline.126 | Every sports writer a seat from the molds, same tools. Selena on main 12-16, first live Tue 2026-12-22. Next: Marbury's SEAT.md to him | in-progress | research-build | [[../plans/2026-12-15-every-sports-writer-a-seat]] |
 | pipeline.137 | Jax the paper's counterweight: job paragraph + the week's paper, sports, evening, UNDOCKED on his record (12-17). Read Wed 2026-12-23 18:15, he grades | in-progress | research-build | [[../plans/2026-12-17-jax-the-counterweight]] |
-| civic.55 | Mayor in the council game: T1–T4 live (T3 visits @300, switched on from C121); read C121, C122 | in-progress | engine-sheet | [[../plans/2026-12-16-mayor-acts-in-the-game]] |
 
 ## 4. Queue — ruled, not started (ready)
 

@@ -1,112 +1,131 @@
 ========================================================================
-sessionEndMechanical: terminal=research-build, rotate-history=false, dry-run=false
+sessionEndMechanical: terminal=engine-sheet, rotate-history=false, dry-run=false
 ========================================================================
 Expected upstream model step (BEFORE this script):
   1. SESSION_CONTEXT.md PIN + NEXT[terminal] line + ROLLOUT_PLAN.md updated
 
-Mechanical sub-steps (6):
-  [1/6] session summary → Supermemory (best-effort)
-  [2/6] auditPlanTagDrift (informational)
-  [3/6] ROLLOUT conformance lint (informational)
-  [4/6] worked rows have their plan updated
-  [5/6] cross-terminal git stack check (read-only)
-  [6/6] pm2 restart
+Mechanical sub-steps (5):
+  [1/5] auditPlanTagDrift (informational)
+  [2/5] ROLLOUT conformance lint (informational)
+  [3/5] worked rows have their plan updated
+  [4/5] cross-terminal git stack check (read-only)
+  [5/5] pm2 restart
 ========================================================================
 
---- [1/6] session summary → Supermemory (best-effort) ---
-✓ session log → Supermemory [session-logs] doc nDDJBxtL37Dfa8otLFaYEr (2728 chars, 28 summary rows folded)
-
---- [2/6] auditPlanTagDrift (informational) ---
+--- [1/5] auditPlanTagDrift (informational) ---
   # Plan tag drift audit
   
-  Generated: 2026-11-26T07:22:24.925Z
-  Plans scanned: 190
+  Generated: 2026-12-18T02:00:08.709Z
+  Plans scanned: 251
   No frontmatter: 10
-  No changelog: 8
-  No status-verb match: 170
+  No changelog: 7
+  No status-verb match: 232
   Drifts found: 0
   
   No plan-tag drift detected.
   ✓ no drift detected
 
---- [3/6] ROLLOUT conformance lint (informational) ---
-  ROLLOUT LINT: clean — every row is a sweep-safe pointer within budget.
+--- [2/5] ROLLOUT conformance lint (informational) ---
+  No done-pending-archive rows. Nothing to sweep.
+  ROLLOUT LINT: 1 non-conforming row(s) — state-cell breaks the sweep, or item cell over the 280-char pointer budget:
+    L113 civic.55: state live-observing in section 3 → a row sits in the section its state names (1 needs-info; 2 live-observing/blocked/parked; 3 in-progress; 4 ready). Fix: move the row.
   ROLLOUT IN HAND: more than one in-progress row per terminal (job model = one):
-    engine-sheet: 4 — engine.356, pipeline.100, pipeline.110, pipeline.113
-    research-build: 8 — engine.346, pipeline.109, pipeline.108, pipeline.101, pipeline.89, infrastructure.19, engine.350, pipeline.114
-  ROLLOUT OVERDUE: 7 waiting row(s) past their Cycle/date or naming none — read the record, then flip, re-date or close:
-    L34 engine.286: latest Cycle named C112, live is C117; latest date named 2026-10-28, today is 2026-11-26
-    L50 engine.301: latest Cycle named C116, live is C117
-    L51 engine.206: latest Cycle named C116, live is C117
-    L52 engine.319: latest Cycle named C116, live is C117
-    L53 engine.320: latest Cycle named C116, live is C117
-    L65 engine.280: latest Cycle named C113, live is C117; latest date named 2026-10-08, today is 2026-11-26
-    L73 pipeline.112: latest date named 2026-11-23, today is 2026-11-26
-  NEXT COPIES: 1 handoff copy(ies) of a read due at the next fire — the owner drops it from its line:
-    NEXT[research-build] copies pipeline.111 — due at the next fire; the read lives in its ROLLOUT §2 row (--due prints it)
+    research-build: 4 — infrastructure.21, pipeline.135, pipeline.126, pipeline.137
+  ROLLOUT OVERDUE: 5 waiting row(s) past their Cycle/date or naming none — read the record, then flip, re-date or close:
+    L41 engine.394: latest date named 2026-12-16, today is 2026-12-17
+    L44 engine.396: names no Cycle or date — overdue can't see it; name the fire it waits on or start the item 'Organic:'
+    L65 pipeline.119: latest date named 2026-12-16, today is 2026-12-17
+    L89 pipeline.129: names no Cycle or date — overdue can't see it; name the fire it waits on or start the item 'Organic:'
+    L100 pipeline.131: latest date named 2026-12-16, today is 2026-12-17
 
---- [4/6] worked rows have their plan updated ---
-  ✓ every row named in this session's [research-build] commits has its plan updated
+--- [3/5] worked rows have their plan updated ---
+  ✓ every row named in this session's [engine-sheet] commits has its plan updated
 
---- [5/6] cross-terminal git stack check (read-only) ---
-  ⚠ 52 unpushed commit(s) ahead of origin/main:
-    7018e1ba4 pipeline.111: gap log G-EC81 — what a seat-file reporter's morning hands it (job line names the angles, the packet's facts carry none of them; raw JSON with ids and paths; 'the engine's' in 14 job lines; workers answer about their sheet). No fix. [research/build]
-    b2ee51aca pipeline.111: Angela's C117 morning wake rebuilt as the model received it (system: identity + Essence + SEAT.md + one line; user: the 28k-char W1 packet JSON). [research/build]
-    71a70bfab Revert pipeline.111 people-first facts (10dbe65b2) — builder 2026-11-26: "I don't see how that fits my concept / I don't approve". Records are back to what they were. [research/build]
-    10dbe65b2 pipeline.111: a beat record's people come first as facts — each person's own life-log lines this Cycle (up to 3, whole, src LifeHistory_Log <POPID>) lead the record's facts, ahead of the tables (G-EC80: Angela's C117 seat-file morning held 44 facts, 0 about a person; her 30 people's weeks sat only in the interview list, and the free packet bars a new event — she wrote the school table). In makeSlice, so every record that loads LifeHistory_Log gets it (13: Sharon, Maria, Kai, Mason, Celeste, Noah, Trevor, Rachel, Angela, Graye, Farrah, business desk; Lives opts out, it is built of lives already). factCap widened by the lines added. Angela C117 on the new code: 116 facts, 73 of them people's lines (Lee Coo, the box on the hospital grounds). The verbatim check already covers LifeHistory sources, so the line is a fact, not prose to copy. Lila (health) and Carmen (civic) records load no life log — not reached. Tests locked: not run; read only. [research/build]
-    2ea0b0ea7 pipeline.111: gap log G-EC80 — seat-file civic reporters write the tables back; C116 vs C117 read, the W1 packet's facts carry no person. No fix. [research/build]
-    b64d52cc4 S784 session-end: PIN odometer, SPREADSHEET life-log column count. [engine/sheet]
-    1b597685e pipeline.111: the gate reads Varek's Civis journal as his own words — Jax C117 was held 2026-11-25 for 'fabricated speech attributed to verified citizen Elias Varek' on 'A reading with no program behind it is a smoke alarm in an empty building', which is word for word in civis_journal_c117.md, handed to Jax in his record. Rhea was shown only interview quotes and page lines; journal entries on the record (src output/civis-journal/civis_journal_c<N>.md, text '<Name>, Civis Systems Journal, C<N>: …') now ride as their author's page lines (journalLinesFromManifest). Checked: Jax's C117 write manifest carries the C116 and C117 entries, both name Elias Varek, the C117 one holds the line. [research/build]
-    8daf1b819 pipeline.111: the own-wake interview read the Sheets past Google's per-minute quota — P Slayer and Nia Rook's report stages failed 2026-11-25 19:16/19:17 UTC ('Quota exceeded … Read requests per minute per user'), caused by c4260bb48.
-    3480c7462 engine.356: plan correction on the own-word spot precedent; NEXT. [engine/sheet]
-    5f8d9a456 engine.356 plan: builder approved the two recommendations (ex-partners left; own word moves the spot). [engine/sheet]
-    761917acc pipeline.111 Task 34: Selena Grant's wake read into the plan (bio sources, the Chicago canon C43-C90, what the code picks incl. FranchiseStability as fact, records sourcing, tools, pieces). [research/build]
-    146f98eeb engine.356 plan: the builder's words on the three rulings; 2 and 3 asked again. [engine/sheet]
-    d09eedf38 engine.356 cut B (builder 2026-11-25: "1. Yes"): a coworker or housemate moment steps the bond the pair already holds — whatever its type, at that type's World_Config moment step, never a rivalry, tension or sports rivalry. The stage 89 read checks it. Not benched (lock). [engine/sheet]
-    0324d1ca9 pipeline.111: plan + ROLLOUT row — Talia live Thu (23 of 28), interviews wake the citizen as their cron; Task 22/34 rows, changelog. [research/build]
-    009d5620e pipeline.111: agy SHIP-WITH-FIXES on the own-wake interview folded (each checked against the code).
-    82a589985 agy: review seat-file interview own wake (c4260bb48)
-    fa9056f2f engine.356: NEXT and plan — the housemate gate fix is owed before the C118 fire. [engine/sheet]
-    4358158fe engine.356 cut B gate fix: bench scripts for stage 89 (one file). [engine/sheet]
-    a1950eb2e engine.356 cut B gate fix: bench scripts for stage 89. [engine/sheet]
-    2da18973a engine.356: schema headers for LifeHistory_Log H/I (cut A5); gap log G-EC79; city view — a day stop somebody is standing at waits for the next setting-off, and the named person comes only to free ground (headless West Oakland 600 s: 33 stops on top of someone with the route against 15 without). [engine/sheet]
-    7249f55c6 pipeline.111: agy brief for the own-wake interview. [research/build]
-    c4260bb48 pipeline.111: a seat-file interview wakes the citizen as their own cron (builder 2026-11-25: "Why wouldn't the citizens wake as the Cron ?" — "take care of the interview Chanege and have agy do adverse review").
-    7e602af05 engine.356 cut B: the housemate gate reads the household's own type. The bench week's one friendship was a married couple whose SpouseId cells are blank — family to the builder's rule ('housemates who are not family'), not to the ledger-cell gate. A friendship is now made only when the two share a household the Household_Ledger types as other than couple or family (unknown type: none). Every household of two is couple or family today, so the housemate rule makes nothing until another type exists. Comment corrected: a resolved / severed bond is not in the loaded set. The read checks the same. Not benched, suites not run (test lock) — NOT live; live stage 88 still has the cell-only gate. [engine/sheet]
-    8e9c975ff engine.356: cut B LIVE PROD stage 88 @223 (records, bench outputs); agy review filed and its wake findings folded (the day's moments join the wake's own text and the bias read; trailing engine marks stripped; already-shown by line; POPID trimmed); city view README §A person's day; PIN and NEXT. [engine/sheet]
-    71345f6f6 pipeline.111: Talia's Essence frames her approach, not a fence (builder 2026-11-25: "The first line can be better poised to not be so restrictive and more to frame the approach and the second line can be removed , fandom is a dial and determines fandom"). Essence: she finds the team where people live with it — bars, BART platforms, corners, counters; 'not in the arena' and 'no fans yet, only people deciding' gone. The same deciding-fan premise taken off her SEAT.md job line and her gate purpose. [research/build]
-    861a22447 pipeline.111: agy SHIP-WITH-FIXES on Talia's seat (each checked against the code).
-    01b07a367 engine.356 cut C, the city view (builder 2026-11-25: "go on a and b"): a person's day on the page. build.js gives each shown person their timed lines of the Cycle in morning, afternoon, evening order (day: the part, the engine's line whole, the business it names when that stands on their street, the household, the person). The page turns the businesses and homes of the day that are on the person's street and side into places they walk to one after the other in that order (round again after the last), in place of the random pick between door and work; the person the moment names comes too when on that side and free. The card says the part and the line; the person page lists the day. worldViewCheck: a DAY block (every entry is the person's own timed row, word for word, in order, at the business the row names) and BEATS=<dir> for a look-test dump (build.js too). Live C117 has no timed lines: page unchanged, check PASS. Sandbox week (scratch dump): 679 people with a day, 1,169 lines matched. Not yet seen walking (headless run in flight). [engine/sheet]
-    5545dec10 agy: review Talia Finch seat file switch (84839ec34)
-    26bc3c05c engine.356 cut A5 LIVE PROD stage 87 @222: deploy records, plan row, bench outputs, PIN. [engine/sheet]
-    535917f92 pipeline.111: agy brief for Talia's seat switch. [research/build]
-    84839ec34 pipeline.111 Task 34: Talia Finch on her seat file (builder 2026-11-25: "we should be sticking to the As build types and going section bu section"; tools and job "looks good"; "agreed on models"; "We need the oaks wakes ready for the morning").
-    63bbf0970 agy brief: engine.356 A5, cut B, cut C wake. [engine/sheet]
-    f45764d8a engine.356 cut B fix-up: the step on a bond the pair already holds comes back out — the four approved rules cover only a pair with no bond; whether a coworker or housemate moment steps an existing bond is the builder's to rule. The read counts those pairs, checks CycleCreated, and records that no base-vs-full comparison exists (a new bond's id draws from the Cycle's dice). Bond suites pass. [engine/sheet]
-    5d8681761 engine.356 cut C, the wake (builder 2026-11-25: "go on a and b"): a citizen's wake is told its part of the day — the moments of this Cycle the engine timed for the morning (morning wake), the afternoon (midday) or the evening (night), the engine's own lines whole, under 'Your mornings / afternoons / evenings this week'; a line the life block already shows is not repeated; no moments, no block. Pure reader dayMomentsFrom tried on the stage-86 bench week (two people, three wakes each; wrong Cycle, unknown person and unknown wake give nothing). No test written (test lock). [engine/sheet]
-    47ba57889 engine.356 cut B bench scripts (before-snapshot, the read, pushes). [engine/sheet]
-    edd2083d8 pipeline.111: agy SHIP-WITH-FIXES on the open interviews folded (each checked against the code).
-    51864901d engine.356 cut B (builder 2026-11-25, on the four rules: "approved on 3"): a bond from a shared moment. Two people who shared a moment and hold no bond get one on the first moment — coworkers a professional bond, housemates who are not family a friendship — at World_Config bondFromMomentCoworker / bondFromMomentHousemate (seeded 3; 0 = none; a blank cell stops the phase by name with the other bond numbers). Origin shared-moment; made after the weekly update and before the chance encounters. Not made: a pair with any bond row, a minor, a non-active row, housemates who are spouses, parent and child or share a parent. And a coworker or housemate moment between two people who already hold a bond steps that bond (it carried no bond type and stepped nothing) — never a rivalry. 27 suites that load the two files pass. Not benched. [engine/sheet]
-    4b28ae9be agy: review seat-file interview restriction out (91385f174)
-    506a5f422 engine.356 cut A5 bench scripts (base on stage 86, full, the cell read, the comparison). [engine/sheet]
-    3a8e02cc3 engine.356 cut A5 (builder 2026-11-25: "lets take 1,2 ,3 in this session"): a life-log row carries its place and its second person in their own cells — PlaceId (the line's place: id; never the unresolved words) and WithPopId (its contactPopId), read off the tags by lifeLogEdgeCells_ on the citizen-event writer's row and its twin; the bond engine's own line carries WithPopId. Headers PlaceId / WithPopId written to H1:I1 of live LifeHistory_Log and LifeHistory_Archive (read back). Not benched. [engine/sheet]
-    664de56bf pipeline.111: changelog — interviews open to the seat's own pick, Talia's bio written, her tools and job approved; agy brief for the interview change. [research/build]
-    91385f174 pipeline.111: a seat-file reporter interviews whom it picks (builder 2026-11-25: "take the restriction out, keep the cap"; "we dont want to have interviews that arent hitting citizens that lived the experince either but if it chases a different angle we dont want to punish them either").
-    6c938d80f engine.356 A4 close: the agy review on file and its row in the plan's review table (what a bad momentWhenByKind cell does, read from the code: FATAL at the seed before any write; on a resumed leg the citizen-events phase stops by name); NEXT[engine-sheet] gives the builder the pick between A5 and engine.369 — his order before A4 stands until he says. [engine/sheet]
-    ca6082fb9 PIN: PROD @221 stage 86; NEXT[engine-sheet] → engine.356 A5, the two log columns. [engine/sheet]
-    f66007374 engine.356 cut A4 LIVE PROD stage 86 @221 (4866ee600): a moment carries its part of the day. Bench: the stage-85 week and the A4 week from the same sync — the read PASS (1,169 of 3,453 lines timed, 316 twin pairs share a part, the spread replayed on 853 lines), the comparison IDENTICAL but for when: (772 bonds, 3,453 lines in order). 83 line rows carry their own time on live Event_Content_Ledger, read back 83 of 83. DEPLOY_HISTORY, plan, ROLLOUT row. [engine/sheet]
-    cb5433859 engine.368 plan: the builder's note — a World_Config check in the run-cycle pre-mortem (every seeded key against its contract before the fire) and protections on the tab; note only, no task. [engine/sheet]
-    4866ee600 engine.356 cut A4: agy SHIP-WITH-FIXES folded, each checked against the code (review: output/antigravity/2026-11-25-review-e356-a4-when.md). (1) Rows whose words pin a time that my word scan missed — 5 AM, 2 AM, 3 AM, porch and cafe coffee, the Saturday market, the way home, dim sum: 27 more, 83 line rows in all; the mentor line that lingers into the evening carries it (the code's own timed lines are seven). (2) A momentWhenByKind cell that is there and not of the shape stops the fire by name at the seed (a string seed may carry a shape; 1=morning, service=night, a colon for the equals — refused) and the phase by name if it gets past; only a missing key leaves the tag off. (3) A row's When: evening and a kind in capitals are read; actFromTags_ is left as stage 85 has it, so the place pick cannot move. (4) The comparison fails when the full run wrote no time at all; the read exits 3 when something is not proven; row tags read with spaces and capitals. Rejected: the duplicate twin (mirroredSeen_ puts both sentences in the other person's cycleSeen before their week is drawn). 36 suites that load the two files pass. [engine/sheet]
-    e40cd0540 pipeline.111 Task 34: Talia read corrected — street sources are her past interviewees (G-EC78, run on C117), the Chicago ban's origin (f8d2abdf8, a session guard), canon silent on her move; G-EC76/77 claims trimmed to what was checked; changelog line. [research/build]
-    ebd695594 pipeline.111 Task 34: Talia Finch's wake read into the plan (five bio sources, the Chicago canon C43-C90, what the code picks, her interviews, tools, pieces); bio rule recorded (builder 2026-11-25: deep history only); gap log G-EC76 (Oaks bullpen lines), G-EC77 (gate held Marbury's correct Dillon line). [research/build]
-    5077b99db engine.356 cut A4: the bench (base run on stage 85, full run, a comparison that strips when: and asks for the same lines in the same order and the same bonds; a read that replays the spread and checks twins), the 56 line rows that carry their own time, the live push script, the agy brief, and the builder's words on the five rules in the plan. Nothing run — test lock. [engine/sheet]
-    0290dd9d2 engine.356 cut A4 (builder 2026-11-25, on the five rules: "approved , procced on all"): a moment carries its part of the day. A line of a kind takes one of the parts that kind can happen in (World_Config momentWhenByKind, seeded: service morning; shift, errand morning or afternoon; meal, visit afternoon or evening; drink, rest evening; walk any; game evening, a game at a field / court / school / youth program afternoon) as when:<part>; a row's own when: tags rule over the kind; a line with no kind and no when: carries none. Of the parts allowed, the one the person (and the other person, for a moment written on both records) holds fewest of this Cycle; a tie by a fixed hash — no roll, so no line, dial or bond moves. The twin carries the same part. Seven of the code's own lines whose words say a time carry it. A config without the key writes no when: at all. Not benched, suites not run — test lock. [engine/sheet]
-    6a436e0f6 engine.356 A4 read (builder 2026-11-25: "go on 1 , agy is you adversial review"): where a time-of-day tag rides (the emit loop, the twin), no time or weekday on a line today, the wake's five names vs three cron fires vs the builder's three words, kind coverage on the stage-85 bench week (70% of lines carry no kind), the lines whose words already say a time, and the build constraints (fixed hash, no new roll; table on World_Config; row override). Nothing built; the rules are the builder's. [engine/sheet]
+--- [4/5] cross-terminal git stack check (read-only) ---
+  ⚠ 78 unpushed commit(s) ahead of origin/main:
+    268ad3ab6 SANDBOX 1004 booked: engine.413 spike-line triggers, one arm (b = PROD stage 166 + generateCitizensEvents.js at 1adbbb51f, C121). [research/build]
+    1adbbb51f engine.413 (his yes 2026-12-17, the branch walk): chaosReaction_ — the storefront / shift-cut lines answer only an event naming a closure, layoff or service cut; the moving-truck / mailbox lines only one naming inflow, outflow or migration. A domain word alone (economic, civic, hiring, budget, revenue) no longer fires them. No line deleted. Same edit as branch e413 (8a59621b5). crisisNaming 64/0, testNeighborhoodLoop 69/0, codedPoolDownSide 51/0, griefPeriod 38/0. Not live; bench next. [research/build]
+    186825e40 Note to engine-sheet: PROD stage 166 (engine.381 D). [research/build]
+    5cc3e9c5a engine.381 D LIVE: PROD stage 166 @301 (MASS_EXODUS hook out, 1 file at 6a0bf64a8; his yes 2026-12-17). One-arm bench C121 PASS, 0 of 47 hooks; SANDBOX 1004 FREE. DEPLOY, DEPLOY_HISTORY, PIN, row, plan. [research/build]
+    8d3cfac3c SANDBOX 1004 booked: engine.381 D one-arm bench (b = PROD stage 165 + migrationTrackingEngine.js at 6a0bf64a8, C121). [research/build]
+    6a0bf64a8 engine.381 D (his yes 2026-12-17): the MASS_EXODUS hook is gone — five 'planning-to-leave' flags in one hood (nobody moved) no longer reach the deck as residents leaving. FORCED_MIGRATION was already out (engine.411). Flag, moves and CITIZEN_RELOCATED unchanged. migrationRelocation 138/0; stub maps regenerated. Not live; bench next. [research/build]
+    3c7c8bc14 civic.55 T3 switched on: mayorVisitsOn = 1 on live World_Config (one row, read back), visits from C121 (ruled 2026-12-17). Row, NEXT, plan. [engine/sheet]
+    150ca7de0 civic.55 T3 LIVE: PROD stage 165 @300 (the Mayor's visits, 10 files at f574e0d1c, switch mayorVisitsOn seeded 0; staged = bench arm c manifest, pull-back identical); 35 lines on live ECL rows 1711-1745, read back exact. DEPLOY, DEPLOY_HISTORY, PIN, NEXT, row, plan task table. [engine/sheet]
+    a3152aea0 SANDBOX 1004 free: civic.55 T3 bench READ PASS (switch off = PROD; on: school / game / business visits, carry read and halved, 0 new Engine_Errors). read.js: carry row by Cycle (the store is a 3-Cycle ring), checkpoint notices not counted as errors, C122 rules added. [engine/sheet]
+    2ec4af848 civic.55 T3 bench: arms a/b PASS (switch off = PROD; a/b differ only by a live Vinnie-Benji talk synced between the arms, ids, clocks, the 7 seeded keys, checkpoint notes). Arm c stopped at the plant: the ECL grid ended at row 1710; apply.js now grows the grid first. run-c.sh reruns arm c alone (C121 + C122). [engine/sheet]
+    60698127d S876 session-end [engine/sheet]: civic.55 T3 on main (off), bench running; engine.414 swept.
+    97bb447d0 S875 session-end: PIN odometer, NEXT[research-build] (the 8 unlanded branches, one at a time to Mike). [research/build]
+    277669286 SANDBOX 1004 booked: civic.55 T3 visits bench (a = PROD stage 164, b = + 10 files switch off, c = switch on + 35 lines, C121/C122). [engine/sheet]
+    b7e390611 civic.55 T3 kits read the root (no repo copies, ruled 2026-12-17): visits landed on main at f574e0d1c (seeded off); bench base PROD stage 164, MAINREF 067fd761c; candidate dry-run clean, 10 files. [engine/sheet]
+    f574e0d1c Merge branch 'main' into c55-visits
+    067fd761c TERMINAL.md: edit the root on main, no repo copies, root never switched off main — both terminals (Mike 2026-12-17). [research/build]
+    0dada37e7 Worktree skill off: GodWorld edits the root on main, no repo copies (Mike 2026-12-17). [research/build]
+    76ef9326c civic.55 T3 lines: 35 (two of agy's 7 flagged lines approved word for word with "family" in place of kids / grandchildren; the other five stay out — nothing in a met citizen's data to weigh a stadium job, a class, students or a cousin on). Dry runs live and bench 1709 -> 1744, every pool exact. [engine/sheet]
+    d55653b24 engine.374 T9 LIVE: PROD stage 164 @299 (storms and floods by WeatherZone, 4 files at bdc767d1a on stage 163), main at 0cdb69a59; DEPLOY_HISTORY, DEPLOY, PIN, row (live-observing, read C121). [research/build]
+    0cdb69a59 Merge branch 'main' into e374-hood-weather
+    e26e080a5 SANDBOX 1004 FREE: engine.374 T9 bench READ PASS — a/b equal but clocks, ids and the two zone-list settings rows. [research/build]
+    2c6c21581 civic.55 T3 bench kit on PROD stage 163 (research-build's weather landed first); candidate b66eca6fe dry-run clean: 10 files over the base. [engine/sheet]
+    b66eca6fe civic.55 T3: stub maps regenerated on the fold (mayorVisitHood_). [engine/sheet]
+    df96ed1d1 civic.55 T3 agy fold (output/antigravity/2026-12-17-review-c55-t3-diff.md, 5 findings, each checked at the line): F1 Mayor-Visit an exact {} in DIAL_MAP (a plain day; the line's words never reach CONTENT_RULES); F2 visits only open businesses (S.bizOpenIds, the generator's rule), trimmed Name, revenue parsed of $/commas, a school visited only as a school; F3 places fold through resolveHoodOrChild_ (child area -> parent, City-wide no venue); F4 switched off, no carried lift lands; F5 execution checks: school drift (3), business event term + cap (2), ECL load (1), visits suite 13 -> 17 (child fold, closed biz, met-once + custody + faith, primed bond set). [engine/sheet]
+    d06939da0 civic.55 T3: the line library takes source:mayorVisit and owns the mayorVisit. prefix (the Phase-5 generator skips it), so the visit lines reach only her and the person she met. mayorVisit 13; content ledger loader 46, balance 10, compose 154, engine393 41. [engine/sheet]
+    953aa3bc7 civic.55 T3: the Mayor's visits (seeded off). Phase7-MayorVisits after the city events, both entry points, its own stream: each week mayorVisitsPerCycle visits to what happened — a home game at the engine venue, a city event or faith service, a school, a top-revenue business (not BIZ-00017). Her line + the met citizen's (page + log, PlaceId / WithPopId), bond made or stepped (id from her stream against the engine's used-id set); lift: hood pulse MayorVisit this week; school drift next fire at full then half, business event term next fire (previousCycleState.mayorVisitCarry, one-Cycle-old gate). Never named: in care or custody, a minor, her. No ECL pool = kind never drawn. 7 World_Config seeds. mayorVisit 12; business 165, contract 30, pulse 6, school drift 80, carries 61/9, checkpoint 51, care visit 32. Stub map regenerated. [engine/sheet]
+    202d28e08 civic.55 T3 bench kit: ten files (the agy fold adds utilities/citizenDialMap.js). [engine/sheet]
+    8820344aa engine.414: the council tick and Mara suites follow civic.52's order (1634fc31e: the close for hall K folds moves_c{K}; Mara's directive at K reads the C{K} office week; the verdict cutoff runs 1h from chainStartedAt). Fixtures and headings moved one week forward, acceptance 7 clocked from the hall's start; 15 checks swapped one for one, none dropped. cron-civic-tick 76/76, maraM1 48/48, newsroomSourcing PASS. Diagnosis by two Sonnet agents, checked at the line. [engine/sheet]
+    8c9e7963d SANDBOX 1004 booked: engine.374 T9 storms/floods by zone bench (a = PROD stage 163, b = + 4 files). [research/build]
+    feb75fc22 engine.374 PROD push kit (stage 162 + 5 files = stage 163). [research/build]
+    8da8082b5 engine.374 LIVE: PROD stage 163 @298 (weather by neighborhood, 5 files at a3407ace5 on stage 162), main at fba65f814; DEPLOY_HISTORY, DEPLOY, PIN, row, plan. [research/build]
+    fba65f814 Merge branch 'main' into e374-live
+    268ba623d civic.55 T3 bench kit: a = PROD, b = + the nine visit files switch off (= PROD), c = + 33 lines + switch on, C121 then C122. Waiting on research-build's engine.374 landing (PROD moved past stage 162 after 15:19). [engine/sheet]
+    90e72092f civic.55: agy brief for the T3 diff. [engine/sheet]
+    44e8ab84f civic.55 T3 line kit: the 33 approved visit lines (the 7 flagged left out), loader with dry run, no-second-load guard and read-back; dry runs clean on live and bench. [engine/sheet]
+    b8fdfe352 civic.55 T4 LIVE: PROD stage 162 @297 (the Mayor's city-wide motion, cost x hoods), main at a16f86f4c; DEPLOY_HISTORY, DEPLOY, PIN, ROLLOUT row. [engine/sheet]
+    bdc767d1a engine.374 Task 9: storms and floods name the hoods of their WeatherZones, not a fixed list (ruled 2026-12-17). [research/build]
+    a16f86f4c Merge branch 'main' into c55-citywide
+    974ccb5a3 gap log: cron-civic-tick (9) and maraM1 (8) fail the same on main and on civic.55 T4. [engine/sheet]
+    3aa766bc7 civic.55 T4 PROD push script (stage 161 + 1 file = stage 162); dry run clean. [engine/sheet]
+    d6fa93dfe SANDBOX 1004 FREE: civic.55 T4 bench READ PASS 4/4 — the Mayor's 3-hood park charged 3x, a council 3-hood park once; a/b differ only by her 20M, ids, stamps; restored to stage 161 and resynced. [engine/sheet]
+    365bd2ed8 civic.55: agy brief for the Mayor's visit lines (draft, approval word for word). [engine/sheet]
+    dc723972f civic.55 T4: agy diff review folded (SHIP-WITH-FIXES, 3 of 3 checked at the line). F1 her desk and the seats' ballot say her motion's whole cost (cost x hoods), as charged; F2 her 'all' is getAllNeighborhoods(), the list the move gate expands it to, not the map read; F3 tests: ';' hoods engine = Node, signature off refuses her on the floor, ballot and desk totals. civicMayorSign 17; the floor and desk suites wait on the spend unlock. [engine/sheet]
+    61a1c13d1 engine.374 RESULTS: correct the follow-up note (dTemp is used; only the two comments are stale). [research/build]
+    164029904 engine.374 bench kit + RESULTS: READ PASS; the 32-tab spread traced to the citizen phases (dice count unchanged, Phase 2-3 tabs identical). [research/build]
+    a3407ace5 Merge branch 'main' into e374-hood-weather
+    ed5dac2b0 civic.55: SANDBOX 1004 booked for the T4 bench. [engine/sheet]
+    56881fe18 SANDBOX 1004 FREE: engine.374 bench done — city weather identical, the hood tab 22 rows a Cycle in b only, +22 settings rows, 0 new errors; sandbox restored to stage 161 and resynced. [research/build]
+    53f9dac4e civic.55 T4 bench kit (waiting on SANDBOX 1004: research-build's engine.374 run holds it). [engine/sheet]
+    403533ce5 civic.55: agy brief for the T4 diff. [engine/sheet]
+    7ba059ee0 civic.55 T4: the Mayor brings a city-wide motion (her signature on): any kind, reach all or hoods she names, never a district; it costs its kind once per hood (engine civicMotionCost_ = Node motionCost); the move gate, the Sunday fold test, the pack menu, the datawake text, the floor plan / ballot / closed-floor notice, her desk purse, the seat money line and the directive's floor lines (cost + her record) take her. civicMayorSign 17. [engine/sheet]
+    c38258f4d civic.55: open item 2 ruled — the Mayor goes to games, community events, schools, top businesses; a brief boost from her presence to be shaped and shown. [engine/sheet]
+    49df528d1 SANDBOX 1004 booked: engine.374 weather by neighborhood bench (a = PROD stage 161, b = + 5 files). [research/build]
+    c8592c74d PROD stage 161 @296: civic.55 T1+T2 — the Mayor signs or vetoes a passed motion, holds the week's purse; council override 6 of 9; unsigned lapses after 6 Cycles. Switched on from C121 (live World_Config, read back). Deploy history, DEPLOY, row, plan, PIN. [engine/sheet]
+    3fd6d15cc Merge main into e374-hood-weather (ROLLOUT row: one engine.374, in-progress, pointer to the plan)
+    a51560c39 engine.374 agy fold (SHIP-WITH-FIXES, output/antigravity/2026-12-17-review-e374-hood-weather.md): no partial hood set on a throw part-way (F1); Neighborhood_Weather keeps its own CycleID guard, so a re-run fills hood rows that never landed and never doubles them (F3); plan's determinism claim narrowed to the weather phase (F2, citizen picks after it move where a hood differs — accepted); "last 1 cycle". [research/build]
+    f81ffe824 Merge branch 'main' into c55-mayor-sign
+    9ad799f6a engine.413 filed (ready): agy's feelings-vs-events audit read whole; its 12-17 cut reverted (d48637577). [engine/sheet]
+    d48637577 Revert agy d012acd1f (strip engine-fired feelings): it went past its own review's list — whole ambient pools, weather / media / grief moments, youth 18-22, the 12-12 approved hood lines, Class C items unruled — and broke 16 test files; never benched, never on PROD. Reversible: the commit stays in history. Its findings get a holistic look as their own job. [engine/sheet]
+    2f8e95e0d pipeline.137: Jax Caldera, the paper's counterweight — job paragraph as approved, and the week's paper, sports, evening and UNDOCKED board on his record (builder 2026-12-17). [research/build]
+    5091ae872 engine.374 fold: heat and cold reach the zones (no z clamp); one marine roll per Cycle shared by every zone; figures re-run [research/build]
+    06c515215 engine.374: weather by neighborhood — each WeatherZone draws its own week, kept per hood per Cycle, handed to Noah Tan as facts [research/build]
+    6a67d199b civic.55 T1 bench done, SANDBOX 1004 FREE: READ PASS on the planted motions, switch off = PROD; gap log corrected (the failing tests come from d012acd1f). [engine/sheet]
+    30aa1496e ROLLOUT: engine.374 in-progress on the builder's go (2026-12-17), pointer to the archived note. [research/build]
+    1c209d351 infrastructure.21: grades for the 12-16 batch into the model map (eight graded pieces + Jax's DeepSeek fail). No seat moved. [research/build]
+    602d3186f gap log: pre-existing test failures; d012acd1f on main, not on PROD. [engine/sheet]
+    46d5328f1 civic.55: agy diff review folded (SHIP-WITH-FIXES, 6 of 6 confirmed): override held as the council vote is; desk purse only a number, fence before anything is kept, no state write on a dry run, one left out waits a week, a set purse shown not asked; floor fence after the seats' calls; Mara closes a ballot promise on the override vote; seat lines for awaiting / overridden, blank cycles unsaid, waiting gated on the switch. civicMayorDesk 19, civicMayorSign 16. [engine/sheet]
+    ed2f5977c civic.55: SANDBOX 1004 booked for the T1 bench. [engine/sheet]
+    93882184b civic.55: agy brief for the T1+T2 diff. [engine/sheet]
+    61ec4e0c8 civic.55 T1+T2 Node: the Mayor's desk (weekly purse, SIGN/VETO within it) on the hourly tick; the floor puts a veto to the nine as an override vote; no floor or desk write while /run-cycle holds a fire; readers say what she did. [engine/sheet]
+    234f3e849 civic.55 T1 engine: a governed pass lands once the Mayor signs or the council carries her veto; unsigned lapses at the floor window; override count; her approval terms (seeded 0); switch + from-cycle seeded off. [engine/sheet]
+    99b69e496 civic.55: agy plan review folded, 7 of 7 confirmed (fire-window fence, override shape, purse on the floor, reader list, city-wide gates). [engine/sheet]
+    f886e93fd civic.55: agy brief for the mayor plan review. [engine/sheet]
+    1b13189cd civic.55: an unsigned passed motion lapses after the floor window (approved). [engine/sheet]
+    d9f47a926 civic.55: advisor read folded (switch, run base, short money kept, checks recorded); acceptance restored; two items open; attribution and quotations removed. [engine/sheet]
+    6cacf1cdb civic.55 Task 0: mayor seams mapped at the line; build shape and acceptance for sign/veto, purse, visits, city-wide proposals. [engine/sheet]
+    cf135fa12 civic.55: Mike picked all four mayor shapes (sign/veto, purse, shows up where it happened, city-wide proposals); tasks 0-4 opened. [engine/sheet]
+    6b829035f infrastructure.21: Jax Caldera writes on Grok 4.3 (ruled 2026-12-17 after his DeepSeek piece printed as tool-call markup). [research/build]
   Model decision: push if all yours, hold if other terminals stacked.
 
---- [6/6] pm2 restart ---
+--- [5/5] pm2 restart ---
   ✓ godworld-dashboard restarted
 
 ========================================================================
-sessionEndMechanical: complete (terminal=research-build)
+sessionEndMechanical: complete (terminal=engine-sheet)
 ========================================================================

@@ -611,7 +611,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensurePipeline125Config_(ss); // pipeline.125 UNDOCKED cast size, game-points Cycle K (0 = off), pilot lines from the night (0 = off), same self-arm contract
     ensureEngine387Config_(ss);  // engine.387 same-house slots for the night's spots and dinners, UNDOCKED on the TV slate, same self-arm contract
     ensureEngine391Config_(ss);  // engine.391 the night draw's fame tilt, pilots, world count; the scandal roll's rate, weights, dials, band, exempt pillars
-    ensureEngine396Config_(ss);  // engine.396 the private path's school score; the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
+    ensureEngine396Config_(ss);  // engine.396 the private places list (schoolPrivateBizIds); the 18th-birthday bands and the graduation line at the values the code carried, same self-arm contract
     ensureEngine393Config_(ss);  // engine.393 careLinePoolsOn (seeded 0 = off), same self-arm contract
     ensureEngine374Config_(ss);  // engine.374 weather by WeatherZone: fog reach, own spread, each zone's band edges, same self-arm contract
     ensureCivic55VisitConfig_(ss); // civic.55 the Mayor's visits (seeded 0 = off), same self-arm contract

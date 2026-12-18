@@ -45,6 +45,18 @@ const FIXTURE_TEXTURE = `
 ## World Events
 `;
 
+// engine.387 Task 10 (e): the world summary's ' (game week)' mark after a hood leaves name and hood as they were
+console.log('parseEveningTexture game-week mark:');
+{
+  const t = parseEveningTexture(FIXTURE_TEXTURE
+    .replace('**The 44th Table** (Downtown)', '**The 44th Table** (Downtown) (game week)')
+    .replace('**KONO Cocktails** (KONO).', '**KONO Cocktails** (KONO) (game week).'));
+  ok('game-week restaurant keeps name and hood', t.restaurants.some(v => v.name === 'The 44th Table' && v.hood === 'Downtown'));
+  ok('game-week restaurant list unchanged in size', t.restaurants.length === 2);
+  ok('game-week night spot keeps name and hood', t.nightlife.some(v => v.name === 'KONO Cocktails' && v.hood === 'KONO'));
+  ok('game-week line keeps its nightlife meta', t.nightlifeMeta.volume === 3);
+}
+
 console.log('parseEveningTexture fixture:');
 {
   const t = parseEveningTexture(FIXTURE_TEXTURE);

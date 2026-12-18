@@ -35,7 +35,7 @@ const pulseSlice = require('./buildPulseSlice');
 const SEAT = {
   slug: 'celeste-tran', name: 'Celeste Tran', popid: 'POP-00164', desk: 'wire',
   kind: 'beat-trends', domain: 'trends', artifact: 'trends', builder: 'buildTrendsSlice.js',
-  version: 'TRENDS-SLICE-8', nameRe: /celeste\s*tran/i,
+  version: 'TRENDS-SLICE-9', nameRe: /celeste\s*tran/i,
   tabs: ['Cultural_Ledger', 'Neighborhood_Demographics', 'LifeHistory_Log'],
   // + output/cron-compare/pulse_c{N}.json (pipeline.70), read soft
   approach: '',
@@ -184,12 +184,22 @@ function build(cycle, { root, beats, profiles }) {
   if (mood) facts.push({ text: 'City mood ' + mood.replace(/^- \*\*City sentiment:\*\*\s*/, ''), src: 'output/world_summary_c' + cycle + '.md (Riley_Digest CitySentiment)' });
 
   const life = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventText || '').trim());
-  // pipeline.131 Cut 6: who watched which show, the night before this Cycle — the citizens' own evening lines name it
+  // pipeline.131 Cut 6: who watched which show, the night before this Cycle — the citizens' own evening lines name it.
+  // engine.387 Task 10 (b): a line counts for a title the engine carried for that night (carry_forward_c{N-1}.json:
+  // tv + movies + sportsBroadcast, UNDOCKED among them on an aired week) and that the line names, the longest match —
+  // the Cut 6 regex read only "watched X last night" / "had X on last night", so $SHOW / $BROADCAST mood lines were missed.
+  // No snapshot for that night: no tally.
   {
     const byTitle = new Map();
-    for (const r of life.filter(r => /^POP-\d+$/i.test(String(r.POPID || '').trim()) && /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')))) {
-      const m = String(r.EventText).match(/watched (.+?) last night|had (.+?) on last night/);
-      const title = m && (m[1] || m[2]) && (m[1] || m[2]).trim();
+    const night = K.carriedEvening(root, Number(cycle) - 1);
+    const slate = night ? [...new Set([].concat(night.ev.tv || [], night.ev.movies || [], night.ev.sportsBroadcast ? [night.ev.sportsBroadcast] : [])
+      .map(t => String(t || '').trim()).filter(Boolean))].sort((a, b) => b.length - a.length) : [];
+    for (const r of life.filter(r => /^POP-\d+$/i.test(String(r.POPID || '').trim()) && /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')) &&
+      /(^|\|)source:prevEvening(\||$)/.test(String(r.EventTag || '')))) {
+      // agy F2: whole words, case kept — a title never matches inside a longer word, and the movie "Last Night" never
+      // matches "last night". Titles in these lines are filled from the same carried slate (generateCitizensEvents.js), so an
+      // uncarried longer title holding a carried one is not a case the engine writes.
+      const title = slate.find(t => new RegExp('(^|[^A-Za-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z0-9]|$)').test(String(r.EventText)));
       if (!title) continue;
       if (!byTitle.has(title)) byTitle.set(title, []);
       byTitle.get(title).push(r);
@@ -198,7 +208,7 @@ function build(cycle, { root, beats, profiles }) {
     const titles = [...byTitle.entries()].sort((a, b) => who(b[1]) - who(a[1]) || a[0].localeCompare(b[0]));
     if (titles.length) {
       facts.push({ text: 'Who watched what, the night before C' + cycle + ': ' + titles.map(([t, rs]) => t + ' ' + who(rs)).join(', ') + ' (citizens\' own evening lines)',
-        src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' evening:watched / watchedSports' });
+        src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' evening:watched / watchedSports, titles from ' + night.src });
       // one watcher per title — the first the list will take (C119: Oakland Sports Tonight's first watcher is Tribune staff)
       for (const [, rs] of titles) for (const r of rs) if (add(r.POPID, 'the night before C' + cycle + ': ' + String(r.EventText).trim())) break;
     }

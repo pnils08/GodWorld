@@ -1015,6 +1015,21 @@ console.log('\nTest 11g: storyline registry (engine.270)');
     .meta.notes.some(n => n.includes('storyline registry empty')));
 }
 
+// engine.387 Task 10 (e): a place the game week moved prints ' (game week)' after its hood
+console.log('\nTest 11b: emitEveningTexture game-week places (engine.387)');
+{
+  const out = helper.emitEveningTexture({
+    EveningFood: JSON.stringify({ restaurantDetails: [{ name: 'Pin Kitchen', neighborhood: 'Uptown', gameWeek: true }, { name: 'Pin Diner', neighborhood: 'Downtown' }], fastDetails: [{ name: 'Pin Burger', neighborhood: 'Uptown', gameWeek: true }] }),
+    NightLife: JSON.stringify({ spotDetails: [{ name: 'Pin Tavern', neighborhood: 'Jack London', gameWeek: true }] }),
+    EveningMedia: JSON.stringify({})
+  });
+  const text = Array.isArray(out) ? out.join('\n') : String(out);
+  assert('restaurant marked game week after its hood', text.includes('**Pin Kitchen** (Uptown) (game week), **Pin Diner** (Downtown)'));
+  assert('night spot marked game week after its hood', text.includes('**Pin Tavern** (Jack London) (game week)'));
+  assert('fast food marked game week after its hood', text.includes('**Pin Burger** (Uptown) (game week)'));
+  assert('an unmoved place carries no mark', !text.includes('**Pin Diner** (Downtown) (game week)'));
+}
+
 // ────────────────────────────────────────────────────────────────────────────
 // Test 12: integration — full build against live sheets (CANON_PRESENT skip)
 // ────────────────────────────────────────────────────────────────────────────

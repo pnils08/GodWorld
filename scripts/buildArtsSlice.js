@@ -8,6 +8,8 @@
  *     actors, writers, curators, streamers and other media figures: role, domain, trajectory, fame, mentions
  *   LifeHistory_Log (this Cycle) — each figure's own lines (two each), and the young artists' Cultural lines
  *   Community_Programs (active, type arts) — the mural collective, the sound archive, the arts fund
+ *   output/carry_forward_c{N-1}.json — on an art-scene night (First Friday), its First Friday city events, and the
+ *     citizens whose line about that night carries nightmood:art-scene (engine.387)
  * Sports figures and the fame table as such are off; the evening TV / movie slate is Sharon's.
  * A Cycle with nothing on the record sits him out.
  * Artifacts: output/slices/c{N}/kai-marston.md · output/cron-compare/arts_slice_c{N}.json
@@ -18,7 +20,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'kai-marston', name: 'Kai Marston', popid: 'POP-00158', desk: 'culture',
   kind: 'beat-arts', domain: 'arts', artifact: 'arts', builder: 'buildArtsSlice.js',
-  version: 'ARTS-SLICE-3', nameRe: /kai\s*marston/i,
+  version: 'ARTS-SLICE-4', nameRe: /kai\s*marston/i,
   allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Cultural_Ledger', 'Community_Programs', 'LifeHistory_Log'],
   approach: '',
@@ -30,7 +32,7 @@ const ARTS_DOMAIN = /^(arts|music|media|literature)$/i;
 const LINES_PER_FIGURE = 2;
 const PEOPLE_CAP = 40;
 
-function build(cycle, { beats, profiles }) {
+function build(cycle, { root, beats, profiles }) {
   const facts = [];
   const people = [];
   const add = K.personAdder(SEAT, profiles, people, PEOPLE_CAP);   // pipeline.131 Cut 6: one kit rule (was copied here)
@@ -60,6 +62,18 @@ function build(cycle, { beats, profiles }) {
 
   for (const r of lines.filter(x => /^Cultural(\||$)/.test(String(x.EventTag || '')))) {
     add(String(r.POPID).toUpperCase(), 'C' + cycle + ': ' + String(r.EventText).trim());
+  }
+
+  // engine.387 Task 10 (d): a night the engine carried as an art-scene night (carry_forward_c{N-1}.json nightlifeVibe,
+  // set on First Friday, buildNightLife.js) — its First Friday city events (tags source:firstFriday) and the citizens
+  // whose own line about that night carries nightmood:art-scene.
+  const night = K.carriedEvening(root, Number(cycle) - 1);
+  if (night && String(night.ev.nightlifeVibe || '') === 'art-scene') {
+    const ff = (night.ev.cityEvents || []).filter(e => e && e.name && (e.tags || []).indexOf('source:firstFriday') >= 0);
+    if (ff.length) facts.push({ text: 'First Friday, the night before C' + cycle + ': ' + ff.map(e => String(e.name).trim() + (e.neighborhood ? ' (' + e.neighborhood + ')' : '')).join(', '), src: night.src });
+    for (const r of lines.filter(x => /(^|\|)nightmood:art-scene(\||$)/.test(String(x.EventTag || '')))) {
+      add(String(r.POPID).toUpperCase(), 'the art-scene night before C' + cycle + ': ' + String(r.EventText).trim());
+    }
   }
 
   for (const pr of (beats.Community_Programs || []).filter(p => p.Name && /^arts$/i.test(String(p.Type || '').trim()) && /active/i.test(String(p.Status || '')))) {

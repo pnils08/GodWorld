@@ -470,9 +470,12 @@ function emitEveningTexture(rileyCurr) {
   const eveningFood = parseJsonField(rileyCurr.EveningFood, {});
   const nightlife = parseJsonField(rileyCurr.NightLife, {});
 
-  const restaurants = (eveningFood.restaurantDetails || []).map(r => `**${r.name}** (${r.neighborhood})`).join(', ') || '—';
-  const fastFoodLine = (eveningFood.fastDetails || []).map(r => `**${r.name}** (${r.neighborhood})`).join(', ') || '—';
-  const nightSpots = (nightlife.spotDetails || []).map(r => `**${r.name}** (${r.neighborhood})`).join(', ') || '—';
+  // engine.387 Task 10 (e): a place the game week moved (gameWeek: true, buildEveningFood.js / buildNightLife.js) prints
+  // ' (game week)' after its hood; buildEveningSlice.js parseNamedVenues still reads name and hood.
+  const placeText = r => `**${r.name}** (${r.neighborhood})` + (r.gameWeek === true ? ' (game week)' : '');
+  const restaurants = (eveningFood.restaurantDetails || []).map(placeText).join(', ') || '—';
+  const fastFoodLine = (eveningFood.fastDetails || []).map(placeText).join(', ') || '—';
+  const nightSpots = (nightlife.spotDetails || []).map(placeText).join(', ') || '—';
   const tvList = (eveningMedia.tv || []).map(s => `**${s}**`).join(', ') || '—';
   const moviesList = (eveningMedia.movies || []).map(s => `**${s}**`).join(', ') || '—';
 

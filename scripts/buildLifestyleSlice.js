@@ -13,7 +13,8 @@
  *     safety and traffic, where the famous were seen (pipeline.131 Cut 6, N3)
  *   LifeHistory_Log (this Cycle, source:prevEvening) — each citizen's own line about the night before:
  *     every evening:<kind> the rows carry, a night out in a named room first (EVENING_RANK, pipeline.131 Cut 6).
- *     These are the people her beat touched.
+ *     These are the people her beat touched. engine.387: the night's mood lines (evening:vibe) rank after city events,
+ *     with this Cycle's game-night lines (source:sports|gameNight) beside them, labelled "game night C<N>".
  * Sighted names resolve to their ledger rows. Fame (Cultural_Ledger) is no longer on the slice; her sheet tool
  * reads it. A Cycle with nothing on the evening record leaves her slice empty, and she sits the day out.
  * Artifacts: output/slices/c{N}/sharon-okafor.md · output/cron-compare/lifestyle_slice_c{N}.json
@@ -26,7 +27,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'sharon-okafor', name: 'Sharon Okafor', popid: 'POP-00159', desk: 'culture',
   kind: 'beat-lifestyle', domain: 'lifestyle', artifact: 'lifestyle', builder: 'buildLifestyleSlice.js',
-  version: 'LIFESTYLE-SLICE-6', nameRe: /sharon\s*okafor/i,
+  version: 'LIFESTYLE-SLICE-7', nameRe: /sharon\s*okafor/i,
   tabs: ['LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -36,7 +37,9 @@ const SEAT = {
 // Most-night-out first: a citizen with two evening lines keeps the higher one.
 // pipeline.131 Cut 6: every kind the rows carry is ranked (C119: nightOut, dinedOut, sawFamous, cityEvent, watched and
 // watchedSports were unranked and sank below crowd / safety / traffic moods); a night out in a named room leads.
-const EVENING_RANK = ['nightOut', 'dinedOut', 'sawFamous', 'nightlife', 'cityEventAttend', 'cityEvent', 'crowd', 'watchedSports', 'watched', 'safety', 'traffic'];
+// engine.387 Task 10 (a): the night's mood lines (evening:vibe) and this Cycle's game-night lines (source:sports|gameNight,
+// kind gameNight) rank right after the city events, so they sit at a fixed place inside PEOPLE_CAP.
+const EVENING_RANK = ['nightOut', 'dinedOut', 'sawFamous', 'nightlife', 'cityEventAttend', 'cityEvent', 'vibe', 'gameNight', 'crowd', 'watchedSports', 'watched', 'safety', 'traffic'];
 const PEOPLE_CAP = 30;
 
 function summaryLines(root, cycle) {
@@ -67,12 +70,19 @@ function eveningLines(beats, cycle) {
     .filter(e => /^POP-\d+$/.test(e.popid) && e.text);
 }
 
+// engine.387 Task 10 (a): this Cycle's game-night lines (generateCitizensEvents.js gameNightPool, tags source:sports|gameNight)
+// — the game shaped the citizen's day this Cycle, not the night before; labelled as such.
+function gameNightLines(beats, cycle) {
+  return (beats.LifeHistory_Log || [])
+    .filter(r => String(r.Cycle) === String(cycle) && /(^|\|)source:sports(\||$)/.test(String(r.EventTag || '')) && /(^|\|)gameNight(\||$)/.test(String(r.EventTag || '')))
+    .map(r => ({ popid: String(r.POPID || '').toUpperCase(), text: String(r.EventText || '').trim(), kind: 'gameNight', hood: String(r.Neighborhood || '').trim() || null }))
+    .filter(e => /^POP-\d+$/.test(e.popid) && e.text);
+}
+
 function eveningSnapshotFacts(root, cycle) {
-  const rel = 'output/carry_forward_c' + cycle + '.json';
-  let ev;
-  try { ev = JSON.parse(JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')).PREV_EVENING_JSON.json); } catch (_) { return []; }
-  if (!ev || Number(ev.cycle) !== Number(cycle)) return [];
-  const src = rel + ' PREV_EVENING_JSON (the engine\'s evening snapshot, C' + cycle + ')';
+  const night = K.carriedEvening(root, cycle);   // this Cycle's own evening (carry_forward_c{N})
+  if (!night) return [];
+  const { ev, src } = night;
   const out = [];
   const crowds = Object.entries(ev.topCrowds || {}).filter(([h, n]) => h && Number(n) > 0);
   if (crowds.length) out.push({ text: 'Evening crowds C' + cycle + ' (crowd score by neighborhood): ' + crowds.map(([h, n]) => h + ' ' + n).join(', '), src });
@@ -133,11 +143,28 @@ function build(cycle, { root, beats, profiles }) {
     const m = t.match(/^sighting \| (.+?) spotted at (.+?) \| ([^|]+)/);
     if (m && byName.has(m[1].trim())) add(byName.get(m[1].trim()), 'C' + cycle + ': spotted at ' + m[2].trim() + ' (' + m[3].trim() + ')');
   }
-  const evenings = eveningLines(beats, cycle)
+  const evenings = eveningLines(beats, cycle).concat(gameNightLines(beats, cycle))
     .sort((a, b) => (EVENING_RANK.indexOf(a.kind) + 1 || 99) - (EVENING_RANK.indexOf(b.kind) + 1 || 99));
+  // engine.387 Task 10 (a), agy F1: a flat rank let one bulk kind fill PEOPLE_CAP (C119: 23 city-buzz nightlife lines
+  // ahead of 28 game-night lines, none of which reached her). Each citizen keeps their highest-ranked line, then the
+  // places are dealt one per kind per round in rank order — every kind on the night's record gets a citizen, a night
+  // out in a named room still leads.
+  const byKind = new Map();
+  const seenPop = new Set();
+  for (const e of evenings) {
+    if (seenPop.has(e.popid)) continue;
+    seenPop.add(e.popid);
+    if (!byKind.has(e.kind)) byKind.set(e.kind, []);
+    byKind.get(e.kind).push(e);
+  }
+  const dealt = [];
+  for (let round = 0, more = true; more; round++) {
+    more = false;
+    for (const list of byKind.values()) if (round < list.length) { dealt.push(list[round]); more = true; }
+  }
   // pipeline.131 Cut 1 (G17): a source:prevEvening line is the night before this Cycle (the prior Cycle's evening the
   // engine carried in, PREV_EVENING_JSON), not a C<N> evening.
-  for (const e of evenings) add(e.popid, 'the night before C' + cycle + ': ' + e.text);
+  for (const e of dealt) add(e.popid, (e.kind === 'gameNight' ? 'game night C' + cycle : 'the night before C' + cycle) + ': ' + e.text);
 
   if (!facts.length && !people.length) return K.emptySlice(SEAT, cycle, 'nothing on the evening record this cycle');
   return K.makeSlice(SEAT, cycle, beats, {

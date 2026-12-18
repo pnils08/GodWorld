@@ -226,6 +226,18 @@ function isMediaStaff(profiles, popid) {
   return !!(r && /^y/i.test(String(r['MED (y/n)'] || '').trim()));
 }
 
+/** engine.387 Task 10: the engine's evening snapshot saved at the end of Cycle `cycle` (finalizeCycleState.js
+ *  snapshotEveningForCarryForward_, PREV_EVENING_JSON in output/carry_forward_c{cycle}.json) — the night that this
+ *  Cycle + 1's source:prevEvening lines describe. { ev, src }, or null when the file is missing, unreadable or holds
+ *  another Cycle's snapshot. */
+function carriedEvening(root, cycle) {
+  const rel = 'output/carry_forward_c' + cycle + '.json';
+  let ev;
+  try { ev = JSON.parse(JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')).PREV_EVENING_JSON.json); } catch (_) { return null; }
+  if (!ev || Number(ev.cycle) !== Number(cycle)) return null;
+  return { ev, src: rel + ' PREV_EVENING_JSON (the engine\'s evening snapshot, C' + cycle + ')' };
+}
+
 /** Prior-cycle rows for a snapshot tab from output/beats/prev/ — a typed first-cycle state, never a throw.
  *  pipeline.133: across a census method change (cj-2 → cj-3, the hood table restated to every resident) last week's
  *  Neighborhood_Demographics head-counts are another basis, so the five count columns are left off the prior rows —
@@ -1299,6 +1311,7 @@ function recordRef(ref) {
 
 module.exports = {
   personAdder, pressureText, // pipeline.131 Cut 6
+  carriedEvening, // engine.387 Task 10
   STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86

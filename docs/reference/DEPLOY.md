@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-17 from ~20:30, research-build, engine.396 schools — BOOKED, SANDBOX 1004 IN USE):** one arm: b = PROD stage 167 + the school merge's 5 engine files (`cb393b217..467ee1951`); one live sync, C121. Read: PASS, 0 new Engine_Errors, private-path children read their hood's school quality, no PUBLIC-SCHOOLS treasury row. Kit `output/research-build/2026-12-17-e396-bench/`.
+
 **Bench (2026-12-17 20:00 – 20:13, research-build, engine.413 spike-line triggers — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 166 + phase05-citizens/generateCitizensEvents.js at `1adbbb51f`; one live sync, C121 PASS 231 s, 0 new Engine_Errors. C121 drew no chaos-pool line in b or in the e381d arm (old triggers, same live week): no spike reached chaosReaction_ this week, so the run proves the file runs clean, not the narrowing (two regexes, read in the diff). Base restored (pull-back identical), final live sync verified, C121 record cleared. Kit `output/research-build/2026-12-17-e413-bench/`.
 
 **PROD stage 167 @302 (2026-12-17 20:14, research-build, engine.413 spike-line triggers narrowed, 1 file at `1adbbb51f`; on stage 166 engine.381 D).** History: DEPLOY_HISTORY §PROD.

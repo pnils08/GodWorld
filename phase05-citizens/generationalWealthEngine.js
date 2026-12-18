@@ -862,7 +862,10 @@ function applyTrackedEmployerFloor_(ctx, hold) {
     var jobField = (iRole >= 0 && typeof roleFieldOf_ === 'function') ? roleFieldOf_(row[iRole]) : null;
     var bizField = sectorById[employer] || null;
     var floor;
-    if (jobField && bizField && jobField !== bizField) {
+    // engine.389 (G-EC55): compare the job's FIELD — a catalog label (Trades, The Vulnerable, 2041-Specific) reads as the
+    // field it stands in (skillTagField_), so a Trades worker at a construction firm is in-sector.
+    var jobFieldAliased = (jobField && typeof skillTagField_ === 'function') ? skillTagField_(jobField) : jobField;
+    if (jobField && bizField && jobFieldAliased !== bizField) {
       var band = jobReferencePay_(row[iRole], iTags >= 0 ? row[iTags] : '', row[iStage], iPop >= 0 ? row[iPop] : r, payProfileFromRow_(header, row, growthById[employer])); // engine.172
       if (band === null) continue;
       floor = Math.min(band, Math.round(avg * factor));
@@ -922,6 +925,29 @@ var ROLE_SECTOR_HINTS_ = [
   // engine.377 (builder 2026-12-06): a faith leader's RoleType leads with the house's title ("Imam, Temescal Islamic
   // Center") — read before the sports rule, whose bare 'center' would take the house name and price the leader nowhere.
   // engine.369 Cut 2: the retirement event writes "Retired <title>" — a retired Imam is still read here, not by 'center'.
+  // engine.389 (builder rulings 2026-12-09, plan §Builder rulings R2/R3): titles a loose word below placed in the wrong
+  // field, each ruled by the builder from the person's own record — first, so no broad word reaches them. Phrases, not
+  // fragments; every title not named here keeps the field the rules below give it (before/after dump in the plan).
+  // An anchored title also matches the "Retired " / "Former " / "Ex-" prefix the engine writes (grok review 2026-12-09).
+  [/\b(?:sea level monitoring technician|climate modeling scientist|autonomous systems engineer|vertical farm systems engineer|digital twin architect|algae biofuel technician|drone fleet coordinator)\b/i, '2041-Specific'], // R2: their own band
+  [/\bfire engineer\b|\bcity clerk\b|\bdeputy chief of community engagement\b|\boewd community investment\b|^(?:(?:retired|former)\s+|ex-\s*)?records clerk$|^(?:(?:retired|former)\s+|ex-\s*)?parks maintenance aide$/i, 'Government & Civic'],
+  [/\btrack maintenance technician\b|\bclimate adaptation engineer\b|\bpower & gas engineer\b|^(?:(?:retired|former)\s+|ex-\s*)?smart grid trainee$|^(?:(?:retired|former)\s+|ex-\s*)?station attendant$/i, 'Transit & Infrastructure'],
+  [/\breal estate developer\b|^(?:(?:retired|former)\s+|ex-\s*)?mailroom clerk$/i, 'Professional'],
+  [/\bwaterfront developer\b|\binternational trade consultant\b/i, 'Port & Labor'],
+  [/\bbiotech lab assistant\b|\bgene therapy counselor\b|^(?:(?:retired|former)\s+|ex-\s*)?hospital orderly$/i, 'Healthcare'],
+  [/^(?:(?:retired|former)\s+|ex-\s*)?studio assistant$/i, 'Creative & Arts'], // R3's principle (entry titles in the field the settlement list names); surfaced by engine.388
+  [/\bcivic data engineer\b/i, 'Tech & Innovation'],
+  [/^(?:(?:retired|former)\s+|ex-\s*)?public safety$/i, 'Creative & Arts'], // a Bay Tribune reporter whose title is the beat
+  [/^(?:(?:retired|former)\s+|ex-\s*)?owner, (?:claremont table|oakhouse|sunrise cafe)$/i, 'Food & Culture'],
+  [/^(?:(?:retired|former)\s+|ex-\s*)?k-8 teacher\b|^(?:(?:retired|former)\s+|ex-\s*)?teaching assistant$/i, 'Education'],
+  [/\banchor build\b|^(?:(?:retired|former)\s+|ex-\s*)?construction engineering trainee$/i, 'Construction & Baylight'],
+  [/^(?:(?:retired|former)\s+|ex-\s*)?food bank helper$/i, 'Faith & Community'],
+  // R5 (builder 2026-12-09 morning, "Approve all as suggested"): the five two-way titles that move
+  [/\bupholstery shop owner\b|\baffordable childcare advocate\b/i, 'Small Business'],
+  [/\bcommunity college student\b/i, 'Education'],
+  [/\bjob-training workshop coordinator\b/i, 'Faith & Community'],
+  [/\bfirefighter-paramedic\b/i, 'Government & Civic'],
+  [/^(?:(?:retired|former)\s+|ex-\s*)?sales associate$/i, 'Small Business'],
   [/^(?:retired\s+)?(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
   [/\b(athlete|coach|scout|closer|pitcher|catcher|infielder|outfielder|point guard|forward|center|sports analyst|sports analytics|sideline reporter|fan columnist)\b/i, null],
   [/journalist|reporter|columnist|editor|correspondent|anchor|broadcast|blogger|streamer|influencer|podcast|photograph|copy chief|data desk/i, 'Creative & Arts'],
@@ -945,7 +971,10 @@ function roleSectorCategory_(roleText) {
   // engine.307 (codex diff gate 5): sectorCategory_ fields a sports BUSINESS now; a sports word in ROLE
   // text still reads as no field, exactly as before ("Shooting Guard, Oakland Oaks (Sports)" is not retail).
   if (/sports|stadium|franchise|athletic/i.test(t)) return null;
-  return (typeof sectorCategory_ === 'function') ? sectorCategory_(t, true) : null;
+  // engine.388 (builder 2026-12-09, G-EC54): a person's title never reads the business Sector word list
+  // (sectorCategory_): its bare 'tech' priced "Elder Tech Liaison" as a tech job. Unplaced here = null; the
+  // caller falls to the citizen's SkillTags. sectorCategory_ stays for business Sectors only.
+  return null;
 }
 
 function median_(a) { if (!a || !a.length) return 0; var b = a.slice().sort(function(x, y) { return x - y; }); return b[Math.floor(b.length / 2)]; }

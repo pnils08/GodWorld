@@ -705,27 +705,6 @@ function settleDials_(ctx) {
   };
 }
 
-// engine.396: households on the private path, off Household_Ledger `SchoolPath` (written by the school
-// quarter, Task 2b). No sheet, no column, or a blank cell = public — a tab without the header reads as
-// today, never a throw (plan pre-mortem 5).
-function privateSchoolHouseholds_(ss, ctx) {
-  var out = {};
-  // Task 2b: the private bill off (privateSchoolYearlyCost 0) = nobody is paying, so nobody reads as private,
-  // whatever marks an earlier quarter left.
-  if (!(schoolDial_(ctx, 'privateSchoolYearlyCost', 0, 1000000) > 0)) return out;
-  var sheet = ss && ss.getSheetByName ? ss.getSheetByName('Household_Ledger') : null;
-  if (!sheet) return out;
-  var v = sheet.getDataRange().getValues();
-  if (!v.length) return out;
-  var hId = v[0].indexOf('HouseholdId'), hPath = v[0].indexOf('SchoolPath');
-  if (hId < 0 || hPath < 0) return out;
-  for (var i = 1; i < v.length; i++) {
-    var id = String(v[i][hId] || '').trim();
-    if (id && String(v[i][hPath] || '').trim().toLowerCase() === 'private') out[id] = true;
-  }
-  return out;
-}
-
 // ═════════════════════════════════════════════════════════════════════
 // engine.396 Task 4 — NOT FINISHING K–8 (builder 2026-12-10, Q2: "Hard family times" — a small chance when
 // the household hits money trouble, a death, or a mid-year move; odds on World_Config).
@@ -777,7 +756,7 @@ function hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt) {
   }
   return money ? 'money' : null;
 }
-var MISSED_K8_WORDS_ = { move: 'a move in the middle of the year', death: 'a death in the family', money: 'money trouble at home' };
+var MISSED_K8_WORDS_ = { move: 'a move in the middle of the year', death: 'a death in the family', money: 'the year the household took on debt' };
 // Returns { marks: {POPID: true}, hardWeeks, missed }. The marks come off the tab whatever the chance is.
 function missedK8Pass_(ss, ctx, cycle, rng, chance) {
   var roll = readSchoolRoll_(ss);
@@ -860,12 +839,11 @@ function missedK8Pass_(ss, ctx, cycle, rng, chance) {
 
 function updateMinorSchoolQuality_(ss, ctx, cycle, rng) {
   // The child's own school score (engine.57 P4, engine.396 Task 1): each Cycle every minor (< 18) in a
-  // household carries their path's number — public: the hood's SchoolQualityIndex (+1 on an Established+
-  // heritage line, cap 10); private (household marked `private`, child 5–17): World_Config
-  // privateSchoolQuality. A sports-layer row is a professional, not a pupil, and is not stamped (the two
-  // other education steps already skip it). ctx.ledger mutation; Phase 10 commits. Adults and
-  // household-less rows untouched.
-  var privateQuality = schoolDial_(ctx, 'privateSchoolQuality', 1, 10); // read before any row moves
+  // household carries the hood's SchoolQualityIndex (+1 on an Established+ heritage line, cap 10), public or
+  // private alike — builder 2026-12-11: "Private doesn't mean a 10" (his 10 is the end of the whole private
+  // path, K through a master's — the college years, Task 5). A sports-layer row is a professional, not a pupil,
+  // and is not stamped (the two other education steps already skip it). ctx.ledger mutation; Phase 10 commits.
+  // Adults and household-less rows untouched.
   var missedQuality = schoolDial_(ctx, 'schoolMissedK8Quality', 1, 10);
   var missedChance = schoolDial_(ctx, 'schoolMissedK8Chance', 0, 1);
   var header = ctx.ledger.headers;
@@ -885,7 +863,6 @@ function updateMinorSchoolQuality_(ss, ctx, cycle, rng) {
   if (dHood < 0 || dQ < 0) return 0;
   var qualityByHood = {};
   for (var d = 1; d < demo.length; d++) qualityByHood[demo[d][dHood]] = Number(demo[d][dQ]) || 5;
-  var privateHH = iHH >= 0 ? privateSchoolHouseholds_(ss, ctx) : {};
 
   var simYear = simYearOf_(ctx, cycle);
   // engine.65 (S323): heritage tier unlock — a kid in an Established+ line
@@ -913,15 +890,10 @@ function updateMinorSchoolQuality_(ss, ctx, cycle, rng) {
     }
     var hhId = iHH >= 0 ? String(row[iHH] || '').trim() : '';
     if (iHH >= 0 && !hhId) continue; // household kids only
-    var q;
-    if (age >= 5 && hhId && privateHH[hhId]) {
-      q = privateQuality; // the private path's number, whatever the hood
-    } else {
-      q = qualityByHood[row[iHood]];
-      if (q === undefined) continue;
-      var hLine = iPopSQ >= 0 ? lineByPop[String(row[iPopSQ] || '').trim()] : null;
-      if (hLine && heritageRank_(hLine.tier) >= 1) q = Math.min(10, q + 1);
-    }
+    var q = qualityByHood[row[iHood]];
+    if (q === undefined) continue;
+    var hLine = iPopSQ >= 0 ? lineByPop[String(row[iPopSQ] || '').trim()] : null;
+    if (hLine && heritageRank_(hLine.tier) >= 1) q = Math.min(10, q + 1);
     if (Number(row[iSQ]) !== q) { row[iSQ] = q; set++; }
   }
   if (set > 0) ctx.ledger.dirty = true;

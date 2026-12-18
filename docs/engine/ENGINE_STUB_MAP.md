@@ -512,10 +512,6 @@
   Reads: S.treasury
   Sheets: City_Treasury
 
-- **postTreasuryExpense_(ctx, counterparty, amount, note, allowZero)**
-  Reads: S.treasury
-  Sheets: City_Treasury
-
 - **cityHoodMultipliers_(demand, floor)**
 
 - **planMotionEffect_(cfg, r)**
@@ -1006,10 +1002,6 @@
 
 - **schoolRentRatios_(ctx)**
   Reads: S.neighborhoodState
-
-- **postPublicSchools_(ctx, demographics, cycle)**
-  Reads: S.publicSchools, S.treasury
-  Writes: S.publicSchools
 
 - **driftNeighborhoodEducation_(ctx, demographics)**
   Reads: S.crimeMetrics, S.initiativeNeighborhoodEffects, S.neighborhoodState, S.schoolStandingLift
@@ -2220,9 +2212,6 @@
 
 - **settleDials_(ctx)**
 
-- **privateSchoolHouseholds_(ss, ctx)**
-  Sheets: Household_Ledger
-
 - **readSchoolRoll_(ss)**
 
 - **hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt)**
@@ -2498,8 +2487,15 @@
 
 - **schoolPathPlan_(households)**
 
+- **schoolPrivatePlaceIds_(ctx)**
+  Config: ctx.config.schoolPrivateBizIds
+
+- **schoolPrivatePlaceByHood_(ss, ids)**
+  Sheets: Business_Ledger
+
 - **collectPrivateSchool_(ss, ctx, cycle)**
   Sheets: Household_Ledger
+  RNG: ctx.rng / safeRand_(ctx)
 
 - **S_privateSchoolPublish_(ctx, cycle, results, plan)**
   Writes: S.privateSchools
@@ -5545,4 +5541,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 188
-**Functions mapped:** 2037
+**Functions mapped:** 2036

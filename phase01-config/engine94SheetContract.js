@@ -270,24 +270,23 @@ function ensureEngine192Config_(ss) {
 // 18th-birthday draw and the 22-28 graduation carried in code, seeded at those values — a fire at the seeds
 // is today's draw with the same random stream. Readers throw by name (schoolDial_, graduationFourYearAt_).
 var ENGINE396_CONFIG_SEEDS = [
-  ['privateSchoolQuality', 10, 'engine.396 the SchoolQuality a child aged 5-17 carries while their household is on the private path (Household_Ledger SchoolPath = private); a public child carries the hood SchoolQualityIndex', 1, 10, false],
   ['settleHouseholdTwoAt', 140000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this adds 2 to the draw', 0, 10000000, false],
   ['settleHouseholdOneAt', 60000, 'engine.396 18th-birthday draw: HouseholdIncome at or over this (and under settleHouseholdTwoAt) adds 1', 0, 10000000, false],
   ['settleSchoolTwoAt', 8, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this adds 2 (11 = never)', 0, 11, false],
   ['settleSchoolOneAt', 6, 'engine.396 18th-birthday draw: the child\'s own SchoolQuality at or over this (and under settleSchoolTwoAt) adds 1 (11 = never)', 0, 11, false],
   ['settleRoughDropoutShare', 0.15, 'engine.396 18th-birthday draw: share of rough-band 18-year-olds who start as hs-dropout instead of hs-diploma', 0, 1, false],
   ['graduationFourYearAt', 8, 'engine.396 the 22-28 [Graduation] from hs-diploma: SchoolQuality at or over this earns bachelors, under it associates (a trade field takes trade-cert either way; 11 = never bachelors)', 0, 11, false],
-  // Task 2a — school money each quarter, public side (builder 2026-12-11: "Quarterly now", "City books it now", "Raises funding",
-  // "Scaled by home values", "Hold it, with a floor", "Yes, size counts", "Both"). At these seeds nothing is paid and the drift is today's.
+  // Task 2a — the school quarter and the drift's weights (builder 2026-12-11: "Quarterly now", "Both"). Public school is part of
+  // the hood's tax — no city payment (builder 2026-12-11); publicSchoolYearlyCostPerChild retired. At these seeds the drift is today's.
   ['schoolQuarterCycles', 13, 'engine.396 the school quarter: school money moves on the weeks of the sim year where (week - schoolQuarterOffset) divides by this; 0 = school money never moves', 0, 52, true],
   ['schoolQuarterOffset', 0, 'engine.396 the school quarter: weeks the quarter is shifted by (0 with 13 = weeks 13, 26, 39, 52)', 0, 51, true],
-  ['publicSchoolYearlyCostPerChild', 0, 'engine.396 the city\'s yearly public-school spend per student at a city-median-rent hood (a hood pays this x its rent ratio, a quarter at a time, as one City_Treasury EXPENSE PUBLIC-SCHOOLS); what was paid per student becomes the hood Funding. 0 = nothing is paid and Funding is untouched', 0, 1000000, false],
   ['schoolFundingWeight', 2, 'engine.396 school drift: weight of a hood\'s Funding over the reference (the city median, or schoolFullFundingPerChild when set)', 0, 20, false],
   ['schoolInitiativeWeight', 10, 'engine.396 school drift: weight of a school-quality effect landing on the hood (a delivering education initiative, a passed school motion, a standing school)', 0, 100, false],
   ['schoolFundingFloor', 1, 'engine.396 school drift: the lowest level (1-10) money alone can pull a hood\'s schools toward; 1 = no floor above the scale\'s own', 1, 10, false],
   ['schoolFullFundingPerChild', 0, 'engine.396 school drift: the yearly per-student Funding that counts as fully funded - each hood\'s Funding is read against this instead of the city median, so paying more lifts every hood. 0 = read against the city median, as before', 0, 1000000, false],
   // Task 2b — the private side (builder 2026-12-10/11: NetWorth against "Each hood's own" line, "Always its own"; private "is a citizen expense").
   ['privateSchoolYearlyCost', 0, 'engine.396 the yearly private-school bill per child aged 5-17 at a city-median-rent hood (a family pays this x its hood rent ratio, a quarter at a time, out of the adults\' NetWorth). A household is private when its adults\' NetWorth is strictly over its hood\'s median household NetWorth. 0 = no family is billed and no child reads as private', 0, 1000000, false],
+  ['schoolPrivateBizIds', 'BIZ-00226,BIZ-00207,BIZ-00261,BIZ-00279,BIZ-00281', 'engine.396 the Business_Ledger rows in the private school system (builder 2026-12-11: "Classify, plus the college"; the paid places "Private system"): comma-separated BIZ ids. A private family\'s bill line names its hood\'s place ("Name it if there is one"; two in one hood: the lower id)', 'string', /^BIZ-\d+(\s*,\s*BIZ-\d+)*$/],
   // Task 4 — not finishing K–8 (builder 2026-12-10: "Hard family times"; the score "1" is his word).
   ['schoolMissedK8Quality', 1, 'engine.396 the SchoolQuality a child carries to 18 once marked as not finishing K-8 (School_Roll MissedK8Cycle)', 1, 10, false],
   ['schoolMissedK8Chance', 0, 'engine.396 the odds a child aged 5-13 does not finish K-8 on a hard family Cycle (a household member\'s DebtLevel rose, a member died, or the child changed hood since last Cycle): one draw per child per such Cycle. 0 = no draw. Needs the School_Roll tab on the sheet first (made by setup; without it nobody is rolled and Engine_Errors says so)', 0, 1, false]

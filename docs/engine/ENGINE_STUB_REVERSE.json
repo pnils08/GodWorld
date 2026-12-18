@@ -2,7 +2,7 @@
   "generated": "2026-12-17",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 188,
-  "functionsMapped": 2037,
+  "functionsMapped": 2036,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2491,9 +2491,7 @@
       ],
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::businessTaxRateToday_",
-        "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryExpense_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_",
-        "phase03-population/updateNeighborhoodDemographics.js::postPublicSchools_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_"
       ]
@@ -3072,14 +3070,6 @@
       "writers": [],
       "readers": [
         "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_"
-      ]
-    },
-    "publicSchools": {
-      "writers": [
-        "phase03-population/updateNeighborhoodDemographics.js::postPublicSchools_"
-      ],
-      "readers": [
-        "phase03-population/updateNeighborhoodDemographics.js::postPublicSchools_"
       ]
     },
     "schoolDrift": {
@@ -5468,12 +5458,10 @@
     "City_Treasury": {
       "writers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
-        "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryExpense_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_"
       ],
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
-        "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryExpense_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_"
       ]
     },
@@ -5543,6 +5531,7 @@
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
         "phase05-citizens/generationalWealthEngine.js::applyTrackedEmployerFloor_",
+        "phase05-citizens/generationalWealthEngine.js::schoolPrivatePlaceByHood_",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
         "phase05-citizens/processAdvancementIntake.js::buildMintBizPool_",
         "phase05-citizens/processAdvancementIntake.js::buildOwnerDoorPool_",
@@ -5641,7 +5630,6 @@
         "phase05-citizens/bondEngine.js::householdTypeById_",
         "phase05-citizens/bondEngine.js::marryCitizens_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
-        "phase05-citizens/educationCareerEngine.js::privateSchoolHouseholds_",
         "phase05-citizens/educationCareerEngine.js::settleAdulthood_",
         "phase05-citizens/generationalWealthEngine.js::collectPrivateSchool_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",

@@ -105,38 +105,61 @@ Lines agy called contradictions that rest on something the sim does not record (
 
 ## Leg 1 — the youngest children (K1; ruled 2026-12-17)
 
-**Ruling (2026-12-17):** put to him — "the youngest children get no events of their own; shared moments stay on the parent's record naming the child; the child's dials follow the household's week." His answer: "Sounds right to me".
+**Rulings (2026-12-17):** put to him — "the youngest children get no events of their own; shared moments stay on the parent's record naming the child; the child's dials follow the household's week." His answer: "Sounds right to me". Then put to him — "Should things that happen *to* a small child — sick, hurt, the family moved — stay on the child's own record?" His answer: "Yeah I see what you mean that kids still need even to fire on them".
 
-**The line.** "Youngest" = under school age: age < 5 from BirthYear and the sim year. 5 is the floor the youth engine already uses (`YOUTH_EVENT_LIMITS.MIN_AGE`, `runYouthEngine.js:43`); from 5 a child has a school week of their own. The wake floor (`MIN_WAKE_AGE` 7, `scripts/citizen-wake.js:90`) is a different thing — who can speak — and is not touched. Live: 13 citizens under 5, all with a HouseholdId and a DialState; 20 life-log rows on them in C119–C120.
+**The line.** "Youngest" = under school age: age < 5 from BirthYear and the sim year; a row with no BirthYear is not a child. 5 is the youth engine's own floor (`YOUTH_EVENT_LIMITS.MIN_AGE`, `runYouthEngine.js:43`). The wake floor (`MIN_WAKE_AGE` 7) is who can speak and is not touched. Live: 13 under-5 rows, all with HouseholdId and DialState.
 
-**Part A — no line of their own.** One helper, `ownEventsMinAge_()` (returns 5) + `underOwnEventsAge_(birthYear, simYear)` in `utilities/`; the youth engine's floor reads the same helper. Every writer that can put a line on an under-5 row asks it and writes nothing:
+**One switch.** `householdCarriesChildOn` on World_Config, seeded 0 in `phase01-config/engine94SheetContract.js`, read `Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1` (absent = off). Every part below sits behind it; off = today's code path and today's rng draws (agy 21, 22).
 
-| Writer | Today | Live rows C119–C120 |
-|---|---|---|
-| `runRelationshipEngine.js` eligibility loop | no age read | 2 |
-| `runNeighborhoodEngine.js` event loop | no age read | 2 |
-| `generateGenericCitizenMicroEvent.js` loop | no age read | 3 (Holiday / Background) |
-| `generateCitizensEvents.js` `mirrorShared_` — the twin of an adult's shared moment | a minor takes child lines (`childLine_`) | 2 |
-| `bondEngine.js` `noteBondConnectionShift_` / `appendBondLifeLine_` — "had not really talked to <parent>" | no age read | 2 |
-| `generateCitizensEvents.js` household shared moment (HH pools, written to every member before the minor skip) | no age read | 0 seen |
-| `runHouseholdEngine.js` | no age read (walk stops before any minor — spot 1.6) | 0 seen |
+**Part A — what still lands on an under-5 row, and what stops.** One helper in `utilities/`: `ownEventsMinAge_()` (5) and `underOwnEventsAge_(birthYear, simYear)`.
 
-The build's first step is an inventory of every LifeHistory / LifeHistory_Log writer (grep the five code dirs) with its under-5 handling stated; the table above is the known set, not a proof of completeness. Record lines stay: a birth, an intake / Advancement row, a death. Lines already on a child's history stay as written.
+| Stays — it happened to the child or the family | Writer |
+|---|---|
+| Birth, death, intake / Advancement / family wiring | `generationalEventsEngine.js` `createChildRow_`, `checkDeath_`; `processAdvancementIntake.js`; `checkForPromotions.js` |
+| A health hit, a hospital stay and its course | `generationalEventsEngine.js` `checkHealthEvent_`, `processHealthLifecycle_` |
+| A small visit to care | `careVisitEngine.js` |
+| Street chaos (its own outcome gates already keep tickets, arrests and the like off children) | `chaosCarsEngine.js` |
+| The family's move ("moved from X to Y") | `migrationTrackingEngine.js` relocation loop |
+| The family line founded / risen | `generationalWealthEngine.js` `updateHeritage_` |
+| A paper mention, fame | `processAdvancementIntake.js` media paths |
 
-**Part B — the parent keeps the moment.** No change: the adult who draws a child line still names the child (`withCandidates_` / `minorFitsLine_` unchanged); only the twin on the under-5 row is not written. The under-5 child is not marked active by it (already true for minors).
+| Stops under 5 — something the child "did", felt or judged | Writer and where the check goes |
+|---|---|
+| Relationship lines | `runRelationshipEngine.js` — eligibility, before any rng draw for the row |
+| Hood lines and the hood pressure line | `runNeighborhoodEngine.js` — top of the citizen loop, before `emitPressureTag_` (`:711`) |
+| Micro events (Holiday / Background) | `generateGenericCitizenMicroEvent.js` — top of the loop |
+| The twin of an adult's shared moment | `generateCitizensEvents.js` `mirrorShared_` — before the `childLine_` allowance |
+| Household shared moment | `generateCitizensEvents.js` HH pools — the under-5 member is skipped as a recipient and not counted toward "two present members" |
+| Household engine lines | `runHouseholdEngine.js` loop |
+| Bond lines ("had not really talked to…", truces, faith drift…) | `bondEngine.js` `appendBondLifeLine_` — one guard covers all 14 callers (agy 9) |
+| Rent / hood pressure lines and their pressure state | `utilities/citizenDialMap.js` `emitPressureTag_` — one guard covers the rent path (`migrationTrackingEngine.js:224-256`) and the hood path |
+| The ten-week settled-in verdict | `migrationTrackingEngine.js` `processSettledInCheck_` |
+| Game-night fan lines | `applyGameNightMoments.js` fan section |
 
-**Part C — the household carries the dials.** In the Phase-9 fold (`utilities/compressLifeHistory.js` `compressLifeHistory_`): the row loop already nets each citizen's new lines into per-dial nudges (`foldNewEntries_` → `applyCycleEffects_`). Added: while folding, the loop keeps per HouseholdId the sum of this Cycle's net nudges and the count of members aged 5+ (a member with no lines counts as zero). Under-5 rows are held to a second pass after the loop (row order must not matter) and take the household's mean per dial through the same path — settle, `lineScale`, `directShare`, `applyCycleEffects_` — so a child moves as one average member of the house did, never more. A child with no household or no member 5+ only settles. Dial_Moves names the kind `household`. One switch on World_Config, `householdCarriesChildOn`, seeded 0: off = today's code path exactly.
+The build's first step is an inventory of every LifeHistory-cell and LifeHistory_Log writer in `phase*/ utilities/ lib/ scripts/`, each placed in one of the two tables; a writer in neither is shown to him before it is gated. Lines already on a child's history stay as written.
 
-**Not in this leg:** ages 5–17 in the three old engines (their own picture, next); the household engine's row-0 walk (1.6); who a child line may name (1.3).
+**Part B — the parent keeps the moment.** Unchanged code: the adult who draws a child line still names the child; only the twin on the under-5 row is not written.
 
-**Proof (one arm, C121 on a live sync, switch on):** 0 new life-log rows on the 13 under-5 POPIDs other than record tags; every under-5 child whose household moved has a `household` Dial_Moves row equal to the mean of its members' moves, and none without; parents' child lines still written and naming the child; switch off = PROD row for row; 0 new Engine_Errors. Unit: helper boundaries (4 / 5), second-pass order independence, a one-adult and a no-adult household.
+**Part B2 — a household holds its family bonds.** Found by the review (agy 23) and worse than it said: it is live today. `bondEngine.js` `updateExistingBonds_` fades any bond when a party was not "active" that week; children almost never are, and no rule exempts kin under one roof. Live: adult–adult family bonds mean 8.66; parent–child (5–17) 2.38 with 8 dormant; parent–under-5 2.04 with 1 dormant; "had not really talked to Amina Pilgrim" sits on her father. Fix: a `family` bond whose two parties share a HouseholdId takes no absence fade. All ages. Nothing is hand-restored; a dormant pair comes back by the engine's own shared moments.
+
+**Part C — the household carries the dials** (`utilities/compressLifeHistory.js`). The row loop's body becomes one function; under-5 rows are held to a second pass after the loop so row order cannot matter (agy 11). Each row is still read, settled, folded and written exactly once.
+
+- **Collector (first pass):** per HouseholdId, the sum per dial of each counted member's raw nudges from lines of *this* Cycle only — taken before `lineScale` / `directShare` (agy 13) — and the count of counted members. Counted = age 5+ (or no BirthYear), Status not deceased / inactive / traded / pending (agy 19). A counted member with no lines adds zero to the sum and one to the count.
+- **Carry (second pass):** the child's own new lines (the "stays" table — a hospital week moves the child's own dials) fold as today, and the household mean per dial is added to this Cycle's raw net inside the same `foldNewEntries_` call — so it is scaled once, room-scaled by the child's own position, settled once, and the `folded` watermark advances to this Cycle even on a carry-only week (agy 10, 18). No household or no counted member: the row only settles.
+- **Fandom is not carried** (agy 16, 17): the fold is team-blind and a child can sit between an A's parent and an Oaks parent. Fandom keeps its own household path (`inheritFandom_`).
+- **Known and accepted (agy 20):** in a house of three or more counted members, one small push on one member averages below the settle floor and leaves no streak on the child. A child moves when the house moves, not when one person has one small day.
+- Dial_Moves labels the base part of a carried move `household`. A missing BirthYear / HouseholdId column (unit harnesses) = no child, no carry (agy 14).
+
+**Not in this leg:** ages 5–17 in the three old engines (next picture); the household engine's row-0 walk (1.6); who a child line may name (1.3); the seeded `professional` / friendship bonds on toddlers.
+
+**Proof.** Unit (literal file names): helper at 4 / 5 / no BirthYear; second pass independent of row order; carry scaled once at `lineScale` 2 / `directShare` 0.25; settle once on a quiet house; a gone member out of the count; fandom untouched; `folded` = this Cycle after a carry-only week and a `[Birth]` not re-folded at 5; same-household family bond does not fade, a cross-household one does; switch absent or 0 = byte-identical output to today on the existing suites. Bench, one arm, switch on, C121 then C122 on a live sync: (1) on the 13 under-5 rows, new lines in the **cell and the log** carry only "stays" tags (agy 25); (2) each child's DialState (`base`, `mood`, `folded`) equals a recomputation from its household members' logged lines — read from DialState, not Dial_Moves (agy 26); (3) no same-household family bond lost intensity over the two weeks and no "had not really talked to" between housemates; (4) parents' child lines still written, naming the child; (5) 0 new Engine_Errors. What one bench cannot show — a birth in-week, a fifth birthday — is the unit tests' job (agy 27, 28).
 
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
-| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7): ruled 12-17; §Leg 1 written; agy review of the leg, then build (Opus agent on main), bench, live | es | review out |
+| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17; agy review folded; build (Opus on main) waits on his go | es | ready to build |
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot (4.3 the stale paper first — a plain bug) | es → him | not started |
@@ -152,6 +175,7 @@ The build's first step is an inventory of every LifeHistory / LifeHistory_Log wr
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Feelings vs events audit | agy | `output/antigravity/2026-12-16-review-engine-feelings-vs-events.md` | HOLD; every claim vetted — A: 16 confirmed / 7 partly / 4 wrong / 1 fixed; B: 15 / 18 / 0; C: 49 / 12 / 2 wrong / 1 fixed / 1 not called; D: 11 / 9; E: 177 of 180 named rows active, gaps 2, 3, 5 confirmed, 1 and 4 partly |
+| Leg 1 plan review | agy | `output/antigravity/2026-12-17-review-e413-leg1-plan.md`; vet `output/engine-sheet/2026-12-17-e413-vet/F-agy-leg1-review-vet.md` | HOLD; 28 findings, every one checked: 1–9, 11, 13, 14, 16–22, 24–26 confirmed, 10 / 12 / 15 / 23 partly (23 understated — already live), two function names and one config value wrong; all folded into §Leg 1 |
 
 ### Agreed
 
@@ -184,3 +208,4 @@ The build's first step is an inventory of every LifeHistory / LifeHistory_Log wr
 
 - 2026-12-17 (engine-sheet) — Created from the five-reader vet of agy's audit; kinds K1–K4, spots listed, no build approved.
 - 2026-12-17 (engine-sheet) — Leg 1 written from the code after his yes: under-5 no own lines, parent keeps the moment, household mean carries the dials behind a switch; to agy before build.
+- 2026-12-18 (engine-sheet) — Leg 1 rewritten: agy's 28 findings vetted and folded; second ruling (what happens to a child stays on their record); Part B2 added — same-household family bonds do not fade (live decay found).

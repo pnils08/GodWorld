@@ -7,16 +7,18 @@
  *      C1 the carry is the household mean of this Cycle's raw nudges, scaled once (base +0.25, mood +0.74625)
  *      C2 a gone member is out of the count (mean 0.5, not 0.667); two children in one house both carry, neither counts
  *      C3 fandom is not carried (a parent's Sports-Win leaves the child's fandom at 50, mood 0)
- *      C4 a quiet house: the child is settled once (mood 2 -> 1.6) and folded = this Cycle
+ *      C4 a quiet house carries nothing: the child is settled once (mood 2 -> 1.6) as today, the watermark stays
  *      C5 no household: the row only settles, the watermark stays
  *      C6 the second pass does not depend on row order (reversed ledger = the same DialState per POPID)
  *      C7 folded = this Cycle after a carry-only week; a [Birth] folded in-week is not re-folded the week the child is 5
  *      C8 Dial_Moves labels the carried base move `household`
  *      C9 no BirthYear / HouseholdId column = no carry
  *      C10 switch absent and switch 0 give the same cells and the same intents, byte for byte
+ *      C11 a member's line stamped last Cycle, folded by them this Cycle, is carried (agy 12-18 #2)
+ *      C12 a carry against the child's own line: both label parts take the move's sign (agy 12-18 #3)
  *   B  Part B2 (bondEngine.js updateExistingBonds_): a same-household family bond does not fade (switch on), a
  *      cross-household one does, a same-household friendship does; switch off = all fade; a low same-house family
- *      bond writes no "had not really talked to" at switch on
+ *      bond writes no "had not really talked to" at switch on; a gone housemate is not under the roof (agy 12-18 #5)
  *   A  Part A guards: appendBondLifeLine_ writes nothing on an under-5 row (cell or log); emitPressureTag_ rent and
  *      hood return null on an under-5 row and leave no pressure state; another cause is untouched; off = as before
  *
@@ -124,14 +126,14 @@ console.log('═══ C — the household carries the dials');
   assert('C1 no other dial moves', other);
   const k3 = dsOf(ctx, 'POP-K3');
   assert('C4 a quiet house: settled once (2 -> 1.6, not 1.28)', near(k3.mood.family, 1.6), k3.mood.family);
-  assert('C4 a quiet house: folded = this Cycle, base untouched', k3.folded === CYCLE && k3.base.family === 50);
+  assert('C4 a quiet house carries nothing: the watermark stays, base untouched', k3.folded === CYCLE - 1 && k3.base.family === 50, JSON.stringify(k3));
   const n = dsOf(ctx, 'POP-N');
   assert('C5 no household: settled once, the watermark stays', near(n.mood.family, 1.6) && n.folded === CYCLE - 1, JSON.stringify(n));
   const b = dsOf(ctx, 'POP-B');
   assert('C7 a birth in-week: folded = this Cycle', b.folded === CYCLE);
   assert('C1 folded = this Cycle after a carry-only week', k1.folded === CYCLE && k2.folded === CYCLE);
   const hc = ctx.summary.lifeHistoryCompression.householdCarry;
-  assert('C counts: 5 children held to the second pass, 4 carried (no-household child only settles)', hc && hc.children === 5 && hc.carried === 4, JSON.stringify(hc));
+  assert('C counts: 5 children held to the second pass, 3 carried (quiet house and no household only settle)', hc && hc.children === 5 && hc.carried === 3, JSON.stringify(hc));
 
   // the order-independence reference, taken before the next week folds the same rows again
   const ref = {}; fixture().forEach(r => { ref[r[0]] = JSON.stringify(dsOf(ctx, r[0])); });
@@ -190,6 +192,33 @@ console.log('═══ C — the household carries the dials');
   const k1 = dsOf(a, 'POP-K1');
   assert('C10 switch off: the child is quiet as today (skipped, untouched)', k1.base.family === 50 && k1.folded === CYCLE - 1);
 }
+{
+  // C11: the parent's watermark sits two weeks back and a line stamped last Cycle folds now: the child carries it
+  const rows = [
+    ['POP-P9', 'Ari', 'Nine', 'Active', 1990, 'HH-9', line(CYCLE - 1, 'Daily-Family-Up-S', 'a late dinner'), '', dial({ folded: CYCLE - 2 })],
+    ['POP-K9', 'Ivy', 'Nine', 'Active', 2040, 'HH-9', '', '', dial()]
+  ];
+  const ctx = makeCtx({ config: ON, rows });
+  C.compressLifeHistory_(ctx, {});
+  const k9 = dsOf(ctx, 'POP-K9');
+  assert('C11 a catch-up line the parent folds now is carried (base +0.5)', near(k9.base.family, 50.5) && k9.folded === CYCLE, JSON.stringify(k9));
+}
+{
+  // C12: two parents, one up (+1) and one quiet (mean +0.5); the child's own line down (-1): net -0.5
+  queued.length = 0;
+  const rows = [
+    ['POP-PA', 'Al', 'Ten', 'Active', 1990, 'HH-10', line(CYCLE, 'Daily-Family-Up-S', 'a good night'), '', dial()],
+    ['POP-PB', 'Bel', 'Ten', 'Active', 1991, 'HH-10', line(110, 'Daily', 'home'), '', dial()],
+    ['POP-KC', 'Cy', 'Ten', 'Active', 2040, 'HH-10', line(CYCLE, 'Daily-Family-Down-S', 'a hard night'), '', dial()]
+  ];
+  const ctx = makeCtx({ config: ON, rows, open: true });
+  C.compressLifeHistory_(ctx, {});
+  const rep = queued.find(q => q.kind === 'replace' && q.tab === 'Dial_Moves');
+  const row = rep && rep.rows.find(r => r[1] === 'POP-KC' && r[3] === 'family');
+  const parts = {}; String(row && row[10] || '').replace(/(household|lines) ([+-][\d.]+)/g, (_, k, v) => { parts[k] = Number(v); });
+  assert('C12 the child moved down; household and lines both read down, neither past the move',
+    row && parts.household < 0 && parts.lines < 0 && Math.abs(parts.household) < Math.abs(parts.lines), row && row[10]);
+}
 
 // ─── Part B2 + bond guard: bondEngine.js loaded whole (the engine397Bonds.test.js pattern) ───
 global.safeRand_ = (ctx) => ctx.rng;
@@ -237,6 +266,14 @@ console.log('═══ B — a household holds its family bonds');
   const lowOff = low({}), lowOn = low(ON);
   assert('B5 switch off: the low same-house family bond goes dormant with the line (today)', lowOff.bs[0].status === 'dormant' && /had not really talked to/.test(lowOff.ctx.ledger.rows[0][7]));
   assert('B5 switch on: it holds, active, no line on either', lowOn.bs[0].status === 'active' && lowOn.bs[0].intensity === 1.2 && !lowOn.ctx.ledger.rows[0][7] && !lowOn.ctx.ledger.rows[1][7]);
+  // B6: a gone housemate (still on the ledger, same HouseholdId) is not under the roof: the family bond fades
+  ['Deceased', 'Inactive', 'Traded', 'Pending'].forEach(st => {
+    const bs = [bond('B6', 'POP-01', 'POP-02', 'family', 2)];
+    const ctx = bondCtx(bs, ON);
+    ctx.ledger.rows[1][3] = st;
+    B.updateExistingBonds_(ctx);
+    assert('B6 a ' + st.toLowerCase() + ' housemate: the family bond fades', bs[0].intensity < 2, bs[0].intensity);
+  });
 }
 console.log('═══ A — the guards');
 {

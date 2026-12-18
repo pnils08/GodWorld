@@ -707,8 +707,10 @@ function compressLifeHistory_(ctx, options) {
     return st === 'deceased' || st === 'inactive' || st === 'traded' || st === 'pending';
   }
   // first pass: a counted member (5+ or no BirthYear, not gone) of a household holding a child adds one to the
-  // count and the raw nudges of its lines stamped THIS Cycle (before lineScale / directShare), fandom left out
-  function collect413_(row, entries) {
+  // count and the raw nudges (before lineScale / directShare, fandom left out) of its lines stamped THIS Cycle,
+  // plus any earlier line past its own watermark that it folds now (a line stamped after last week's fold;
+  // agy 12-18 #2) — the member's week as its own fold sees it. A line stamped past this Cycle is never counted.
+  function collect413_(row, entries, memberMark) {
     var hh = String(row[hh413.iHH] || '').trim();
     if (!hh || !hh413.withChild[hh] || goneStatus413_(row)) return;
     hh413.count[hh] = (hh413.count[hh] || 0) + 1;
@@ -716,7 +718,8 @@ function compressLifeHistory_(ctx, options) {
     if (!entries || !(cycle > 0)) return;
     for (var ce = 0; ce < entries.length; ce++) {
       var e = entries[ce];
-      if (e.cycle !== cycle || e.tag === 'CareerState' || e.tag === 'HospitalIncomeState') continue;
+      if (e.tag === 'CareerState' || e.tag === 'HospitalIncomeState') continue;
+      if (!(e.cycle === cycle || (e.cycle > memberMark && e.cycle < cycle))) continue;
       var fx = nudgesForEvent_(e.tag, 1, e.text);
       for (var d in fx) {
         if (!fx.hasOwnProperty(d) || !fx[d] || d === 'fandom') continue;
@@ -729,8 +732,11 @@ function compressLifeHistory_(ctx, options) {
     var hh = String(row[hh413.iHH] || '').trim();
     if (!hh || !hh413.count[hh] || goneStatus413_(row) || !(cycle > 0)) return null;
     var n = hh413.count[hh], sum = hh413.sum[hh] || {}, mean = {};
-    for (var d in sum) { if (sum.hasOwnProperty(d) && sum[d]) mean[d] = sum[d] / n; }
-    return { cycle: cycle, fx: mean };
+    var any = false;
+    for (var d in sum) { if (sum.hasOwnProperty(d) && sum[d]) { mean[d] = sum[d] / n; any = true; } }
+    // a quiet house carries nothing: the child folds as before (settles if a mood is pending) and the row is
+    // not rewritten for an empty carry (agy 12-18 #1)
+    return any ? { cycle: cycle, fx: mean } : null;
   }
 
   for (var r = 0; r < rows.length; r++) {
@@ -827,7 +833,7 @@ function compressLifeHistory_(ctx, options) {
 
     // engine.413: the first pass collects before any skip — a quiet member still counts toward the mean.
     // A child's carry is taken once: a watermark already at this Cycle has had its week.
-    if (hh413 && !hh413.deferred[r]) collect413_(row, entries);
+    if (hh413 && !hh413.deferred[r]) collect413_(row, entries, foldedMark);
     if (carry && !(foldedMark < carry.cycle)) carry = null;
 
     if (!compressEligible && !newEntries.length && !moodPending && !pending.length && !biasPending.length && !griefPending.length && !griefNeedsMaintenance && !wearMode && !fandomSeedDue && !carry) { skipped++; return; }
@@ -2045,9 +2051,10 @@ function foldNewEntries_(c, newEntries, regs, tune, kindsOut, nowCycle, carry) {
     for (var cd in cfx) {
       if (!cfx.hasOwnProperty(cd) || !cfx[cd] || cd === 'fandom') continue;
       byCycle[carry.cycle][cd] = (byCycle[carry.cycle][cd] || 0) + cfx[cd];
-      // signed: a carry against the child's own line takes its own sign in the label; a net of zero is all lines
-      var tot = (ownNet[cd] || 0) + cfx[cd];
-      carry.share[cd] = tot ? cfx[cd] / tot : 0;
+      // by size, bounded 0..1: the carried part of the push against the child's own (agy 12-18 #3 — a signed
+      // share blew past 1 when the two nearly cancelled); the label is a split of the move, not a second ledger
+      var aC = Math.abs(cfx[cd]), aO = Math.abs(ownNet[cd] || 0);
+      carry.share[cd] = (aC + aO) ? aC / (aC + aO) : 0;
     }
   }
   cycles.sort(function(a, b) { return a - b; });

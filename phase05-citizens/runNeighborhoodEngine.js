@@ -527,9 +527,6 @@ function runNeighborhoodEngine_(ctx) {
       if (nbStatus === 'deceased' || nbStatus === 'inactive' || nbStatus === 'traded' || nbStatus === 'pending') continue;
       if (typeof careGroupOf_ === 'function' && careGroupOf_(nbStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
-    // engine.413 Leg 1: a child under 5 walks no block of their own — no hood line, no hood pressure (before any draw).
-    if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
-
     // ═══════════════════════════════════════════════════════════════════════
     // NEIGHBORHOOD ASSIGNMENT IF MISSING (v2.3 - demographic aware)
     // ═══════════════════════════════════════════════════════════════════════
@@ -544,6 +541,10 @@ function runNeighborhoodEngine_(ctx) {
       row[iLastUpdated] = inWorldStamp_(ctx);  // infrastructure.22: in-world, not wall-clock
       assignmentsCount++;
     }
+
+    // engine.413 Leg 1: a child under 5 walks no block of their own — no hood line, no hood pressure (before the
+    // drift draw). After the assignment above (agy 12-18 #4): a child with no neighborhood still gets one.
+    if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
 
     // ═══════════════════════════════════════════════════════════════════════
     // DRIFT CHANCE INFLUENCED BY CONDITIONS

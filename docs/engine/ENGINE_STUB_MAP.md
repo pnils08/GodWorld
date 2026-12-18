@@ -2559,7 +2559,7 @@
 - **updateHeritage_(ss, ctx, cycle)**
   Reads: S.homesPurchasedByLine, S.homesSoldByLine, S.storyHooks
   Writes: S.heritage, S.storyHooks
-  Config: ctx.config.bizIdHighWater
+  Config: ctx.config.bizIdHighWater, ctx.config.householdCarriesChildOn
   Sheets: Business_Ledger, Civic_Office_Ledger, Cultural_Ledger, Family_Relationships, Heritage_Ledger, Household_Ledger
   RNG: ctx.rng / safeRand_(ctx)
 

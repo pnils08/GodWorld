@@ -3822,10 +3822,14 @@ function updateHeritage_(ss, ctx, cycle) {
       return n;
     };
     if (bizCfg && bizCount < lineCap && cooled && rng() < bizCfg.p) {
+      // engine.413 Leg 1 (agy 12-18 #6): a child under 5 founds no storefront — not the champion, not a challenger
+      var tooYoung413 = function (row) {
+        return Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, ctx.ledger && ctx.ledger.headers);
+      };
       var stakePop = null, stakeRow = null, stakeNW = 0;
       for (var s1 = 0; s1 < members.length; s1++) {
         var sRow = members[s1];
-        if (!living(sRow) || ownedN(sRow) >= HERITAGE_BIZ_CITIZEN_CAP) continue;
+        if (!living(sRow) || ownedN(sRow) >= HERITAGE_BIZ_CITIZEN_CAP || tooYoung413(sRow)) continue;
         var sNW = nwOf(sRow);
         if (sNW > stakeNW) { stakeNW = sNW; stakeRow = sRow; stakePop = String(sRow[iPop]).trim(); }
       }
@@ -3837,7 +3841,7 @@ function updateHeritage_(ss, ctx, cycle) {
         var challengers = [];
         for (var s2 = 0; s2 < members.length; s2++) {
           var cRow = members[s2];
-          if (cRow === stakeRow || !living(cRow) || nwOf(cRow) < 100000 || ownedN(cRow) >= HERITAGE_BIZ_CITIZEN_CAP) continue;
+          if (cRow === stakeRow || !living(cRow) || nwOf(cRow) < 100000 || ownedN(cRow) >= HERITAGE_BIZ_CITIZEN_CAP || tooYoung413(cRow)) continue;
           challengers.push(cRow);
         }
         challengers.sort(function (a, b) { return String(a[iPop]) < String(b[iPop]) ? -1 : 1; });

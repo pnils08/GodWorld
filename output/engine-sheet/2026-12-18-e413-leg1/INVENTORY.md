@@ -16,14 +16,14 @@ Under 5 = BirthYear present and sim year − BirthYear < 5 (`utilities/ownEvents
 | A small visit to care | `phase05-citizens/careVisitEngine.js` `runCareVisitPass_` |
 | Street chaos (its own gates keep tickets etc. off children) | `phase04-events/chaosCarsEngine.js` `writeCitizenEvent_` |
 | The family's move | `phase05-citizens/migrationTrackingEngine.js` relocation loop (`processRelocations_`) |
-| The family line founded / risen | `phase05-citizens/generationalWealthEngine.js` `updateHeritage_` (cell only, no log — agy 25) |
+| The family line founded / risen | `phase05-citizens/generationalWealthEngine.js` `updateHeritage_` (cell only, no log — agy 25). Its storefront stake-holder pick (champion and challengers) skips an under-5 at switch on (agy diff review 6): founding a business is something the citizen did |
 
 ## Stops under 5 — gated behind the switch
 
 | Writer | Guard |
 |---|---|
 | Relationship lines | `phase05-citizens/runRelationshipEngine.js` — loop eligibility, after the Status gate, before the row's drift draw |
-| Hood lines and the hood pressure line | `phase05-citizens/runNeighborhoodEngine.js` — top of the citizen loop, before `pickDemographicNeighborhood_` and the drift draw (so before `emitPressureTag_`) |
+| Hood lines and the hood pressure line | `phase05-citizens/runNeighborhoodEngine.js` — after the missing-neighborhood assignment (a child with no hood still gets one; agy diff review 4), before the drift draw (so before `emitPressureTag_`) |
 | Micro events | `phase04-events/generateGenericCitizenMicroEvent.js` — top of the loop, before the row's draw |
 | The twin of an adult's shared moment | `phase05-citizens/generateCitizensEvents.js` `mirrorShared_` — before the `childLine_` allowance |
 | Household shared moment | same file, HH member build — the under-5 member is not a recipient and not counted toward "two present" |
@@ -50,9 +50,11 @@ Scripts: `citizen-wake.js` (MIN_WAKE_AGE 7), `cron-work-wake.js`, `citizen-excha
 3. **Media-room quote** (`phase07-evening-media/mediaRoomIntake.js` `processQuotedCitizens_`, Phase 11 log row): any existing citizen the paper quotes, by name match, no age gate. "Something the citizen said" — the table's media row names `processAdvancementIntake.js` paths only.
 4. **Owner-keyed money lines** (`generationalWealthEngine.js` `applyOwnerDraw_` Business-Gain / Loss rows and cell; `applyBusinessDynamics.js` `noteVentureClosedOwners_` RoutineRetrenched cell line): resolved from Business_Ledger ownership, no age gate in code. No under-5 POPID is an owner live (snapshot); the owner door places adults only.
 
+6. **Unemployment benefits ended** (`generationalWealthEngine.js` `endUnemploymentBenefits_`, `[Benefit-Ended]` cell + log): no age gate; needs `Income > 0` and an `UnemployedSinceCycle`, which engine-born children never carry — the same intake-only class as 5 (agy diff review 6).
+
 5. **Mode and flag writers with no age floor** (`generateGameModeMicroEvents.js`, `generateCivicModeEvents.js`, `generateMediaModeEvents.js`, `runCivicRoleEngine.js`, `runAsUniversePipeline.js`, `applyGameNightMoments.js` staff section): kept off children only by ClockMode / UNI / CIV, which engine-born children never carry; an intake row that authors such a child would reach them.
 
-Not fully traced (from the read): the `updateHeritage_` stake-holder age (`:3897`); feed-name collisions with a child's full name; which `chaosCarsEngine.js` outcomes the `:107` minor gate covers.
+Not fully traced (from the read): feed-name collisions with a child's full name; which `chaosCarsEngine.js` outcomes the `:107` minor gate covers.
 
 ## Recent log check
 

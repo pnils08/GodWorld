@@ -785,11 +785,14 @@ function updateExistingBonds_(ctx) {
   // Behind householdCarriesChildOn; off = the map is never built and the fade runs as before.
   var hhByPop413 = null;
   if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && ctx.ledger && ctx.ledger.headers) {
-    var h413 = ctx.ledger.headers, iPop413 = h413.indexOf('POPID'), iHH413 = h413.indexOf('HouseholdId');
+    var h413 = ctx.ledger.headers, iPop413 = h413.indexOf('POPID'), iHH413 = h413.indexOf('HouseholdId'), iSt413 = h413.indexOf('Status');
     if (iPop413 >= 0 && iHH413 >= 0) {
       hhByPop413 = {};
       for (var r413 = 0; r413 < ctx.ledger.rows.length; r413++) {
         var row413 = ctx.ledger.rows[r413];
+        // a gone housemate (deceased / inactive / traded / pending) is not under the roof (agy 12-18 #5)
+        var st413 = iSt413 >= 0 ? String(row413[iSt413] || '').trim().toLowerCase() : '';
+        if (st413 === 'deceased' || st413 === 'inactive' || st413 === 'traded' || st413 === 'pending') continue;
         var p413 = String(row413[iPop413] || '').trim().toUpperCase(), hh413 = String(row413[iHH413] || '').trim();
         if (p413 && hh413) hhByPop413[p413] = hh413;
       }

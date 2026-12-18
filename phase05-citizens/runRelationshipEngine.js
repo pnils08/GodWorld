@@ -443,6 +443,8 @@ function runRelationshipEngine_(ctx) {
     }
     // engine.413 Leg 1: a child under 5 draws no social drift of their own (before any draw for the row).
     if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
+    // engine.413 Leg 2: a citizen under 18 draws no social drift from this adult pool; their own week is the youth engine's.
+    if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && rowUnderAdultTextureAge_(ctx, row, header)) continue;
 
     // ═══════════════════════════════════════════════════════════════════════
     // DRIFT PROBABILITY

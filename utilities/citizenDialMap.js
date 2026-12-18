@@ -602,6 +602,8 @@ function emitPressureTag_(ctx, row, iLife, popId, cause, text, opts) {
   // engine.413 Leg 1: a child under 5 carries no rent or hood pressure line and no pressure state for them
   // (one guard for the rent path, migrationTrackingEngine.js, and the hood path, runNeighborhoodEngine.js).
   if ((cause === 'rent' || cause === 'hood') && Number(ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row)) return null;
+  // engine.413 Leg 2: the rent and the block's pressure are the household's, carried on the adults' records, not a minor's.
+  if ((cause === 'rent' || cause === 'hood') && Number(ctx.config && ctx.config.youthTextureOnlyOn) === 1 && rowUnderAdultTextureAge_(ctx, row)) return null;
   var S = ctx.summary || (ctx.summary = {});
   if (!S.pressureTagged) S.pressureTagged = {};
   var slotKey = popId + '|' + (PRESSURE_SLOT[cause] || cause);

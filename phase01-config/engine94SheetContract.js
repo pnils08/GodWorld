@@ -742,7 +742,9 @@ function ensureEngine393Config_(ss) {
 // lines); the household's mean week carries the child's dials at the Phase-9 fold; and a family bond whose two
 // parties share a HouseholdId takes no absence fade (utilities/ownEventsAge.js, compressLifeHistory.js, bondEngine.js).
 var ENGINE413_CONFIG_SEEDS = [
-  ['householdCarriesChildOn', 0, 'engine.413 1 = a child under 5 gets no line of their own for what they did, felt or judged (what happens to them still lands); the household\'s mean week carries the child\'s dials; a family bond under one roof does not fade; 0 = off, today\'s week', 0, 1, true]
+  ['householdCarriesChildOn', 0, 'engine.413 1 = a child under 5 gets no line of their own for what they did, felt or judged (what happens to them still lands); the household\'s mean week carries the child\'s dials; a family bond under one roof does not fade; 0 = off, today\'s week', 0, 1, true],
+  // engine.413 Leg 2: a citizen 5-17 draws nothing from the adult texture pools; the youth engine is their week.
+  ['youthTextureOnlyOn', 0, 'engine.413 1 = a citizen under 18 draws no relationship, hood, micro, household-engine, rent / hood pressure or settled-in line (the youth engine is their own week); 0 = off, today\'s week', 0, 1, true]
 ];
 
 function ensureEngine413Config_(ss) {
@@ -758,9 +760,10 @@ function ensureEngine413Config_(ss) {
   // the engine.393 F1 guard: a switch cell of spaces reads 0 through the shared reader; stop the open instead
   var cfgVals = configSheet.getDataRange().getValues();
   for (var cv = 1; cv < cfgVals.length; cv++) {
-    if (String(cfgVals[cv][0] || '').trim() !== 'householdCarriesChildOn') continue;
+    var cvKey = String(cfgVals[cv][0] || '').trim();
+    if (cvKey !== 'householdCarriesChildOn' && cvKey !== 'youthTextureOnlyOn') continue;
     var cvRaw = cfgVals[cv][1];
-    if (typeof cvRaw === 'string' && cvRaw.trim() === '') throw new Error('engine.413 config: World_Config householdCarriesChildOn is blank (0 or 1)');
+    if (typeof cvRaw === 'string' && cvRaw.trim() === '') throw new Error('engine.413 config: World_Config ' + cvKey + ' is blank (0 or 1)');
   }
   Logger.log('engine.413 config ready: seeded ' + plan.additions.length + ' row(s)');
   return { configSeeded: plan.additions.length };

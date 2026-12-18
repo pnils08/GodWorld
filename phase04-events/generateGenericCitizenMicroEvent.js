@@ -526,6 +526,8 @@ function generateGenericCitizenMicroEvents_(ctx) {
     }
     // engine.413 Leg 1: a child under 5 draws no micro event of their own (before the row's draw).
     if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
+    // engine.413 Leg 2: a citizen under 18 draws no micro event from this adult pool; their own week is the youth engine's.
+    if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && rowUnderAdultTextureAge_(ctx, row, header)) continue;
 
     // v2.5: Tiered probability — tier 1-2 get micro-events at lower rate
     // Tier 1-2: named characters, lower chance (they get events from other engines)

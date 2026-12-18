@@ -47,11 +47,31 @@ function rowUnderOwnEventsAge_(ctx, row, headers) {
   return underOwnEventsAge_(row[iBy], ownEventsSimYear_(ctx));
 }
 
+// engine.413 Leg 2: under 18 draws nothing from the adult texture pools (relationship, hood, micro, household
+// engine, rent / hood pressure, settled-in); a minor's own week is the youth engine's (MIN_AGE 5 .. 17).
+// Callers read youthTextureOnlyOn inline first, as above. No usable BirthYear = not a minor.
+function adultTextureMinAge_() {
+  return 18;
+}
+
+function rowUnderAdultTextureAge_(ctx, row, headers) {
+  if (!row) return false;
+  var h = headers || (ctx && ctx.ledger && ctx.ledger.headers) || null;
+  if (!h || typeof h.indexOf !== 'function') return false;
+  var iBy = h.indexOf('BirthYear');
+  if (iBy < 0) return false;
+  var by = Number(row[iBy]), sy = Number(ownEventsSimYear_(ctx));
+  if (!(by > 0) || !isFinite(by) || !(sy > 0) || !isFinite(sy)) return false;
+  return (sy - by) < adultTextureMinAge_();
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     ownEventsMinAge_: ownEventsMinAge_,
     underOwnEventsAge_: underOwnEventsAge_,
     ownEventsSimYear_: ownEventsSimYear_,
-    rowUnderOwnEventsAge_: rowUnderOwnEventsAge_
+    rowUnderOwnEventsAge_: rowUnderOwnEventsAge_,
+    adultTextureMinAge_: adultTextureMinAge_,
+    rowUnderAdultTextureAge_: rowUnderAdultTextureAge_
   };
 }

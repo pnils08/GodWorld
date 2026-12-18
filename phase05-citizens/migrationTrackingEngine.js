@@ -437,6 +437,8 @@ function processSettledInCheck_(ctx, cycle) {
     if (migCycle <= 0 || (cycle - migCycle) !== SETTLED_IN_CYCLES) continue;
     // engine.413 Leg 1: a child under 5 gives no settled-in verdict of their own.
     if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
+    // engine.413 Leg 2: a citizen under 18 draws no settled-in verdict from this adult pool; their own week is the youth engine's.
+    if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && rowUnderAdultTextureAge_(ctx, row, header)) continue;
 
     var hood = String(row[iHood] || '').trim();
     var dest = iMigDest >= 0 ? String(row[iMigDest] || '').trim() : '';

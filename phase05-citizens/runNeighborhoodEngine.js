@@ -545,6 +545,8 @@ function runNeighborhoodEngine_(ctx) {
     // engine.413 Leg 1: a child under 5 walks no block of their own — no hood line, no hood pressure (before the
     // drift draw). After the assignment above (agy 12-18 #4): a child with no neighborhood still gets one.
     if (Number(ctx && ctx.config && ctx.config.householdCarriesChildOn) === 1 && rowUnderOwnEventsAge_(ctx, row, header)) continue;
+    // engine.413 Leg 2: a citizen under 18 draws no hood line or hood pressure from this adult pool; their own week is the youth engine's.
+    if (Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 && rowUnderAdultTextureAge_(ctx, row, header)) continue;
 
     // ═══════════════════════════════════════════════════════════════════════
     // DRIFT CHANCE INFLUENCED BY CONDITIONS

@@ -7,4 +7,4 @@ His rulings, one branch at a time:
 - e396-nopay + e396-billline → school hold lifted; merged, LIVE stage 168 @303 (`467ee1951`).
 - e387-readers → merged on main (`2e0709901`), Node only.
 - e388b / e389b → yours, approved already; after C121 as the rows say (Task 3 prediction, grok §2/§3 — the "Retired <catalog title>" null and the tagged-price changes — the agy diff review, a sandbox fire, the 37-held release picture to him first). e389b contains e388b; e389b lacks main since stage 114 (merge main first).
-Branches are kept (reversible); their folders wait on his word to remove.
+Branches are kept (reversible); the six settled folders were removed on his word 2026-12-18 (e388b / e389b folders untouched).

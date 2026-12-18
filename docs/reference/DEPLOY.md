@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-18, engine-sheet, engine.413 Leg 1 the youngest children — BOOKED, SANDBOX 1004 IN USE):** one arm, b = PROD stage 168 + the 14 Leg 1 engine files (`b82c4d415..880bb0468`), householdCarriesChildOn = 1 planted on the bench, C121 then C122 from one live sync. Kit `output/engine-sheet/2026-12-18-e413-leg1-bench/`.
+
 **Bench (2026-12-17 20:18 – 20:35, research-build, engine.396 schools — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 167 + the school merge's 5 engine files (`cb393b217..467ee1951`); one live sync, C121 checkpointed and resumed (engine.95), 0 new Engine_Errors beyond the checkpoint + resume notes. C121 is not a school quarter and live has no SchoolPath column yet (made on the first quarter), so 0 private families: no bill, no PUBLIC-SCHOOLS treasury row, children 5-17 read the hood (52 SchoolQuality cells moved; the 10 rows at 10 are adults born 1980–2020, kept scores the stamp does not touch); schoolPrivateBizIds seeded. The bill line and the private child's score are proven by schoolDrift 72/0 and educationLoop 172/172. Base restored (pull-back identical), final live sync verified, C121 record cleared. Kit `output/research-build/2026-12-17-e396-bench/`.
 
 **PROD stage 168 @303 (2026-12-17 20:35, research-build, engine.396 schools, 5 files at `467ee1951`; on stage 167 engine.413 spike-line triggers).** History: DEPLOY_HISTORY §PROD.

@@ -20,14 +20,15 @@ const ADULT = (tag, text) => !isYouth(tag) && (/^(Relationship|Neighborhood|Back
 const CELL_ADULT = (tag, text) => /^(Relationship|Neighborhood|Background|Holiday|Household|Friction|Strain)/.test(head(tag)) || /^ten weeks in /.test(String(text));
 const age = r => Number(r.BirthYear) > 0 ? SIMYEAR - Number(r.BirthYear) : null;
 
-const pre = 'c-c121-pre';
+const A = process.env.ARM || 'c';
+const pre = A + '-c121-pre';
 const led0 = objs(load(pre, 'Simulation_Ledger'));
 const ageOf = Object.fromEntries(led0.map(r => [r.POPID, age(r)]));
 const minors = led0.filter(r => { const a = age(r); return a !== null && a >= 5 && a < 18; });
 console.log('rows aged 5-17 on the bench:', minors.length);
 
 ['121', '122'].forEach(cy => {
-  const post = 'c-c' + cy + '-post', before = cy === '121' ? pre : 'c-c121-post';
+  const post = A + '-c' + cy + '-post', before = cy === '121' ? pre : A + '-c121-post';
   console.log('\n══ C' + cy);
   const log = objs(load(post, 'LifeHistory_Log')).filter(r => String(r.Cycle) === cy);
   const onMinor = log.filter(r => { const a = ageOf[r.POPID]; return a !== null && a >= 5 && a < 18; });

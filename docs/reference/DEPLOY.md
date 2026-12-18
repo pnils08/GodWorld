@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-17 from ~18:20, research-build, engine.413 spike-line triggers — BOOKED, SANDBOX 1004 IN USE):** one arm: b = PROD stage 166 + phase05-citizens/generateCitizensEvents.js at `1adbbb51f`; one live sync, C121. Read: PASS, 0 new Engine_Errors, storefront / moving-truck lines only under an event that names a closure, layoff, service cut or a move. Kit `output/research-build/2026-12-17-e413-bench/`.
+
 **Bench (2026-12-17 17:54 – 18:07, research-build, engine.381 D the move-out hook out — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 165 + phase05-citizens/migrationTrackingEngine.js at `6a0bf64a8`; one live sync, C121 PASS 229 s, 0 new Engine_Errors; 47 C121 hooks, 0 MASS_EXODUS, 5 CITIZEN_RELOCATED (1 planner left on the bench ledger, Rockridge — the removal itself is proven by migrationRelocation 138/0). Base restored (pull-back identical), final live sync verified, C121 record cleared. Kit `output/research-build/2026-12-17-e381d-bench/`.
 
 **PROD stage 166 @301 (2026-12-17 18:08, research-build, engine.381 D the MASS_EXODUS hook out, 1 file at `6a0bf64a8`; on stage 165 civic.55 T3 the Mayor's visits).** History: DEPLOY_HISTORY §PROD.

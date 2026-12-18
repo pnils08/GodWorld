@@ -103,12 +103,40 @@ Evidence columns: **live** = seen on the live log or sheet 2026-12-17; **code** 
 
 Lines agy called contradictions that rest on something the sim does not record (car, commute, porch, garage, pet, apartment vs house, religion, enrollment, sibling, grandchild) or on a blank family field (ParentIds blank on 965 of 975 adults; 410 of 627 one-row households are typed couple). They fit anyone they land on. Listed per row in B, C and E. No work.
 
+## Leg 1 — the youngest children (K1; ruled 2026-12-17)
+
+**Ruling (2026-12-17):** put to him — "the youngest children get no events of their own; shared moments stay on the parent's record naming the child; the child's dials follow the household's week." His answer: "Sounds right to me".
+
+**The line.** "Youngest" = under school age: age < 5 from BirthYear and the sim year. 5 is the floor the youth engine already uses (`YOUTH_EVENT_LIMITS.MIN_AGE`, `runYouthEngine.js:43`); from 5 a child has a school week of their own. The wake floor (`MIN_WAKE_AGE` 7, `scripts/citizen-wake.js:90`) is a different thing — who can speak — and is not touched. Live: 13 citizens under 5, all with a HouseholdId and a DialState; 20 life-log rows on them in C119–C120.
+
+**Part A — no line of their own.** One helper, `ownEventsMinAge_()` (returns 5) + `underOwnEventsAge_(birthYear, simYear)` in `utilities/`; the youth engine's floor reads the same helper. Every writer that can put a line on an under-5 row asks it and writes nothing:
+
+| Writer | Today | Live rows C119–C120 |
+|---|---|---|
+| `runRelationshipEngine.js` eligibility loop | no age read | 2 |
+| `runNeighborhoodEngine.js` event loop | no age read | 2 |
+| `generateGenericCitizenMicroEvent.js` loop | no age read | 3 (Holiday / Background) |
+| `generateCitizensEvents.js` `mirrorShared_` — the twin of an adult's shared moment | a minor takes child lines (`childLine_`) | 2 |
+| `bondEngine.js` `noteBondConnectionShift_` / `appendBondLifeLine_` — "had not really talked to <parent>" | no age read | 2 |
+| `generateCitizensEvents.js` household shared moment (HH pools, written to every member before the minor skip) | no age read | 0 seen |
+| `runHouseholdEngine.js` | no age read (walk stops before any minor — spot 1.6) | 0 seen |
+
+The build's first step is an inventory of every LifeHistory / LifeHistory_Log writer (grep the five code dirs) with its under-5 handling stated; the table above is the known set, not a proof of completeness. Record lines stay: a birth, an intake / Advancement row, a death. Lines already on a child's history stay as written.
+
+**Part B — the parent keeps the moment.** No change: the adult who draws a child line still names the child (`withCandidates_` / `minorFitsLine_` unchanged); only the twin on the under-5 row is not written. The under-5 child is not marked active by it (already true for minors).
+
+**Part C — the household carries the dials.** In the Phase-9 fold (`utilities/compressLifeHistory.js` `compressLifeHistory_`): the row loop already nets each citizen's new lines into per-dial nudges (`foldNewEntries_` → `applyCycleEffects_`). Added: while folding, the loop keeps per HouseholdId the sum of this Cycle's net nudges and the count of members aged 5+ (a member with no lines counts as zero). Under-5 rows are held to a second pass after the loop (row order must not matter) and take the household's mean per dial through the same path — settle, `lineScale`, `directShare`, `applyCycleEffects_` — so a child moves as one average member of the house did, never more. A child with no household or no member 5+ only settles. Dial_Moves names the kind `household`. One switch on World_Config, `householdCarriesChildOn`, seeded 0: off = today's code path exactly.
+
+**Not in this leg:** ages 5–17 in the three old engines (their own picture, next); the household engine's row-0 walk (1.6); who a child line may name (1.3).
+
+**Proof (one arm, C121 on a live sync, switch on):** 0 new life-log rows on the 13 under-5 POPIDs other than record tags; every under-5 child whose household moved has a `household` Dial_Moves row equal to the mean of its members' moves, and none without; parents' child lines still written and naming the child; switch off = PROD row for row; 0 new Engine_Errors. Unit: helper boundaries (4 / 5), second-pass order independence, a one-adult and a no-adult household.
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
-| 2 | Settle the K1 pattern on one picture: the youngest children (1.1, 1.2, 4.7) | es → him | waiting on his call |
+| 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7): ruled 12-17; §Leg 1 written; agy review of the leg, then build (Opus agent on main), bench, live | es | review out |
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot (4.3 the stale paper first — a plain bug) | es → him | not started |
@@ -150,8 +178,9 @@ Lines agy called contradictions that rest on something the sim does not record (
 
 ## Open questions
 
-- The youngest children: no events of their own, the household carries them — blocks Task 2; for the builder.
+- None open. (Youngest children answered 2026-12-17 — §Leg 1.)
 
 ## Changelog
 
 - 2026-12-17 (engine-sheet) — Created from the five-reader vet of agy's audit; kinds K1–K4, spots listed, no build approved.
+- 2026-12-17 (engine-sheet) — Leg 1 written from the code after his yes: under-5 no own lines, parent keeps the moment, household mean carries the dials behind a switch; to agy before build.

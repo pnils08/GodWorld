@@ -154,12 +154,27 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 
 **Proof.** Unit (literal file names): helper at 4 / 5 / no BirthYear; second pass independent of row order; carry scaled once at `lineScale` 2 / `directShare` 0.25; settle once on a quiet house; a gone member out of the count; fandom untouched; `folded` = this Cycle after a carry-only week and a `[Birth]` not re-folded at 5; same-household family bond does not fade, a cross-household one does; switch absent or 0 = byte-identical output to today on the existing suites. Bench, one arm, switch on, C121 then C122 on a live sync: (1) on the 13 under-5 rows, new lines in the **cell and the log** carry only "stays" tags (agy 25), and rows aged 5+ still take relationship / hood / micro / household lines at about their C120 count (agy diff 7); (2) each child's DialState (`base`, `mood`, `folded`) equals a recomputation from its household members' logged lines — read from DialState, not Dial_Moves (agy 26); (3) no same-household family bond between living housemates lost intensity over the two weeks and no "had not really talked to" between housemates, while cross-household family bonds and same-household friendships still fade (agy diff 7); (4) parents' child lines still written, naming the child; (5) 0 new Engine_Errors. What one bench cannot show — a birth in-week, a fifth birthday — is the unit tests' job (agy 27, 28).
 
+## Leg 2 — ages 5–17 off the adult texture pools (K1; built 2026-12-18)
+
+**His word (2026-12-18):** "Nothing I ruled on in September has any relevance today … The theater of work instead actually work" — build from today's evidence, not past rulings.
+
+**Evidence (live C119–C120):** 38 citizens aged 5–17 drew 123 lines: 74 youth engine, 20 bond, 17 shared moments, 12 from the adult pools — e.g. 12-year-old "spent time at a corner store; routine stop", 6-year-old "felt neighbors more engaged with each other", 13-year-old hood Friction "noticed the corner had a different crowd after dark" (a wake reads every Friction as money pressure, 2.1).
+
+**Change.** Behind World_Config `youthTextureOnlyOn` (seeded 0, self-armed with `householdCarriesChildOn`): under 18 by BirthYear (no BirthYear = not a minor; `rowUnderAdultTextureAge_`, `utilities/ownEventsAge.js`) draws nothing from six adult pools — relationship engine, neighborhood engine (hood lines + hood pressure), generic micro events, household engine, the rent / hood pressure line (`emitPressureTag_`), the settled-in verdict. Each guard sits on the line after the Leg 1 guard, before the row's draw. Untouched: the youth engine (their own week), bond lines, shared moments, game-night fan lines, everything that happens to them. Their dials stay their own (no household carry).
+
+**Found on the way — the twin that flips who acted.** `mirrorShared_` swaps the two names and keeps the verb: ECL R1218 "took $CONTACT to the game and explained the infield fly rule twice" put the adult's act on 14-year-old Hazel Lanning (C120). Fixed in data 2026-12-18: R1218 loses `shared:both` (one cell, read back). The other 17 `shared:both` rows read true both ways.
+
+**Not in this leg:** lines inside the youth engine that do not fit the age (1.4 driving at 13–15; teen civic lines; 1.5 college pool) — next.
+
+**Proof.** Unit `scripts/engine413Leg2.test.js` 17/17 (helper at 17 / 18 / no BirthYear; pressure null on a 12-year-old, adult untouched, switch 0 = today; each guard placed after Leg 1's). Bench one arm, switch on, C121 + C122 from a live sync, `output/engine-sheet/2026-12-18-e413-leg2-bench/read.js`: (1) 0 adult-pool lines on 5–17 rows, log and cell; (2) youth-engine lines still land; (3) adults still take the six pools; (4) under-5 still clean; (5) 0 new Engine_Errors. The read was run first on the Leg 1 bench snapshots (switch off for Leg 2) and caught 6 + 4 adult-pool lines on minors.
+
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
 | 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; built, agy diff review folded, bench C121 + C122 PASS, LIVE @304 (stage 169) with the switch on from C121; read C121 | es | live — read C121 |
+| 2b | Leg 2 — ages 5–17 off the six adult pools (1.1 for 5–17) + the R1218 twin: built `2bc470f7a`, switch seeded 0; bench; agy diff review; live | es | built — bench
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot. 4.3 the stale paper: fixed 2026-12-18 (code bug, no picture) — the wake reader (`loadEditionSlice`) reads `cycle_pulse_edition_N` and `cycle_pulse_cN`; a cN edition has no NAMES INDEX, so the named line comes from `archive/ARTICLE_INDEX.jsonl` printed pieces: 'The Tribune wrote about you this week, in "<headline>" by <reporter>.' Test `scripts/citizenWakePrompt.editionSlice.test.js`. Same stale name, not fixed: `scripts/citizen-exchange.js` freshestEdition (street-interview format dormant since C104; reviving it is a cost call for him); `lib/mags.js` loadLatestEdition (no caller) | es → him | 4.3 done; rest not started |
@@ -215,3 +230,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-18 (engine-sheet) — Bench C121 + C122 PASS (one arm, switch on); PROD stage 169 @304; householdCarriesChildOn = 1 on live from C121.
 - 2026-12-18 (engine-sheet) — 4.3 fixed: the wake reads both edition names; a cN edition's named line comes from the article archive (headline + reporter). Detail in Task 5.
 - 2026-12-18 (engine-sheet) — His call on the six writers outside both tables (INVENTORY §For the owner): all stay ungated — the mode / flag and benefits-ended writers cannot reach a child (ENGINE clock, no CIV / MED / UNI flag); the rest are a memory of an event, which a child may carry.
+- 2026-12-18 (engine-sheet) — Leg 2 built on his word ("actually work"): ages 5–17 off the six adult pools behind youthTextureOnlyOn; R1218 shared:both removed live (the twin flipped who acted). Bench + agy next.

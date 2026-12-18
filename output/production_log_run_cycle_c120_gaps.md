@@ -333,3 +333,8 @@
 - `scripts/maraM1.test.js`: 40 pass / 8 fail on both trees.
 - Not caused by civic.55; owner unassigned — a ROLLOUT row on the owner's word.
 - Resolved 2026-12-17 (engine.414): both suites pinned the pre-civic.52 order (1634fc31e moved the office week to closeWeek(K) = K and the verdict cutoff to 1h from chainStartedAt). Tests moved to the new order: tick 76/76, Mara 48/48; checks swapped one for one, none dropped.
+
+## 2026-12-18 research-build — Tamsin Pruitt wrote Beverly Hayes's renewal letter twice
+- Wed batch (run by hand 12-17 00:32, Inkling 2 Small): "The Letter on the Kitchen Table: Beverly Hayes Stayed" — graded A.
+- Thu 12-17 18:15 cron (Inkling 2 Small): "The Letter on the Table" — the same person and the same letter, retold from scratch (not a follow-up; no new event).
+- Both off C120 records. Whether the Lives seat should skip a citizen it profiled the day before is the builder's call; a ROLLOUT row only on his word.

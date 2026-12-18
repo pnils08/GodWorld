@@ -1,0 +1,22 @@
+// engine.396 bench read (research-build 2026-12-17): private-path children before/after C121, treasury school rows, school life lines.
+const zlib = require('zlib'), fs = require('fs');
+const D = '/tmp/claude-0/s/785900623365/scratchpad/e396-snaps/';
+const L = (snap, tab) => { const dir = D + snap; const p = fs.readdirSync(dir).find(x => x.startsWith(tab + '.')); let b = fs.readFileSync(dir + '/' + p); try { b = zlib.gunzipSync(b); } catch (e) {} return JSON.parse(b); };
+const objs = (v) => v.slice(1).map(r => Object.fromEntries(v[0].map((h, i) => [h, r[i]])));
+const hh = objs(L('b-c121-pre', 'Household_Ledger'));
+const priv = new Set(hh.filter(h => String(h.SchoolPath || '').trim().toLowerCase() === 'private').map(h => String(h.HouseholdId).trim()));
+const hoods = objs(L('b-c121-post', 'Neighborhood_Demographics'));
+const sqi = {}; hoods.forEach(h => { if (h.Neighborhood && h.SchoolQualityIndex !== '' && h.SchoolQualityIndex !== undefined) sqi[h.Neighborhood] = h.SchoolQualityIndex; });
+const pre = objs(L('b-c121-pre', 'Simulation_Ledger')), post = objs(L('b-c121-post', 'Simulation_Ledger'));
+const preBy = Object.fromEntries(pre.map(r => [r.POPID || r.PopId || r.PopID, r]));
+const kids = post.filter(r => priv.has(String(r.HouseholdId || '').trim()) && String(r.SchoolQuality || '') !== '');
+console.log('private households', priv.size, '— children with a SchoolQuality', kids.length);
+let at10pre = 0, at10post = 0;
+kids.forEach(r => { const id = r.POPID || r.PopId || r.PopID; const p = preBy[id] || {}; if (+p.SchoolQuality === 10) at10pre++; if (+r.SchoolQuality === 10) at10post++;
+  console.log(' ', id, r.Neighborhood, 'pre', p.SchoolQuality, 'post', r.SchoolQuality, 'hood index', sqi[r.Neighborhood]); });
+console.log('at 10: pre', at10pre, 'post', at10post);
+const tr = objs(L('b-c121-post', 'City_Treasury'));
+console.log('treasury rows naming school at C121:', tr.filter(t => /school/i.test(JSON.stringify(t)) && /121/.test(JSON.stringify(t))).length);
+const lh = L('b-c121-post', 'LifeHistory_Log'); const ic = lh[0].findIndex(x => /^cycle$/i.test(x));
+const sl = lh.slice(1).filter(r => String(r[ic]) === '121' && /school/i.test(r.join(' ')));
+console.log('C121 life lines naming school:', sl.length); sl.slice(0, 6).forEach(r => console.log('  ', r.join(' | ').slice(0, 220)));

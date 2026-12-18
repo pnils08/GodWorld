@@ -58,11 +58,12 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-17 from ~20:30, research-build, engine.396 schools — BOOKED, SANDBOX 1004 IN USE):** one arm: b = PROD stage 167 + the school merge's 5 engine files (`cb393b217..467ee1951`); one live sync, C121. Read: PASS, 0 new Engine_Errors, private-path children read their hood's school quality, no PUBLIC-SCHOOLS treasury row. Kit `output/research-build/2026-12-17-e396-bench/`.
+**Bench (2026-12-17 20:18 – 20:35, research-build, engine.396 schools — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 167 + the school merge's 5 engine files (`cb393b217..467ee1951`); one live sync, C121 checkpointed and resumed (engine.95), 0 new Engine_Errors beyond the checkpoint + resume notes. C121 is not a school quarter and live has no SchoolPath column yet (made on the first quarter), so 0 private families: no bill, no PUBLIC-SCHOOLS treasury row, 637 children read the hood (52 moved, the 10 at 10 are hood-index 10s). The bill line and the private child's score are proven by schoolDrift 72/0 and educationLoop 172/172. Base restored (pull-back identical), final live sync verified, C121 record cleared. Kit `output/research-build/2026-12-17-e396-bench/`.
+
+**PROD stage 168 @303 (2026-12-17 20:35, research-build, engine.396 schools, 5 files at `467ee1951`; on stage 167 engine.413 spike-line triggers).** History: DEPLOY_HISTORY §PROD.
 
 **Bench (2026-12-17 20:00 – 20:13, research-build, engine.413 spike-line triggers — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 166 + phase05-citizens/generateCitizensEvents.js at `1adbbb51f`; one live sync, C121 PASS 231 s, 0 new Engine_Errors. C121 drew no chaos-pool line in b or in the e381d arm (old triggers, same live week): no spike reached chaosReaction_ this week, so the run proves the file runs clean, not the narrowing (two regexes, read in the diff). Base restored (pull-back identical), final live sync verified, C121 record cleared. Kit `output/research-build/2026-12-17-e413-bench/`.
 
-**PROD stage 167 @302 (2026-12-17 20:14, research-build, engine.413 spike-line triggers narrowed, 1 file at `1adbbb51f`; on stage 166 engine.381 D).** History: DEPLOY_HISTORY §PROD.
 
 **Bench (2026-12-17 17:54 – 18:07, research-build, engine.381 D the move-out hook out — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 165 + phase05-citizens/migrationTrackingEngine.js at `6a0bf64a8`; one live sync, C121 PASS 229 s, 0 new Engine_Errors; 47 C121 hooks, 0 MASS_EXODUS, 5 CITIZEN_RELOCATED (1 planner left on the bench ledger, Rockridge — the removal itself is proven by migrationRelocation 138/0). Base restored (pull-back identical), final live sync verified, C121 record cleared. Kit `output/research-build/2026-12-17-e381d-bench/`.
 

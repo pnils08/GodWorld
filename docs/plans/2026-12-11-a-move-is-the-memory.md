@@ -168,6 +168,8 @@ Nothing else is touched in this job.
 
 ## Changelog
 
+- 2026-12-17 (research-build) — D LIVE: shown to him with the C118 Fruitvale line and Maria Keen's piece; his word "Yeah". MASS_EXODUS out of `generateMigrationHooks_` on main (`6a0bf64a8`; FORCED_MIGRATION already gone with engine.411), one-arm bench C121 PASS (0 of 47 hooks), PROD stage 166 @301. Branch e381-flagline superseded (its FORCED_MIGRATION half was already on main); its folder stays until the branch walk is settled.
+
 - 2026-12-11 (engine-sheet, S848) — Housing pressure from tracked data split to its own row and plan (engine.403), on his word; B, D, E go with it. This row waits on the C120 smoke.
 
 - 2026-12-11 (engine-sheet, S848) — A + the week count (`MIGRATION_WEEK`) LIVE: PROD stage 122 @257, after three planted C120 arms on stage 121 (all PASS, 0 new errors; A changes only the two planted rows; the count adds one deck row and no ledger cell). The count's words shown and approved before the push. Next: the housing-pressure design from tracked data (simple, built from what the sim tracks, shown before any build).

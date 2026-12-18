@@ -316,5 +316,6 @@
     "visual-qa": "user-invocable-only",
     "write-edition": "user-invocable-only",
     "write-supplemental": "user-invocable-only"
-  }
+  },
+  "autoMemoryEnabled": false
 }

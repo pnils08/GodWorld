@@ -1,0 +1,21 @@
+rows aged 5-17 on the bench: 38
+
+══ C121
+PASS (1) log: 0 adult-pool lines on 5-17 rows (0)
+PASS (1) cell: 0 adult-pool lines added on 5-17 rows (0)
+PASS (2) 5-17 rows still take youth-engine lines: 36
+     5-17 lines by kind: {"shared moment":10,"bond":8,"youth":36}
+PASS (3) adults still take the adult pools: {"Neighborhood":920,"Background":127,"Community":12,"Home":14,"Relationship":5,"Household":4,"Friction":2}
+PASS (4) under-5 rows: 0 adult-pool lines (0 lines, )
+PASS (5) new Engine_Errors: 0
+
+══ C122
+PASS (1) log: 0 adult-pool lines on 5-17 rows (0)
+PASS (1) cell: 0 adult-pool lines added on 5-17 rows (0)
+PASS (2) 5-17 rows still take youth-engine lines: 47
+     5-17 lines by kind: {"shared moment":13,"bond":4,"youth":47}
+PASS (3) adults still take the adult pools: {"Neighborhood":954,"Background":130,"Community":7,"Home":15,"Relationship":8,"Household":4}
+PASS (4) under-5 rows: 0 adult-pool lines (1 lines, Relocation-Drive-Up-M)
+PASS (5) new Engine_Errors: 0
+
+READ PASS

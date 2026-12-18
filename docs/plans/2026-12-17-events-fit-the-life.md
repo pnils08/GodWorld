@@ -174,7 +174,7 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 |---|------|-------|--------|
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
 | 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; built, agy diff review folded, bench C121 + C122 PASS, LIVE @304 (stage 169) with the switch on from C121; read C121 | es | live — read C121 |
-| 2b | Leg 2 — ages 5–17 off the six adult pools (1.1 for 5–17) + the R1218 twin: built `2bc470f7a`, switch seeded 0; bench; agy diff review; live | es | built — bench
+| 2b | Leg 2 — ages 5–17 off the six adult pools (1.1 for 5–17) + the R1218 twin: built `2bc470f7a`; bench C121 + C122 READ PASS; LIVE @306 (stage 171); agy diff review in flight | es | live — read C121
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot. 4.3 the stale paper: fixed 2026-12-18 (code bug, no picture) — the wake reader (`loadEditionSlice`) reads `cycle_pulse_edition_N` and `cycle_pulse_cN`; a cN edition has no NAMES INDEX, so the named line comes from `archive/ARTICLE_INDEX.jsonl` printed pieces: 'The Tribune wrote about you this week, in "<headline>" by <reporter>.' Test `scripts/citizenWakePrompt.editionSlice.test.js`. Same stale name, not fixed: `scripts/citizen-exchange.js` freshestEdition (street-interview format dormant since C104; reviving it is a cost call for him); `lib/mags.js` loadLatestEdition (no caller) | es → him | 4.3 done; rest not started |
@@ -231,3 +231,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-18 (engine-sheet) — 4.3 fixed: the wake reads both edition names; a cN edition's named line comes from the article archive (headline + reporter). Detail in Task 5.
 - 2026-12-18 (engine-sheet) — His call on the six writers outside both tables (INVENTORY §For the owner): all stay ungated — the mode / flag and benefits-ended writers cannot reach a child (ENGINE clock, no CIV / MED / UNI flag); the rest are a memory of an event, which a child may carry.
 - 2026-12-18 (engine-sheet) — Leg 2 built on his word ("actually work"): ages 5–17 off the six adult pools behind youthTextureOnlyOn; R1218 shared:both removed live (the twin flipped who acted). Bench + agy next.
+- 2026-12-18 (engine-sheet) — Leg 2 bench C121 + C122 READ PASS (0 adult-pool lines on 5–17, youth lines land, adults unchanged); PROD stage 171 @306.

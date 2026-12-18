@@ -1,8 +1,8 @@
 #!/bin/bash
 # engine.413 Leg 2 bench (2026-12-18 es): one arm (Mike 2026-12-17: one push, one arm). Candidate push, live sync,
-# youthTextureOnlyOn = 1 planted on the bench, C121 then C122; restore stage 169, final live sync, clear, read.
+# youthTextureOnlyOn = 1 planted on the bench, C121 then C122; restore stage 170, final live sync, clear, read.
 set -uo pipefail
-export BASEMAN=stage169.sha256 COMMIT=${COMMIT:?}
+export BASEMAN=stage170.sha256 COMMIT=${COMMIT:?}
 D=/root/GodWorld/output/engine-sheet/2026-12-18-e413-leg2-bench; L=$D/logs
 echo "RUN START $(date)"; ok=1
 pass() { grep -q '"verdict": "PASS"' $L/fire-$1.out || grep -q "RESUMED" $L/resume-$1.out 2>/dev/null; }

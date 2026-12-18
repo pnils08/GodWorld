@@ -49,7 +49,7 @@ if [ "$MODE" = cand ]; then
   echo "cand marker ok"
 else
   ! grep -qF "youthTextureOnlyOn" "$W/stage/phase01-config/engine94SheetContract.js" || { echo "base already carries the change — stop"; exit 1; }
-  grep -qF "function rowUnderOwnEventsAge_" "$W/stage/utilities/ownEventsAge.js" || { echo "base is not stage 169 — stop"; exit 1; }
+  grep -qF "function rowUnderOwnEventsAge_" "$W/stage/utilities/ownEventsAge.js" || { echo "base is not stage 169+ — stop"; exit 1; }
 fi
 echo "manifest written: $MAN ($(wc -l < "$MAN") files)"
 if [ "$DRY" = "--dry-run" ]; then echo "dry run: stopping before the push"; exit 0; fi

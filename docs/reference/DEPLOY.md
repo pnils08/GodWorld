@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-18, engine-sheet, engine.413 Leg 2 round 2 the agy fold — BOOKED, SANDBOX 1004 IN USE):** one arm, b = PROD stage 171 + the fold's own diff in 2 files (`2051ff3d0`), youthTextureOnlyOn = 1 planted, C121 then C122 from one live sync. Kit `output/engine-sheet/2026-12-18-e413-leg2-bench/` (run2.sh).
+**Bench (2026-12-18 12:44 – 13:04, engine-sheet, engine.413 Leg 2 round 2 the agy fold — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 171 + the fold's own diff in 2 files (`2051ff3d0`), youthTextureOnlyOn = 1 planted; C121 checkpointed and resumed (engine.95), C122 PASS; 0 new Engine_Errors beyond the checkpoint note; READ PASS (allow-list read): every line on the 38 rows aged 5–17 is youth / bond / shared, adults as before. Equal to round 1 line for line — no 15–17 row reached the education engine these two weeks, so the run proves the fold runs clean; the guard's place is proven by engine413Leg2 G2. Base restored, final live sync verified, cleared.
 
 **Bench (2026-12-18 12:23 – 12:39, engine-sheet, engine.413 Leg 2 ages 5-17 off the adult pools — done, SANDBOX 1004 FREE):** one arm, b = PROD stage 170 + the Leg 2 commit's own diff in 8 engine files (`2bc470f7a`), youthTextureOnlyOn = 1 planted; C121 + C122 from one live sync, both PASS, 0 new Engine_Errors; READ PASS — 0 adult-pool lines on the 38 rows aged 5–17 (log and cell), youth lines 36 / 47, adults take the pools as before, under-5 clean. Base restored (pull-back identical), final live sync verified, C121–C124 cleared. Kit + `RESULTS.md` `output/engine-sheet/2026-12-18-e413-leg2-bench/`.
 

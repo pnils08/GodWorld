@@ -22,7 +22,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.374 | Hood weather + storms/floods by zone LIVE @299 (stage 164). Read C121 Sun 2026-12-20: 22 Neighborhood_Weather rows, 24 hoodWx settings rows | live-observing | research-build | [[../plans/2026-12-17-engine-374-weather-by-neighborhood]] |
-| engine.413 | Events fit the life: Legs 1 (under 5) + 2 (5–17) LIVE @306. Read C121 Sun 2026-12-20: under-5 own lines 0, housemate bonds hold, 5–17 adult-pool 0 | live-observing | engine-sheet | [[../plans/2026-12-17-events-fit-the-life]] |
+| engine.413 | Events fit the life: Legs 1 (under 5) + 2 (5–17) LIVE @307. Read C121 Sun 2026-12-20: under-5 own lines 0, housemate bonds hold, 5–17 adult-pool 0 | live-observing | engine-sheet | [[../plans/2026-12-17-events-fit-the-life]] |
 | engine.390 | Unemployed is a status: LIVE @286 (stage 151), lines on the live ECL, switch C122. Read C122 Sun 2026-12-27: catch-up = prediction (POP-00972 included, ruled) | live-observing | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | engine.385 | Event rows say what they are LIVE @294 (stage 159). Read C121 Sun 2026-12-20: V3 types, texture hoodless; C122: transit skips faith + texture | live-observing | engine-sheet | [[../plans/2026-12-15-event-rows-say-what-they-are]] |
 | engine.384 | Home records on cell + log, forced-sale words, verdict by direction LIVE @293 (stage 158). Read C121 Sun 2026-12-20: Home rows on the log | live-observing | engine-sheet | branch `e384-home-records` · `docs/research/2026-12-08-grok-housing-pressure.md` §Note 2026-12-14 |

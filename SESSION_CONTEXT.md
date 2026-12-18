@@ -2,6 +2,6 @@
 
 **PIN:** S877 | Day 254 | Canon C120 | PROD @303 (stage 168; history: DEPLOY_HISTORY §PROD) | next live fire C121 Sun 2026-12-20
 
-**NEXT[research-build]:** 8 unlanded branches (e388b, e389b, e387-readers, e396-billline/nopay, engine-clean, e413, e381-flagline) → per branch: what it does, his ruling, bench state; one at a time to him, live or drop; folders stay till settled. infrastructure.21 → Thu 12-17 credit-run reads. pipeline.137 → Jax Wed 12-23.
+**NEXT[research-build]:** branch walk settled (note 2026-12-18-rb-note-es-branch-walk); six settled branch folders (~5 GB) wait on his word to remove. infrastructure.21 → Fri 12-18 food trial; Thu pieces to his grades. pipeline.137 → Jax Wed 12-23. C121 reads per §2.
 
 **NEXT[engine-sheet]:** engine.413 → read agy's feelings-vs-events audit whole (output/antigravity/2026-12-16-review-engine-feelings-vs-events.md); its 12-17 cut overstepped and is reverted (d48637577). Plan from the review's own list, each change shown to him before any build. Branch e413 is rb's branch walk (benching now).

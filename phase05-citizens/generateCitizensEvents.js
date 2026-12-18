@@ -2863,13 +2863,16 @@ function generateCitizensEvents_(ctx) {
            "wiped a film of grit off the sill and shut the window early"]
         : ["noticed more masks out after the air-quality talk"];
     }
-    if (/econom|closure|layoff|hiring|budget|revenue|service cut/.test(hay)) {
+    // engine.413 (his yes 2026-12-17): the storefront / shift-cut lines answer only an event that names a closure,
+    // a layoff or a service cut; the moving-truck lines only one that names people moving. A domain word alone
+    // (economic, civic, hiring, budget) no longer tells a citizen the block is closing or turning over.
+    if (/closure|layoff|service cut/.test(hay)) {
       return (grain === "lived")
         ? ["walked past the papered-over window where the lunch spot used to be",
            "overheard shift-cut talk in the checkout line and did quiet math"]
         : ["felt the money talk creep into every third conversation"];
     }
-    if (/inflow|outflow|migration|civic/.test(hay)) {
+    if (/inflow|outflow|migration/.test(hay)) {
       return (grain === "lived")
         ? ["counted more moving trucks on the block than usual",
            "saw a new name go up on a mailbox and an old one come down"]

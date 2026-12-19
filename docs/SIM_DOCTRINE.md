@@ -1,7 +1,7 @@
 ---
 title: Sim Doctrine — what makes GodWorld a sim, not a data system
 created: 2026-07-14
-updated: 2026-11-11
+updated: 2026-12-19
 type: doctrine
 tags: [doctrine, engine, canon, always-consult]
 pointers:
@@ -202,6 +202,27 @@ harness hands it the sim and gets out of the way; it never teaches the agent to
 think or tells it what to write. The builder and a cron are the same
 kind of AI; the difference is the environment — a cron's harness, tools and
 memory are the sim's, not the build's.
+
+## 19. Scene → event → voice. The loop feeds itself. (2026-12-19, Mike-direct — keyword: SCENE-EVENT-VOICE)
+
+His words: "the engine sets the world/scene, the cascade code fires events based on the world, the crons wakes to voice the reaction and the emotions, each level reads and writes the other, its a continous loop that feeds itself." And: "the data sets the scene and the event sets the occurrence and the cron reacts with feeling."
+
+Three levels, one loop:
+
+1. **Scene — the engine's data.** Weather, a crisis, a vote, a hood's state, a household's money, who works where. A scene is stated only from a record that shows it, for that hood and that citizen.
+2. **Event — the cascade code.** What happened to this citizen or what they did, fired from the scene and from their own row (age, job, household, kin, hood). It moves their dials and is what the cron is told happened this Cycle.
+3. **Voice — the cron.** The wake reads the events and the dials and reacts: the feeling, the opinion, the words are the cron's alone. What it says and does goes back in (dials, bonds, the page, intake) and is the next Cycle's scene.
+
+Why no feeling in a line (his words): "a cron is a version of you, in a wake its told its events but its also given its dials which guide their temperment … if given 2 conflicting 'facts' it chooses which to use. so we cant assume how they felt … adding an emotion or reaction is overstepping." A married citizen told they "felt how long it had been since anyone held their hand" now has marriage trouble nobody chose.
+
+**The line test — every engine line, every job:**
+
+- **From the record.** The scene behind it is true for this citizen this Cycle. Vague color that fits anyone is allowed; a specific claim needs its data.
+- **A fact the cron can live in.** After reading it the cron knows something real about its week or its life. ("unlocked the front door alone" tells it nothing; "let themselves in after school, both adults at work" — fired only when the household's adults hold jobs — does.)
+- **The dial move follows from what happened.** From the kind of act (alone, with family, for someone else, in public, at work), never from how we imagine they felt. A sign picked to match an assumed feeling is the feeling in number form.
+- **No feeling, thought, verdict or implied fact** the record does not hold. The engine does not tell a citizen what to say or think.
+
+A line that fails is not trimmed to a husk — it is rebuilt on data, or it is listed for him. No pool removed, no approved words changed, on this section's authority alone.
 
 ## The test
 Before shipping any mechanic, one question, Mike's phrasing: **does this make

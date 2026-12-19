@@ -26,6 +26,15 @@ Load on demand, never at boot — `ENGINE_STUB_MAP` alone is ~86KB.
 
 **Truth docs update in the same commit as the change.** Engine structure changed → regenerate STUB_MAP (`/stub-engine`) in that commit. Rows, columns or schema changed → `SIMULATION_LEDGER` + `SCHEMA_HEADERS` in that commit. A doc that will not true up cleanly is the signal the change is half-built.
 
+## SCENE-EVENT-VOICE — the line test (Mike 2026-12-19; `docs/SIM_DOCTRINE.md` §19)
+
+The engine's data sets the scene, the cascade code fires the event, the cron voices the reaction; each level reads and writes the other. Before writing, loading or gating any line a citizen or cron reads:
+
+- From the record: the scene is true for this citizen this Cycle (vague color that fits anyone is allowed).
+- It gives the cron a fact about its week or life it can build on.
+- Its dial move follows from what happened — the kind of act — not from an assumed feeling.
+- No feeling, thought, verdict or implied fact the record does not hold. A failing line is rebuilt on data or listed for Mike, never trimmed to a husk or cut on a review's word.
+
 ## Measure twice, cut once
 
 Before any destructive operation — delete, rename, migration, schema dedup, ROLLOUT triage:

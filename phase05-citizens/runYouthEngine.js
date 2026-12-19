@@ -321,7 +321,10 @@ var YOUTH_LINE_MIN_AGE = {
   'started the college list and crossed off half of it by dinner': 16,
   'stayed up past everyone talking about what comes after this': 16,
   'got the acceptance email at lunch and let the table read it first': 17,
-  'sat for the senior portrait and did not recognize the adult in it': 17
+  'sat for the senior portrait and did not recognize the adult in it': 17,
+  // his word 2026-12-19 ("yes 15 is good"): a first job from 15, with a job of record as before (engine.380 R4); 17 is the band's own top
+  'took the first shift at the corner store and came home with sore feet and cash': 15,
+  'picked up the first paycheck and stood in the bank line like an adult': 15
 };
 
 // The pool a youth of this age / job draws from. ageStepsOn (World_Config youthTextureOnlyOn, read by the caller)

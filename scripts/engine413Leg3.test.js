@@ -22,7 +22,7 @@ const allTeen = [].concat(...Object.values(Y.YOUTH_TEXTURE_POOLS.teen));
 
 console.log('═══ M — the map');
 const map = Y.YOUTH_LINE_MIN_AGE;
-assert('M1 six lines, each word for word in the teen pool', Object.keys(map).length === 6 && Object.keys(map).every(t => allTeen.includes(t)));
+assert('M1 eight lines, each word for word in the teen pool', Object.keys(map).length === 8 && Object.keys(map).every(t => allTeen.includes(t)));
 assert('M2 ages as ruled', map['learned to drive in the empty lot on Sunday with a parent gripping the door'] === 15 &&
   map['drove alone for the first time and took the long way home on purpose'] === 16 &&
   map['started the college list and crossed off half of it by dinner'] === 16 &&
@@ -50,7 +50,9 @@ assert('A3 at 16 the solo drive lands; the portrait waits for 17', sweep('coming
 console.log('═══ E — the empty pool');
 assert('E1 jobless 13: coming_of_age has nothing open → academic, labelled so', Y.youthPoolFor_('coming_of_age', 13, false, true).length === 0 && Y.youthTypeForAge_('coming_of_age', 13, false, true) === 'academic');
 assert('E2 the line drawn is an academic one open at 13', [...sweep('coming_of_age', 13, false, true)].every(t => Y.YOUTH_TEXTURE_POOLS.teen.academic.includes(t) && !(map[t] > 13)));
-assert('E3 a 13-year-old with a job keeps coming_of_age (the paycheck)', Y.youthTypeForAge_('coming_of_age', 13, true, true) === 'coming_of_age' && [...sweep('coming_of_age', 13, true, true)].join() === 'picked up the first paycheck and stood in the bank line like an adult');
+assert('E3 first job from 15: a 14-year-old with a job of record draws no first-job line (coming_of_age → academic)', Y.youthTypeForAge_('coming_of_age', 14, true, true) === 'academic' && ![...sweep('clubs', 14, true, true)].some(Y.isWorkLifeLine_));
+assert('E3b a 15-year-old with a job draws the paycheck and the first shift; without one, neither', [...sweep('coming_of_age', 15, true, true)].join() === 'picked up the first paycheck and stood in the bank line like an adult' && sweep('clubs', 15, true, true).has('took the first shift at the corner store and came home with sore feet and cash') && ![...sweep('clubs', 15, false, true)].some(Y.isWorkLifeLine_));
+assert('E3c the two first-job lines are 15', map['took the first shift at the corner store and came home with sore feet and cash'] === 15 && map['picked up the first paycheck and stood in the bank line like an adult'] === 15);
 assert('E4 16 keeps its type', Y.youthTypeForAge_('coming_of_age', 16, false, true) === 'coming_of_age');
 
 console.log('═══ O — switch off = today; one roll');

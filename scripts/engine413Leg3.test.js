@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const R = f => fs.readFileSync(path.resolve(__dirname, '..', f), 'utf8');
 const Y = new Function(R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') +
-  '\nreturn { pickYouthEvent_, youthPoolFor_, youthTypeForAge_, YOUTH_TEXTURE_POOLS, YOUTH_LINE_MIN_AGE, YOUTH_TYPE_ORDER, isWorkLifeLine_ };')();
+  '\nreturn { pickYouthEvent_, youthPoolFor_, youthTypeForAge_, YOUTH_TEXTURE_POOLS, YOUTH_LINE_MIN_AGE, YOUTH_TYPE_ORDER, isWorkLifeLine_, generateYouthEventForCitizen_, workLinePool_ };')();
 
 let passed = 0, failed = 0;
 function assert(label, cond, detail) {
@@ -68,6 +68,36 @@ assert('O4 one rng draw, on or off', calls === 1 && calls2 === 1);
 assert('O5 child and college stages untouched by the steps', ['child', 'college'].every(st => Object.keys(Y.YOUTH_TEXTURE_POOLS[st]).every(type => { const age = st === 'child' ? 9 : 20; return [...sweep(type, age, true, true)].sort().join('|') === [...sweep(type, age, true, false)].sort().join('|'); })));
 const src = R('phase05-citizens/runYouthEngine.js');
 assert('O6 both callers read youthTextureOnlyOn', (src.match(/ctx\.config\.youthTextureOnlyOn\) === 1/g) || []).length === 2);
+
+console.log('═══ W — an all-work pool (agy 12-18 #1)');
+Y.YOUTH_TEXTURE_POOLS.teen.__allwork = ['took the first shift at the corner store and came home with sore feet and cash', 'picked up the first paycheck and stood in the bank line like an adult'];
+assert('W1 the work filter hands the whole pool back', Y.workLinePool_(Y.YOUTH_TEXTURE_POOLS.teen.__allwork, false).length === 2);
+assert('W2 steps on, jobless: the pool is empty → academic, never a first-job line', Y.youthPoolFor_('__allwork', 16, false, true).length === 0 && Y.youthTypeForAge_('__allwork', 16, false, true) === 'academic' && ![...sweep('__allwork', 16, false, true)].some(Y.isWorkLifeLine_));
+assert('W3 steps on, with a job: both lines', Y.youthPoolFor_('__allwork', 16, true, true).length === 2);
+delete Y.YOUTH_TEXTURE_POOLS.teen.__allwork;
+
+console.log('═══ C — the event-layer caller, executed (agy 12-18 #2)');
+// a deterministic stream; generateYouthEventForCitizen_ run whole, switch on and off
+const lcg = seed => { let x = seed >>> 0; return () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 4294967296; }; };
+const poolTypeOf = text => { for (const st of ['teen']) for (const k of Object.keys(Y.YOUTH_TEXTURE_POOLS[st])) if (Y.YOUTH_TEXTURE_POOLS[st][k].includes(text)) return k; return null; };
+let cBad = [], cLabel = [], cSeenOff = false, cN = 0, cCoa = 0;
+for (const age of [13, 14, 15, 16, 17]) for (let seed = 1; seed <= 1500; seed++) for (const month of [3, 6]) {
+  const y = { id: 'P' + seed, name: 'T', age, neighborhood: 'Downtown', hasJob: false };
+  const ev = Y.generateYouthEventForCitizen_(y, month, lcg(seed * 7 + age), { qol: 0.5, isHotspot: false, ageSteps: true }, {});
+  if (!ev) continue; cN++;
+  if (map[ev.description] > age) cBad.push(age + 'y ' + ev.description);
+  const pt = poolTypeOf(ev.description);
+  if (pt && pt !== ev.eventType) cLabel.push(age + 'y ' + ev.eventType + ' ≠ ' + pt + ' "' + ev.description.slice(0, 30) + '"');
+  if (ev.eventType === 'coming_of_age') cCoa++;
+  const off = Y.generateYouthEventForCitizen_(y, month, lcg(seed * 7 + age), { qol: 0.5, isHotspot: false }, {});
+  if (off && map[off.description] > age) cSeenOff = true;
+}
+assert('C1 switch on: no event carries a line above the youth\'s age (' + cN + ' events)', cN > 5000 && cBad.length === 0, cBad.slice(0, 3).join(' | '));
+assert('C2 switch on: every pool line is labelled with its own pool\'s type', cLabel.length === 0, cLabel.slice(0, 3).join(' | '));
+assert('C3 switch on: coming_of_age still lands on those old enough (' + cCoa + ')', cCoa > 0);
+assert('C4 switch off, same streams: the under-age lines do land (the test can see the fault)', cSeenOff === true);
+const src2 = R('phase05-citizens/runYouthEngine.js');
+assert('C5 the texture pass relabels before it picks', /tType = youthTypeForAge_\(tType, ty\.age, ty\.hasJob === true, ageSteps413\);[^\n]*\n\s*var tText = pickYouthEvent_\(tType, rng, ty\.age, ty\.hasJob === true, ageSteps413\);/.test(src2));
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

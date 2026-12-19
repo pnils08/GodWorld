@@ -331,14 +331,14 @@ function youthPoolFor_(type, ageOrStage, hasJob, ageStepsOn) {
   var stage = typeof ageOrStage === 'number' ? youthStage_(ageOrStage) : (ageOrStage || 'teen');
   var pools = YOUTH_TEXTURE_POOLS[stage] || YOUTH_TEXTURE_POOLS.teen;
   var pool = pools[type] || YOUTH_TEXTURE_POOLS.teen[type] || pools.academic;
-  var whole = pool;
   pool = workLinePool_(pool, hasJob === true);
   // engine.409 (ruled 2026-12-14: work lines only for workers): 'worked the campus job and studied on the clock' needs the
   // job too — the work-line filter does not hold either phrase. Same one roll, the shorter pool.
   if (hasJob !== true) { var noJob409 = pool.filter(function (t) { return !/\bcampus job\b|\bon the clock\b/i.test(String(t)); }); if (noJob409.length) pool = noJob409; }
   if (ageStepsOn === true && typeof ageOrStage === 'number') {
-    // workLinePool_ hands back the whole pool when its filter empties it; a jobless youth's first-job lines stay out.
-    if (pool === whole && hasJob !== true) pool = pool.filter(function (t) { return !isWorkLifeLine_(t); });
+    // workLinePool_ hands back the whole pool when its filter empties it; a jobless youth's first-job lines stay out
+    // (agy 12-18 #1: no identity test — the engine.409 filter above has already copied the pool).
+    if (hasJob !== true) pool = pool.filter(function (t) { return !isWorkLifeLine_(t); });
     pool = pool.filter(function (t) { var m = YOUTH_LINE_MIN_AGE[t]; return !(m > 0) || ageOrStage >= m; });
   }
   return pool;

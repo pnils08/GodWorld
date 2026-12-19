@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-19, engine-sheet, engine.413 Leg 3 Part A first-job lines from 15 — IN FLIGHT, SANDBOX 1004 BOOKED):** one arm, b = PROD stage 173 + `phase05-citizens/runYouthEngine.js`; C121 then C122 from one live sync. Kit `output/engine-sheet/2026-12-18-e413-leg3-bench/` (run3).
+
 **PROD stage 173 @308 (2026-12-18 20:11, engine-sheet, engine.413 Leg 3 Part A age steps, 1 file at `2bc98e8f9`; behind youthTextureOnlyOn, already 1 on live from C121).** History: DEPLOY_HISTORY §PROD.
 
 **Bench (2026-12-18 19:34 – 20:08, engine-sheet, engine.413 Leg 3 Part A age steps — done, SANDBOX 1004 FREE):** one arm, two rounds, b = PROD stage 172 + `phase05-citizens/runYouthEngine.js` (round 1 `6589b10a3`, round 2 the agy fold `2bc98e8f9`), the switch synced from live (1), C121 then C122 from one live sync each; all four fires PASS, 0 new Engine_Errors; READ PASS both rounds, line for line equal — 0 stepped lines below their age on the 17 teens (log and cell), the stepped lines land at 16 / 17, 20 teen youth lines each week, every pool line tagged with its own type. The same read on the Leg 2 round-2 snapshots (stage 172, same two weeks) FAILS on a 14-year-old "stayed up past everyone…" (C121) and a 13-year-old "started the college list…" (C122) — the two draws the steps changed. A first attempt stopped before any fire (the plant step refused: the switch is already 1 on the synced copy). Base restored (pull-back identical), final live sync verified, cleared. Kit + `RESULTS.md` `output/engine-sheet/2026-12-18-e413-leg3-bench/`.

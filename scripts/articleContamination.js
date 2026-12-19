@@ -225,6 +225,8 @@ function inferDesk(prose) {
 // nor a sentence that reports what a named or known person said, nor one person's own case. A he/she beside a claim about
 // the city, a neighborhood or its families does not clear it, and "according to city figures" is no person (agy 2026-12-19).
 const REPORTED = /\b(?:said|says|told|warned|noted|recalled|described|explained|added|wrote|put it|walked me through)\b|\b[Aa]ccording to (?:(?:Dr|Mr|Mrs|Ms|Sgt|Rev)\.? )?(?!(?:The|City|Oakland|Census|Bay)\b)[A-Z]/;
+// an unnamed crowd speaking is the reporter's claim with a verb on it ("Residents warned that rising rents …"), not a citizen's words
+const CROWD = /\b(?:residents|families|tenants|renters|neighbors|locals|people|many|some|advocates|critics|officials|observers|experts)\s+(?:\w+\s+)?(?:say|said|told|warn|warned|note|noted|describe|described|explained|added|wrote)\b/i;
 const ONE_PERSON = /\b(?:he|she|him|his|her|hers)\b|\bfor [A-Z][a-z]+ [A-Z][a-z]+\b/i;
 const MANY = /\b(?:across|city-?wide|the city|this city|neighborhoods?|families|residents|tenants|renters|blocks|households|people|communities)\b/i;
 function unquoted(paras, i) {
@@ -243,7 +245,7 @@ function ownClaims(prose) {
   const paras = String(prose || '').split(/\n+/);
   return paras.map((_, i) => unquoted(paras, i).replace(/\b(Dr|Mr|Mrs|Ms|Sgt|Rev|St)\.\s/g, '$1 '))
     .flatMap(p => p.split(/(?<=[.!?][)*_]*)\s+|(?<=[.!?,]?\s"")\s+(?=[A-Z])/))
-    .filter(s => s.trim() && !REPORTED.test(s) && !(ONE_PERSON.test(s) && !MANY.test(s)));
+    .filter(s => s.trim() && !(REPORTED.test(s) && !CROWD.test(s)) && !(ONE_PERSON.test(s) && !MANY.test(s)));
 }
 function scanDisplacement(prose) {
   return ownClaims(prose).flatMap(s => scanPatterns(s, DISPLACEMENT, 'displacement-import'));

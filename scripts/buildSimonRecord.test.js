@@ -53,6 +53,14 @@ ok('newest feed row before older', texts.findIndex((t) => /road trip opener/.tes
 ok('her own filed piece leads', /^Your piece already filed this Cycle: "The Oaks Rotation Settles"/.test(texts[0]));
 ok("a colleague's piece rides, by name", texts.some((t) => t === 'Filed this Cycle by Anthony Raines: "The A\'s Bullpen Holds"'));
 
+// the feed's people are his to talk to (his interviews are kept)
+{
+  const r = tempRoot({ readAt: new Date().toISOString(), rows: [Object.assign(row(20, CYCLE, 'Oaks', 'Oaks win'), { NamesUsed: 'Test Player (PG)' })] });
+  fs.writeFileSync(path.join(r, 'output', 'simulation_ledger_snapshot.jsonl'), JSON.stringify({ Name: 'Test Player', POPID: 'POP-90001', First: 'Test', Last: 'Player', RoleType: 'Point Guard', Status: 'Active', Tier: '3', BirthYear: '2015' }) + '\n');
+  const s = S.SEAT.build(CYCLE, { root: r });
+  ok("a feed row's player is handed to him", (s.citizens || []).length === 1);
+}
+
 // 2. Sits out: no Oaks row; no morning copy; a stale copy.
 const onlyAs = tempRoot({ readAt: new Date().toISOString(), rows: [row(16, CYCLE, 'Warriors', 'Warriors only')] });
 ok('no row for either club → empty', S.SEAT.build(CYCLE, { root: onlyAs }).empty === true);

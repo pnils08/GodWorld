@@ -164,8 +164,9 @@ assert.deepEqual(disp('Her case was straightforward: verified West Oakland resid
 assert.deepEqual(disp('"I signed," she said. Rents are rising across the city.'), ['rent-rising'], 'a claim beside a quote is still the reporter\'s');
 // agy 2026-12-19 #1-#3
 for (const held of ['Even as he defended the plan, rents are rising across West Oakland.', 'According to city figures, gentrification is accelerating.',
-  'Maria said, “We’ll manage. Across Oakland, rents are skyrocketing.', '"We’ll manage,” she said. Rents are rising across West Oakland.']) assert.ok(disp(held).length, held);
-for (const clean of ['Residents warned that rising rents make it hard to make ends meet.', 'According to Dr. Morales, rents are climbing on the block.',
+  'Residents warned that rising rents are pushing families out of the neighborhood.', 'It sits inside this city’s long argument with displacement.', 'It is rapid gentrification.', 'Families pushed out of East Oakland by the boom.',
+  'It is the city’s anti-displacement program for the neighborhood.', 'Maria said, “We’ll manage. Across Oakland, rents are skyrocketing.', '"We’ll manage,” she said. Rents are rising across West Oakland.']) assert.ok(disp(held).length, held);
+for (const clean of ['According to Dr. Morales, rents are climbing on the block.',
   'For Marcus Chen, the rent hike means a second shift.', '‘We’re flat broke,’ the baker noted.',
   '“First paragraph here.\n\n“The rents are climbing and we can’t afford to stay.”']) assert.deepEqual(disp(clean), [], clean);
 assert.deepEqual(disp('"We stayed." Families are being forced out of the neighborhood.'), ['pushed-out']);

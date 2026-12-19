@@ -6,12 +6,12 @@ CLAUDE.md holds the project and its rules and imports this file; nothing here re
 
 Two builder terminals, the same work, one job each. The SessionStart hook reads the tmux window name, finds its row below, and prints the PIN and that terminal's NEXT line.
 
-| Terminal | tmux `godworld` window | Start / resume | Save tag | Codex window | Also |
+| Terminal | tmux `godworld` window | Start / resume | Save tag | agy window | Also |
 |---|---|---|---|---|---|
-| `research-build` | 1 | `claude --name "research-build"` / `claude --resume "research-build"` | `[research/build]` | `codex-rb` (2) | stewards `docs/engine/rollout-rules.md` and runs the session-end ROLLOUT sweep across all groups |
-| `engine-sheet` | 3 | `claude --name "engine-sheet"` / `claude --resume "engine-sheet"` | `[engine/sheet]` | `codex-es` (4) | — |
+| `research-build` | 1 | `claude --name "research-build"` / `claude --resume "research-build"` | `[research/build]` | `agy-rb` (2) | stewards `docs/engine/rollout-rules.md` and runs the session-end ROLLOUT sweep across all groups |
+| `engine-sheet` | 3 | `claude --name "engine-sheet"` / `claude --resume "engine-sheet"` | `[engine/sheet]` | `agy-es` (4) | — |
 
-Use your own terminal's codex window, never the other's. Close: `.claude/skills/session-end/SKILL.md` §Terminal-Specific Detail → your terminal.
+Use your own terminal's agy window, never the other's. Close: `.claude/skills/session-end/SKILL.md` §Terminal-Specific Detail → your terminal.
 
 ## Fact sources
 
@@ -69,10 +69,10 @@ Model: Opus for engine substrate or code across several files; Sonnet for plans,
 ## Review
 
 1. Check who is up: `tmux list-panes -a -F '#{window_name} #{pane_current_command}'` — the pane exists, `capture-pane` shows it idle, its NEXT line does not say out. Never message a busy lane.
-2. Route: engine code or a change across several files → your terminal's codex window. Anything smaller → agy. A plan with more than one moving part: advisor first, then the one external review, findings folded in before the build.
+2. Route: every review → your terminal's agy window. A plan with more than one moving part: advisor first, then the one external review, findings folded in before the build.
 3. Send per `docs/reference/CROSS_LANE_MESSAGING.md`. Verify every finding against the code; a reviewer's finding is a claim, not an order.
 4. One review, at most one re-review of the fold. What is left then goes to Mike: fix it in place, or record it and close. No third round.
-5. Codex and agy are the adversarial reviewers. A review is advice, not a gate: going live does not wait on one.
+5. agy is the adversarial reviewer (Mike 2026-12-19); any other guest is used only when Mike names it as available. A review is advice, not a gate: going live does not wait on one.
 
 ## Helper lanes
 
@@ -81,10 +81,10 @@ Scope and authority per lane: `AGENTS.md`.
 | Lane | Use it for | Where its work lands |
 |---|---|---|
 | `engine-wiring` agent | wiring card for one function / `S.` field / tab: callers at both entry points, position vs the Phase-10 executor, writers + readers, write path, open rows. Open every pointer on it before the cut | the returned card. Agent tool `subagent_type: engine-wiring`; guests run `node scripts/runEngineAgent.js --agent engine-wiring --task "<target>"` |
-| codex | free model; adversarial plan / diff review against the code; bounded coding inside its `AGENTS.md` scope | `docs/for-claude-review/YYYY-MM-DD-codex-<topic>.md`; accepted reviews filed to `docs/research/` |
+| codex — not open; only when Mike names it | free model; adversarial plan / diff review against the code; bounded coding inside its `AGENTS.md` scope | `docs/for-claude-review/YYYY-MM-DD-codex-<topic>.md`; accepted reviews filed to `docs/research/` |
 | agy (antigravity) | adversarial review; deep-lore drafts, quarantined until graded | `output/antigravity/YYYY-MM-DD-review-*.md`; read-only on code; check its success claims |
-| kimi | adversarial review of engine repair waves (trick code, weakened asserts, silent fallbacks) | its review file; weekly usage cap |
-| aider (window 6) | small single-file jobs: lint, dead code, refactor | `AIDER_PLAN.md` queue; `auto-commits: false` — review the diff, check for partial apply |
+| kimi — not open; only when Mike names it | adversarial review of engine repair waves (trick code, weakened asserts, silent fallbacks) | its review file; weekly usage cap |
+| aider — not open; only when Mike names it | small single-file jobs: lint, dead code, refactor | `AIDER_PLAN.md` queue; `auto-commits: false` — review the diff, check for partial apply |
 | advisor | before committing to an approach; before declaring done; not for routine mechanical work | in-session |
 
 ## Boot and memory

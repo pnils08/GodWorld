@@ -32,7 +32,7 @@ The engine's data sets the scene, the cascade code fires the event, the cron voi
 
 - From the record: the scene is true for this citizen this Cycle (vague color that fits anyone is allowed).
 - It gives the cron a fact about its week or life it can build on.
-- Its dial move follows from what happened — the kind of act — not from an assumed feeling.
+- Its dial move follows from what the line itself says happened, line by line — not from an assumed feeling, and not from a class-to-dial table.
 - No feeling, thought, verdict or implied fact the record does not hold. A failing line is rebuilt on data or listed for Mike, never trimmed to a husk or cut on a review's word.
 
 ## Measure twice, cut once

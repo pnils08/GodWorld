@@ -219,7 +219,7 @@ Why no feeling in a line (his words): "a cron is a version of you, in a wake its
 
 - **From the record.** The scene behind it is true for this citizen this Cycle. Vague color that fits anyone is allowed; a specific claim needs its data.
 - **A fact the cron can live in.** After reading it the cron knows something real about its week or its life. ("unlocked the front door alone" tells it nothing; "let themselves in after school, both adults at work" — fired only when the household's adults hold jobs — does.)
-- **The dial move follows from what happened.** From the kind of act (alone, with family, for someone else, in public, at work), never from how we imagine they felt. A sign picked to match an assumed feeling is the feeling in number form.
+- **The dial move follows from what happened.** Read off what the line itself says, line by line (his 2026-11-16 ruling: "a line moves a dial by what it says, down as often as up") — never from how we imagine they felt, and never from a table that gives a class of line one dial (tried and found unsound 2026-12-19, engine.413 Part D). A sign picked to match an assumed feeling is the feeling in number form.
 - **No feeling, thought, verdict or implied fact** the record does not hold. The engine does not tell a citizen what to say or think.
 
 A line that fails is not trimmed to a husk — it is rebuilt on data, or it is listed for him. No pool removed, no approved words changed, on this section's authority alone.

@@ -58,7 +58,9 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-19, engine-sheet, engine.413 Leg 3 Part A first-job lines from 15 — IN FLIGHT, SANDBOX 1004 BOOKED):** one arm, b = PROD stage 173 + `phase05-citizens/runYouthEngine.js`; C121 then C122 from one live sync. Kit `output/engine-sheet/2026-12-18-e413-leg3-bench/` (run3).
+**PROD stage 174 @309 (2026-12-19 00:27, engine-sheet, engine.413 Leg 3 Part A first-job lines from 15, 1 file at `cbf066566`).** History: DEPLOY_HISTORY §PROD.
+
+**Bench (2026-12-19 00:08 – 00:26, engine-sheet, engine.413 Leg 3 Part A first-job lines from 15 — done, SANDBOX 1004 FREE):** one arm (g), b = PROD stage 173 + `phase05-citizens/runYouthEngine.js` at `cbf066566`; C121 + C122 from one live sync, both PASS, 0 new Engine_Errors; READ PASS, teen lines equal to round 2 line for line (no tracked minor holds a job of record, so the floor moves no draw today — it is proven by engine413Leg3 E3 / E3b / E3c). Base restored (pull-back identical), final live sync verified, cleared. Kit `output/engine-sheet/2026-12-18-e413-leg3-bench/` (run3, `RESULTS-read3.txt`).
 
 **PROD stage 173 @308 (2026-12-18 20:11, engine-sheet, engine.413 Leg 3 Part A age steps, 1 file at `2bc98e8f9`; behind youthTextureOnlyOn, already 1 on live from C121).** History: DEPLOY_HISTORY §PROD.
 

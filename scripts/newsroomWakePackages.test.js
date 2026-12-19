@@ -216,7 +216,7 @@ const seats = Object.entries(packages).filter(([, v]) => v && v.persona);
 assert(seats.length >= 25);
 assert.deepStrictEqual(seats.filter(([, v]) => v.rewardLoop !== true).map(([k]) => k), []);
 assert.throws(() => packagesApi.validatePackage(marbury.persona, Object.assign({}, marbury, { rewardLoop: 'yes' })), /rewardLoop/);
-assert.deepStrictEqual(Object.entries(packages).filter(([, v]) => v && v.writerTools).map(([k]) => k), ['freelance-firebrand', 'carmen-delaine', 'luis-navarro', 'trevor-shimizu', 'p-slayer', 'anthony-raines', 'elliot-marbury', 'hal-richmond', 'maria-keen', 'elliot-graye', 'mason-ortega', 'sharon-okafor', 'business-desk', 'kai-marston', 'rachel-torres', 'lila-mezran', 'angela-reyes', 'noah-tan', 'nia-rook', 'nia-rook-weekly', 'selena-grant', 'talia-finch', 'celeste-tran', 'tamsin-pruitt', 'ines-sorensen', 'farrah-del-rio']); // registry order; Hal + Anthony: builder 2026-10-19; Jax + Carmen 2026-10-26; the rest 2026-10-27; Sharon 2026-11-21 (pipeline.111)
+assert.deepStrictEqual(Object.entries(packages).filter(([, v]) => v && v.writerTools).map(([k]) => k), ['freelance-firebrand', 'carmen-delaine', 'luis-navarro', 'trevor-shimizu', 'p-slayer', 'anthony-raines', 'elliot-marbury', 'hal-richmond', 'simon-leary', 'maria-keen', 'elliot-graye', 'mason-ortega', 'sharon-okafor', 'business-desk', 'kai-marston', 'rachel-torres', 'lila-mezran', 'angela-reyes', 'noah-tan', 'nia-rook', 'nia-rook-weekly', 'selena-grant', 'talia-finch', 'celeste-tran', 'tamsin-pruitt', 'ines-sorensen', 'farrah-del-rio']); // registry order; Hal + Anthony: builder 2026-10-19; Jax + Carmen 2026-10-26; the rest 2026-10-27; Sharon 2026-11-21 (pipeline.111)
 assert.equal(packages['hal-richmond'].writerTools.maxToolCalls, 6);
 // pipeline.111: Celeste ran without her voice-file Essence ("archived only") and lost her read of why; builder 2026-11-22:
 // "if taking out the voice file made her not sound like herself you can put it back" — it is back. The switch stays for any seat.
@@ -236,7 +236,7 @@ assert.equal(packages['hal-richmond'].version, 'HAL-LEP2-4');
 assert.throws(() => packagesApi.validatePackage(marbury.persona, Object.assign({}, marbury, { writerTools: { maxToolCalls: 9 } })), /writerTools/);
 assert.equal(jax.writerTools.maxToolCalls, 6);
 assert.equal(packages['carmen-delaine'].writerTools.maxToolCalls, 6);
-const noToolsPkg = packages['simon-leary'];   // Noah (2026-11-23) and P Slayer (2026-11-25) gained tools (pipeline.111); Simon holds none
+const noToolsPkg = packages['tanya-cruz'];   // Noah (2026-11-23), P Slayer (2026-11-25) and Simon (2026-12-19, pipeline.126) gained tools; Tanya holds none
 assert.throws(() => packagesApi.validatePackage(noToolsPkg.persona, Object.assign({}, noToolsPkg, { writerTools: { maxToolCalls: 6 } })), /writerTools is granted only to/);
 assert.equal(marbury.assignment.popid, 'POP-00166');
 assert.equal(packagesApi.routeFor(marbury, 'write').model, 'deepseek/deepseek-v4.1-flash-1017');   // infrastructure.21 media models (ruled 2026-12-14)
@@ -269,13 +269,15 @@ assert.ok(tanya.reviewProfile.canonBlockers.some(v => v.includes('real-world Oak
 assert.ok(tanya.reviewProfile.authorizedTexture.some(v => /clubhouse/i.test(v)));
 
 const simon = packages['simon-leary'];
-assert.equal(simon.version, 'SIMON-LEP2-1');
+assert.equal(simon.version, 'SIMON-LEP2-2');
 assert.equal(simon.active, true);
 assert.equal(simon.assignment.popid, 'POP-00016');
 assert.equal(simon.assignment.beatDomain, 'SPORTS_LONG_VIEW');
 assert.equal(packagesApi.routeFor(simon, 'angle').model, 'deepseek/deepseek-v4.1-flash-1017');
 assert.equal(simon.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
-assert.ok(simon.reviewProfile.textureConditions.some(v => v.includes('continuity describes only')));
+assert.equal(simon.seatFile, '.claude/agents/simon-leary/SEAT.md');   // pipeline.126 Task 5: free pick, interviews kept
+assert.equal(simon.writerTools.maxToolCalls, 6);
+assert.deepStrictEqual(simon.reviewProfile.textureConditions, []);
 assert.ok(simon.reviewProfile.canonBlockers.some(v => v.includes('collective memory')));
 
 const maria = packages['maria-keen'];

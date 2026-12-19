@@ -451,6 +451,7 @@ const BEAT_BUILDERS = {
   'maria-keen': 'buildNeighborhoodSlice',
   'selena-grant': 'buildSelenaRecord',   // pipeline.126 (2026-12-15): her seat from Anthony's mold; the Oaks, read live; off buildOaksBeatSlice's scored pick
   'talia-finch': 'buildTaliaRecord',   // pipeline.111 (builder 2026-11-25): the Oaks, read live
+  'simon-leary': 'buildSimonRecord',   // pipeline.126 Task 5 (builder 2026-12-19): the A's and the Oaks, read live; off buildSimonSlice's scored pick
   'celeste-tran': 'buildTrendsSlice',
   'tamsin-pruitt': 'buildLivesSlice',   // pipeline.73
   'ines-sorensen': 'buildVoicesSlice',  // pipeline.73

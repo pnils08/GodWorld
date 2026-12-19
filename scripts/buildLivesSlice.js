@@ -467,14 +467,14 @@ function build(cycle, { root, beats, profiles }) {
   }
   for (const h of households) {
     const who = h.named.join(' and ') + (h.unnamed ? ' and ' + (h.unnamed > 1 ? h.unnamed + ' others' : 'one other') : '');
-    const what = h.spouseOff ? 'and their spouse are on the city\'s household record for the first time (the record does not say they moved); their home is' :
+    const what = h.spouseOff ? 'and their spouse are on the city\'s household record for the first time (the record does not say they moved)' + (h.hood || h.housing ? '; their home is' : '') :
       h.members.length > 1 ? 'set up a household together' : 'moved into a place of their own';
     // pipeline.131 Cut 6 (N8): the rent only on a rented home (an owned row's MonthlyRent is not what they pay);
     // the household income whenever the row has one. Absent or zero prints nothing.
     const usd = n => '$' + Math.round(n).toLocaleString('en-US');
     const rent = h.housing === 'rented' && h.rent > 0 ? ' at ' + usd(h.rent) + ' a month' : '';
     const income = h.income > 0 ? (h.members.length > 1 || h.spouseOff ? ', on a household income of ' : ', on an income of ') + usd(h.income) + ' a year' : '';
-    const how = (h.housing === 'rented' ? ', renting' + rent : h.housing === 'owned' ? ', a home they own' : '') + income;
+    const how = (h.housing === 'rented' ? (h.spouseOff && !h.hood ? ' rented' : ', renting') + rent : h.housing === 'owned' ? (h.spouseOff && !h.hood ? ' their own' : ', a home they own') : '') + income;
     for (const m of h.free) addPerson(m, h.spouseOff ? 'the household they share with their spouse went on the city\'s record this Cycle' : what + ' this Cycle', h.hood);
     passage({ text: who + ' ' + what + (h.hood ? ' in ' + h.hood : '') + how + ' (C' + cycle + ')', src: 'output/beats/Household_Ledger.jsonl @C' + cycle, id: h.id, kind: 'household', popid: h.pop },
       { name: nameOf(h.pop), skipTexts: [], includeStay: false, dropOwn: false });

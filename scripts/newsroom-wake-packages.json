@@ -497,11 +497,12 @@
     }
   },
   "simon-leary": {
-    "version": "SIMON-LEP2-1",
+    "version": "SIMON-LEP2-2",
     "rewardLoop": true,
     "active": true,
     "requiredDaily": true,
     "persona": "simon-leary",
+    "rosterTabs": true,
     "sourcing": "named",
     "assignment": {
       "desk": "sports",
@@ -521,30 +522,33 @@
       }
     },
     "reviewProfile": {
-      "id": "simon-longview-v1",
+      "id": "simon-longview-v2",
       "canonPolicy": "load-bearing",
-      "purpose": "Interpret one Packet-backed present sports structure as civic architecture without turning metaphor into biography, history, collective memory, or institutional fact.",
+      "purpose": "A long-view column on the A's or the Oaks: what is holding and what is giving way, from the record. The check is facts: results, roles, records and the words people gave him. The interpretation and the one image are his.",
       "articleContract": {
         "renderMode": "SOURCE_BRIEF",
         "voice": "third-person contemplative sports essay",
-        "targetWords": "evidence-bounded",
-        "opening": "one supplied present structure",
-        "closing": "one question about what the present record cannot establish"
+        "targetWords": "evidence-bounded"
       },
       "authorizedTexture": [
-        "third-person metaphor about structure, continuity, load, or change grounded only in supplied present facts",
-        "a philosophical inference explicitly framed as interpretation and carrying no new person, place, institution, event, number, or history"
+        "a third-person metaphor of structure, load, continuity or change set on facts the record holds",
+        "a reading of what the facts mean, framed as interpretation and carrying no new person, place, event, number or history"
       ],
-      "textureConditions": [
-        "continuity describes only the supplied current record unless a historical fact is explicitly supplied",
-        "every named person, place, institution, team, event, season, statistic, role change, cause, intention, and quote requires Packet support"
-      ],
+      "textureConditions": [],
       "canonBlockers": [
-        "invented franchise or city history, precedent, collective memory, institutional meaning, or civic behavior",
-        "an invented cause, organizational intention, future plan, clubhouse fact, fan consensus, relationship, quote, event, statistic, or role",
-        "Hal-style witnessed history, P Slayer fan heat, or Anthony-style unsupplied analytics presented as fact"
+        "an invented or altered data point: a statistic, record, streak, result, role, contract, injury, roster move or date the record does not hold, or an older line written as the current one",
+        "an invented or altered person, team, venue or organization, or words someone did not say",
+        "invented franchise or city history, precedent or collective memory the archive does not hold",
+        "an invented cause, motive, organizational intention or future plan",
+        "a personal life, hometown, family, or citizen record given to a real NBA player the feed only names"
       ]
-    }
+    },
+    "writerTools": {
+      "maxToolCalls": 6
+    },
+    "seatFile": ".claude/agents/simon-leary/SEAT.md",
+    "seatMemory": true,
+    "seatDossier": true
   },
   "maria-keen": {
     "version": "MARIA-LEP2-2",

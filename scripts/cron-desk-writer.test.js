@@ -356,7 +356,7 @@ setTimeout(() => (async () => {
   assert.deepStrictEqual(W.ROSTER_TABS, ['As_Roster', 'Oaks_Roster']);
   const pk = require('./newsroom-wake-packages.json');
   const rows = (Array.isArray(pk) ? pk : Object.values(pk)).filter(p => p && p.rosterTabs === true).map(p => p.persona).sort();
-  assert.deepStrictEqual(rows, ['anthony-raines', 'elliot-marbury', 'p-slayer', 'selena-grant']);
+  assert.deepStrictEqual(rows, ['anthony-raines', 'elliot-marbury', 'p-slayer', 'selena-grant', 'simon-leary']);
   const marbury = (Array.isArray(pk) ? pk : Object.values(pk)).find(p => p && p.persona === 'elliot-marbury');
   const mj = JSON.stringify(marbury);
   for (const gone of ['performs no arithmetic the Packet', 'advanced metric the Packet does not supply', 'source must come from the Packet']) {

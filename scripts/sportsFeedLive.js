@@ -36,26 +36,29 @@ async function refresh(deps) {
     head.forEach((h, k) => { if (h && !(h in o)) o[h] = r[k] == null ? '' : String(r[k]).trim(); });
     rows.push(o);
   });
-  // The A's roster tab's positions, the same morning (builder 2026-12-19: Ernesto Quintero plays first base; his player card
-  // reads 3B with 1B second, so a reporter on the cards alone missed him). A failed read costs only this line.
-  let asRoster = [];
-  try { asRoster = rosterPositions(await sheets.getRawSheetData('As_Roster')); }
-  catch (e) { console.error('[sportsFeedLive] As_Roster not read: ' + e.message); }
-  const out = { readAt: new Date().toISOString(), rows, asRoster };
+  const out = { readAt: new Date().toISOString(), rows, asRoster: [] };
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   fs.writeFileSync(FILE, JSON.stringify(out));
+  // The A's roster tab's positions, the same morning (builder 2026-12-19: Ernesto Quintero plays first base; his player card
+  // reads 3B with 1B second, so a reporter on the cards alone missed him). After the feed copy is on disk: a slow or failed
+  // roster read costs only this line, never the five seats on the feed (agy 2026-12-19 #10).
+  try {
+    out.asRoster = rosterPositions(await sheets.getRawSheetData('As_Roster'));
+    fs.writeFileSync(FILE, JSON.stringify(out));
+  } catch (e) { console.error('[sportsFeedLive] As_Roster not read: ' + e.message); }
   return out;
 }
 
 // The big-league players: a row whose Team is the A's, or blank with a salary above the minor-league pay on the tab (a
 // signing typed before its Team cell). Staff and minor leaguers stay out.
-const FIELD = /pitcher|catcher|base(?:man)?\b|shortstop|field|\bDH\b|\b[123]B\b/i;
+const FIELD = /pitcher|catcher|base(?:man)?\b|shortstop|field|\b(?:DH|[123]B|C|P|SP|RP|CL|SS|LF|CF|RF|OF|IF|UT)\b/i;
+const STAFF = /coach|scout|manager|director|coordinator|instructor|analyst|assistant|trainer|bullpen catcher/i;
 function rosterPositions(data) {
   const head = (data[0] || []).map((h) => String(h || '').trim());
   const at = (r, h) => { const i = head.indexOf(h); return i < 0 || r[i] == null ? '' : String(r[i]).trim(); };
   return data.slice(1).map((r) => ({ name: [at(r, 'First'), at(r, 'Last')].filter(Boolean).join(' '), position: at(r, 'Position').replace(/[,\s]+$/, ''),
     team: at(r, 'Team'), salary: Number(at(r, 'Salary').replace(/[$,]/g, '')) || 0 }))
-    .filter((p) => p.name && FIELD.test(p.position) && !/coach|scout|manager|director/i.test(p.position) &&
+    .filter((p) => p.name && FIELD.test(p.position) && !STAFF.test(p.position) &&
       (/oakland a/i.test(p.team) || (!p.team && p.salary > 100000)))
     .map((p) => ({ name: p.name, position: p.position }));
 }

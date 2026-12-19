@@ -99,6 +99,7 @@ const BEAT_BUILDERS = {
   'maria-keen': 'buildNeighborhoodSlice',
   'selena-grant': 'buildSelenaRecord',   // pipeline.126 (2026-12-15): her seat from Anthony's mold; the Oaks, read live
   'talia-finch': 'buildTaliaRecord',   // pipeline.111 (builder 2026-11-25): the Oaks, read live; off buildOaksGroundSlice's mood-word pick
+  'simon-leary': 'buildSimonRecord',   // pipeline.126 Task 5 (builder 2026-12-19): the A's and the Oaks, read live; off buildSimonSlice's scored pick
   'celeste-tran': 'buildTrendsSlice',
   'elliot-marbury': 'buildMarburySlice',
   'tamsin-pruitt': 'buildLivesSlice',   // pipeline.73 Lives — daily, Mon–Fri grid
@@ -1974,7 +1975,7 @@ async function runAngle(assign) {
     } catch (e) {
       log('nia weekly slice load failed (non-fatal): ' + e.message);
     }
-  } else if (personaSlug === 'simon-leary') {
+  } else if (personaSlug === 'simon-leary' && !BEAT_BUILDERS[personaSlug]) {   // pipeline.126: off BEAT_BUILDERS, the old scored pick
     try {
       const { loadSimonSlice } = require(path.join(__dirname, 'buildSimonSlice'));
       simonSlice = loadSimonSlice(cycle);
@@ -2080,14 +2081,6 @@ async function runAngle(assign) {
   }
   let angleRead = null;
   let inputPacket = null;
-  // builder 2026-12-19: a seat that picks its own story is told who the paper has just written about (lib/recentlyProfiled).
-  // Not the sports and UNDOCKED seats: their people are the beat, and the sports record already names colleagues' pieces.
-  if (FREE_ANGLE && beatSlice && !/^(sports|undocked)/.test(desk)) {
-    const RP = require('../lib/recentlyProfiled');
-    const recent = RP.recentlyProfiled(ROOT, cycle);
-    beatSlice = RP.withRecentlyProfiled(beatSlice, recent);
-    if (recent.length) log('recently written about: ' + recent.map(r => r.name).join(', '));
-  }
   const typedSlice = selectTypedSlice([beatSlice, jaxSlice, pslayerSlice, anthonySlice,
     halSlice, tanyaSlice, simonSlice, economicSlice, safetySlice, eveningSlice, civicDomainSlice]);
   const sourcingPool = PACKET_ACTIVE && story
@@ -2389,6 +2382,16 @@ async function runAngle(assign) {
           } else log('reward loop: no graded line on the page yet');
         } catch (e) { log('reward loop grade read failed (non-fatal): ' + e.message); }
       }
+    }
+    // builder 2026-12-19: a seat that picks its own story is told who the paper has just written about (lib/recentlyProfiled).
+    // In this morning's prompt only, never on the record. Not the sports and UNDOCKED seats (their people are the beat) and
+    // not Lives (its record hands it the people).
+    if (PACKET_ACTIVE && FREE_ANGLE && !/^(sports|undocked)/.test(desk) && personaSlug !== 'tamsin-pruitt') {
+      try {
+        const RP = require('../lib/recentlyProfiled');
+        const recent = RP.recentlyProfiled(ROOT, cycle);
+        if (recent.length) { ask += '\n\n' + RP.noticeLine(recent); log('recently written about: ' + recent.map(r => r.name).join(', ')); }
+      } catch (e) { log('recently written about: read failed (non-fatal): ' + e.message); }
     }
     // pipeline.122 Task 5: every seat with a persona hears Saturday's read of its last Cycle. Not in a test shell.
     if (PACKET_ACTIVE && !TEST_SHELL && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.persona) {

@@ -222,13 +222,28 @@ function inferDesk(prose) {
 
 // Builder 2026-12-19 ("yes"; ruling 2026-12-16: displacement is common, so a citizen, or a writer quoting one, may say it;
 // a city-wide crisis is the forced story): the frame is held only in the reporter's own claim. Quoted speech is not read,
-// and neither is a sentence that reports what one person said or tells one person's own case.
-const ONE_PERSON = /\b(?:he|she|him|his|her|hers)\b|\b(?:said|says|told|asked|wrote|recalled|described|explained|added|according to|walked me through|put it)\b/i;
+// nor a sentence that reports what a named or known person said, nor one person's own case. A he/she beside a claim about
+// the city, a neighborhood or its families does not clear it, and "according to city figures" is no person (agy 2026-12-19).
+const REPORTED = /\b(?:said|says|told|warned|noted|recalled|described|explained|added|wrote|put it|walked me through)\b|\b[Aa]ccording to (?:(?:Dr|Mr|Mrs|Ms|Sgt|Rev)\.? )?(?!(?:The|City|Oakland|Census|Bay)\b)[A-Z]/;
+const ONE_PERSON = /\b(?:he|she|him|his|her|hers)\b|\bfor [A-Z][a-z]+ [A-Z][a-z]+\b/i;
+const MANY = /\b(?:across|city-?wide|the city|this city|neighborhoods?|families|residents|tenants|renters|blocks|households|people|communities)\b/i;
+function unquoted(paras, i) {
+  const p = paras[i].replace(/‘[^‘’\n]*(?:’(?=\w)[^‘’\n]*)*’(?!\w)/g, '‘’').replace(/[“”]/g, '"');
+  const parts = p.split('"');
+  let out = '';
+  for (let k = 0; k < parts.length; k += 2) out += (k ? ' "" ' : '') + parts[k];
+  if (parts.length % 2) return out;                       // every quote closed
+  // one quote left open: the whole rest is speech only when the next paragraph carries the quote on
+  const open = parts[parts.length - 1];
+  if (/^\s*["“]/.test(paras[i + 1] || '')) return out + ' "" ';
+  if (parts.length === 2 && !open.trim()) return '';      // only a closing quote: the end of a quote begun above
+  return out + ' "" ' + open.replace(/^.*?[.!?](?:\s+|$)/, '');
+}
 function ownClaims(prose) {
-  return String(prose || '').split(/\n+/)
-    .map(p => p.replace(/“[^”]*(?:”|$)/g, '“”').replace(/"[^"]*(?:"|$)/g, '""'))
-    .flatMap(p => p.split(/(?<=[.!?]["”’)*_]*)\s+/))
-    .filter(s => s.trim() && !ONE_PERSON.test(s));
+  const paras = String(prose || '').split(/\n+/);
+  return paras.map((_, i) => unquoted(paras, i).replace(/\b(Dr|Mr|Mrs|Ms|Sgt|Rev|St)\.\s/g, '$1 '))
+    .flatMap(p => p.split(/(?<=[.!?][)*_]*)\s+|(?<=[.!?,]?\s"")\s+(?=[A-Z])/))
+    .filter(s => s.trim() && !REPORTED.test(s) && !(ONE_PERSON.test(s) && !MANY.test(s)));
 }
 function scanDisplacement(prose) {
   return ownClaims(prose).flatMap(s => scanPatterns(s, DISPLACEMENT, 'displacement-import'));

@@ -168,6 +168,34 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 
 **Proof.** Unit `scripts/engine413Leg2.test.js` 17/17 (helper at 17 / 18 / no BirthYear; pressure null on a 12-year-old, adult untouched, switch 0 = today; each guard placed after Leg 1's). Bench one arm, switch on, C121 + C122 from a live sync, `output/engine-sheet/2026-12-18-e413-leg2-bench/read.js`: (1) 0 adult-pool lines on 5–17 rows, log and cell; (2) youth-engine lines still land; (3) adults still take the six pools; (4) under-5 still clean; (5) 0 new Engine_Errors. The read was run first on the Leg 1 bench snapshots (switch off for Leg 2) and caught 6 + 4 adult-pool lines on minors.
 
+## Leg 3 — the youth engine's own lines fit the age and the record (K1; DRAFT 2026-12-18, not ruled to build)
+
+**His words (2026-12-18):** on driving — "Age steps"; on teen civic — "Tie to the week's real civic data"; on college — "we are adding a new college system on and currently no one is actively using it … kids growing up in the sim would have a choice but city college is paid by the city so the path becomes can you go to private school, and at 19 or 20 can you afford to have no job, these are elements we are trying to make more deliberate and less vague color, so many decisions lay with what a real 10 year old life is but growing up in this sim".
+
+**Evidence (2026-12-18).** `YOUTH_TEXTURE_POOLS.teen` (`runYouthEngine.js:223-285`) is one band 13–17; `youthTypeCalendarMult_` age ≥ 16 is a weight, not a gate. Live C119–C120: "drove alone" on a 14- and a 16-year-old, "learned to drive" on a 15-year-old, "spoke … at the council meeting" on a 14-year-old, "wrote a letter to the Tribune about the bus route" on two 14-year-olds (vet C, S1-P8-TEEN / CIVIC). 17 tracked teens 13–17 on the snapshot.
+
+**Part A — age steps inside the teen band (words unchanged; who draws them changes).** A per-line minimum age read from BirthYear, filtered in `pickYouthEvent_` the way the work-line filter already shortens the pool before the one roll. Proposed map, his to rule line by line:
+
+| Line | Opens at |
+|---|---|
+| learned to drive in the empty lot on Sunday with a parent gripping the door | 15 |
+| drove alone for the first time and took the long way home on purpose | 16 |
+| started the college list and crossed off half of it by dinner | 16 |
+| stayed up past everyone talking about what comes after this | 16 |
+| got the acceptance email at lunch and let the table read it first | 17 |
+| sat for the senior portrait and did not recognize the adult in it | 17 |
+| took the first shift at the corner store … / picked up the first paycheck … | job of record (engine.380 R4, as today) — age floor his call |
+
+Every other teen line stays open 13–17. The child pool (5–12) is not split in this part.
+
+**Part B — teen civic lines from the hood's own civic record.** Source: Initiative_Tracker `AffectedNeighborhoods` + `Name` (readable at Phase5-Youth the way Community_Programs already is, `runYouthEngine.js:397-420`). No existing line matches a citizen's hood to an initiative (`generateCitizensEvents.js:3020-3050` names one citywide; `S.initiativeEvents` has no hood) — the join is new. Live C120: 14 initiatives (8 passed, 6 proposed); 7 of 22 hoods carry a passed item; 7 of 17 teens live in one (2 of 17 if the item must have been worked in the last two Cycles); last council vote C118, so a vote-night line has no trigger most weeks. To settle with him on one picture: which of the five teen civic lines need the hood's item (council speech, the Tribune letter, the advisory board) and which are plain color (food drive, block cleanup); a line that names the initiative is new text → Event_Content_Ledger row, his word-for-word approval (rule 12-13).
+
+**Part C — the college pool waits for the college system.** Not gated here. Live: 19 living non-GAME citizens 18–22, 17 with an employer; `settleAdulthood_` (`educationCareerEngine.js:1327`) draws a job at 18 and has no school branch; `CareerStage` 'student' is an age stamp. Who is in college, at which school, and whether a 19-year-old holds a job is engine.396 Task 5 (`College_Roll`, research-build; designed, not built). When the roll exists the college lines follow it: school lines for a row on the roll, by school; job lines by job of record. Until then the pool stays as is (0 college-pool lines in C119–C120).
+
+**The wider frame (his, not yet a task):** a child's lines should come from the life the sim holds for that child — school path (Household_Ledger `SchoolPath`, engine.396), the hood's programs, the household's money — not a stage-wide pool. Parts A and B are the first two cuts of that.
+
+**Proof (when ruled).** Unit: each gated line absent below its age and present at it; same rng draw count; switch off = today. Bench C121 + C122: 0 gated lines under age on the log and the cell; teen line volume about the C120 count; a civic line that names an item only on a teen of that item's hood; 0 new Engine_Errors.
+
 ## Tasks
 
 | # | Task | Owner | Status |
@@ -175,6 +203,7 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 | 1 | Vet every audit claim against HEAD and the live sheets — five reports in `output/engine-sheet/2026-12-17-e413-vet/` | es (5 Sonnet readers) | done |
 | 2 | Leg 1 — the youngest children (1.1, 1.2, 4.7 + household family bonds): ruled 12-17, go 12-18; built, agy diff review folded, bench C121 + C122 PASS, LIVE @304 (stage 169) with the switch on from C121; read C121 | es | live — read C121 |
 | 2b | Leg 2 — ages 5–17 off the six adult pools (1.1 for 5–17) + the R1218 twin: built `2bc470f7a`; bench C121 + C122 READ PASS; LIVE @306 (stage 171); agy diff review SHIP-WITH-FIXES folded (education pool + storefront founder under 18), round 2 bench PASS, LIVE @307 (stage 172); youthTextureOnlyOn = 1 on live World_Config (row 421, read back) from C121 | es | live — read C121
+| 2c | Leg 3 — youth engine lines by age and record: Part A age steps (his "Age steps"; the map awaits his line-by-line yes), Part B teen civic from the hood's tracker rows (picture to settle), Part C college pool waits on engine.396 Task 5 | es → him | drafted 2026-12-18; not ruled to build |
 | 3 | Settle K2 on one picture (2.1 Friction or 2.7 the 51 years) | es → him | not started |
 | 4 | Settle K3 on one picture | es → him | not started |
 | 5 | Settle K4 per spot. 4.3 the stale paper: fixed 2026-12-18 (code bug, no picture) — the wake reader (`loadEditionSlice`) reads `cycle_pulse_edition_N` and `cycle_pulse_cN`; a cN edition has no NAMES INDEX, so the named line comes from `archive/ARTICLE_INDEX.jsonl` printed pieces: 'The Tribune wrote about you this week, in "<headline>" by <reporter>.' Test `scripts/citizenWakePrompt.editionSlice.test.js`. Same stale name, not fixed: `scripts/citizen-exchange.js` freshestEdition (street-interview format dormant since C104; reviving it is a cost call for him); `lib/mags.js` loadLatestEdition (no caller) | es → him | 4.3 done; rest not started |
@@ -235,3 +264,4 @@ The build's first step is an inventory of every LifeHistory-cell and LifeHistory
 - 2026-12-18 (engine-sheet) — Leg 2 bench C121 + C122 READ PASS (0 adult-pool lines on 5–17, youth lines land, adults unchanged); PROD stage 171 @306.
 - 2026-12-18 (engine-sheet) — agy Leg 2 review folded (education pool + storefront founder); round 2 bench PASS; PROD stage 172 @307.
 - 2026-12-18 (engine-sheet) — youthTextureOnlyOn = 1 on live World_Config (his OK), on from C121.
+- 2026-12-18 (engine-sheet) — Leg 3 drafted (not ruled to build): age steps inside the teen band, teen civic lines from the hood's tracker rows, the college pool waits on engine.396 Task 5 (his words on the college system).

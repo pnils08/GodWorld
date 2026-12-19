@@ -1209,7 +1209,7 @@
 - **generateGenericCitizenMicroEvents_(ctx)**
   Reads: S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.microEvents, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.microEvents
-  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn, ctx.config.rngSeed
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn, ctx.config.rngSeed, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -2559,7 +2559,7 @@
 - **updateHeritage_(ss, ctx, cycle)**
   Reads: S.homesPurchasedByLine, S.homesSoldByLine, S.storyHooks
   Writes: S.heritage, S.storyHooks
-  Config: ctx.config.bizIdHighWater, ctx.config.householdCarriesChildOn
+  Config: ctx.config.bizIdHighWater, ctx.config.householdCarriesChildOn, ctx.config.youthTextureOnlyOn
   Sheets: Business_Ledger, Civic_Office_Ledger, Cultural_Ledger, Family_Relationships, Heritage_Ledger, Household_Ledger
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -2850,7 +2850,7 @@
 
 - **processSettledInCheck_(ctx, cycle)**
   Reads: S.neighborhoodState
-  Config: ctx.config.householdCarriesChildOn
+  Config: ctx.config.householdCarriesChildOn, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
 
 - **buildRelocationHoodState_(ctx)**
@@ -3085,6 +3085,8 @@
 
 - **tagsInCategory_(tags, cat)**
 
+- **hireRoleInField_(roleText, tags, cat)**
+
 - **credentialRankOf_(row, iEdu)**
 
 - **tierPayOf_(row, iTier)**
@@ -3210,7 +3212,7 @@
 - **runEducationEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsAtmosphereEnabled, S.sportsSeason, S.weather, S.weatherMood, S.worldEvents
   Writes: S.educationEvents, S.engine299, S.eventsGenerated
-  Config: ctx.config.cycleCount
+  Config: ctx.config.cycleCount, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -3220,7 +3222,7 @@
 - **runHouseholdEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsFeedEntries, S.sportsSeason, S.sportsWeek, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.householdEvents
-  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -3234,7 +3236,7 @@
 - **runNeighborhoodEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodState, S.season, S.weather, S.weatherMood, S.worldEvents
   Writes: S.engine299, S.eventsGenerated, S.neighborhoodAssignments, S.neighborhoodDriftEvents
-  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -3246,7 +3248,7 @@
 - **runRelationshipEngine_(ctx)**
   Reads: S.absoluteCycle, S.careRule, S.cityDynamics, S.cycleActiveCitizens, S.cycleId, S.engine299, S.eventsGenerated, S.holiday, S.holidayNeighborhood, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.worldEvents
   Writes: S.cycleActiveCitizens, S.engine299, S.eventsGenerated
-  Config: ctx.config.householdCarriesChildOn
+  Config: ctx.config.householdCarriesChildOn, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -3266,7 +3268,11 @@
 
 - **selectYouthEventType_(age, month, rng)**
 
-- **pickYouthEvent_(type, rng, ageOrStage, hasJob)**
+- **youthPoolFor_(type, ageOrStage, hasJob, ageStepsOn)**
+
+- **youthTypeForAge_(type, age, hasJob, ageStepsOn)**
+
+- **pickYouthEvent_(type, rng, ageOrStage, hasJob, ageStepsOn)**
 
 - **generateYouthOutcome_(eventType, rng)**
 
@@ -3275,6 +3281,7 @@
 - **runYouthEngine_(ctx)**
   Reads: S.absoluteCycle, S.crimeMetrics, S.season, S.simMonth, S.youthEvents
   Writes: S.youthEvents, S.youthTexture
+  Config: ctx.config.youthTextureOnlyOn
   Sheets: Community_Programs
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -4716,7 +4723,7 @@
 - **emitPressureTag_(ctx, row, iLife, popId, cause, text, opts)**
   Reads: S.absoluteCycle, S.cycleId, S.pressureCounts, S.pressureTagged
   Writes: S.pressureCounts, S.pressureTagged
-  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn
+  Config: ctx.config.cycleCount, ctx.config.householdCarriesChildOn, ctx.config.youthTextureOnlyOn
   Sheets: LifeHistory_Log
 
 - **pressureText_(cause, seed)**
@@ -5181,6 +5188,10 @@
 
 - **rowUnderOwnEventsAge_(ctx, row, headers)**
 
+- **adultTextureMinAge_()**
+
+- **rowUnderAdultTextureAge_(ctx, row, headers)**
+
 ### popIdAllocator.js
 - **popIdActiveMax_(rows, iPop)**
 
@@ -5560,4 +5571,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 189
-**Functions mapped:** 2042
+**Functions mapped:** 2047

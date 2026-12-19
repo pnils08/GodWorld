@@ -1,0 +1,52 @@
+// engine.413 Leg 3 Part A bench read (local snapshots; arm e, youthTextureOnlyOn = 1, C121 then C122). node read.js
+// (1) no teen row carries a NEW line (log and cell) whose age step is above the teen's age;
+// (2) teens still take youth-engine lines (count listed, with the gated ones that did land and the ages);
+// (3) children 5-12 still take youth lines; (4) 0 new Engine_Errors.
+const fs = require('fs'), zlib = require('zlib'), path = require('path');
+const FULL = '/tmp/claude-0/s/602824615480/scratchpad/e413l3-snaps';
+const load = (l, t) => { const f = FULL + '/' + l + '/' + t + '.json.gz'; return fs.existsSync(f) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(f))) : null; };
+const objs = v => v ? v.slice(1).map(r => Object.fromEntries(v[0].map((h, i) => [h, r[i] === undefined ? '' : r[i]]))) : [];
+let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
+const errs = l => objs(load(l, 'Engine_Errors')).filter(r => !/Checkpoint|checkpoint|Resum/.test(JSON.stringify(r))).length;
+const R = f => fs.readFileSync(path.resolve('/root/GodWorld', f), 'utf8');
+const YE = new Function(R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { YOUTH_LINE_MIN_AGE, YOUTH_TEXTURE_POOLS };')();
+const MAP = YE.YOUTH_LINE_MIN_AGE, TEEN = YE.YOUTH_TEXTURE_POOLS.teen;
+const poolTypeOf = text => { for (const k of Object.keys(TEEN)) if (TEEN[k].some(l => String(text).indexOf(l) >= 0)) return k; return null; };
+const SIMYEAR = 2042;
+const A = process.env.ARM || 'e';
+const pre = A + '-c121-pre';
+const led0 = objs(load(pre, 'Simulation_Ledger'));
+const age = r => Number(r.BirthYear) > 0 ? SIMYEAR - Number(r.BirthYear) : null;
+const ageOf = Object.fromEntries(led0.map(r => [r.POPID, age(r)]));
+const teens = led0.filter(r => { const a = age(r); return a !== null && a >= 13 && a <= 17; });
+console.log('teens 13-17 on the bench:', teens.length, JSON.stringify(teens.map(age).sort()));
+const stepOf = text => { for (const k of Object.keys(MAP)) if (String(text).indexOf(k) >= 0) return { line: k, min: MAP[k] }; return null; };
+['121', '122'].forEach(cy => {
+  const post = A + '-c' + cy + '-post', before = cy === '121' ? pre : A + '-c121-post';
+  console.log('\n== C' + cy);
+  const log = objs(load(post, 'LifeHistory_Log')).filter(r => String(r.Cycle) === cy);
+  const youthLines = log.filter(r => /\|youth-/.test(String(r.EventTag)));
+  const onTeen = youthLines.filter(r => { const a = ageOf[r.POPID]; return a !== null && a >= 13 && a <= 17; });
+  const stepped = log.map(r => ({ r, s: stepOf(r.EventText), a: ageOf[r.POPID] })).filter(x => x.s);
+  const bad = stepped.filter(x => x.a !== null && x.a < x.s.min);
+  ok(bad.length === 0, '(1) log: 0 stepped lines below their age (' + bad.length + ')' + bad.map(x => ' ' + x.a + 'y "' + x.s.line.slice(0, 40) + '"').join(''));
+  console.log('     stepped lines that landed: ' + (stepped.map(x => x.a + 'y "' + x.s.line.slice(0, 34) + '" (' + x.s.min + '+)').join(' / ') || 'none'));
+  const ledB = Object.fromEntries(objs(load(before, 'Simulation_Ledger')).map(r => [r.POPID, String(r.LifeHistory || '')]));
+  let cellBad = [];
+  objs(load(post, 'Simulation_Ledger')).forEach(r => { const a = ageOf[r.POPID]; if (a === null) return;
+    const was = ledB[r.POPID] || '', now = String(r.LifeHistory || '');
+    now.split('\n').filter(l => l && was.indexOf(l) < 0).forEach(l => { const s = stepOf(l); if (s && a < s.min) cellBad.push(a + 'y ' + l.slice(0, 90)); }); });
+  ok(cellBad.length === 0, '(1) cell: 0 stepped lines added below their age (' + cellBad.length + ')' + cellBad.slice(0, 4).join(' / '));
+  ok(onTeen.length > 0, '(2) teens still take youth-engine lines: ' + onTeen.length + ' of ' + youthLines.length + ' youth lines');
+  const byType = {}; onTeen.forEach(r => { const m = String(r.EventTag).match(/\|youth-([a-z_]+)/); const k = m ? m[1] : '?'; byType[k] = (byType[k] || 0) + 1; });
+  console.log('     teen lines by type: ' + JSON.stringify(byType));
+  onTeen.forEach(r => console.log('       ' + ageOf[r.POPID] + 'y  ' + String(r.EventText).slice(0, 100)));
+  // agy 12-18 #3: a pool line carries its own pool's type in the tag (a failed relabel would show here)
+  const mis = onTeen.filter(r => { const pt = poolTypeOf(r.EventText), m = String(r.EventTag).match(/\|youth-([a-z_]+)/); return pt && m && m[1] !== pt; });
+  ok(mis.length === 0, '(2b) every teen pool line is tagged with its own pool type (' + mis.length + ')' + mis.slice(0, 3).map(r => ' ' + r.EventTag + ' "' + String(r.EventText).slice(0, 40) + '"').join(''));
+  const kids = youthLines.filter(r => { const a = ageOf[r.POPID]; return a !== null && a >= 5 && a <= 12; }).length;
+  ok(kids > 0, '(3) children 5-12 still take youth lines: ' + kids);
+  const e0 = errs(before), e1 = errs(post);
+  ok(e1 - e0 === 0, '(4) new Engine_Errors: ' + (e1 - e0));
+});
+console.log('\n' + (fail ? 'READ FAIL ' + fail : 'READ PASS'));

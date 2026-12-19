@@ -1,0 +1,84 @@
+rows aged 5-17 on the bench: 38
+
+══ C121
+PASS (1) log: 0 adult-pool lines on 5-17 rows (0)
+PASS (1) cell: 0 adult-pool lines added on 5-17 rows (0)
+PASS (2) 5-17 rows still take youth-engine lines: 36
+     5-17 lines by kind: {"shared moment":10,"bond":8,"youth":36}
+PASS (3) adults still take the adult pools: {"Neighborhood":920,"Background":127,"Community":12,"Home":14,"Relationship":5,"Household":4,"Friction":2}
+PASS (4) under-5 rows: 0 adult-pool lines (0 lines, )
+PASS (5) new Engine_Errors: 0
+
+══ C122
+PASS (1) log: 0 adult-pool lines on 5-17 rows (0)
+PASS (1) cell: 0 adult-pool lines added on 5-17 rows (0)
+PASS (2) 5-17 rows still take youth-engine lines: 47
+     5-17 lines by kind: {"shared moment":13,"bond":4,"youth":47}
+PASS (3) adults still take the adult pools: {"Neighborhood":954,"Background":130,"Community":7,"Home":15,"Relationship":8,"Household":4}
+PASS (4) under-5 rows: 0 adult-pool lines (1 lines, Relocation-Drive-Up-M)
+PASS (5) new Engine_Errors: 0
+
+READ PASS
+teens 13-17 on the bench: 17 [13,13,14,14,14,14,14,14,14,15,16,16,17,17,17,17,17]
+
+== C121
+PASS (1) log: 0 stepped lines below their age (0)
+     stepped lines that landed: 17y "got the acceptance email at lunch " (17+) / 16y "started the college list and cross" (16+) / 17y "got the acceptance email at lunch " (17+)
+PASS (1) cell: 0 stepped lines added below their age (0)
+PASS (2) teens still take youth-engine lines: 20 of 37 youth lines
+     teen lines by type: {"coming_of_age":2,"sports":1,"academic":7,"civic_participation":3,"clubs":3,"arts":3,"community_support":1}
+       17y  got the acceptance email at lunch and let the table read it first
+       15y  ran the hill workout twice because the coach said once
+       14y  got the letter about the honors section and read it twice in the hallway
+       16y  wrote a letter to the Tribune about the bus route and got a reply
+       14y  stayed out until the exact minute of curfew, not one minute past
+       17y  stayed after class to argue a grade and left with a better question instead
+       17y  registered classmates for the youth advisory board with a clipboard and a grin
+       16y  started the college list and crossed off half of it by dinner
+       14y  shot a short film on a phone with three friends and one very patient dog
+       13y  volunteered a shift at Temescal Islamic Center Food Pantry and stayed past it
+       14y  sold the first print at a street market and framed the five-dollar bill
+       17y  got the acceptance email at lunch and let the table read it first
+       14y  stayed after class to argue a grade and left with a better question instead
+       14y  studied for the chemistry test on the bus and again at the kitchen table
+       13y  stayed out until the exact minute of curfew, not one minute past
+       17y  studied for the chemistry test on the bus and again at the kitchen table
+       14y  stayed after class to argue a grade and left with a better question instead
+       17y  got a ride to practice from a neighbor when the week fell apart
+       17y  got a solo in the spring concert and told exactly one person
+       14y  rewrote a text three times before sending it
+PASS (2b) every teen pool line is tagged with its own pool type (0)
+PASS (3) children 5-12 still take youth lines: 16
+PASS (4) new Engine_Errors: 0
+
+== C122
+PASS (1) log: 0 stepped lines below their age (0)
+     stepped lines that landed: 16y "started the college list and cross" (16+) / 17y "sat for the senior portrait and di" (17+) / 17y "started the college list and cross" (16+)
+PASS (1) cell: 0 stepped lines added below their age (0)
+PASS (2) teens still take youth-engine lines: 20 of 50 youth lines
+     teen lines by type: {"academic":4,"coming_of_age":1,"sports":4,"clubs":2,"community_support":4,"civic_participation":4,"arts":1}
+       17y  crammed for finals with the whole group at the library until closing
+       16y  started the college list and crossed off half of it by dinner
+       13y  crammed for finals with the whole group at the library until closing
+       17y  sat for the senior portrait and did not recognize the adult in it
+       14y  made the cut at tryouts and walked home without touching the ground
+       17y  rewrote a text three times before sending it
+       17y  started the college list and crossed off half of it by dinner
+       14y  took the late bus home from an away game, still in uniform, still buzzing
+       14y  got a ride to practice from a neighbor when the week fell apart
+       15y  spoke for two minutes at the council meeting and did not stop shaking until the bus
+       13y  volunteered a shift at Oakland Sound Archive and stayed past it
+       16y  ran the robotics meeting because the senior was out and nobody else would
+       14y  had a mentor show up to the game when nobody else could
+       14y  ate at a friend's table for a week and nobody made it a thing
+       17y  got pulled aside at Digital Deed Registry Clinic and told to keep going
+       14y  sat the bench for the first half and played the second like it mattered
+       17y  stayed late in the art room until the janitor turned the lights off
+       14y  wrote a letter to the Tribune about the bus route and got a reply
+       14y  sat the bench for the first half and played the second like it mattered
+       15y  helped run the block cleanup and argued for better trash cans
+PASS (2b) every teen pool line is tagged with its own pool type (0)
+PASS (3) children 5-12 still take youth lines: 27
+PASS (4) new Engine_Errors: 0
+
+READ PASS

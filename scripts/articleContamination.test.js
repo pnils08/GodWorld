@@ -152,15 +152,23 @@ assert.equal(texture.fail, false, 'anonymous texture must pass: ' + JSON.stringi
     'another citizen\'s page does not source this speaker');
 }
 
-// Builder 2026-12-14: no one is broke, no one is displaced, rents do not rise — the gentrification frame is held in prose
-// and in quotes; nothing grounds it. Lines from the C118–C119 staged pieces and the C120 show's material.
+// Builder 2026-12-14: no one is broke, no one is displaced, rents do not rise — the gentrification frame is held in the
+// reporter's own prose; nothing grounds it. Lines from the C118–C119 staged pieces and the C120 show's material.
 const disp = (t) => scan(t, {}).findings.filter((f) => f.check === 'displacement-import').map((f) => f.issue);
-assert.deepEqual(disp('"The rents are climbing, and I see a lot of the old crew getting squeezed out."'), ['rent-rising'], 'a quoted rent rise is held');
+// builder 2026-12-19: a citizen's words, quoted or reported, and one person's own case pass; the reporter's own claim is held
+assert.deepEqual(disp('"The rents are climbing, and I see a lot of the old crew getting squeezed out."'), [], 'a quoted rent rise passes');
+assert.deepEqual(disp('What he said instead: “Rent’s eating 41 cents of every dollar this household brings in.”'), []);
+assert.deepEqual(disp('He told another reporter this week that rent runs $1,972 and climbing.'), []);
+assert.deepEqual(disp('Lisa Tanaka walked me through what crosses her desk: if rent eats more than about a quarter of gross, "the loan just finances the landlord."'), []);
+assert.deepEqual(disp('Her case was straightforward: verified West Oakland residency, documented displacement risk.'), []);
+assert.deepEqual(disp('"I signed," she said. Rents are rising across the city.'), ['rent-rising'], 'a claim beside a quote is still the reporter\'s');
+assert.deepEqual(disp('"We stayed." Families are being forced out of the neighborhood.'), ['pushed-out']);
 assert.deepEqual(disp('Carter proposed it because eviction filings were outpacing the relief.'), ['eviction']);
 assert.deepEqual(disp('A few folks who have been priced out of their old apartments are doubling up.'), ['priced-out']);
 assert.deepEqual(disp('The fund is the city\'s anti-displacement program for the neighborhood.'), ['displacement']);
 assert.deepEqual(disp('Families pushed out of East Oakland by the boom.'), ['pushed-out']);
-assert.deepEqual(disp('"Honestly, we\'re broke and living paycheck to paycheck."').sort(), ['broke', 'cant-afford']);
+assert.deepEqual(disp('"Honestly, we\'re broke and living paycheck to paycheck."'), []);
+assert.deepEqual(disp('Whole blocks are living paycheck to paycheck.'), ['cant-afford']);
 assert.deepEqual(disp('It is rapid gentrification, essentially.'), ['gentrification']);
 // clean: sports, ordinary rent, a dislocated joint, money words that are not hardship
 assert.deepEqual(disp('He was pushed out of the rotation after the trade, and the Oaks broke a four-game skid.'), []);

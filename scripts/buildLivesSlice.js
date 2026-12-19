@@ -134,6 +134,9 @@ function writeCovered(root, covered, cycle) {
 // pipeline.121 (agy 2026-11-29 #4): W1 marks the day's batch covered before W3 writes it, so a day whose write never
 // staged (Tamsin, 11-25: an empty write) burned nine people for good. A batch from an earlier day with no Lives filing
 // staged that day goes back to the pending pool.
+// A write run late, after midnight, is the day before's filing: the next day's first wake is 06:15 (Wed 12-16's batch was
+// written 12-17 00:32, went back to the pool, and Beverly Hayes was written again that evening).
+const NEWSROOM_DAY_STARTS_H = 6;
 function releaseUnfiled(root, covered, today) {
   const staged = path.join(root, 'output', 'cron-compare', 'staged');
   let filedDays = new Set();
@@ -145,7 +148,7 @@ function releaseUnfiled(root, covered, today) {
     for (const { f, t } of files) {
       const h = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(staged, f))).digest('hex');
       if (seen.has(h)) continue;
-      seen.add(h); filedDays.add(localDay(new Date(t)));
+      seen.add(h); filedDays.add(localDay(new Date(t - NEWSROOM_DAY_STARTS_H * 3600e3)));
     }
   } catch (_) { return; }
   for (const [id, v] of Object.entries(covered)) {
@@ -332,7 +335,10 @@ function build(cycle, { root, beats, profiles }) {
     for (const m of free) seenPop.add(m);
     households.push({ id, pop, members, free, named: members.map(m => nameOf(m)).filter(Boolean), unnamed: members.filter(m => !nameOf(m)).length,
       housing: String(h.HousingType || '').trim().toLowerCase(), hood: String(h.Neighborhood || '').trim() || null,
-      rent: K.num(h.MonthlyRent), income: householdIncome(h, members, profiles) });   // pipeline.131 Cut 6 (N8): the ledger's own money on the move
+      // a couple's row that lists one member: the spouse is not on the ledger, and the row is the record catching up with a
+      // married home, not a move (HH-0120-F004 / F005, Beverly and Robert Hayes — both said they had not moved)
+      spouseOff: members.length === 1 && /^couple$/i.test(String(h.HouseholdType || '').trim()),
+      rent: K.num(h.MonthlyRent), income: members.length === 1 && /^couple$/i.test(String(h.HouseholdType || '').trim()) ? K.num(h.HouseholdIncome) : householdIncome(h, members, profiles) });   // pipeline.131 Cut 6 (N8): the ledger's own money on the move
     if (households.length >= PER_DAY.households) break;
   }
 
@@ -461,14 +467,15 @@ function build(cycle, { root, beats, profiles }) {
   }
   for (const h of households) {
     const who = h.named.join(' and ') + (h.unnamed ? ' and ' + (h.unnamed > 1 ? h.unnamed + ' others' : 'one other') : '');
-    const what = h.members.length > 1 ? 'set up a household together' : 'moved into a place of their own';
+    const what = h.spouseOff ? 'and their spouse are on the city\'s household record for the first time (the record does not say they moved); their home is' :
+      h.members.length > 1 ? 'set up a household together' : 'moved into a place of their own';
     // pipeline.131 Cut 6 (N8): the rent only on a rented home (an owned row's MonthlyRent is not what they pay);
     // the household income whenever the row has one. Absent or zero prints nothing.
     const usd = n => '$' + Math.round(n).toLocaleString('en-US');
     const rent = h.housing === 'rented' && h.rent > 0 ? ' at ' + usd(h.rent) + ' a month' : '';
-    const income = h.income > 0 ? (h.members.length > 1 ? ', on a household income of ' : ', on an income of ') + usd(h.income) + ' a year' : '';
+    const income = h.income > 0 ? (h.members.length > 1 || h.spouseOff ? ', on a household income of ' : ', on an income of ') + usd(h.income) + ' a year' : '';
     const how = (h.housing === 'rented' ? ', renting' + rent : h.housing === 'owned' ? ', a home they own' : '') + income;
-    for (const m of h.free) addPerson(m, what + ' this Cycle', h.hood);
+    for (const m of h.free) addPerson(m, h.spouseOff ? 'the household they share with their spouse went on the city\'s record this Cycle' : what + ' this Cycle', h.hood);
     passage({ text: who + ' ' + what + (h.hood ? ' in ' + h.hood : '') + how + ' (C' + cycle + ')', src: 'output/beats/Household_Ledger.jsonl @C' + cycle, id: h.id, kind: 'household', popid: h.pop },
       { name: nameOf(h.pop), skipTexts: [], includeStay: false, dropOwn: false });
     for (const m of h.free.filter(m => m !== h.pop)) {
@@ -558,4 +565,4 @@ const sitsOutWhenEmpty = true;
 if (require.main === module) W.main();
 module.exports = { plainLife, lifeRank, SEAT, sitsOutWhenEmpty, kindWord, loadSlice, dayToken, buildLivesSlice: W.build, writeLivesSlice: W.write, loadLivesSlice: loadSlice,
   isLivesSeat: W.isSeat, assignmentFromSlice: W.assignmentFromSlice, enrichAssignment, slicePaths: W.paths,
-  kindLine, cameNext, localDay, coveredPath, EVERY_PAGE, pageSlot, pageText, readsEvery, slotWord, ownPageLines };
+  kindLine, cameNext, localDay, coveredPath, releaseUnfiled, EVERY_PAGE, pageSlot, pageText, readsEvery, slotWord, ownPageLines };

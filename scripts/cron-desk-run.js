@@ -2080,6 +2080,14 @@ async function runAngle(assign) {
   }
   let angleRead = null;
   let inputPacket = null;
+  // builder 2026-12-19: a seat that picks its own story is told who the paper has just written about (lib/recentlyProfiled).
+  // Not the sports and UNDOCKED seats: their people are the beat, and the sports record already names colleagues' pieces.
+  if (FREE_ANGLE && beatSlice && !/^(sports|undocked)/.test(desk)) {
+    const RP = require('../lib/recentlyProfiled');
+    const recent = RP.recentlyProfiled(ROOT, cycle);
+    beatSlice = RP.withRecentlyProfiled(beatSlice, recent);
+    if (recent.length) log('recently written about: ' + recent.map(r => r.name).join(', '));
+  }
   const typedSlice = selectTypedSlice([beatSlice, jaxSlice, pslayerSlice, anthonySlice,
     halSlice, tanyaSlice, simonSlice, economicSlice, safetySlice, eveningSlice, civicDomainSlice]);
   const sourcingPool = PACKET_ACTIVE && story

@@ -309,4 +309,23 @@ assert.strictEqual(L.lifeRank('Relocation-Drive-Up-M'), 0);
   const hs2 = L.buildLivesSlice(cycle, { root: r4, profiles: prof2, beats: { ...empty, Household_Ledger: [hhRow('couple', ['POP-90010', 'POP-90011'], 'rented', '2509', '168700')].map(r => ({ ...r, HouseholdIncome: '160000' })) } });
   assert.ok(hs2.facts.some(f => f.kind === 'household' && /on a household income of \$168,000 a year/.test(f.text)), hs2.facts.map(f => f.text).join(' | '));
 }
+// 2026-12-19: a couple's row with the spouse off the ledger is not a move; the row's own income is the couple's
+{
+  const r5 = fs.mkdtempSync(path.join(os.tmpdir(), 'lives-slice5-'));
+  const s5 = L.buildLivesSlice(cycle, { root: r5, profiles, beats: { Lived_Events: [], LifeHistory_Log: [], Hospital_Ledger: [], Casino_Ledger: [], Story_Seed_Deck: [], Story_Hook_Deck: [],
+    Household_Ledger: [{ HouseholdId: 'HH-PIN-C1', HeadOfHousehold: 'POP-90012', HouseholdType: 'couple', Members: '["POP-90012"]', Neighborhood: 'Temescal', HousingType: 'rented', MonthlyRent: '3691', HouseholdIncome: '106000', FormedCycle: String(cycle) }] } });
+  const t5 = s5.facts.filter(f => f.kind === 'household').map(f => f.text).join(' | ');
+  assert.ok(/^Test Solo and their spouse are on the city's household record for the first time \(the record does not say they moved\); their home is in Temescal, renting at \$3,691 a month, on a household income of \$106,000 a year/.test(t5), t5);
+  assert.ok(!/moved into|place of their own/.test(t5 + JSON.stringify(s5.citizens)), 'no move is told');
+  // a write run after midnight still files the day before's batch; a day with no filing is released
+  const staged = path.join(r5, 'output', 'cron-compare', 'staged');
+  fs.mkdirSync(staged, { recursive: true });
+  const late = path.join(staged, 'culture_c111_tamsin-pruitt_x.staged.md');
+  fs.writeFileSync(late, 'late');
+  const at = new Date(2026, 11, 17, 0, 32);
+  fs.utimesSync(late, at, at);
+  const cov = { a: { day: '2026-12-16' }, b: { day: '2026-12-15' } };
+  L.releaseUnfiled(r5, cov, '2026-12-17');
+  assert.deepStrictEqual(Object.keys(cov), ['a']);
+}
 console.log('buildLivesSlice.test.js OK');

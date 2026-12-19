@@ -52,6 +52,11 @@ function build(cycle, { root }) {
   const read = new Date(feed.readAt).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
   const facts = as.sort((a, b) => b.row - a.row).map((r) => ({ text: rowText(r), src: 'Oakland_Sports_Feed row ' + r.row + ' (live, read ' + read + ')' }));
   if (!facts.length) return K.emptySlice(SEAT, cycle, 'no A\'s row on the sports feed for C' + (cycle - 1) + '–C' + cycle);
+  // Who plays where, off the A's roster tab (builder 2026-12-19). Where the tab and a player's card differ, the tab is the club's.
+  if (Array.isArray(feed.asRoster) && feed.asRoster.length) {
+    facts.unshift({ text: 'The A\'s on the roster tab, each with the position the club lists him at, his first position first (a player card can list another): ' +
+      feed.asRoster.map((p) => p.name + ' ' + p.position).join('; '), src: 'As_Roster (live, read ' + read + ')' });
+  }
   // His own pieces already filed this Cycle (builder 2026-11-24: "a Monday and Thursday wake with a instruction to not
   // repeat and article … within a cycle"): the headline of each, from the staged files, so the next one is another story.
   const staged = path.join(root || path.join(__dirname, '..'), 'output', 'cron-compare', 'staged');

@@ -220,6 +220,20 @@ function inferDesk(prose) {
   return null;
 }
 
+// Builder 2026-12-19 ("yes"; ruling 2026-12-16: displacement is common, so a citizen, or a writer quoting one, may say it;
+// a city-wide crisis is the forced story): the frame is held only in the reporter's own claim. Quoted speech is not read,
+// and neither is a sentence that reports what one person said or tells one person's own case.
+const ONE_PERSON = /\b(?:he|she|him|his|her|hers)\b|\b(?:said|says|told|asked|wrote|recalled|described|explained|added|according to|walked me through|put it)\b/i;
+function ownClaims(prose) {
+  return String(prose || '').split(/\n+/)
+    .map(p => p.replace(/“[^”]*(?:”|$)/g, '“”').replace(/"[^"]*(?:"|$)/g, '""'))
+    .flatMap(p => p.split(/(?<=[.!?]["”’)*_]*)\s+/))
+    .filter(s => s.trim() && !ONE_PERSON.test(s));
+}
+function scanDisplacement(prose) {
+  return ownClaims(prose).flatMap(s => scanPatterns(s, DISPLACEMENT, 'displacement-import'));
+}
+
 function packetBlob(packet) {
   try { return JSON.stringify(packet || {}).toLowerCase(); } catch (_) { return ''; }
 }
@@ -244,7 +258,7 @@ function scan(text, opts) {
   findings.push(...scanLattice(prose));
   findings.push(...scanPatterns(prose, REAL_OAKLAND, 'real-oakland-leak', blob));
   findings.push(...scanPatterns(prose, BLIGHT, 'blight-import', blob));
-  findings.push(...scanPatterns(prose, DISPLACEMENT, 'displacement-import'));   // builder 2026-12-14: nothing grounds it
+  findings.push(...scanDisplacement(prose));   // builder 2026-12-14: nothing grounds it; 2026-12-19: the reporter's own claim only
   findings.push(...scanPatterns(prose, REPAIR_CHROME, 'repair-chrome'));
   findings.push(...scanUnsuppliedAccess(prose, packet));
   findings.push(...scanVoices(prose, desk, packet));

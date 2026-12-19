@@ -90,7 +90,7 @@ ok(/workLinePool_\(SPORTS_WEEK_POOLS\[who\]\[cls\], true, worksAtAll_\(/.test(gn
 ok(conduct.indexOf('pick = slipPoolC[Math.floor(cRng() * slipPoolC.length)];') > 0 && conduct.indexOf('pick = pettyPoolC[Math.floor(cRng() * pettyPoolC.length)];') > 0, 'conduct: slip and petty draw from the fitted pools');
 const youth = R('phase05-citizens/runYouthEngine.js');
 ok(youth.indexOf('pool = workLinePool_(pool, hasJob === true);') > 0 && youth.indexOf('hasJob: iEmpY >= 0 ? hasJobOfRecord_(row[iEmpY]) : false') > 0, 'R4: youth lines read the employer of record');
-ok((youth.match(/pickYouthEvent_\([^)]*hasJob === true\)/g) || []).length === 2, 'R4: both youth callers pass the job');
+ok((youth.match(/pickYouthEvent_\([^)]*hasJob === true[,)]/g) || []).length === 2, 'R4: both youth callers pass the job');
 
 const gce = R('phase05-citizens/generateCitizensEvents.js');
 // the noCoworkers argument (5th) of the previous-evening pool call; infrastructure.19 (f672681bb) added selfPop after it

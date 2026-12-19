@@ -313,16 +313,48 @@ var YOUTH_TEXTURE_POOLS = {
   }
 };
 
-// engine.380 R4 ("Only with a job", builder 2026-12-09): a first-shift / first-paycheck line only for a youth
-// with an employer of record (hasJob true); same one roll, the shorter pool (utilities/workLines.js).
-function pickYouthEvent_(type, rng, ageOrStage, hasJob) {
+// engine.413 Leg 3 Part A (his "Age steps", map ruled 2026-12-18): a teen line with an age of its own opens at that
+// age, by BirthYear — words unchanged, only who can draw them. A line not listed is open to the whole stage.
+var YOUTH_LINE_MIN_AGE = {
+  'learned to drive in the empty lot on Sunday with a parent gripping the door': 15,
+  'drove alone for the first time and took the long way home on purpose': 16,
+  'started the college list and crossed off half of it by dinner': 16,
+  'stayed up past everyone talking about what comes after this': 16,
+  'got the acceptance email at lunch and let the table read it first': 17,
+  'sat for the senior portrait and did not recognize the adult in it': 17
+};
+
+// The pool a youth of this age / job draws from. ageStepsOn (World_Config youthTextureOnlyOn, read by the caller)
+// drops the lines above the youth's age; it can leave the pool EMPTY (a jobless 13-year-old's coming_of_age) —
+// the caller then draws the stage's academic line and labels it so (youthTypeForAge_).
+function youthPoolFor_(type, ageOrStage, hasJob, ageStepsOn) {
   var stage = typeof ageOrStage === 'number' ? youthStage_(ageOrStage) : (ageOrStage || 'teen');
   var pools = YOUTH_TEXTURE_POOLS[stage] || YOUTH_TEXTURE_POOLS.teen;
   var pool = pools[type] || YOUTH_TEXTURE_POOLS.teen[type] || pools.academic;
+  var whole = pool;
   pool = workLinePool_(pool, hasJob === true);
   // engine.409 (ruled 2026-12-14: work lines only for workers): 'worked the campus job and studied on the clock' needs the
   // job too — the work-line filter does not hold either phrase. Same one roll, the shorter pool.
   if (hasJob !== true) { var noJob409 = pool.filter(function (t) { return !/\bcampus job\b|\bon the clock\b/i.test(String(t)); }); if (noJob409.length) pool = noJob409; }
+  if (ageStepsOn === true && typeof ageOrStage === 'number') {
+    // workLinePool_ hands back the whole pool when its filter empties it; a jobless youth's first-job lines stay out.
+    if (pool === whole && hasJob !== true) pool = pool.filter(function (t) { return !isWorkLifeLine_(t); });
+    pool = pool.filter(function (t) { var m = YOUTH_LINE_MIN_AGE[t]; return !(m > 0) || ageOrStage >= m; });
+  }
+  return pool;
+}
+
+// The type this youth can actually draw: the type itself, or 'academic' when the age steps leave its pool empty.
+function youthTypeForAge_(type, age, hasJob, ageStepsOn) {
+  if (ageStepsOn !== true) return type;
+  return youthPoolFor_(type, age, hasJob, true).length ? type : 'academic';
+}
+
+// engine.380 R4 ("Only with a job", builder 2026-12-09): a first-shift / first-paycheck line only for a youth
+// with an employer of record (hasJob true); same one roll, the shorter pool (utilities/workLines.js).
+function pickYouthEvent_(type, rng, ageOrStage, hasJob, ageStepsOn) {
+  var pool = youthPoolFor_(type, ageOrStage, hasJob, ageStepsOn);
+  if (!pool.length) pool = youthPoolFor_('academic', ageOrStage, hasJob, ageStepsOn);
   return pool[Math.floor(rng() * pool.length)];
 }
 
@@ -471,7 +503,7 @@ function runYouthEngine_(ctx) {
     // Roll for event
     if (rng() < prob) {
       // v1.1: Pass QoL context to event generator
-      var qolContext = { qol: nhQoL, isHotspot: isHotspot };
+      var qolContext = { qol: nhQoL, isHotspot: isHotspot, ageSteps: Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1 }; // engine.413 Leg 3 A
       var event = generateYouthEventForCitizen_(youth, month, rng, qolContext, programsByHood);
       if (event) {
         // v1.1: Tag event with QoL context
@@ -513,6 +545,7 @@ function runYouthEngine_(ctx) {
   // the adults' rate. Same calendar / hood / drive factors as the event layer;
   // no cap; not counted in S.youthEvents (the event layer keeps its signals).
   var textureLines = [], textureCohort = 0;
+  var ageSteps413 = Number(ctx && ctx.config && ctx.config.youthTextureOnlyOn) === 1; // engine.413 Leg 3 A: absent / 0 = today's pools
   for (var ti = 0; ti < allYouth.length; ti++) {
     var ty = allYouth[ti];
     if (ty.age < YOUTH_EVENT_LIMITS.MIN_AGE || ty.age > 17) continue;
@@ -530,7 +563,8 @@ function runYouthEngine_(ctx) {
     var tType = selectYouthEventType_(ty.age, month, rng);
     if (tQoL <= 0.35 && rng() < 0.2) tType = rng() < 0.5 ? 'resilience' : 'community_support';
     else if (tHot && rng() < 0.1) tType = 'safety_awareness';
-    var tText = pickYouthEvent_(tType, rng, ty.age, ty.hasJob === true);
+    tType = youthTypeForAge_(tType, ty.age, ty.hasJob === true, ageSteps413); // engine.413 Leg 3 A
+    var tText = pickYouthEvent_(tType, rng, ty.age, ty.hasJob === true, ageSteps413);
     var tSign = '';
     var tPrograms = programsByHood[tHood];
     if (tPrograms && tPrograms.length && rng() < 0.2) {
@@ -789,7 +823,9 @@ function generateYouthEventForCitizen_(youth, month, rng, qolContext, programsBy
   // Get event description
   var description = '';
   if (typeof pickYouthEvent_ === 'function') {
-    description = pickYouthEvent_(eventType, rng, youth.age, youth.hasJob === true); // loop 4: stage-aware vocabulary; engine.380 R4
+    var steps413 = !!(qolContext && qolContext.ageSteps === true); // engine.413 Leg 3 A
+    eventType = youthTypeForAge_(eventType, youth.age, youth.hasJob === true, steps413);
+    description = pickYouthEvent_(eventType, rng, youth.age, youth.hasJob === true, steps413); // loop 4: stage-aware vocabulary; engine.380 R4
   } else {
     // v1.1: Fallback descriptions for new types
     if (eventType === 'resilience') {

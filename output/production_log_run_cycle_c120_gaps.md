@@ -338,3 +338,8 @@
 - Wed batch (run by hand 12-17 00:32, Inkling 2 Small): "The Letter on the Kitchen Table: Beverly Hayes Stayed" — graded A.
 - Thu 12-17 18:15 cron (Inkling 2 Small): "The Letter on the Table" — the same person and the same letter, retold from scratch (not a follow-up; no new event).
 - Both off C120 records. Whether the Lives seat should skip a citizen it profiled the day before is the builder's call; a ROLLOUT row only on his word.
+
+## 2026-12-19 research-build — the Hayes move that did not happen
+- The Lives record tells the reporter "moved into a place of their own" for any household row formed this Cycle with one listed member (scripts/buildLivesSlice.js:464). HH-0120-F004 (Beverly Hayes) and HH-0120-F005 (Robert Hayes) are HouseholdType `couple` with one member listed; six C120 rows have that shape. Both told the reporters they did not move.
+- Four pieces in three days on the two of them (Tamsin Wed, Thu, Fri; Maria Fri), Farrah quoted Beverly Thu. Builder 2026-12-19: yes to reporters skipping someone just profiled. Not built yet.
+- Fri 12-18 gate: Maria, Tamsin and Ines held by displacement-import, all on a quoted or reported citizen's words or the fund's own criterion. The gate's 12-14 rule (prose or quote) and the 12-16 ruling (a citizen, or a writer quoting one, may say it) disagree; his call.
